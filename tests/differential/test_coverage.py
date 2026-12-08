@@ -894,11 +894,12 @@ class HostedQualificationAcceptanceTests(unittest.TestCase):
         from test_qualification_evidence import synthetic_hosted_result
 
         owner_result = synthetic_hosted_result()
-        owner_result["fixture_count"] = 2
+        owner_result["fixture_count"] = len(evidence.ORDINARY_OBSERVATIONS)
         for summary in owner_result["configurations"].values():
             summary.update(counts=dict.fromkeys(coverage.STATUSES, 0), by_category={},
-                           references_validated=2, passing_by_scope={"function": 2, "application": 0})
-            summary["counts"]["passed"] = 2
+                           references_validated=len(evidence.ORDINARY_OBSERVATIONS),
+                           passing_by_scope={"function": len(evidence.ORDINARY_OBSERVATIONS), "application": 0})
+            summary["counts"]["passed"] = len(evidence.ORDINARY_OBSERVATIONS)
         if mutate_owner:
             mutate_owner(owner_result)
         original_adapter = evidence.load_hosted_cases
@@ -973,13 +974,31 @@ class HostedQualificationAcceptanceTests(unittest.TestCase):
         observation, instruction = report["acceptance"]["claims"]
         self.assertEqual(observation["status"], "qualified")
         self.assertEqual((instruction["id"], instruction["kind"], instruction["status"]),
-                         (name, "instruction", "unqualified"))
+                         (name, "instruction", "partial"))
         self.assertTrue(instruction["obligations"])
         self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
                             for row in instruction["obligations"]))
-        self.assertIn("derived unqualified", report["acceptance"]["failures"][0])
+        self.assertIn("derived partial", report["acceptance"]["failures"][0])
         self.assertIn("Ordinary regression: **passed**", summary)
         self.assertIn("qualification acceptance: **failed**", summary)
+
+    def test_cpu3c_named_claims_require_every_new_ordinary_configuration(self):
+        names = ["x86-64.observation.differential-observe-" + suffix
+                 for suffix in ("add-byte", "mov-ah", "mov-ax", "mov-eax", "shr-dword")]
+        result, ordinary, report, _ = self.invoke([*self.CLAIMS, *names])
+        self.assertEqual(result, 0)
+        self.assertEqual(len(report["acceptance"]["claims"]), 7)
+        self.assertEqual(ordinary["qualification_acceptance"]["status"], "passed")
+
+        def remove_reference(cases):
+            cases["differential/arithmetic/observe_mov_ax"]["configurations"].pop("differential-release-wine")
+
+        result, ordinary, report, _ = self.invoke([*self.CLAIMS, *names], mutate_cases=remove_reference)
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(ordinary["qualification_acceptance"]["status"], "failed")
+        self.assertEqual(len(report["acceptance"]["failures"]), 1)
+        self.assertIn("differential-observe-mov-ax", report["acceptance"]["failures"][0])
 
     def test_unknown_and_unsupported_selections_are_never_omitted(self):
         names = [self.CLAIMS[0], "synthetic-test-only.unknown", "x86-64.shr.m32-cl.unsupported"]

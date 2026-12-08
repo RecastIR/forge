@@ -1,0 +1,247 @@
+# CPU.3c reference isolation, independent execution and architectural observations
+
+## Baseline and current acceptance
+
+Implementation starts at `20b0d8d984ec8a35e253c034d59194d252bf93bb`, including
+merged [CPU.3b/CPU.3b.1 PR #68](https://github.com/RecastIR/forge/pull/68).
+Windows x64 to macOS ARM64 remains the sole target. All changes are test,
+qualification, evidence and documentation changes; production admission,
+instruction semantics and guest-state ownership are unchanged.
+
+**Hosted acceptance is pending.** PR #68's merge does not discharge its
+outstanding successful hosted named-claim acceptance. The two original names
+remain mandatory, with five new bounded observation names added. A failed
+Windows reference producer or any missing required configuration still fails
+the ordinary regression and qualification gates. The unrelated Windows process
+completion reliability issue is outside CPU.3c; its actual outcome remains
+visible rather than being waived.
+
+The original CPU.3a six receipts, capture ledger, support/source inventory,
+supplemental report and producer replay remain unchanged. New independent
+captures use v2 input/receipt identities and the same immutable seven case
+definitions; they do not overwrite the original captures or infer current
+qualification from historical success.
+
+## Decisions and implementation
+
+### Reference isolation and baseline/O2 parity
+
+The [reset audit](cpu3c-reference-reset.md) establishes which state the original
+ordinary Unicorn runner retained and compares four reset choices on identical
+inputs. **Fresh emulator per input** is selected. The private helper initializes
+all integer GPRs, RFLAGS, stack contents, permissions, return sentinel and entry
+address; no emulator, hook, translation cache or completion status survives the
+invocation. The reference enforces the exact return address, final RSP,
+instruction budget and elapsed-time limit.
+
+Fifteen original real-Unicorn controls qualify repetition, reversed/permuted
+order, register/flag/DF/stack isolation, earlier unsuccessful invocations,
+wrong completion, wrong stack position and budget exhaustion. The original
+four-register reset retains deliberately modified state in the controls. This
+is a test-infrastructure finding, not a claim that an existing admitted case
+was already miscompiled.
+
+The ordinary `differential` CTest now executes the reference before lifting and
+compares both baseline and O2 native outputs against identical guest bytes and
+inputs. Existing CTest identity, enabled fixtures and native Dev/Sanitize
+responsibilities are preserved. Both configurations explicitly use `llc -O=2`;
+baseline means verified unoptimized **IR**, not unoptimized machine code.
+
+### Independent input preparation and reference capture
+
+The existing [pilot](guest-instruction-qualification/pilot.py) gains an
+independent mode. Its preparation stage produces and validates the EXE and
+sibling DLL before a Forge target execution is attempted. The seven original
+register/local-stack bodies are exactly bound to their reviewed source and
+encoded bytes. The image relation also validates exports, unwind ranges,
+entry context, section permissions and the absence of imports, relocations,
+TLS, DLL initialization or image-relative dependencies. Identical bytes alone
+are not accepted as an arbitrary executable/DLL equivalence argument.
+
+Windows reference execution consumes these prepared inputs, without reading
+or requiring a successful Darwin capture. Baseline, O2 and Unicorn retain
+separate actual outcomes. A failed lift or target stage cannot manufacture a
+later result, remove a completed reference or erase another failure. Invalid
+provenance prevents execution.
+
+The existing execution-evidence owner validates commands, their input/output
+streams and exit outcomes, stage ordering, artifacts, toolchain/host identities
+and source applicability for both successful and unsuccessful captures.
+The [independence report](cpu3c-reference-independence.md) describes this
+extension and its bounded failure controls.
+
+CI runs input preparation and the ordinary/injected target batches inside the
+existing `macos-dev` allocation. The existing `windows-integer-reference` job
+runs the independent capture before its unrelated Windows probes, and can run
+when prepared CPU inputs exist even if the target failed. Artifact publication
+depends on input preparation, not target success. No native job or macOS
+allocation is added.
+
+The deliberate control fails `forge-baseline/cpuq_alias8/codegen`. It must
+retain the exact failed stage, independently completed O2 and Unicorn
+executions, and a separately completed Windows reference. The control is
+explicitly labelled; it is not a discovered production miscompilation.
+
+### Minimal architectural observations
+
+Five new ordinary cases reuse `integer_driver.c`, the decimal-pair native
+harness, fixture builders, independent Wine capture and the existing
+baseline/O2 differential machinery. The [observation report](cpu3c-architectural-observations.md)
+records complete initial vectors, encoded bodies, exact projections, helper
+effects and native-x64 controls.
+
+| Ordinary case | Exact core | Newly observable effects |
+| --- | --- | --- |
+| `observe_add_byte` | `ADD CL,DL`, `00 d1` | Byte result, entire RCX including preserved upper bits, entire RDX source, initialized R8, CF/PF/AF/ZF/SF/OF |
+| `observe_mov_ah` | `MOV AH,DL`, `88 d4` | Entire RAX after AH write, preserved source RDX and initialized R8, six incoming arithmetic flags |
+| `observe_mov_ax` | `MOV AX,DX`, `66 89 d0` | Entire RAX after AX write, preserved source RDX and initialized R8, six incoming arithmetic flags |
+| `observe_mov_eax` | `MOV EAX,EDX`, `89 d0` | Entire zero-extended RAX, preserved source RDX and initialized R8, six incoming arithmetic flags |
+| `observe_shr_dword` | `SHR EAX,CL`, `d3 e8` | Entire RAX, preserved RCX count source and initialized R8, defined/preserved CF/PF/ZF/SF |
+
+Each vector runs four projections with identical relevant initialized state.
+Only the private projection selector differs. Flags are captured before
+projection selection changes them; the destination is saved before LAHF changes
+AH. This is ordinary guest code, with no instrumentation of Forge's production
+execution state or forced state materialization. Ordinary baseline/O2 pipelines
+optimize the actual projected code. The claim covers this short sequence and
+does not infer an unobserved interior snapshot or certify its helper instructions.
+
+MOV aliases remain three separate claims. SHR includes effective counts zero,
+one, two and 31, with raw masked-zero counts 0/32/64/96 and different incoming
+flag patterns. Full RAX observations include the x64 dword zero-extension effect
+even for a masked-zero count; preservation applies to the 32-bit destination and
+incoming defined flags. AF/OF remain unresolved under the existing dynamic-count
+flag-availability rules. Those rules were not widened.
+
+The new slice does not establish full non-destination-state, DF, arbitrary
+stack/memory effects, exceptional state, all register assignments or other
+encodings. Existing register-state harnesses were evaluated; no new authoritative
+state representation, public CPU context, suspension/resumption interface or
+runtime owner was introduced. No new CPU.2/EXEC observation boundary is required.
+
+### Qualification integration
+
+The existing companion now contains **15 claims, 96 obligations and seven active
+ordinary observation contracts**. The original instruction claims retain every
+required baseline/O2/Unicorn/native-Windows configuration and every unrelated
+unresolved/deferred obligation. New ordinary configurations add requirements
+for observed effects; they never substitute Wine for required Windows evidence.
+Initialized source/R8 witnesses have narrow explicit obligations, while complete
+non-destination-state preservation remains unresolved.
+
+Five separate observation claims cover only the new projections. They can qualify
+without promoting the enclosing instruction. Fresh incomplete, failed,
+unavailable, stale or incompatible evidence cannot satisfy the named gate.
+
+The original v1 ordinary contracts remain immutable. Explicit v1-to-v2 transitions
+bind changed shared build/shape registration for the original two observations;
+five initial contracts bind the new assembly, initialization/projection helpers,
+input/expected-stream owner, independent arithmetic review, native/reference
+observer and transitive build/comparison sources. Exact previous/replacement
+digests and reasons are in the existing baseline. These are review requests,
+not automated assertions of maintainer approval.
+
+`qualification.py --independent-inputs ... --independent-receipt ...` uses the
+same evaluator after the pilot's owner validates inputs and each actual receipt.
+It reuses case-definition identities with distinct fresh producer/receipt
+provenance, and does not load historical success as a fallback. Duplicate
+configuration captures are rejected. Deliberate control completions retain their
+raw successful execution status but supply no additional positive semantic
+qualification. The original target failure remains failed with an independently
+passing Windows reference.
+
+## Validation and retained observations
+
+| Check | Local outcome |
+| --- | --- |
+| Real Unicorn 2.1.4 reset/isolation controls | 15 passed |
+| Native x64 original architectural projections | 168 observations, all exact |
+| Actual assembled observer mutation controls | Seven detected, each affecting only its intended projection |
+| Independent arithmetic/manifest/comparator controls | Five tests, including 13 specific scalar mutations |
+| Independent provenance/orchestration/execution controls | 39 passed |
+| Qualification/contract and baseline-transition controls | 74 passed |
+| Evidence adapter and independent failure-accounting controls | 52 passed |
+| Coverage and named hosted-acceptance controls | 47 passed |
+| Manifest / fixture shape / reference runner controls | 6 / 26 / 17 passed |
+| Differential infrastructure | 50 passed; one existing filesystem-specific control skipped |
+| Provider-pair / fatal reference controls | 22 / 15 passed |
+| CTest qualification tooling controls | Four passed |
+| Original CPU.3a.1 historical evidence validator | 27 passed, zero skipped |
+| Historical evidence revision / multi-image retained evidence controls | 21 / 12 passed |
+| Native macOS ARM64 baseline/O2, sanitizer and final hosted named acceptance | Pending hosted execution; not available on the local Linux x64 host |
+
+Local `make format-check` stopped because CMake is absent. `make lint`,
+`make test CONFIG=Debug` and `make sanitize` stopped at their explicit
+unprovisioned-preset checks. These are unavailable toolchain checks, not passing
+build, lint or sanitizer results. Python 3.9 syntax, JSON/workflow parsing,
+unchanged hosted job/runner assignments and `git diff --check` passed.
+
+The new independent research CTest requires the original pilot's Python 3.10+
+catalog. It returns 77 on Python 3.9; the ordinary structural tools retain their
+3.9 floor. Hosted native execution is pinned to Python 3.12 and requires this
+CTest to execute, so a skip cannot satisfy native acceptance.
+
+The [native-x64 receipt](cpu3c-architectural-observations-linux.json) binds the
+original and mutated sources, every observed output, compiler/assembler/harness
+identity, commands and complete disassemblies. It is supplementary observation
+validation, not the macOS target or Windows/Wine qualification result. The
+[reset measurement receipt](cpu3c-reference-reset-measurements.json) binds the
+reset strategies, exact original input order, tools and source identities.
+
+No production semantic defect was discovered in these local observations.
+Any hosted semantic mismatch must remain a failed case and receive a separate
+implementation correction record; it must not be repaired or removed silently
+in this infrastructure change.
+
+## Measured costs and limits
+
+| Operation | Observed local cost |
+| --- | ---: |
+| Selected fresh ordinary reference, 96-input batch, median of three | 0.102166 s |
+| Independent fresh reset baseline, same 96 inputs | 0.081972 s |
+| Context plus stack reset, same bounded control | 0.018466 s |
+| Explicit GPR/flags/stack reset, same bounded control | 0.022699 s |
+| Original x64 observer and seven compiled mutant controls, including harness compilation | 1.669892 s |
+| Retained x64 observation/control receipt | 46,604 bytes |
+
+Rejected reuse alternatives are measurements, not qualified general reset
+implementations. Hosted pilot receipts separately record assembly/linking,
+translation, baseline verification, O2 optimization, native code generation,
+execution, evidence size and total duration. Reset measurements also run inside
+the existing Dev producer. No whole-ISA throughput or large-sequence estimate
+is inferred from these small batches.
+
+## Reproduction
+
+Use the provisioned repository toolchain and exact current revision. The
+ordinary CTests and existing hosted regression gate execute the new consumers.
+The standalone controls also run locally:
+
+```sh
+python3 -B tests/integration/test_unicorn_reference.py
+python3 -B tests/differential/test_architectural_observations.py
+python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py
+python3 -B tests/differential/test_qualification.py
+python3 -B tests/differential/test_qualification_evidence.py
+python3 -B tests/differential/test_coverage.py
+python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main
+python3 -B docs/research/guest-instruction-qualification/validate_evidence.py
+git diff --check
+```
+
+Independent capture commands, exact outcome classes and retained failed-target
+reproduction are documented in the [independence report](cpu3c-reference-independence.md).
+
+## Memory and resource safety
+
+Each reference call owns its emulator and mappings. The completion hook is
+removed in `finally`; returned observations are copied immutable values with no
+borrow into a retired engine. Every batch gets fresh output directories, and
+subprocess captures have bounded deadlines. The input validator bounds PE
+metadata and function extents before reading source bytes. Existing native
+harnesses own guest invocation state; scalar projections borrow no production
+context and introduce no retained runtime state.
+
+Python and native Linux observer controls are not sanitizer evidence. The
+existing macOS Sanitize producer remains responsible for its instrumented
+compiler/runtime/native suite, and its actual outcome must be recorded separately.

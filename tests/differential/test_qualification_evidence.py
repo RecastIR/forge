@@ -85,7 +85,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 9)
+        self.assertEqual(len(cases), 14)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -149,7 +149,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 9)
+        self.assertEqual(len(structural), 14)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -481,7 +481,7 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             self.assertEqual(saved["mode"], "hosted-ordinary")
             self.assertEqual(saved["evidence"]["pilot"]["status"], "not-run")
             qualified = [row for row in saved["forms"] if row["status"] == "qualified"]
-            self.assertEqual(len(qualified), 2)
+            self.assertEqual(len(qualified), 7)
             self.assertTrue(all(row["kind"] == "observation" for row in qualified))
             self.assertEqual(json.loads((root / "differential/coverage/coverage.json").read_bytes())["gate"], "passed")
 
@@ -563,7 +563,9 @@ class OrdinaryFailureAccountingTests(unittest.TestCase):
         self.assertEqual(case["configurations"]["differential-release-baseline"]["status"], "failed")
         self.assertEqual(case["configurations"]["differential-release-o2"]["status"], "unavailable")
         self.assertEqual(case["configurations"]["differential-release-wine"]["status"], "unavailable")
-        self.assertIn("synthetic mismatch", metadata["ordinary_owner"]["case_outcomes"][2]["reason"])
+        failure = next(row for row in metadata["ordinary_owner"]["case_outcomes"]
+                       if row["fixture_id"] == "arithmetic/flag_add" and row["config"] == "release")
+        self.assertIn("synthetic mismatch", failure["reason"])
 
     def test_required_variant_build_and_execution_stage_failures_are_precise(self):
         import differential
@@ -709,6 +711,134 @@ class OrdinaryFailureAccountingTests(unittest.TestCase):
         self.assertEqual(failure["failure_scope"], "fixture-variant")
         self.assertIn("not individual projected effects", failure["observation_scope"])
         self.assertNotIn("observation", failure["provenance"]["owner_outcome"])
+
+
+class IndependentCaptureAccountingTests(unittest.TestCase):
+    """Synthetic owner results exercise the existing adapter, never execution."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.inputs = {"schema": "synthetic-adapter-test-only"}
+        self.input_raw = (json.dumps(self.inputs, indent=2) + "\n").encode()
+        (self.root / "input.json").write_bytes(self.input_raw)
+        self.validation = mock.patch.object(evidence.pilot, "validate_input_provenance")
+        self.owner = mock.patch.object(evidence.pilot, "validate_independent_receipt", return_value=True)
+        self.applicability = mock.patch.object(evidence, "source_applicability", return_value={"status": "unchanged"})
+        self.history = mock.patch.object(evidence, "History")
+        self.validator = self.validation.start()
+        self.reader = self.owner.start()
+        self.assess = self.applicability.start()
+        self.history.start().return_value.commit.return_value = "a" * 40
+        for patch in (self.validation, self.owner, self.applicability, self.history):
+            self.addCleanup(patch.stop)
+
+    def receipt(self, mode, control=None):
+        backends = {"darwin": ("forge-baseline", "forge-o2", "unicorn"),
+                    "windows-reference": ("native-windows-x64",)}[mode]
+        return dict(schema="synthetic-adapter-test-only", input_sha256=evidence.sha256(self.input_raw),
+                    mode=mode, status="completed", testing_control=control,
+                    source_revision="a" * 40, producer_sha256="b" * 64,
+                    runs={backend: {name: dict(status="completed", case_sha256="c" * 64)
+                                    for name in evidence.pilot.FUNCTIONS} for backend in backends})
+
+    def project(self, *receipts):
+        paths = []
+        for index, receipt in enumerate(receipts):
+            path = self.root / f"receipt-{index}.json"
+            path.write_text(json.dumps(receipt))
+            paths.append(path)
+        return evidence.load_independent_cases(self.root, paths)
+
+    def form(self, cases):
+        import qualification as q
+        report = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
+        return next(row for row in report["forms"] if row["id"] == "x86-64.mov.ah-dl.leaf")
+
+    def test_fresh_capture_reuses_case_definition_without_loading_history(self):
+        with mock.patch.object(evidence.pilot_evidence, "validate") as historical:
+            cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"))
+        historical.assert_not_called()
+        self.assertEqual(self.reader.call_count, 2)
+        self.validator.assert_called_once_with(self.inputs, self.root)
+        self.assertFalse(metadata["incomplete"])
+        self.assertEqual(metadata["pilot"]["status"], "not-imported")
+        actual = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
+        self.assertEqual(actual["status"], "passed")
+        self.assertEqual(actual["provenance"]["validation_policy"], "forge.cpu3a-pilot.v2 owner validation")
+
+    def test_failed_target_and_passing_reference_remain_distinct(self):
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", stage="codegen", failure="Original target failure")
+        self.reader.return_value = False
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["status"], "passed")
+        self.assertEqual(observed["native-windows-x64"]["status"], "passed")
+        self.assertEqual(self.form(cases)["status"], "failed")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_reference_failure_cannot_erase_target_failure(self):
+        target, reference = self.receipt("darwin"), self.receipt("windows-reference")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        reference["runs"]["native-windows-x64"]["cpuq_alias8"].update(status="timeout", failure="Original reference timeout")
+        cases, _ = self.project(target, reference)
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["reason"], "Original target failure")
+        self.assertEqual(observed["native-windows-x64"]["reason"], "Original reference timeout")
+        self.assertEqual(self.form(cases)["status"], "failed")
+
+    def test_not_attempted_o2_is_not_fabricated_from_baseline_or_reference(self):
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        target["runs"]["forge-o2"]["cpuq_alias8"].update(status="not-run", reason="Original prerequisite failure")
+        cases, _ = self.project(target, self.receipt("windows-reference"))
+        self.assertEqual(cases["cpu3a/cpuq_alias8"]["configurations"]["forge-o2"]["status"], "missing")
+
+    def test_missing_reference_is_incomplete_and_never_uses_historical_success(self):
+        cases, metadata = self.project(self.receipt("darwin"))
+        self.assertEqual(metadata["missing_independent_configurations"], ["native-windows-x64"])
+        self.assertTrue(metadata["incomplete"])
+        self.assertEqual(cases["cpu3a/cpuq_alias8"]["configurations"]["native-windows-x64"]["status"], "missing")
+        self.assertNotEqual(self.form(cases)["status"], "qualified")
+
+    def test_control_completions_remain_raw_outcomes_without_positive_qualification(self):
+        target = self.receipt("darwin", control="forge-baseline/cpuq_alias8/codegen")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Deliberately injected target failure")
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["execution_status"], "passed")
+        self.assertEqual(observed["forge-o2"]["status"], "missing")
+        self.assertEqual(observed["native-windows-x64"]["status"], "passed")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_changed_sources_cannot_hide_failure_or_reuse_fresh_success(self):
+        self.assess.return_value = {"status": "changed"}
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["status"], "stale")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_duplicate_configuration_cannot_select_a_convenient_attempt(self):
+        with self.assertRaisesRegex(ValueError, "duplicate an execution configuration"):
+            self.project(self.receipt("darwin"), self.receipt("darwin"))
+
+    def test_invalid_input_never_loads_unrelated_reference(self):
+        self.validator.side_effect = ValueError("Unvalidated guest provenance")
+        with self.assertRaisesRegex(ValueError, "Unvalidated guest provenance"):
+            self.project(self.receipt("windows-reference"))
+        self.reader.assert_not_called()
+
+    def test_inconsistent_owner_receipt_is_rejected_without_fallback(self):
+        self.reader.side_effect = ValueError("Unbound execution command")
+        with self.assertRaisesRegex(ValueError, "Unbound execution command"):
+            self.project(self.receipt("darwin"))
 
 
 if __name__ == "__main__":
