@@ -1,0 +1,142 @@
+{
+  "available_go": {
+    "path": "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+    "sha256": "8da5fd321795754b994c64e3eb8a5a14ff47bd285559a7e876f3c79abafc67f9",
+    "version": "go version go1.26.5 linux/amd64"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+        "-C",
+        "tools/compilation-units",
+        "test",
+        "."
+      ],
+      "cwd": "/workspace/scratch/ad14f098cc66/forge",
+      "environment_override": {
+        "GOTOOLCHAIN": "local"
+      },
+      "label": "test",
+      "returncode": 1,
+      "status": "blocked_before_driver_execution",
+      "stderr": {
+        "path": "test.stderr",
+        "sha256": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520"
+      },
+      "stdout": {
+        "path": "test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+        "-C",
+        "tools/compilation-units",
+        "vet",
+        "."
+      ],
+      "cwd": "/workspace/scratch/ad14f098cc66/forge",
+      "environment_override": {
+        "GOTOOLCHAIN": "local"
+      },
+      "label": "vet",
+      "returncode": 1,
+      "status": "blocked_before_driver_execution",
+      "stderr": {
+        "path": "vet.stderr",
+        "sha256": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520"
+      },
+      "stdout": {
+        "path": "vet.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+        "-C",
+        "tools/compilation-units",
+        "run",
+        ".",
+        "-root",
+        "../..",
+        "-out",
+        "build/tmp/compilation-units-go-local"
+      ],
+      "cwd": "/workspace/scratch/ad14f098cc66/forge",
+      "environment_override": {
+        "GOTOOLCHAIN": "local"
+      },
+      "label": "run",
+      "returncode": 1,
+      "status": "blocked_before_driver_execution",
+      "stderr": {
+        "path": "run.stderr",
+        "sha256": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520"
+      },
+      "stdout": {
+        "path": "run.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "configurations": [
+    {
+      "optimization": "O0",
+      "status": "not_run"
+    },
+    {
+      "optimization": "O2",
+      "status": "not_run"
+    }
+  ],
+  "formatting": {
+    "argv": [
+      "/workspace/scratch/64187f086668/review-tools/go/bin/gofmt",
+      "-d",
+      "/workspace/scratch/ad14f098cc66/forge/tools/compilation-units/capture.go",
+      "/workspace/scratch/ad14f098cc66/forge/tools/compilation-units/capture_test.go",
+      "/workspace/scratch/ad14f098cc66/forge/tools/compilation-units/main.go"
+    ],
+    "gofmt_sha256": "198a3d0a83314900388906b849ef9f6238cc8112fc8230fd4be466d90cc4e0e5",
+    "returncode": 0,
+    "scope": "formatting and syntax only; not pinned compilation, test or vet qualification",
+    "stderr": "",
+    "stdout": "",
+    "toolchain_version": "go version go1.26.5 linux/amd64"
+  },
+  "guest_semantics_qualified": false,
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "required_go": "go1.27.4",
+  "retained_files": {
+    "run.stderr": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520",
+    "run.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.stderr": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520",
+    "test.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vet.stderr": "276757e15f2c0283f250ca5a7495b37e9ff4a36158eb54fe98340c4056cc2520",
+    "vet.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "forge-build1-toolchain-preflight-v1",
+  "scope": "Go toolchain preflight only; canonical driver was not built or executed",
+  "source_inputs": {
+    "docs/research/compilation-units/incompatible-musttail.ll": "23cd51514ac1a607e7b7439656e329926ac62f458a270a5b855b164c052f6d0a",
+    "docs/research/compilation-units/support.ll": "596e790eb5d73746570107934f2c1436df55496faa433ae118fe69951f36c023",
+    "docs/research/compilation-units/unit-a.ll": "301d9450bdcc43b6c46f56608514671c4c86415ffc8e2e45aaee4b7b15297ddd",
+    "docs/research/compilation-units/unit-b.ll": "f4bd4f82286313401bfca01eae42f6fe414f0f4e99a16bf1f097d91d6922952e",
+    "tools/compilation-units/capture.go": "5853be281b38e1031d0741daaa02c0caf5016214956763222730f1b9f26f31eb",
+    "tools/compilation-units/capture_test.go": "c190161ff60feb09f25d992107c227c0c2a559565621973147bcb72f712ab52b",
+    "tools/compilation-units/main.go": "8925621c22b63e22680e2a8d9995135ba715ee126a74d1f55850ab203edd7998",
+    "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+    "tools/internal/research/harness.go": "fb6d802a1414bb4b330e73b4d9b815d914cc59150ac3d8562efabbd119f7c9dd",
+    "tools/internal/research/identity.go": "b61dd10dad359c4ce68d611faeb95ca32dbd769d7f2ac00e71331b20cf9fbb81",
+    "tools/internal/research/stats.go": "c7457d40152a1c57211ce9eeef7b0bc44ad57344ecb8bc61bd314e420bf6947c",
+    "tools/internal/research/stats_test.go": "56c6aa3473e15dc9c688b7417519493ae9b217a6ec9f642a3af40cd39bc4321b"
+  },
+  "status": "blocked",
+  "time_utc": "2026-12-08T14:48:53.122435+00:00"
+}

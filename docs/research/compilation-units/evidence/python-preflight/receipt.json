@@ -1,0 +1,107 @@
+{
+  "checks": [],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/ad14f098cc66/forge",
+      "expectation": "exit zero",
+      "label": "repository-revision",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "repository-revision.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "repository-revision.stdout",
+        "sha256": "fbe90be3c635359faff55ae8f7f86fbb32189bed2bfc9ef59c8fc3f2c1ebad89"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/ad14f098cc66/forge",
+      "expectation": "exit zero",
+      "label": "tool-python",
+      "passed": true,
+      "returncode": 0,
+      "stderr": {
+        "path": "tool-python.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "tool-python.stdout",
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+      }
+    }
+  ],
+  "configuration": {
+    "command_timeout_seconds": 20,
+    "llvm_version": "23.1.5",
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "sdk_selector": "macosx",
+    "target": "arm64-apple-macosx11.0.0"
+  },
+  "configurations": [
+    {
+      "optimization": "O0",
+      "reasons": [
+        "Native macOS ARM64 execution is required.",
+        "Unavailable or unselected tools: xcrun, xcodebuild, opt, llc"
+      ],
+      "status": "not_run"
+    },
+    {
+      "optimization": "O2",
+      "reasons": [
+        "Native macOS ARM64 execution is required.",
+        "Unavailable or unselected tools: xcrun, xcodebuild, opt, llc"
+      ],
+      "status": "not_run"
+    }
+  ],
+  "guest_semantics_qualified": false,
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "inputs": {
+    "incompatible-musttail.ll": "23cd51514ac1a607e7b7439656e329926ac62f458a270a5b855b164c052f6d0a",
+    "run.py": "4f6a62cafbceccce555398f1a6be0a40b5e709382185721ea55b4fada9f5c5f8",
+    "support.ll": "596e790eb5d73746570107934f2c1436df55496faa433ae118fe69951f36c023",
+    "unit-a.ll": "301d9450bdcc43b6c46f56608514671c4c86415ffc8e2e45aaee4b7b15297ddd",
+    "unit-b.ll": "f4bd4f82286313401bfca01eae42f6fe414f0f4e99a16bf1f097d91d6922952e"
+  },
+  "reasons": [
+    "Native macOS ARM64 execution is required.",
+    "Unavailable or unselected tools: xcrun, xcodebuild, opt, llc"
+  ],
+  "retained_files": {
+    "repository-revision.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repository-revision.stdout": "fbe90be3c635359faff55ae8f7f86fbb32189bed2bfc9ef59c8fc3f2c1ebad89",
+    "tool-python.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tool-python.stdout": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+  },
+  "schema": "forge-build1-native-mechanism-v1",
+  "scope": "handcrafted LLVM/native mechanisms only",
+  "status": "blocked",
+  "time_utc": "2026-12-08T14:39:54.757954+00:00",
+  "tools": {
+    "python": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version_stdout": "Python 3.12.16"
+    }
+  }
+}
