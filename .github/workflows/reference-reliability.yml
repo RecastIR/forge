@@ -1,0 +1,284 @@
+name: Reference-process reliability research
+
+# CI.4 reproduction arms (docs/research/reference-process-reliability.md). This
+# workflow measures; it is never a required check and never replaces a CI stage.
+# It uses only Windows and Ubuntu runners. Each job's timeout-minutes bounds the
+# whole workflow at 295 runner-minutes, the budget recorded in the research ledger.
+on:
+  push:
+    branches: [research/ci-4-reference-process-reliability]
+    paths:
+      - .github/workflows/reference-reliability.yml
+      - tests/differential/reference/reliability.py
+      - tests/differential/reference/lifecycle.py
+      - tests/differential/reference/lifecycle_windows.py
+      - tests/differential/reference/crt_streams.py
+      - tools/verify-windows-references.sh
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: CI run whose producer artifacts are measured; empty selects the newest with unexpired inputs
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  # Every attempt is evidence: never cancel one in favour of another.
+  group: reference-reliability-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # The launch code before CI.4 (main at the BUILD.0 merge).
+  BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+  ISOLATED_SECONDS: '600'
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run_id: ${{ steps.select.outputs.run_id }}
+    steps:
+      - name: Select a CI run with unexpired producer artifacts
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.source_run }}
+        run: |
+          available() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" \
+              --jq '[.artifacts[] | select(.expired | not) | .name]'
+          }
+          complete() {
+            available "$1" | jq -e 'index("executable-reference-inputs") and index("windows-x64-inputs") and index("amsg-observer")' >/dev/null
+          }
+          if [ -n "$REQUESTED" ]; then
+            complete "$REQUESTED"
+            run=$REQUESTED
+          else
+            run=
+            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$GITHUB_REF_NAME&per_page=30" --jq '.workflow_runs[].id') \
+                             $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&per_page=30" --jq '.workflow_runs[].id'); do
+              if complete "$candidate"; then run=$candidate; break; fi
+            done
+            test -n "$run"
+          fi
+          echo "run_id=$run" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '{id, run_attempt, head_sha, head_branch, event, created_at}'
+
+  windows-isolated:
+    needs: source
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        harness: [baseline, instrumented]
+        vm: [1, 2, 3]
+        load: [0]
+        include:
+          - harness: instrumented
+            vm: load
+            load: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE_REVISION }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: executable-reference-inputs
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: executables
+      - name: Verify the measured executables and record the host
+        shell: bash
+        run: |
+          mkdir -p evidence
+          list=tests/differential/reference/executable-inputs.txt
+          (cd executables && find . -mindepth 1 -maxdepth 1 ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | diff -u "../$list" - && sha256sum --strict --check --quiet SHA256SUMS)
+          echo "executables_sha256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)" > evidence/inputs.txt
+          echo "source_run=${{ needs.source.outputs.run_id }}" >> evidence/inputs.txt
+      - name: Record Windows host state
+        shell: pwsh
+        run: |
+          $defender = Get-MpComputerStatus | Select-Object AMServiceEnabled, RealTimeProtectionEnabled, AntivirusSignatureVersion, AMProductVersion
+          [ordered]@{
+            image = $env:ImageVersion
+            os = (Get-CimInstance Win32_OperatingSystem | Select-Object Version, BuildNumber, LastBootUpTime)
+            processors = [Environment]::ProcessorCount
+            defender = $defender
+          } | ConvertTo-Json -Depth 4 | Set-Content evidence/host.json
+      - name: Repeat the focused launches
+        shell: bash
+        env:
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
+          FORGE_LIFECYCLE_DUMPS: ${{ github.workspace }}/evidence/dumps
+          FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: '30'
+        run: |
+          harness=tests/differential/reference
+          if [ "${{ matrix.harness }}" = baseline ]; then harness=baseline/tests/differential/reference; fi
+          python -B tests/differential/reference/reliability.py run --arm windows-isolated --harness "$harness" \
+            --executables executables --output evidence/isolated --seconds "$ISOLATED_SECONDS" \
+            --load ${{ matrix.load }} --label "${{ matrix.harness }}-vm${{ matrix.vm }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-windows-isolated-${{ matrix.harness }}-${{ matrix.vm }}-a${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 30
+
+  windows-suite:
+    # The baseline suite rate is the historical CI record; this arm measures the instrumented suite.
+    needs: source
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        vm: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: executable-reference-inputs
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: executables
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64-inputs
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@v4
+        with:
+          name: amsg-observer
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: amsg-observer
+      - name: Repeat the Windows reference suite on one VM
+        shell: bash
+        env:
+          FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: '30'
+        run: |
+          (cd executables && sha256sum --strict --check --quiet SHA256SUMS)
+          PE_MANIFEST_SHA256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)
+          AMSG_OBSERVER_SHA256=$(sha256sum amsg-observer/capture.exe | cut -d' ' -f1)
+          export PE_MANIFEST_SHA256 AMSG_OBSERVER_SHA256
+          mkdir -p evidence
+          printf 'source_run=%s\nexecutables_sha256=%s\namsg_observer_sha256=%s\n' \
+            "${{ needs.source.outputs.run_id }}" "$PE_MANIFEST_SHA256" "$AMSG_OBSERVER_SHA256" > evidence/inputs.txt
+          failures=0
+          for repetition in 1 2 3; do
+            directory=evidence/suite-$repetition
+            mkdir -p "$directory"
+            started=$(date +%s)
+            if FORGE_LIFECYCLE_EVIDENCE="$PWD/$directory/lifecycle" GITHUB_OUTPUT="$directory/stages.txt" \
+                ./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe "$directory" \
+                > "$directory/log.txt" 2>&1; then outcome=success; else outcome=failure; failures=$((failures + 1)); fi
+            echo "repetition=$repetition outcome=$outcome seconds=$(( $(date +%s) - started ))" | tee -a evidence/suite.txt
+          done
+          test "$failures" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-windows-suite-${{ matrix.vm }}-a${{ github.run_attempt }}
+          path: |
+            evidence
+            !evidence/**/stream-observations/*-36.std*
+            !evidence/**/stream-observations/*-37.std*
+          if-no-files-found: error
+          retention-days: 30
+
+  wine-isolated:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        harness: [baseline, instrumented]
+        container: [reused, fresh]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE_REVISION }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: executable-reference-inputs
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: executables
+      - name: Verify the measured executables and record the host
+        run: |
+          mkdir -p evidence
+          (cd executables && sha256sum --strict --check --quiet SHA256SUMS)
+          {
+            echo "source_run=${{ needs.source.outputs.run_id }}"
+            echo "executables_sha256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)"
+            echo "kernel=$(uname -r)"
+            echo "mmap_rnd_bits=$(cat /proc/sys/vm/mmap_rnd_bits)"
+            echo "image=$ImageVersion"
+            echo "processors=$(nproc)"
+          } > evidence/host.txt
+      - run: make provision-fixtures
+      - name: Repeat the focused Wine launches
+        env:
+          HARNESS: ${{ matrix.harness }}
+          CONTAINER: ${{ matrix.container }}
+        run: |
+          image=$(python3 -B tests/differential/fixture_images.py --id reference)
+          echo "reference_image=$image" >> evidence/host.txt
+          harness=$PWD/tests/differential/reference
+          if [ "$HARNESS" = baseline ]; then harness=$PWD/baseline/tests/differential/reference; fi
+          chmod 1777 evidence
+          wine_run() {
+            docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
+              --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 \
+              -e FORGE_LIFECYCLE_EVIDENCE=/evidence/lifecycle -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \
+              -v "$PWD/executables:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
+              -v "$harness:/harness:ro" -v "$PWD/evidence:/evidence" --entrypoint /bin/sh "$image" -ec '
+                /usr/lib/wine/wineserver64 -p
+                "$FORGE_WINE" cmd /c ver >/dev/null
+                python3 -B /suite/reliability.py run --arm wine-isolated --harness /harness --executables /input "$@"' sh "$@"
+          }
+          if [ "$CONTAINER" = reused ]; then
+            wine_run --output "/evidence/isolated" --seconds "$ISOLATED_SECONDS" --label "$HARNESS-reused"
+          else
+            deadline=$(( $(date +%s) + ISOLATED_SECONDS ))
+            round=0
+            while [ "$(date +%s)" -lt "$deadline" ]; do
+              round=$((round + 1))
+              install -d -m 1777 "evidence/rounds/$round"
+              # combine counts a nonzero container status as a failure even without launch records.
+              status=0
+              wine_run --output "/evidence/rounds/$round" --rounds 1 --label "$HARNESS-fresh" \
+                > "evidence/rounds/$round/container.log" 2>&1 || status=$?
+              echo "$status" > "evidence/rounds/$round/container-status"
+            done
+            python3 -B tests/differential/reference/reliability.py combine evidence/rounds --output evidence/isolated \
+              --arm wine-isolated --label "$HARNESS-fresh"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-wine-isolated-${{ matrix.harness }}-${{ matrix.container }}-a${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 30

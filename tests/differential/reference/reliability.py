@@ -1,0 +1,192 @@
+"""Repeat focused reference launches and record each launch's outcome and latency.
+
+The reproduction workflow (.github/workflows/reference-reliability.yml) runs this
+driver against either the instrumented harness in this checkout or the baseline
+harness of an earlier revision: `--harness` names the directory whose
+crt_streams.launch() is measured. Every launch is recorded, so near misses (slow
+but successful launches) are visible alongside failures. This is a measurement,
+not a qualification: it never replaces or retries a required CI stage, and it
+exits nonzero when any launch failed or produced an unexpected observation.
+
+The record format is described in docs/research/reference-process-reliability.md.
+"""
+import argparse
+import collections
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import platform
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+
+SCHEMA = "forge.reference-reliability-run.v1"
+NEAR_MISS_SECONDS = (1.0, 5.0)
+
+# (label, executable, arguments, redirection). Case numbers are crt-stream-reference
+# cases; the Windows set covers the executables of incidents I1-I3, I5-I7 and the
+# Wine set the cases of I4 and its earlier occurrences (04, 19).
+ARMS = {
+    "windows-isolated": [
+        ("stream-11-file", "crt-stream-reference.exe", ["11"], "file"),
+        ("stream-11-pipe", "crt-stream-reference.exe", ["11"], "pipe"),
+        ("stream-47-file", "crt-stream-reference.exe", ["47"], "file"),
+        ("stream-47-pipe", "crt-stream-reference.exe", ["47"], "pipe"),
+        ("matherr-direct", "crt-matherr-direct.exe", [], "pipe"),
+        ("dynamic-tls", "executable-dynamic-tls.exe", [], "pipe"),
+        ("amsg-unused", "crt-amsg-exit-unused.exe", [], "pipe"),
+        ("amsg-marker-control", "crt-amsg-marker-control.exe", [], "pipe"),
+    ],
+    "wine-isolated": [
+        (f"stream-{case}-{redirection}", "crt-stream-reference.exe", [case], redirection)
+        for case in ("24", "04", "19") for redirection in ("pipe", "file")
+    ],
+}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def launch_once(launch, pe, args, redirection, wine):
+    if redirection == "pipe":
+        run = launch(pe, args, wine, capture_output=True)
+        return run.returncode, run.stdout, run.stderr
+    with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+        run = launch(pe, args, wine, stdout=output, stderr=errors)
+        output.seek(0)
+        errors.seek(0)
+        return run.returncode, output.read(), errors.read()
+
+
+def measure(launch, executables, entry, wine):
+    label, name, args, redirection = entry
+    started = time.monotonic()
+    record = {"label": label}
+    try:
+        status, stdout, stderr = launch_once(launch, (executables / name).resolve(), args, redirection, wine)
+        record.update(outcome="completed", status=status & 0xffffffff,
+                      observation=digest(json.dumps([status & 0xffffffff, digest(stdout), digest(stderr)]).encode()))
+    except subprocess.TimeoutExpired as error:
+        record.update(outcome="timeout", phase=getattr(error, "lifecycle", {}).get("phase"))
+    except Exception as error:  # Recorded by type; the run still fails.
+        record.update(outcome="error", error=f"{type(error).__name__}: {error}"[:2000])
+    record["seconds"] = round(time.monotonic() - started, 6)
+    return record
+
+
+def quantile(values, fraction):
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(fraction * len(ordered)))] if ordered else None
+
+
+def summarize(records):
+    by_label = collections.defaultdict(list)
+    for record in records:
+        by_label[record["label"]].append(record)
+    labels = {}
+    for label, rows in sorted(by_label.items()):
+        seconds = [row["seconds"] for row in rows]
+        observations = collections.Counter(row.get("observation") for row in rows if row["outcome"] == "completed")
+        labels[label] = {
+            "launches": len(rows),
+            "outcomes": dict(collections.Counter(row["outcome"] for row in rows)),
+            "distinct_observations": len(observations),
+            "seconds": {"median": statistics.median(seconds), "p99": quantile(seconds, 0.99), "max": max(seconds)},
+            "near_misses": {str(limit): sum(value > limit for value in seconds) for limit in NEAR_MISS_SECONDS},
+        }
+    failures = sum(row["outcome"] != "completed" for row in records)
+    unstable = [label for label, summary in labels.items() if summary["distinct_observations"] > 1]
+    return {"launches": len(records), "failures": failures, "unstable_labels": unstable, "labels": labels}
+
+
+def start_load(processes):
+    """Busy-loop processes that contend for the runner's CPUs during the arm."""
+    return [subprocess.Popen([sys.executable, "-c", "while True: pass"]) for _ in range(processes)]
+
+
+def run(options):
+    sys.path.insert(0, str(options.harness.resolve()))
+    launch = importlib.import_module("crt_streams").launch
+    wine = os.environ.get("FORGE_WINE")
+    options.output.mkdir(parents=True, exist_ok=True)
+    records = []
+    load = start_load(options.load)
+    deadline = time.monotonic() + (options.seconds or 0)
+    rounds = 0
+
+    def another_round():
+        if options.rounds is not None:
+            return rounds < options.rounds
+        return time.monotonic() < deadline
+
+    try:
+        with (options.output / "launches.jsonl").open("w", encoding="utf-8") as log:
+            while another_round():
+                rounds += 1
+                for entry in ARMS[options.arm]:
+                    record = measure(launch, options.executables, entry, wine)
+                    records.append(record)
+                    log.write(json.dumps(record, sort_keys=True) + "\n")
+                    if record["outcome"] != "completed" or record["seconds"] > NEAR_MISS_SECONDS[0]:
+                        print(json.dumps(record, sort_keys=True), flush=True)
+    finally:
+        for process in load:
+            process.kill()
+            process.wait()
+    return publish(options, records, {"harness": str(options.harness), "load_processes": options.load,
+                                      "budget_seconds": options.seconds, "rounds": rounds})
+
+
+def combine(options):
+    """Summarize rounds that each ran in their own container (the fresh-container arm)."""
+    rounds = sorted(path for path in options.rounds_root.iterdir() if path.is_dir())
+    records, container_failures = [], []
+    for directory in rounds:
+        status = directory / "container-status"
+        if not status.is_file() or status.read_text().strip() != "0":
+            container_failures.append(directory.name)
+        log = directory / "launches.jsonl"
+        if log.is_file():
+            records.extend(json.loads(line) for line in log.read_text(encoding="utf-8").splitlines())
+    return publish(options, records, {"rounds": len(rounds), "container_failures": container_failures})
+
+
+def publish(options, records, detail):
+    options.output.mkdir(parents=True, exist_ok=True)
+    summary = {"schema": SCHEMA, "arm": options.arm, "variant": options.label, **detail,
+               "host": {"system": platform.system(), "release": platform.release(), "version": platform.version(),
+                        "machine": platform.machine(), "image": os.environ.get("ImageVersion")},
+               "run": {key: os.environ.get(key) for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")},
+               **summarize(records)}
+    (options.output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({key: summary[key] for key in ("arm", "variant", "launches", "failures", "unstable_labels")}))
+    failed = summary["failures"] or summary["unstable_labels"] or detail.get("container_failures") or not records
+    return 1 if failed else 0
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    measure_parser = commands.add_parser("run", help="repeat one arm's launches")
+    measure_parser.add_argument("--harness", type=Path, required=True, help="directory providing crt_streams.launch")
+    measure_parser.add_argument("--executables", type=Path, required=True)
+    budget = measure_parser.add_mutually_exclusive_group(required=True)
+    budget.add_argument("--seconds", type=float, help="wall-clock budget; whole rounds start until it expires")
+    budget.add_argument("--rounds", type=int, help="number of passes over the arm's launches")
+    measure_parser.add_argument("--load", type=int, default=0, help="number of busy-loop background processes")
+    combine_parser = commands.add_parser("combine", help="summarize per-container rounds")
+    combine_parser.add_argument("rounds_root", type=Path)
+    for command in (measure_parser, combine_parser):
+        command.add_argument("--arm", choices=ARMS, required=True)
+        command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--label", default="", help="free-form arm variant recorded in the summary")
+    options = parser.parse_args(arguments)
+    return run(options) if options.command == "run" else combine(options)
+
+if __name__ == "__main__":
+    sys.exit(main())
