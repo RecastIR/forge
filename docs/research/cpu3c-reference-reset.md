@@ -238,4 +238,3 @@ files and `git diff --check`. Production C++, runtime state and native resource
 owners are unchanged. Final hosted validation and native qualification outcomes
 belong to the main implementation report and PR, including any still-unavailable
 required evidence.
-

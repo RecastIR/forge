@@ -261,6 +261,125 @@ macOS baseline/O2 comparisons remain separate and pending; these ten receipts
 establish reference outcomes only, not successful target qualification or the
 combined hosted acceptance gate.
 
+### Hosted Release target and matching references
+
+[Run 415, attempt 1](https://github.com/RecastIR/forge/actions/runs/48109164427)
+captured the Release target results at merge source
+`969e0cd0d7c79149a04904da04ae337d6fc43312`. The existing coverage owners
+`build_metadata`, `verified_export`, `reference` and `inspect_result` reopened
+the actual fixture executables, independent Wine receipts, canonical and O2 IR,
+and target streams for the five new cases and the two original named cases.
+All seven Release cases passed this review, with baseline and O2 outcomes kept
+separate. Every variant completed with exit code zero, empty stderr and stdout
+exactly equal to both its manifest and its independently captured Wine stream.
+
+| Case suffix | Release baseline outputs | Release O2 outputs | Wine outputs in each of Debug and Release |
+| --- | ---: | ---: | ---: |
+| `observe_add_byte` | 32 | 32 | 32 |
+| `observe_mov_ah` | 32 | 32 | 32 |
+| `observe_mov_ax` | 32 | 32 | 32 |
+| `observe_mov_eax` | 32 | 32 | 32 |
+| `observe_shr_dword` | 40 | 40 | 40 |
+| Original `flag_add` | 21 | 21 | 21 |
+| Original `shift_dword` | 12 | 12 | 12 |
+| **Selected total** | **201** | **201** | **201** |
+
+The selected Release results contain **14 completed native variants and 402
+scalar target observations**; the five new cases account for 336 observations.
+The separate Debug/Release Wine review validates **14 reference receipts and
+402 reference observations**, including ten receipts and 336 observations for
+the new cases. No mismatch or execution failure was found in this selected
+evidence. The complete Release suite records 69 executed cases, all passed,
+with 16 reference-only and two blocked entries; detailed source/observation
+review here covers the selected seven.
+
+The executable digests match the unchanged checksum files and reference
+receipts. Manifest identities, reference stream sizes/hashes and the exact
+reference identity in every target receipt agree. The suite's run ID and
+Forge/contract-helper digests match the retained Dev producer. Every selected
+canonical/O2 IR digest validates, and the two IR artifacts differ for every
+case. The seven active reviewed observation contracts match both the current
+case owners and their committed source bytes at the captured merge revision.
+
+All seven complete function bodies are byte-identical between Debug and
+Release. The five new bodies match the retained native-x64 control bodies,
+with the extents listed above. The original `flag_add` and `shift_dword` bodies
+are 10 and 52 bytes respectively and match their run-405 bodies. No selected
+body contains a DIR64 relocation. These byte checks do not replace the separate
+container, driver, entry and reference identities checked by the owners.
+
+The fresh Wine publication records the same Wine version and runner version
+listed above, with reference image
+`sha256:4990de9408a5a720ba3d3bf2ef52b6e9d9354210b9c675c13abbd8a50480e64c`
+and toolchain image
+`sha256:46f784ffad95bb4cd98f34f3bde0863b00458c401d6a37a25914948be94b206f`.
+The native producer records Darwin ARM64, macOS 26.7.2, Xcode 26.6, Apple Clang
+21.0.0, SDK 26.5, LLVM 23.1.5 and Python 3.12.10.
+
+The actual [ordinary fixture build rules](../../tests/CMakeLists.txt) verify
+canonical IR for baseline and apply `opt -passes=default<O2>` before verifying
+the O2 artifact. Both invoke `llc -filetype=obj` **without an explicit `-O`
+setting**. Baseline therefore identifies the IR configuration; it does not
+claim unoptimized machine code. The separate integration reference helper's
+explicit `llc -O=2` setting is not attributed to these ordinary fixture builds.
+
+The retained compilation logs measure the following native-build elapsed times.
+Each includes verification, O2 optimization where applicable, code generation
+and linking; the phases are not individually timed in these logs.
+
+| New Release case | Baseline build | O2 build |
+| --- | ---: | ---: |
+| `observe_add_byte` | 0.201 s | 0.347 s |
+| `observe_mov_ah` | 0.169 s | 0.318 s |
+| `observe_mov_ax` | 0.242 s | 0.338 s |
+| `observe_mov_eax` | 0.271 s | 0.276 s |
+| `observe_shr_dword` | 0.286 s | 0.230 s |
+| **Sum of individual elapsed measurements** | **1.169 s** | **1.509 s** |
+
+The sums are not suite wall time. Four workers share CMake configurations,
+whose initial configuration costs are 7.297–7.399 seconds per worker across
+the full suite. The retained `stages.tsv` records 55 seconds for the complete
+Release stage. Separate per-case translation, native execution, comparison and
+Wine execution times are not retained for these five cases and are not inferred
+from the build measurements. These observations establish no whole-ISA rate.
+
+#### Retained artifacts and selection provenance
+
+The [original Release artifact](https://github.com/RecastIR/forge/actions/runs/48109164427/artifacts/16192171265)
+is retained byte for byte as
+[`cpu3c-run415-ordinary-release-a1.zip`](guest-instruction-qualification/evidence/cpu3c-run415-ordinary-release-a1.zip):
+1,815,199 bytes, 1,197 members, SHA256
+`e568d10eac5b84cb513134d7cafae71613375b9ed667cf2f39be5ff60c0b8363`.
+
+The [original Windows input artifact](https://github.com/RecastIR/forge/actions/runs/48109164427/artifacts/16188773540)
+was downloaded and verified at 17,190,495 bytes with SHA256
+`9f939022ad89ea327ddabf2aabb507558eece1acf42bc35966acf0f18aab3438`.
+The retained
+[`cpu3c-run415-selected-references-a1.zip`](guest-instruction-qualification/evidence/cpu3c-run415-selected-references-a1.zip)
+is explicitly a **derived selection**, not that original hosted ZIP. It has
+60 members, 1,480,011 archive bytes, 3,626,176 uncompressed member bytes and SHA256
+`81571b70ede9127f7a335a6e4024eb789240151cc0db962092cef10aafd710c7`.
+The archive comment also identifies the original run, artifact and ZIP digest.
+
+The selection contains the seven named complete executables in each of Debug
+and Release under `fixtures/windows-x64/{debug,release}/`; the corresponding
+`result.json`, `stdout.bin` and `stderr.bin` under
+`differential/reference/windows-x64/wine/{debug,release}/arithmetic/<case>/`;
+and both complete `build.json` and both complete `SHA256SUMS` files. Every member
+path and byte was compared with the verified original ZIP; archive CRC checks
+also passed. The checksum files are preserved whole because their exact bytes
+are bound by `build.json`. Original receipts and streams are not rewritten.
+
+The existing per-case owners can reopen these selected inputs without another
+evidence format. The subset does not supply omitted fixtures for a full-suite
+replay; the full Release result archive and subsequent combined gate remain
+separate evidence. At finalization, **Debug target results and current combined
+named-claim acceptance remain pending**. At the user's direction, the PR proceeds
+to maintainer review without waiting for outstanding hosted validation. Queued
+or running jobs, and future results not yet reviewed, are not counted as passes.
+Passing Release and Wine observations do not discharge those requirements or
+promote the enclosing instruction forms.
+
 ## Memory and resource safety
 
 Production owners and the register-state ABI are unchanged. The observation

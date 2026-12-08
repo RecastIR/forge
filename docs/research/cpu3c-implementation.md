@@ -8,8 +8,17 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**Hosted acceptance is not met: both retained runs failed; final-head validation
-is pending.** PR #68's merge does not discharge its
+**Implementation and bounded experiments are complete; hosted acceptance is
+not met.** Run 415 completes nominal independent execution and the deliberate
+failure experiment. Dev passes all 59 CTests and the Release ordinary suite,
+but queued macOS cancellations leave Debug/Sanitize and preset acceptance
+outstanding. The same-head retry was still queued when the maintainer directed
+publication without waiting for the known CI issue on December 8, 2026.
+The final evidence/documentation commit does not change the tested
+implementation. Its hosted results are not assumed: the PR records the
+latest final-head run separately, and this report retains the exact captured
+source identities below. No queued, cancelled or unexecuted check is a pass.
+PR #68's merge does not discharge its
 outstanding successful hosted named-claim acceptance. The two original names
 remain mandatory, with five new bounded observation names added. A failed
 Windows reference producer or any missing required configuration still fails
@@ -172,7 +181,7 @@ passing Windows reference.
 | Original CPU.3a.1 historical evidence validator | 27 passed, zero skipped |
 | Historical evidence revision / multi-image retained evidence controls | 21 / 12 passed |
 | Hosted native macOS ARM64 baseline/O2 function comparisons | Passed in Dev and Sanitize in run 410; unavailable on the local Linux x64 host |
-| Required native suites and hosted named acceptance | Run 410: 58/59 CTests passed in each producer; BUILD timeout prevents suite and named-claim acceptance; final-head validation pending |
+| Required native suites and hosted named acceptance | Run 415: Dev 59/59, zero skips, and Release ordinary/negative suites passed; Sanitize/Debug and presets cancelled while queued; combined named acceptance remains outstanding |
 
 Local `make format-check` stopped because CMake is absent. `make lint`,
 `make test CONFIG=Debug` and `make sanitize` stopped at their explicit
@@ -402,6 +411,97 @@ their original bytes under `guest-instruction-qualification/evidence/`.
 | `cpu3c-windows-reference-a1` | 16188546808 | 3,492 | `6512d1d216f31626041da2449d0e5a575f6d047189aff5f647f11c10372bc185` |
 | `regression-coverage` | 16187828341 | 258,444 | `b95589d442dc9f5670f9417802d9d387f038dbadd838a441362d82341a1e27dd` |
 
+### Run 415: completed independent capture and original failed-target experiment
+
+[Run 415, attempt 1](https://github.com/RecastIR/forge/actions/runs/48109164427)
+tests PR head `9a77c1da94ca5a9f9171ae19a5656d05d6d34a49` at actual merge
+`969e0cd0d7c79149a04904da04ae337d6fc43312`. The
+[Dev producer](https://github.com/RecastIR/forge/actions/runs/48109164427/job/147631326293)
+passed all **59 CTests with zero skips**, then passed the ordinary Release
+and negative suites. Its `differential` passed in 17.3753 seconds, `native`
+in 15.9176 seconds and `codegen` in 9.74896 seconds. All original 35 cases and
+272 inputs per case remain present. Reset/lifetime, architectural and the
+50 independent-reference controls also passed.
+
+The unchanged BUILD summary completed all 157 tests in 26.609 seconds
+(26.7793 seconds as measured by CTest). The one-shot 25-second diagnostic fired
+after 118 tests had completed, while historical BUILD evidence validation was
+resolving an assembly-input path through `Path.resolve`. Another 39 tests
+completed afterward. This records near-limit evidence processing in a passing
+run, not an identified cause of the earlier empty-output timeouts. The
+diagnostics did not change assertions, subprocess behavior or the 30-second
+limit. Earlier failures remain retained.
+
+The ordinary independent capture now completes all four required
+configurations. Every complete configuration contains seven cases totaling
+464 input observations. The full owner rehashed all 50 ordinary target
+artifacts and all 48 control artifacts, validated the prepared EXE/DLL context
+and source bindings, and independently checked the original command and stream
+relationships.
+
+| Configuration | Nominal outcome | Deliberate-control outcome |
+| --- | --- | --- |
+| Baseline native | Seven completed cases, 464 observations | Six completed cases, 400 observations; `cpuq_alias8` failed at codegen |
+| O2 native | Seven completed cases, 464 observations | Seven completed cases, 464 observations |
+| Unicorn | Seven completed cases, 464 observations | Seven completed cases, 464 observations |
+| Native Windows x64 | Seven completed cases, 464 observations | The same independently captured Windows observations remain available |
+
+The original failure is the explicitly marked
+`forge-baseline/cpuq_alias8/codegen` injection. Its recorded Python subprocess
+exits **97**, and no baseline alias8 link or execution command is fabricated.
+The same case independently completes O2 and reference execution. The strict
+control validator passes; `--require-complete` correctly rejects the control.
+This is a testing control, not a discovered production miscompilation.
+
+The existing evaluator returns **0** for nominal Darwin plus Windows evidence,
+with no validation failures, no missing required configuration and
+`incomplete=false`. The seven original instruction forms remain **partial**
+because their other architectural obligations are unchanged. Control plus
+Windows returns **2**: the AH form is **failed** because its baseline codegen
+failed, while successful control executions retain their actual execution
+status without adding positive semantic qualification. Source applicability
+is unchanged at the captured merge. No historical receipt is used as a
+substitute for current execution.
+
+The five new Release architectural cases independently pass baseline and O2
+comparison: 168 outputs per configuration, **336 target outputs**. Including
+the original `flag_add` and `shift_dword` observations gives 402 target
+outputs across 14 variants. The existing per-case owners also validate all
+14 selected Debug/Release Wine receipts and their 402 reference outputs,
+exact PE identities, complete function bodies, manifests, streams and current
+observation contracts. This is Release target evidence; Debug target execution
+remains missing in attempt 1.
+
+Both the preset and Sanitize jobs were **cancelled while queued**, without
+executing their checks. All Windows/Wine jobs completed successfully, including
+the existing executable-reference job. The regression gate remains failed for
+the missing macOS producers and Debug ordinary evidence. CPU.3b.1's successful
+combined hosted acceptance is still outstanding. The failed/cancelled jobs were
+requested again on the same head through the existing workflow retry mechanism;
+no runner allocation policy, job definition or required gate was changed.
+
+These original artifacts and readable receipt bytes are retained under the
+existing evidence directory. The reference subset is explicitly derived from
+the verified original fixture archive and supports the selected seven-case
+review, not a complete fixture-suite replay; its selection and exact member
+preservation are documented in the [architectural report](cpu3c-architectural-observations.md).
+
+| Artifact | ID | ZIP bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `native-timings-dev-a1` | 16191675893 | 27,951 | `1f405b4746f0ca732f355f15bdab9e764a3546fc21938af0f7e0624f460c4bcc` |
+| `cpu3c-reference-inputs-a1` | 16190789426 | 12,602 | `ae6d352ef12444bfd13b8e5f5e44103cbcc8224f3c8c2bb41ae84aee359839e4` |
+| `cpu3c-target-outcomes-a1` | 16190692485 | 210,910 | `1ad71d239a013f320b0ea8dc00cbba0ab0c80dd9dc4c4b3bc94ddc0cf5d0c212` |
+| `cpu3c-windows-reference-a1` | 16191087397 | 3,503 | `f81874d2778c5f1c7ae03ae96a8a749de4914d70d75709b85c097160eee0d595` |
+| `macos-arm64-differential-release-a1` | 16192171265 | 1,815,199 | `e568d10eac5b84cb513134d7cafae71613375b9ed667cf2f39be5ff60c0b8363` |
+| `regression-coverage` (attempt 1) | 16189819808 | 262,495 | `15927f3d6ae478ae7e477f2bb5da4f15d2b28c89b3abb512369bf5c6b3d9051b` |
+| Selected reference extraction from `windows-x64-inputs` | source 16188773540 | 1,480,011 | `81571b70ede9127f7a335a6e4024eb789240151cc0db962092cef10aafd710c7` |
+
+The complete original fixture ZIP was 17,190,495 bytes, SHA-256
+`9f939022ad89ea327ddabf2aabb507558eece1acf42bc35966acf0f18aab3438`.
+The derived extraction preserves 60 original members totaling 3,626,176
+uncompressed bytes, including complete selected PE containers, original
+reference streams/receipts, and both unchanged build metadata/checksum files.
+
 ## Measured costs and limits
 
 | Operation | Observed local cost |
@@ -453,6 +553,60 @@ reference and outcome files (136,010 uncompressed bytes). Including the
 diagnostic, timing, preset and regression archives, the nine retained run 410
 ZIPs occupy 445,247 bytes. Six readable record copies add 125,442 bytes.
 
+The completed run 415 pilot supplies the previously unavailable target-stage
+measurements. The following ordinary-capture times are sums of actual command
+durations for seven cases; they are not isolated instruction latency:
+
+| Operation | Recorded duration |
+| --- | ---: |
+| Validated input preparation, total | 4.955470 s |
+| Shared target harness compilation | 2.154650 s |
+| Guest translation | 0.372409 s |
+| Baseline IR verification | 0.281555 s |
+| Baseline code generation | 0.382029 s |
+| Baseline native linking | 1.017811 s |
+| Baseline execution, 464 inputs | 0.066423 s |
+| O2 IR optimization and verification | 0.285362 s |
+| O2 code generation | 0.270276 s |
+| O2 native linking | 0.834408 s |
+| O2 execution, 464 inputs | 0.154435 s |
+| Unicorn initialization, execution and capture, 464 inputs | 0.262143 s |
+| Ordinary target capture, total | 13.029441 s |
+| Deliberate-control target capture, total | 5.955757 s |
+| Windows reference batches, 464 inputs | 0.688000 s |
+| Windows capture, total | 3.391000 s |
+
+Both pilot target configurations explicitly use `llc -O=2` and the shared
+`-O2` harness. Baseline IR runs `opt -passes=verify`; O2 runs
+`opt -passes=verify,default<O2>,verify`. The ordinary five-case fixture builds
+use their separate existing rules: `opt -passes=default<O2>` for optimized IR
+and `llc -filetype=obj` with no explicit optimization-level argument for either
+variant. No unoptimized-machine-code claim is made for either baseline.
+
+Host compiler/SDK identification accounts for 2.715398 seconds in the ordinary
+pilot capture. A further 4.232542 seconds covers unsplit source/input validation,
+hashing, comparisons and orchestration. Comparison time is not independently
+instrumented there. Windows batch timings include child-process startup. The
+ordinary and control captures share a host with different warm-up conditions;
+their timing difference is not a controlled performance comparison. Preparation,
+ordinary target and Windows sum to 21.375910 seconds; adding the deliberate
+control gives 27.331667 seconds of accumulated capture work, excluding reset
+measurements and CI provisioning/build time.
+
+The five new Release fixture builds separately record 1.169 seconds summed
+across baseline build measurements and 1.509 seconds across O2 builds. The full
+ordinary Release stage took 55 seconds with four workers. These artifacts do
+not separately time each selected case's translation, execution or comparison;
+the [architectural report](cpu3c-architectural-observations.md) records those
+limits and per-case build values.
+
+Run 415's selected reset helper took 0.049788 seconds per 96 inputs, including
+its validation and copied observations. Comparison took 0.000019875 seconds.
+Its three original independent-capture ZIPs total 227,015 bytes and preserve
+1,557,617 uncompressed bytes, including all target executable/IR payloads and
+the original failed-target control. Ordinary-suite and selected-reference
+storage costs are separately listed above.
+
 The current local reset capture uses published producer
 `0e090d51f4f337fb4c48fb757d76d7e89a2225ac`. These are separate bounded samples;
 the before/after timing difference is not a controlled causal speedup estimate.
@@ -478,7 +632,7 @@ python3 -B tests/differential/test_qualification_evidence.py
 python3 -B tests/differential/test_coverage.py
 python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main
 python3 -B docs/research/guest-instruction-qualification/validate_evidence.py
-git diff --check
+git diff --check origin/main
 ```
 
 Independent capture commands, exact outcome classes and retained failed-target

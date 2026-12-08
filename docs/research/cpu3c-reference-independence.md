@@ -232,7 +232,7 @@ failed native producer.
 
 The requested control's code-generation injection was not reached.
 `--require-control` therefore rejects it, and the required original injected
-target-stage-failure experiment remains pending. Neither receipt contains a
+target-stage-failure experiment remained pending at that attempt. Neither receipt contains a
 native command or target artifact. The existing qualification evaluator exits
 2 for ordinary plus Windows and control plus Windows, with no validation
 failures and explicit incomplete accounting. At the captured source, ordinary
@@ -247,6 +247,54 @@ directory. The [implementation report](cpu3c-implementation.md) lists original
 artifact IDs, digests, measured costs and all hosted outcomes. Fresh evaluation
 against subsequently changed sources requires reassessment; the retained
 run's source validity is not rewritten to imply a current-source pass.
+
+### Completed run 415 experiment
+
+Run 415 uses actual merge `969e0cd0d7c79149a04904da04ae337d6fc43312`.
+Its Dev producer passed all 59 required CTests and issued the tested-product
+record. The nominal capture then completed seven cases and 464 observations
+separately in baseline native, O2 native and Unicorn execution. The independent
+Windows capture completed the same seven cases and 464 observations without
+consuming a successful target receipt. Full input, source, payload, command and
+observation validation accepts all four required configurations.
+
+The original deliberate control now reaches the exact
+`forge-baseline/cpuq_alias8/codegen` stage. Its explicitly recorded Python
+injection exits 97. The baseline alias8 link and execution never occur;
+the remaining six baseline cases complete 400 observations. All seven O2
+and Unicorn cases complete 464 observations each, and the separate Windows
+capture remains applicable. All 48 retained control artifacts rehash correctly.
+The failure is an intentional testing control, not a production miscompilation.
+
+The owner accepts nominal evidence with `--require-complete` and the control
+with `--require-control`. It rejects complete-success validation of that control.
+The existing qualification evaluator, evaluated at the captured merge, returns
+0 for nominal plus Windows (`incomplete=false`, no validation failures or missing
+required configurations) and 2 for control plus Windows. The nominal original
+forms remain partial for their other obligations; the control's AH form is failed.
+Passing control executions retain their actual execution status but provide no
+additional positive qualification. No optional Linux result is invented.
+
+The original `cpu3c-run415-inputs-a1.zip`, `cpu3c-run415-target-a1.zip` and
+`cpu3c-run415-windows-a1.zip` are retained alongside readable receipt copies.
+They contain every prepared image and target IR/object/executable needed by
+the existing owner, totaling 227,015 compressed bytes and 1,557,617 uncompressed
+bytes. After extracting them into `inputs`, `target` and `windows` directories,
+the existing commands reproduce the nominal and control checks:
+
+```sh
+python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
+  --input-directory inputs --receipt target/ordinary/receipt.json \
+  --receipt windows/receipt.json --require-complete
+python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
+  --input-directory inputs --receipt target/control/receipt.json --require-control
+```
+
+Both commands returned zero for the retained captures. The main implementation
+report records per-stage translation, baseline/O2 compilation, execution,
+reference and evidence-storage costs. These complete pilot captures do not
+discharge missing ordinary Debug/Sanitize or preset checks: both macOS jobs were
+cancelled while queued in attempt 1, and their same-head retry remains separate.
 
 ## Ownership and limits
 
