@@ -447,6 +447,9 @@ set_tests_properties(unicorn_reference_reset PROPERTIES SKIP_RETURN_CODE 77 TIME
 add_test(NAME architectural_observations COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_architectural_observations.py")
 set_tests_properties(architectural_observations PROPERTIES TIMEOUT 60)
+add_test(NAME sequence_observations COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_sequence_observations.py")
+set_tests_properties(sequence_observations PROPERTIES TIMEOUT 60)
 add_test(NAME independent_cpu_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/guest-instruction-qualification/test_independent_reference.py")
 set_tests_properties(independent_cpu_reference PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 60)

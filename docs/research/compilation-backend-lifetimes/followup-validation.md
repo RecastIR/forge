@@ -15,13 +15,79 @@ Its aggregate remains failed because all eight deep-workload executions exceed
 the existing guest-stack limit. The later ordinary offline replay passes with
 committed validator dependencies at `2c26ea82eb2929c60eefbdb147f193541098ab9c`.
 
-The CI repair at `2c26ea8` removes redundant immutable Git reads from the summary
-tests, retains their thirty-second deadline, and integrates main
+The earlier CI repair at `2c26ea8` removed redundant immutable Git reads from the summary
+tests, retained their thirty-second deadline, and integrated main
 `9860bc2bac5a7536ffa863abd8b00b4685ccf24b` without reducing CPU.3c observation
 requirements. The preceding PR CI run failed on a summary-test timeout and one
 unattributed Wine startup failure; its canceled sanitizer job supplies no pass.
 Those outcomes and the native research failure remain preserved below. Fresh
 final-head native CI is required; no expensive research rerun was requested.
+
+
+## Subsequent integration with BUILD.0c and CPU.3d
+
+Main advanced to `dd66422f3fb050ca10e2fb58eab1f5e6348669dc` after the preceding
+publication at `e6630280b45e3facab83b99061a39da76062c199`. This integration preserves
+its ARCH.2 documentation, CPU.3d sequence tests and qualification requirements,
+and BUILD.0c validation budgets and profiler cleanup. The final pre-publication
+fetch also incorporated the eight documentation-only ARCH.4 updates in
+`7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf`, the resulting merge's main parent.
+Compiler, CLI and runtime sources remain unchanged from the preceding PR head.
+
+BUILD.0c's adopted `History.read_many` implementation supersedes the earlier
+per-reader cache repair described below. It reads each invocation's complete
+source snapshot in a bounded Git batch and returns an immutable mapping to that
+invocation's consumer. It retains no source or revision cache across calls.
+BUILD.1a's producer selection and shared lifetime validation use that same
+snapshot, including every declared helper and the applicable compiler/CLI/driver
+source scope. Historical hashes and applicability remain unchanged. The profiling
+inventory includes all explicitly declared observation source maps so current
+BUILD.1a source inputs receive the same before/after identity checks.
+
+All 33 main-line historical observation contracts and all 21 form definitions
+are retained. Thirteen explicit successor contracts bind the combined CMake
+registration; only their ID and that build-source digest differ from main.
+Eighteen form projections update their twenty observation-contract references.
+Seven same-named, differently hashed branch contracts are preserved verbatim in
+[the second branch-history record](followup-validation/pre-integration-observation-contracts-e663028.json),
+with their original source revision, blob and hashes. The existing thirteen
+required observation/sequence gate selections remain unchanged. The thirty-second
+compilation watchdog and sixty-second sequence-test budget remain unchanged.
+Fresh applicable evidence and maintainer review remain required for the explicit
+source-scope reassessments; no instruction qualification is inferred from merging.
+
+### Local integration checks
+
+These checks exercised the merged working sources on Linux before publication.
+They do not replace final-head macOS CI or relabel the retained native captures.
+
+| Command or check | Result |
+| --- | --- |
+| `python -B tests/benchmarks/compilation/test_summary.py -v` | 239/239 passed in 8.351 seconds, including validation-budget, profiler ownership and BUILD.1a lifetime controls |
+| `python -B docs/research/test_evidence_revisions.py` | 25/25 passed in 20.385 seconds |
+| `python -B tests/benchmarks/compilation/test_historical_evidence.py` | 2/2 passed; retained historical interpretations unchanged |
+| `python -B docs/research/compilation-backend-lifetimes/test_replay.py` | 28/28 passed |
+| `python -B docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py` | 11/11 passed |
+| `python -B docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py` | 13/13 passed |
+| `python -B tests/differential/qualification.py --structural-only --base-ref 7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf` | Passed against final incoming main |
+| `python -B tests/differential/test_qualification.py` | 76/76 passed |
+| `python -B tests/differential/test_coverage.py` | 50/50 passed |
+| `python -B tests/differential/test_sequence_observations.py` | 9/9 passed |
+| `python -B tests/differential/test_qualification_evidence.py` | 64 passed; one skipped because the pinned Unicorn dependency is unavailable |
+| `cmake --build build/tmp/lifetimes-release --target backend_lifetime input_lifetime --parallel 2` | Passed |
+| `ctest --test-dir build/tmp/lifetimes-release --output-on-failure -R '^(input_lifetime\|backend_lifetime)$' -j 2` | 3/3 passed, including the fixture prerequisite |
+| `make format-check` | Passed with pinned LLVM 23.1.5 |
+| `make lint` | Blocked before analysis: dependencies for configured `build/lint` are missing; not a lint pass |
+
+Independent review verified all qualification preservation claims, the combined
+workflow and test registrations, every declared helper's source binding, and the
+complete fourteen-path profiler source inventory. An offline replay of the
+original native ordinary capture through the merged validators passed all 26
+checks: two driver cells, twelve CLI calibration cells, eight lifetime sequences
+and six disabled-profile cells. It executed no native binaries. The separate
+historical archive wrapper retained its expected incomplete outcome because the
+bounded capture has no `capture.json` envelope. All thirteen original evidence
+artifacts retain their exact byte counts and SHA-256 identities.
 
 ## Revisions and retained source
 
@@ -247,9 +313,10 @@ coverage: shared-input invalidation selected the full macOS inventory. This is
 a full static-analysis pass at the tested merge, not at the later repair commit.
 No fresh sanitizer or leak result is inferred from the canceled job.
 
-Profiling the same 188 summary controls found 1,429 subprocess launches before
-the repair and 687 afterward. `History` now reuses successful exact commit IDs
-and immutable committed blob bytes within one reader. Named refs still resolve
+At the historical `2c26ea8` repair, profiling the same 188 summary controls found
+1,429 subprocess launches before the repair and 687 afterward. That implementation
+reused successful exact commit IDs and immutable committed blob bytes within one
+reader. Named refs still resolved
 on each call; missing objects, ancestry and shallow-history state remain live.
 Four new controls plus the extended shallow-fetch control verify those boundaries.
 The full historical reader suite passes 25/25 after fetching the six exact RTP.2a
@@ -421,12 +488,13 @@ invalidate that dependency identity. Missing historical Git data remains an
 explicit failure; replay does not reconstruct an absent producer from a current
 working file.
 
-## Memory and Resource Safety of the CI repair
+## Memory and Resource Safety of the integration
 
-The evidence reader owns immutable Python byte strings and commit IDs for its
-own lifetime. It retains no subprocess or file handles and introduces no global
-cache. Live refs and newly fetched history remain observable. Compiler ownership,
-source protection, atomic publication, the guest stack and native failure cleanup
-are unchanged. The native research record demonstrates the completed owner
-release sequences within its measured scope; matching stack faults are retained
-as failed executions. No new sanitizer or LeakSanitizer pass is claimed here.
+Each bounded bulk read returns immutable source bytes owned by its invocation's
+consumer. The integrated reader retains no source/revision cache, subprocess or
+file handle across calls. Named refs, newly fetched history and missing objects
+remain live observations. The earlier cached-reader measurements remain
+historical results at their recorded checkpoint. Compiler ownership, source
+protection, atomic publication, guest-stack bounds and native cleanup are
+unchanged. No new native sanitizer or LeakSanitizer pass is inferred from this
+merge or from the queued CI jobs.

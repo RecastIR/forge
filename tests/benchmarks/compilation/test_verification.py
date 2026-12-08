@@ -83,8 +83,8 @@ class HistoricalContractTests(unittest.TestCase):
                 if historical:
                     manifest["measurement_revision"] = self.manifest["measurement_revision"]
                 sources[contracts.CALIBRATION_WORKFLOW] += b"# Unknown workflow configuration\n"
-                history = mock.Mock(spec=["read"])
-                history.read.side_effect = lambda revision, path: sources[path]
+                history = mock.Mock(spec=["read_many"])
+                history.read_many.side_effect = lambda revision, paths: {path: sources[path] for path in paths}
                 expected = "historical workflow differs" if historical else "unqualified native calibration workflow"
                 # This in-memory workflow test declares its own source/helper
                 # contract, rather than pretending today's bytes have historical
@@ -98,14 +98,14 @@ class HistoricalContractTests(unittest.TestCase):
     def test_committed_compiler_profile_contract_is_checked(self):
         manifest, sources = current_source_fixture(self.manifest)
 
-        def read(revision, path):
+        def read_many(revision, paths):
             self.assertEqual(revision, manifest["measurement_revision"])
-            return sources[path]
+            return {path: sources[path] for path in paths}
 
         # Exercise the contract boundary through an explicit in-memory history
         # reader. Historical object availability belongs to the separate suite.
-        history = mock.Mock(spec=["read"])
-        history.read.side_effect = read
+        history = mock.Mock(spec=["read_many"])
+        history.read_many.side_effect = read_many
         self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
         sources["compiler/src/compilation_profile.cpp"] = b"changed profile semantics"
         with self.assertRaisesRegex(ValueError, "unqualified compiler observation contract"):

@@ -1,0 +1,42 @@
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parent
+repo = root.parent / 'forge'
+profiler = repo / 'tests/benchmarks/compilation/profile_validation.py'
+baseline = root.parent / 'forge-build-0c-baseline'
+original_affinity = sorted(os.sched_getaffinity(0))
+selected = original_affinity[0]
+ledger = {'scope': 'Linux-only synthetic CPU contention; not a hosted macOS simulation',
+          'original_cpu_affinity': original_affinity, 'selected_cpu': selected,
+          'competitors': 1, 'arm_watchdog_seconds': 125, 'attempts': []}
+(root/'contention-alias-control.json').write_text(json.dumps(ledger,indent=2)+'\n')
+os.sched_setaffinity(0, {selected})
+spinner = subprocess.Popen([sys.executable, '-c', 'while True: pass'], start_new_session=True)
+try:
+    for name, repository in (('corrected-alias-contention',repo),):
+        command = [sys.executable, '-B', str(profiler), '--repository', str(repository),
+                   '--suite','summary','--repetitions','3','--timeout','30',
+                   '--condition',f'warmed evidence inputs; validator and one busy-loop competitor pinned to CPU {selected}',
+                   '--output',str(root/name)]
+        start=time.perf_counter()
+        with (root/(name+'-driver.stdout')).open('w') as out, (root/(name+'-driver.stderr')).open('w') as err:
+            result=subprocess.run(command,cwd=repo,stdout=out,stderr=err,timeout=125)
+        ledger['attempts'].append({'name':name,'returncode':result.returncode,'wall_seconds':time.perf_counter()-start})
+        (root/'contention-alias-control.json').write_text(json.dumps(ledger,indent=2)+'\n')
+finally:
+    spinner.terminate()
+    try:
+        spinner.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        spinner.kill()
+        spinner.wait(timeout=2)
+    ledger['competitor_returncode']=spinner.returncode
+    ledger['cleanup']='owned competitor reaped'
+    os.sched_setaffinity(0, original_affinity)
+    (root/'contention-alias-control.json').write_text(json.dumps(ledger,indent=2)+'\n')

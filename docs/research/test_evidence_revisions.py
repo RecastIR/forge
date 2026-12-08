@@ -77,17 +77,20 @@ class MechanismTests(unittest.TestCase):
         self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
         self.assertEqual(self.history.read(self.later, "runtime/a.c"), b"a1")
 
-    def test_repeated_immutable_reads_do_not_launch_more_git_processes(self):
-        with mock.patch.object(self.history, "_git", wraps=self.history._git) as query:
-            self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
-            initial_queries = query.call_count
-            self.assertGreater(initial_queries, 0)
-            for _ in range(10):
-                self.assertEqual(self.history.commit(self.capture), self.capture)
-                self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
-            self.assertEqual(query.call_count, initial_queries)
+    def test_batch_snapshot_bounds_git_work_without_retaining_reader_sources(self):
+        # BUILD.0c replaces the earlier reader cache with a fresh, bounded
+        # snapshot. Each invocation owns its immutable bytes and rechecks Git.
+        for paths in (["runtime/a.c"], ["runtime/a.c", "runtime/b.c", "runtime/a.c"]):
+            with mock.patch.object(self.history, "_git", wraps=self.history._git) as query:
+                snapshot = self.history.read_many(self.capture, paths)
+            self.assertEqual(snapshot["runtime/a.c"], b"a1")
+            self.assertEqual(query.call_count, 2)
+            self.assertEqual(query.call_args_list[0].args[:2], ("rev-parse", "--verify"))
+            self.assertEqual(query.call_args_list[1].args, ("cat-file", "--batch"))
+            with self.assertRaises(TypeError):
+                snapshot["runtime/a.c"] = b"changed"
 
-    def test_cached_blobs_do_not_freeze_named_refs_or_other_paths(self):
+    def test_committed_reads_do_not_freeze_named_refs_or_other_paths(self):
         self.assertEqual(self.history.read("HEAD", "runtime/a.c"), b"a1")
         changed = self.repo.commit({"runtime/a.c": "a2"}, "move HEAD")
         self.assertEqual(self.history.commit("HEAD"), changed)

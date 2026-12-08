@@ -1,0 +1,1841 @@
+{
+  "audited_at": "2026-12-08 20:42:25 UTC",
+  "checkpoint": {
+    "all_checked_files_identical": true,
+    "commit": "d721732977016123657e3d8453f1a84e40fee97c",
+    "files_checked": 116,
+    "original_research_report": {
+      "immutable_url": "https://github.com/RecastIR/forge/blob/d721732977016123657e3d8453f1a84e40fee97c/docs/research/compilation-validation-reliability.md",
+      "note": "The root report is being revised for BUILD.0c.1; the checkpoint provides its historical version.",
+      "path": "docs/research/compilation-validation-reliability.md"
+    },
+    "retention": "Every file listed in checkpoint_files is present in the working tree with its original bytes, for inclusion in the final PR. The audit does not rely solely on the temporary evidence branch.",
+    "reviewed_implementation": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "reviewed_implementation_tree": "25bcd06303908e06b23590d8721b1736d5401636",
+    "tree": "efe215f681764b0efbb97553ca2cc243db69194c"
+  },
+  "checkpoint_files": [
+    {
+      "bytes": 23716,
+      "checkpoint_blob": "df5180359bed786510e54d03cdf5b83f792230e1",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/hosted-alias-allocation-checkpoint.json",
+      "sha256": "3fa28f811c985ead6ded06d5122a31d0458c8b731b36a4de39f2b9b0d39c5066"
+    },
+    {
+      "bytes": 40157,
+      "checkpoint_blob": "27d2fc9c2abec836e4ebe0ba6f2fb78c82f64e7b",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/hosted-baseline.json",
+      "sha256": "8c0d53b89f2848c7641f20954371fdca2e711cdb93517bc2ae867352a67b77b5"
+    },
+    {
+      "bytes": 25529,
+      "checkpoint_blob": "e536a7b1f638b098a8b297e27f6a0856cebb073a",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/hosted-first-attempt.json",
+      "sha256": "3a93613996b71eb3ec137bdad5b43710dc544907fe52a870d875baad95bcf02e"
+    },
+    {
+      "bytes": 6987,
+      "checkpoint_blob": "8e5bc26c613536868b43b734ec151894d7ec8bd5",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/hosted-first-final-status.json",
+      "sha256": "74d75fedb28d51f80d9fd28c8ffcb0c1508868d305d5625e4865926399d531a4"
+    },
+    {
+      "bytes": 16616,
+      "checkpoint_blob": "28546fe981d7c391b97112b629fee5fc0eeec77a",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/hosted-first-sanitize-timings.zip",
+      "sha256": "3ea5b69439327f25cea9de5e16d52841ce3cd1bfc35ae8c99f8c3b7376ddbe39"
+    },
+    {
+      "bytes": 65618,
+      "checkpoint_blob": "a2908ad46f73152f6a73212b5029db784abe4b33",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local-implementation.bundle",
+      "sha256": "b58ef91a049e83d718539802aad47b3c8acecb9fcfd7c9d51d3c9d4b1329514c"
+    },
+    {
+      "bytes": 258,
+      "checkpoint_blob": "4208b24e4c0d9d56e2591ac6e2d9d7fb10a501c7",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-1/stderr.txt",
+      "sha256": "70629bfc64184887bfc2ab7cbe28e67e2a4904ed1057abc6153c1330a6381bf6"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 258,
+      "checkpoint_blob": "584605f536afbc6545b9e35ac1118f54cf28ea58",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-2/stderr.txt",
+      "sha256": "1e00202368c36f2eba79da78e47d95e9ecbb6b4643e8f6ce79882541c5330bb7"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 258,
+      "checkpoint_blob": "8da81292223a1d0c8c6ac88c479cd423fcb36ce7",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-3/stderr.txt",
+      "sha256": "65fd3cbc8f244260922d76e817c0d52a820b9fb2e7623a248dd9bd9b53b7405b"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16265,
+      "checkpoint_blob": "df92cba47979bd6bc37f726eca5e528f45cd417c",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-contention/report.json",
+      "sha256": "e9d23d4ff48bd428a8100038db10394b0708af243b01f60b24f59bc1f68ff10e"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "a73225f565454f9f5c83b035a703efa2acb20c4c",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-1/stderr.txt",
+      "sha256": "f942669d9917aa1fedd530146a66a7a73f7fe9bda1f66c8ea1b021987a282ce4"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "4c13420c1f08f853243821b2f0c6c4cdb5b096e8",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-2/stderr.txt",
+      "sha256": "da8a64a0a50bc2ce40d305bb9e9f3a007fac719955e7f9127115873f95dafbc7"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "bbcc38f702457657256a03ff6e14caa0d6db2158",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-3/stderr.txt",
+      "sha256": "2831f22b8ef3aac80fa730e299420e2fd2de1c75735a1c38cfd46e55e1ba59a2"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 14933,
+      "checkpoint_blob": "85f7e3d28f254075a8513c8b3e180ae291fc1da6",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/report.json",
+      "sha256": "8eb9db6964548c3be944f7394e6a732a39eb1d4edc258874309adc0c9718b776"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "0944a89a85aee620d086410f7905f5a025ae9f0b",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-1/stderr.txt",
+      "sha256": "1b1d86b682e0e90c3f31e98ffc1793a80b465a750fbc37f13383eb773fcaf66e"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "573eb2ba47ab268a76c1f97bebe276401c15d188",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-2/stderr.txt",
+      "sha256": "053471f4567c016e1b451c7de5c47a9f3316635999efb6cf5266d8d02b4d8651"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "4ac3cf49cf7536cf5106033341f46c41b0894e5b",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-3/stderr.txt",
+      "sha256": "47caa95248c94654a5180bc173e414dd7d0137a218aeffba2f93a9fde379eb2b"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16018,
+      "checkpoint_blob": "31361479118cd71805d07af81f0b2333c793696f",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-historical/report.json",
+      "sha256": "59a526307c7c34ad8255a7b8c4c061e39f33b0d016eb13d01ce8aa1c31cbccdd"
+    },
+    {
+      "bytes": 2025,
+      "checkpoint_blob": "a83cb33c769cd55bb37c7295361aba273f4efada",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-output-identities.json",
+      "sha256": "a2b0d45fe5a63f41842596b3c4fa393107c54700b10056d82ffe77f37f22c9a3"
+    },
+    {
+      "bytes": 34723,
+      "checkpoint_blob": "7ad7a262bd80f6477f6d1a25db57e608f69e42fe",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-profile.json",
+      "sha256": "d9ff020814451d7b15638b4351e2628ea192b7ddc714de356bee51c80897076a"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "574f041651d1a972625b708c0697832310dfe8a2",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-1/stderr.txt",
+      "sha256": "9041ab27068098910bad97ebdf9273d635b21bfbc669f896605a2fab02a9911a"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "8e18721ac88dd03b7a5e9e8bc31768c54eeb7b1f",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-2/stderr.txt",
+      "sha256": "5a44b23046cfae19d58dbc587347d5ef1bd73780b55ca7e0bd8e4f347becd796"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "191b2b03bb5ca33ee20e35c524fbecaa4bde04a4",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-3/stderr.txt",
+      "sha256": "b57ce8db6ad0b57c23300a88f5498052aca16f5d5981b37196ba25b5181e01f9"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 13853,
+      "checkpoint_blob": "6835de7290ad7f61ec218282d589f466f14fa373",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline-summary/report.json",
+      "sha256": "d707e2deb1e2a70d8e073ba3c67198b83c6225b921f46eb9ec54bee88aaf5197"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "6b959c601dcac477a123dff3749f9e1b9ef07f73",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-1/stderr.txt",
+      "sha256": "2a0dee693a6e8b72b7df3da05d330919f33dc5cd0844728aa2f10b15e8bd7588"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "c0a80bc51f90cd6a082bc5b78eb8eafadb48215f",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-2/stderr.txt",
+      "sha256": "991e4c120a6d5686bbe9677d422058b56a1f946e9abb3a620e75605e09b6c97f"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "1c167ae9917205dabcd383c207c072add50af7a8",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-3/stderr.txt",
+      "sha256": "74090514594ad76b5c2c28bc772f05bbf27383adb1e5d9283f7e4d32e57429e2"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16232,
+      "checkpoint_blob": "a502ee67ba8b88d17017551241ba4057cffa41ca",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/baseline/report.json",
+      "sha256": "41f5f608f9fe68ad8f1bf6b75e24afafdfeea11bc37255419c1d396b01a7e73c"
+    },
+    {
+      "bytes": 1912,
+      "checkpoint_blob": "4afa0ba8c7f40108bca789abe1abc21fca5aa583",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/compare_outputs.py",
+      "sha256": "1a6a76b66e41563ce36dd6866c6ef0c4ac30d1ad5d1f6efad15ec6d53e4dd3b9"
+    },
+    {
+      "bytes": 11002,
+      "checkpoint_blob": "fb8df01456b898c930d53da8f99bd790298cba2d",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/comparison.json",
+      "sha256": "381a2f6e6bf33c6ca345aa695ee6f174b01f13beea6a3c56a767339fa8b7efc9"
+    },
+    {
+      "bytes": 465,
+      "checkpoint_blob": "4751a532f14385d60bc8d3b280be81b646a8d9a5",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/contention-alias-control.json",
+      "sha256": "5c992e228afe628f5d36a9123910a8663c76392c9d1a6cab8060cd4428df44c6"
+    },
+    {
+      "bytes": 571,
+      "checkpoint_blob": "377dcd3becf814a662c3f41b1b9dc7abbfc0f8d0",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/contention-control.json",
+      "sha256": "89e43a26db4af3b17831d23ac03aca5efbc35a4ae123ea7f90e2e642d5ede6fe"
+    },
+    {
+      "bytes": 2093,
+      "checkpoint_blob": "68c81c4a1635ef7351d1c241f61be9fb11125d99",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/controlled-alias-contention-driver.txt",
+      "sha256": "942692a8650fb48868db2f1f19cbbd6526408fa6b0b21d02b377b9cfab2809f5"
+    },
+    {
+      "bytes": 2101,
+      "checkpoint_blob": "ee458a585a09fa73935e51b9e24e04368dd5cf45",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/controlled-contention-driver.txt",
+      "sha256": "2b66b03d80c921c232ab869abd93238ec96e6f16ba85314db430e4cc641df51c"
+    },
+    {
+      "bytes": 2724,
+      "checkpoint_blob": "2e7392ce74e6dd8ce38583db75aca69a3b02fb98",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-1/attempt.json",
+      "sha256": "011abb7a0f880895ac065ca01087955e363350dc76e98e6922fb57ca65040e90"
+    },
+    {
+      "bytes": 1584,
+      "checkpoint_blob": "ff655109ff298c09e21d4af183290928762b8dbd",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-1/metrics.json",
+      "sha256": "dc773551988d929bb4e6a091ad1265637cb5bbb0d6c48f78d3ffd536437fae3c"
+    },
+    {
+      "bytes": 286,
+      "checkpoint_blob": "c919b23d27d79763e68216a830fca901ca58d1c6",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-1/stderr.txt",
+      "sha256": "b35f0e67086f7a924687c50522337b40edb82337fa219db8d594c835e395677e"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2721,
+      "checkpoint_blob": "3c5281eac93adc220bd8553beb4bcc8d1c2faaf9",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-2/attempt.json",
+      "sha256": "9eddd5de10d1696b5bb8e43fa0ea602f29d7f911030e374cc082dbcd4f3ed51a"
+    },
+    {
+      "bytes": 1581,
+      "checkpoint_blob": "33e6328cfb64aae296fde90a75fb7a7ee2b62ae9",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-2/metrics.json",
+      "sha256": "205202ff9b62b64933001013d7b335fa3fc62811e2b90c730f7deae1c2b0ba73"
+    },
+    {
+      "bytes": 286,
+      "checkpoint_blob": "b85a06c163c876b8ee1a2ad3b5f3d022b4f5d632",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-2/stderr.txt",
+      "sha256": "767d4536fe5502f9d66970f7fa79d8a6e666b10b744682964d15a90264523ec8"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2732,
+      "checkpoint_blob": "8f78de48313ae77604737a58a0f912d1dfa5fd99",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-3/attempt.json",
+      "sha256": "1a1c185e809cf106aea84fcdd9a5b07f9d80fa59cb5e6c1fda432af84e902ad8"
+    },
+    {
+      "bytes": 1592,
+      "checkpoint_blob": "11c4f3c549bc27b01b0547a87f438146bd4059e2",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-3/metrics.json",
+      "sha256": "e15e0e73f2f4f21709f73473f4ed982a6a1eaba5158372cc58ec6093b219ad0b"
+    },
+    {
+      "bytes": 286,
+      "checkpoint_blob": "81c0256818e116b2309d00e4f0458c4ea18bee84",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-3/stderr.txt",
+      "sha256": "d09ca453585bd12b332b237c2f3c68ec387f68eb0518c31c11aa479894e31af6"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16596,
+      "checkpoint_blob": "1d77799d9d714d19765f8830d09b27281331b3a7",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/report.json",
+      "sha256": "f4a5f56a6c1b35f572d8686af43db405709704ef612a93ae305c55f129857946"
+    },
+    {
+      "bytes": 2714,
+      "checkpoint_blob": "02b9159b4c81187f410e01e6621fe612f9a71dc0",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-1/attempt.json",
+      "sha256": "a2532b06dd9090878722a6cb9caf0e0a8fb8c6b5368c05044b75ddf0cad322b0"
+    },
+    {
+      "bytes": 1581,
+      "checkpoint_blob": "c07e1681dbddfaa7f0178279126408a0bfdcef53",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-1/metrics.json",
+      "sha256": "ec0b8eae24ff8d6feb63b12844d86bb00da75014649415073680110d734a373b"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "7ed5e3480c21de45717352c73f3e364fc7f52421",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-1/stderr.txt",
+      "sha256": "a1d4b4a3fb7c85406a12a03063edf591f3a299492fcdfd6e31c542c8acf4662d"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2724,
+      "checkpoint_blob": "bdeaa1130a2f3974afbcdd2c66ae687c66beb584",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-2/attempt.json",
+      "sha256": "856caee6a585190dca12e4c362b091b28d005484cfd03b8107f080971a1760eb"
+    },
+    {
+      "bytes": 1591,
+      "checkpoint_blob": "b677458a17cb3b5beffff1784095edacd37dd04b",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-2/metrics.json",
+      "sha256": "0016a86f1048edacac9e39a9a04ce1d6f0027ad4fcb84a0d4504408b08d4b981"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "2f6dc81188bfe0c3666eed68860f78b700d5a9f3",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-2/stderr.txt",
+      "sha256": "504c3faf3d59bbd2c6c4d9934e193d30cf41749b7ca2ea2561193fefb7631c5f"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2705,
+      "checkpoint_blob": "5479526940d6ad598a3dd9282043590342c2bc0f",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-3/attempt.json",
+      "sha256": "387754567cb35ffa3424608e1e63ec8ab7ba160e18b7fe55fc4c351e29b909f9"
+    },
+    {
+      "bytes": 1572,
+      "checkpoint_blob": "1300a1fb02f7c3b3d65ee278ca6d98e53160458c",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-3/metrics.json",
+      "sha256": "b20709b2a56e18b26dc810ce6e52b55fbd92558cd89435b803fa7466d6cce4ce"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "af80ddfbda1e4210581801b22061a5a46bab4165",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-3/stderr.txt",
+      "sha256": "838726021d64401bc7103b15c52321dce8aee27287cb9a9b2377002cdd09d13b"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16596,
+      "checkpoint_blob": "b85fef2b37a64c54ae0fcc1428cd0e1e3e509890",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/report.json",
+      "sha256": "a014db0fabb62ff01b1a1b4e213a10e9f8c6238839573e6896b3a4f862ebbf9a"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "5de1ba2fb3df7655c68fcfb6002984d1a31d9d03",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-1/stderr.txt",
+      "sha256": "c8859c8cc0e7055514659205bba9148513fb925070d4a7eff0a33834d0f48162"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "f4b034c83b0dab5aa64990c2a918950285e23771",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-2/stderr.txt",
+      "sha256": "d606b1e6b7be4f08e600f7100376534d59d19c823235a9fa5784bb47e53eda85"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "9459df183b170a78a72c1b7840689ca48d8df560",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-3/stderr.txt",
+      "sha256": "f4ce373d4733908d33e7b30af29da5a2b60aba6a163414e8fada76106fd5eca9"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16559,
+      "checkpoint_blob": "bf123661994f66edcf4426b4ad83d85c855dfcd5",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-contention/report.json",
+      "sha256": "12a642c867107c6f9dcbb43d778bb1b85b8228f14dc1faacee4673dc5d84c588"
+    },
+    {
+      "bytes": 34589,
+      "checkpoint_blob": "5bf8a148b0d8033c80b1349d58697f7839e01de6",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full-profile.json",
+      "sha256": "3a7b6a75900b66faeb5684076704bae06aaccce41efb51875cf617dc6ee63dcc"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "1fe4d8aba57730936dce780206600dbf6587cd30",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-1/stderr.txt",
+      "sha256": "798fa27a0c978c3be5c51866ffc1da7f6132eb1e88082717ad621a840d714f95"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 284,
+      "checkpoint_blob": "15738a3618937e3e5a78ddb892c3ae2c2a6f21a7",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-2/stderr.txt",
+      "sha256": "df0f8b3f041c5f22872c399b84e3b763b3858d325fa278d852719587c131df1c"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 284,
+      "checkpoint_blob": "9d1db024a5b806f561e0bc3eea3b4b3d48c2bffe",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-3/stderr.txt",
+      "sha256": "2bdf178d0d36b67c0a3498b648dcbc8f6a44bad5dd1a8d03b925a105e4ef1ed3"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16517,
+      "checkpoint_blob": "4427a5d6fb3967264abdce0b823028b325051123",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-full/report.json",
+      "sha256": "e24558e850ac0394c2207eea136db3cf49b3c7afe7f92b883a6acb8eacf51424"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "05afbae43fe9941ef21e59fd857ba451257e9c0e",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-1/stderr.txt",
+      "sha256": "c8005276494bc9439aeb8d3323e38fa41aefea1ef4851000ede42f74b15bf2e7"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "412e3ecaa224eeb58aa75439bdcfb4eba5589c01",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-2/stderr.txt",
+      "sha256": "c2d31ca632f1c1b7ad350db460f05f4173a90e9e7810add32e7ca222d6af7c56"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 100,
+      "checkpoint_blob": "2c7c369f5ad3c31d0ec5f2b45b895212b3f447df",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-3/stderr.txt",
+      "sha256": "79a191b7b4397f7e33b20302ac174ca3f6d0abbb92be4586cb61d1f392353321"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16241,
+      "checkpoint_blob": "adf0612abad060dca13779ba03936d64a4478420",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-historical/report.json",
+      "sha256": "e7a8b057cfc0be0c845e74dcbfcf4e2637fd49c2769cdc36d31f2c447563490e"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "b2d9c77afa7ed75be12e9cbae8ad0250764294cd",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-1/stderr.txt",
+      "sha256": "242b58ca093c097e528dd3669305f4cf0b000bcbe5bba226268a2a2fb5cac47b"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "aa7ca603648e34a04b5d0b643b4e17eda8a78795",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-2/stderr.txt",
+      "sha256": "6e19affc655f20e04e24ed854ad4414f706259d830e55794664e93decf30bf7c"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "9519f92944d05c8c162bb712af166a554dfaee31",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-3/stderr.txt",
+      "sha256": "b16aec53bf350215e678b7ddf90ca65c3b8bae7fabb7e7022d3d0c1b78f7acad"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15935,
+      "checkpoint_blob": "62f0fef88fd45a49ab35a2b83ed87c05153bab14",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/report.json",
+      "sha256": "2edf7854d930dd6642b06b9bc3e09299219baf396747abd09801d4400531c5e6"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "5169d6089e570210641cfa2bc19aa557b9900062",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-1/stderr.txt",
+      "sha256": "3cdb930c491b153c190e90970a617429dcaea3351444f8281904dfc38863ec4e"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "7809dc6c4e0a8efd02b3d012726732be1ee234ce",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-2/stderr.txt",
+      "sha256": "3c2395e016329620a9a68096134c435fdeeb350851b19dcb27dc11fd092cb6c5"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 257,
+      "checkpoint_blob": "670c16fb10169bd4f0297f8e9b6341d467ff91d3",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-3/stderr.txt",
+      "sha256": "14ad6e75c50ea5b981f556c492969656e3c9ef5e5ee23c88cc9d0f6d2341af72"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/attempt-3/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16547,
+      "checkpoint_blob": "f54a148ba99c8c4c1a9292b4ae3c27b46f8c7f08",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-original/report.json",
+      "sha256": "0960c2c87b95bd5d34348366f9218794b28dfa576365e3cc1c0e95cfa84e170e"
+    },
+    {
+      "bytes": 2025,
+      "checkpoint_blob": "a83cb33c769cd55bb37c7295361aba273f4efada",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-output-identities.json",
+      "sha256": "a2b0d45fe5a63f41842596b3c4fa393107c54700b10056d82ffe77f37f22c9a3"
+    },
+    {
+      "bytes": 285,
+      "checkpoint_blob": "048dd0ae5beb81a2e4c759474b5e30052e10a57e",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-profile/attempt-1/stderr.txt",
+      "sha256": "b77c651ed2cdd56c731870a4732a3602b6d04444d1ecf476fe65a1613056ea5e"
+    },
+    {
+      "bytes": 0,
+      "checkpoint_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-profile/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10536,
+      "checkpoint_blob": "2d00b7bea50fc3621335a313f487cce8640f2d8d",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/local/corrected-profile/report.json",
+      "sha256": "ea7ee4a0f82cbc4ffdcbb23276dd2405381ca7b8108d740ebb4a1c8f699f62c2"
+    },
+    {
+      "bytes": 969,
+      "checkpoint_blob": "502aa8f317c498b8fd6adf2e3422396274335182",
+      "matches_checkpoint_at_audit": true,
+      "path": "docs/research/compilation-validation/source-bundle.json",
+      "sha256": "ef71c0941d408250624686cc56065091dfed7e31e9cdd96503a38b657f18f707"
+    }
+  ],
+  "compatibility": {
+    "legacy_schema": "forge.validation-profile.v1",
+    "new_cleanup_qualification": "Not established by legacy reports. Their prior passed status records the old measurement contract and is not a BUILD.0c.1 ownership or cleanup qualification.",
+    "new_source_observations": "Must have their own source/profiler identities and cleanup results; do not relabel these earlier measurements.",
+    "original_outcomes": "Preserved exactly; original passed, failed, timeout and incomplete outcomes are not rewritten."
+  },
+  "existing_corpus_archives": [
+    {
+      "archive_bytes": 2260063,
+      "files": 771,
+      "matches_recorded_sha256": true,
+      "path": "docs/research/compilation-scalability/native-177c453-validation-failure.zip",
+      "retention": "Existing repository archive; not duplicated.",
+      "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+      "uncompressed_bytes": 23465593
+    },
+    {
+      "archive_bytes": 2012624,
+      "files": 771,
+      "matches_recorded_sha256": true,
+      "path": "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip",
+      "retention": "Existing repository archive; not duplicated.",
+      "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+      "uncompressed_bytes": 19532612
+    },
+    {
+      "archive_bytes": 2039846,
+      "files": 771,
+      "matches_recorded_sha256": true,
+      "path": "docs/research/compilation-scalability/native-673631e-validation-failure.zip",
+      "retention": "Existing repository archive; not duplicated.",
+      "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+      "uncompressed_bytes": 18945226
+    },
+    {
+      "archive_bytes": 2040256,
+      "files": 774,
+      "matches_recorded_sha256": true,
+      "path": "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip",
+      "retention": "Existing repository archive; not duplicated.",
+      "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+      "uncompressed_bytes": 19394675
+    }
+  ],
+  "f4_requirements": [
+    {
+      "paths": [
+        "docs/research/compilation-validation/local/baseline/report.json",
+        "docs/research/compilation-validation/local/baseline-historical/report.json",
+        "docs/research/compilation-validation/local/baseline-summary/report.json",
+        "docs/research/compilation-validation/local/baseline-final-profiler/report.json"
+      ],
+      "requirement": "Baseline measurements",
+      "status_at_audit": "retained"
+    },
+    {
+      "paths": [
+        "docs/research/compilation-validation/local/corrected-original/report.json",
+        "docs/research/compilation-validation/local/corrected-full/report.json",
+        "docs/research/compilation-validation/local/corrected-historical/report.json",
+        "docs/research/compilation-validation/local/corrected-alias-full/report.json"
+      ],
+      "requirement": "Corrected BUILD.0c measurements",
+      "status_at_audit": "retained"
+    },
+    {
+      "paths": [
+        "docs/research/compilation-validation/local/baseline-contention/report.json",
+        "docs/research/compilation-validation/local/corrected-contention/report.json",
+        "docs/research/compilation-validation/local/corrected-alias-contention/report.json",
+        "docs/research/compilation-validation/local/contention-control.json",
+        "docs/research/compilation-validation/local/contention-alias-control.json",
+        "docs/research/compilation-validation/local/controlled-contention-driver.txt",
+        "docs/research/compilation-validation/local/controlled-alias-contention-driver.txt"
+      ],
+      "requirement": "Controlled-contention observations",
+      "status_at_audit": "retained"
+    },
+    {
+      "note": "The two identity lists are byte-for-byte equal. Both historical observer failures retain failed outcomes. Only current validator identities are excluded by the comparison.",
+      "paths": [
+        "docs/research/compilation-validation/local/baseline-output-identities.json",
+        "docs/research/compilation-validation/local/corrected-output-identities.json",
+        "docs/research/compilation-validation/local/compare_outputs.py"
+      ],
+      "requirement": "Output-equivalence evidence",
+      "status_at_audit": "retained"
+    },
+    {
+      "note": "The existing source bundle preserves locally measured commits that preceded GitHub-app publication. The bundle is retained once.",
+      "paths": [
+        "docs/research/compilation-validation/source-bundle.json",
+        "docs/research/compilation-validation/local-implementation.bundle",
+        "docs/research/compilation-validation/local/baseline/report.json",
+        "docs/research/compilation-validation/local/corrected-original/report.json",
+        "docs/research/compilation-validation/local/corrected-full/report.json",
+        "docs/research/compilation-validation/local/corrected-alias-full/report.json"
+      ],
+      "requirement": "Original and corrected source identities",
+      "status_at_audit": "retained"
+    },
+    {
+      "paths": [
+        "docs/research/compilation-validation/hosted-baseline.json"
+      ],
+      "requirement": "Historical hosted observations",
+      "status_at_audit": "retained"
+    },
+    {
+      "note": "Run48127198432 attempt1 at44fef3185161e31289a745cabb04d2c2e4352786 remains failed. Its timing ZIP is unchanged and retained once.",
+      "paths": [
+        "docs/research/compilation-validation/hosted-first-attempt.json",
+        "docs/research/compilation-validation/hosted-first-final-status.json",
+        "docs/research/compilation-validation/hosted-first-sanitize-timings.zip"
+      ],
+      "requirement": "Failed first hosted qualification attempt",
+      "status_at_audit": "retained"
+    },
+    {
+      "note": "Run48134620428 attempt1 at98458fa has no completed native qualification in the pre-mutation read. Cancellation and queue states are preserved explicitly.",
+      "paths": [
+        "docs/research/compilation-validation/hosted-alias-allocation-checkpoint.json",
+        "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json",
+        "docs/research/compilation-validation/hosted-build-0c1-quality-linux.json"
+      ],
+      "requirement": "Corrected hosted qualification attempt",
+      "status_at_audit": "retained; qualification incomplete"
+    },
+    {
+      "note": "The old-source negative control demonstrates the defect; it is not a corrected-source pass. New corrected-source measurements are still pending at this audit.",
+      "paths": [
+        "docs/research/compilation-validation/local/build-0c1-negative-control/result.json",
+        "docs/research/compilation-validation/local/build-0c1-negative-control/provenance.json",
+        "docs/research/compilation-validation/local/build-0c1-negative-control/reproduce.py",
+        "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json"
+      ],
+      "requirement": "Additional BUILD.0c.1 observations already produced",
+      "status_at_audit": "retained at audit"
+    },
+    {
+      "note": "Native Debug, sanitizer, presets/quality, native timing margins and final required gate are not established; new-source local measurements also remained to be produced at this audit.",
+      "paths": [
+        "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json"
+      ],
+      "requirement": "Missing or incomplete observations",
+      "status_at_audit": "explicitly recorded"
+    }
+  ],
+  "historical_profile_reports": [
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.980338482000661,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.494451882001158,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.824276966999605,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "0b376a69e516b375de47edeabe5d9226fc6077db2c5ceae042ad48fcbc9c426e",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/baseline/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "41f5f608f9fe68ad8f1bf6b75e24afafdfeea11bc37255419c1d396b01a7e73c"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 16.07383633599966,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 16.630636473000777,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 15.74378783999964,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "0b376a69e516b375de47edeabe5d9226fc6077db2c5ceae042ad48fcbc9c426e",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/baseline-contention/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "e9d23d4ff48bd428a8100038db10394b0708af243b01f60b24f59bc1f68ff10e"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.359784772999774,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.392468143001679,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.791824427999018,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "257c855d5ad243941ed6d8cbefedc7287b839508f24a2a0fd6a305bf4a7f844e",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/baseline-final-profiler/report.json",
+      "profiler_sha256": "a99dc8dc05ea5fd8212c1012d4f30d982eeeb3cc26fc8d54071ff59ad06c4f08",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "8eb9db6964548c3be944f7394e6a732a39eb1d4edc258874309adc0c9718b776"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 381,
+          "observed_subprocess_launches": 381,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.434552021000854,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 381,
+          "observed_subprocess_launches": 381,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.042862443999184,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 381,
+          "observed_subprocess_launches": 381,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.229168338999443,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "0b376a69e516b375de47edeabe5d9226fc6077db2c5ceae042ad48fcbc9c426e",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/baseline-historical/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "59a526307c7c34ad8255a7b8c4c061e39f33b0d016eb13d01ce8aa1c31cbccdd"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": null,
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 8.309966266000629,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": null,
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.25452772600147,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": null,
+          "observed_git_launches": 1263,
+          "observed_subprocess_launches": 1263,
+          "original_status": "passed",
+          "suite_wall_seconds": 8.680710423001074,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": null,
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/baseline-summary/report.json",
+      "profiler_sha256": "8ceaf55063d4eea637afdcf77b1e1772e3b1f226be8944d1f970790a73c35ff9",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "d707e2deb1e2a70d8e073ba3c67198b83c6225b921f46eb9ec54bee88aaf5197"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 14.340571894999812,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 14.58891276400027,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 14.65614002700022,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "2097302c87d13fda5a253b654f5b3285e0dabe12c88215e27185ef5e02c6ec10",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-alias-contention/report.json",
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "revision": {
+        "head": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "f4a5f56a6c1b35f572d8686af43db405709704ef612a93ae305c55f129857946"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.2633380589995795,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.25338951699996,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 7.266620166999928,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 185,
+            "run": 185,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "2097302c87d13fda5a253b654f5b3285e0dabe12c88215e27185ef5e02c6ec10",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-alias-full/report.json",
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "revision": {
+        "head": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "a014db0fabb62ff01b1a1b4e213a10e9f8c6238839573e6896b3a4f862ebbf9a"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 15.782648464999511,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 16.273535824000646,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 15.636584322999624,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "047cc182e4d7585f959e6ceac71c75f560223d8d4adacb382e2b986085f83677",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-contention/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "f05ce2b23e2e81e2d4dc13da4a279614b9046217",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "12a642c867107c6f9dcbb43d778bb1b85b8228f14dc1faacee4673dc5d84c588"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 10.379630624000129,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 8.453682047000257,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.898117769000237,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "047cc182e4d7585f959e6ceac71c75f560223d8d4adacb382e2b986085f83677",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-full/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "f05ce2b23e2e81e2d4dc13da4a279614b9046217",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "e24558e850ac0394c2207eea136db3cf49b3c7afe7f92b883a6acb8eacf51424"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 39,
+          "observed_subprocess_launches": 39,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.105830145999789,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 39,
+          "observed_subprocess_launches": 39,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.265751756998725,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 39,
+          "observed_subprocess_launches": 39,
+          "original_status": "passed",
+          "suite_wall_seconds": 5.920229966999614,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 2,
+            "run": 2,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "7fa5f79a402143a37b912f5d8a994216462a0bb8c5abfbb4633feab1dd5234f7",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-historical/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "79457eecdde5ed9339225bd58a04cd28198562fe",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "e7a8b057cfc0be0c845e74dcbfcf4e2637fd49c2769cdc36d31f2c447563490e"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 500,
+          "observed_subprocess_launches": 500,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.260913355999946,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 500,
+          "observed_subprocess_launches": 500,
+          "original_status": "passed",
+          "suite_wall_seconds": 5.705866394999248,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 500,
+          "observed_subprocess_launches": 500,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.008455552999294,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "7fa5f79a402143a37b912f5d8a994216462a0bb8c5abfbb4633feab1dd5234f7",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-original/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "79457eecdde5ed9339225bd58a04cd28198562fe",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "0960c2c87b95bd5d34348366f9218794b28dfa576365e3cc1c0e95cfa84e170e"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 580,
+          "observed_subprocess_launches": 580,
+          "original_status": "passed",
+          "suite_wall_seconds": 8.094811042999936,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 2,
+          "measurement_status": "passed",
+          "observed_git_launches": 580,
+          "observed_subprocess_launches": 580,
+          "original_status": "passed",
+          "suite_wall_seconds": 9.232513172999461,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        },
+        {
+          "attempt": 3,
+          "measurement_status": "passed",
+          "observed_git_launches": 580,
+          "observed_subprocess_launches": 580,
+          "original_status": "passed",
+          "suite_wall_seconds": 6.6750911210001505,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 157,
+            "run": 157,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "5cf0922722b959d096b667041648d60aed3549639c9ed24170654901e358e339",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-original-cases/report.json",
+      "profiler_sha256": "a99dc8dc05ea5fd8212c1012d4f30d982eeeb3cc26fc8d54071ff59ad06c4f08",
+      "revision": {
+        "head": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+        "worktree_status": "M docs/README.md\n M docs/research/evidence-revisions.md\n M docs/research/evidence_revisions.py\n M docs/testing.md\n M tests/benchmarks/compilation/README.md\n M tests/benchmarks/compilation/contracts.py\n M tests/benchmarks/compilation/summarize.py\n M tests/benchmarks/compilation/test_historical_evidence.py\n M tests/benchmarks/compilation/test_summary.py\n M tests/benchmarks/compilation/test_verification.py\n M tests/benchmarks/compilation/verify.py\n?? docs/research/compilation-validation-reliability.md\n?? docs/research/compilation-validation/\n?? tests/benchmarks/compilation/profile_validation.py\n?? tests/benchmarks/compilation/test_profile_validation.py\n?? tests/benchmarks/compilation/test_validation_budget.py"
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "2edf7854d930dd6642b06b9bc3e09299219baf396747abd09801d4400531c5e6"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "measurement_status": "passed",
+          "observed_git_launches": 690,
+          "observed_subprocess_launches": 697,
+          "original_status": "passed",
+          "suite_wall_seconds": 17.641964041000392,
+          "tests": {
+            "errors": 0,
+            "failures": 0,
+            "loaded": 184,
+            "run": 184,
+            "skipped": 0,
+            "unexpected_successes": 0
+          }
+        }
+      ],
+      "build0c1_cleanup_qualification": "not established by v1 schema",
+      "inputs_sha256": "047cc182e4d7585f959e6ceac71c75f560223d8d4adacb382e2b986085f83677",
+      "original_status": "passed",
+      "path": "docs/research/compilation-validation/local/corrected-profile/report.json",
+      "profiler_sha256": "b674f19634e8005ebf2f1455bb541d91ccbefc5354746889516c9346e7f4aa17",
+      "revision": {
+        "head": "f05ce2b23e2e81e2d4dc13da4a279614b9046217",
+        "worktree_status": ""
+      },
+      "schema": "forge.validation-profile.v1",
+      "sha256": "ea7ee4a0f82cbc4ffdcbb23276dd2405381ca7b8108d740ebb4a1c8f699f62c2"
+    }
+  ],
+  "new_files_at_audit": [
+    {
+      "bytes": 32965,
+      "path": "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json",
+      "sha256": "ecd306282ebb7e1fad967758e1fda64b2e3dce4cc727c786bd3c92117b6e432e"
+    },
+    {
+      "bytes": 84543,
+      "path": "docs/research/compilation-validation/hosted-build-0c1-quality-linux.json",
+      "sha256": "a33dafff7d5ca27dd5244f51f14e7d58d451532ffab0480ef81686857c5396b5"
+    },
+    {
+      "bytes": 1264,
+      "path": "docs/research/compilation-validation/local/build-0c1-negative-control/result.json",
+      "sha256": "3a298e614842943fb4c1b7b0047b675eddb9ffbdca7d37006ab8bbe4e3b61d4b"
+    },
+    {
+      "bytes": 6997,
+      "path": "docs/research/compilation-validation/local/build-0c1-negative-control/reproduce.py",
+      "sha256": "6fffab38dd34753fba401be546c2d081fe0e6287330e8a49a64ec7baf4858bb7"
+    },
+    {
+      "bytes": 2180,
+      "path": "docs/research/compilation-validation/local/build-0c1-negative-control/provenance.json",
+      "sha256": "b0571298e64dc3be23fa6e748d77aa489c91a3a77d0a713b87a229bfa89b7c5e"
+    },
+    {
+      "bytes": 3125,
+      "path": "docs/research/compilation-validation/local/build-0c1-negative-control/README.md",
+      "sha256": "4dc13fc331b6217c37ce4b60042e741d62945675bad33946b31cd825da357d68"
+    }
+  ],
+  "remaining_at_audit": [
+    "Produce and retain repeated corrected BUILD.0c.1 local measurements with exact final-source identities, workload counts and cleanup qualification, preserving failed or incomplete attempts.",
+    "Run the applicable corrected-source controls; the old negative-control outcome alone does not establish the correction.",
+    "Retain final ordinary PR CI outcomes and actual native summary durations/margins if allocation is available; otherwise preserve exact blocked jobs/head and report incomplete qualification."
+  ],
+  "schema": "forge.build0c1.evidence-consolidation-audit.v1",
+  "scope": "Checkpoint retention audit plus BUILD.0c.1 pre-mutation hosted observation and old-source negative control. It is not a final corrected-source qualification report.",
+  "source_bundle": {
+    "bundle": "docs/research/compilation-validation/local-implementation.bundle",
+    "bytes": 65618,
+    "commits": {
+      "corrected original157tests": {
+        "commit": "79457eecdde5ed9339225bd58a04cd28198562fe",
+        "tree": "b73530af6542f4ad4a7da787c874ffd136ef310f"
+      },
+      "corrected required184tests": {
+        "commit": "f05ce2b23e2e81e2d4dc13da4a279614b9046217",
+        "tree": "0df92f832009b554605a65cc3ab41c367dacf7ea"
+      },
+      "retained local evidence": {
+        "commit": "d040256614f383e8d6298f01fe58ed738931e1c7",
+        "tree": "71cc6424fede1dec01ecfb897ebfb09ac8163893"
+      }
+    },
+    "prerequisite": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "reason": "Local measurements preceded GitHub-app publication. The app supplies its own commit author/timestamp, so this bundle preserves exact locally measured commit identities.",
+    "schema": "forge.build0c.source-bundle.v1",
+    "sha256": "b58ef91a049e83d718539802aad47b3c8acecb9fcfd7c9d51d3c9d4b1329514c"
+  },
+  "verification_at_audit": {
+    "all_checkpoint_file_blobs_match": true,
+    "all_required_evidence_paths_exist": true,
+    "linux_decoded_log_round_trip": "Exact byte equality to the acquired decoded log; SHA256 f55842f09b59a5c27f7903f3a7792919638f29b2b9b7239f683d217c9b63c087.",
+    "negative_control_reproduction_syntax": "passed; reproduced execution was not rerun during evidence consolidation",
+    "new_file_whitespace_check": "passed with git diff --no-index --check; raw log text is preserved using JSON escaping.",
+    "new_json_parse": "passed",
+    "old_source_sha256_from_git": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+    "source_bundle_git_verify_exit_code": 0,
+    "source_bundle_git_verify_output": "The bundle contains this ref:\nd040256614f383e8d6298f01fe58ed738931e1c7 refs/heads/fix/build-0c-validation-budgets\nThe bundle requires this ref:\n7cfd438fa77baa7feff14261b03a206b8738ffe5 \nThe bundle uses this hash algorithm: sha1\ndocs/research/compilation-validation/local-implementation.bundle is okay\n",
+    "source_bundle_sha256_matches_manifest": true
+  }
+}

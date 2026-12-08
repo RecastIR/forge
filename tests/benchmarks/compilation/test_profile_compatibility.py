@@ -287,8 +287,8 @@ class ProducerCompatibilityTests(unittest.TestCase):
         paths.update(contracts.BUILD1A_SOURCE_CONTRACT)
         paths.add(contracts.CALIBRATION_WORKFLOW)
         source = {path: (contracts.ROOT / path).read_bytes() for path in paths}
-        history = mock.Mock(spec=["read"])
-        history.read.side_effect = lambda revision, path: source[path]
+        history = mock.Mock(spec=["read_many"])
+        history.read_many.side_effect = lambda revision, paths: {path: source[path] for path in paths}
         self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
         source["cli/src/commands/lift_execution.cpp"] += b"// changed ownership\n"
         with self.assertRaisesRegex(ValueError, "unqualified compiler observation"):
@@ -305,8 +305,8 @@ class ProducerCompatibilityTests(unittest.TestCase):
         paths.update(contracts.BUILD1A_SOURCE_CONTRACT)
         paths.add(contracts.CALIBRATION_WORKFLOW)
         source = {path: (contracts.ROOT / path).read_bytes() for path in paths}
-        history = mock.Mock(spec=["read"])
-        history.read.side_effect = lambda revision, path: source[path]
+        history = mock.Mock(spec=["read_many"])
+        history.read_many.side_effect = lambda revision, paths: {path: source[path] for path in paths}
         for mode in ("object", "ir"):
             manifest.update(configuration={"mode": mode}, native_darwin_arm64=False)
             with self.subTest(mode=mode):
