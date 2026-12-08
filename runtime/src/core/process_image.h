@@ -10,8 +10,11 @@ namespace forge::runtime {
     // The commit ceiling of a managed occurrence, in guest bytes. It is an enforcement parameter,
     // not a Windows commit limit. A version 6 image with sections and every version 7 or 8 image
     // commits less than 2^33 + 4 KiB, because rows lie in headers or in sections whose RVA and
-    // size are 32-bit. The CRT heap budget stays below 64 MiB, and the primary stack and CRT
-    // streams add less than 32 KiB, which leaves almost 8 GiB for process parameters.
+    // size are 32-bit. The CRT heap budget stays below 64 MiB, the CRT streams below 13 KiB and
+    // the primary stack is 4 KiB. The command-line, environment and startup-string limits bound
+    // process parameters to 2,326,633 bytes. Such an occurrence commits less than 8.07 GiB.
+    // Aliasing rows of a version 1 to 5 image and a sectionless version 6 image have no bound
+    // below the ceiling.
     inline constexpr uint64_t processCommitLimit = uint64_t{1} << 34U;
 
     template <typename T> std::span<const T> tableRows(const T *table, uint64_t count) {

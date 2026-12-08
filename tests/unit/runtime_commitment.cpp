@@ -9,8 +9,11 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <mutex>
+#include <span>
+#include <string>
 #include <sys/mman.h>
 #include <vector>
 
@@ -217,11 +220,14 @@ namespace {
     };
 
     // Register and, when that succeeds, run one artifact in a fresh process.
-    Registration registerAndRun(const forge_rt_artifact &artifact) {
+    Registration registerAndRun(const forge_rt_artifact &artifact,
+                                const forge_rt_process_startup *startup = nullptr) {
         forge_rt_process *process = nullptr;
         REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
         Registration outcome;
-        outcome.registered = forge_rt_process_register(process, &artifact);
+        outcome.registered =
+            startup ? forge_rt_process_register_with_startup(process, &artifact, startup)
+                    : forge_rt_process_register(process, &artifact);
         forge_rt_process_state state = 0;
         REQUIRE(forge_rt_process_get_state(process, &state) == FORGE_RT_OK);
 
@@ -334,7 +340,9 @@ namespace {
         lentCharge = page;
         REQUIRE(returned(registerAndRun(
             immutableImage(page, smallBacking, &smallRow, 1, measureWindowsCharge))));
-        REQUIRE(windowsCharge != 0 && windowsCharge < page * 64);
+        // Without a consuming import, the Windows state lends the TIB stack bounds, the TIB self
+        // pointer and the errno cell.
+        REQUIRE(windowsCharge == 16 + 8 + 4);
 
         const auto admitted = processCommitLimit - windowsCharge - FORGE_RT_STACK_SIZE;
         const Reservation reservation(processCommitLimit + page);
@@ -471,6 +479,144 @@ namespace {
         REQUIRE(
             returned(registerAndRun(artifact.header.protection.pe.functions.crt.named.artifact)));
     }
+
+    // The process-parameters allocation at entry: the bytes its runs commit, and its extent.
+    uint64_t parameterCommitted = 0, parameterExtent = 0;
+
+    void measureParameterCharge(forge_rt_execution *execution) {
+        auto &instance = *execution->instance;
+
+        {
+            const std::lock_guard lock(instance.mutex);
+            const auto &space = instance.addressSpace;
+            REQUIRE(balanced(space));
+            const auto allocation = std::ranges::find(
+                space.allocations(), AllocationKind::ProcessParameters, &Allocation::kind);
+            REQUIRE(allocation != space.allocations().end());
+            parameterExtent = allocation->size;
+            parameterCommitted = 0;
+
+            for (const auto &run : space.pageRuns()) {
+                if (run.allocation.value == allocation->id.value &&
+                    run.state.commitment == Commitment::Committed) {
+                    parameterCommitted += run.last - run.first + 1;
+                }
+            }
+        }
+
+        returnToHost(execution);
+    }
+
+    // The bytes the parameter rows lend, derived from the inputs alone, for an artifact that
+    // reads the command line through GetCommandLineA, __getmainargs and _acmdln, the
+    // environment through __initenv and the startup strings through GetStartupInfoA. No
+    // argument holds a space, tab, quote or backslash, so the command line joins them with
+    // single spaces. The reserved TEB hole and the alignment between rows lend nothing.
+    uint64_t parameterBytes(const std::string &path, std::span<const std::string> arguments,
+                            std::span<const std::string> environment) {
+        uint64_t command = path.size(), variables = 0;
+
+        for (const auto &argument : arguments) {
+            command += 1 + argument.size();
+        }
+
+        for (const auto &variable : environment) {
+            variables += variable.size() + 1;
+        }
+
+        constexpr uint64_t tib = 16 + 8, errnoCell = 4, crtCells = 24;
+        // Both command lines are NUL-terminated, in one-byte and two-byte units.
+        const auto commandLines = (command + 1) * 3;
+        // The CRT block: its cells, _acmdln, then the aligned __initenv table and its strings.
+        const auto table = (crtCells + command + 1 + 7) & ~uint64_t{7};
+        const auto crtBlock = table + (environment.size() + 1) * 8 + variables;
+        // Each startup string in both encodings: shell, desktop and the executable path.
+        const auto startupText = [](uint64_t length) { return (length + 1) * 3; };
+        const auto startup = startupText(0) + startupText(std::strlen("winsta0\\default")) +
+                             startupText(path.size());
+
+        return tib + errnoCell + commandLines + crtBlock + startup;
+    }
+
+    // Process parameters commit exactly the rows they lend, which stay below the allocation's
+    // extent. The enforced input limits bound that charge: a 32,766-character executable path,
+    // which is also the whole command line, and a 1 MiB environment of 131,072 entries reach
+    // the bound exactly, and one character or entry more is refused.
+    void testParameterCharge() {
+        std::array<uint8_t, 0x200> headers{};
+        const forge_rt_backing backings[]{{headers.size(), headers.data(), nullptr, 0},
+                                          {16, nullptr, nullptr, 0}};
+        const forge_rt_region_template rows[]{
+            {sectionImageBase, headers.size(), 0, 0, FORGE_RT_READ},
+            {sectionImageBase + page, 16, 1, 0, FORGE_RT_READ}};
+        constexpr forge_rt_data_import slots[]{{0x1000, FORGE_RT_CRT_ACMDLN},
+                                               {0x1008, FORGE_RT_CRT_INITENV}};
+        constexpr forge_rt_import imports[]{{"kernel32.dll", "GetCommandLineA"},
+                                            {"msvcrt.dll", "__getmainargs"},
+                                            {"kernel32.dll", "GetStartupInfoA"}};
+        const forge_rt_artifact descriptor{FORGE_RT_CRT_ARTIFACT_VERSION,
+                                           sectionImageBase,
+                                           2 * page,
+                                           0,
+                                           0,
+                                           backings,
+                                           std::size(backings),
+                                           rows,
+                                           std::size(rows),
+                                           imports,
+                                           std::size(imports),
+                                           measureParameterCharge};
+        const forge_rt_crt_artifact artifact{{descriptor, "charge.exe"}, slots, std::size(slots)};
+
+        const auto charge = [&](const std::string &path, std::span<const std::string> arguments,
+                                std::span<const std::string> environment) {
+            std::vector<const char *> argumentText, variableText;
+
+            for (const auto &argument : arguments) {
+                argumentText.push_back(argument.c_str());
+            }
+
+            for (const auto &variable : environment) {
+                variableText.push_back(variable.c_str());
+            }
+
+            const forge_rt_process_startup startup{path.c_str(), argumentText.size(),
+                                                   argumentText.data(), variableText.size(),
+                                                   variableText.data()};
+            parameterCommitted = parameterExtent = 0;
+            const auto outcome = registerAndRun(artifact.named.artifact, &startup);
+
+            if (outcome.registered != FORGE_RT_OK) {
+                return outcome.registered;
+            }
+
+            REQUIRE(returned(outcome));
+            REQUIRE(parameterCommitted == parameterBytes(path, arguments, environment));
+            REQUIRE(parameterCommitted < parameterExtent);
+            return FORGE_RT_OK;
+        };
+
+        const std::string modestArguments[]{"first", "second-argument"};
+        const std::string modestEnvironment[]{"A=1", "FORGE_CHARGE=modest"};
+        REQUIRE(charge("C:\\charge\\modest.exe", modestArguments, modestEnvironment) ==
+                FORGE_RT_OK);
+
+        // 131,072 variables of seven characters and a NUL fill the 1 MiB environment.
+        const auto longest = "C:\\" + std::string(32763, 'x');
+        std::vector<std::string> fullEnvironment(131072, "CHARGE=");
+        REQUIRE(parameterBytes(longest, {}, fullEnvironment) == 2326633);
+        REQUIRE(charge(longest, {}, fullEnvironment) == FORGE_RT_OK);
+        REQUIRE(parameterCommitted == 2326633);
+
+        const std::string oneArgument[]{"a"};
+        REQUIRE(charge(longest + "x", {}, fullEnvironment) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(charge(longest, oneArgument, fullEnvironment) == FORGE_RT_INVALID_ARGUMENT);
+        fullEnvironment.front() = "CHARGES=";
+        REQUIRE(charge(longest, {}, fullEnvironment) == FORGE_RT_INVALID_ARGUMENT);
+        fullEnvironment.front() = "CHARGE=";
+        fullEnvironment.emplace_back("CHARGE=");
+        REQUIRE(charge(longest, {}, fullEnvironment) == FORGE_RT_INVALID_ARGUMENT);
+    }
 } // namespace
 
 void testRuntimeCommitment() {
@@ -478,5 +624,6 @@ void testRuntimeCommitment() {
     testRepresentableAccount();
     testStackSlot();
     testRegistrationCeiling();
+    testParameterCharge();
     testMaximalSections();
 }
