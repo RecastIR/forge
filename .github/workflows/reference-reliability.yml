@@ -103,7 +103,7 @@ jobs:
         run: |
           mkdir -p evidence
           list=tests/differential/reference/executable-inputs.txt
-          (cd executables && find . -mindepth 1 -maxdepth 1 ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | diff -u "../$list" - && sha256sum --strict --check --quiet SHA256SUMS)
+          (cd executables && find . -mindepth 1 -maxdepth 1 ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | diff -u --strip-trailing-cr "../$list" - && sha256sum --strict --check --quiet SHA256SUMS)
           echo "executables_sha256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)" > evidence/inputs.txt
           echo "source_run=${{ needs.source.outputs.run_id }}" >> evidence/inputs.txt
       - name: Record Windows host state
