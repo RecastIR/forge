@@ -109,6 +109,8 @@ typedef struct forge_rt_backing {
     uint64_t fragmentCount;
 } forge_rt_backing;
 
+/* An executable row must name immutable backing and may not also be writable. Writable rows
+ * never name immutable backing, so no guest route can change executable bytes. */
 typedef struct forge_rt_region_template {
     uint64_t start;
     uint64_t size;

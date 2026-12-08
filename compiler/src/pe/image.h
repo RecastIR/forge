@@ -37,6 +37,9 @@ namespace forge {
         }
 
         bool writableData() const { return permissions == "rw-" && !discardable; }
+
+        // Guest writes may change these instruction bytes, so no compiled code may depend on them.
+        bool writableCode() const { return permissions[1] == 'w' && permissions[2] == 'x'; }
     };
 
     struct RvaRange {

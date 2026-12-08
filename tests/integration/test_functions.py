@@ -1223,7 +1223,118 @@ class Lift(Case):
                          (hex(caller), callee))
 
 
+IMAGE_SCN_MEM_WRITE = 0x80000000
+
+
+class WritableCode(Case):
+    """MEM.G10: compiled code must depend on executable bytes that cannot change."""
+
+    # The admission paths that consume .wcode bytes, declared independently of the recovery
+    # implementation: (root, admitted target, code, message). The test requires that it exercises
+    # exactly these paths, so a new path needs a new row.
+    INVENTORY = {
+        "selected_root": ("wc_root", None, "ENTRY_WRITABLE_CODE",
+                          "function bytes are in writable executable section .wcode"),
+        "direct_callee": ("call_callee", "wc_callee", "LIFT_UNSUPPORTED_CONTROL_FLOW",
+                          "function bytes are in writable executable section .wcode"),
+        "lea_register_target": ("call_lea", "wc_lea_target", "LIFT_UNSUPPORTED_CONTROL_FLOW",
+                                "function bytes are in writable executable section .wcode"),
+        "cell_register_target": ("call_cell", "wc_cell_target", "LIFT_UNSUPPORTED_CONTROL_FLOW",
+                                 "function bytes are in writable executable section .wcode"),
+        "inferred_leaf": ("call_leaf", "wc_leaf", "LIFT_UNSUPPORTED_CONTROL_FLOW",
+                          "inferred leaf requires immutable executable bytes in section .wcode"),
+        "tail_target": ("tail_jump", "wc_tail", "LIFT_UNSUPPORTED_CONTROL_FLOW",
+                        "tail jump requires immutable target code"),
+    }
+
+    def setUp(self):
+        super().setUp()
+        self.original = (FIXTURES / "writable-code.exe").read_bytes()
+        self.layout = Layout(self.original)
+        module = self.report(FIXTURES / "writable-code.exe")["modules"][0]
+        self.exports = {name: int(entry["rva"], 16) for entry in module["exports"]
+                        for name in entry["names"]}
+        self.sections = {section["name"]: section for section in module["sections"]}
+
+    def image(self, writable):
+        data = bytearray(self.original)
+        if writable:
+            flags = self.layout.section_header(int(self.sections[writable]["rva"], 16)) + 36
+            struct.pack_into("<I", data, flags, self.layout.u32(flags) | IMAGE_SCN_MEM_WRITE)
+        image = self.dir / "writable-code.exe"
+        image.write_bytes(data)
+        return image
+
+    def lift(self, image, root, code=0):
+        output = self.dir / "lifted.ll"
+        output.write_text("previous IR")
+        p = self.invoke("lift", image, "--rva", hex(self.exports[root]), "--signature", "i64(i64,i64)",
+                        "--output", output, "--diagnostics-format", "json", code=code)
+        return p, output
+
+    def test_permissions_are_independent_evidence(self):
+        self.assertEqual(self.sections[".wcode"]["permissions"], "r-x")
+        self.assertEqual(self.sections[".text"]["permissions"], "r-x")
+        self.assertEqual(self.sections[".data"]["permissions"], "rw-")
+        for root, target, _, _ in self.INVENTORY.values():
+            section = self.layout.section_header(self.exports[target or root])
+            self.assertEqual(section, self.layout.section_header(int(self.sections[".wcode"]["rva"], 16)))
+
+    def test_immutable_code_is_admitted(self):
+        image = self.image(None)
+        for path, (root, target, _, _) in self.INVENTORY.items():
+            with self.subTest(path=path):
+                _, output = self.lift(image, root)
+                ir = output.read_text()
+                if target:
+                    self.assertIn(f"forge_guest_{self.exports[target]:x}", ir)
+
+    def test_writable_code_is_rejected_on_every_path(self):
+        image = self.image(".wcode")
+        exercised = set()
+        for path, (root, target, code, message) in self.INVENTORY.items():
+            with self.subTest(path=path):
+                p, output = self.lift(image, root, code=1)
+                failure = json.loads(p.stderr)
+                self.assertEqual(failure["code"], code, failure)
+                self.assertIn(message, failure["message"])
+                # Rejection happens before publication: the previous output survives.
+                self.assertEqual(output.read_text(), "previous IR")
+                if target:
+                    self.assertEqual(failure["context"]["branch_target"], self.exports[target])
+                else:
+                    self.assertEqual(failure["context"]["entry_rva"], hex(self.exports[root]))
+                exercised.add(path)
+        self.assertEqual(exercised, set(self.INVENTORY))
+
+    def test_writable_code_does_not_restrict_other_code_or_data(self):
+        # Writable .wcode leaves roots whose code and data are elsewhere admitted.
+        _, output = self.lift(self.image(".wcode"), "write_data")
+        self.assertIn("define", output.read_text())
+
+    def test_writable_root_section_rejects_the_root(self):
+        p, _ = self.lift(self.image(".text"), "write_data", code=1)
+        failure = json.loads(p.stderr)
+        self.assertEqual(failure["code"], "ENTRY_WRITABLE_CODE")
+        self.assertIn("writable executable section .text", failure["message"])
+
+    def test_unsupported_relocation_keeps_its_diagnostic(self):
+        # Relocation overlap is checked before writability, so earlier diagnostics stay stable.
+        data = bytearray(self.image(".wcode").read_bytes())
+        root = self.exports["wc_root"]
+        reloc = self.layout.file_offset(self.layout.directory(5)[0])
+        struct.pack_into("<I", data, reloc, root & ~0xfff)
+        struct.pack_into("<H", data, reloc + 8, 0xa000 | (root & 0xfff))
+        image = self.dir / "relocated.exe"
+        image.write_bytes(data)
+        p, _ = self.lift(image, "wc_root", code=1)
+        self.assertEqual(json.loads(p.stderr)["code"], "ENTRY_RELOCATION_OVERLAP")
+
+
 if __name__ == "__main__":
-    suite = {"discovery": Discovery, "lift": Lift}[SUITE]
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(suite))
+    # WritableCode runs with Lift, so the CTest registration that observation contracts bind stays unchanged.
+    cases = {"discovery": (Discovery,), "lift": (Lift, WritableCode)}[SUITE]
+    loader = unittest.defaultTestLoader
+    suite = unittest.TestSuite(loader.loadTestsFromTestCase(case) for case in cases)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
     sys.exit(not result.wasSuccessful())

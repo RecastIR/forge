@@ -873,8 +873,23 @@ namespace {
         broken.back().permissions = FORGE_RT_READ | FORGE_RT_WRITE;
         invalid.regions = broken.data();
         REQUIRE(forge_rt_process_register(process.get(), &invalid) == FORGE_RT_INVALID_ARGUMENT);
+
+        // MEM.G10: executable rows must view the immutable template that was translated. A
+        // per-process copy is writable storage, and no row may combine write with execute.
+        broken = std::to_array(regions);
+        broken[1].permissions = FORGE_RT_READ | FORGE_RT_EXECUTE; // Mutable backing 0.
+        REQUIRE(forge_rt_process_register(process.get(), &invalid) == FORGE_RT_INVALID_ARGUMENT);
+        broken = std::to_array(regions);
+        broken.front().permissions = FORGE_RT_READ | FORGE_RT_WRITE | FORGE_RT_EXECUTE;
+        REQUIRE(forge_rt_process_register(process.get(), &invalid) == FORGE_RT_INVALID_ARGUMENT);
         expectState(process.get(), FORGE_RT_PROCESS_CREATED);
         rejectRun(process.get(), FORGE_RT_INVALID_STATE);
+
+        // Executable rows over the immutable template remain valid.
+        broken = std::to_array(regions);
+        broken.back().permissions = FORGE_RT_READ | FORGE_RT_EXECUTE;
+        const auto executable = create();
+        REQUIRE(forge_rt_process_register(executable.get(), &invalid) == FORGE_RT_OK);
 
         REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);
         REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);

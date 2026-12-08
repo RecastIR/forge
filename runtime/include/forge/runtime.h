@@ -86,7 +86,10 @@ typedef uint64_t forge_rt_invocation_token;
  * null claim. The owner keeps descriptors, row tables and claim words outside guest-accessible
  * storage. Only the runtime may access the claim word once registration begins. Keep the
  * descriptor and its ordered, disjoint rows immutable and their backing live at stable
- * addresses while borrowed. */
+ * addresses while borrowed. Compiled guest code depends on executable bytes: a row may not
+ * combine FORGE_RT_WRITE with FORGE_RT_EXECUTE, and the bytes of an executable row may not
+ * overlap those of any writable row or stack in the same instance. Registration rejects
+ * either before publishing anything. */
 typedef struct forge_rt_image_region {
     uint64_t start;
     uint64_t size;

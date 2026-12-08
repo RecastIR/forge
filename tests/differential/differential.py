@@ -118,12 +118,14 @@ def resolve_function(module, analysis, rva, description):
     end = int(field(rows[0], "end_rva", str), 16)
     if not 0 <= rva < end <= 0xffffffff:
         raise ValueError("invalid discovered function extent")
-    offsets = []
+    offsets, writable = [], False
     for section in field(module, "sections", list):
         start = int(field(section, "rva", str), 16)
         extent = min(field(section, "virtual_size", int), field(section, "raw_size", int))
-        if start <= rva and end <= start + extent and field(section, "permissions", str).endswith("x"):
+        permissions = field(section, "permissions", str)
+        if start <= rva and end <= start + extent and permissions.endswith("x"):
             offsets.append(field(section, "file_offset", int) + rva - start)
+            writable = permissions[1:2] == "w"
     if len(offsets) != 1 or offsets[0] < 0:
         raise ValueError("function range requires one executable file-backed section")
 
@@ -135,7 +137,7 @@ def resolve_function(module, analysis, rva, description):
 
     relocated = any(overlaps(reloc) for block in field(module, "relocations", list)
                     for reloc in field(block, "entries", list))
-    return SelectedFunction(rva, end, offsets[0], module["image_kind"], relocated)
+    return SelectedFunction(rva, end, offsets[0], module["image_kind"], relocated, writable_code=writable)
 
 
 def verified_call_target(image, module, caller, site, forge, *, require_continuation,

@@ -114,8 +114,9 @@ class Imports(Case):
         writable = self.patch(("48ff25", slot))
         flags = self.layout.section_header(self.root) + 36
         struct.pack_into("<I", writable, flags, self.layout.u32(flags) | 0x80000000)
-        ctx = self.invoke_lift(writable, reason="mutable", code=unsupported, symbol="GetLastError")
-        self.assertEqual(ctx["bytes"], writable[self.code:self.code+7].hex())
+        # Writable caller code is rejected when its function is admitted, before the IAT tail.
+        ctx = self.invoke_lift(writable, reason="writable executable section .text", code="ENTRY_WRITABLE_CODE")
+        self.assertEqual(ctx["entry_rva"], hex(self.root))
 
     def parse_failure(self, modified=None):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
@@ -278,9 +279,10 @@ class Imports(Case):
             self.invoke_lift(data, reason="overlaps a proven import thunk",
                              code="LIFT_UNSUPPORTED_CONTROL_FLOW")
 
+        # Writable caller code is rejected when its function is admitted, before the thunk proof.
         data = image(thunk)
         struct.pack_into("<I", data, text + 36, self.layout.u32(text + 36) | 0x80000000)
-        self.invoke_lift(data, reason="mutable", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.invoke_lift(data, reason="writable executable section .text", code="ENTRY_WRITABLE_CODE")
 
     def test_process_services_require_managed_entry(self):
         slot = self.slots["GetLastError"]

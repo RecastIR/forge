@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce"
+      "contract_sha256": "6d584679c28e41ccbae00b53694fb5c56588e6f1be2e03b0752a22370fa91f49"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4"
+      "contract_sha256": "25ef6c392db467a5b5a08a69787d71045769559ea7798d10f234cdb80eef31c4"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60"
+      "contract_sha256": "c2599675534843b5d694da1a4572747dc51e6298d5a54ef3b12aa85cd352d2af"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0"
+      "contract_sha256": "25fd87c6d9aad02a4d952f8e1e5356b02f2d7fb2d630f5c3c69f4a8a3985c4b9"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7"
+      "contract_sha256": "56ea02f35c0ddb73e32e57d5fc673fdd97c9ef1337edc6d0016e1d3780f3c847"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980"
+      "contract_sha256": "58e70f838f7d88f5cdba4e16c5ee0712879d4e3014839e00a2023e6bcb2d7859"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36"
+      "contract_sha256": "5cc14aaf439a69773f1df0084b3e145cbea23c73bef5991ca71a88b5c6168e20"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013"
+      "contract_sha256": "24a10d03c56e7546e0a56cd236029800d386eb95366ec91b39f6e864524f4a92"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb"
+      "contract_sha256": "d95f7b9f7f8faadae31f330875325f153f1c1ebb4efba3626e34e5d46a607913"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899"
+      "contract_sha256": "dbc906346ed512bacce382eb2e9411d0b1787fcd0385ca17821fe797cd11392c"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9"
+      "contract_sha256": "2e16ee70b6f102e07466dc5c2ae4444ef916e716e7843121c09a721fed850141"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -59,7 +59,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d"
+      "contract_sha256": "8e05929ee337abe8a8a0c304f185d36b41b0c28fb32f82791d19b915a081939e"
     }
   ],
   "changes": [
@@ -422,6 +422,78 @@
       "from_sha256": "9ec4623a1e95fae65d74247d98c4846665d77120ec3d10d9d153c921c185cad9",
       "to_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
       "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
+      "to_sha256": "6d584679c28e41ccbae00b53694fb5c56588e6f1be2e03b0752a22370fa91f49",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
+      "to_sha256": "25ef6c392db467a5b5a08a69787d71045769559ea7798d10f234cdb80eef31c4",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
+      "to_sha256": "c2599675534843b5d694da1a4572747dc51e6298d5a54ef3b12aa85cd352d2af",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
+      "to_sha256": "25fd87c6d9aad02a4d952f8e1e5356b02f2d7fb2d630f5c3c69f4a8a3985c4b9",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
+      "to_sha256": "56ea02f35c0ddb73e32e57d5fc673fdd97c9ef1337edc6d0016e1d3780f3c847",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
+      "to_sha256": "58e70f838f7d88f5cdba4e16c5ee0712879d4e3014839e00a2023e6bcb2d7859",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
+      "to_sha256": "5cc14aaf439a69773f1df0084b3e145cbea23c73bef5991ca71a88b5c6168e20",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
+      "to_sha256": "24a10d03c56e7546e0a56cd236029800d386eb95366ec91b39f6e864524f4a92",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
+      "to_sha256": "d95f7b9f7f8faadae31f330875325f153f1c1ebb4efba3626e34e5d46a607913",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
+      "to_sha256": "dbc906346ed512bacce382eb2e9411d0b1787fcd0385ca17821fe797cd11392c",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
+      "to_sha256": "2e16ee70b6f102e07466dc5c2ae4444ef916e716e7843121c09a721fed850141",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
+      "to_sha256": "8e05929ee337abe8a8a0c304f185d36b41b0c28fb32f82791d19b915a081939e",
+      "reason": "MEM.G10 review transition at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: bind the reviewed observer successors for the MEM.G10 oracle change. Identity, admission, obligations, associations and required configurations are unchanged. This transition is not evidence of instruction correctness and cannot promote a form without applicable complete evidence."
     }
   ],
   "observation_contracts": [
@@ -453,6 +525,12 @@
       "id": "ordinary.arithmetic.flag_add.v5",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v6",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "0d8e9ac85a4313e2d644d729d8bb5ae728654ed29503df777994760bf349cf0d",
       "active": true
     },
     {
@@ -465,6 +543,12 @@
       "id": "ordinary.arithmetic.observe_add_byte.v2",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v3",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "d7dcab67dafb54169c46863b10547be65dc934a2d4131afd6daddecb113c4bf6",
       "active": true
     },
     {
@@ -477,6 +561,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.v2",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "5c1bcc146e9d98a7cfbfedfad01e5d13257b8d3206227a97fd307ea93db3016a",
       "active": true
     },
     {
@@ -489,6 +579,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.v2",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "6c9b5bac9aede96650353b1302976baef533a81a4460e789bfa2878ce0bf228a",
       "active": true
     },
     {
@@ -501,6 +597,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.v2",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "5f63dd6459fb027690488027286fbae0b263b63cd0319e24e1230f6eb6c0f56a",
       "active": true
     },
     {
@@ -513,6 +615,12 @@
       "id": "ordinary.arithmetic.observe_shr_dword.v2",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "e8d57415cc5bd0c6cef3058e3e43be4164a0743ca4f53f1d21a21609fff9fc9f",
       "active": true
     },
     {
@@ -543,6 +651,12 @@
       "id": "ordinary.arithmetic.shift_dword.v5",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v6",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "92b7d055a7f7afcae776242b1e1e2624000eca9ea46a5c04166a71c451780c5d",
       "active": true
     }
   ],
@@ -778,6 +892,62 @@
       "to_id": "ordinary.arithmetic.shift_dword.v5",
       "to_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required. CPU.3c independently used ordinary.arithmetic.shift_dword.v2 with SHA256 4d3d58f3a68aece9286db95cbbe57db31e492bcf4f3265be5abafa58f6e5dd89 at c972ba3dcb74f35a3fcce82c573ff9d62c903637; that original definition and its receipts remain historical at the recorded source revision and are not replaced by main's differently hashed v2. This successor follows main v4 without relabeling either historical object."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v5",
+      "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "to_id": "ordinary.arithmetic.flag_add.v6",
+      "to_sha256": "0d8e9ac85a4313e2d644d729d8bb5ae728654ed29503df777994760bf349cf0d",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v2",
+      "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "to_sha256": "d7dcab67dafb54169c46863b10547be65dc934a2d4131afd6daddecb113c4bf6",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "to_sha256": "5c1bcc146e9d98a7cfbfedfad01e5d13257b8d3206227a97fd307ea93db3016a",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "to_sha256": "6c9b5bac9aede96650353b1302976baef533a81a4460e789bfa2878ce0bf228a",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "to_sha256": "5f63dd6459fb027690488027286fbae0b263b63cd0319e24e1230f6eb6c0f56a",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "to_sha256": "e8d57415cc5bd0c6cef3058e3e43be4164a0743ca4f53f1d21a21609fff9fc9f",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v5",
+      "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "to_id": "ordinary.arithmetic.shift_dword.v6",
+      "to_sha256": "92b7d055a7f7afcae776242b1e1e2624000eca9ea46a5c04166a71c451780c5d",
+      "reason": "MEM.G10 at main 9860bc2bac5a7536ffa863abd8b00b4685ccf24b: retain the previous immutable contract and bind the changed shared observer files tests/differential/differential.py and tests/differential/lift_diagnostics.py. The oracle gains the ENTRY_WRITABLE_CODE catalogue entry and a writable-code entry restriction; it does not change how this case's observations are produced, projected or compared. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
     }
   ]
 }

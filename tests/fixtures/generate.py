@@ -114,7 +114,7 @@ def generate(output, mc, link, dlltool, clang, readobj):
         sources = Path(__file__).resolve().parent
         for name in ("executable-return", "executable-call", "executable-data", "executable-fault",
                      "executable-tib", "executable-guarded-call", "executable-prefixed-nop",
-                     "recursive-continuation"):
+                     "recursive-continuation", "writable-code"):
             image(f"{name}.exe", (sources / f"{name}.s").read_text())
         protect_def = work / "memory.def"
         protect_def.write_text("LIBRARY KERNEL32.dll\nEXPORTS\nVirtualProtect\nVirtualAlloc\nVirtualFree\nVirtualQuery\nGetSystemInfo\n")

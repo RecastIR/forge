@@ -29,7 +29,7 @@ FAILURE_KINDS = {
     ("analysis", "internal"): {"ANALYSIS_INTERNAL"},
     ("entry", "invalid_input"): {"ENTRY_INVALID_START", "ENTRY_UNMAPPED_CODE"},
     ("entry", "unsupported"): {"ENTRY_DLL", "ENTRY_UNWIND_VERSION", "ENTRY_CHAINED_FRAGMENT",
-                               "ENTRY_RELOCATION_OVERLAP"},
+                               "ENTRY_RELOCATION_OVERLAP", "ENTRY_WRITABLE_CODE"},
     ("entry", "internal"): {"ENTRY_INTERNAL"},
     ("lifting", "invalid_input"): {"LIFT_INVALID_ENCODING", *INVALID_TARGETS},
     ("lifting", "unsupported"): {"LIFT_FUNCTION_SIZE", *INSTRUCTION_FAILURES},
@@ -50,12 +50,16 @@ class SelectedFunction:
     image_kind: str
     relocation_overlap: bool
     recorded: bool = True
+    # The inspected section permits guest writes to these instruction bytes.
+    writable_code: bool = False
 
     def entry_restriction(self):
         if self.image_kind == "dll":
             return "ENTRY_DLL"
         if self.relocation_overlap:
             return "ENTRY_RELOCATION_OVERLAP"
+        if self.writable_code:
+            return "ENTRY_WRITABLE_CODE"
         if self.end - self.start > 64 * 1024:
             return "LIFT_FUNCTION_SIZE"
         return None

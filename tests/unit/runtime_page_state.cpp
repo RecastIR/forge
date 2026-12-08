@@ -690,12 +690,12 @@ namespace {
         return steps;
     }
 
-    // An execute-read section that aliases realized bytes stays execute-read, and it ends the
-    // private stretch of the writable section before it.
+    // An execute-read section stays execute-read beside realized bytes, and it ends the private
+    // stretch of the writable section before it. Its bytes are a backing of their own (MEM.G10).
     void checkExecuteBoundary() {
         constexpr uint64_t base = 0x70000000;
-        Image image(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page},
-                    {{page, 2 * page, 0, 0, rw}, {3 * page, page, 0, page, rx}});
+        Image image(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page, page},
+                    {{page, 2 * page, 0, 0, rw}, {3 * page, page, 1, 0, rx}});
         AddressSpace space;
         REQUIRE(image.publish(space) == FORGE_RT_OK);
 
@@ -705,6 +705,55 @@ namespace {
         REQUIRE(describes(writable, PageAccess::ReadWrite, 2 * page) && writable.steps <= 2);
         REQUIRE(describes(counted(space, base + 3 * page), PageAccess::ExecuteRead, page));
         REQUIRE(records(space) == settled);
+    }
+
+    // Compiled guest code depends on executable bytes, so no writable view may alias them
+    // (MEM.G10). Admission refuses before claiming or recording anything: within one descriptor
+    // as a malformed request, and against a live view as a mapping conflict.
+    void checkExecutableAliases() {
+        constexpr uint64_t base = 0x70000000;
+
+        {
+            Image aliased(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page},
+                          {{page, 2 * page, 0, 0, rw}, {3 * page, page, 0, page, rx}});
+            AddressSpace space;
+            REQUIRE(aliased.publish(space) == FORGE_RT_INVALID_ARGUMENT);
+            REQUIRE(space.allocations().empty() && space.views().empty() &&
+                    space.backings().empty() && space.pageRuns().empty());
+            REQUIRE(std::ranges::all_of(aliased.claims, [](uint64_t claim) { return claim == 0; }));
+        }
+
+        // One native buffer: executable bytes, then natively adjacent writable bytes. Published
+        // images must outlive the address space that borrows them.
+        std::vector<uint8_t> storage(3 * page, 0xc3);
+        const auto code = std::span(storage).first(2 * page);
+        const auto data = std::span(storage).subspan(2 * page);
+        Image executable(base, 2 * page, {{0, 2 * page, rx}}, {2 * page}, {{0, 2 * page, 0, 0, rx}},
+                         0, code);
+        Image neighbour(base + 4 * page, page, {{0, page, rw}}, {page}, {{0, page, 0, 0, rw}}, 0,
+                        data);
+        AddressSpace space;
+        REQUIRE(executable.publish(space) == FORGE_RT_OK);
+        const auto settled = records(space);
+
+        // Whole, partial and single-byte overlaps of the executable bytes conflict.
+        for (const auto &[offset, size] : {std::pair{uint64_t{0}, 2 * page}, std::pair{page, page},
+                                           std::pair{2 * page - 1, uint64_t{1}}}) {
+            const auto alias = code.subspan(offset, size);
+            Image writable(base + 4 * page, size, {{0, static_cast<uint32_t>(size), rw}}, {size},
+                           {{0, size, 0, 0, rw}}, 0, alias);
+            REQUIRE(writable.publish(space) == FORGE_RT_MAPPING_CONFLICT);
+            REQUIRE(records(space) == settled && space.allocations().size() == 1);
+        }
+
+        // Adjacent bytes that do not overlap the executable range remain ordinary data.
+        REQUIRE(neighbour.publish(space) == FORGE_RT_OK);
+
+        // A later executable row may not alias bytes that a live writable view lends.
+        Image laterCode(base + 8 * page, page, {{0, page, rx}}, {page}, {{0, page, 0, 0, rx}}, 0,
+                        data);
+        REQUIRE(laterCode.publish(space) == FORGE_RT_MAPPING_CONFLICT);
+        REQUIRE(space.allocations().size() == 2);
     }
 
     // Adjacent coverage from different records combines. Each step crosses one record.
@@ -830,6 +879,7 @@ void testRuntimePageState() {
     checkScaling(omittedStretch);
     checkScaling(materializedPrefix);
     checkExecuteBoundary();
+    checkExecutableAliases();
     checkCombinedCoverage();
     checkLoaderUncertainty();
     checkRetirement();

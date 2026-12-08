@@ -180,6 +180,29 @@ class ProcessExecution(unittest.TestCase):
         self.assertEqual((invalid.returncode, invalid.stdout), (1, ""))
         self.assertIn("overlaps the guest stack", invalid.stderr)
 
+    def test_writable_code_is_not_emitted(self):
+        # MEM.G10: a process artifact never embeds compiled code for writable executable bytes.
+        pe = Path(FIXTURES) / "writable-code.exe"
+        _, module = METADATA.read(pe)
+        exports = {n: int(e["rva"], 16) for e in module["exports"] for n in e["names"]}
+        base = module["image_base_va"]
+        data = bytearray(pe.read_bytes())
+        layout = Layout(data)
+        flags = layout.section_header(exports["wc_callee"]) + 36
+        struct.pack_into("<I", data, flags, layout.u32(flags) | 0x80000000)  # IMAGE_SCN_MEM_WRITE
+        with tempfile.TemporaryDirectory() as tmp:
+            writable = Path(tmp) / "writable-code.exe"
+            writable.write_bytes(data)
+            for root, message in (("call_callee", "function bytes are in writable executable section .wcode"),
+                                  ("call_leaf", "inferred leaf requires immutable executable bytes"),
+                                  ("wc_root", "function bytes are in writable executable section .wcode")):
+                with self.subTest(root=root):
+                    self.assertIn("define", run(LIFT, "--emit-process", pe, hex(exports[root]), base))
+                    rejected = subprocess.run([LIFT, "--emit-process", writable, hex(exports[root]), base],
+                                              capture_output=True, text=True, timeout=10)
+                    self.assertEqual((rejected.returncode, rejected.stdout), (1, ""))
+                    self.assertIn(message, rejected.stderr)
+
     def test_rebased_writable_alias(self):
         # Each run reads the same initial counter through a relocated PE pointer.
         self.exercise("image", "update_alias", [(3, 0, "return 4663"), (11, 0, "return 4671"),

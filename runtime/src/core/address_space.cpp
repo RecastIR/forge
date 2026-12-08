@@ -46,6 +46,12 @@ namespace forge::runtime {
                     return false;
                 }
 
+                // Compiled guest code depends on executable bytes, so no row may also write them.
+                if ((row.permissions & FORGE_RT_WRITE) != 0 &&
+                    (row.permissions & FORGE_RT_EXECUTE) != 0) {
+                    return false;
+                }
+
                 const auto last = row.start + (row.size - 1);
 
                 if (!extent->contains({row.start}) || !extent->contains({last}) ||
@@ -118,6 +124,83 @@ namespace forge::runtime {
 
         std::span<const forge_rt_image_region> rowsOf(const forge_rt_image &image) {
             return {image.regions, static_cast<size_t>(image.count)};
+        }
+
+        // The inclusive native byte range that a row or view lends. Host pointers are not
+        // validated against the native address space, so the end saturates instead of wrapping.
+        struct LentBytes {
+            uintptr_t first;
+            uintptr_t last;
+            uint32_t permissions;
+        };
+
+        template <typename Lent> LentBytes lentBytes(const Lent &lent) {
+            const auto first = reinterpret_cast<uintptr_t>(lent.bytes);
+            const auto span = static_cast<uintptr_t>(lent.size - 1);
+            const auto last = span > UINTPTR_MAX - first ? UINTPTR_MAX : first + span;
+            return {first, last, lent.permissions};
+        }
+
+        // Compiled guest code depends on the bytes behind every executable view. A writable view
+        // of the same native bytes, through any alias, could change them while that code stays
+        // admitted. Distinct storage never overlaps, so overlap is the alias test for every
+        // backing kind, including borrowed ranges whose records cannot establish disjointness.
+        bool executableAlias(const LentBytes &left, const LentBytes &right) {
+            const auto writesCode = [](const LentBytes &code, const LentBytes &data) {
+                return (code.permissions & FORGE_RT_EXECUTE) != 0 &&
+                       (data.permissions & FORGE_RT_WRITE) != 0;
+            };
+
+            if (!writesCode(left, right) && !writesCode(right, left)) {
+                return false;
+            }
+
+            return left.first <= right.last && right.first <= left.last;
+        }
+
+        template <typename Lent>
+        bool aliasesAny(const LentBytes &added, std::span<const Lent> others) {
+            return std::ranges::any_of(others, [&](const Lent &other) {
+                return executableAlias(added, lentBytes(other));
+            });
+        }
+
+        // Check the ranges a publication adds before anything is claimed or recorded. A conflict
+        // within the request is a malformed descriptor. A conflict with a live view contradicts
+        // an existing mapping. The check allocates nothing, so a refusal leaves no trace.
+        forge_rt_status checkExecutableAliases(std::span<const View> live,
+                                               std::span<const forge_rt_image_region> rows,
+                                               const StackPublication *stack) {
+            // A lent stack is guest-writable data.
+            std::array<forge_rt_image_region, 1> stackRow{};
+            std::span<const forge_rt_image_region> lentStack;
+
+            if (stack) {
+                stackRow[0].size = stack->stack.size;
+                stackRow[0].bytes = stack->stack.bytes;
+                stackRow[0].permissions = FORGE_RT_READ | FORGE_RT_WRITE;
+                lentStack = stackRow;
+            }
+
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const auto row = lentBytes(rows[i]);
+
+                if (aliasesAny(row, rows.subspan(i + 1)) || aliasesAny(row, lentStack)) {
+                    return FORGE_RT_INVALID_ARGUMENT;
+                }
+
+                if (aliasesAny(row, live)) {
+                    return FORGE_RT_MAPPING_CONFLICT;
+                }
+            }
+
+            for (const auto &lent : lentStack) {
+                if (aliasesAny(lentBytes(lent), live)) {
+                    return FORGE_RT_MAPPING_CONFLICT;
+                }
+            }
+
+            return FORGE_RT_OK;
         }
 
         // A host's descriptor lends each row as its own borrowed external range.
@@ -579,6 +662,14 @@ namespace forge::runtime {
 
         if (stack && (occupied(index, stack->stack) || overlaps(stack->stack, image))) {
             return FORGE_RT_MAPPING_CONFLICT;
+        }
+
+        // An attached image's rows are live views already checked at their own admission.
+        const auto added = attached ? std::span<const forge_rt_image_region>{} : rowsOf(image);
+        const auto aliases = checkExecutableAliases(viewRecords, added, stack);
+
+        if (aliases != FORGE_RT_OK) {
+            return aliases;
         }
 
         // No allocation or potentially throwing operation may follow the exclusive claim.

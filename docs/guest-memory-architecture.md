@@ -719,7 +719,7 @@ Anchors are relative to `compiler/src/` unless stated. *Trusted* means generated
 | 7 | `jmp [rip+IAT]` thunks and `call [rip+IAT]` bind a service from import metadata without reading the slot | `lift/recovery.cpp`, `pe/pe.cpp` | The slot never changes. Descriptor, name and lookup bytes are stable. | Trusted | IAT bytes are excluded from writable data rows. Published slot rows are read-only. | Keep IAT rows read-only. Supporting guest IAT patching would require reading the slot at the call, as the register-call form already does. |
 | 8 | Register-held import calls | `lift/guarded_call.cpp`, `lift/lift.cpp` | — | Guarded: equality with the live slot value | Read-only slot rows | Fail-stop. No change. |
 | 9 | Tail, table and callback targets have stable unwind metadata | `analysis/analysis.cpp`, `lift/recovery.cpp` | Content-stable `.pdata` and `.xdata` | Trusted, admission only | Not relocated and not loader-written | Seal the metadata. |
-| 10 | Decoded instruction bytes, direct targets and non-returning classification | `lift/cfg.cpp`, `lift/recovery.cpp`, `lift/lift.cpp` | Content-stable, execute-valid code | Trusted | Executable sections are read from the snapshot. Writable executable sections are rejected only for PE-entry executables (`pe/pe.cpp:438-441`). | Seal code pages, including against execute-permission removal. See [gap G10](#current-implementation-gaps) for function lifts. |
+| 10 | Decoded instruction bytes, direct targets and non-returning classification | `lift/cfg.cpp`, `lift/recovery.cpp`, `lift/leaf_recovery.cpp`, `lift/lift.cpp` | Content-stable, execute-valid code | Trusted | Executable sections are read from the snapshot. Every lift mode admits instruction bytes only from executable sections that are not writable, and the runtime refuses writable aliases of executable rows. PE-entry executables also reject any writable executable section. [Executable-content stability](#executable-content-stability-contract) | Seal code pages, including against execute-permission removal. |
 | 11 | Executable bytes read as data, such as return continuations and address-taken sections | `lift/image_memory.cpp` | Content-stable code snapshot | Selection, with read-only R+X rows | The runtime refuses a writable row over immutable backing | Seal code. |
 | 12 | Constant return VAs and the selected load base | `lift/lift.cpp`, `lift/operands.cpp` | Mapping-stable image at one base | Return-slot identity checks | The image is never remapped within a process | Never move an image inside a running process. A different base needs a different artifact. |
 | 13 | Immutable templates are LLVM constant globals that LLVM may fold in v5 artifacts and function modules | `lift/image_memory.cpp` | Content-stable, host read-only | Trusted in v5. In v6 and later, accesses go through an opaque runtime call. | v6 is selected whenever `VirtualProtect` or `VirtualQuery` is imported | Promoting immutable bytes to writable requires private backing and invalidating every fold. Report unsupported. |
@@ -740,6 +740,45 @@ Anchors are relative to `compiler/src/` unless stated. *Trusted* means generated
 3. General VM operations over image allocations check the sealed set before changing state. The initial sealed set is derived from immutable rows and source section attributes. Whether the compiler must publish a finer set is **Needs evidence** from the first consumer.
 
 **Deferred:** writable code, self-modifying code, JIT-generated code and arbitrary dynamic code recovery are separate compiler and runtime milestones. They need execute-validity scopes for compiled blocks, translation invalidation, or an AOT variant with fewer assumptions. They are not hidden inside MEM.2.
+
+### Executable-content stability contract
+
+**Current, established by MEM.G10.** Every admitted compiled guest instruction depends on executable bytes that cannot change while that compiled code can run: from the registration that publishes its image until detach or retirement. Where Forge cannot establish this, recovery, compilation or registration rejects the configuration. Compiled code stays immutable. Forge has no invalidation, recompilation, interpreter fallback, JIT or runtime detour, and does not add one here. [Qualification evidence](research/mem-g10-executable-coherence.md)
+
+The contract reuses existing identities. It adds no separate executable-content authority.
+
+| Dependency fact | Authority |
+| --- | --- |
+| Guest image | The validated PE snapshot (`ParsedImage`) and the artifact's selected guest base. Another base or snapshot needs another artifact. |
+| Executable region | The recovered function extent: the unwind record of a root or recorded callee, or the bounded window of an inferred leaf. Each lies in one section. |
+| Content | The snapshot bytes of that extent. Admission already rejects base-relocation overlap and loader-written bytes, so the translated bytes equal the loaded bytes at every base. Code read as data uses relocated image bytes of immutable sections only. |
+| Backing | The artifact's immutable template in a process artifact, or an LLVM constant global in a function module. Neither has a writable view. |
+| Lifetime | The registration. Detach and retirement keep the existing stop-and-drain and running-process rules. |
+
+Enforcement:
+
+| Owner | Boundary | Rule | Failure |
+| --- | --- | --- | --- |
+| REC | `validateFunction` in `lift/recovery.cpp`, shared by roots and recorded callees, including LEA and guarded-pointer register-call targets | No instruction bytes from a writable executable section (`Section::writableCode`) | Root: `ENTRY_WRITABLE_CODE`. Callee: `LIFT_UNSUPPORTED_CONTROL_FLOW` at the call site |
+| REC | `LeafRecovery::window` in `lift/leaf_recovery.cpp` for inferred leaves and return probes | Same rule | `LIFT_UNSUPPORTED_CONTROL_FLOW` at the call site |
+| REC | Existing gates for tail, bounded-table, initializer and termination targets, import thunks and jump-table dispatch | `Section::immutable()`, unchanged | Their existing diagnostics |
+| PE-entry startup | `validateExecutableSections` in `pe/pe.cpp` | The whole image: any writable executable section | `EXECUTABLE_UNSUPPORTED_STARTUP`. It runs after recovery, so recovered writable code reports its own region first. |
+| MEM | `AddressSpace::admit` (`validImage`, executable-alias check) for host registration, `forge_rt_enter` and managed process images | No row is both writable and executable. No executable row's native bytes overlap the bytes of a writable row, view or stack in the same instance. | `FORGE_RT_INVALID_ARGUMENT` within one request, `FORGE_RT_MAPPING_CONFLICT` against a live view. Nothing is claimed or published. |
+| MEM | `ProcessImage::bindRegions` | An executable artifact row names immutable template backing, the bytes the compiler translated | `FORGE_RT_INVALID_ARGUMENT` |
+| MEM | View ceilings, and page protection that only narrows them. `VirtualProtect` changes only exact read-write data sections. | No write authority reaches an executable view | Guest permission fault before any byte changes |
+
+After admission no route can write executable bytes. The scalar resolver, checked copies, service output buffers, `VirtualQuery` output, heap, Windows state and stack all gate on a view's write ceiling. Generated modules never give code a writable row, so no compiler-proven direct access writes code.
+
+**Region-specific policy.** Function lifts and process artifacts reject only the regions that recovery would translate. An unrelated writable executable section stays admitted, because compiled code never depends on it. The image plan gives such a section no row, so a guest access to it faults as unmapped. PE-entry executables keep the stricter whole-image rule as an additional startup requirement.
+
+**Compatibility.** No structure, ABI or artifact version changes. At baseline the compiler emitted executable rows only over non-writable backing and never a writable executable row, so valid Forge artifacts are unaffected. A hand-built descriptor that violates the rules is rejected for every version. It is not grandfathered.
+
+**Not covered:**
+- Aliasing across instances. Each instance has its own address space. A host must not lend the same bytes as code in one instance and as writable data in another, as it must already keep stacks disjoint from image backing across instances.
+- Native host code writing Forge-private, artifact or lent memory outside the guest routes.
+- Writable or self-modifying code, shared mappings and general VM. They stay unsupported. A future VM operation must check this contract before changing state ([rule 3](#sealed-image-contract)).
+
+**PATCH.2 handoff.** PATCH.2 changes instruction bytes before compilation and compiles the validated derived snapshot. The derived code is then admitted under this contract like an original image. PATCH.2 adds no write check of its own. It keeps derived code in non-writable executable sections, keeps BUILD identities bound to the derived snapshot, and introduces no runtime code mutation.
 
 ## Ownership, mutation and concurrency
 
@@ -1926,7 +1965,7 @@ These gaps were found at the reviewed revision, `cf96dde`. The runtime sources, 
 | G7 | The strict stack profile conflates machine-defined and application-initialized bytes, and a read-modify-write needs every byte concrete, so a stack probe of fresh stack faults. | `memory.cpp:79-81` |
 | G8 | Each heap block is its own registration, so object bounds define accessibility, and freed guest VAs are reused. | `heap.cpp` |
 | G9 | Backing congruence is not guaranteed. Heap blocks align only their guest addresses, and the atomic lowering reports unsupported on native misalignment. Admitted descriptors can also hold aliases of one backing that no canonical start makes congruent. MEM.2a.2 records each backing's guaranteed alignment and derives congruence per view. No existing storage contract guarantees 16 bytes, heap blocks included, so no existing view is congruent by contract and the gap stays open for all of them. Closing it needs a separately reviewed and qualified change to placement or admission. [Compatibility boundary](#congruence-compatibility-boundary) | `heap.cpp:8`, `memory.cpp:190-192`, `tests/unit/runtime_process.cpp:26-31`. The outcomes that the native check preserves: `test_atomic_backing_alignment` in `tests/integration/test_process.py` |
-| G10 | Writable executable sections are rejected only when lifting a PE-entry executable. Function lifts and embedded process artifacts accept a recorded entry or direct callee in a writable executable section, checking only execute permission, and translate its file snapshot, so guest writes to that code are not reflected. The [lifting guide](lifting.md#supported-x86-64-forms) lists writable executable sections as unsupported, but this path does not enforce it. **This is a soundness gap outside the PE-entry path.** | `pe.cpp:438-441` via `lift/executable.cpp:325`, `recovery.cpp:162` |
+| G10 | **Closed by MEM.G10** for every current artifact and registration mode. At the reviewed revision, writable executable sections were rejected only when lifting a PE-entry executable. Function lifts and embedded process artifacts accepted a root, direct callee, register-call target or inferred leaf in a writable executable section and translated its file snapshot. The runtime accepted writable executable rows and writable aliases of executable bytes. Both now reject. [Executable-content stability contract](#executable-content-stability-contract) | `recovery.cpp` `validateFunction`, `leaf_recovery.cpp` `window`, `address_space.cpp` `admit`, `process.cpp` `bindRegions`. [Evidence](research/mem-g10-executable-coherence.md) |
 | G11 | Fault descriptors carry no general guest instruction address or progress state. | `forge_rt_memory_fault` in `runtime.h` |
 | G12 | No host backend. Writable image backing is materialized eagerly as zero-filled vectors, and there is no lazy commit. | `process.cpp:236-301` |
 | G13 | Service bindings declare buffer direction and extent but not mapping mutation, callbacks, blocking or retained borrows. | [Service catalogue](../runtime/include/forge/service_signature.h) |
@@ -1948,7 +1987,7 @@ Corrections, qualifications and omissions:
 9. **Scalar resolver.** Besides the one-row rule, the runtime resolver also rejects stack accesses and accesses spanning two registrations, and it records private writes, so it is effectful.
 10. **Atomics.** The 64-bit atomic alignment check is emitted in generated code and tests the native pointer as well as the guest address. Misalignment produces an unsupported result rather than a guest fault, so a host allocation detail can change the guest outcome (G9).
 11. **Claim words.** Claims persist for the life of the backing they mark. They outlive a runtime instance only where the backing does, as with function-module globals. Managed and heap claims end with their owner.
-12. **Writable code.** The research does not mention that writable executable sections are rejected only for PE-entry executables (G10).
+12. **Writable code.** The research does not mention that writable executable sections were rejected only for PE-entry executables (G10, since closed by MEM.G10).
 13. **Tooling preference.** The research cites a project preference for Go. The repository has no Go code and documents no such preference. The task sets Go as the MEM.1b default, which is D-P4.
 14. **Bounded Win32 adapters in MEM.2b.** The research schedules them, but no current input needs them. See Q6.
 

@@ -1,5 +1,6 @@
 """Wine-free tests of the reference consumer, native supervisor, and suite outcomes."""
 import contextlib
+import dataclasses
 import errno
 import fcntl
 import io
@@ -583,6 +584,19 @@ class LiftDiagnosticTests(unittest.TestCase):
                 invalid = dict(record, context=dict(context, branch_target=target))
                 lift_diagnostics.parse_diagnostic(self.encode(invalid), self.image, self.selected, self.ir)
 
+    def test_writable_code_entry_diagnostic(self):
+        request = dict(input=str(self.image), entry_rva=self.rva, end_rva="0x15", file_offset=2)
+        record = dict(self.diagnostic, stage="entry", code="ENTRY_WRITABLE_CODE", context=request)
+        writable = dataclasses.replace(self.selected, writable_code=True)
+        self.assertEqual(lift_diagnostics.parse_diagnostic(self.encode(record), self.image, writable,
+                                                           self.ir)["code"], "ENTRY_WRITABLE_CODE")
+        # Immutable inspected code cannot produce the restriction, and writable code cannot be
+        # reported as an ordinary instruction failure.
+        with self.assertRaises(ValueError):
+            lift_diagnostics.parse_diagnostic(self.encode(record), self.image, self.selected, self.ir)
+        with self.assertRaises(ValueError):
+            lift_diagnostics.parse_diagnostic(self.raw, self.image, writable, self.ir)
+
     def test_context_agrees_with_code_and_source(self):
         request = dict(input=str(self.image), entry_rva=self.rva)
         location = dict(self.diagnostic["context"], file_offset=3)
@@ -600,6 +614,7 @@ class LiftDiagnosticTests(unittest.TestCase):
                 ("entry", "unsupported", "ENTRY_UNWIND_VERSION", request),
                 ("entry", "unsupported", "ENTRY_CHAINED_FRAGMENT", request),
                 ("entry", "unsupported", "ENTRY_RELOCATION_OVERLAP", request),
+                ("entry", "unsupported", "ENTRY_WRITABLE_CODE", request),
                 ("lifting", "unsupported", "LIFT_FUNCTION_SIZE", request),
                 ("lifting", "unsupported", "LIFT_UNSUPPORTED_INSTRUCTION", dict(location, end_rva="0x2000")),
                 ("lifting", "unsupported", "LIFT_UNSUPPORTED_INSTRUCTION", dict(location, bytes="4d5a", file_offset=0)),
@@ -813,8 +828,9 @@ class AnalysisTests(unittest.TestCase):
         item = dict(names=["sum"], rva="0x10")
         row = dict(start_rva="0x10", end_rva="0x14", status="valid", liftable=True)
         section = dict(rva="0xc", virtual_size=8, raw_size=12, file_offset=16, permissions="r-x")
-        def resolve(exports, rows, image_kind="exe", relocations=()):
-            module = dict(exports=exports, sections=[section], machine="AMD64", image_kind=image_kind,
+        def resolve(exports, rows, image_kind="exe", relocations=(), permissions="r-x"):
+            module = dict(exports=exports, sections=[dict(section, permissions=permissions)], machine="AMD64",
+                          image_kind=image_kind,
                           relocations=[dict(entries=list(relocations))])
             inspection = dict(schema_version=1, inspection=dict(status="completed", root_module=0), modules=[module])
             return diff.resolve_export(inspection, dict(schema_version=1, functions=rows), "sum")
@@ -824,6 +840,15 @@ class AnalysisTests(unittest.TestCase):
                                        ("exe", [dict(rva="0xc", type=3), dict(rva="0x10", type=0)], None),
                                        ("dll", [before], "ENTRY_DLL")):
             self.assertEqual(resolve([item], [row], kind, relocs).entry_restriction(), expected)
+        # Writable code is restricted after DLL and relocation evidence, before function size.
+        for permissions, kind, relocs, expected in (("rwx", "exe", (), "ENTRY_WRITABLE_CODE"),
+                                                    ("-wx", "exe", (), "ENTRY_WRITABLE_CODE"),
+                                                    ("rwx", "exe", [before], "ENTRY_RELOCATION_OVERLAP"),
+                                                    ("rwx", "dll", (), "ENTRY_DLL"),
+                                                    ("--x", "exe", (), None)):
+            with self.subTest(permissions=permissions, kind=kind):
+                selected = resolve([item], [row], kind, relocs, permissions)
+                self.assertEqual(selected.entry_restriction(), expected)
         for exports, rows in (([], [row]), ([item, item], [row]), ([dict(item, forwarder="other")], [row]),
                               ([item], [row, row]), ([item], [dict(row, status="invalid")])):
             with self.assertRaises(ValueError) as failure:

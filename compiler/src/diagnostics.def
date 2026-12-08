@@ -10,6 +10,7 @@ FORGE_FAILURE(UnsupportedUnwind, "ENTRY_UNWIND_VERSION", "entry", "unsupported",
 FORGE_FAILURE(ChainedEntry, "ENTRY_CHAINED_FRAGMENT", "entry", "unsupported", "LIFT_ERROR")
 FORGE_FAILURE(UnmappedCode, "ENTRY_UNMAPPED_CODE", "entry", "invalid_input", "LIFT_ERROR")
 FORGE_FAILURE(RelocationOverlap, "ENTRY_RELOCATION_OVERLAP", "entry", "unsupported", "LIFT_ERROR")
+FORGE_FAILURE(WritableCode, "ENTRY_WRITABLE_CODE", "entry", "unsupported", "LIFT_ERROR")
 FORGE_FAILURE(ExecutableStartup, "EXECUTABLE_UNSUPPORTED_STARTUP", "entry", "unsupported", "LIFT_ERROR")
 FORGE_FAILURE(FunctionSize, "LIFT_FUNCTION_SIZE", "lifting", "unsupported", "LIFT_ERROR")
 FORGE_FAILURE(InvalidInstruction, "LIFT_INVALID_ENCODING", "lifting", "invalid_input", "LIFT_ERROR")

@@ -913,6 +913,24 @@ class Readiness(Workspace):
         self.assertEqual(diagnostic["code"], "EXECUTABLE_UNSUPPORTED_STARTUP")
         self.assertIn("shared writable section .data", diagnostic["message"])
 
+    def test_writable_executable_sections(self):
+        # MEM.G10. The whole-image rule still rejects an unused writable executable section.
+        # Recovered code in such a section reports its own region first, during recovery.
+        for case, code, message in (
+                ("unused", "EXECUTABLE_UNSUPPORTED_STARTUP", "writable executable section .unused is unsupported"),
+                ("entry", "ENTRY_WRITABLE_CODE", "function bytes are in writable executable section .text")):
+            with self.subTest(case=case):
+                data = bytearray(image("data").read_bytes())
+                layout = Layout(data)
+                if case == "unused":
+                    layout.add_unused_section(0x1000, 0xE0000020)  # code, execute, read, write
+                else:
+                    header = layout.section_header(entry(data)) + 36
+                    struct.pack_into("<I", data, header, layout.u32(header) | 0x80000000)
+                diagnostic = self.reject(data)
+                self.assertEqual(diagnostic["code"], code, diagnostic)
+                self.assertIn(message, diagnostic["message"])
+
     def reject(self, data):
         source = self.dir / "bad.exe"
         source.write_bytes(data)
