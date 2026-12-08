@@ -928,7 +928,9 @@ namespace {
         auto testRegion = region;
 
         if (reject) {
-            testRegion.backing = 1; // Reject during staged image binding, after capture.
+            // Reject the row while binding regions, before any handle is captured. The counted
+            // registration sweep in runtime_memory_qualification covers failures after capture.
+            testRegion.backing = 1;
         }
 
         const auto artifact = consoleArtifact(finishCapture, testRegion);
@@ -1415,7 +1417,8 @@ namespace {
         REQUIRE(semaphore != SEM_FAILED && sem_unlink(name) == 0);
 
         const int first = fcntl(STDOUT_FILENO, F_DUPFD_CLOEXEC, 3);
-        REQUIRE(first >= 3 && close(first) == 0);
+        const int second = fcntl(STDOUT_FILENO, F_DUPFD_CLOEXEC, 3);
+        REQUIRE(first >= 3 && second > first && close(first) == 0 && close(second) == 0);
         std::optional<Descriptor> owner;
         const auto captured = Descriptor::capture(STDOUT_FILENO, owner);
         REQUIRE(captured.status == CaptureResult::Status::NativeFailure && captured.error == EBADF);
@@ -1427,6 +1430,13 @@ namespace {
         REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &raw) == FORGE_RT_OK);
         Process process(raw, forge_rt_process_destroy);
         REQUIRE(forge_rt_process_register(raw, &artifact) == FORGE_RT_HOST_CONFIGURATION);
+
+        // Registration duplicated stdin and the semaphore into the two lowest vacancies, and the
+        // failure released both.
+        const int input = fcntl(STDOUT_FILENO, F_DUPFD_CLOEXEC, 3);
+        const int output = fcntl(STDOUT_FILENO, F_DUPFD_CLOEXEC, 3);
+        REQUIRE(input == first && output == second && close(input) == 0 && close(output) == 0);
+
         REQUIRE(sem_close(semaphore) == 0);
         REQUIRE(dup2(saved, STDOUT_FILENO) == STDOUT_FILENO && close(saved) == 0);
 

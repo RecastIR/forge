@@ -207,14 +207,52 @@ namespace {
         return static_cast<uint64_t>(info.st_size);
     }
 
-    forge_rt_status registerQuietly(forge_rt_process *process, const Fixture &fixture) {
+    // Lower the descriptor soft limit so that exactly budget further duplicates of the
+    // standard handles succeed, and probe that it does. Allocates nothing. Returns the limit
+    // to restore.
+    rlimit admitDuplicates(int budget) {
+        rlimit previous{};
+        REQUIRE(getrlimit(RLIMIT_NOFILE, &previous) == 0);
+        int limit = 3;
+
+        for (int vacant = 0;; ++limit) {
+            if (fcntl(limit, F_GETFD) == -1 && vacant++ == budget) {
+                break;
+            }
+        }
+
+        const rlimit lowered{static_cast<rlim_t>(limit), previous.rlim_max};
+        REQUIRE(setrlimit(RLIMIT_NOFILE, &lowered) == 0);
+        std::array<int, 3> held{};
+        int admitted = 0;
+
+        while (admitted < 3 && (held[admitted] = fcntl(1, F_DUPFD_CLOEXEC, 3)) >= 0) {
+            ++admitted;
+        }
+
+        for (int i = 0; i < admitted; ++i) {
+            REQUIRE(close(held[i]) == 0);
+        }
+
+        REQUIRE(admitted == budget);
+        return previous;
+    }
+
+    // With a budget, registration runs with descriptors for only that many captures.
+    forge_rt_status registerQuietly(forge_rt_process *process, const Fixture &fixture,
+                                    std::optional<int> budget = {}) {
         const int captured = fileno(descriptorSink());
         const int out = dup(1), error = dup(2);
         REQUIRE(captured >= 0 && out >= 0 && error >= 0);
         REQUIRE(dup2(captured, 1) == 1 && dup2(captured, 2) == 2);
+        const auto previous = budget ? std::optional(admitDuplicates(*budget)) : std::nullopt;
 
         const auto status =
             forge_rt_process_register_with_startup(process, fixture.artifact(), &fixture.startup);
+
+        if (previous) {
+            REQUIRE(setrlimit(RLIMIT_NOFILE, &*previous) == 0);
+        }
 
         REQUIRE(dup2(out, 1) == 1 && dup2(error, 2) == 2);
         REQUIRE(close(out) == 0 && close(error) == 0);
@@ -1096,6 +1134,52 @@ namespace {
     // destruction retires the occurrence. Neither allocates.
     void enterAndReturn(forge_rt_execution *execution) { returnToHost(execution); }
 
+    // Registration captures stdin, stdout and stderr in order, each by duplicating it. With
+    // descriptors for only some captures, the capture at that position fails while the earlier
+    // duplicates are held. The failure releases them and every block, publishes nothing at the
+    // handle, and the retry captures all three, runs and retires them. Descriptors for all
+    // three captures suffice for the whole registration.
+    void sweepDescriptorCapture() {
+        const Fixture fixture(enterAndReturn);
+
+        // Every position must duplicate an open handle. A closed one is captured as absent.
+        for (int standard = 0; standard < 3; ++standard) {
+            if (fcntl(standard, F_GETFD) == -1) {
+                REQUIRE(open("/dev/null", O_RDWR) == standard);
+            }
+        }
+
+        for (int budget = 0; budget <= 3; ++budget) {
+            const auto descriptors = openDescriptors();
+            const auto baseline = liveAllocations();
+            forge_rt_process *process = nullptr;
+            REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+            const auto created = liveAllocations();
+            const auto status = registerQuietly(process, fixture, budget);
+
+            if (budget < 3) {
+                REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED);
+                REQUIRE(liveAllocations() == created);
+                REQUIRE(openDescriptors() == descriptors);
+                REQUIRE(stateOf(process) == FORGE_RT_PROCESS_CREATED && refusesToRun(process));
+                REQUIRE(registerQuietly(process, fixture) == FORGE_RT_OK);
+            } else {
+                REQUIRE(status == FORGE_RT_OK);
+            }
+
+            forge_rt_process_result result{};
+            REQUIRE(openDescriptors().size() == descriptors.size() + 3);
+            REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK &&
+                    result.value == 42);
+            REQUIRE(openDescriptors() == descriptors);
+            REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+            REQUIRE(liveAllocations() == baseline);
+        }
+
+        std::printf("descriptor capture: failures at positions 0, 1 and 2 released and retried, "
+                    "3 descriptors suffice\n");
+    }
+
     void sweepEntryAndRetirement() {
         const Fixture fixture(enterAndReturn);
         const auto baseline = liveAllocations();
@@ -1173,6 +1257,7 @@ int main(int argc, char **argv) {
     // A discarded first occurrence initializes function-local statics, which allocate once.
     runOccurrence(enterAndReturn);
     sweepRegistration();
+    sweepDescriptorCapture();
     sweepServices();
     sweepHost();
     sweepEntryAndRetirement();
