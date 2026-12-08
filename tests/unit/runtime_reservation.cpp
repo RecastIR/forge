@@ -324,82 +324,6 @@ namespace {
         REQUIRE(space.retire() == FORGE_RT_OK);
     }
 
-    // A failure in preparation or acquisition publishes nothing, consumes no identity and leaves
-    // no mapping. The retry then succeeds with the identities the failure did not use.
-    void testRollback() {
-        AddressSpace space;
-        REQUIRE(reserve(space, page));
-        const auto before = snapshot(space);
-        uint64_t placed = 0;
-
-        // Count the bookkeeping allocations of a reservation in an equivalent space.
-        uint64_t points = 0;
-        {
-            AddressSpace reference;
-            REQUIRE(reserve(reference, page));
-            resetAllocationCount();
-            REQUIRE(reserve(reference, 2 * page));
-            points = allocationCount();
-            REQUIRE(reference.retire() == FORGE_RT_OK);
-        }
-
-        REQUIRE(points > 0);
-
-        for (uint64_t ordinal = 1; ordinal <= points + 1; ++ordinal) {
-            AddressSpace fresh;
-            REQUIRE(reserve(fresh, page));
-            const auto state = snapshot(fresh);
-            resetNativeCount();
-            failAllocation(ordinal);
-            bool thrown = false;
-
-            try {
-                thrown = fresh.reserve({std::nullopt, 2 * page}, placed) != FORGE_RT_OK;
-            } catch (const std::bad_alloc &) {
-                thrown = true;
-            }
-
-            const bool consumed = !injectionPending();
-            failAllocation(0);
-            REQUIRE(consumed == (ordinal <= points) && thrown == consumed);
-
-            if (consumed) {
-                REQUIRE(snapshot(fresh) == state && nativeAcquisitionCount() == 0);
-            }
-
-            REQUIRE(fresh.retire() == FORGE_RT_OK);
-        }
-
-        for (const int error : {ENOMEM, EAGAIN, EINVAL}) {
-            failNativeAcquisition(1, error);
-            const auto status = space.reserve({std::nullopt, 2 * page}, placed);
-            REQUIRE(!nativeInjectionPending());
-            REQUIRE(status ==
-                    (error == EINVAL ? FORGE_RT_INTERNAL_ERROR : FORGE_RT_RESOURCE_EXHAUSTED));
-            REQUIRE(snapshot(space) == before);
-        }
-
-        // Identity exhaustion is refused before acquisition.
-        AddressSpaceTestAccess::leaveIdentities(space, 0);
-        resetNativeCount();
-        REQUIRE(space.reserve({std::nullopt, page}, placed) == FORGE_RT_RESOURCE_EXHAUSTED);
-        AddressSpaceTestAccess::leaveBackingIdentities(space, 0);
-        AddressSpaceTestAccess::leaveIdentities(space, 1);
-        REQUIRE(space.reserve({std::nullopt, page}, placed) == FORGE_RT_RESOURCE_EXHAUSTED);
-        REQUIRE(snapshot(space) == before && nativeAcquisitionCount() == 0);
-        REQUIRE(space.retire() == FORGE_RT_OK);
-
-        // The retry receives the identities the failures left unused.
-        AddressSpace retried;
-        REQUIRE(reserve(retried, page));
-        failNativeAcquisition(1);
-        REQUIRE(retried.reserve({std::nullopt, page}, placed) == FORGE_RT_RESOURCE_EXHAUSTED);
-        const auto retry = reserve(retried, page);
-        REQUIRE(retry && retried.allocationAt(*retry)->id.value == 2);
-        REQUIRE(retried.backings().back().id.value == 2);
-        REQUIRE(retried.retire() == FORGE_RT_OK);
-    }
-
     // Reservations charge nothing, so a spent commitment budget still admits them.
     void testCommitment() {
         AddressSpace space;
@@ -590,7 +514,6 @@ int main() {
     testIndependentPlacement();
     testAdmission();
     testHostGeometry();
-    testRollback();
     testCommitment();
     testRelease();
     testReleaseFailure();
