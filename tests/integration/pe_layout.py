@@ -62,3 +62,37 @@ class Layout:
             if start <= rva < start + min(size, raw_size):
                 return offset + rva - start
         raise ValueError(f"unmapped fixture RVA {rva:x}")
+
+    def imported_slots(self):
+        """Map (lowercase DLL, function) to IAT slot RVA for ordinary named imports."""
+        data, slots = self.data, {}
+        cursor = self.file_offset(self.directory(1)[0])
+        while any(struct.unpack_from("<5I", data, cursor)):
+            lookup, _, _, name, iat = struct.unpack_from("<5I", data, cursor)
+            start = self.file_offset(name)
+            dll = data[start:data.index(0, start)].decode("ascii").lower()
+            thunks = self.file_offset(lookup or iat)
+            index = 0
+            while thunk := struct.unpack_from("<Q", data, thunks + 8 * index)[0]:
+                if not thunk >> 63:
+                    start = self.file_offset(thunk & 0x7fffffff) + 2
+                    slots[(dll, data[start:data.index(0, start)].decode("ascii"))] = iat + 8 * index
+                index += 1
+            cursor += 20
+        return slots
+
+    def process_exit_entry(self):
+        """Return the program entry RVA behind the fixture generator's process-exit entry, or None.
+
+        That entry is exactly: subq $40, %rsp; callq <program>; movl %eax, %ecx;
+        callq *__imp_ExitProcess(%rip) (tests/fixtures/generate.py).
+        """
+        process = self.u32(self.opt + 16)
+        code = self.file_offset(process)
+        data = self.data
+        if data[code:code + 5] != bytes.fromhex("4883ec28e8") or data[code + 9:code + 13] != bytes.fromhex("89c1ff15"):
+            return None
+        slot = process + 17 + struct.unpack_from("<i", data, code + 13)[0]
+        if slot != self.imported_slots().get(("kernel32.dll", "ExitProcess")):
+            return None
+        return process + 9 + struct.unpack_from("<i", data, code + 5)[0]

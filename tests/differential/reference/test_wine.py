@@ -96,6 +96,18 @@ class WineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid or unsupported PE"):
                 execute(image, binary, [])
 
+    def test_capture_parent_failure_attribution(self):
+        image = reference_environment(SUITE)["container_image_id"]
+        reference_suite = Path(__file__).resolve().parent
+        result = subprocess.run(
+            ["docker", "run", "--init", "--rm", "--pull", "never", "--platform", "linux/amd64", "--network", "none",
+             "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "-e", "FORGE_WINE=/usr/lib/wine/wine64",
+             "-v", f"{reference_suite}:/suite:ro", "--entrypoint", "/bin/sh", image, "-ec",
+             '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; '
+             "python3 -B /suite/wine_capture_contract.py"],
+            capture_output=True, text=True, timeout=600)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

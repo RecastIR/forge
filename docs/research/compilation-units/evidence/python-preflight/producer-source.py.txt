@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Bounded BUILD.1 LLVM mechanism probe; never invokes Forge or a guest image.
+
+The native path requires Darwin ARM64 and the repository-selected LLVM 23.1.5.
+An unsupported host produces a blocked receipt and exit 2, never a passing skip.
+Use a new output directory for each attempt; raw failed commands are retained.
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import signal
+import struct
+import subprocess
+import sys
+
+
+SOURCE = Path(__file__).resolve().parent
+REPOSITORY = SOURCE.parents[2]
+LLVM_VERSION = "23.1.5"
+MODULES = ("support", "unit-a", "unit-b")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class Capture:
+    def __init__(self, output, sdk):
+        self.output = output
+        self.report = {
+            "schema": "forge-build1-native-mechanism-v1",
+            "scope": "handcrafted LLVM/native mechanisms only",
+            "guest_semantics_qualified": False,
+            "status": "incomplete",
+            "time_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "host": {"system": platform.system(), "machine": platform.machine(),
+                     "platform": platform.platform(), "python": sys.version},
+            "configuration": {"llvm_version": LLVM_VERSION, "sdk_selector": sdk,
+                              "target": "arm64-apple-macosx11.0.0",
+                              "optimizations": ["O0", "O2"],
+                              "command_timeout_seconds": 20},
+            "inputs": {path.name: digest(path) for path in
+                       sorted([SOURCE / "run.py", *SOURCE.glob("*.ll")])},
+            "tools": {}, "commands": [], "checks": [], "configurations": [],
+        }
+
+    def save(self):
+        (self.output / "receipt.json").write_text(
+            json.dumps(self.report, indent=2, sort_keys=True) + "\n")
+
+    def run(self, label, argv, rejection=None):
+        argv = [str(item) for item in argv]
+        row = {"label": label, "argv": argv, "cwd": str(REPOSITORY),
+               "expectation": "exit zero" if rejection is None else rejection}
+        self.report["commands"].append(row)
+        self.save()
+        with subprocess.Popen(argv, cwd=REPOSITORY, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, start_new_session=True) as child:
+            try:
+                stdout, stderr = child.communicate(timeout=20)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                stdout, stderr = child.communicate()
+                row["timed_out"] = True
+            row["returncode"] = child.returncode
+
+        for stream, data in (("stdout", stdout), ("stderr", stderr)):
+            path = self.output / (label + "." + stream)
+            path.write_bytes(data)
+            row[stream] = {"path": path.name, "sha256": digest(path)}
+
+        diagnostic = stderr.decode("utf-8", errors="replace")
+        if rejection is None:
+            passed = row["returncode"] == 0
+        else:
+            # A crash, missing tool, timeout or unrelated failure is not evidence
+            # that the intended invalid input was recognized.
+            passed = row["returncode"] > 0 and re.search(rejection, diagnostic,
+                                                        re.IGNORECASE) is not None
+        row["passed"] = passed and not row.get("timed_out", False)
+        self.save()
+        if not row["passed"]:
+            raise RuntimeError("unexpected command outcome: " + label)
+        return stdout.decode("utf-8", errors="strict").strip()
+
+    def tool(self, name, path, version_args):
+        path = Path(path).resolve(strict=True)
+        self.report["tools"][name] = {"path": str(path), "sha256": digest(path)}
+        version = self.run("tool-" + name, [path, *version_args])
+        self.report["tools"][name]["version_stdout"] = version
+        return path
+
+    def check(self, name, passed, details):
+        self.report["checks"].append({"name": name, "passed": bool(passed),
+                                     "details": details})
+        self.save()
+        if not passed:
+            raise RuntimeError("failed check: " + name)
+
+    def macho(self, path, filetype):
+        data = path.read_bytes()
+        actual = struct.unpack("<4I", data[:16]) if len(data) >= 32 else None
+        self.check(path.name + "-mach-o", actual is not None and
+                   actual[0] == 0xfeedfacf and actual[1] == 0x100000c and
+                   actual[3] == filetype,
+                   {"expected": "ARM64 Mach-O type " + str(filetype),
+                    "observed_header_words": actual})
+
+
+def native_capture(capture, llvm_bin, sdk):
+    xcrun = capture.tool("xcrun", shutil.which("xcrun"), ["--version"])
+    clang = capture.run("find-clang", [xcrun, "--sdk", sdk, "--find", "clang++"])
+    linker = capture.run("find-linker", [xcrun, "--sdk", sdk, "--find", "ld"])
+    capture.tool("clang", clang, ["--version"])
+    capture.tool("linker", linker, ["-version_details"])
+    capture.run("xcode", ["xcodebuild", "-version"])
+    for selector in ("path", "version", "build-version"):
+        capture.run("sdk-" + selector,
+                    [xcrun, "--sdk", sdk, "--show-sdk-" + selector])
+
+    opt = capture.tool("opt", llvm_bin / "opt", ["--version"])
+    llc = capture.tool("llc", llvm_bin / "llc", ["--version"])
+    for name in ("opt", "llc"):
+        version = capture.report["tools"][name]["version_stdout"]
+        capture.check(name + "-selected-version",
+                      re.search(r"LLVM version " + re.escape(LLVM_VERSION) + r"\b", version),
+                      {"required": LLVM_VERSION, "observed": version})
+
+    for level in ("O0", "O2"):
+        directory = capture.output / level
+        directory.mkdir()
+        result = {"optimization": level, "status": "incomplete"}
+        capture.report["configurations"].append(result)
+        objects = []
+        for name in MODULES:
+            original = SOURCE / (name + ".ll")
+            capture.run(level + "-verify-" + name,
+                        [opt, "-passes=verify", "-disable-output", original])
+            backend_input = original
+            if level == "O2":
+                backend_input = directory / (name + ".bc")
+                capture.run(level + "-opt-" + name,
+                            [opt, "-passes=default<O2>", "-verify-each", original,
+                             "-o", backend_input])
+            obj = directory / (name + ".o")
+            arguments = [llc, "-" + level, "-relocation-model=pic", backend_input]
+            capture.run(level + "-object-" + name,
+                        [*arguments, "-filetype=obj", "-o", obj])
+            capture.macho(obj, 1)
+            objects.append(obj)
+            if name != "support":
+                assembly = directory / (name + ".s")
+                capture.run(level + "-assembly-" + name,
+                            [*arguments, "-filetype=asm", "-o", assembly])
+                other = "b" if name == "unit-a" else "a"
+                symbol = "_build1_tail_" + other
+                text = assembly.read_text()
+                branch = re.search(r"(?m)^\s*b\s+" + symbol + r"\b", text)
+                call = re.search(r"(?m)^\s*bl\s+" + symbol + r"\b", text)
+                capture.check(level + "-tail-branch-" + name, branch and not call,
+                              {"required_external_branch": symbol,
+                               "assembly": str(assembly.relative_to(capture.output))})
+
+        executable = directory / "probe"
+        link = [xcrun, "--sdk", sdk, "clang++", "-arch", "arm64",
+                "-mmacosx-version-min=11.0", "-Wl,-undefined,error"]
+        capture.run(level + "-link", [*link, *objects, "-o", executable])
+        capture.macho(executable, 2)
+        capture.run(level + "-execute", [executable])
+        execution = capture.report["commands"][-1]
+        capture.check(level + "-quiet-execution",
+                      all((capture.output / execution[stream]["path"]).stat().st_size == 0
+                          for stream in ("stdout", "stderr")),
+                      "The fixture's expected observation is exit 0 with empty streams.")
+
+        capture.run(level + "-missing-unit",
+                    [*link, *objects[:2], "-o", directory / "missing-unit"],
+                    rejection=r"(?s)undefined symbols?.*build1_direct_b")
+        duplicate = directory / "duplicate-support.o"
+        shutil.copyfile(objects[0], duplicate)
+        capture.run(level + "-duplicate-support",
+                    [*link, *objects, duplicate, "-o", directory / "duplicate-support"],
+                    rejection=r"(?s)duplicate symbol.*build1_image_cell")
+        result["status"] = "passed"
+        capture.save()
+
+    capture.run("incompatible-musttail",
+                [opt, "-passes=verify", "-disable-output",
+                 SOURCE / "incompatible-musttail.ll"],
+                rejection=r"cannot guarantee tail call.*mismatched.*param")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--llvm-bin", type=Path)
+    parser.add_argument("--sdk", default="macosx")
+    options = parser.parse_args()
+    output = options.out.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    capture = Capture(output, options.sdk)
+    try:
+        capture.run("repository-revision", ["git", "rev-parse", "HEAD"])
+        capture.tool("python", sys.executable, ["--version"])
+        required = ["xcrun", "xcodebuild"]
+        missing = [name for name in required if shutil.which(name) is None]
+        missing += [name for name in ("opt", "llc")
+                    if options.llvm_bin is None or not (options.llvm_bin / name).is_file()]
+        reasons = []
+        if platform.system() != "Darwin" or platform.machine() != "arm64":
+            reasons.append("Native macOS ARM64 execution is required.")
+        if missing:
+            reasons.append("Unavailable or unselected tools: " + ", ".join(missing))
+        if reasons:
+            capture.report.update(status="blocked", reasons=reasons)
+            capture.report["configurations"] = [
+                {"optimization": level, "status": "not_run", "reasons": reasons}
+                for level in ("O0", "O2")]
+        else:
+            native_capture(capture, options.llvm_bin.resolve(), options.sdk)
+            capture.report["status"] = "passed"
+    except (OSError, RuntimeError, UnicodeError) as error:
+        capture.report.update(status="failed", error=str(error))
+    finally:
+        capture.report["retained_files"] = {
+            str(path.relative_to(output)): digest(path)
+            for path in sorted(output.rglob("*"))
+            if path.is_file() and path.name != "receipt.json"}
+        capture.save()
+    print(capture.report["status"] + ": " + str(output / "receipt.json"))
+    return {"passed": 0, "blocked": 2, "failed": 1}[capture.report["status"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

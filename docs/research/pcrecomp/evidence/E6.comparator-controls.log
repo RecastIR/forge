@@ -1,0 +1,44 @@
+{
+  "civ3_length_negative_control": null,
+  "civ3_pointer_shaped_scalar_delta": [],
+  "civ3_small_scalar_negative_control": [
+    0
+  ],
+  "function_adjacent_float_word_integer_delta": [],
+  "function_gpr_negative_control": [
+    [
+      "eax",
+      "00000000",
+      "00000001"
+    ]
+  ],
+  "inputs": {
+    "float_word_integers": [
+      1065353216,
+      1065353217
+    ],
+    "gpr_eax": [
+      0,
+      1
+    ],
+    "input_lengths": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "ordinary_scalars": [
+      0,
+      1
+    ],
+    "pointer_shaped_scalars": [
+      4194304,
+      4194305
+    ],
+    "stops": {
+      "reference": "fault",
+      "target": "skip"
+    }
+  },
+  "reference_fault_target_skip": []
+}

@@ -1,0 +1,341 @@
+{
+  "schema": "forge.comp2.probe-contract.v2",
+  "scope": "Bounded synthetic PE32 translation, Linux x86_64 native execution, upstream differential harnesses and synthetic negative controls; no commercial game execution or Forge instruction qualification.",
+  "repositories": {
+    "forge": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+    "pcrecomp": "a23ba8b9f765946714590b475222050608df9bfa",
+    "redalert2-recomp": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+    "civ3": "672038e48cb295b703a4ab87aa93ce4acd822614",
+    "kotor-recomp": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+    "systemes3recomp": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c"
+  },
+  "python_dependencies": {
+    "capstone": "5.0.6",
+    "pefile": "2024.8.26",
+    "unicorn": "2.1.3"
+  },
+  "fixture": {
+    "format": "PE32 i386, two sections, no imports/relocations/CRT; independently authored bytes",
+    "image_base": 4194304,
+    "entry_rva": 4096,
+    "function_stride": 32,
+    "minimal_functions": 2,
+    "scalability_functions": 64,
+    "scalability_split": 8,
+    "leaf_value": 41,
+    "edit": "change only the final function's MOV EAX immediate from 41 to 42",
+    "minimal_split": 1,
+    "edited_leaf_value": 42
+  },
+  "native_build": {
+    "compiler": "/usr/bin/gcc",
+    "flags": [
+      "-std=gnu11",
+      "-O0",
+      "-fno-strict-aliasing",
+      "-include",
+      "gen/recomp_funcs.h"
+    ],
+    "link_flags": [
+      "-lm"
+    ],
+    "build_system": "independently authored, ordinary timestamp-based GNU Make rules; not an upstream game CMake build",
+    "parallelism": 1
+  },
+  "raw_cases": [
+    "comp2.add-carry",
+    "comp2.add-overflow",
+    "comp2.partial-al",
+    "comp2.inc-carry",
+    "comp2.zero-shift",
+    "comp2.backward-copy",
+    "comp2.x87-store",
+    "comp2.sse-store"
+  ],
+  "snapshots": [
+    "minimal_generated",
+    "minimal_after_original",
+    "minimal",
+    "scale_generated",
+    "scale_cold",
+    "scale_noop",
+    "scale_identical_before_build",
+    "scale_identical_after_build",
+    "scale_edit_before_build",
+    "scale_final"
+  ],
+  "stages": [
+    "environment",
+    "E1.translate",
+    "E1.reference",
+    "E1.build-original",
+    "E1.build",
+    "E1.execute",
+    "E2.corpus-inventory",
+    "E2.original-differential",
+    "E2.libm-differential",
+    "E2.raw-observations",
+    "E2.observer-controls",
+    "E2.failure-policies",
+    "E3.artifact",
+    "E3.windows",
+    "E3.arm64-macos",
+    "E4.patch-targets",
+    "E5.translate-cold",
+    "E5.build-cold",
+    "E5.build-noop",
+    "E5.translate-identical",
+    "E5.build-identical",
+    "E5.translate-edit",
+    "E5.build-edit",
+    "E5.execute-edit",
+    "E6.function-self-check",
+    "E6.comparator-controls",
+    "E6.gameplay"
+  ],
+  "timeout_seconds_per_stage": 120,
+  "evidence_policy": "Verify reconstructs retained observations and their consistency with the bounded producer contract. Valid nonzero, timeout, launch-failure and blocked observations never establish successful conclusions. It is not execution attestation, instruction certification, game correctness or later-source qualification. Upstream implementation and native binaries remain outside this repository; identities and bounded observations are retained.",
+  "reassessment": {
+    "reviewed_revision": "492f04d37dbafc9198975ed21210ca3a801472be",
+    "prior_producers": {
+      "contract.json": "50894c2bf049f578f5f4778417c0f8383f191cae506a67269941c64fccc03877",
+      "probe.py": "aa7343cbbcab4cd8e4588adc3e415979b89d9fdafb3e6cc917a557ca052428e6"
+    },
+    "reason": "COMP.2a F1\u2013F4: observe the SSE arithmetic destination, independently check bounded semantic objectives, reconstruct stage and build outcomes, bind configuration. v1 remains historical evidence with known observer/verifier defects; it is not reinterpreted under v2."
+  },
+  "producer_files": [
+    "probe.py",
+    "contract.json",
+    "capture_contract.py",
+    "observer.py",
+    "outcome_evidence.py",
+    "build_evidence.py",
+    "corpus_inventory.json"
+  ],
+  "profile": {
+    "id": "linux-x86_64-gcc14-research-v2",
+    "system": "Linux",
+    "machine": "x86_64",
+    "python_implementation": "CPython",
+    "tools": {
+      "python": {
+        "version": "3.12.16",
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "bytes": 31028464
+      },
+      "gcc": {
+        "path": "/usr/bin/gcc",
+        "version": "14.2.0",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "bytes": 1162264
+      },
+      "make": {
+        "path": "/usr/bin/make",
+        "version": "GNU Make 4.4.1",
+        "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+        "bytes": 278448
+      }
+    },
+    "distribution_metadata_sha256": {
+      "capstone": "7a753a5544c7764c65e76138d258b8889d2141583d8b2edc672ff3164260f8a6",
+      "pefile": "8ad83a5f8659e8da6eeaabf2dafa0eebb8c05832a3def16a5db4dd0d52e72474",
+      "unicorn": "8acbd1947833c00cfcfddcfc49659f6a906c6f81b54b26674303683a80563f9e"
+    },
+    "compiler_banner": "gcc (Debian 14.2.0-19) 14.2.0",
+    "identity_scope": "Selected executable bytes and Python distribution METADATA. Does not cover compiler subprograms, linker/libc/shared dependencies, all package bytes or execution attestation."
+  },
+  "execution_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "MAKEFLAGS": "",
+    "MFLAGS": "",
+    "GNUMAKEFLAGS": ""
+  },
+  "compiler_adapter_purpose": "explicit Linux libm link adaptation; upstream stays unchanged",
+  "measurement": {
+    "clock": "time.monotonic",
+    "poll_seconds": 0.02,
+    "rss_source": "Linux wait4 ru_maxrss",
+    "rss_units": "KiB",
+    "rss_scope": "largest individual process high-water mark in the waited process tree; not aggregate concurrent RSS; excludes controller",
+    "trials": 1,
+    "cache_control": "none; clean-object build does not imply cold filesystem caches",
+    "compile_and_link": "one timed build stage; no separate linker time or RSS",
+    "parallelism": 1
+  },
+  "stage_policy": {
+    "environment": {
+      "requires": [],
+      "observation": "environment.v2 exact provisioned profile and informational machine observations"
+    },
+    "E1.translate": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "translation text counts plus complete source/catalogue snapshot"
+    },
+    "E1.reference": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "uint32 EAX ESP EBP EIP EFLAGS and fixture identity"
+    },
+    "E1.build-original": {
+      "requires": [
+        "E1.translate"
+      ],
+      "observation": "nonzero original build observation, partial compilation permitted",
+      "expected_exit": "nonzero"
+    },
+    "E1.build": {
+      "requires": [
+        "E1.translate"
+      ],
+      "observation": "compile/object/link inventory plus final snapshot"
+    },
+    "E1.execute": {
+      "requires": [
+        "E1.build"
+      ],
+      "observation": "EAX ESP EBP and prelaunch fixture/artifact identity"
+    },
+    "E2.corpus-inventory": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "complete deterministic upstream CASES configuration, source digest and pinned expected inventory"
+    },
+    "E2.original-differential": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "nonzero unadapted upstream invocation; no corpus success inferred",
+      "expected_exit": "nonzero"
+    },
+    "E2.libm-differential": {
+      "requires": [
+        "environment",
+        "E2.corpus-inventory"
+      ],
+      "observation": "ordered distinct case verdicts plus summary reconstructed against independent corpus inventory",
+      "adapter": true
+    },
+    "E2.raw-observations": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "eight complete initial states, reference/target architectural projections and independent semantic objectives",
+      "adapter": true
+    },
+    "E2.observer-controls": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "executed incorrect-arithmetic and unrelated-register SSE controls; independent objective rejection",
+      "adapter": true
+    },
+    "E2.failure-policies": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "instruction decode, emitted text markers, injected failure body and dispatch inventory"
+    },
+    "E3.artifact": {
+      "requires": [
+        "E1.build"
+      ],
+      "observation": "ELF format architecture machine digest size matched to built snapshot"
+    },
+    "E3.windows": {
+      "excluded_profile": "windows-native",
+      "reason": "declared profile excludes Windows: no Windows reference or native SDK/compiler/runtime; no Windows artifact generated",
+      "observation": "unconditionally excluded profile; no execution command"
+    },
+    "E3.arm64-macos": {
+      "excluded_profile": "arm64-macos-native",
+      "reason": "declared profile excludes ARM64/macOS: no ARM64 execution host or Apple SDK; Linux x86_64 artifact is not cross-ISA evidence",
+      "observation": "unconditionally excluded profile; no execution command"
+    },
+    "E4.patch-targets": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "all synthetic source-text positive and negative controls"
+    },
+    "E5.translate-cold": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "64-function inventory, source and declaration snapshot"
+    },
+    "E5.build-cold": {
+      "requires": [
+        "E5.translate-cold"
+      ],
+      "observation": "full compile/object/link inventory and snapshot"
+    },
+    "E5.build-noop": {
+      "requires": [
+        "E5.build-cold"
+      ],
+      "observation": "no compilation/link plus identical complete snapshot"
+    },
+    "E5.translate-identical": {
+      "requires": [
+        "E5.build-noop"
+      ],
+      "observation": "content/size/mtime deltas for identical input"
+    },
+    "E5.build-identical": {
+      "requires": [
+        "E5.translate-identical"
+      ],
+      "observation": "full compile/object/link inventory plus snapshot deltas"
+    },
+    "E5.translate-edit": {
+      "requires": [
+        "E5.build-identical"
+      ],
+      "observation": "exact fixture immediate edit and generated-content deltas"
+    },
+    "E5.build-edit": {
+      "requires": [
+        "E5.translate-edit"
+      ],
+      "observation": "full compile/object/link inventory plus snapshot deltas"
+    },
+    "E5.execute-edit": {
+      "requires": [
+        "E5.build-edit"
+      ],
+      "observation": "independent return 105 and ESP EBP bound to edited fixture/artifact"
+    },
+    "E6.function-self-check": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "80 per-case verdicts and original summary for 40 reference cases and mutation"
+    },
+    "E6.comparator-controls": {
+      "requires": [
+        "environment"
+      ],
+      "observation": "six required comparator sensitivity/limitation controls"
+    },
+    "E6.gameplay": {
+      "excluded_profile": "commercial-game-scenario",
+      "reason": "declared profile excludes commercial games: no original game executables/assets/saves or Windows game execution environment; reported game scenarios not reproduced",
+      "observation": "unconditionally excluded profile; no execution command"
+    }
+  },
+  "expected_outcomes": {
+    "function_self_check": {
+      "cases": 40,
+      "matches": 40,
+      "mutation_min_discrepancies": 1
+    }
+  }
+}

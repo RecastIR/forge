@@ -1,0 +1,157 @@
+{
+ "completed": [],
+ "not_completed": [
+  {
+   "line": 1,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 52.797
+   }
+  },
+  {
+   "line": 2,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.563
+   }
+  },
+  {
+   "line": 3,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 52.5
+   }
+  },
+  {
+   "line": 4,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.328
+   }
+  },
+  {
+   "line": 5,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.484
+   }
+  },
+  {
+   "line": 6,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.672
+   }
+  },
+  {
+   "line": 7,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.656
+   }
+  },
+  {
+   "line": 8,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.422
+   }
+  },
+  {
+   "line": 9,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 57.094
+   }
+  },
+  {
+   "line": 10,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.75
+   }
+  },
+  {
+   "line": 11,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 52.516
+   }
+  },
+  {
+   "line": 12,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.843
+   }
+  },
+  {
+   "line": 13,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.578
+   }
+  },
+  {
+   "line": 14,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.75
+   }
+  },
+  {
+   "line": 15,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.657
+   }
+  },
+  {
+   "line": 16,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 52.422
+   }
+  }
+ ],
+ "note": "Launches that did not complete are kept verbatim with their line number. Completed launches are counted by label, status and stream digest; their durations are omitted.",
+ "schema": "forge.reference-process-launch-reduction.v1",
+ "source": {
+  "lines": 16,
+  "path": "isolated/launches.jsonl",
+  "sha256": "92f5650fe5fc6465c92d5f4b69b225ec82d1274681871472616b4b2a5fc52811",
+  "size": 1626
+ }
+}

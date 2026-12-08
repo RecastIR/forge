@@ -1,15 +1,15 @@
 {
   "inputs": {
-    "crt-puts-direct.exe": "d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab",
-    "crt-puts-exit.exe": "c1c1a5be7dda3e0c44fe64cc69c1557f5dd3775bfd3349f6de19bc12fbc64167",
-    "crt-puts-exitprocess.exe": "591b6436abfad717b15c9f042e9a512e65d2ea5a7cf5cc43553b99f93cd2c6a5",
-    "crt-puts-fault.exe": "09d3c3de5b3edce63bb82f63894025ee09074da7a3a98b5b41e839f4b77ab808",
-    "crt-puts-heap.exe": "c47f65c1f701e702c43c029cc48f77b5607c0f0b634fb737223eafff1b4fc5ad",
-    "crt-puts-hello.exe": "3fd9d9bcd050a364ec013204c29f8be83b48d24e9781f853c9ae3bff3bd35cb8",
-    "crt-puts-immutable.exe": "dd73c29a05463052cece30e704cf052a7ab8f470dcd770978a278c782097d416",
-    "crt-puts-mixed.exe": "7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889",
-    "crt-puts-newline.exe": "959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d",
-    "crt-puts-null.exe": "007883a0ca378f45001a099fab85c383c6952d5d9ca7cbfca09c2596b4ef466e"
+    "crt-puts-direct.exe": "56a9cf2dfdbbd43d30a3d384f6ba73c418dddc143d3f6c1e91d54f312a873270",
+    "crt-puts-exit.exe": "e462cdf7f5a1ba5574595b85d4d73bc9fc4425d396a1c2864f34ef4a8ebef0b3",
+    "crt-puts-exitprocess.exe": "7aa78f673e9d56af7feac136148efb80812a09b466abf19ac37469a462009b18",
+    "crt-puts-fault.exe": "8d67c6bc826131c2637990264355f79d4d60c5e7e7dfcd8d5e6d32c9124d8883",
+    "crt-puts-heap.exe": "6c2ed5a5a69b8601620462ce8cf2d4a5726f195e2e6dd099c183fe77c647ed78",
+    "crt-puts-hello.exe": "644caa308876ba7e076e8ace7bf614cbd5710143f8d20a167583f5e1a0c3e7ad",
+    "crt-puts-immutable.exe": "5ba487912d9f2e1f48ba52d70758eb83cdc099544f3ac289f47d3dbe8890b42f",
+    "crt-puts-mixed.exe": "6d2ffaf6e986f0f598dfb88232b5deb3d099e917f324f4c4b7732d285cd03717",
+    "crt-puts-newline.exe": "902fc476662e78383bad3247de1373293d2f57b0ead4085ea917939e7714ecf1",
+    "crt-puts-null.exe": "356e55f8c395f487a05879a7e9bd7628c79264516a8a66b9674a3ca2776f27c8"
   },
   "windows": {
     "direct": {

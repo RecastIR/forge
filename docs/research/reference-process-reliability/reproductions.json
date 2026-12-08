@@ -1,0 +1,424 @@
+{
+  "schema": "forge.reference-process-reproductions.v1",
+  "budget_runner_minutes": 300,
+  "budget_note": "Hosted Windows and Ubuntu runner-minutes agreed for CI.4 qualification; no macOS allocation. Measured from each job's start and completion times.",
+  "runs": [
+    {
+      "run_id": 48059787128,
+      "attempt": 1,
+      "head_sha": "eb987a5bb2475f5a8f10d3bd3553374485c31310",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48059787128",
+      "created": "2026-12-08T12:27:16Z",
+      "jobs": [
+        {
+          "job_id": 147454581026,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.12,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147454674163,
+          "name": "windows-isolated (baseline, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.4,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674487,
+          "name": "windows-isolated (baseline, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.35,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674210,
+          "name": "windows-isolated (baseline, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.37,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674261,
+          "name": "windows-isolated (instrumented, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674148,
+          "name": "windows-isolated (instrumented, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674088,
+          "name": "windows-isolated (instrumented, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674076,
+          "name": "windows-isolated (instrumented, load, 4)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.4,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454673704,
+          "name": "windows-suite (1)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 1.55,
+          "outcome": "measured",
+          "artifact_id": 16165939440,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-1-a1",
+          "repetitions": 3,
+          "failed_repetitions": 1
+        },
+        {
+          "job_id": 147454673724,
+          "name": "windows-suite (2)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 2.6,
+          "outcome": "measured",
+          "artifact_id": 16167666440,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-2-a1",
+          "repetitions": 3,
+          "failed_repetitions": 2
+        },
+        {
+          "job_id": 147454673691,
+          "name": "windows-suite (3)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 1.58,
+          "outcome": "measured",
+          "artifact_id": 16166986960,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-3-a1",
+          "repetitions": 3,
+          "failed_repetitions": 1
+        },
+        {
+          "job_id": 147454673697,
+          "name": "wine-isolated (baseline, fresh)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.15,
+          "outcome": "measured",
+          "artifact_id": 16168196171,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1",
+          "launches": 1908,
+          "failures": 1
+        },
+        {
+          "job_id": 147454673713,
+          "name": "wine-isolated (baseline, reused)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.05,
+          "outcome": "measured",
+          "artifact_id": 16168033536,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1",
+          "launches": 6900,
+          "failures": 0
+        },
+        {
+          "job_id": 147454673812,
+          "name": "wine-isolated (instrumented, fresh)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.32,
+          "outcome": "measured",
+          "artifact_id": 16167926858,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1",
+          "launches": 2310,
+          "failures": 0
+        },
+        {
+          "job_id": 147454673742,
+          "name": "wine-isolated (instrumented, reused)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.07,
+          "outcome": "measured",
+          "artifact_id": 16166443974,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1",
+          "launches": 3216,
+          "failures": 0
+        }
+      ],
+      "source_run": 48057348286,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 53.22
+    },
+    {
+      "run_id": 48060607487,
+      "attempt": 1,
+      "head_sha": "e1f69faa5efcc0ac570c4a48132fecd4ef16dd84",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48060607487",
+      "created": "2026-12-08T12:32:00Z",
+      "jobs": [
+        {
+          "job_id": 147461407250,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "failure",
+          "minutes": 0.03,
+          "outcome": "not-started",
+          "fault": "GitHub did not start the job: recent account payments failed or the spending limit must be increased."
+        }
+      ],
+      "source_run": null,
+      "executable_manifest_sha256": null,
+      "runner_minutes": 0.03
+    },
+    {
+      "run_id": 48067679308,
+      "attempt": 1,
+      "head_sha": "6084b6abca9b067b024405a563e47ac68de07255",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48067679308",
+      "created": "2026-12-08T13:12:44Z",
+      "jobs": [
+        {
+          "job_id": 147481901386,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.08,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147481975708,
+          "name": "windows-isolated (baseline, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.6,
+          "outcome": "measured",
+          "artifact_id": 16171194227,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-1-a1",
+          "launches": 137112,
+          "failures": 3
+        },
+        {
+          "job_id": 147481975988,
+          "name": "windows-isolated (baseline, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.58,
+          "outcome": "measured",
+          "artifact_id": 16171109652,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-2-a1",
+          "launches": 112040,
+          "failures": 7
+        },
+        {
+          "job_id": 147481975480,
+          "name": "windows-isolated (baseline, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.55,
+          "outcome": "measured",
+          "artifact_id": 16171179363,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-3-a1",
+          "launches": 116136,
+          "failures": 7
+        },
+        {
+          "job_id": 147481975503,
+          "name": "windows-isolated (instrumented, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.58,
+          "outcome": "measured",
+          "artifact_id": 16172420924,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1",
+          "launches": 131376,
+          "failures": 3
+        },
+        {
+          "job_id": 147481975474,
+          "name": "windows-isolated (instrumented, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 11.13,
+          "outcome": "measured",
+          "artifact_id": 16171377309,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1",
+          "launches": 94816,
+          "failures": 5
+        },
+        {
+          "job_id": 147481975477,
+          "name": "windows-isolated (instrumented, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 11.48,
+          "outcome": "measured",
+          "artifact_id": 16171567764,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1",
+          "launches": 89240,
+          "failures": 6
+        },
+        {
+          "job_id": 147481975501,
+          "name": "windows-isolated (instrumented, load, 4)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 14.82,
+          "outcome": "measured",
+          "artifact_id": 16171873456,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1",
+          "launches": 16,
+          "failures": 16
+        },
+        {
+          "job_id": 147481975363,
+          "name": "windows-suite (1)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.98,
+          "outcome": "measured",
+          "artifact_id": 16169434650,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-1-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        },
+        {
+          "job_id": 147481975670,
+          "name": "windows-suite (2)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.97,
+          "outcome": "measured",
+          "artifact_id": 16170332582,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-2-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        },
+        {
+          "job_id": 147481975423,
+          "name": "windows-suite (3)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.92,
+          "outcome": "measured",
+          "artifact_id": 16170509531,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-3-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        }
+      ],
+      "source_run": 48057348286,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 82.69
+    },
+    {
+      "run_id": 48071604566,
+      "attempt": 1,
+      "head_sha": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48071604566",
+      "created": "2026-12-08T13:34:21Z",
+      "jobs": [
+        {
+          "job_id": 147495603059,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.12,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147495704291,
+          "name": "windows-load (baseline)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.43,
+          "outcome": "measured",
+          "artifact_id": 16173571117,
+          "evidence": "reproductions/48071604566/reliability-windows-load-baseline-a1",
+          "launches": 40,
+          "failures": 32
+        },
+        {
+          "job_id": 147495704422,
+          "name": "windows-load (instrumented)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 12.15,
+          "outcome": "measured",
+          "artifact_id": 16173316684,
+          "evidence": "reproductions/48071604566/reliability-windows-load-instrumented-a1",
+          "launches": 40,
+          "failures": 32
+        }
+      ],
+      "source_run": 48063178086,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 23.7
+    },
+    {
+      "run_id": 48079750023,
+      "attempt": 1,
+      "head_sha": "b7747cdc156e0d504d206999366599995d41aa6a",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48079750023",
+      "created": "2026-12-08T14:17:56Z",
+      "jobs": [
+        {
+          "job_id": 147524251229,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.07,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147524325027,
+          "name": "windows-load (baseline)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.25,
+          "outcome": "measured",
+          "artifact_id": 16175404194,
+          "evidence": "reproductions/48079750023/reliability-windows-load-baseline-a1",
+          "launches": 90,
+          "failures": 30
+        },
+        {
+          "job_id": 147524325404,
+          "name": "windows-load (instrumented)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.4,
+          "outcome": "measured",
+          "artifact_id": 16177353498,
+          "evidence": "reproductions/48079750023/reliability-windows-load-instrumented-a1",
+          "launches": 84,
+          "failures": 28
+        }
+      ],
+      "source_run": 48071616233,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 22.72
+    }
+  ],
+  "runner_minutes": 182.36
+}

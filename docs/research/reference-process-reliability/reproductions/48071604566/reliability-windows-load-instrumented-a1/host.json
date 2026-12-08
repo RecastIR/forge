@@ -1,0 +1,15 @@
+{
+  "image": "20261129.381.1",
+  "os": {
+    "Version": "10.0.20348",
+    "BuildNumber": "20348",
+    "LastBootUpTime": "2026-12-08T13:31:53.667003+00:00"
+  },
+  "processors": 4,
+  "defender": {
+    "AMServiceEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AntivirusSignatureVersion": "1.463.660.0",
+    "AMProductVersion": "4.18.26100.4"
+  }
+}

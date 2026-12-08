@@ -2,6 +2,8 @@
 
 These executables use the default console entry and startup objects of `x86_64-w64-mingw32-gcc-win32`. The repository pins the Win32-thread GCC package `12.2.0-14+25.2`, GNU ld 2.40 and MinGW-w64 10.0.0. The C11 fixture build uses `-O0 -g` for Debug and `-O2 -DNDEBUG` for Release. The linker options `-static -Wl,--no-insert-timestamp` retain the default MSVCRT DLL imports. The build checks that two clean builds of each configuration produce identical PE bytes. [Toolchain and complete build flags](../../README.md#build-and-inspect)
 
+**Focused-PE digests.** The SHA-256 values quoted below for focused PEs built by `tests/fixtures/generate.py` identify the bytes on which each cited observation was made. The generator now links every Windows reference executable through a process entry that passes the program's result to `ExitProcess`, so the current bytes differ. The current digests are recorded by the reference baselines in `tests/differential/reference/`, and the Windows and Wine reference stages verify them. [Why the exit entry exists](../../../../docs/research/reference-process-reliability.md#findings) · [Exit-entry guard](../../../integration/test_reference_entry.py)
+
 | Fixture | Pinned Wine 8 reference |
 | --- | --- |
 | `startup/return` | Normal return from `main` yields status 42. |

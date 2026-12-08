@@ -1,0 +1,66 @@
+{
+  "schema": "forge.host0.mechanism-configuration.v1",
+  "baseline": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+  "producer_contract": "HOST0-LLVM19-CAPI-1",
+  "scope": "Standalone LLVM code generation; no Forge translation or native target execution",
+  "llvm_version": "19.1.7",
+  "forge_llvm_pin": "23.1.5",
+  "guest_configuration": null,
+  "input": "docs/research/host-portability/experiments/shared.ll",
+  "sources": [
+    "docs/research/host-portability/experiments/config.json",
+    "docs/research/host-portability/experiments/shared.ll",
+    "docs/research/host-portability/experiments/capture.py",
+    "docs/research/host-portability/experiments/llvm_probe.py",
+    "docs/research/host-portability/experiments/validate.py",
+    "docs/research/evidence_revisions.py"
+  ],
+  "codegen": {
+    "cpu": "generic",
+    "features": "",
+    "optimization_level": 2,
+    "relocation_mode": 0,
+    "code_model": 0,
+    "ir_optimization_pipeline": "none"
+  },
+  "experiments": [
+    {
+      "id": "E1.windows-x64",
+      "mode": "cross-compile",
+      "triple": "x86_64-pc-windows-msvc",
+      "format": "COFF",
+      "prefix": "windows-x64",
+      "required_symbols": ["host0_sum6", "host0_state", "host0_slot", "host0_external"],
+      "required_sections": [".text", ".data", ".xdata", ".pdata"]
+    },
+    {
+      "id": "E1.darwin-arm64",
+      "mode": "cross-compile",
+      "triple": "arm64-apple-macosx15.0.0",
+      "format": "Mach-O",
+      "prefix": "darwin-arm64",
+      "required_symbols": ["_host0_sum6", "_host0_state", "_host0_slot", "_host0_external"],
+      "required_sections": ["__text", "__data", "__compact_unwind"]
+    },
+    {
+      "id": "E2.windows-executable",
+      "mode": "not-run",
+      "prerequisite": "A Windows native linker/SDK and real Windows x64 execution; this producer emits objects only"
+    },
+    {
+      "id": "E3.windows-memory",
+      "mode": "not-run",
+      "prerequisite": "A compiled bounded Win32 memory probe on a real Windows x64 host; this producer has no native memory probe"
+    },
+    {
+      "id": "E4.windows-abi-native",
+      "mode": "not-run",
+      "prerequisite": "A native caller/callee witness for argument, stack, nonvolatile register and return preservation on real Windows x64"
+    },
+    {
+      "id": "E5.three-path-differential",
+      "mode": "not-run",
+      "prerequisite": "Original guest Windows execution plus Forge Windows and Darwin integration paths, matching independent observations and CPU owner contracts"
+    }
+  ]
+}
