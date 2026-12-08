@@ -1,0 +1,1010 @@
+{
+  "baseline_185": {
+    "direct_launch_attempts": [
+      697,
+      697,
+      697
+    ],
+    "failed_or_incomplete_attempts": [],
+    "git_launch_attempts": [
+      690,
+      690,
+      690
+    ],
+    "inputs_sha256": "2097302c87d13fda5a253b654f5b3285e0dabe12c88215e27185ef5e02c6ec10",
+    "maximum_self_rss_bytes": 106225664,
+    "median_cpu_seconds": {
+      "system_seconds": 1.360555,
+      "user_seconds": 5.287903
+    },
+    "median_suite_wall_seconds": 7.2633380589995795,
+    "operation_counts_constant": true,
+    "path": "docs/research/compilation-validation/local/corrected-alias-full/report.json",
+    "planned_repetitions": 3,
+    "process_wall_seconds": [
+      7.449671411999589,
+      7.404002106999542,
+      7.393349882999246
+    ],
+    "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+    "retained_attempts": 3,
+    "root_cleanup": [
+      {
+        "status": "not_recorded_in_v1"
+      },
+      {
+        "status": "not_recorded_in_v1"
+      },
+      {
+        "status": "not_recorded_in_v1"
+      }
+    ],
+    "schema": "forge.validation-profile.v1",
+    "selected_operation_counts": {
+      "contracts.resolve_contract": 101,
+      "inventory.inspect_inventory": 108,
+      "summarize.digest": 4229,
+      "summarize.summarize": 27,
+      "summarize.validate_row": 815,
+      "validate_calibration.validate_calibrations": 53,
+      "validate_observations.validate_run": 838,
+      "verify.historical": 25,
+      "verify.reconcile_ledger": 49,
+      "verify.verify_capture": 26
+    },
+    "source_head": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "status": "passed",
+    "suite_wall_seconds": [
+      7.2633380589995795,
+      7.25338951699996,
+      7.266620166999928
+    ],
+    "test_counts": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 185,
+        "run": 185,
+        "skipped": 0,
+        "unexpected_successes": 0
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 185,
+        "run": 185,
+        "skipped": 0,
+        "unexpected_successes": 0
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 185,
+        "run": 185,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    ],
+    "worker_cleanup": [
+      {
+        "status": "not_recorded_in_v1"
+      },
+      {
+        "status": "not_recorded_in_v1"
+      },
+      {
+        "status": "not_recorded_in_v1"
+      }
+    ]
+  },
+  "checks": {
+    "focused_final": {
+      "passed": 34,
+      "path": "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/focused-observation.json",
+      "seconds": 2.13,
+      "source_endpoint_binding": "Stable source hashes recorded during development; owner/profiler/tests/summary hashes equal final published implementation. The record retains its original pre-publication HEAD/worktree context.",
+      "tests": 34
+    },
+    "format_check": {
+      "command": "make format-check",
+      "exit_code": 2,
+      "reason": "CMake is not installed; make reported Error 127.",
+      "status": "blocked"
+    },
+    "historical_final": {
+      "path": "docs/research/compilation-validation/local/build-0c1/historical-final/report.json",
+      "status": "passed"
+    },
+    "lint": {
+      "command": "make lint",
+      "exit_code": 2,
+      "reason": "The configured lint environment is not provisioned.",
+      "status": "blocked"
+    },
+    "merge_whitespace_context": "Two trailing blank-line warnings belong to pre-existing networking documents on main. They are not in the PR diff and were not altered.",
+    "pr_diff_check": {
+      "command": "git diff --check origin/main HEAD",
+      "status": "passed"
+    },
+    "shutdown_negative_control": {
+      "fixture": "Harmless detached leaf was boundedly reaped; no survivor.",
+      "path": "docs/research/compilation-validation/local/build-0c1/shutdown-negative-control/result.json",
+      "status": "failed-as-expected before fix"
+    },
+    "summary_final_uninstrumented": {
+      "command": "python3 -B tests/benchmarks/compilation/test_summary.py",
+      "exit_code": 0,
+      "passed": 206,
+      "seconds": 7.977,
+      "source_head": "49a46b2a25497f4a40cf44a4d8ae370282726186",
+      "tests": 206
+    },
+    "summary_main_merge_uninstrumented": {
+      "passed": 205,
+      "seconds": 7.011,
+      "tests": 205
+    }
+  },
+  "development_controls": [
+    {
+      "path": "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-9hbdob_s",
+      "source_binding": "Development-only run_attempt record; endpoint source identities were not captured. Do not relabel as final-source qualification.",
+      "status": "passed",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 31,
+        "run": 31,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "path": "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-et6svli3",
+      "source_binding": "Development-only run_attempt record; endpoint source identities were not captured. Do not relabel as final-source qualification.",
+      "status": "passed",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 31,
+        "run": 31,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "path": "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-final-8qoyu2_b",
+      "source_binding": "Development-only run_attempt record; endpoint source identities were not captured. Do not relabel as final-source qualification.",
+      "status": "passed",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "loaded": 33,
+        "run": 33,
+        "skipped": 0,
+        "unexpected_successes": 0
+      }
+    }
+  ],
+  "file_sha256": {
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-9hbdob_s/attempt.json": "b676d500195df9c616291550b5c86d7021ef565cedb73e7dbc829bb8ee8b45f4",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-9hbdob_s/metrics.json": "edf7dc70562b06fc07b4e8424b0905aa840c5c1b2ecc6ae7918f7bb23fcc6271",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-9hbdob_s/stderr.txt": "3370eab8e9a9e8772b7e845204bdfe6a0f2f7ed067532238f3a7c325fd9bfe26",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-9hbdob_s/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-et6svli3/attempt.json": "6a6a65f0efc0ddfe929c55274bb68a3d1d5f8efa274b460dcc14fb7066b6c144",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-et6svli3/metrics.json": "5ab865fde42f9aab1684df6fcf4a0db8af21ce6891831e6e99d89a04e2a4a9d3",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-et6svli3/stderr.txt": "9853d9ef985ed90429a2e142a6f4829052909f3662e98a85f59b123b5553b2eb",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-et6svli3/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-final-8qoyu2_b/attempt.json": "8482419b6ba59852a1c742fb5538e9377f00c220c83c776bfb7ee8624b06461a",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-final-8qoyu2_b/metrics.json": "ca1abe5cd172e598365746f5151d364a6cca1e0caa111a6718851f8d7644f053",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-final-8qoyu2_b/stderr.txt": "6398a0534eab2743beb1074eb80c4ab54074215181c57ea4ccfb4c2d93a8e0f1",
+    "docs/research/compilation-validation/local/build-0c1/focused-development/build0c-owned-focused-final-8qoyu2_b/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/attempt/attempt.json": "9342eb9a4051188f7d53cc3149dd0f9136c9b79f03d1e0939011ecd690eefd84",
+    "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/attempt/metrics.json": "7e5a6a1ef4a74ef1488e053eb547004498eff47656fee4ff944bf623ae59b630",
+    "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/attempt/stderr.txt": "1b0e1e5c416224aa7aa099fa3753fe50d4455167b7ffbf5a963b0b244c40bf36",
+    "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/attempt/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/focused-shutdown-control/focused-observation.json": "3e93bca83dd44338fa57ef4a84d32a6450535a9b56a9322bc173f7adb8e94964",
+    "docs/research/compilation-validation/local/build-0c1/historical-final/attempt-1/attempt.json": "d0e79951c337b7809aeec07a4672c466d1597443f6c3c84c55a88206c25a952a",
+    "docs/research/compilation-validation/local/build-0c1/historical-final/attempt-1/metrics.json": "3eb7e9db5c284c926dcffd68ae7148d7bccf8305b00191198b8e8bec14888654",
+    "docs/research/compilation-validation/local/build-0c1/historical-final/attempt-1/stderr.txt": "38486cec6c55a42f050f661a496573b6eb93c4bf2de53531c38dc4c7e30a270b",
+    "docs/research/compilation-validation/local/build-0c1/historical-final/attempt-1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/historical-final/report.json": "709a228daf3b6d58647b4b373e496e95d66898fb9a9dcc7eac28e9c228e12c40",
+    "docs/research/compilation-validation/local/build-0c1/historical-main-merge/attempt-1/attempt.json": "ee57633fcffc7cde57d801ee1f7273e40df659ca3baa0399ccd42d132429f671",
+    "docs/research/compilation-validation/local/build-0c1/historical-main-merge/attempt-1/metrics.json": "c1380f19df857b8ad752678179e465b7236eb77513af1a8057ee7692efe539e3",
+    "docs/research/compilation-validation/local/build-0c1/historical-main-merge/attempt-1/stderr.txt": "ffb9813ce7d6854f507f6a7bbd7e83b2fb6669b6f7c19fadb506343c6e291cea",
+    "docs/research/compilation-validation/local/build-0c1/historical-main-merge/attempt-1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/historical-main-merge/report.json": "e8d6dc5a33b93c6ae59980d6b0b843000b8dafd48e40e5cc9ce8b1a7c83bf826",
+    "docs/research/compilation-validation/local/build-0c1/shutdown-negative-control/README.md": "736165570a6a7e545642966aee5945a2e9b0310e9812505966988c1a92aa283c",
+    "docs/research/compilation-validation/local/build-0c1/shutdown-negative-control/result.json": "3d59ffa4837dc8efa096002bbe3cc52e21f6417a3817952cf887cdc753909ce0",
+    "docs/research/compilation-validation/local/build-0c1/shutdown-negative-control/stderr.txt": "64fb0d4e7d3e304fa7fc5939991787b961ef7ff0e15a9d92bb03d07c18b43e4e",
+    "docs/research/compilation-validation/local/build-0c1/shutdown-negative-control/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-1/attempt.json": "ac30271d5e341abe5947f2436a26d14b28376d2a0c70dcdec88b12f4e9621e43",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-1/metrics.json": "344f3f05ade0c4a19d54050039e8b4ea45bc20785dd58f2ce38d26642622f898",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-1/stderr.txt": "cbed55c5cfdbffbab4438feb9fa945b123a50483be383ac8ff6b2fe46020f412",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-2/attempt.json": "9e188a9e61f36e85c31118cdc53ffe208b1589380e59710fad01b92ee0554230",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-2/metrics.json": "5cf05869bf704c724e64e2ede0eb08bce2e5d0a90d9548f69a503c1dbfe5bff6",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-2/stderr.txt": "6f51c3263fbb8e74814c2fde0d6200b33100d5d8e2989ee24548e268a12b318f",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-2/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-3/attempt.json": "9134d58f6046fc45df4c8fd365782a0a62dad965459f29f5b9f56e93eeaf07d8",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-3/metrics.json": "254252c8f5d44b99c43c0f0d06c29b61f07d3ebeae241e810987c3472828109c",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-3/stderr.txt": "02b6d361baa04d7b84fa23e9c1fe653ed498ba7814bfae66be96a94eb8a5a889",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/attempt-3/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-final/report.json": "d16e0fd42b7cacaa88ab2586e34fd83911b25ca36ead23c45938dbcb7efc52d6",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-1/attempt.json": "dbb174c1ff98c8f0024c9187dfa1d030ead10fc78f73f7a9f5548f55a6d8f4f7",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-1/metrics.json": "ed6387eb31ff697135d5a686f34898bf842e5f3d6e0a1316bec09b15726f5ca5",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-1/stderr.txt": "6cb5c8aa139c65787a1f578f877e7b7b0a55349c99f05e7a6c6dd3aba97d67c6",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-2/attempt.json": "4a354a0d02e7752a210243ed8467fe865b0ffe429c3a30d6cfa24d27c3eca641",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-2/metrics.json": "05bdf91fc123a1f89d1dcfb880d1c2208b3c465233a3074a52866a89eb6fe4a1",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-2/stderr.txt": "9ed3475f35287a544a07d3abbc65afdb054db0271be8ea7098954411058a7df9",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-2/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-3/attempt.json": "1f43fee58072a41fcb612cadebad53a66324b184cb635a11cd551787c77f1427",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-3/metrics.json": "0601aff4c6fe2636aa6050efef11f61d5a2f056bcb5959a86a809a90ec2d2ea1",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-3/stderr.txt": "f9bc7755d4914230e678d2b82ed0c5297edd50fef99e3e97adc846af261a27bf",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/attempt-3/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-main-merge/report.json": "c9fb63ab3b7f03a31f9c64bd605ac75678b6ba91560139093e4c916995aa1bcf",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-1/attempt.json": "175acde4c272ab01cfc725ca1be79b1c057638ccef49a83785a9472b9886593a",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-1/metrics.json": "3fee055ef2db0b43e5a159b45f059dad5ac37786ca14bd5c780ee56fd7d3d54e",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-1/stderr.txt": "6ea62b7b168cb621ebfe45f3bbb93b6d9b5d5dca04cef1329b8d9ba7064acd40",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-1/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-2/attempt.json": "a614eb5d87136287f0a48f92fafcdb0270389e6673914a3ab767d6da2b0b671e",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-2/metrics.json": "99ce27576c560a7d541d1374a2d44f05ae4906b7996bac985a9a6a7a603493b4",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-2/stderr.txt": "f5d9f2b5babd93e0e5df601b560ea3ec523059de342cc6e2bb921196303f8c77",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-2/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-3/attempt.json": "4298874147d3274cca2682db149cf19f98629563643fe336722baa43160863ae",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-3/metrics.json": "fa096c77be9fedb09d457ff6eabfdcbf7be9381b1d635dd7e9c650234401d1aa",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-3/stderr.txt": "adba43acebe67557a7d5b473042c76a98d57c35ab90de36f2635e08da16517a9",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/attempt-3/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/research/compilation-validation/local/build-0c1/summary-pre-main/report.json": "e11a5359f82f06b1078d775e21790b519eb52be7d18f1aa3327b095104530b83"
+  },
+  "historical_compatibility": "Earlier v1 measurements retain their original outcomes and identities. No new cleanup confirmation is inferred for them.",
+  "native_qualification": "Not established by local observations; see final PR ordinary-CI checkpoint.",
+  "new_reports": {
+    "historical-final": {
+      "direct_launch_attempts": [
+        39
+      ],
+      "failed_or_incomplete_attempts": [],
+      "git_launch_attempts": [
+        39
+      ],
+      "inputs_sha256": "4b0438c9ae1e5b61ee5ecf903d9c0b7ea91c456768534a388725e1987810005c",
+      "maximum_self_rss_bytes": 88600576,
+      "median_cpu_seconds": {
+        "system_seconds": 0.574009,
+        "user_seconds": 4.270356
+      },
+      "median_suite_wall_seconds": 4.861742231998505,
+      "operation_counts_constant": true,
+      "path": "docs/research/compilation-validation/local/build-0c1/historical-final/report.json",
+      "planned_repetitions": 1,
+      "process_wall_seconds": [
+        4.973928966999665
+      ],
+      "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "retained_attempts": 1,
+      "root_cleanup": [
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 15,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "997b2c06874745e6910f2a1de740bd5e",
+          "scope": "process-group",
+          "seconds": 0.00015801500194356777,
+          "status": "confirmed",
+          "worker_pid": 15
+        }
+      ],
+      "schema": "forge.validation-profile.v2",
+      "selected_operation_counts": {
+        "contracts.resolve_contract": 7,
+        "inventory.inspect_inventory": 7,
+        "summarize.digest": 10725,
+        "summarize.summarize": 7,
+        "summarize.validate_row": 1250,
+        "validate_calibration.validate_calibrations": 7,
+        "validate_observations.validate_run": 1250,
+        "verify.historical": 5,
+        "verify.reconcile_ledger": 5,
+        "verify.verify_capture": 5
+      },
+      "source_head": "49a46b2a25497f4a40cf44a4d8ae370282726186",
+      "status": "passed",
+      "suite_wall_seconds": [
+        4.861742231998505
+      ],
+      "test_counts": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 2,
+          "run": 2,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      ],
+      "worker_cleanup": [
+        {
+          "errors": [],
+          "group": 15,
+          "owner_id": "997b2c06874745e6910f2a1de740bd5e",
+          "reaped": 39,
+          "scope": "direct_children",
+          "seconds": 0.00010190099783358164,
+          "status": "confirmed",
+          "tracked": 39
+        }
+      ]
+    },
+    "historical-main-merge": {
+      "direct_launch_attempts": [
+        39
+      ],
+      "failed_or_incomplete_attempts": [],
+      "git_launch_attempts": [
+        39
+      ],
+      "inputs_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "maximum_self_rss_bytes": 88395776,
+      "median_cpu_seconds": {
+        "system_seconds": 0.608158,
+        "user_seconds": 4.08066
+      },
+      "median_suite_wall_seconds": 4.692943678001029,
+      "operation_counts_constant": true,
+      "path": "docs/research/compilation-validation/local/build-0c1/historical-main-merge/report.json",
+      "planned_repetitions": 1,
+      "process_wall_seconds": [
+        4.791732448000403
+      ],
+      "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "retained_attempts": 1,
+      "root_cleanup": [
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 15,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "8f724b10c67e48eda622a5188b9e772c",
+          "scope": "process-group",
+          "seconds": 0.00021453800218296237,
+          "status": "confirmed",
+          "worker_pid": 15
+        }
+      ],
+      "schema": "forge.validation-profile.v2",
+      "scope_note": "Pre-shutdown-guard source; original outcomes retained, not final implementation qualification.",
+      "selected_operation_counts": {
+        "contracts.resolve_contract": 7,
+        "inventory.inspect_inventory": 7,
+        "summarize.digest": 10725,
+        "summarize.summarize": 7,
+        "summarize.validate_row": 1250,
+        "validate_calibration.validate_calibrations": 7,
+        "validate_observations.validate_run": 1250,
+        "verify.historical": 5,
+        "verify.reconcile_ledger": 5,
+        "verify.verify_capture": 5
+      },
+      "source_head": "cbfaa72cd428bd5645e0c64881d89667f1241a38",
+      "status": "passed",
+      "suite_wall_seconds": [
+        4.692943678001029
+      ],
+      "test_counts": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 2,
+          "run": 2,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      ],
+      "worker_cleanup": [
+        {
+          "errors": [],
+          "group": 15,
+          "owner_id": "8f724b10c67e48eda622a5188b9e772c",
+          "reaped": 39,
+          "scope": "direct_children",
+          "seconds": 9.867600238067098e-05,
+          "status": "confirmed",
+          "tracked": 39
+        }
+      ]
+    },
+    "summary-final": {
+      "direct_launch_attempts": [
+        713,
+        713,
+        713
+      ],
+      "failed_or_incomplete_attempts": [],
+      "git_launch_attempts": [
+        690,
+        690,
+        690
+      ],
+      "inputs_sha256": "4b0438c9ae1e5b61ee5ecf903d9c0b7ea91c456768534a388725e1987810005c",
+      "maximum_self_rss_bytes": 111591424,
+      "median_cpu_seconds": {
+        "system_seconds": 1.2997349999999999,
+        "user_seconds": 6.76272
+      },
+      "median_suite_wall_seconds": 8.163955271000304,
+      "operation_counts_constant": true,
+      "path": "docs/research/compilation-validation/local/build-0c1/summary-final/report.json",
+      "planned_repetitions": 3,
+      "process_wall_seconds": [
+        8.60922232899975,
+        8.32508032700207,
+        8.215465516001132
+      ],
+      "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "retained_attempts": 3,
+      "root_cleanup": [
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 15,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "d9fcdd243c4344d0824a4607d0d5215a",
+          "scope": "process-group",
+          "seconds": 0.0001715239995974116,
+          "status": "confirmed",
+          "worker_pid": 15
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 855,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "ef25a96b06b649f58763dc9de3c74a8a",
+          "scope": "process-group",
+          "seconds": 0.00012359299944364466,
+          "status": "confirmed",
+          "worker_pid": 855
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 1695,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "964919d1376c49679da27290195255ef",
+          "scope": "process-group",
+          "seconds": 0.00011400899893487804,
+          "status": "confirmed",
+          "worker_pid": 1695
+        }
+      ],
+      "schema": "forge.validation-profile.v2",
+      "selected_operation_counts": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "source_head": "49a46b2a25497f4a40cf44a4d8ae370282726186",
+      "status": "passed",
+      "suite_wall_seconds": [
+        8.47523775100126,
+        8.163955271000304,
+        8.059418370001367
+      ],
+      "test_counts": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 206,
+          "run": 206,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 206,
+          "run": 206,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 206,
+          "run": 206,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      ],
+      "worker_cleanup": [
+        {
+          "errors": [],
+          "group": 15,
+          "owner_id": "d9fcdd243c4344d0824a4607d0d5215a",
+          "reaped": 713,
+          "scope": "direct_children",
+          "seconds": 0.0036660810001194477,
+          "status": "confirmed",
+          "tracked": 713
+        },
+        {
+          "errors": [],
+          "group": 855,
+          "owner_id": "ef25a96b06b649f58763dc9de3c74a8a",
+          "reaped": 713,
+          "scope": "direct_children",
+          "seconds": 0.0023018800020508934,
+          "status": "confirmed",
+          "tracked": 713
+        },
+        {
+          "errors": [],
+          "group": 1695,
+          "owner_id": "964919d1376c49679da27290195255ef",
+          "reaped": 713,
+          "scope": "direct_children",
+          "seconds": 0.0015425540004798677,
+          "status": "confirmed",
+          "tracked": 713
+        }
+      ]
+    },
+    "summary-main-merge": {
+      "direct_launch_attempts": [
+        712,
+        712,
+        712
+      ],
+      "failed_or_incomplete_attempts": [],
+      "git_launch_attempts": [
+        690,
+        690,
+        690
+      ],
+      "inputs_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "maximum_self_rss_bytes": 111136768,
+      "median_cpu_seconds": {
+        "system_seconds": 1.371887,
+        "user_seconds": 6.745827
+      },
+      "median_suite_wall_seconds": 8.193656112998724,
+      "operation_counts_constant": true,
+      "path": "docs/research/compilation-validation/local/build-0c1/summary-main-merge/report.json",
+      "planned_repetitions": 3,
+      "process_wall_seconds": [
+        8.485123305999878,
+        7.783459032998508,
+        8.315009326001018
+      ],
+      "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "retained_attempts": 3,
+      "root_cleanup": [
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 15,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "45a0762149ac446caf6633b4343b86e7",
+          "scope": "process-group",
+          "seconds": 0.00013277700054459274,
+          "status": "confirmed",
+          "worker_pid": 15
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 854,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "183bc337b2d347f3a82756c45714f9a9",
+          "scope": "process-group",
+          "seconds": 0.0001247649997822009,
+          "status": "confirmed",
+          "worker_pid": 854
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 1693,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "57507aba055247f49108645e1ae0b81c",
+          "scope": "process-group",
+          "seconds": 0.00023192399748950265,
+          "status": "confirmed",
+          "worker_pid": 1693
+        }
+      ],
+      "schema": "forge.validation-profile.v2",
+      "scope_note": "Pre-shutdown-guard source; original outcomes retained, not final implementation qualification.",
+      "selected_operation_counts": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "source_head": "cbfaa72cd428bd5645e0c64881d89667f1241a38",
+      "status": "passed",
+      "suite_wall_seconds": [
+        8.338569449002534,
+        7.653678927999863,
+        8.193656112998724
+      ],
+      "test_counts": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      ],
+      "worker_cleanup": [
+        {
+          "errors": [],
+          "group": 15,
+          "owner_id": "45a0762149ac446caf6633b4343b86e7",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0014510900000459515,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        {
+          "errors": [],
+          "group": 854,
+          "owner_id": "183bc337b2d347f3a82756c45714f9a9",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0014912789993104525,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        {
+          "errors": [],
+          "group": 1693,
+          "owner_id": "57507aba055247f49108645e1ae0b81c",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0015433570006280206,
+          "status": "confirmed",
+          "tracked": 712
+        }
+      ]
+    },
+    "summary-pre-main": {
+      "direct_launch_attempts": [
+        712,
+        712,
+        712
+      ],
+      "failed_or_incomplete_attempts": [],
+      "git_launch_attempts": [
+        690,
+        690,
+        690
+      ],
+      "inputs_sha256": "bcda7c7d70cd7ac0c9d621f029eb195cd4b1e7424c70188c3997e7fdefee77ac",
+      "maximum_self_rss_bytes": 110972928,
+      "median_cpu_seconds": {
+        "system_seconds": 1.544613,
+        "user_seconds": 6.620099
+      },
+      "median_suite_wall_seconds": 8.525433205999434,
+      "operation_counts_constant": true,
+      "path": "docs/research/compilation-validation/local/build-0c1/summary-pre-main/report.json",
+      "planned_repetitions": 3,
+      "process_wall_seconds": [
+        8.741047571002127,
+        7.8560528790003445,
+        9.379980014997273
+      ],
+      "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "retained_attempts": 3,
+      "root_cleanup": [
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 15,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "c75c80d0c34e4bd2a94c240f9496f871",
+          "scope": "process-group",
+          "seconds": 0.00017233499966096133,
+          "status": "confirmed",
+          "worker_pid": 15
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 853,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "b70655122b934793ab0648e4f0e41bf6",
+          "scope": "process-group",
+          "seconds": 0.0002183539982070215,
+          "status": "confirmed",
+          "worker_pid": 853
+        },
+        {
+          "delegated": false,
+          "direct_reaped": true,
+          "errors": [],
+          "group": 1691,
+          "group_empty": true,
+          "operations": [
+            {
+              "error": null,
+              "operation": "SIGKILL process group"
+            },
+            {
+              "error": null,
+              "operation": "SIGKILL direct worker"
+            }
+          ],
+          "owner_id": "75af05be07dc45dfa178ad661088f1b1",
+          "scope": "process-group",
+          "seconds": 0.000287536000541877,
+          "status": "confirmed",
+          "worker_pid": 1691
+        }
+      ],
+      "schema": "forge.validation-profile.v2",
+      "selected_operation_counts": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "source_head": "501d5a2c2afadaebdf7d07462b89d8aa1bf36b30",
+      "status": "passed",
+      "suite_wall_seconds": [
+        8.525433205999434,
+        7.70920086499973,
+        9.250451469997643
+      ],
+      "test_counts": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      ],
+      "worker_cleanup": [
+        {
+          "errors": [],
+          "group": 15,
+          "owner_id": "c75c80d0c34e4bd2a94c240f9496f871",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0035539489981601946,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        {
+          "errors": [],
+          "group": 853,
+          "owner_id": "b70655122b934793ab0648e4f0e41bf6",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.001425562997610541,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        {
+          "errors": [],
+          "group": 1691,
+          "owner_id": "75af05be07dc45dfa178ad661088f1b1",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0019855840000673197,
+          "status": "confirmed",
+          "tracked": 712
+        }
+      ]
+    }
+  },
+  "recorded_utc": "2026-12-08T21:25:41.497806+00:00",
+  "retained_corrected_controls": [
+    "docs/research/compilation-validation/local/build-0c1-negative-control/corrected-control-source-501d5a2.json",
+    "docs/research/compilation-validation/local/build-0c1-negative-control/corrected-control-main-merge.json",
+    "docs/research/compilation-validation/local/build-0c1-negative-control/corrected-control-final.json"
+  ],
+  "schema": "forge.build0c1.local-evidence.v1",
+  "source_transition": {
+    "changed_inventory_from_185": [
+      ".github/workflows/ci.yml",
+      "tests/CMakeLists.txt",
+      "tests/benchmarks/compilation/profile_ownership.py",
+      "tests/benchmarks/compilation/profile_validation.py",
+      "tests/benchmarks/compilation/test_profile_validation.py",
+      "tests/benchmarks/compilation/test_summary.py"
+    ],
+    "core_validator_scope": "Only profile_ownership.py, profile_validation.py and test_profile_validation.py changed in the ownership correction. The merge adds main source identities and diagnostic wrapping; historical validator optimization is unchanged.",
+    "final_measured_source": "49a46b2a25497f4a40cf44a4d8ae370282726186",
+    "final_tree": "b71aedea6becd966163c0e73b3f3bbae0d7cd8de",
+    "main_merge_source": "cbfaa72cd428bd5645e0c64881d89667f1241a38",
+    "merged_main": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "ownership_implementation": "501d5a2c2afadaebdf7d07462b89d8aa1bf36b30",
+    "reason": "Resolve the real summary entry conflict with main, retaining its 25-second faulthandler diagnostic and both required BUILD modules. Main CMake and CI bytes are preserved, including the unchanged 30-second CTest watchdog.",
+    "shutdown_followup": "Final lifetime review reproduced a detached atexit launch after the earlier worker restored its guards. Final source retains guarded APIs and audit enforcement through OS exit. The negative fixture reaped its leaf; old reports retain original source identities/outcomes."
+  },
+  "workload_comparison": {
+    "additional_direct_launches": 16,
+    "additional_required_profiler_controls": 21,
+    "explanation": "The additional direct launches are in the expanded profiler controls. BUILD Git and selected semantic operation counts remain unchanged. Timings compare different test inventories and observation windows on a shared Linux host; no isolated overhead estimate or macOS equivalence is claimed.",
+    "final_direct_launches": 713,
+    "final_focused_profiler_launches": 22,
+    "final_git_launches": 690,
+    "final_tests": 206,
+    "previous_direct_launches": 697,
+    "previous_git_launches": 690,
+    "previous_tests": 185,
+    "prior_focused_profiler_launches": 6,
+    "selected_semantic_operations_equal": true
+  }
+}

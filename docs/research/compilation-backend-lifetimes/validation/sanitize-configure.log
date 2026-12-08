@@ -1,0 +1,12 @@
+-- Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR) (found version "")
+-- Using LLVM 23.1.5 at /workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm (tools: /workspace/scratch/bd13824c319e/llvm23/bin)
+-- Performing Test FORGE_SANITIZERS_SUPPORTED
+-- Performing Test FORGE_SANITIZERS_SUPPORTED - Success
+--   llvm-mc: /workspace/scratch/bd13824c319e/llvm23/bin/llvm-mc
+--   lld-link: /workspace/scratch/bd13824c319e/llvm23/bin/lld-link
+--   llvm-dlltool: /workspace/scratch/bd13824c319e/llvm23/bin/llvm-dlltool
+--   clang: /workspace/scratch/bd13824c319e/llvm23/bin/clang
+--   llvm-readobj: /workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj
+-- Configuring done (0.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize

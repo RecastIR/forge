@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "1dffdb0e70f0f424abb7cbdce688fffde978b31d73f538668fbbe82d9993518a"
+      "contract_sha256": "f38e70e280ab519173228c89b5fbe770b56a472ceeeebd5be133419ba9526fef"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "ab75d74d653846cfb17a3b248dcdc94ad75b50f95c49a954517e3b41a1e7a999"
+      "contract_sha256": "005a93a01de68c1d37023fe97aa2b43114da477d09a54bbdf02a22f89ab4787d"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "de97bd3fcaaf2026744b9ebf204776e55335a2b509d55a7e60fa249744ec04b5"
+      "contract_sha256": "260df92325d6ab585cbb41882c9e77fe319143b84598361b0e382ab8f52575c8"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "4d918857af9a7b2ffae49320a165644e40865846b418c286026903524facc713"
+      "contract_sha256": "e9885c69048cb6a67627a6658566fcd0315c17eb7ad382d8174f4a237c1a8a63"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "1098810ac638e21602637e802c66e26496ad22f44fa953d390c783135f02fffc"
+      "contract_sha256": "576bc28d782473361b09f0874b49415a0c59abbd5763463fe0b876f8278d8a37"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "03ea4d41d5b0aadd78c5807fd7f2ad1881390fcad912fdb4d2abccccd4c2d9e2"
+      "contract_sha256": "571923e6a0be3c157e435fdb83811e0c2d188840f8ae669b983321a8648496fb"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "b86cb09293390a4301ad12924ede59bf8780b252b561424d3048e66be93f1f0f"
+      "contract_sha256": "719c675b5da275d0877aa5950a3a5acd90ee8c4d9ac12ef07deeb2aaf582ec5a"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "e57709768a3910ef34b4eeebd5870143bbaa5991808419bcdf7747881f8b25b2"
+      "contract_sha256": "ee6a33e90a4b8f76cb51ff6ea5e07d79891eb4e724cf639353debac02957f484"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "b7325079ec0f40d34ea3c6daec3337b1e62adff4977fa11d309593fe8e299217"
+      "contract_sha256": "f43b322709b6b193f97b5e60be98870849fb22b7dbba3b2b2d767277ce660f73"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "0be5b568e8c2d1d7f6ec24a1a1710cced1ae05c6d1a24fa512277162df3ca67e"
+      "contract_sha256": "407c0c1538a18ce389b59b6bc0d37f95261f8b77f923c1feeadca200410b6fb2"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "69635b7732e21d69fd1cf954954b75fb276179f057a7d122bec9048f635cf496"
+      "contract_sha256": "aa3e0656ae7318fabf0f5ef7c14d6246d59e71acd69be124e5dd19c3052c23a1"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -55,27 +55,27 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "591a301968d8913a04524eb1fbb1dd6532b67fe0f8b6adbb595173044bc6349e"
+      "contract_sha256": "04eabb2681c03e58ab0074a78f0b97ccee73ca135312aecc3a9c780e53389f60"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "91e48daa6d8da60153ebadf9cc1fbb632b8d5c97c8fe2944bf71ac718334e7d3"
+      "contract_sha256": "0beb4875a70cd473ffd86cb4ea86f920594af6f0c948d7936b4a19cf7d036853"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "fa567c15a9703862d4514b16c3fbde48ecc236fc44ac5cb02ef7c82d68abd34e"
+      "contract_sha256": "ba6ec55215f9dd38496a0e1fbc6c3ada0011e338f569326d5ca2f3889b244de6"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "07604e37a1a03c90c713e0d8c2aee9c04ba686161894dea6f740f1b869c604f1"
+      "contract_sha256": "ef47790490b9b941ef6b5c18b234abcc15977c14f27d137a6b5ab7dc26ba0de1"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "a63387a5a96e692927b11090de2942d61a89c78d34fd6505c706b91d804ea335"
+      "contract_sha256": "9f46f0da32bfd7afc8a7396e4f4ce1426053a50847466c0a893854aeab389393"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "e4f19992910f3f3ee7b47493006fae8f6bce375996efca20fa98dd82c0387c0f"
+      "contract_sha256": "1f768b2a53c9a380ac4c24d248838faea916d7375ca05ffe932a197ad41920be"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -83,7 +83,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "40b16056c8613b50aa7d00118550a26a653f288e410e88b1fa55b30ea958a5de"
+      "contract_sha256": "35423a35719b8561cc4a21dd42647a64a4b9b7d17d3b8a66c0c38c5999b9c11a"
     }
   ],
   "changes": [
@@ -558,109 +558,217 @@
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
       "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
-      "to_sha256": "1dffdb0e70f0f424abb7cbdce688fffde978b31d73f538668fbbe82d9993518a",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "037b3b727e0731b00cddb6b015c4335bffa06d897ad197584efb01d92f9f256c",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
       "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
-      "to_sha256": "ab75d74d653846cfb17a3b248dcdc94ad75b50f95c49a954517e3b41a1e7a999",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "6c624bdaf89bd41bff5dc1b694cbc24dd2ad6439848f9bf34669339e995218eb",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
       "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
-      "to_sha256": "de97bd3fcaaf2026744b9ebf204776e55335a2b509d55a7e60fa249744ec04b5",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "4d463338422f768895299ec6ad042989990a24c4cab02c4b650c69876bd4fbc3",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
       "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
-      "to_sha256": "4d918857af9a7b2ffae49320a165644e40865846b418c286026903524facc713",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "3ff20e2213da26c00a4ac74adda06de0c3ac14150de0a829f84514393265eb38",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-flag-add",
       "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
-      "to_sha256": "1098810ac638e21602637e802c66e26496ad22f44fa953d390c783135f02fffc",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "f7053ea39cc140fc723e8fecd6addcb05ab59efa91a7bb724131e3f5b998e64b",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
       "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
-      "to_sha256": "03ea4d41d5b0aadd78c5807fd7f2ad1881390fcad912fdb4d2abccccd4c2d9e2",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "89c0ad0746eddb994c0c35fbf329de48ab1c990ab0594df0493dc215e7b5c8fe",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
       "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
-      "to_sha256": "b86cb09293390a4301ad12924ede59bf8780b252b561424d3048e66be93f1f0f",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "05223ea1d2f86fabaedc3575aa8f42c7633103c3f36c2bb462e984e387d8b81a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
       "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
-      "to_sha256": "e57709768a3910ef34b4eeebd5870143bbaa5991808419bcdf7747881f8b25b2",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "cf6bb16a348a9b3b25519d1f8292a0b7d4583db47319217ea2c510d11ac98753",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
       "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
-      "to_sha256": "b7325079ec0f40d34ea3c6daec3337b1e62adff4977fa11d309593fe8e299217",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "e32ab58770cd0fd1d7236d0ff05f97c7d4a97c29ad05c276d565d5c0a14f7fb9",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
       "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
-      "to_sha256": "0be5b568e8c2d1d7f6ec24a1a1710cced1ae05c6d1a24fa512277162df3ca67e",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "13ad0dc98fac9a78af911c879929e8bb8d8b62ed046333d1666595f64b847c7a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
       "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
-      "to_sha256": "69635b7732e21d69fd1cf954954b75fb276179f057a7d122bec9048f635cf496",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "636713da741ef13e2a0de9a75de57bcec8311d95ef6b91e0fcb6321477f45340",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
       "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
-      "to_sha256": "591a301968d8913a04524eb1fbb1dd6532b67fe0f8b6adbb595173044bc6349e",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "acb523d6e6042d1d1ed063fff4ef43689d81ecac1e1c3efeccdfa5e0813b7d83",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
       "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
-      "to_sha256": "91e48daa6d8da60153ebadf9cc1fbb632b8d5c97c8fe2944bf71ac718334e7d3",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "0fe101af72fc4397e512a6a31e68578b8ed7d30f789d17e70b9bd76464bc7917",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
       "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
-      "to_sha256": "fa567c15a9703862d4514b16c3fbde48ecc236fc44ac5cb02ef7c82d68abd34e",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "1de2fff21d2a5a3e77896d4abea5fced313ba5c4a3c6bf7541d0cd5f58e66a49",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
       "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
-      "to_sha256": "07604e37a1a03c90c713e0d8c2aee9c04ba686161894dea6f740f1b869c604f1",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "37496084696b29840c545982b7ed827bfe0509bd966d990b91f08cc44eceeab7",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
       "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
-      "to_sha256": "a63387a5a96e692927b11090de2942d61a89c78d34fd6505c706b91d804ea335",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "e14c2136b9ff58d9cf2ecb58ed1f4374aaeb2ed9ebefbd47816fd092835bc6eb",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
       "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
-      "to_sha256": "e4f19992910f3f3ee7b47493006fae8f6bce375996efca20fa98dd82c0387c0f",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "ad82db8bd04ccd123deed5730e1f14af42fe22bd014155d0f72d8f989fbcc38f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
       "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
-      "to_sha256": "40b16056c8613b50aa7d00118550a26a653f288e410e88b1fa55b30ea958a5de",
+      "to_sha256": "c1cec2174ca9c5f2388de28df794ffcfda6875a8d090db9baac8ea930c3e1a7d",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "037b3b727e0731b00cddb6b015c4335bffa06d897ad197584efb01d92f9f256c",
+      "to_sha256": "f38e70e280ab519173228c89b5fbe770b56a472ceeeebd5be133419ba9526fef",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "6c624bdaf89bd41bff5dc1b694cbc24dd2ad6439848f9bf34669339e995218eb",
+      "to_sha256": "005a93a01de68c1d37023fe97aa2b43114da477d09a54bbdf02a22f89ab4787d",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "4d463338422f768895299ec6ad042989990a24c4cab02c4b650c69876bd4fbc3",
+      "to_sha256": "260df92325d6ab585cbb41882c9e77fe319143b84598361b0e382ab8f52575c8",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "3ff20e2213da26c00a4ac74adda06de0c3ac14150de0a829f84514393265eb38",
+      "to_sha256": "e9885c69048cb6a67627a6658566fcd0315c17eb7ad382d8174f4a237c1a8a63",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "f7053ea39cc140fc723e8fecd6addcb05ab59efa91a7bb724131e3f5b998e64b",
+      "to_sha256": "576bc28d782473361b09f0874b49415a0c59abbd5763463fe0b876f8278d8a37",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "89c0ad0746eddb994c0c35fbf329de48ab1c990ab0594df0493dc215e7b5c8fe",
+      "to_sha256": "571923e6a0be3c157e435fdb83811e0c2d188840f8ae669b983321a8648496fb",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "05223ea1d2f86fabaedc3575aa8f42c7633103c3f36c2bb462e984e387d8b81a",
+      "to_sha256": "719c675b5da275d0877aa5950a3a5acd90ee8c4d9ac12ef07deeb2aaf582ec5a",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "cf6bb16a348a9b3b25519d1f8292a0b7d4583db47319217ea2c510d11ac98753",
+      "to_sha256": "ee6a33e90a4b8f76cb51ff6ea5e07d79891eb4e724cf639353debac02957f484",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "e32ab58770cd0fd1d7236d0ff05f97c7d4a97c29ad05c276d565d5c0a14f7fb9",
+      "to_sha256": "f43b322709b6b193f97b5e60be98870849fb22b7dbba3b2b2d767277ce660f73",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "13ad0dc98fac9a78af911c879929e8bb8d8b62ed046333d1666595f64b847c7a",
+      "to_sha256": "407c0c1538a18ce389b59b6bc0d37f95261f8b77f923c1feeadca200410b6fb2",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "636713da741ef13e2a0de9a75de57bcec8311d95ef6b91e0fcb6321477f45340",
+      "to_sha256": "aa3e0656ae7318fabf0f5ef7c14d6246d59e71acd69be124e5dd19c3052c23a1",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "acb523d6e6042d1d1ed063fff4ef43689d81ecac1e1c3efeccdfa5e0813b7d83",
+      "to_sha256": "04eabb2681c03e58ab0074a78f0b97ccee73ca135312aecc3a9c780e53389f60",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "0fe101af72fc4397e512a6a31e68578b8ed7d30f789d17e70b9bd76464bc7917",
+      "to_sha256": "0beb4875a70cd473ffd86cb4ea86f920594af6f0c948d7936b4a19cf7d036853",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "1de2fff21d2a5a3e77896d4abea5fced313ba5c4a3c6bf7541d0cd5f58e66a49",
+      "to_sha256": "ba6ec55215f9dd38496a0e1fbc6c3ada0011e338f569326d5ca2f3889b244de6",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "37496084696b29840c545982b7ed827bfe0509bd966d990b91f08cc44eceeab7",
+      "to_sha256": "ef47790490b9b941ef6b5c18b234abcc15977c14f27d137a6b5ab7dc26ba0de1",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "e14c2136b9ff58d9cf2ecb58ed1f4374aaeb2ed9ebefbd47816fd092835bc6eb",
+      "to_sha256": "9f46f0da32bfd7afc8a7396e4f4ce1426053a50847466c0a893854aeab389393",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "ad82db8bd04ccd123deed5730e1f14af42fe22bd014155d0f72d8f989fbcc38f",
+      "to_sha256": "1f768b2a53c9a380ac4c24d248838faea916d7375ca05ffe932a197ad41920be",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "c1cec2174ca9c5f2388de28df794ffcfda6875a8d090db9baac8ea930c3e1a7d",
+      "to_sha256": "35423a35719b8561cc4a21dd42647a64a4b9b7d17d3b8a66c0c38c5999b9c11a",
       "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ],
@@ -704,7 +812,13 @@
     {
       "id": "ordinary.arithmetic.flag_add.v7",
       "case": "differential/arithmetic/flag_add",
-      "contract_sha256": "c952c4e72c8416fd328e8e53484d58a16d3599f56d7403b1fe1bd02ca5c3aa5e",
+      "contract_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v8",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "bd5ef70d33aeacd87b0fb213eb85d4e8e9249a41363c75c166f6985183bb3b99",
       "active": true
     },
     {
@@ -728,7 +842,13 @@
     {
       "id": "ordinary.arithmetic.observe_add_byte.v4",
       "case": "differential/arithmetic/observe_add_byte",
-      "contract_sha256": "5fc217f8d495a409bccb38d0de39e6e60858a5572a1aa13fb496d5c028da4045",
+      "contract_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v5",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "40a903d5c1d345580b1d9fae546484f2edfde121b58bb500fc9431d7aa2a1dec",
       "active": true
     },
     {
@@ -752,7 +872,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ah.v4",
       "case": "differential/arithmetic/observe_mov_ah",
-      "contract_sha256": "53083b9c332197ba1dd01cd3c1b51f920b39753a171a70e41e0e479c0eac5ceb",
+      "contract_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v5",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "970c96e322ce34f01c22ea1fcce1a89c73d75e7eef09b54b6d6ba617ba1f0c3c",
       "active": true
     },
     {
@@ -776,7 +902,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ax.v4",
       "case": "differential/arithmetic/observe_mov_ax",
-      "contract_sha256": "38b25e7074b9db7ebdb28416338b3dfffc32e27345ee7b358a9c93d06c58c998",
+      "contract_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v5",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "873a536344b1b143f54b568bb98ebc2b44ecb48bdcadb85a21165b294425ff1d",
       "active": true
     },
     {
@@ -800,7 +932,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_eax.v4",
       "case": "differential/arithmetic/observe_mov_eax",
-      "contract_sha256": "dc681fc94288bd6bad138fa1ec9830c00d14937b2bbfb381b2b7eb2f64fbaa9e",
+      "contract_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v5",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "2af4f4a634ba7a8736c43788d0b6128e8441db49cfcf3006867672b85fa91de0",
       "active": true
     },
     {
@@ -824,7 +962,13 @@
     {
       "id": "ordinary.arithmetic.observe_shr_dword.v4",
       "case": "differential/arithmetic/observe_shr_dword",
-      "contract_sha256": "5313cde278e3a56501421edf6a3384a66d8300afda548cdf4d4b69aa53653e2f",
+      "contract_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v5",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "1c3c03ecf41fd0317eca3ba8251224e498b42be4f8894c9eb7004d7bba8b86b6",
       "active": true
     },
     {
@@ -836,7 +980,13 @@
     {
       "id": "ordinary.arithmetic.sequence_alias.v2",
       "case": "differential/arithmetic/sequence_alias",
-      "contract_sha256": "89bcbc1f0b3c93e2ea451d2f3d966bd905f31ccbe9b3d92beeb04c73397f3c8f",
+      "contract_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v3",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "36807b95ddf6ce58af7c0153a58bf1345a60a07f2947c1d2f6ac9a8020505118",
       "active": true
     },
     {
@@ -848,7 +998,13 @@
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
       "case": "differential/arithmetic/sequence_carry_borrow",
-      "contract_sha256": "d535d803d81d2c5b80175c5d93d2510009a6a2c7d58ca7db68c1337a1ea24b44",
+      "contract_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v3",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "5a7f5813aa542efed6407edddb1f8b2197a803a43730a067407918829ec73871",
       "active": true
     },
     {
@@ -860,7 +1016,13 @@
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
       "case": "differential/arithmetic/sequence_flag_preserve",
-      "contract_sha256": "0bc69f986daf442a728a7f89f6347f5592562be5026579f632aca1de7e0e98c2",
+      "contract_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v3",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "cefc6002fc6f2f7d4de037f13eaeb56ebc8cddb0b31f2004d1b6a363848d27a2",
       "active": true
     },
     {
@@ -872,7 +1034,13 @@
     {
       "id": "ordinary.arithmetic.sequence_join.v2",
       "case": "differential/arithmetic/sequence_join",
-      "contract_sha256": "fd2e2985f8a8f7139cb0ce5f21efaf12a7e97dc5b2d032c113c4f4d1ca23aad3",
+      "contract_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v3",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0d5bde82374cf341852700578dfed766d7cf1e27522662ab5513193444ca33c0",
       "active": true
     },
     {
@@ -884,7 +1052,13 @@
     {
       "id": "ordinary.arithmetic.sequence_shift.v2",
       "case": "differential/arithmetic/sequence_shift",
-      "contract_sha256": "8b6a649cb70d03e826c2eba16745230e12a18e13ab29bd08c632e1622111b8ef",
+      "contract_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v3",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "31d4cdc06dc1be163f2d437bf036c2a24178b70b857fb62f2f25e0dc64f38232",
       "active": true
     },
     {
@@ -896,7 +1070,13 @@
     {
       "id": "ordinary.arithmetic.sequence_stack.v2",
       "case": "differential/arithmetic/sequence_stack",
-      "contract_sha256": "857bb7198d6afd14d4f9455333678d6941a0ca2e3666707ea1a8fdef8b7e6b6e",
+      "contract_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v3",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "6d1e384c1af7e2550222f145ba9011a8192b7ea50601ebe7e449ce52373baa5d",
       "active": true
     },
     {
@@ -938,7 +1118,13 @@
     {
       "id": "ordinary.arithmetic.shift_dword.v7",
       "case": "differential/arithmetic/shift_dword",
-      "contract_sha256": "645ab6eaa2fce60ad5d919206eeea9951cec1a28468adbe591177ca044756ed6",
+      "contract_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v8",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "67a85d920691694ad2327a8a97c0ab31062309183d0a6594b4086c910b764093",
       "active": true
     }
   ],
@@ -1284,103 +1470,263 @@
       "from_id": "ordinary.arithmetic.flag_add.v6",
       "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
       "to_id": "ordinary.arithmetic.flag_add.v7",
-      "to_sha256": "c952c4e72c8416fd328e8e53484d58a16d3599f56d7403b1fe1bd02ca5c3aa5e",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/observe_add_byte",
       "from_id": "ordinary.arithmetic.observe_add_byte.v3",
       "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
       "to_id": "ordinary.arithmetic.observe_add_byte.v4",
-      "to_sha256": "5fc217f8d495a409bccb38d0de39e6e60858a5572a1aa13fb496d5c028da4045",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/observe_mov_ah",
       "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
       "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
       "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
-      "to_sha256": "53083b9c332197ba1dd01cd3c1b51f920b39753a171a70e41e0e479c0eac5ceb",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/observe_mov_ax",
       "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
       "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
       "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
-      "to_sha256": "38b25e7074b9db7ebdb28416338b3dfffc32e27345ee7b358a9c93d06c58c998",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/observe_mov_eax",
       "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
       "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
       "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
-      "to_sha256": "dc681fc94288bd6bad138fa1ec9830c00d14937b2bbfb381b2b7eb2f64fbaa9e",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/observe_shr_dword",
       "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
       "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
       "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
-      "to_sha256": "5313cde278e3a56501421edf6a3384a66d8300afda548cdf4d4b69aa53653e2f",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_alias",
-      "from_id": "ordinary.arithmetic.sequence_alias.v1",
-      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
-      "to_id": "ordinary.arithmetic.sequence_alias.v2",
-      "to_sha256": "89bcbc1f0b3c93e2ea451d2f3d966bd905f31ccbe9b3d92beeb04c73397f3c8f",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_carry_borrow",
-      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
-      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
-      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
-      "to_sha256": "d535d803d81d2c5b80175c5d93d2510009a6a2c7d58ca7db68c1337a1ea24b44",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_flag_preserve",
-      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
-      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
-      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
-      "to_sha256": "0bc69f986daf442a728a7f89f6347f5592562be5026579f632aca1de7e0e98c2",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_join",
-      "from_id": "ordinary.arithmetic.sequence_join.v1",
-      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
-      "to_id": "ordinary.arithmetic.sequence_join.v2",
-      "to_sha256": "fd2e2985f8a8f7139cb0ce5f21efaf12a7e97dc5b2d032c113c4f4d1ca23aad3",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_shift",
-      "from_id": "ordinary.arithmetic.sequence_shift.v1",
-      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
-      "to_id": "ordinary.arithmetic.sequence_shift.v2",
-      "to_sha256": "8b6a649cb70d03e826c2eba16745230e12a18e13ab29bd08c632e1622111b8ef",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
-    },
-    {
-      "case": "differential/arithmetic/sequence_stack",
-      "from_id": "ordinary.arithmetic.sequence_stack.v1",
-      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
-      "to_id": "ordinary.arithmetic.sequence_stack.v2",
-      "to_sha256": "857bb7198d6afd14d4f9455333678d6941a0ca2e3666707ea1a8fdef8b7e6b6e",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     },
     {
       "case": "differential/arithmetic/shift_dword",
       "from_id": "ordinary.arithmetic.shift_dword.v6",
       "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
       "to_id": "ordinary.arithmetic.shift_dword.v7",
-      "to_sha256": "645ab6eaa2fce60ad5d919206eeea9951cec1a28468adbe591177ca044756ed6",
+      "to_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.v2",
+      "to_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "to_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "to_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.v2",
+      "to_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.v2",
+      "to_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.v2",
+      "to_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "d351f4fe7b5c4f2bd36464733c0d31f851078a5b4b3f4a94c48caf645d9ab467",
+      "to_id": "ordinary.arithmetic.flag_add.v7",
+      "to_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "c9f7de23df313125a4f15fc6cc639123a876b4f4a4ca68a099975cd87c93130c",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "to_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "6a580bc16fc42c353b6df53d1aa3eff4bfa3fc5e575fc142fdf8d69fa54e05dc",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "to_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "f13846fe3187ac43a88babae1362db465ea0730d48163636693f17c263d14286",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "to_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "f5bfcb8e7ef0a4000bf50b952ae0555f60f9ed8042ca6282728877482a97e7ed",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "to_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "9c762ebc61a507835df07f749005cb0fb68292d18b13dd001fcc53aff1247e0b",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "to_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "f26173a4954e12a134c4c34fa58c2d8bdacbd25a49b400baeb2a37d466613eb8",
+      "to_id": "ordinary.arithmetic.shift_dword.v7",
+      "to_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v7",
+      "from_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "to_id": "ordinary.arithmetic.flag_add.v8",
+      "to_sha256": "bd5ef70d33aeacd87b0fb213eb85d4e8e9249a41363c75c166f6985183bb3b99",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "from_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v5",
+      "to_sha256": "40a903d5c1d345580b1d9fae546484f2edfde121b58bb500fc9431d7aa2a1dec",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "from_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v5",
+      "to_sha256": "970c96e322ce34f01c22ea1fcce1a89c73d75e7eef09b54b6d6ba617ba1f0c3c",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "from_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v5",
+      "to_sha256": "873a536344b1b143f54b568bb98ebc2b44ecb48bdcadb85a21165b294425ff1d",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "from_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v5",
+      "to_sha256": "2af4f4a634ba7a8736c43788d0b6128e8441db49cfcf3006867672b85fa91de0",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "from_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v5",
+      "to_sha256": "1c3c03ecf41fd0317eca3ba8251224e498b42be4f8894c9eb7004d7bba8b86b6",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v2",
+      "from_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+      "to_id": "ordinary.arithmetic.sequence_alias.v3",
+      "to_sha256": "36807b95ddf6ce58af7c0153a58bf1345a60a07f2947c1d2f6ac9a8020505118",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "from_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v3",
+      "to_sha256": "5a7f5813aa542efed6407edddb1f8b2197a803a43730a067407918829ec73871",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "from_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v3",
+      "to_sha256": "cefc6002fc6f2f7d4de037f13eaeb56ebc8cddb0b31f2004d1b6a363848d27a2",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v2",
+      "from_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+      "to_id": "ordinary.arithmetic.sequence_join.v3",
+      "to_sha256": "0d5bde82374cf341852700578dfed766d7cf1e27522662ab5513193444ca33c0",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v2",
+      "from_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+      "to_id": "ordinary.arithmetic.sequence_shift.v3",
+      "to_sha256": "31d4cdc06dc1be163f2d437bf036c2a24178b70b857fb62f2f25e0dc64f38232",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v2",
+      "from_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+      "to_id": "ordinary.arithmetic.sequence_stack.v3",
+      "to_sha256": "6d1e384c1af7e2550222f145ba9011a8192b7ea50601ebe7e449ce52373baa5d",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v7",
+      "from_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "to_id": "ordinary.arithmetic.shift_dword.v8",
+      "to_sha256": "67a85d920691694ad2327a8a97c0ab31062309183d0a6594b4086c910b764093",
       "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ]

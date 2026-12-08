@@ -13,6 +13,7 @@ import statistics
 
 from validate_observations import (PROFILE_SCHEMA, compiler_records, integer, number, require,
                                    unique_object, validate_cleanup, validate_profile, validate_samples)
+from validate_lifetimes import BUILD1A, LIFETIME_SCHEMA, profile_contract, validate_lifetimes
 
 
 CONFIGURATIONS = ("profile-off_sampling-off", "profile-on_sampling-off",
@@ -52,10 +53,13 @@ def same_number(actual, expected, message):
     require(number(actual) and math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-10), message)
 
 
-def cli_records(path):
+def cli_records(path, contract=None):
     text = path.read_text(errors="replace")
-    profiles = compiler_records(text)
-    require(all(row["schema"] == PROFILE_SCHEMA for row in profiles), "driver diagnostic in CLI calibration stream")
+    found = compiler_records(text, contract)
+    require(all(row["schema"] in {PROFILE_SCHEMA, LIFETIME_SCHEMA} for row in found),
+            "driver diagnostic in CLI calibration stream")
+    profiles = [row for row in found if row["schema"] == PROFILE_SCHEMA]
+    lifetimes = [row for row in found if row["schema"] == LIFETIME_SCHEMA]
     diagnostics = []
     for line in text.splitlines():
         try:
@@ -67,7 +71,7 @@ def cli_records(path):
             require(row["schema_version"] == 1 and all(key in row for key in ("stage", "category", "code", "message", "context")),
                     "unknown CLI calibration diagnostic schema")
             diagnostics.append(row)
-    return profiles, diagnostics
+    return profiles, diagnostics, lifetimes
 
 
 def validate_report_identity(report, manifest, source, calibration_contract):
@@ -152,10 +156,17 @@ def validate_cell(root, name, report, row, source, contract, limitations, origin
             "calibration CPU accounting scope differs from configuration")
     cpu_seconds = cpu["user_seconds"] + cpu["system_seconds"]
     same_number(row.get("compiler_cpu_seconds"), cpu_seconds, "calibration CPU sum differs from process receipt")
-    stdout_profiles, stdout_diagnostics = cli_records(directory / "stdout.txt")
-    require(not stdout_profiles and not stdout_diagnostics, "calibration compiler observations appeared on stdout")
-    profiles, diagnostics = cli_records(directory / "stderr.txt")
+    stdout_profiles, stdout_diagnostics, stdout_lifetimes = cli_records(directory / "stdout.txt", contract)
+    require(not stdout_profiles and not stdout_diagnostics and not stdout_lifetimes,
+            "calibration compiler observations appeared on stdout")
+    profiles, diagnostics, lifetimes = cli_records(directory / "stderr.txt", contract)
     require(len(profiles) <= int(profile_on), "raw profile count contradicts calibration profiling mode")
+    lifetime = validate_lifetimes(lifetimes, profiles[0] if profiles else None, receipt, contract=contract,
+                                  execution="cli", mode="native", optimization="O2", profiling=profile_on)
+    limitations.extend(lifetime["limitations"])
+    if profile_contract(contract) == BUILD1A:
+        require(row.get("lifetimes") == lifetime["record"],
+                "derived calibration lifetime record disagrees with raw compiler stream")
     require(row.get("diagnostics") == [{key: diagnostic[key] for key in ("stage", "category", "code", "message")}
                                       for diagnostic in diagnostics], "calibration diagnostics differ from raw compiler observations")
     for diagnostic in diagnostics:
@@ -267,6 +278,9 @@ def validate_calibrations(directory, contract):
         try:
             report = read_json(root / name / "calibration.json")
             source = read_json(root / ("large-body-" + name.removeprefix("calibration-") + "-input.json"))
+            if profile_contract(contract) == BUILD1A:
+                require(report.get("source", {}).get("source_sha256") == contract["source_sha256"],
+                        "calibration compiler sources differ from current observation contract")
             validate_report_identity(report, manifest, source, calibration_contract)
             if original_hashes is not None:
                 require(original_hashes.get(name + "/input.exe") == report["input"]["sha256"],

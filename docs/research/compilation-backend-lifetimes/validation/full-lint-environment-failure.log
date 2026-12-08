@@ -1,0 +1,25 @@
+-- Using LLVM 23.1.5 at /workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm (tools: /workspace/scratch/bd13824c319e/llvm23/bin)
+--   clang-tidy: /workspace/scratch/bd13824c319e/llvm23/bin/clang-tidy
+No config errors detected.
+Missing first-party compile commands:
+  /workspace/scratch/d0f276373f4b/forge/cli/src/analysis_report.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/commands/analyze.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/commands/inspect.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/commands/lift.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/main.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/parsing.cpp
+  /workspace/scratch/d0f276373f4b/forge/cli/src/report.cpp
+  /workspace/scratch/d0f276373f4b/forge/tests/support/abi_services.cpp
+  /workspace/scratch/d0f276373f4b/forge/tests/support/checked_memory.cpp
+  /workspace/scratch/d0f276373f4b/forge/tests/support/invalid_artifact.c
+  /workspace/scratch/d0f276373f4b/forge/tests/support/process.cpp
+  /workspace/scratch/d0f276373f4b/forge/tests/support/string_service.cpp
+Regenerate the database or run make lint without LINT_DATABASE.
+CMake Error at cmake/quality.cmake:48 (execute_process):
+  execute_process failed command indexes:
+
+    1: "Child return code: 1"
+
+
+
+make: *** [Makefile:9: lint] Error 1

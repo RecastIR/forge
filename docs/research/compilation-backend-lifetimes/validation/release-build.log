@@ -1,0 +1,30 @@
+[  5%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/lift.cpp.o
+[  5%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/compilation_profile.cpp.o
+[ 10%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/publication.cpp.o
+[ 15%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/executable.cpp.o
+[ 15%] Linking CXX static library ../libforge_core.a
+[ 94%] Built target forge_core
+[100%] Linking CXX executable input_lifetime
+[100%] Built target input_lifetime
+[ 90%] Built target forge_core
+[ 90%] Building CXX object tests/CMakeFiles/backend_lifetime.dir/unit/backend_lifetime.cpp.o
+[ 95%] Linking CXX executable backend_lifetime
+[100%] Built target backend_lifetime
+[ 94%] Built target forge_core
+[ 94%] Building CXX object tests/CMakeFiles/executable_contract.dir/unit/executable.cpp.o
+[100%] Linking CXX executable executable_contract
+[100%] Built target executable_contract
+[ 85%] Built target forge_core
+[ 90%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/analysis_input.cpp.o
+[ 90%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/commands/lift_execution.cpp.o
+[ 95%] Building CXX object tests/CMakeFiles/lift_command.dir/unit/lift_command.cpp.o
+[100%] Linking CXX executable lift_command
+[100%] Built target lift_command
+[ 94%] Built target forge_core
+[ 94%] Linking CXX executable lift_contract
+[100%] Built target lift_contract
+[ 90%] Built target forge_core
+[100%] Building CXX object tests/CMakeFiles/compilation_scalability_driver.dir/__/cli/src/analysis_input.cpp.o
+[100%] Building CXX object tests/CMakeFiles/compilation_scalability_driver.dir/benchmarks/compilation/driver.cpp.o
+[100%] Linking CXX executable compilation_scalability_driver
+[100%] Built target compilation_scalability_driver

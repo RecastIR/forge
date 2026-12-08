@@ -1,0 +1,22 @@
+{
+  "bundle": "docs/research/compilation-validation/local-implementation.bundle",
+  "bytes": 65618,
+  "commits": {
+    "corrected original157tests": {
+      "commit": "79457eecdde5ed9339225bd58a04cd28198562fe",
+      "tree": "b73530af6542f4ad4a7da787c874ffd136ef310f"
+    },
+    "corrected required184tests": {
+      "commit": "f05ce2b23e2e81e2d4dc13da4a279614b9046217",
+      "tree": "0df92f832009b554605a65cc3ab41c367dacf7ea"
+    },
+    "retained local evidence": {
+      "commit": "d040256614f383e8d6298f01fe58ed738931e1c7",
+      "tree": "71cc6424fede1dec01ecfb897ebfb09ac8163893"
+    }
+  },
+  "prerequisite": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "reason": "Local measurements preceded GitHub-app publication. The app supplies its own commit author/timestamp, so this bundle preserves exact locally measured commit identities.",
+  "schema": "forge.build0c.source-bundle.v1",
+  "sha256": "b58ef91a049e83d718539802aad47b3c8acecb9fcfd7c9d51d3c9d4b1329514c"
+}

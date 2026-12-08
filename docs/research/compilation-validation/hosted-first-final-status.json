@@ -1,0 +1,181 @@
+{
+  "schema": "forge.build0c.hosted-attempt-final-status.v1",
+  "run_id": 48127198432,
+  "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786",
+  "run_attempt": 1,
+  "observed_at": "2026-12-08 18:52:24 UTC",
+  "status": "failed",
+  "scope": "Final status supplement. The first failed measurement and its raw timing artifact remain unchanged.",
+  "jobs": [
+    {
+      "id": 147693309298,
+      "name": "quality-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:28Z",
+      "completed_at": "2026-12-08T18:12:38Z",
+      "runner_name": "GitHub Actions 1000005069",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309298"
+    },
+    {
+      "id": 147693309689,
+      "name": "dynamic-tls-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:26Z",
+      "completed_at": "2026-12-08T18:11:50Z",
+      "runner_name": "GitHub Actions 1000005071",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309689"
+    },
+    {
+      "id": 147693309736,
+      "name": "runners",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:28Z",
+      "completed_at": "2026-12-08T18:11:33Z",
+      "runner_name": "GitHub Actions 1000005072",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309736"
+    },
+    {
+      "id": 147693309811,
+      "name": "matherr-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:26Z",
+      "completed_at": "2026-12-08T18:11:55Z",
+      "runner_name": "GitHub Actions 1000005073",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309811"
+    },
+    {
+      "id": 147693309900,
+      "name": "windows-fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:25Z",
+      "completed_at": "2026-12-08T18:14:15Z",
+      "runner_name": "GitHub Actions 1000005070",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309900"
+    },
+    {
+      "id": 147693309964,
+      "name": "critical-section-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:25Z",
+      "completed_at": "2026-12-08T18:11:52Z",
+      "runner_name": "GitHub Actions 1000005074",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309964"
+    },
+    {
+      "id": 147693626210,
+      "name": "dynamic-tls-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:52Z",
+      "completed_at": "2026-12-08T18:12:43Z",
+      "runner_name": "GitHub Actions 1000005075",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693626210"
+    },
+    {
+      "id": 147693646260,
+      "name": "critical-section-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:55Z",
+      "completed_at": "2026-12-08T18:12:52Z",
+      "runner_name": "GitHub Actions 1000005077",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693646260"
+    },
+    {
+      "id": 147694192551,
+      "name": "macos-presets",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:12:38Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": "",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147694192551"
+    },
+    {
+      "id": 147695329478,
+      "name": "macos-sanitize",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T18:20:09Z",
+      "completed_at": "2026-12-08T18:40:51Z",
+      "runner_name": "GitHub Actions 1000005100",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147695329478"
+    },
+    {
+      "id": 147695329797,
+      "name": "macos-dev",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:14:15Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": "",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147695329797"
+    },
+    {
+      "id": 147719654551,
+      "name": "regression-gate",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T18:48:37Z",
+      "completed_at": "2026-12-08T18:48:50Z",
+      "runner_name": "GitHub Actions 1000005202",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147719654551"
+    },
+    {
+      "id": 147719655704,
+      "name": "wine-query-capture",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:48:35Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": null,
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147719655704"
+    },
+    {
+      "id": 147719655910,
+      "name": "windows-integer-reference",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:48:35Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": null,
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147719655910"
+    },
+    {
+      "id": 147719656152,
+      "name": "windows-executable-reference",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:48:35Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": null,
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147719656152"
+    },
+    {
+      "id": 147719656181,
+      "name": "legacy-windows-capture",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-08T18:48:35Z",
+      "completed_at": "2026-12-08T18:48:35Z",
+      "runner_name": null,
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147719656181"
+    }
+  ],
+  "regression_gate_excerpt": [
+    "2026-12-08T18:48:46.3695415Z - macos-dev: cancelled (debug=not_run, dev_oracles=not_run, differential_release=not_run, negative_tests=not_run)",
+    "2026-12-08T18:48:46.3697020Z - macos-sanitize: failure (sanitize=failure, sanitize_oracles=not_run, differential_debug=skipped)",
+    "2026-12-08T18:48:46.3698246Z - macos-presets: cancelled (release=not_run, xcode_debug=not_run, xcode_release_build=not_run, xcode_release_ctest=not_run, layout=not_run)",
+    "2026-12-08T18:48:46.3732076Z - macos-sanitize: sanitize=failure",
+    "2026-12-08T18:48:46.3767586Z - macos-dev: cancelled",
+    "2026-12-08T18:48:46.3767932Z - macos-sanitize: failure",
+    "2026-12-08T18:48:46.3768284Z - macos-presets: cancelled",
+    "2026-12-08T18:48:46.3937018Z ##[error]Process completed with exit code 1."
+  ]
+}

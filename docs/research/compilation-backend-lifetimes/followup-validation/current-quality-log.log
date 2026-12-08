@@ -1,0 +1,279 @@
+﻿2026-12-08T18:33:51.2432164Z Current runner version: '2.338.2'
+2026-12-08T18:33:51.2475921Z ##[group]Runner Image Provisioner
+2026-12-08T18:33:51.2476991Z Hosted Compute Agent
+2026-12-08T18:33:51.2477614Z Version: 20261111.635
+2026-12-08T18:33:51.2478340Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T18:33:51.2479429Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T18:33:51.2480125Z Worker ID: {3c2838d6-fb19-488c-96cb-697d6f8f3d21}
+2026-12-08T18:33:51.2480893Z Region: northcentralus
+2026-12-08T18:33:51.2481507Z Cloud: Azure
+2026-12-08T18:33:51.2482109Z ##[endgroup]
+2026-12-08T18:33:51.2484215Z ##[group]Operating System
+2026-12-08T18:33:51.2484886Z Ubuntu
+2026-12-08T18:33:51.2485566Z 24.04.5
+2026-12-08T18:33:51.2486111Z LTS
+2026-12-08T18:33:51.2486678Z ##[endgroup]
+2026-12-08T18:33:51.2487295Z ##[group]Runner Image
+2026-12-08T18:33:51.2487939Z Image: ubuntu-24.04-arm
+2026-12-08T18:33:51.2488543Z Version: 20261129.199.1
+2026-12-08T18:33:51.2490214Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-08T18:33:51.2491905Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-08T18:33:51.2492874Z ##[endgroup]
+2026-12-08T18:33:51.2494096Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T18:33:51.2496638Z Contents: read
+2026-12-08T18:33:51.2497256Z Metadata: read
+2026-12-08T18:33:51.2497985Z ##[endgroup]
+2026-12-08T18:33:51.2500582Z Secret source: Actions
+2026-12-08T18:33:51.2501774Z Cache mode: write
+2026-12-08T18:33:51.2502814Z Prepare workflow directory
+2026-12-08T18:33:51.3032730Z Prepare all required actions
+2026-12-08T18:33:51.3097916Z Getting action download info
+2026-12-08T18:33:51.5817397Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-08T18:33:51.7172698Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-08T18:33:51.8486712Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T18:33:52.0836413Z Complete job name: quality-linux
+2026-12-08T18:33:52.1791457Z ##[group]Run actions/checkout@v6
+2026-12-08T18:33:52.1792844Z with:
+2026-12-08T18:33:52.1793480Z   fetch-depth: 0
+2026-12-08T18:33:52.1794257Z   repository: RecastIR/forge
+2026-12-08T18:33:52.1798303Z   token: ***
+2026-12-08T18:33:52.1799180Z   ssh-strict: true
+2026-12-08T18:33:52.1799830Z   ssh-user: git
+2026-12-08T18:33:52.1800402Z   persist-credentials: true
+2026-12-08T18:33:52.1801126Z   clean: true
+2026-12-08T18:33:52.1801714Z   sparse-checkout-cone-mode: true
+2026-12-08T18:33:52.1802403Z   fetch-tags: false
+2026-12-08T18:33:52.1803304Z   show-progress: true
+2026-12-08T18:33:52.1803866Z   lfs: false
+2026-12-08T18:33:52.1804469Z   submodules: false
+2026-12-08T18:33:52.1805068Z   set-safe-directory: true
+2026-12-08T18:33:52.1805710Z   allow-unsafe-pr-checkout: false
+2026-12-08T18:33:52.1806999Z env:
+2026-12-08T18:33:52.1807602Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:52.1808439Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:52.1809614Z   FORGE_TEST_RUN_ID: 48131596715-1-98d2e293d921fd629a8d24b55f311a4c99c98f56
+2026-12-08T18:33:52.1810567Z ##[endgroup]
+2026-12-08T18:33:52.2778262Z Syncing repository: RecastIR/forge
+2026-12-08T18:33:52.2780866Z ##[group]Getting Git version info
+2026-12-08T18:33:52.2781754Z Working directory is '/home/runner/work/forge/forge'
+2026-12-08T18:33:52.2783143Z [command]/usr/bin/git version
+2026-12-08T18:33:52.2900094Z git version 2.56.1
+2026-12-08T18:33:52.2925464Z ##[endgroup]
+2026-12-08T18:33:52.2930851Z Temporarily overriding HOME='/home/runner/work/_temp/af53be56-6cf5-4817-ab6f-c5145d9db93b' before making global git config changes
+2026-12-08T18:33:52.2932427Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T18:33:52.2933745Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/forge/forge
+2026-12-08T18:33:52.3003019Z Deleting the contents of '/home/runner/work/forge/forge'
+2026-12-08T18:33:52.3015549Z ##[group]Determining repository object format
+2026-12-08T18:33:52.3028004Z ##[endgroup]
+2026-12-08T18:33:52.3029780Z ##[group]Initializing the repository
+2026-12-08T18:33:52.3031097Z [command]/usr/bin/git init /home/runner/work/forge/forge
+2026-12-08T18:33:52.3220475Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T18:33:52.3236044Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T18:33:52.3238578Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T18:33:52.3240775Z hint: call:
+2026-12-08T18:33:52.3241686Z hint:
+2026-12-08T18:33:52.3243166Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T18:33:52.3244339Z hint:
+2026-12-08T18:33:52.3245307Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T18:33:52.3246660Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T18:33:52.3247748Z hint:
+2026-12-08T18:33:52.3249289Z hint: 	git branch -m <name>
+2026-12-08T18:33:52.3250190Z hint:
+2026-12-08T18:33:52.3251127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T18:33:52.3252603Z Initialized empty Git repository in /home/runner/work/forge/forge/.git/
+2026-12-08T18:33:52.3255178Z [command]/usr/bin/git remote add origin https://github.com/RecastIR/forge
+2026-12-08T18:33:52.3308387Z ##[endgroup]
+2026-12-08T18:33:52.3309865Z ##[group]Disabling automatic garbage collection
+2026-12-08T18:33:52.3312642Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T18:33:52.3344611Z ##[endgroup]
+2026-12-08T18:33:52.3346130Z ##[group]Setting up auth
+2026-12-08T18:33:52.3347219Z Removing SSH command configuration
+2026-12-08T18:33:52.3351677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T18:33:52.3383659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T18:33:52.3668603Z Removing HTTP extra header
+2026-12-08T18:33:52.3673528Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T18:33:52.3702199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T18:33:52.3892000Z Removing includeIf entries pointing to credentials config files
+2026-12-08T18:33:52.3897711Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T18:33:52.3928191Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T18:33:52.4118765Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T18:33:52.4154079Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/forge/forge/.git.path /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:33:52.4182993Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/forge/forge/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:33:52.4212432Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:33:52.4240079Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:33:52.4266240Z ##[endgroup]
+2026-12-08T18:33:52.4267245Z ##[group]Fetching the repository
+2026-12-08T18:33:52.4273988Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +98d2e293d921fd629a8d24b55f311a4c99c98f56:refs/remotes/pull/80/merge
+2026-12-08T18:33:55.5287066Z From https://github.com/RecastIR/forge
+2026-12-08T18:33:55.5290402Z  * [new branch]      build/publication-backend-lifetimes      -> origin/build/publication-backend-lifetimes
+2026-12-08T18:33:55.5293915Z  * [new branch]      ci/native-ctest-qualification            -> origin/ci/native-ctest-qualification
+2026-12-08T18:33:55.5296988Z  * [new branch]      claude/admiring-shannon-nlusip           -> origin/claude/admiring-shannon-nlusip
+2026-12-08T18:33:55.5300553Z  * [new branch]      claude/mem2a2-backing-validation-z01c9i  -> origin/claude/mem2a2-backing-validation-z01c9i
+2026-12-08T18:33:55.5304333Z  * [new branch]      claude/reference-observer-correctness-eukhup -> origin/claude/reference-observer-correctness-eukhup
+2026-12-08T18:33:55.5307997Z  * [new branch]      codex/cpu3c-reference-observations       -> origin/codex/cpu3c-reference-observations
+2026-12-08T18:33:55.5311622Z  * [new branch]      evidence/build0-producers-989b635        -> origin/evidence/build0-producers-989b635
+2026-12-08T18:33:55.5314726Z  * [new branch]      evidence/fs1a-producers-71fa3ac          -> origin/evidence/fs1a-producers-71fa3ac
+2026-12-08T18:33:55.5317875Z  * [new branch]      evidence/io1b-producers-4b34481          -> origin/evidence/io1b-producers-4b34481
+2026-12-08T18:33:55.5321125Z  * [new branch]      evidence/net1-initial-event-80e5945      -> origin/evidence/net1-initial-event-80e5945
+2026-12-08T18:33:55.5324306Z  * [new branch]      evidence/net1-qualified-publication      -> origin/evidence/net1-qualified-publication
+2026-12-08T18:33:55.5327633Z  * [new branch]      evidence/net1-second-event-5ad2a75       -> origin/evidence/net1-second-event-5ad2a75
+2026-12-08T18:33:55.5330964Z  * [new branch]      evidence/net1-third-event-e647be1        -> origin/evidence/net1-third-event-e647be1
+2026-12-08T18:33:55.5334491Z  * [new branch]      evidence/net1a-model-producer            -> origin/evidence/net1a-model-producer
+2026-12-08T18:33:55.5337763Z  * [new branch]      evidence/net1a-qualified-model           -> origin/evidence/net1a-qualified-model
+2026-12-08T18:33:55.5340939Z  * [new branch]      evidence/net1a-qualified-publication     -> origin/evidence/net1a-qualified-publication
+2026-12-08T18:33:55.5344160Z  * [new branch]      fix/build-0c-validation-budgets          -> origin/fix/build-0c-validation-budgets
+2026-12-08T18:33:55.5346913Z  * [new branch]      host/host1-platform-contracts            -> origin/host/host1-platform-contracts
+2026-12-08T18:33:55.5349645Z  * [new branch]      main                                     -> origin/main
+2026-12-08T18:33:55.5352340Z  * [new branch]      perf/native-build-ci3d-qualification     -> origin/perf/native-build-ci3d-qualification
+2026-12-08T18:33:55.5355772Z  * [new branch]      research/ci-4-reference-process-reliability -> origin/research/ci-4-reference-process-reliability
+2026-12-08T18:33:55.5358886Z  * [new branch]      research/ci-4c-entry-lifecycle           -> origin/research/ci-4c-entry-lifecycle
+2026-12-08T18:33:55.5361945Z  * [new branch]      research/net-1-networking                -> origin/research/net-1-networking
+2026-12-08T18:33:55.5364537Z  * [new ref]         98d2e293d921fd629a8d24b55f311a4c99c98f56 -> pull/80/merge
+2026-12-08T18:33:55.5370465Z ##[endgroup]
+2026-12-08T18:33:55.5372510Z ##[group]Determining the checkout info
+2026-12-08T18:33:55.5374487Z ##[endgroup]
+2026-12-08T18:33:55.5375682Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T18:33:55.7850539Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T18:33:55.7928207Z ##[group]Checking out the ref
+2026-12-08T18:33:55.7932085Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/80/merge
+2026-12-08T18:33:55.9499400Z Note: switching to 'refs/remotes/pull/80/merge'.
+2026-12-08T18:33:55.9500149Z 
+2026-12-08T18:33:55.9500951Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T18:33:55.9501655Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T18:33:55.9502358Z state without impacting any branches by switching back to a branch.
+2026-12-08T18:33:55.9502797Z 
+2026-12-08T18:33:55.9503069Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T18:33:55.9503757Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T18:33:55.9504129Z 
+2026-12-08T18:33:55.9504343Z   git switch -c <new-branch-name>
+2026-12-08T18:33:55.9504574Z 
+2026-12-08T18:33:55.9504800Z Or undo this operation with:
+2026-12-08T18:33:55.9505070Z 
+2026-12-08T18:33:55.9505286Z   git switch -
+2026-12-08T18:33:55.9505512Z 
+2026-12-08T18:33:55.9505856Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T18:33:55.9506244Z 
+2026-12-08T18:33:55.9506647Z HEAD is now at 98d2e29 Merge 1274cd8a4322d7414f7799fd6c533cfb5f4f716f into f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5
+2026-12-08T18:33:55.9516156Z ##[endgroup]
+2026-12-08T18:33:55.9554884Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T18:33:55.9579221Z 98d2e293d921fd629a8d24b55f311a4c99c98f56
+2026-12-08T18:33:55.9799252Z ##[group]Run python3 -B tests/differential/test_qualification.py
+2026-12-08T18:33:55.9800154Z [36;1mpython3 -B tests/differential/test_qualification.py[0m
+2026-12-08T18:33:55.9800805Z [36;1mpython3 -B tests/differential/test_qualification_evidence.py[0m
+2026-12-08T18:33:55.9801438Z [36;1m/usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only[0m
+2026-12-08T18:33:55.9834543Z shell: /usr/bin/bash -e {0}
+2026-12-08T18:33:55.9835122Z env:
+2026-12-08T18:33:55.9835454Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:55.9835806Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:55.9836302Z   FORGE_TEST_RUN_ID: 48131596715-1-98d2e293d921fd629a8d24b55f311a4c99c98f56
+2026-12-08T18:33:55.9836805Z   FORGE_STYLE_BASE: f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5
+2026-12-08T18:33:55.9837331Z ##[endgroup]
+2026-12-08T18:34:00.5758026Z ......................................................................
+2026-12-08T18:34:00.5759917Z ----------------------------------------------------------------------
+2026-12-08T18:34:00.5760523Z Ran 70 tests in 4.470s
+2026-12-08T18:34:00.5760688Z 
+2026-12-08T18:34:00.5760874Z OK
+2026-12-08T18:34:02.8509221Z .F..F.....................................
+2026-12-08T18:34:02.8509865Z ======================================================================
+2026-12-08T18:34:02.8510827Z FAIL: test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)
+2026-12-08T18:34:02.8511702Z ----------------------------------------------------------------------
+2026-12-08T18:34:02.8512398Z Traceback (most recent call last):
+2026-12-08T18:34:02.8513132Z   File "/home/runner/work/forge/forge/tests/differential/test_qualification_evidence.py", line 338, in test_complete_ordinary_projection_does_not_qualify_enclosing_instruction
+2026-12-08T18:34:02.8514053Z     self.assertEqual(forms[name]["status"], "qualified")
+2026-12-08T18:34:02.8514550Z AssertionError: 'stale' != 'qualified'
+2026-12-08T18:34:02.8514941Z - stale
+2026-12-08T18:34:02.8515299Z + qualified
+2026-12-08T18:34:02.8515420Z 
+2026-12-08T18:34:02.8515426Z 
+2026-12-08T18:34:02.8515564Z ======================================================================
+2026-12-08T18:34:02.8516368Z FAIL: test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)
+2026-12-08T18:34:02.8517157Z ----------------------------------------------------------------------
+2026-12-08T18:34:02.8517519Z Traceback (most recent call last):
+2026-12-08T18:34:02.8518293Z   File "/home/runner/work/forge/forge/tests/differential/test_qualification_evidence.py", line 484, in test_hosted_report_option_emits_derived_observation_claims
+2026-12-08T18:34:02.8519640Z     self.assertEqual(len(qualified), 2)
+2026-12-08T18:34:02.8520026Z AssertionError: 0 != 2
+2026-12-08T18:34:02.8520203Z 
+2026-12-08T18:34:02.8520407Z ----------------------------------------------------------------------
+2026-12-08T18:34:02.8520828Z Ran 42 tests in 2.163s
+2026-12-08T18:34:02.8521032Z 
+2026-12-08T18:34:02.8521176Z FAILED (failures=2)
+2026-12-08T18:34:02.8724963Z ##[error]Process completed with exit code 1.
+2026-12-08T18:34:02.8839932Z ##[group]Run echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+2026-12-08T18:34:02.8840579Z [36;1mecho "image=$ImageVersion" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:34:02.8841035Z [36;1munits=$(python3 -B cmake/lint_scope.py --hosted-linux)[0m
+2026-12-08T18:34:02.8841532Z [36;1mecho "units=$units" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:34:02.8870954Z shell: /usr/bin/bash -e {0}
+2026-12-08T18:34:02.8871337Z env:
+2026-12-08T18:34:02.8871622Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:34:02.8872026Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:34:02.8872398Z   FORGE_TEST_RUN_ID: 48131596715-1-98d2e293d921fd629a8d24b55f311a4c99c98f56
+2026-12-08T18:34:02.8872815Z ##[endgroup]
+2026-12-08T18:34:03.0369429Z Traceback (most recent call last):
+2026-12-08T18:34:03.0370119Z   File "/home/runner/work/forge/forge/cmake/lint_scope.py", line 182, in <module>
+2026-12-08T18:34:03.0370690Z     print(len(qualified_portable(ownership(first_party_units()))) if eligible else 0)
+2026-12-08T18:34:03.0371341Z                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T18:34:03.0371809Z   File "/home/runner/work/forge/forge/cmake/lint_scope.py", line 44, in ownership
+2026-12-08T18:34:03.0372519Z     raise ValueError(f"{MANIFEST}: missing analysis ownership {missing}, unexpected entries {extra}")
+2026-12-08T18:34:03.0373282Z ValueError: cmake/analysis-owners.json: missing analysis ownership ['tests/unit/backend_lifetime.cpp'], unexpected entries []
+2026-12-08T18:34:03.0513623Z ##[error]Process completed with exit code 1.
+2026-12-08T18:34:03.0706966Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T18:34:03.0707550Z with:
+2026-12-08T18:34:03.0707869Z   name: quality-diagnostics-linux
+2026-12-08T18:34:03.0708352Z   path: /home/runner/work/_temp/quality
+build/lint/CMakeFiles/CMakeConfigureLog.yaml
+
+2026-12-08T18:34:03.0708807Z   if-no-files-found: warn
+2026-12-08T18:34:03.0709308Z   retention-days: 7
+2026-12-08T18:34:03.0709596Z   overwrite: true
+2026-12-08T18:34:03.0709891Z   compression-level: 6
+2026-12-08T18:34:03.0710191Z   include-hidden-files: false
+2026-12-08T18:34:03.0710459Z env:
+2026-12-08T18:34:03.0710678Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:34:03.0711001Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:34:03.0711400Z   FORGE_TEST_RUN_ID: 48131596715-1-98d2e293d921fd629a8d24b55f311a4c99c98f56
+2026-12-08T18:34:03.0711763Z ##[endgroup]
+2026-12-08T18:34:03.2058517Z (node:2308) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T18:34:03.2059959Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T18:34:03.2105576Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-08T18:34:03.2114185Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2026-12-08T18:34:03.2141798Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/quality
+build/lint/CMakeFiles/CMakeConfigureLog.yaml. No artifacts will be uploaded.
+2026-12-08T18:34:03.2347600Z Post job cleanup.
+2026-12-08T18:34:03.3065439Z [command]/usr/bin/git version
+2026-12-08T18:34:03.3098530Z git version 2.56.1
+2026-12-08T18:34:03.3135732Z Temporarily overriding HOME='/home/runner/work/_temp/7827c0fb-4536-4009-b2ff-ff236269a189' before making global git config changes
+2026-12-08T18:34:03.3136845Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T18:34:03.3138906Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/forge/forge
+2026-12-08T18:34:03.3167672Z Removing SSH command configuration
+2026-12-08T18:34:03.3173736Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T18:34:03.3214591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T18:34:03.3422578Z Removing HTTP extra header
+2026-12-08T18:34:03.3427700Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T18:34:03.3467593Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T18:34:03.3653009Z Removing includeIf entries pointing to credentials config files
+2026-12-08T18:34:03.3660021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T18:34:03.3681340Z includeif.gitdir:/home/runner/work/forge/forge/.git.path
+2026-12-08T18:34:03.3681961Z includeif.gitdir:/home/runner/work/forge/forge/.git/worktrees/*.path
+2026-12-08T18:34:03.3682451Z includeif.gitdir:/github/workspace/.git.path
+2026-12-08T18:34:03.3682822Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T18:34:03.3688472Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/forge/forge/.git.path
+2026-12-08T18:34:03.3709451Z /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3725334Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/forge/forge/.git.path /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3752704Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/forge/forge/.git/worktrees/*.path
+2026-12-08T18:34:03.3773552Z /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3781790Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/forge/forge/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3813845Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-08T18:34:03.3835479Z /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3843012Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3875303Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T18:34:03.3896558Z /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3903949Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config
+2026-12-08T18:34:03.3935404Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T18:34:03.4125880Z Removing credentials config '/home/runner/work/_temp/git-credentials-4ff4b20e-40d2-4e3e-bc53-4b79fe7442db.config'
+2026-12-08T18:34:03.4270276Z Evaluate and set job outputs
+2026-12-08T18:34:03.4280624Z Set output 'evidence_run_id'
+2026-12-08T18:34:03.4282712Z Set output 'linux_image'
+2026-12-08T18:34:03.4283574Z Set output 'stages'
+2026-12-08T18:34:03.4284738Z Cleaning up orphan processes
+2026-12-08T18:34:03.4741203Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

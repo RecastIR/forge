@@ -13,6 +13,8 @@ import math
 from pathlib import Path
 import re
 
+from validate_lifetimes import BUILD1A, LIFETIME_SCHEMA, profile_contract, validate_lifetimes
+
 
 PROFILE_SCHEMA = "forge.compilation-profile.v1"
 DIAGNOSTIC_SCHEMA = "forge.compilation-diagnostic.v1"
@@ -71,7 +73,8 @@ def unique_object(pairs):
     return result
 
 
-def compiler_records(text):
+def compiler_records(text, contract=None):
+    selected = profile_contract(contract)
     records = []
     for line in text.splitlines():
         try:
@@ -80,29 +83,37 @@ def compiler_records(text):
             require("forge.compilation-" not in line, "malformed raw compiler observation")
             continue
         if isinstance(value, dict) and str(value.get("schema", "")).startswith("forge.compilation-"):
-            require(value["schema"] in {PROFILE_SCHEMA, DIAGNOSTIC_SCHEMA},
+            require(value["schema"] != LIFETIME_SCHEMA or selected == BUILD1A,
+                    "historical producer emitted unexpected lifetime record")
+            require(value["schema"] in {PROFILE_SCHEMA, DIAGNOSTIC_SCHEMA, LIFETIME_SCHEMA},
                     "unknown raw compiler observation schema")
             records.append(value)
+    profiles = [record for record in records if record["schema"] == PROFILE_SCHEMA]
+    require(len(profiles) <= 1, "multiple raw compiler profiles")
+    require(sum(record["schema"] == LIFETIME_SCHEMA for record in records) <= 1, "duplicate lifetime record")
+    if profiles:
+        require(records[-1] is profiles[0], "compiler observation follows completed profile")
     return records
 
 
-def read_streams(directory, row):
+def read_streams(directory, row, contract=None):
     root = Path(directory).resolve()
     run = (root / "runs" / row["id"]).resolve()
     require(run.is_relative_to(root), "run path escapes evidence directory")
     receipt = row["receipt"]
     require(receipt.get("stdout") == "stdout.txt" and receipt.get("stderr") == "stderr.txt",
             "unexpected compiler stream identity")
-    stdout = compiler_records((run / "stdout.txt").read_text(errors="replace"))
+    stdout = compiler_records((run / "stdout.txt").read_text(errors="replace"), contract)
     require(not stdout, "compiler observations appeared on the wrong stream")
-    stderr = compiler_records((run / "stderr.txt").read_text(errors="replace"))
+    stderr = compiler_records((run / "stderr.txt").read_text(errors="replace"), contract)
     profiles = [item for item in stderr if item["schema"] == PROFILE_SCHEMA]
     diagnostics = [item for item in stderr if item["schema"] == DIAGNOSTIC_SCHEMA]
+    lifetimes = [item for item in stderr if item["schema"] == LIFETIME_SCHEMA]
     require(len(profiles) <= 1, "multiple raw compiler profiles")
     require(len(diagnostics) <= 1, "multiple compiler diagnostics from one driver invocation")
     if profiles:
         require(stderr[-1] is profiles[0], "compiler diagnostic follows completed profile")
-    return profiles[0] if profiles else None, diagnostics
+    return profiles[0] if profiles else None, diagnostics, lifetimes
 
 
 def validate_samples(receipt, configuration):
@@ -191,10 +202,17 @@ def pipeline(row):
     return result
 
 
-def validate_profile(profile, receipt, row, *, allow_unsampled=False):
+def validate_profile(profile, receipt, row, *, allow_unsampled=False, allow_unmeasured=False):
+    """Check raw profile semantics and all available independent measurements.
+
+    Only the supplemental historical subprocess IR comparison may explicitly
+    omit observer PID/timing/resource fields. It still supplies the actual exit
+    status and retained output identity; internal stage/count checks stay intact.
+    """
     require(set(profile) == {"schema", "pid", "success", "counts", "stages"}
             and profile["schema"] == PROFILE_SCHEMA, "invalid raw compiler profile schema")
-    require(profile["pid"] == receipt["pid"] and integer(profile["pid"], positive=True),
+    require(integer(profile["pid"], positive=True)
+            and (allow_unmeasured and "pid" not in receipt or profile["pid"] == receipt.get("pid")),
             "raw profile belongs to another measured process")
     require(type(profile["success"]) is bool
             and profile["success"] is (receipt["returncode"] == 0),
@@ -218,9 +236,13 @@ def validate_profile(profile, receipt, row, *, allow_unsampled=False):
                 "incomplete or unclassified raw compiler stage")
         require(number(stage["wall_seconds"]), "invalid raw monotonic stage duration")
         start, end = stage["start_unix_ns"], stage["end_unix_ns"]
-        require(integer(start, positive=True) and integer(end, positive=True)
-                and receipt["started_unix_ns"] <= start <= end <= receipt["completion_detected_unix_ns"],
-                "stage lies outside measured process lifetime")
+        require(integer(start, positive=True) and integer(end, positive=True) and start <= end,
+                "invalid compiler stage interval")
+        if not allow_unmeasured or "started_unix_ns" in receipt or "completion_detected_unix_ns" in receipt:
+            require(integer(receipt.get("started_unix_ns"), positive=True)
+                    and integer(receipt.get("completion_detected_unix_ns"), positive=True)
+                    and receipt["started_unix_ns"] <= start <= end <= receipt["completion_detected_unix_ns"],
+                    "stage lies outside measured process lifetime")
         require(total["start_unix_ns"] <= start <= end <= total["end_unix_ns"],
                 "stage is not contained in total compilation interval")
         if index:
@@ -241,10 +263,17 @@ def validate_profile(profile, receipt, row, *, allow_unsampled=False):
             "successful compiler contains failed stage")
     require(sum(stage["wall_seconds"] for stage in stages[1:]) <= total["wall_seconds"] + 1e-8,
             "sum of serial stage durations exceeds total compilation duration")
-    require(total["wall_seconds"] <= receipt["wall_seconds"] + 1e-7,
-            "compiler duration exceeds measured process duration")
+    if not allow_unmeasured or "wall_seconds" in receipt:
+        require(number(receipt.get("wall_seconds")) and total["wall_seconds"] <= receipt["wall_seconds"] + 1e-7,
+                "compiler duration exceeds measured process duration")
     peaks = [value for _, value in sorted(highwater)]
     require(peaks == sorted(peaks), "parent lifetime high-water observation decreased")
+    if total["parent_cpu_seconds"] is not None:
+        require(sum(stage["parent_cpu_seconds"] or 0 for stage in stages[1:])
+                <= total["parent_cpu_seconds"] + 1e-6, "serial stage CPU exceeds total parent CPU")
+    validate_artifact_counts(counts, stages, row)
+    if allow_unmeasured and "wait4" not in receipt and "cpu" not in receipt:
+        return
     if allow_unsampled:
         # Only the calibration consumer opts into its recorded unsampled
         # contract. RUSAGE_CHILDREN deltas retain CPU, not a root RSS maximum.
@@ -264,11 +293,8 @@ def validate_profile(profile, receipt, row, *, allow_unsampled=False):
     require(number(accounting.get("user_seconds")) and number(accounting.get("system_seconds")),
             "invalid " + accounting_scope)
     if total["parent_cpu_seconds"] is not None:
-        require(sum(stage["parent_cpu_seconds"] or 0 for stage in stages[1:])
-                <= total["parent_cpu_seconds"] + 1e-6, "serial stage CPU exceeds total parent CPU")
         require(total["parent_cpu_seconds"] <= accounting["user_seconds"] + accounting["system_seconds"] + 1e-6,
                 "profile parent CPU exceeds " + accounting_scope)
-    validate_artifact_counts(counts, stages, row)
 
 
 def validate_artifact_counts(counts, stages, row):
@@ -455,7 +481,8 @@ def validate_run(directory, row, manifest, contract):
     The caller resolves and verifies the historical producer contract. No caller
     may choose the legacy cleanup path based merely on missing receipt fields.
     """
-    result = {"errors": [], "limitations": list(LIMITATIONS), "normalized_profile": None}
+    result = {"errors": [], "limitations": list(LIMITATIONS), "normalized_profile": None,
+              "lifetime_observation": None}
     if "receipt" not in row:
         return result
     receipt = row["receipt"]
@@ -463,7 +490,7 @@ def validate_run(directory, row, manifest, contract):
     failures = (ValueError, KeyError, TypeError, AttributeError, OSError, OverflowError, ZeroDivisionError)
     try:
         require(type(contract.get("cleanup_required")) is bool, "missing applicable observer contract")
-        profile, diagnostics = read_streams(directory, row)
+        profile, diagnostics, lifetimes = read_streams(directory, row, contract)
     except failures as error:
         result["errors"].append(str(error))
         return result
@@ -478,6 +505,15 @@ def validate_run(directory, row, manifest, contract):
             operation()
         except failures as error:
             result["errors"].append(str(error))
+    try:
+        lifetime = validate_lifetimes(lifetimes, profile, receipt, contract=contract, execution="driver",
+                                      mode=row["mode"], optimization=row["optimization"])
+        result["lifetime_observation"] = lifetime
+        result["limitations"].extend(lifetime["limitations"])
+        if profile_contract(contract) == BUILD1A:
+            require(row.get("lifetimes") == lifetime["record"], "derived lifetime record disagrees with raw compiler stream")
+    except failures as error:
+        result["errors"].append(str(error))
     if isinstance(receipt.get("sampling_errors"), list):
         for error in receipt["sampling_errors"]:
             result["errors"].append("resource sampling: " + str(error))

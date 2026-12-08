@@ -1,0 +1,14 @@
+test_worker_shutdown_preserves_the_process_creation_guard (__main__.ProfileValidationTests.test_worker_shutdown_preserves_the_process_creation_guard) ... FAIL
+
+======================================================================
+FAIL: test_worker_shutdown_preserves_the_process_creation_guard (__main__.ProfileValidationTests.test_worker_shutdown_preserves_the_process_creation_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_profile_validation.py", line 663, in test_worker_shutdown_preserves_the_process_creation_guard
+    self.assertTrue(observed["blocked"], observed)
+AssertionError: False is not true : {'blocked': False, 'child_reaped': True}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+FAILED (failures=1)
