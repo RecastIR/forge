@@ -1,0 +1,424 @@
+{
+  "baseline_revision": "4726d08f9c27431ac1067423f9a8346ac30bc6c6",
+  "canonical_numeric_comparison": {
+    "all_numeric_values_equal": true,
+    "baseline_revision": "4726d08f9c27431ac1067423f9a8346ac30bc6c6",
+    "canonical_summary_byte_identical": true,
+    "equal_sections": {
+      "calibration": true,
+      "experiment_completion": true,
+      "groups": true,
+      "large_application_scenarios": true,
+      "status_counts": true
+    },
+    "groups": 84,
+    "interpretation": "All canonical groups, numeric observations, completion/calibration results and resource scenarios are unchanged. Original canonical summary remains byte-identical; only separate verification reports are added.",
+    "numeric_corrections": [],
+    "numeric_observation_count": 54821,
+    "reference_summary": "docs/research/compilation-scalability/native-2eeb9eb-summary.json",
+    "reference_summary_sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444"
+  },
+  "captures": [
+    {
+      "archive": "native-2eeb9eb-evidence.zip",
+      "category": "canonical",
+      "expected_integrity": "passed",
+      "expected_interpretation_preserved": true,
+      "historical_producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "fe9c331c74fb6654b6d01152aa8e6068ac8012641639ee61b510f72fc4a1015e",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "5ceab036fc48f357a9e7e1796512128bf0c5eb811807622634a76ebd0d6dae9e",
+        "test_harness.py": "ff0e1677ace2bb99585a8ff34026a9d7280db6578ba240914167eb91446dec86",
+        "test_summary.py": "7dcde62078190c5915f4d7fc81401e40e3e590c9e62df11fafd5d70389532ed3",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "measurement_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "observed_integrity": "passed",
+      "observer_qualification": null,
+      "reconciliation": {
+        "admission_failures": 10,
+        "attempted_cells": 188,
+        "calibration_cells": 24,
+        "calibration_successes": 24,
+        "expected_cells": 188,
+        "expected_workloads": 42,
+        "field_interpretations": [
+          "Expected workload/cell counts are absent from the original attempt records; inventory.py derives their identities and counts from the applicable hosted workflow and historical producer contract.",
+          "benchmark_cells counts retained compiler attempts, not successful compilations. These named completed matrices contain no input-build failures or unattempted cells.",
+          "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. Neither establishes independent measurement integrity; validation failures remain failures.",
+          "Resource stops and admission failures have no separate original ledger fields; they are derived from the complete status map using the inventory owner's outcome classification.",
+          "The calibration string's leading successful/attempted counts are historical observations; independent calibration validation and its configured inventory must also pass.",
+          "live_observer_tests describes a separate workflow test step. Its success does not qualify the measurement observer receipts or override summary validation errors.",
+          "used_for_resource_models means inclusion in the canonical performance baseline. Separate scenario calculations for final observer qualification do not imply canonical inclusion.",
+          "The canonical attempt predates an explicit used_for_resource_models field. Its exact 2eeb9eb identity selects the retained canonical baseline; no repeat inherits it.",
+          "Build, focused CTest and live observer test summaries are retained historical workflow observations. This offline measurement replay does not rerun those tests or reconstruct missing per-test logs from successful job metadata."
+        ],
+        "independently_validated_compilation_successes": 158,
+        "measurement_integrity": "passed",
+        "native_environment": true,
+        "outcome_counts": {
+          "admission_failure": 10,
+          "successful_compilation": 158,
+          "timeout": 20
+        },
+        "reported_status_counts": {
+          "passed": 158,
+          "timeout": 20,
+          "unsupported": 10
+        },
+        "reported_successful_native_cells": 158,
+        "resource_stop_cells": 20,
+        "status": "passed",
+        "used_for_canonical_resource_models": true
+      },
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "validation_errors": [],
+      "verification": "native-2eeb9eb-build-0b-verification.json"
+    },
+    {
+      "archive": "native-177c453-validation-failure.zip",
+      "category": "first_failed_repeat",
+      "expected_integrity": "failed",
+      "expected_interpretation_preserved": true,
+      "historical_producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "fe9c331c74fb6654b6d01152aa8e6068ac8012641639ee61b510f72fc4a1015e",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+        "test_harness.py": "d58f73eb5185acc88d59c66d79fcafffc71552b21d6189b5a56e9444992800f0",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_summary.py": "12965ae1f727b87e1eaceceb5cd9fa256fce551e3dc4b6be539d03572b997b53",
+        "verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "measurement_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "observed_integrity": "failed",
+      "observer_qualification": null,
+      "reconciliation": {
+        "admission_failures": 10,
+        "attempted_cells": 188,
+        "calibration_cells": 24,
+        "calibration_successes": 24,
+        "expected_cells": 188,
+        "expected_workloads": 42,
+        "field_interpretations": [
+          "Expected workload/cell counts are absent from the original attempt records; inventory.py derives their identities and counts from the applicable hosted workflow and historical producer contract.",
+          "benchmark_cells counts retained compiler attempts, not successful compilations. These named completed matrices contain no input-build failures or unattempted cells.",
+          "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. Neither establishes independent measurement integrity; validation failures remain failures.",
+          "Resource stops and admission failures have no separate original ledger fields; they are derived from the complete status map using the inventory owner's outcome classification.",
+          "The calibration string's leading successful/attempted counts are historical observations; independent calibration validation and its configured inventory must also pass.",
+          "live_observer_tests describes a separate workflow test step. Its success does not qualify the measurement observer receipts or override summary validation errors.",
+          "used_for_resource_models means inclusion in the canonical performance baseline. Separate scenario calculations for final observer qualification do not imply canonical inclusion.",
+          "native_environment is absent in this failed-repeat ledger entry. Its completed-native outcome supplies the native claim; retained manifest, completion, platform and architecture observations must agree.",
+          "Build, focused CTest and live observer test summaries are retained historical workflow observations. This offline measurement replay does not rerun those tests or reconstruct missing per-test logs from successful job metadata."
+        ],
+        "independently_validated_compilation_successes": 162,
+        "measurement_integrity": "failed",
+        "native_environment": true,
+        "outcome_counts": {
+          "admission_failure": 10,
+          "successful_compilation": 162,
+          "timeout": 16
+        },
+        "reported_status_counts": {
+          "passed": 162,
+          "timeout": 16,
+          "unsupported": 10
+        },
+        "reported_successful_native_cells": 162,
+        "resource_stop_cells": 16,
+        "status": "passed",
+        "used_for_canonical_resource_models": false
+      },
+      "reported_status_counts": {
+        "passed": 162,
+        "timeout": 16,
+        "unsupported": 10
+      },
+      "validation_errors": [
+        {
+          "error": "resource sampling: [Errno 3] No such process",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "verification": "native-177c453-build-0b-verification.json"
+    },
+    {
+      "archive": "native-673631e-validation-failure.zip",
+      "category": "second_failed_repeat",
+      "expected_integrity": "failed",
+      "expected_interpretation_preserved": true,
+      "historical_producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "3f5a229b7d0a1edc461b38a7a9bd5edf448d0ac48c7da7c3f483ef07f3851696",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+        "test_harness.py": "36ce766250ce0be06653a67c49c76741ec1a1bd6d5cdc2e2cecb3c57cd328066",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_summary.py": "12965ae1f727b87e1eaceceb5cd9fa256fce551e3dc4b6be539d03572b997b53",
+        "verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "measurement_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "observed_integrity": "failed",
+      "observer_qualification": null,
+      "reconciliation": {
+        "admission_failures": 10,
+        "attempted_cells": 188,
+        "calibration_cells": 24,
+        "calibration_successes": 24,
+        "expected_cells": 188,
+        "expected_workloads": 42,
+        "field_interpretations": [
+          "Expected workload/cell counts are absent from the original attempt records; inventory.py derives their identities and counts from the applicable hosted workflow and historical producer contract.",
+          "benchmark_cells counts retained compiler attempts, not successful compilations. These named completed matrices contain no input-build failures or unattempted cells.",
+          "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. Neither establishes independent measurement integrity; validation failures remain failures.",
+          "Resource stops and admission failures have no separate original ledger fields; they are derived from the complete status map using the inventory owner's outcome classification.",
+          "The calibration string's leading successful/attempted counts are historical observations; independent calibration validation and its configured inventory must also pass.",
+          "live_observer_tests describes a separate workflow test step. Its success does not qualify the measurement observer receipts or override summary validation errors.",
+          "used_for_resource_models means inclusion in the canonical performance baseline. Separate scenario calculations for final observer qualification do not imply canonical inclusion.",
+          "native_environment is absent in this failed-repeat ledger entry. Its completed-native outcome supplies the native claim; retained manifest, completion, platform and architecture observations must agree.",
+          "Build, focused CTest and live observer test summaries are retained historical workflow observations. This offline measurement replay does not rerun those tests or reconstruct missing per-test logs from successful job metadata."
+        ],
+        "independently_validated_compilation_successes": 158,
+        "measurement_integrity": "failed",
+        "native_environment": true,
+        "outcome_counts": {
+          "admission_failure": 10,
+          "successful_compilation": 158,
+          "timeout": 20
+        },
+        "reported_status_counts": {
+          "passed": 158,
+          "timeout": 20,
+          "unsupported": 10
+        },
+        "reported_successful_native_cells": 158,
+        "resource_stop_cells": 20,
+        "status": "passed",
+        "used_for_canonical_resource_models": false
+      },
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "validation_errors": [
+        {
+          "error": "resource sampling: [Errno 1] Operation not permitted",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "verification": "native-673631e-build-0b-verification.json"
+    },
+    {
+      "archive": "native-a36f45f-observer-qualification.zip",
+      "category": "final_observer_qualification",
+      "expected_integrity": "passed",
+      "expected_interpretation_preserved": true,
+      "historical_producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+        "test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_summary.py": "12965ae1f727b87e1eaceceb5cd9fa256fce551e3dc4b6be539d03572b997b53",
+        "verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+      "observed_integrity": "passed",
+      "observer_qualification": {
+        "cell": "recursive-100000-O2-r1",
+        "cleanup_scans": 4,
+        "cleanup_wall_seconds": 0.7643653330000006,
+        "final_members": [],
+        "group_kill_sent": true,
+        "nonterminal_rss_bytes": [
+          0,
+          0,
+          0
+        ],
+        "nonterminal_states": [
+          "?<E",
+          "?<E",
+          "?<E"
+        ],
+        "outer_cleanup_wall_seconds": 0.7644516249999924,
+        "process_exit": -9,
+        "scope": "Raw state scans establish observed drain completion after accepted timeout signaling. Zero RSS was not treated as termination. No-resend behavior is established by the pinned producer control flow, not a separately retained syscall trace. This does not diagnose the earlier EPERM.",
+        "status": "qualified",
+        "timeout_cells": 20
+      },
+      "reconciliation": {
+        "admission_failures": 10,
+        "attempted_cells": 188,
+        "calibration_cells": 24,
+        "calibration_successes": 24,
+        "expected_cells": 188,
+        "expected_workloads": 42,
+        "field_interpretations": [
+          "Expected workload/cell counts are absent from the original attempt records; inventory.py derives their identities and counts from the applicable hosted workflow and historical producer contract.",
+          "benchmark_cells counts retained compiler attempts, not successful compilations. These named completed matrices contain no input-build failures or unattempted cells.",
+          "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. Neither establishes independent measurement integrity; validation failures remain failures.",
+          "Resource stops and admission failures have no separate original ledger fields; they are derived from the complete status map using the inventory owner's outcome classification.",
+          "The calibration string's leading successful/attempted counts are historical observations; independent calibration validation and its configured inventory must also pass.",
+          "live_observer_tests describes a separate workflow test step. Its success does not qualify the measurement observer receipts or override summary validation errors.",
+          "used_for_resource_models means inclusion in the canonical performance baseline. Separate scenario calculations for final observer qualification do not imply canonical inclusion.",
+          "Attempt validation_revision and verification path/digest identify the original BUILD.0a report, not this recomputation. Its observation counts/status are reconciled; historical report identities are not rewritten or substituted.",
+          "Build, focused CTest and live observer test summaries are retained historical workflow observations. This offline measurement replay does not rerun those tests or reconstruct missing per-test logs from successful job metadata."
+        ],
+        "independently_validated_compilation_successes": 158,
+        "measurement_integrity": "passed",
+        "native_environment": true,
+        "outcome_counts": {
+          "admission_failure": 10,
+          "successful_compilation": 158,
+          "timeout": 20
+        },
+        "reported_status_counts": {
+          "passed": 158,
+          "timeout": 20,
+          "unsupported": 10
+        },
+        "reported_successful_native_cells": 158,
+        "resource_stop_cells": 20,
+        "status": "passed",
+        "used_for_canonical_resource_models": false
+      },
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "validation_errors": [],
+      "verification": "native-a36f45f-build-0b-verification.json"
+    }
+  ],
+  "commands": [
+    "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target 28c536610b8f088116c408301da62ea89921d70e --output docs/research/compilation-scalability/native-2eeb9eb-build-0b-verification.json",
+    "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target 28c536610b8f088116c408301da62ea89921d70e --output docs/research/compilation-scalability/native-177c453-build-0b-verification.json",
+    "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target 28c536610b8f088116c408301da62ea89921d70e --output docs/research/compilation-scalability/native-673631e-build-0b-verification.json",
+    "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target 28c536610b8f088116c408301da62ea89921d70e --output docs/research/compilation-scalability/native-a36f45f-build-0b-verification.json"
+  ],
+  "historical_producer_identities_preserved": true,
+  "hosted_validation": {
+    "dependency": "CI.4 independently owns Windows/Wine reference-process reliability. This correction changes no reference launchers, expected observations, timeout policies or regression-gate behavior.",
+    "history_prerequisite": "The existing evidence-validation step explicitly fetches the four pinned measurement revisions because squash integration does not retain them in main ancestry.",
+    "native_scalability_repeated": false,
+    "scope": "Authoritative hosted results belong to the published PR head. BUILD evidence-validation status and the required regression gate must be reported separately."
+  },
+  "limitations": [
+    "Retained API snapshots establish offline consistency, not remote authentication.",
+    "Historical build and per-test summaries remain observations; missing test logs are not reconstructed.",
+    "Omitted original artifact ZIP/product bytes cannot be independently rehashed by offline replay.",
+    "Existing local calibration contracts are unchanged; explicit hosted binding applies to the main compilation matrix.",
+    "Both historical observer failures remain failures; successful compilation counts do not establish valid capture integrity."
+  ],
+  "local_validation": {
+    "diff_check": "git diff --cached --check passed",
+    "format_check": {
+      "command": "make format-check",
+      "reason": "CMake is not installed; required hosted formatting gate remains unchanged.",
+      "result": "unavailable locally"
+    },
+    "host": "Linux x86_64; offline evidence validation and live observer controls",
+    "python_syntax": "Python 3.9 grammar: all 21 compilation benchmark modules passed",
+    "static_analysis": {
+      "command": "make lint",
+      "reason": "Lint dependencies are not provisioned; required hosted static-analysis gates remain unchanged.",
+      "result": "unavailable locally"
+    },
+    "tests": [
+      {
+        "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
+        "result": "passed",
+        "tests": 182
+      },
+      {
+        "command": "python3 -B tests/benchmarks/compilation/test_summary.py",
+        "result": "passed",
+        "tests": 157
+      },
+      {
+        "command": "python3 -B tests/benchmarks/compilation/test_historical_evidence.py",
+        "result": "passed",
+        "tests": 2
+      },
+      {
+        "command": "python -B -m unittest test_inventory test_verification test_ledger_evidence (from tests/benchmarks/compilation)",
+        "independent_review": true,
+        "result": "passed",
+        "tests": 62
+      }
+    ]
+  },
+  "measurement_revisions_preserved": true,
+  "outputs": {
+    "docs/research/compilation-scalability/native-177c453-build-0b-verification.json": {
+      "sha256": "1fff20e5e3d4e257909d8d83bcb55651df9ae32590a49342faa28ee706f53b8d",
+      "size_bytes": 38701
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-build-0b-verification.json": {
+      "sha256": "6c140ab311fae6a8ff39c085c0fa9bd1c3b1ded0e15458f9f65174e5ceecb5f1",
+      "size_bytes": 38343
+    },
+    "docs/research/compilation-scalability/native-673631e-build-0b-verification.json": {
+      "sha256": "b14a3c76482789934c18751eef0a2738c9e0786a16576be3a3c4b86be5355aa5",
+      "size_bytes": 38546
+    },
+    "docs/research/compilation-scalability/native-a36f45f-build-0b-verification.json": {
+      "sha256": "04875422bdcfdd141f6d2f5755d1b5b294768b2535abbdb6ac3a99ee7b7e9631",
+      "size_bytes": 38964
+    }
+  },
+  "raw_archives": [
+    {
+      "archive": "native-2eeb9eb-evidence.zip",
+      "byte_identical_to_baseline": true,
+      "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+      "size_bytes": 2012624
+    },
+    {
+      "archive": "native-177c453-validation-failure.zip",
+      "byte_identical_to_baseline": true,
+      "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+      "size_bytes": 2260063
+    },
+    {
+      "archive": "native-673631e-validation-failure.zip",
+      "byte_identical_to_baseline": true,
+      "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+      "size_bytes": 2039846
+    },
+    {
+      "archive": "native-a36f45f-observer-qualification.zip",
+      "byte_identical_to_baseline": true,
+      "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+      "size_bytes": 2040256
+    }
+  ],
+  "reviewed_revision": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+  "schema": "forge.compilation-evidence-validation.v1",
+  "task": "BUILD.0b",
+  "validation_producer_sha256": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/benchmarks/compilation/contracts.py": "9513971495f89429a76220d9673e1d83619db3420df095efcf1b2d3915724a4b",
+    "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+    "tests/benchmarks/compilation/summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+    "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+    "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+    "tests/benchmarks/compilation/verify.py": "4dc180a092769657fe8de6a7d5d157771cb648f7a345589dd393e699f708704b"
+  },
+  "validation_revision": "28c536610b8f088116c408301da62ea89921d70e"
+}

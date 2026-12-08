@@ -396,6 +396,22 @@ class CaptureVerifierTests(unittest.TestCase):
         self.workflow = ".github/workflows/compilation-scalability-native.yml"
         self.directory = self.root / "capture"
         self.manifest, rows, _ = write_native_experiment(self.directory)
+        # These capture/source-integrity tests use an explicit two-cell test
+        # contract. The production workflow's full matrix has independent
+        # inventory controls and four-capture integration coverage.
+        self.fixture_configuration = copy.deepcopy(self.manifest["configuration"])
+        production_matrix_contract = contracts.hosted_matrix_contract
+
+        def fixture_matrix_contract(workflow_hash, committed):
+            contract = production_matrix_contract(workflow_hash, committed)
+            for origin in ("workflow_values", "producer_defaults"):
+                contract[origin] = {key: self.fixture_configuration[key] for key in contract[origin]}
+            contract["external_workloads"] = []
+            return contract
+
+        patch = mock.patch.object(contracts, "hosted_matrix_contract", side_effect=fixture_matrix_contract)
+        patch.start()
+        self.addCleanup(patch.stop)
         producer_names = self.manifest["producer_sha256"]
         paths = {f"{verify.PRODUCER_DIRECTORY}/{name}" for name in producer_names}
         paths.update(contracts.SOURCE_CONTRACT)
@@ -490,6 +506,7 @@ class CaptureVerifierTests(unittest.TestCase):
         (self.directory / "wide-1000-input.json").unlink()
         fixture_manifest, _, _ = write_native_experiment(self.directory, workload="large-body-100000")
         self.manifest["configuration"] = fixture_manifest["configuration"]
+        self.fixture_configuration = copy.deepcopy(fixture_manifest["configuration"])
         write_json(self.directory / "manifest.json", self.manifest)
         self.refresh_capture()
         result = self.inspect()
@@ -616,4 +633,5 @@ if __name__ == "__main__":
     # Keep the existing lightweight CTest entry while exercising all evidence
     # consumers. No native scale matrix or compiler process is launched here.
     unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
-                                     "test_verification", "test_calibration_evidence", *sys.argv[1:]])
+                                     "test_verification", "test_ledger_evidence", "test_calibration_evidence",
+                                     *sys.argv[1:]])

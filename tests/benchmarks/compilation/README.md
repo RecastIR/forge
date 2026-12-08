@@ -22,7 +22,9 @@ matrix runs in ordinary PR validation.
 - `contracts.py`, `validate_observations.py`, `inventory.py`: select reviewed
   historical producer semantics, reconstruct raw compiler observations and
   reconcile the configured experiment inventory independently of producer
-  qualification. See [BUILD.0a contracts and limits](../../../docs/research/compilation-scalability/evidence-validation.md).
+  qualification. Historical hosted verification additionally binds the full
+  requested matrix and reconciles observed outcomes with the execution ledger.
+  See [BUILD.0a / BUILD.0b contracts and limits](../../../docs/research/compilation-scalability/evidence-validation.md).
 - `calibrate.py`: native 2×2 profile-on/off and sampler-on/off overhead experiment.
 - `validate_calibration.py`: independently checks the retained calibration
   inventory, process/profile/diagnostic observations and derived ratios.
@@ -48,8 +50,11 @@ replaced by empty measurements. The compiler/test sandbox policy is unchanged.
 
 `test_historical_evidence.py` separately requires a full-history checkout. It
 verifies all four retained capture categories and expects the two historical
-observer failures to remain failures. The existing Linux quality job runs it
-as a mandatory, lightweight step; no scale experiment is launched. Full unittest
+observer failures to remain failures. It also rejects a consistently reduced,
+rehashed capture that contradicts the historical hosted request. The existing
+Linux quality job explicitly fetches the four pinned measurement revisions
+(which are outside the squash-merged `main` ancestry) and runs this mandatory,
+lightweight step; no scale experiment is launched. Full unittest
 discovery above includes this historical test and the live observer tests.
 
 An accepted timeout or memory-budget group kill is followed by a bounded drain
@@ -155,7 +160,11 @@ python3 -B tests/benchmarks/compilation/summarize.py \
 
 This follows the shared [historical evidence conventions](../../../docs/research/evidence-revisions.md).
 The capture record binds the hosted run/head, artifact identity, producer
-digests and retained files. Original per-run receipts and logs remain beside
+digests and retained files. The historical workflow and producer contracts own
+the requested matrix; the execution ledger independently owns the recorded
+outcomes and canonical model selection. A standalone local experiment can use
+a different matrix without claiming this hosted contract.
+Original per-run receipts and logs remain beside
 the aggregate results. Input and output binaries can be omitted from the
 retained text evidence; their absence is reported and their bytes are not
 claimed to have been verified by an offline check.
