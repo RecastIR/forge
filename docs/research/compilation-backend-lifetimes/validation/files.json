@@ -1,0 +1,82 @@
+[
+  {
+    "file": "release-tests.log",
+    "bytes": 745,
+    "sha256": "5bfc196230eba5d00b9185ae6192359815eff7c1c73c78b0c92bc41f109776c8"
+  },
+  {
+    "file": "debug-tests.log",
+    "bytes": 743,
+    "sha256": "0aaf8f9cc6487790aeb004a54feba9445cafcca7d57781bf075d2d1d44147bb2"
+  },
+  {
+    "file": "address-undefined-tests.log",
+    "bytes": 746,
+    "sha256": "fecdcaf919c22116cffc901478ed2d4e1d7f57b891b5b79a9530f87b10dc913f"
+  },
+  {
+    "file": "default-sanitizer-environment-failure.log",
+    "bytes": 46323,
+    "sha256": "ca6a4c9e1aeba500971d218d602c50a76ad7a47dd9de4f495ce89ac846f9bc44"
+  },
+  {
+    "file": "format-check.log",
+    "bytes": 205,
+    "sha256": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12"
+  },
+  {
+    "file": "full-lint-environment-failure.log",
+    "bytes": 1304,
+    "sha256": "4875eb966b54cc8e1ebcd609685bba5d7cb185c38b6067bb9fe4ec3180b5f57f"
+  },
+  {
+    "file": "targeted-lint.log",
+    "bytes": 51943,
+    "sha256": "9362d7bb9468b47c0da2f08ddb11add94a840c2f8138bffc3b02e0666537b3df"
+  },
+  {
+    "file": "targeted-lint-analysis.json",
+    "bytes": 2419,
+    "sha256": "508e7d12ee56105724ac0cbf1bab56a81be8292db279ad3a65bf287bb104a9d3"
+  },
+  {
+    "file": "debug-initial-rtti-failure.log",
+    "bytes": 3743,
+    "sha256": "b25987a69f0c1eeaf4285484ed5d42d25d96da4fb08a52d761710806f36443f0"
+  },
+  {
+    "file": "sanitize-initial-rtti-failure.log",
+    "bytes": 3743,
+    "sha256": "99e62393195e03f4158878bb05af2792fc70db74657f816e8de80d7c6d691a4f"
+  },
+  {
+    "file": "debug-configure.log",
+    "bytes": 719,
+    "sha256": "719813848191f065c77d8d603e6a4d9a3f5dc058b1dd7e2d895d8c4497bbc327"
+  },
+  {
+    "file": "sanitize-configure.log",
+    "bytes": 824,
+    "sha256": "5e4b7e63935acab47d1e541c42bee94a8ffbefdfbd315f78e8b1f23ee578fdf9"
+  },
+  {
+    "file": "release-build.log",
+    "bytes": 1803,
+    "sha256": "9505bc67aea17a9cc465be198aba945061faa8a1042a22ffcd1660d942a925cd"
+  },
+  {
+    "file": "debug-build.log",
+    "bytes": 793,
+    "sha256": "af0ef1786f978dbdfcc7884b1745e4289d1c3db036551d6165d9001bf67bf54a"
+  },
+  {
+    "file": "sanitize-build.log",
+    "bytes": 742,
+    "sha256": "5fb3bcf3610abcdba62c6df250a9156bc16a4f20418c529dcf1b6d8d7695a6a4"
+  },
+  {
+    "file": "replay-controls.log",
+    "bytes": 111,
+    "sha256": "3af354abd6afd2f4f662a367159a8b8107385935ded6c8a2b929734becedb43c"
+  }
+]

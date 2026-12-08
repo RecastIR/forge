@@ -1,0 +1,154 @@
+name: Bounded native compilation lifetime qualification
+
+on:
+  push:
+    branches: [research/build-1a1-native-qualification]
+    paths:
+      - .github/workflows/compilation-lifetimes-native.yml
+      - docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py
+      - docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: compilation-lifetimes-native-${{ github.ref }}
+  cancel-in-progress: false
+
+# BUILD.1a.1 explicitly requests the bounded native comparison. This one
+# research allocation supplements the unchanged Dev/Sanitize/presets CI roles.
+jobs:
+  qualify:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      EVIDENCE: build/tmp/compilation-lifetimes-native
+      BASELINE_SOURCE: build/tmp/native-lifetimes-baseline
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record the exact qualification request
+        run: |
+          mkdir -p "$EVIDENCE"
+          python3 -B - <<'PY'
+          from datetime import datetime, timezone
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          record = {
+              "schema": "forge.backend-lifetimes-native-workflow.v1",
+              "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "baseline_revision": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+              "started_utc": datetime.now(timezone.utc).isoformat(),
+              "github": {key: os.environ[key] for key in
+                         ("GITHUB_SHA", "GITHUB_REF", "GITHUB_EVENT_NAME", "GITHUB_RUN_ID",
+                          "GITHUB_RUN_ATTEMPT", "GITHUB_WORKFLOW", "GITHUB_JOB")},
+              "paired_native_cells": 40,
+              "ordinary_native_driver_cells": 2,
+              "ordinary_cli_calibration_cells": 12,
+              "scope": "Bounded native Release ownership/resource comparison and current ordinary consumer smoke; no full scalability matrix.",
+          }
+          Path(os.environ["EVIDENCE"], "workflow.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          PY
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: release
+          compiler-cache: 'true'
+      - name: Configure separate committed baseline and candidate builds
+        id: configure
+        run: |
+          git worktree add --detach "$BASELINE_SOURCE" 7cfd438fa77baa7feff14261b03a206b8738ffe5
+          make configure PRESET=release BUILD_TESTING=ON \
+            CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_EXPORT_COMPILE_COMMANDS=ON" \
+            2>&1 | tee "$EVIDENCE/configure-candidate.log"
+          make -C "$BASELINE_SOURCE" provision PRESET=release CACHE_ONLY=1 \
+            2>&1 | tee "$EVIDENCE/provision-baseline.log"
+          make -C "$BASELINE_SOURCE" configure PRESET=release BUILD_TESTING=ON \
+            CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_EXPORT_COMPILE_COMMANDS=ON" \
+            2>&1 | tee "$EVIDENCE/configure-baseline.log"
+      - name: Verify lightweight native capture controls
+        run: python -B docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py
+      - name: Measure the bounded native baseline and candidate
+        id: paired
+        run: |
+          python -B docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py \
+            --baseline-source "$GITHUB_WORKSPACE/$BASELINE_SOURCE" \
+            --candidate-source "$GITHUB_WORKSPACE" \
+            --baseline-build "$GITHUB_WORKSPACE/$BASELINE_SOURCE/build/release" \
+            --candidate-build "$GITHUB_WORKSPACE/build/release" \
+            --llvm-bin "$($LLVM_CONFIG --bindir)" --out "$EVIDENCE/paired" \
+            2>&1 | tee "$EVIDENCE/paired.log"
+      - name: Exercise the ordinary current native evidence path
+        id: ordinary
+        if: ${{ !cancelled() && steps.configure.outcome == 'success' }}
+        run: |
+          if [[ ! -x build/release/forge || ! -x build/release/tests/compilation_scalability_driver ]]; then
+            echo '::error::Native capture did not complete the candidate CLI/driver build; see paired preflight/build receipts.'
+            exit 1
+          fi
+          python -B tests/benchmarks/compilation/run.py \
+            --driver build/release/tests/compilation_scalability_driver \
+            --llvm-bin "$($LLVM_CONFIG --bindir)" --startup build/release/libforge_startup.a \
+            --runtime build/release/libforge_runtime.a --out "$EVIDENCE/ordinary" \
+            --families large-body --sizes 1000 --repetitions 1 --mode native \
+            --timeout 30 --total-seconds 180 --memory-limit-mib 4096 \
+            2>&1 | tee "$EVIDENCE/ordinary.log"
+      - name: Calibrate actual CLI profiling and external sampling
+        id: calibration
+        if: ${{ !cancelled() && steps.ordinary.outcome == 'success' }}
+        run: |
+          python -B tests/benchmarks/compilation/calibrate.py \
+            --forge build/release/forge \
+            --input "$EVIDENCE/ordinary/inputs/large-body-1000/input.exe" \
+            --out "$EVIDENCE/ordinary/calibration-1000" --repetitions 3 \
+            2>&1 | tee "$EVIDENCE/calibration.log"
+      - name: Validate the ordinary raw observations and calibration
+        if: ${{ !cancelled() && steps.ordinary.outcome != 'skipped' }}
+        run: |
+          python -B tests/benchmarks/compilation/summarize.py \
+            --experiment "$EVIDENCE/ordinary" --output "$EVIDENCE/ordinary/summary.json" \
+            2>&1 | tee "$EVIDENCE/ordinary-summary.log"
+      - name: Retain configuration and artifact identities on every outcome
+        if: always()
+        run: |
+          python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          root = Path(os.environ["EVIDENCE"])
+          root.mkdir(parents=True, exist_ok=True)
+          for role, build in (("candidate", Path("build/release")),
+                              ("baseline", Path(os.environ["BASELINE_SOURCE"]) / "build/release")):
+              for name in ("CMakeCache.txt", "compile_commands.json"):
+                  path = build / name
+                  if path.is_file():
+                      shutil.copyfile(path, root / (role + "-" + name))
+          for name in ("forge-host.json", "forge-toolchain.txt"):
+              path = Path(os.environ["RUNNER_TEMP"]) / name
+              if path.is_file():
+                  shutil.copyfile(path, root / name)
+          hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in sorted(root.rglob("*")) if path.is_file() and path != root / "sha256.json"}
+          (root / "sha256.json").write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Preserve completed observations and failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilation-lifetimes-native-${{ github.sha }}-a${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 30

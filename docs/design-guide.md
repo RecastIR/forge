@@ -37,6 +37,14 @@ The compiler owns PE input and metadata, function and program recovery, and anal
 
 The differential harness runs LLVM’s `opt` on the generated module to test the O2 variant. Future production transformations belong in the compiler. [Differential build rules](../tests/CMakeLists.txt)
 
+For compilation-time guest byte edits, follow the
+[binary transformation contract](binary-transformation.md). PATCH owns exact
+applicability, immutable plans and provenance. PE input owns a separately owned
+derived snapshot and retains original publication protection; analysis, recovery,
+CPU admission, MEM sealing and native publication keep their current authority.
+PATCH.1 supplies research specifications only. Its input-buffer handoff and
+qualified executable-content enforcement are explicit PATCH.2 prerequisites.
+
 For a runtime change, start with the resource owner, its borrowers and the guest-visible result. Compiler proofs and guest call lowering belong in the compiler. Runtime state and service behavior belong behind the versioned C ABI. The runtime architecture defines these contracts for both function entries and managed process artifacts. [Component boundaries](runtime-architecture.md#runtime-component-boundaries) · [Resource ownership](runtime-architecture.md#resource-ownership-and-borrowing)
 
 ### Adding a runtime service
@@ -71,7 +79,7 @@ The CLI calls `forge_core`. Inspection follows imports across files and returns 
 | [Dependency inspection](../compiler/src/pe/dependencies.h) | `inspect` uses `inspectPE` to obtain detached module metadata. It resolves imports in the importing directory and configured search paths, then returns modules, locations, and dependency edges in a `Report`. DLL search policy belongs here. |
 | [Function analysis](../compiler/src/analysis/analysis.h) | `AnalyzedImage` owns its `ParsedImage`. It derives function ranges, overlaps, findings, and eligibility from the parsed records. Optional debug enrichment uses the same image. |
 | [Lifting](../compiler/src/lift/lift.h) | `generateIR` validates the request against the borrowed analysis. The [recovered group](../compiler/src/lift/recovery.h) owns the reachable CFGs and validated calls. [Group analysis](../compiler/src/lift/group_analysis.h) prepares the proofs and memory plan for the selected entry contract and guest base. LLVM emission uses these inputs to build and verify the caller-owned module. |
-| [Publication](../compiler/src/output/publication.h) | `publishIR` borrows the completed module and parsed image. It checks the requested destination and owns the file operations that replace it. The [native output stage](../compiler/src/output/executable.h) also emits ARM64 objects and links verified macOS executables with the configured toolchain. |
+| [Publication](../compiler/src/output/publication.h) | `PublicationIdentity` owns the captured input path and physical identity without retaining its parsed image. `publishIR` borrows the completed module and either that detached record or a caller-owned image. It owns destination checking and replacement. The [native output stage](../compiler/src/output/executable.h) owns a `NativeCompilation` handoff with verified serialized IR, private staging and copied configuration; external tools require no live frontend or LLVM objects. |
 | [CLI](../cli/src/main.cpp) | The entry point registers commands and handles help and usage errors. Each command selects policies, sequences core calls, and returns an exit status. Renderers consume reports, findings, and classified errors. |
 
 ## Adding a CLI command
@@ -173,4 +181,15 @@ would not establish the entire form's qualification.
 
 `generateIR` returns a verified module that the caller owns. The image can be destroyed after generation. The caller's `LLVMContext` must outlive the module. Opening the destination inside the translator would let an unsupported instruction truncate an existing file and would impose filesystem effects on in-memory callers. [Generation and lifetime tests](../tests/unit/lift.cpp)
 
-Publication has a separate resource lifetime. The CLI preflights the path with `checkedOutputDestination`. At publication, `publishIR` checks it again against the borrowed image's captured file identity and original directory entry. Publication owns a sibling temporary through writing and closing, then renames it into place. A write, close, or replacement failure carries a publication I/O code and triggers cleanup while preserving the previous destination. CLI tests exercise these guarantees by forcing a write failure and a failed replacement, checking both the old contents and the absence of a leftover temporary. [Publication implementation](../compiler/src/output/publication.cpp) and [CLI failure tests](../tests/integration/test_functions.py)
+Publication has a separate resource lifetime. The CLI captures `PublicationIdentity` and preflights the path with `checkedOutputDestination`. At publication, `publishIR` checks it again against the captured physical identity and original directory entry. Publication owns a sibling temporary through writing and closing, then renames it into place. A write, close, or replacement failure carries a publication I/O code and triggers cleanup while preserving the previous destination. CLI tests exercise these guarantees by forcing a write failure and a failed replacement, checking both the old contents and the absence of a leftover temporary. [Publication implementation](../compiler/src/output/publication.cpp) and [CLI failure tests](../tests/integration/test_functions.py)
+
+For native output, `NativeCompilation` verifies and serializes the complete module
+before returning a backend-ready owner. It retains copied paths, toolchain options,
+publication identity and private staging, with no frontend or LLVM references.
+The CLI releases its analyzed image after emission, then its module and context
+after serialization, before calling `publish`. Existing borrowed module/image APIs
+use that same implementation and leave their caller's objects valid. A handoff
+permits one publication attempt; its destructor removes staging on abandonment,
+success or failure. This is an in-process lifetime boundary, not a persistent
+compilation artifact or a new lowering path.
+[Lifetime qualification](research/compilation-backend-lifetimes.md)

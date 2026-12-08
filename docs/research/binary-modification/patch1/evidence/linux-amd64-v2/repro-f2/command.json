@@ -1,0 +1,32 @@
+{
+  "schema": "PATCH.1a/reproduction-command-v1",
+  "source_revision": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+  "argv": [
+    "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+    "test",
+    "-count=1",
+    "-json",
+    "-run",
+    "^TestHistoricalF2OversizedRejectionHashesInput$",
+    "."
+  ],
+  "cwd": "/workspace/scratch/c887b3668e9c/patch1a-work/reproduction-f2/source",
+  "environment": {
+    "GO111MODULE": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "CGO_ENABLED": "0",
+    "GOCACHE": "/tmp/patch1a-go-cache",
+    "GOTMPDIR": "/tmp/patch1a-go-tmp"
+  },
+  "exit_code": 0,
+  "stdout": "go-test.jsonl",
+  "stderr": "go-test.stderr",
+  "go_version": "go version go1.27.4 linux/amd64",
+  "authored_test": {
+    "path": "source/historical_f2_test.go",
+    "sha256": "6a7d65e5c46b44032496068f1c319ce32bb988e3460a3ae09a49592ab08e2d12",
+    "length": 2091
+  }
+}

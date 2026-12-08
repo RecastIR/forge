@@ -1,0 +1,598 @@
+{
+  "starting_pr_head": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+  "source_checkpoint": "2c26ea82eb2929c60eefbdb147f193541098ab9c",
+  "source_tree": "00f244bcb0b20ff82a1e5285e1d3c78339472059",
+  "integration_base": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "scope": "Local prepared-source tests use the same bytes subsequently committed at the source checkpoint. The clean ordinary native replay separately records committed validator identity. No new native execution was performed locally.",
+  "local_commands": [
+    {
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "result": "passed",
+      "environment": "Pinned LLVM23.1.5 tools and CMake4.5.1 placed on PATH"
+    },
+    {
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "returncode": 2,
+      "result": "blocked before analysis: dependencies missing in build/lint; prior native139-unit analysis is recorded separately, not relabeled"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/tmp/lifetimes-release",
+        "--target",
+        "backend_lifetime",
+        "input_lifetime",
+        "--parallel",
+        "2"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/lifetimes-release",
+        "--output-on-failure",
+        "-R",
+        "^(pe_images|input_lifetime|backend_lifetime|compilation_scalability_harness|compilation_scalability_summary|compilation_lifetime_evidence|compilation_ir_evidence)$",
+        "-j",
+        "2"
+      ],
+      "returncode": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary_seconds": 5.96
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "result": "Existing whitespace in two main-branch documents; preserved without unrelated edits. Broader PR-to-main whitespace also includes unchanged historical raw logs. Narrow check over all nine newly resolved/modified source files passed."
+    }
+  ],
+  "integration_checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 17.35,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/1-test_qualification.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.915,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/2-test_qualification_evidence.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/test_architectural_observations.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.057,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/3-test_architectural_observations.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.111,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/4-test_coverage.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_independent_reference.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.826,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/5-test_independent_reference.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "origin/main"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.533,
+      "log": "build/tmp/build1a1-ci-fix/integration-checks/6-qualification.log"
+    }
+  ],
+  "integration_test_counts": {
+    "qualification": 74,
+    "qualification_evidence": {
+      "run": 64,
+      "passed": 63,
+      "skipped": 1,
+      "skip_reason": "Pinned Unicorn2.1.4 unavailable for real-reference integration control"
+    },
+    "architectural_observations": 5,
+    "coverage": 48,
+    "independent_reference": 124
+  },
+  "evidence_checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/benchmarks/compilation/test_historical_evidence.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.582,
+      "log": "build/tmp/build1a1-ci-fix/evidence-checks/test_historical_evidence.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "docs/research/compilation-backend-lifetimes/test_replay.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.331,
+      "log": "build/tmp/build1a1-ci-fix/evidence-checks/test_replay.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.875,
+      "log": "build/tmp/build1a1-ci-fix/evidence-checks/test_ir_replay.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.305,
+      "log": "build/tmp/build1a1-ci-fix/evidence-checks/test_native_capture.log"
+    }
+  ],
+  "shared_history": {
+    "schema": "forge.build1a1-summary-ci-investigation.v1",
+    "observed_native_failure": {
+      "run": 48145824031,
+      "job": 147761280888,
+      "test": "compilation_scalability_summary",
+      "seconds": 30.02,
+      "exact_stalled_frame_available": false
+    },
+    "local_python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "profile_command": "python3 -B -m cProfile -o <stats> tests/benchmarks/compilation/test_summary.py",
+    "unprofiled_command": "python3 -B tests/benchmarks/compilation/test_summary.py",
+    "results": {
+      "before": {
+        "all_subprocess_runs": 1429,
+        "history_git_queries": 1323,
+        "profiled_seconds": 12.686057888,
+        "tests": 188,
+        "unprofiled_seconds": 6.628
+      },
+      "after": {
+        "all_subprocess_runs": 687,
+        "history_git_queries": 581,
+        "profiled_seconds": 11.492704267999995,
+        "tests": 188,
+        "unprofiled_seconds": 5.756
+      }
+    },
+    "positive_cache_scope": "One History reader, resolved commit IDs and successful immutable blob bytes only",
+    "uncached": [
+      "Named ref resolution",
+      "Missing commits and blobs",
+      "Ancestry and shallow boundary queries"
+    ],
+    "changed_source_sha256": {
+      "docs/research/evidence_revisions.py": "bb355716c27e55f1cc6359b18a6ed5aeaa216b35bb75b668f3b1199524108baf",
+      "docs/research/test_evidence_revisions.py": "3178185275dcc29e3fd626e76bbb6b909400da4e3ef5fc48b967e7138a9544ca"
+    },
+    "limitations": [
+      "Linux local measurements; no claim of native timeout resolution before fresh CI.",
+      "Single before/after timings; subprocess counts establish removed redundant work.",
+      "Main diagnostic instrumentation was merged between local before/after runs; all188 controls remained."
+    ],
+    "historical_controls": {
+      "initial": {
+        "tests": 25,
+        "passed": 12,
+        "skipped": 13,
+        "reason": "RTP.2a historical objects absent"
+      },
+      "fetch": {
+        "returncode": 0,
+        "revisions": [
+          "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+          "01621140a4d6a30aeb546656389457ddf51ca5d1",
+          "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+          "3208f7dc577832e926859eddbbc4d194c8906471",
+          "f7ec58865cad3f25041d1421a034e3ed77d4c001",
+          "201b06c1ec80319f66cbe53f87746c676b4471e2"
+        ],
+        "log": "history-fetch.log"
+      },
+      "after_fetch": {
+        "tests": 25,
+        "passed": 25,
+        "skipped": 0,
+        "seconds": 14.919,
+        "returncode": 0,
+        "log": "history-all-after-fetch.log"
+      }
+    }
+  },
+  "independent_merge_review": {
+    "reviewer": "ci_windows_failure independent agent",
+    "integration_base": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "prior_pr_head": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+    "checked_files_sha256": {
+      "tests/differential/qualification-associations.json": "d769c06a47121accdab93a47a798862d998e3aaf674a2be196acdce8182724b9",
+      "tests/differential/qualification-baseline.json": "9660e818723286c6aff59853ed40aa38a142a2b691574a7fa32dcfb8e267f8ff",
+      "docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-0d6f44f.json": "e22e3b390a8919a8e5b7e85bb6c5a63fd10180a053a1685254f7f529179bab1f",
+      "tests/CMakeLists.txt": "9111b26a07758b5b92a3ce467f8136c14e4ed86f3607a777a1438a65e38a9c75",
+      ".github/workflows/ci.yml": "e25f1048f41e6680259eb854789f7fd5163b43b25a68e7befe2c6b87f9b3c205"
+    },
+    "main_historical_observation_contracts_preserved": 20,
+    "main_baseline_change_records_preserved": 60,
+    "main_baseline_observation_transitions_preserved": 29,
+    "new_successor_contracts": [
+      {
+        "case": "differential/arithmetic/flag_add",
+        "from_id": "ordinary.arithmetic.flag_add.v5",
+        "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+        "to_id": "ordinary.arithmetic.flag_add.v6",
+        "to_sha256": "d351f4fe7b5c4f2bd36464733c0d31f851078a5b4b3f4a94c48caf645d9ab467",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/observe_add_byte",
+        "from_id": "ordinary.arithmetic.observe_add_byte.v2",
+        "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+        "to_id": "ordinary.arithmetic.observe_add_byte.v3",
+        "to_sha256": "c9f7de23df313125a4f15fc6cc639123a876b4f4a4ca68a099975cd87c93130c",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ah",
+        "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
+        "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+        "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
+        "to_sha256": "6a580bc16fc42c353b6df53d1aa3eff4bfa3fc5e575fc142fdf8d69fa54e05dc",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ax",
+        "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
+        "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+        "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
+        "to_sha256": "f13846fe3187ac43a88babae1362db465ea0730d48163636693f17c263d14286",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_eax",
+        "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
+        "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+        "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
+        "to_sha256": "f5bfcb8e7ef0a4000bf50b952ae0555f60f9ed8042ca6282728877482a97e7ed",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/observe_shr_dword",
+        "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
+        "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+        "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
+        "to_sha256": "9c762ebc61a507835df07f749005cb0fb68292d18b13dd001fcc53aff1247e0b",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      },
+      {
+        "case": "differential/arithmetic/shift_dword",
+        "from_id": "ordinary.arithmetic.shift_dword.v5",
+        "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+        "to_id": "ordinary.arithmetic.shift_dword.v6",
+        "to_sha256": "f26173a4954e12a134c4c34fa58c2d8bdacbd25a49b400baeb2a37d466613eb8",
+        "changed_fields": [
+          [
+            "id"
+          ],
+          [
+            "sources",
+            "tests/CMakeLists.txt"
+          ]
+        ]
+      }
+    ],
+    "successor_sources_match_current_files": true,
+    "main_form_count_preserved": 15,
+    "affected_form_count": 12,
+    "form_changes": {
+      "x86-64.add.r8-r8.low-byte.leaf": [
+        [
+          [
+            "associations",
+            1,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.flag_add.v5",
+          "ordinary.arithmetic.flag_add.v6"
+        ],
+        [
+          [
+            "associations",
+            2,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_add_byte.v2",
+          "ordinary.arithmetic.observe_add_byte.v3"
+        ]
+      ],
+      "x86-64.mov.ah-dl.leaf": [
+        [
+          [
+            "associations",
+            1,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_ah.v2",
+          "ordinary.arithmetic.observe_mov_ah.v3"
+        ]
+      ],
+      "x86-64.mov.ax-dx.leaf": [
+        [
+          [
+            "associations",
+            1,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_ax.v2",
+          "ordinary.arithmetic.observe_mov_ax.v3"
+        ]
+      ],
+      "x86-64.mov.eax-edx.leaf": [
+        [
+          [
+            "associations",
+            1,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_eax.v2",
+          "ordinary.arithmetic.observe_mov_eax.v3"
+        ]
+      ],
+      "x86-64.shr.r32-cl.leaf": [
+        [
+          [
+            "associations",
+            1,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.shift_dword.v5",
+          "ordinary.arithmetic.shift_dword.v6"
+        ],
+        [
+          [
+            "associations",
+            2,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_shr_dword.v2",
+          "ordinary.arithmetic.observe_shr_dword.v3"
+        ]
+      ],
+      "x86-64.observation.differential-flag-add": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.flag_add.v5",
+          "ordinary.arithmetic.flag_add.v6"
+        ]
+      ],
+      "x86-64.observation.differential-shift-dword": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.shift_dword.v5",
+          "ordinary.arithmetic.shift_dword.v6"
+        ]
+      ],
+      "x86-64.observation.differential-observe-add-byte": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_add_byte.v2",
+          "ordinary.arithmetic.observe_add_byte.v3"
+        ]
+      ],
+      "x86-64.observation.differential-observe-mov-ah": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_ah.v2",
+          "ordinary.arithmetic.observe_mov_ah.v3"
+        ]
+      ],
+      "x86-64.observation.differential-observe-mov-ax": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_ax.v2",
+          "ordinary.arithmetic.observe_mov_ax.v3"
+        ]
+      ],
+      "x86-64.observation.differential-observe-mov-eax": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_mov_eax.v2",
+          "ordinary.arithmetic.observe_mov_eax.v3"
+        ]
+      ],
+      "x86-64.observation.differential-observe-shr-dword": [
+        [
+          [
+            "associations",
+            0,
+            "observation_contract"
+          ],
+          "ordinary.arithmetic.observe_shr_dword.v2",
+          "ordinary.arithmetic.observe_shr_dword.v3"
+        ]
+      ]
+    },
+    "all_other_form_fields_unchanged": true,
+    "branch_collision_records_preserved": {
+      "source_blob": "9aa124f68090f11707e4fcbfaf19fc98866b4d5f",
+      "ids": [
+        "ordinary.arithmetic.flag_add.v5",
+        "ordinary.arithmetic.shift_dword.v5"
+      ],
+      "exact_source_objects": true,
+      "canonical_hashes": {
+        "ordinary.arithmetic.flag_add.v5": "eeb39228df414e3431584210d2a76a5c1675d785379b6eb9d860ae28856bb384",
+        "ordinary.arithmetic.shift_dword.v5": "f5247a3b03661a0633191c49f1b36d81f543cd6667b8b57082cc1d65d84e4f28"
+      },
+      "original_transitions_unchanged": true,
+      "distinct_from_same_named_main_contracts": true
+    },
+    "main_regression_gate_selections_preserved": [
+      "x86-64.observation.differential-flag-add",
+      "x86-64.observation.differential-observe-add-byte",
+      "x86-64.observation.differential-observe-mov-ah",
+      "x86-64.observation.differential-observe-mov-ax",
+      "x86-64.observation.differential-observe-mov-eax",
+      "x86-64.observation.differential-observe-shr-dword",
+      "x86-64.observation.differential-shift-dword"
+    ],
+    "affected_instruction_forms_not_selected_by_existing_gate": [
+      "x86-64.add.r8-r8.low-byte.leaf",
+      "x86-64.mov.ah-dl.leaf",
+      "x86-64.mov.ax-dx.leaf",
+      "x86-64.mov.eax-edx.leaf",
+      "x86-64.shr.r32-cl.leaf"
+    ],
+    "status": "pass",
+    "scope_note": "Read-only contract-merge audit. All obligations, inputs, configurations, comparison policies and historical identities are preserved. Seven existing bounded observation gates remain. Five affected instruction forms remain unselected by that existing gate. No maintainer approval or fresh semantic/native qualification is inferred."
+  },
+  "archives": {
+    "local_checks": {
+      "path": "ci-repair-2c26ea8-checks.tar.xz",
+      "bytes": 17932,
+      "sha256": "aa492f3c8f8fd0814e64dad078bcbdaa33d934c315e25a7800b48dfb96deaf60",
+      "files": 23
+    },
+    "ci_diagnostics": {
+      "path": "ci-0d6f44f-diagnostics.tar.xz",
+      "bytes": 309716,
+      "sha256": "4cf6be0c2344ea3f9679a51899744c898006bb0a9c97c0185455e3584cb65b3c",
+      "files": 511
+    },
+    "native_ordinary_replay": {
+      "path": "native-ordinary-replay-2c26ea8.tar.xz",
+      "bytes": 21820,
+      "sha256": "2a9d96e17a5de200f3f721c68c6270b3f51dd988dad77c8178b6c1d4a7518231",
+      "files": 15
+    },
+    "native_raw": {
+      "path": "native-ff12dd3-attempt1.zip",
+      "bytes": 2736804,
+      "sha256": "f7a2b8923e5c7bd7f99b336bf87c8f6c2954912aededdf0ca1c0bb80424f4287"
+    }
+  },
+  "production_scope": "No compiler/CLI/runtime source or ownership change in this CI repair; all gates, test budget, fixture expectations and guest-stack bounds retained.",
+  "remaining": "Fresh final-head PR CI needed; overall bounded native runtime qualification remains failed on eight deep-stack executions. No sanitizer or leak pass inferred from cancellation."
+}

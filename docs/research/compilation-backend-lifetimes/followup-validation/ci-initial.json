@@ -1,0 +1,1543 @@
+{
+  "schema": "forge.backend-lifetimes-followup-ci.v1",
+  "recorded_utc": "2026-12-08T18:38:47.221Z",
+  "repository": "RecastIR/forge",
+  "pull_request": 80,
+  "scope": "Read-only snapshots; no workflow launch, rerun, cancellation or artifact contents download.",
+  "pr": {
+    "url": "https://github.com/RecastIR/forge/pull/80",
+    "number": 80,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "body": "## Why\n\nThe native compilation caller retained its analyzed image and LLVM module/context while external optimization, code generation and linking consumed serialized IR. Publication also depended on a complete parsed image solely for source identity. This change makes those lifetimes explicit so an owning caller can destroy completed frontend and LLVM state before starting external backend work.\n\n## Changes\n\n- Add value-owned `PublicationIdentity` with the original diagnostic path, captured absolute source path and descriptor-derived physical file identity. Detached and borrowed overloads use the existing publisher and source-protection checks.\n- Add `NativeCompilation`, an exclusive owner of verified serialized IR, tool/configuration values and private staging. Construction finishes verification and checked serialization without launching tools; publication permits one attempt and preserves cleanup and diagnostic provenance.\n- Change the CLI and scalability driver to release the analyzed image after generation, then the module and context after serialization, before backend execution. Complete-module generation and borrowed object/executable APIs retain caller ownership and use the same semantic lowering.\n- Add actual allocation/destruction observations, module-before-context checks, source-alias and failure controls, borrowed/detached O0/O2 comparisons, and native execution/timeline tests.\n- Keep the existing final `forge.compilation-profile.v1` record and emit optional release observations in a separate preceding record. Update authoritative ownership/architecture documentation.\n\nRecovery, CFG, decoder and interprocedural owners already died when generation returned; this PR does not attribute those existing release points to BUILD.1a. There is no partitioning, semantic-summary extraction, ABI/admission change or analysis-algorithm change.\n\n## Validation\n\nThe tested production source is `22702b812bb3fee7601e657c45c53b39d4786cc5`, based on main `7cfd438fa77baa7feff14261b03a206b8738ffe5`. The published implementation commit is `115051746dd08de4f651d7d1724171ae62a23fac`, with exactly the same complete Git tree (`7bbc62270a88f4a4e79303768480ca7084d52e9d`) as the measured checkpoint. The GitHub connection assigns commit metadata, so the original measured commit is retained in a verified Git bundle with restoration instructions; raw measurement identities are unchanged. The follow-up commit only adds qualification evidence/documentation.\n\n| Check | Result |\n| --- | --- |\n| Focused Release suites | 6/6 passed |\n| Focused Debug suites | 6/6 passed |\n| Local ASan/UBSan suites | 6/6 passed with `ASAN_OPTIONS=detect_leaks=0`; compiler, CLI executor and test C++ instrumented |\n| Default sanitizer / LeakSanitizer | Environment failure retained; leak qualification remains blocked |\n| Whole-tree `make format-check` | Passed with pinned clang-format 23.1.5 |\n| Full `make lint` | Blocked before analysis: standalone database lacks full CLI/macOS translation units |\n| Configured targeted clang-tidy | Passed for all nine changed translation units; advisories reviewed |\n| Resource replay negative controls | 12/12 passed |\n| Native macOS execution and independent differential qualification | Not run here; existing gates and new native tests remain enabled |\n\nDebug/sanitizer builds locally matched the installed no-RTTI LLVM package with `-fno-rtti`; no production toolchain or sanitizer default was changed. The default LeakSanitizer failure and full-lint failure are preserved alongside successful supplemental results.\n\n### Bounded before/after evidence\n\nFive shared immutable workloads × O0/O2 × three paired repetitions produced **60 successful Linux-hosted ARM64 Mach-O object compilations**. Replay validated source/build/tool/input identities, actual outcomes, release ordering and process cleanup. All 30 pairs have identical object bytes and complete compiler count vectors. All 30 candidate runs record analyzed-image release before serialization and module/context release after serialization but before the first external backend stage.\n\nA separate IR-only comparison used the same inputs and rebuilt drivers: **10/10 invocations passed; all five pairs produced byte-identical IR and count vectors**, without normalization.\n\nThese bounded measurements do **not demonstrate a material residency reduction or speedup**. Paired median parent RSS differences at backend launch range approximately −0.20 to +0.28 MiB, with mixed timing changes. The report retains full observations, stage durations, process-group RSS, temporary-disk peaks, artifact sizes, observer costs and limitations. This establishes lifetime separation and bounded output preservation; it does not establish native guest equivalence or bounded-memory compilation.\n\n## Memory and Resource Safety\n\nThe handoff owns paths, physical identity, configuration and staging; it retains no parsed-image, analysis, LLVM or diagnostic borrow. Module destruction precedes context destruction on success and unwinding. Acquisition rollback and handoff destruction own staging cleanup; detached provenance remains available for later failures. Tests observe actual owner allocation releases, IR deletion while the context is still live, abandoned/failed handoffs, terminated tools, prior-output preservation and caller-owned module validity.\n\nExisting path-resolution/check-rename limitations are documented rather than strengthened by claim. Prebuilt LLVM/tools and translated guest runtime were not sanitizer-instrumented or executed by these portable runs.\n\n## Evidence and remaining qualification\n\n- [Ownership audit, design and measured results](https://github.com/RecastIR/forge/blob/8efa3307867146addccae84a14b8872cbf441609/docs/research/compilation-backend-lifetimes.md)\n- [Exact validation commands, retained logs and limitations](https://github.com/RecastIR/forge/blob/8efa3307867146addccae84a14b8872cbf441609/docs/research/compilation-backend-lifetimes/validation.md)\n- [Textual IR comparison and raw evidence](https://github.com/RecastIR/forge/blob/8efa3307867146addccae84a14b8872cbf441609/docs/research/compilation-backend-lifetimes/ir-equivalence.md)\n\nThis is a **draft** because native macOS ARM64 O0/O2 execution, independent guest-reference comparisons, full-platform lint and applicable leak/native sanitizer qualification remain open. No required reference expectations or CI gates were weakened. BUILD.1b semantic-summary work and BUILD.A1 convergence work remain separate. Leave this PR unmerged.",
+    "title": "BUILD.1a: detach publication identity and release compiler owners before backend",
+    "base": "main",
+    "base_sha": "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+    "head": "build/publication-backend-lifetimes",
+    "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+    "head_repo_id": 1454654117,
+    "head_repo_full_name": "RecastIR/forge",
+    "merge_commit_sha": "98d2e293d921fd629a8d24b55f311a4c99c98f56",
+    "user": {
+      "login": "ziflex",
+      "name": "ziflex",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/1607148?v=4",
+      "id": 1607148
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-08T18:24:37Z",
+    "updated_at": "2026-12-08T18:33:16Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 3,
+    "changed_files": 47,
+    "additions": 8434,
+    "deletions": 133,
+    "display_url": "https://github.com/RecastIR/forge/pull/80",
+    "display_title": "BUILD.1a: detach publication identity and release compiler owners before backend"
+  },
+  "current_revision": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+  "reviewed_revision": "8efa3307867146addccae84a14b8872cbf441609",
+  "snapshots": {
+    "current-pr": {
+      "workflow_runs": [
+        {
+          "id": 48131596715,
+          "name": "Forge CI",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 435,
+          "jobs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48131596715/jobs",
+          "logs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48131596715/logs",
+          "workflow_id": 416279159
+        }
+      ]
+    },
+    "reviewed-pr": {
+      "workflow_runs": [
+        {
+          "id": 48129857961,
+          "name": "Forge CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_number": 432,
+          "jobs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48129857961/jobs",
+          "logs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48129857961/logs",
+          "workflow_id": 416279159
+        }
+      ]
+    },
+    "current-push": {
+      "workflow_runs": []
+    },
+    "current-status": {
+      "statuses": []
+    },
+    "pr-comments": {
+      "comments": [],
+      "url": "https://github.com/RecastIR/forge/issues/80",
+      "title": "RecastIR/forge Issue #80 comments",
+      "display_url": "https://github.com/RecastIR/forge/issues/80",
+      "display_title": "RecastIR/forge Issue #80 comments"
+    },
+    "current-jobs": {
+      "jobs": [
+        {
+          "id": 147709212176,
+          "name": "matherr-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build the explicit-entry AMD64 legacy math oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Observe the loaded legacy MSVCRT",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147709212563,
+          "name": "dynamic-tls-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build and inspect the AMD64 SDK dynamic TLS oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum dynamic-tls/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147709212568,
+          "name": "windows-fixtures",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify host and runner contracts",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Prepare the pinned MinGW and Wine images",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Build reproducible PEs, capture references, and verify Wine boundaries",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Build the fatal CRT observer with the pinned MinGW toolchain",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Transfer matching validated inputs",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve incomplete producer diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 147709212729,
+          "name": "critical-section-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build and inspect the AMD64 SDK critical-section oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum critical-section/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147709212781,
+          "name": "runners",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 -B cmake/ci_host.py select",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 147709212947,
+          "name": "quality-linux",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Validate instruction qualification associations",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Verify retained BUILD compilation evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Run ./.github/actions/llvm",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Check whole-tree formatting",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Determine whether Linux owns static analysis",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 7
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Provision Linux lint dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Analyze Linux-owned sources",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        },
+        {
+          "id": 147709453351,
+          "name": "macos-presets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147709520087,
+          "name": "dynamic-tls-wine",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147709642970,
+          "name": "macos-sanitize",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147709643218,
+          "name": "macos-dev",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147709679842,
+          "name": "critical-section-wine",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48131596715,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        }
+      ]
+    },
+    "reviewed-jobs": {
+      "jobs": [
+        {
+          "id": 147702800888,
+          "name": "dynamic-tls-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build and inspect the AMD64 SDK dynamic TLS oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum dynamic-tls/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147702801360,
+          "name": "critical-section-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build and inspect the AMD64 SDK critical-section oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum critical-section/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147702801443,
+          "name": "runners",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 -B cmake/ci_host.py select",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 147702801529,
+          "name": "matherr-windows",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Build the explicit-entry AMD64 legacy math oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run echo \"sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Observe the loaded legacy MSVCRT",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147702801582,
+          "name": "quality-linux",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Validate instruction qualification associations",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Verify retained BUILD compilation evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Run ./.github/actions/llvm",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Check whole-tree formatting",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Determine whether Linux owns static analysis",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 7
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Provision Linux lint dependencies",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Analyze Linux-owned sources",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        },
+        {
+          "id": 147702801623,
+          "name": "windows-fixtures",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify host and runner contracts",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3
+            },
+            {
+              "name": "Prepare the pinned MinGW and Wine images",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Build reproducible PEs, capture references, and verify Wine boundaries",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Build the fatal CRT observer with the pinned MinGW toolchain",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Transfer matching validated inputs",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Preserve incomplete producer diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 147703007848,
+          "name": "macos-presets",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/presets-quality",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "number": 3
+            },
+            {
+              "name": "Post Run ./.github/actions/presets-quality",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 147703117054,
+          "name": "dynamic-tls-wine",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147703165218,
+          "name": "critical-section-wine",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 147703225482,
+          "name": "macos-sanitize",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147703225542,
+          "name": "macos-dev",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147708929520,
+          "name": "windows-executable-reference",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147708930605,
+          "name": "legacy-windows-capture",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147708930870,
+          "name": "wine-query-capture",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147708931360,
+          "name": "windows-integer-reference",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 147708981036,
+          "name": "regression-gate",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 48129857961,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Download dev native evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 3
+            },
+            {
+              "name": "Download sanitize native evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Download macOS analysis inventory",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Download Linux analysis inventory",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Download Debug evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Download Release evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Download negative evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Reconcile required executions with observed behavior",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 11
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Link diagnostic artifacts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            }
+          ]
+        }
+      ]
+    },
+    "current-artifacts": {
+      "artifacts": [
+        {
+          "id": 16201235190,
+          "name": "dynamic-tls-wine-a1",
+          "size_in_bytes": 12033,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201235190",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201235190/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:35:09Z",
+          "expires_at": "2027-03-08T18:33:20Z",
+          "updated_at": "2026-12-08T18:35:09Z",
+          "digest": "sha256:948c2655b75e61261538a72cea1b31049255de02ac6f2892add61157fb5c3615",
+          "workflow_run": {
+            "id": 48131596715,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f"
+          }
+        },
+        {
+          "id": 16200196316,
+          "name": "critical-section-windows-a1",
+          "size_in_bytes": 7020,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200196316",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200196316/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:34:23Z",
+          "expires_at": "2027-03-08T18:33:20Z",
+          "updated_at": "2026-12-08T18:34:23Z",
+          "digest": "sha256:b774b192b0d57e2798dfe1ad8b5cffb0a8489048e913e5499c388e067861c8a9",
+          "workflow_run": {
+            "id": 48131596715,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f"
+          }
+        },
+        {
+          "id": 16199858324,
+          "name": "critical-section-wine-a1",
+          "size_in_bytes": 943,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199858324",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199858324/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:35:14Z",
+          "expires_at": "2027-03-08T18:33:20Z",
+          "updated_at": "2026-12-08T18:35:14Z",
+          "digest": "sha256:32a07feb25a9bfbf011a7c3468c195f8090e53ab13abdbac1e399b09462a7ceb",
+          "workflow_run": {
+            "id": 48131596715,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f"
+          }
+        },
+        {
+          "id": 16199294441,
+          "name": "dynamic-tls-windows-a1",
+          "size_in_bytes": 19712,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199294441",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199294441/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:34:08Z",
+          "expires_at": "2027-03-08T18:33:20Z",
+          "updated_at": "2026-12-08T18:34:08Z",
+          "digest": "sha256:63ebeb7e5a3a0721bf41723ed337e1b9bd4e52423540c37c655bf76c8f8c1718",
+          "workflow_run": {
+            "id": 48131596715,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f"
+          }
+        },
+        {
+          "id": 16198514045,
+          "name": "matherr-reference-a1",
+          "size_in_bytes": 7855,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198514045",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198514045/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:34:13Z",
+          "expires_at": "2027-03-08T18:33:20Z",
+          "updated_at": "2026-12-08T18:34:13Z",
+          "digest": "sha256:fb6a477727a575018b3d40287fe9466f407e41f328327bfa9a6a855e124d09ef",
+          "workflow_run": {
+            "id": 48131596715,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f"
+          }
+        }
+      ]
+    },
+    "reviewed-artifacts": {
+      "artifacts": [
+        {
+          "id": 16199726686,
+          "name": "critical-section-windows-a1",
+          "size_in_bytes": 7021,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199726686",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199726686/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:25:10Z",
+          "expires_at": "2027-03-08T18:24:43Z",
+          "updated_at": "2026-12-08T18:25:10Z",
+          "digest": "sha256:7ea6a23aefa32e0279892b91c63b0fc8634f5cf63faa927fec01d3b4e933fe11",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        },
+        {
+          "id": 16199357109,
+          "name": "regression-coverage",
+          "size_in_bytes": 42875,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199357109",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199357109/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:33:41Z",
+          "expires_at": "2026-12-15T18:33:40Z",
+          "updated_at": "2026-12-08T18:33:41Z",
+          "digest": "sha256:64ee3ad8e13d64979bf44769fc2210e7f40e733829ce1d7ef2e38692275ad8c1",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        },
+        {
+          "id": 16198911618,
+          "name": "matherr-reference-a1",
+          "size_in_bytes": 7855,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198911618",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198911618/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:25:06Z",
+          "expires_at": "2027-03-08T18:24:43Z",
+          "updated_at": "2026-12-08T18:25:06Z",
+          "digest": "sha256:734856da24568ba087ca6316097c8d85483adcf8215d2f3aafb2117959978e75",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        },
+        {
+          "id": 16198774157,
+          "name": "critical-section-wine-a1",
+          "size_in_bytes": 942,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198774157",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198774157/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:26:00Z",
+          "expires_at": "2027-03-08T18:24:43Z",
+          "updated_at": "2026-12-08T18:26:00Z",
+          "digest": "sha256:bdecc327e03fc169a8dfe666d3357d049eb15f7bd29a3a7af4b39ad43ea7921f",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        },
+        {
+          "id": 16198467787,
+          "name": "dynamic-tls-windows-a1",
+          "size_in_bytes": 19708,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198467787",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198467787/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:25:06Z",
+          "expires_at": "2027-03-08T18:24:43Z",
+          "updated_at": "2026-12-08T18:25:06Z",
+          "digest": "sha256:039342a2208b235a3a97f40ee147f9879c3afec174d42e802282438877606e32",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        },
+        {
+          "id": 16198213625,
+          "name": "dynamic-tls-wine-a1",
+          "size_in_bytes": 12048,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198213625",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198213625/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:25:58Z",
+          "expires_at": "2027-03-08T18:24:43Z",
+          "updated_at": "2026-12-08T18:25:58Z",
+          "digest": "sha256:aa4b13432db0c7a275ac1c1f0ccdaf5af3ab831123684adc824d363aafa70511",
+          "workflow_run": {
+            "id": 48129857961,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "build/publication-backend-lifetimes",
+            "head_sha": "8efa3307867146addccae84a14b8872cbf441609"
+          }
+        }
+      ]
+    }
+  }
+}
+

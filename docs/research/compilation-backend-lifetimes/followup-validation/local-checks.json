@@ -1,0 +1,222 @@
+{
+  "archive": {
+    "bytes": 14392,
+    "files": {
+      "input-path-reproduction/fix-validation.json": "63e8ad74a43e924bb35fd7f3e66b384489b720eef203d4ac7d9692237cf4ccc0",
+      "input-path-reproduction/receipt.json": "2bdc072dd5ca3615d2280a6b0a3fb6e7e58df315a42abe37c26b48f3415a714a",
+      "input-targeted-lint/analysis.json": "ec8b11f43d123995570dc33adf4f5862832c0f40de83128e7dae1b5d45667db2",
+      "input-targeted-lint/changed/tests/unit/input.cpp.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input-targeted-lint/whole/tests/unit/input.cpp.log": "eeb876cd78db24295eee5d628e44bd6f6140d61e8e3aa991957ebdef93d982c8",
+      "root-validation/coverage-tests.log": "b39709e6335c96c6fc62577476859269df340b47bd56466eacde73ddfff0fe3c",
+      "root-validation/debug-focused.log": "f1262aae0b426bb522b395790a19f1d8a253fc072a0fb3dbefc9effdb9486dc6",
+      "root-validation/format-check.log": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12",
+      "root-validation/harness-tests.log": "f836e94d5aacd008f64ea6b5ce818639493bf99effcc09c9711cfa1ba0b67ece",
+      "root-validation/input-targeted-lint.log": "d4a1da15140e4551b5482b941757340b0d3da3a280bc5d093e30cacbf2eb2847",
+      "root-validation/ir-tests.log": "ee247bf72b79657be994bd1d2dfab2c65d02cc8bfff982f294c34be1dfefd3d4",
+      "root-validation/lint-full.log": "bced9164c6e01fa8a1fa1f0e20edddb0f90c2529252e6f55156d37bba831e721",
+      "root-validation/lint-ownership.log": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "root-validation/lint-provision.log": "5b441cc9824e68170328fa8929475ab5241f3c880de3c6b2aed546f9ddfa803f",
+      "root-validation/native-capture-controls.log": "9ff68b759b1dc20f832f97de75a96a6e2dc33d463f5205b59c656464355c1b70",
+      "root-validation/paired-tests.log": "1daabbfe466b293477f6e87085b27e9715535d7718c48dfaf0072326cf275ad3",
+      "root-validation/qualification-structure.json": "817a81da06d18c66b8226101c0ff107200eae4bb2890c8bcdea202e69b41fcd2",
+      "root-validation/qualification-tests.log": "481ad702b8686ecd02f8da80706d1b9aeb46de36ddca74fa4029f6e78dc2baee",
+      "root-validation/release-build.log": "1f59ddbd4d6f89298ad5cb85cbff0a5cd80c6703e4529d5ab2247b648efe79a4",
+      "root-validation/release-focused.log": "59707ea02aad2a6b1f3b8613f76ff88bd31f66d51b94ba2371d7f51a8febce40",
+      "root-validation/sanitize-focused.log": "2988f94f72d0434eec4c2995a472b336f766f1ab013f9b66e0720be24487d704",
+      "root-validation/summary-tests.log": "79d9071e3d2220bdfdc06795f26f25024b9e3836521812a84dd23c0da78bca21"
+    },
+    "path": "local-checks-ff12dd362735.tar.xz",
+    "sha256": "9eae717f20c16f8baca05b4b426571384242f7904471e8f2e95b1b559ff98c36"
+  },
+  "checks": [
+    {
+      "command": "python3 -B tests/benchmarks/compilation/test_summary.py",
+      "exit_code": 0,
+      "log": "root-validation/summary-tests.log",
+      "log_sha256": "79d9071e3d2220bdfdc06795f26f25024b9e3836521812a84dd23c0da78bca21",
+      "name": "summary-tests",
+      "passed_tests": 188
+    },
+    {
+      "command": "python3 -B tests/benchmarks/compilation/test_harness.py",
+      "exit_code": 0,
+      "log": "root-validation/harness-tests.log",
+      "log_sha256": "f836e94d5aacd008f64ea6b5ce818639493bf99effcc09c9711cfa1ba0b67ece",
+      "name": "harness-tests",
+      "passed_tests": 20
+    },
+    {
+      "command": "python3 -B docs/research/compilation-backend-lifetimes/test_replay.py",
+      "exit_code": 0,
+      "log": "root-validation/paired-tests.log",
+      "log_sha256": "1daabbfe466b293477f6e87085b27e9715535d7718c48dfaf0072326cf275ad3",
+      "name": "paired-controls",
+      "passed_tests": 28
+    },
+    {
+      "command": "python3 -B docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py",
+      "exit_code": 0,
+      "log": "root-validation/ir-tests.log",
+      "log_sha256": "ee247bf72b79657be994bd1d2dfab2c65d02cc8bfff982f294c34be1dfefd3d4",
+      "name": "ir-controls",
+      "passed_tests": 11
+    },
+    {
+      "command": "python3 -B docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py",
+      "exit_code": 0,
+      "log": "root-validation/native-capture-controls.log",
+      "log_sha256": "9ff68b759b1dc20f832f97de75a96a6e2dc33d463f5205b59c656464355c1b70",
+      "name": "native-capture-controls",
+      "passed_tests": 13
+    },
+    {
+      "command": "python3 -B tests/differential/test_qualification.py",
+      "exit_code": 0,
+      "log": "root-validation/qualification-tests.log",
+      "log_sha256": "481ad702b8686ecd02f8da80706d1b9aeb46de36ddca74fa4029f6e78dc2baee",
+      "name": "instruction-qualification",
+      "passed_tests": 70
+    },
+    {
+      "command": "python3 -B tests/differential/test_coverage.py",
+      "exit_code": 0,
+      "log": "root-validation/coverage-tests.log",
+      "log_sha256": "b39709e6335c96c6fc62577476859269df340b47bd56466eacde73ddfff0fe3c",
+      "name": "coverage",
+      "passed_tests": 47
+    },
+    {
+      "command": "python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main --format json",
+      "exit_code": 0,
+      "log": "root-validation/qualification-structure.json",
+      "log_sha256": "817a81da06d18c66b8226101c0ff107200eae4bb2890c8bcdea202e69b41fcd2",
+      "name": "qualification-structure",
+      "passed_tests": null
+    },
+    {
+      "command": "python3 -B cmake/lint_scope.py --hosted-linux",
+      "exit_code": 0,
+      "log": "root-validation/lint-ownership.log",
+      "log_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "name": "analysis-ownership",
+      "passed_tests": null
+    },
+    {
+      "command": "env PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:$PATH LLVM_CONFIG=/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config make format-check",
+      "exit_code": 0,
+      "log": "root-validation/format-check.log",
+      "log_sha256": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12",
+      "name": "format",
+      "passed_tests": null
+    },
+    {
+      "command": "env PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:$PATH LLVM_CONFIG=/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config make lint",
+      "exit_code": 2,
+      "log": "root-validation/lint-full.log",
+      "log_sha256": "bced9164c6e01fa8a1fa1f0e20edddb0f90c2529252e6f55156d37bba831e721",
+      "name": "full-lint",
+      "passed_tests": null
+    },
+    {
+      "command": "env PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:$PATH LLVM_CONFIG=/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config make provision PRESET=lint",
+      "exit_code": 2,
+      "log": "root-validation/lint-provision.log",
+      "log_sha256": "5b441cc9824e68170328fa8929475ab5241f3c880de3c6b2aed546f9ddfa803f",
+      "name": "lint-provision",
+      "passed_tests": null
+    },
+    {
+      "command": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir build/tmp/lifetimes-release -R '^(input_lifetime|backend_lifetime|lift_contract|lift_command|executable_contract|executable_object|compilation_scalability_harness|compilation_scalability_summary|compilation_lifetime_evidence|compilation_ir_evidence)$' --output-on-failure",
+      "exit_code": 0,
+      "log": "root-validation/release-focused.log",
+      "log_sha256": "59707ea02aad2a6b1f3b8613f76ff88bd31f66d51b94ba2371d7f51a8febce40",
+      "name": "release-focused",
+      "passed_tests": 11
+    },
+    {
+      "command": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir build/tmp/lifetimes-debug -R '^(input_lifetime|backend_lifetime|lift_contract|lift_command|executable_contract|executable_object)$' --output-on-failure",
+      "exit_code": 0,
+      "log": "root-validation/debug-focused.log",
+      "log_sha256": "f1262aae0b426bb522b395790a19f1d8a253fc072a0fb3dbefc9effdb9486dc6",
+      "name": "debug-focused",
+      "passed_tests": 7
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 /workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir build/tmp/lifetimes-sanitize -R '^(input_lifetime|backend_lifetime|lift_contract|lift_command|executable_contract|executable_object)$' --output-on-failure",
+      "exit_code": 0,
+      "log": "root-validation/sanitize-focused.log",
+      "log_sha256": "2988f94f72d0434eec4c2995a472b336f766f1ab013f9b66e0720be24487d704",
+      "name": "sanitize-focused",
+      "passed_tests": 7
+    },
+    {
+      "analysis": "input-targeted-lint/analysis.json",
+      "command": "env FORGE_LINT_JOBS=1 FORGE_LINT_EVIDENCE=build/tmp/build1a1-input-lint python3 -B cmake/lint.py /workspace/scratch/bd13824c319e/llvm23/include /workspace/scratch/bd13824c319e/llvm23/bin/clang-tidy -p build/tmp/lifetimes-release tests/unit/input.cpp",
+      "exit_code": 0,
+      "log": "root-validation/input-targeted-lint.log",
+      "log_sha256": "d4a1da15140e4551b5482b941757340b0d3da3a280bc5d093e30cacbf2eb2847",
+      "name": "input-targeted-lint",
+      "passed_tests": null,
+      "scope": "Supplemental configured analysis of the changed test translation unit; not full-platform lint."
+    }
+  ],
+  "committed_source_sha256": {
+    "cmake/analysis-owners.json": "b07b250baaf94618296b0b91ce7345b787cb5d1f4babafd38f313a9c546c68c4",
+    "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+    "docs/research/compilation-backend-lifetimes/followup-validation/native_capture.py": "59bec90f7d841d7eb873da8e9d5052bfaa17ccfb8c5a00997a0ba15fed8cb143",
+    "docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py": "6390e4983d06ff08ded65424a011119ccc4cd1e48285fcbf580c74f90ff790bd",
+    "docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py": "a6e0551846c721771f3abf4dd2cecbe620e5f75e482d50ad7921eb5f55d9751a",
+    "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+    "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+    "docs/research/compilation-backend-lifetimes/test_replay.py": "fd999458dd2c84a2effcb8f54c24b8630bc1cab5c29ef75e75eb15fe223c5718",
+    "tests/CMakeLists.txt": "550dac38c972d13f37443500cae52e551ef13cc123d9c36b04ea7042fc1928ab",
+    "tests/benchmarks/compilation/calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+    "tests/benchmarks/compilation/components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+    "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+    "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+    "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+    "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+    "tests/benchmarks/compilation/run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+    "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+    "tests/benchmarks/compilation/test_calibration_evidence.py": "a5819089ce30895342ec449f55f05c5e35ea1f4b4c78f789cdcf7d505c005ca8",
+    "tests/benchmarks/compilation/test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+    "tests/benchmarks/compilation/test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+    "tests/benchmarks/compilation/test_inventory.py": "30b5d3ecf1081f6668d054ce772602f05a3daf431a3267aedceab0113828cebc",
+    "tests/benchmarks/compilation/test_ledger_evidence.py": "172c67853af1e740dc6438df43352e4ae4d439bd7799c041143f23992299e021",
+    "tests/benchmarks/compilation/test_observations.py": "c6ad5deacac0eaf0994ce2fd81fad61b0e9181c72a085ae6b76a3568e8878490",
+    "tests/benchmarks/compilation/test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+    "tests/benchmarks/compilation/test_profile_compatibility.py": "5f2ac4695b6c610fcdd79c42323143e925032c0babe44e908bb793bafe29b3c5",
+    "tests/benchmarks/compilation/test_summary.py": "7ce64f71198e400b74c5abcc0cdaf21bc7dc8e3d4cfe30f95c57f79c88a762ac",
+    "tests/benchmarks/compilation/test_verification.py": "a8f98b59b8aa0a13a8b07885cbc53d60b26e6ff156b5a15ee1b1359f72663d08",
+    "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+    "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+    "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+    "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+    "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1",
+    "tests/differential/qualification-associations.json": "411ff81c28aa83ccec893b52fb494ab581163938caed12e08b71648cc14ae0d9",
+    "tests/differential/qualification-baseline.json": "fa178829eb7fe241e731eb1ea64f882bb184b54c8c4d18dd55e036017f3850d7",
+    "tests/unit/input.cpp": "36676eb5a0832e94a7e1f0d7ba496fa082919201bdcbc84b80d539a84f41302d"
+  },
+  "host": "Linux x86_64",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "recorded_utc": "2026-12-08T19:36:32.302559+00:00",
+  "schema": "forge.build1a1-local-validation.v1",
+  "source_checkpoint": "ff12dd362735be6103924b4bde3432d5317d94a3",
+  "timing_and_scope": [
+    "The suite checks ran on prepared follow-up source before the committed checkpoint. The final format check ran at the checkpoint. Current ordinary smoke and final historical replays have separate committed-checkpoint receipts.",
+    "The input_lifetime test subsequently received the narrow current-working-directory prefix correction. Its before-fix symlink-TMPDIR failure and six after-fix normal/alias invocations across Release, Debug and ASan/UBSan are retained separately in this archive.",
+    "Release CTest contains six ownership suites, their fixture prerequisite and four Python evidence entries. Debug and sanitizer contain the six ownership suites and fixture prerequisite.",
+    "Local sanitizer execution used ASAN_OPTIONS=detect_leaks=0; Debug/sanitizer matched the installed no-RTTI LLVM package using -fno-rtti. No production sanitizer defaults changed.",
+    "Full lint did not execute: make lint requires the configured lint dependency integration; the provisioning attempt first rejected the unavailable pinned build environment. Repository Linux provisioning supports native arm64 lint, while this host is x86_64.",
+    "The first Release build command used executable_object, a CTest name, as a build target and exited2 after building the actual executable_contract binary. The subsequent Release CTest ran executable_object successfully. The failed command log is retained.",
+    "Code, configuration and Markdown diff whitespace checks pass. Raw GitHub log and snapshot whitespace is preserved as retrieved rather than reformatted.",
+    "Structural instruction-contract validation does not replace maintainer review or fresh native ordinary evidence for the v5 observation contract successors.",
+    "The corrected input test received configured whole-unit and changed-line clang-tidy analysis at the committed checkpoint, both exit0. Existing pragma-once/enum-size advisories and deliberate cleanup-return discard remain; no suppression was added."
+  ],
+  "toolchain": {
+    "cmake": "4.5.1",
+    "cmake_bin": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin",
+    "llvm": "23.1.5",
+    "llvm_bin": "/workspace/scratch/bd13824c319e/llvm23/bin"
+  }
+}

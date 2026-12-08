@@ -16,7 +16,8 @@ for Apple Silicon.
 ## Develop or embed Forge
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
-- [Guest machine, platform and ABI composition](guest-architecture.md) is the ARCH.2 proposal for guest execution profiles, component ownership and compatibility with separately resolved native targets. Its inventory, scenarios, integration matrix and decision ledger distinguish implemented behavior from recommendations awaiting acceptance.
+- [Binary transformation contracts](binary-transformation.md) defines PATCH.1's exact input/plan/stage identities, finite precompilation edit profile, provenance, rollback and qualification requirements. Its bounded model is research only; production integration and executable-content enforcement remain PATCH.2 owner gates.
+- [Guest machine, platform and ABI composition](guest-architecture.md) records the accepted ARCH.1/ARCH.2 boundaries and proposed ARCH.3 reconciliation, configuration freeze model and ARCH.4 implementation specification. Its [current inventory](research/guest-composition-inventory.md), [integration handoffs](research/guest-composition-integration.md), [walkthroughs and rejection matrix](research/guest-composition-current-walkthroughs.md) and [decision ledger](research/guest-composition-decisions.md) distinguish maintainer acceptance, pending work and implemented behavior.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
 - [Guest I/O architecture](guest-io-architecture.md) is the canonical IO.2a recommendation for resource identity, acquisition, synchronous operations, files, sockets and terminal cleanup, pending maintainer acceptance. Its [reconciliation records](research/guest-io-reconciliation/baseline-and-validation.md) preserve source identities and historical qualification; [readiness and handoffs](research/guest-io-reconciliation/readiness-and-handoffs.md) identify implementation gates without adding production support.
@@ -69,7 +70,9 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
+- [Compilation validation reliability and execution budgets (BUILD.0c)](research/compilation-validation-reliability.md)
 - [Compilation-unit architecture and cross-unit contracts (BUILD.1)](research/compilation-unit-architecture.md)
+- [Publication identity and compiler backend lifetimes (BUILD.1a)](research/compilation-backend-lifetimes.md)
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
 - [Guest networking, Winsock socket semantics and native execution (NET.1)](research/guest-networking-architecture.md), with [NET.1a qualification corrections](research/guest-networking-qualification/net1a-review.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)

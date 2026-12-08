@@ -1,5 +1,12 @@
 # Guest architecture extensibility and 32-bit readiness
 
+**Acceptance update, December 8, 2026:** the maintainer's ARCH.3 assignment,
+section 3, explicitly directs recording acceptance of **D-A1–D-A8**. They are
+accepted with their original scope, conditions, limitations and deferrals.
+This is an acceptance overlay on the historical investigation below, not a
+change to its source revision, experiments or support claims. It does not adopt
+other tracks' proposals. [Acceptance record](guest-composition-decisions.md#architectural-acceptance-record)
+
 ## 1. Executive summary
 
 **ARCH.1 conclusion: minor contract clarifications and bounded future changes; no fundamental architectural blocker found.** A hypothetical Windows x86 guest can retain Forge's process-owned address space, allocation and backing identities, sparse page state, access-resolution and lifetime contracts, execution lifecycle, runtime-provider direction, and native macOS ARM64 backend. This is an architectural assessment, not implemented or verified x86 compatibility.
@@ -24,7 +31,7 @@ The audit inspected PE admission and metadata; artifact generation and validatio
 | --- | --- |
 | **Current** | Found in source at the baseline. Existing tests are identified, but their presence is not a claim that this investigation ran them. |
 | **Accepted target** | A target adopted by the memory architecture, or an explicitly accepted direction in the other architecture documents. It is not implemented merely because its document is merged. |
-| **Recommendation** | A new ARCH.1 recommendation requiring maintainer review. |
+| **Recommendation** | Original ARCH.1 decision wording; D-A1–D-A8 now have the explicit acceptance recorded above. Other proposed mechanisms retain their owning status. |
 | **Deferred / unresolved** | Needs a concrete second-guest consumer or named reference evidence. |
 
 In particular, RTP.3's accepted directions A1–A11 and its separately labelled proposed decisions remain distinct. This report does not adopt RTP.3 proposals P1–P12, silently settle its open questions, or treat its older MEM status summary as newer than MEM.1b.3. [RTP status and decision register][R]
@@ -215,7 +222,9 @@ A contiguous native arena covering the entire 32-bit address space could later s
 
 ## 9. Architectural decision ledger
 
-The recommendations below need maintainer approval. They preserve the accepted subsystem boundaries and do not rewrite D-P1–D-P7 or the execution/provider decisions.
+The D-A1–D-A8 recommendations below are accepted as recorded above. Their original
+wording and deferred requirements are retained. They preserve subsystem
+boundaries and do not rewrite D-P1–D-P7 or the execution/provider decisions.
 
 | Decision | Existing accepted contract | ARCH.1 recommendation | Deferred or unresolved |
 | --- | --- | --- | --- |
@@ -244,7 +253,9 @@ The recommendations below need maintainer approval. They preserve the accepted s
 
 ## 11. Minimal immediate recommendations
 
-These are **proposed wording changes for maintainer review**, shown here rather than silently editing an accepted contract. This PR adds only the report and discoverability links.
+These are the original proposed wording changes accompanying the now-accepted
+D-A decisions. Applying them to an owning contract remains with its milestone;
+this historical report does not silently edit MEM or adopt other tracks' proposals.
 
 1. In the memory architecture's **Terminology / Guest VA** row, replace its definition with: “A guest virtual address carried internally as an unsigned 64-bit value. The admitted guest profile defines architectural address semantics and valid ranges; guest ABI pointer fields and native host pointers have their own widths.” Keep the existing distinction from RVAs.
 2. After the **D-P1** explanation, add: “Internal representability does not establish guest address validity. The common core validates non-wrapping extents against its enforcement parameters; architectural effective-address arithmetic belongs to instruction semantics. Parameters are consolidated when their existing milestone first enforces them, without introducing a policy abstraction ahead of a concrete consumer.”

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "tests/benchmarks/compilation/test_profile_validation.py",
+    "ProfileValidationTests.test_worker_shutdown_preserves_the_process_creation_guard",
+    "-v"
+  ],
+  "expected_negative_control_failed": true,
+  "implementation_head": "cbfaa72cd428bd5645e0c64881d89667f1241a38",
+  "returncode": 1,
+  "scenario": "worker-atexit-detached-launch-rejected",
+  "source_sha256": {
+    "profile_ownership.py": "03b44f4b22a74a0dcbec3a338652b2ecf2f9f749465157ea758af3a4499cbdbd",
+    "profile_validation.py": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+    "test_profile_validation.py": "1820f4bcd7363472c666ad15de20db98024ab202ca044d3fdda270e68bd574ee"
+  },
+  "stderr_sha256": "64fb0d4e7d3e304fa7fc5939991787b961ef7ff0e15a9d92bb03d07c18b43e4e",
+  "wall_seconds": 0.21768211100061308
+}
