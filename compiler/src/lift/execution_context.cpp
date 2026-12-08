@@ -1,5 +1,6 @@
 #include "lift/execution_context.h"
 #include "lift/group_analysis.h"
+#include "target/native_abi.h"
 
 #include "llvm/IR/Module.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -28,10 +29,11 @@ namespace forge::x86 {
             // process's execution record. Stack and image addresses here are host borrows.
             auto *pointer = PointerType::getUnqual(context);
             auto *word = Type::getInt64Ty(context);
-            type = StructType::get(pointer, word, pointer, pointer, pointer, word, word,
-                                   processResultType(context), registers(registerCount),
-                                   registers(registerCount),
-                                   ArrayType::get(Type::getInt8Ty(context), FlagCount + 1));
+            type = nativeStruct(
+                context, "forge_rt_execution",
+                {pointer, word, pointer, pointer, pointer, word, word, processResultType(context),
+                 registers(registerCount), registers(registerCount),
+                 ArrayType::get(Type::getInt8Ty(context), FlagCount), Type::getInt8Ty(context)});
             return;
         }
 
@@ -79,7 +81,7 @@ namespace forge::x86 {
             registers = field(8, "registers");
             marks = layout.origins ? field(9, "register.marks") : nullptr;
             flags = field(10, "flags");
-            directionFlag = ir.CreateInBoundsGEP(ir.getInt8Ty(), flags, ir.getInt32(FlagCount));
+            directionFlag = field(11, "direction.flag");
             return;
         }
 
@@ -170,7 +172,8 @@ namespace forge::x86 {
 
             if (context.bytes) {
                 // forge_rt_stack borrows these two arrays until the outer adapter leaves.
-                auto *type = StructType::get(word, word, pointer, pointer, word);
+                auto *type = nativeStruct(ir.getContext(), "forge_rt_stack",
+                                          {word, word, pointer, pointer, word});
                 stack = ir.CreateAlloca(type, nullptr, "stack.mapping");
                 ir.CreateStore(ir.getInt64(GuestMemory::base), ir.CreateStructGEP(type, stack, 0));
                 ir.CreateStore(ir.getInt64(GuestMemory::capacity),

@@ -338,21 +338,40 @@ class CaptureOutcomeControls(unittest.TestCase):
         self.assertFalse(record["collection_complete"])
 
     def test_execution_failure_continues_independent_cases(self):
-        execute, count = reference.execute, 0
+        # The selected exception is synthetic; preceding and subsequent inputs
+        # execute independently through the actual pinned reference backend.
+        for failure in (RuntimeError("synthetic failed emulator attempt"), RuntimeError(),
+                        OSError("synthetic backend failure without errno")):
+            with self.subTest(error=type(failure).__name__, message=str(failure)):
+                execute, count = reference.execute, 0
+                snapshots = []
 
-        def fail_third(*args, **kwargs):
-            nonlocal count
-            count += 1
-            if count == 3:
-                raise RuntimeError("synthetic failed emulator attempt")
-            return execute(*args, **kwargs)
+                def fail_third(*args, **kwargs):
+                    nonlocal count
+                    count += 1
+                    if count == 3:
+                        raise failure
+                    return execute(*args, **kwargs)
 
-        with patch.object(reference, "execute", fail_third):
-            record = reference.capture(self.fixtures, self.readobj)
-        self.assertEqual(reference.validate_capture(record)["status"], "failed")
-        self.assertEqual(record["cases"][2]["status"], "execution-failure")
-        self.assertEqual(record["cases"][2]["failure"]["type"], "RuntimeError")
-        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][3:] + record["mutations"]))
+                with patch.object(reference, "execute", fail_third):
+                    record = reference.capture(self.fixtures, self.readobj, checkpoint=snapshots.append)
+                self.assertEqual(reference.validate_capture(record)["status"], "failed")
+                self.assertEqual(reference.validate_capture(snapshots[-1])["status"], "failed")
+                self.assertEqual(count, 22)
+                self.assertTrue(record["collection_complete"])
+                self.assertTrue(all(row["status"] == "completed" for row in record["cases"][:2]))
+                unsuccessful = record["cases"][2]
+                self.assertEqual(unsuccessful["status"], "execution-failure")
+                self.assertEqual(unsuccessful["failure"]["type"], type(failure).__name__)
+                self.assertEqual(unsuccessful["failure"]["message"], str(failure) or type(failure).__name__)
+                self.assertIsNone(unsuccessful["observation"])
+                self.assertTrue(all(row["status"] == "completed" for row in record["cases"][3:] + record["mutations"]))
+                if isinstance(failure, OSError):
+                    self.assertEqual(unsuccessful["failure"]["details"], {"errno": None, "filename": "None"})
+                    malformed = copy.deepcopy(record)
+                    malformed["cases"][2]["failure"]["details"]["errno"] = "unknown"
+                    with self.assertRaisesRegex(ValueError, "OS failure"):
+                        reference.validate_capture(malformed)
 
     def test_wrong_aggregate_and_missing_outcomes_do_not_qualify(self):
         mismatch = reference.capture(self.fixtures, self.readobj, testing_control=reference.TESTING_CONTROL)

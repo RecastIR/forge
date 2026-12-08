@@ -1,9 +1,13 @@
 #pragma once
 
+#include "output/build_environment.h"
 #include "output/publication.h"
+#include "target/configuration.h"
+#include "target/native_abi.h"
 
 #include <cstdint>
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -19,6 +23,7 @@ namespace forge {
         std::filesystem::path opt, llc, xcrun, startup, runtime;
         std::string sdk = "macosx";
         std::vector<std::string> linkFlags;
+        NativeTargetRequest target = {};
     };
 
     enum class NativeOutput : uint8_t { Object, Executable };
@@ -40,10 +45,12 @@ namespace forge {
 
       private:
         PublicationIdentity input;
-        std::filesystem::path output, destination, directory;
+        std::filesystem::path output, destination;
+        std::optional<build::StagingDirectory> staging;
         ExecutableToolchain tools;
         bool optimize, attempted = false;
         NativeOutput product;
+        NativeArtifactRole role = NativeArtifactRole::StandaloneFunction;
     };
 
     // These APIs borrow their module/image without destroying or invalidating either.

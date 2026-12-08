@@ -649,7 +649,9 @@ jobs:
           FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           # Historical managed replay keeps its original producer after squash merges.
-          git fetch --no-tags origin b43a7c661fe509e428a76e63d3a5f15f6c14b603
+          git fetch --no-tags origin \
+            b43a7c661fe509e428a76e63d3a5f15f6c14b603 \
+            ef713e1cfbe7e7e7955c39bf49c854380b83bac1
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_memory_qualification.py

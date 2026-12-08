@@ -383,9 +383,15 @@ def managed_cases():
 # The reviewed v1 producer is retained for historical reading only. A supplied
 # schema label cannot downgrade a newer producer to that weaker contract.
 _MANAGED_V1_PRODUCER = "dec7e60fdc926f406a8fdc31353487dbfc23cf9bd13d57f3b9cf70e966538c67"
+# The published pre-HOST.1 v2 producer recorded 26 sources, without native recipes.
+_MANAGED_V2_PRE_HOST_EMITTER = (
+    "edb2a8a21ef9efc4834fa636078073f08b1741bc1c8fee162a7fcdc60f324265",
+    "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5",
+)
 # Updated only with the reviewed recorder/test_process source transition.
 _MANAGED_V2_EMITTERS = {
-    ("edb2a8a21ef9efc4834fa636078073f08b1741bc1c8fee162a7fcdc60f324265",
+    _MANAGED_V2_PRE_HOST_EMITTER,
+    ("92c69006280e993eb72b7c9e4fe8abb49533181936c3698fad1f81387866add1",
      "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5"),
 }
 
@@ -549,8 +555,11 @@ def memory_commands(commands, stages, label):
 def memory_source_applicability(receipt, target, *, supplemental=False):
     owner = managed_owner()
     legacy = receipt.get("schema") == owner.LEGACY_SCHEMA
-    scope = owner.LEGACY_SOURCE_PATHS if legacy else owner.SOURCE_PATHS
     before = field(receipt, "source_files", dict)
+    emitter = tuple(before.get(name) for name in
+                    ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
+    scope = (owner.LEGACY_SOURCE_PATHS if legacy else owner.PRE_HOST_SOURCE_PATHS
+             if emitter == _MANAGED_V2_PRE_HOST_EMITTER else owner.SOURCE_PATHS)
     pilot.require(set(before) == set(scope) and before == receipt.get("source_files_after"),
                   "managed capture source scope is incomplete or changed during execution")
     revision = field(receipt, "source_revision", str)
@@ -1085,6 +1094,8 @@ def current_memory_receipt(path, receipt, target, *, hosted):
     pilot.require(preset in {"dev", "sanitize", "supplemental-linux"}, "unknown managed native configuration")
     supplemental = preset == "supplemental-linux"
     pilot.require(not hosted or not supplemental, "supplemental Linux evidence cannot supply hosted target qualification")
+    pilot.require(not hosted or set(receipt["source_files"]) == set(owner.SOURCE_PATHS),
+                  "fresh hosted managed qualification requires the current source scope")
     if not supplemental:
         pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
                       "managed target evidence requires the production native platform")

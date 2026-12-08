@@ -30,6 +30,10 @@ DEPENDENCIES = (
     "tests/fixtures/provider_pair.py",
     "tests/integration/pe_layout.py",
 )
+NATIVE_BUILD_DEPENDENCIES = (
+    "cmake/native_target.cmake", "cmake/native_target.h.in",
+    "cmake/runtime_target.cmake", "cmake/native_archive.cmake",
+)
 STARTUP_DEPENDENCIES = (
     "tests/differential/reference/amsg_exit.py",
     "tests/differential/reference/crt_streams.py",
@@ -42,6 +46,13 @@ ORIGINAL_CONTRACTS = {
     "managed.prior-store.v1": "7abab92e7e53c2f16be8ecf69e840d8b5b4596768d4df96609d937b9fbcb0248",
     "managed.rep-progress.v1": "b037a7b53882af8afd1cd4747534b71bb9dd9f1abe2f557c8f97df874d1c2f61",
     "managed.crossing-rejection.v1": "86c659c9ccb651d888fafb12c8cff4964e13dac5abb9dc3676408622ebe40bbb",
+}
+PUBLISHED_V2_CONTRACTS = {
+    "managed.scalar-faults.v2": "8f023e541e881f6fe78b7802d2e1a42437a5349c9b691c95753a53e216a5585a",
+    "managed.exact-width.v2": "79c50ad28e8bf62b5facd25438228701c967353935b209563f4403b892dd3cd6",
+    "managed.prior-store.v2": "308f302933f0b5de789a264ab6a1ee35a4f2f555d39ca25adc5af377347b33fd",
+    "managed.rep-progress.v2": "79ac537557c1e1dda753f45668872f28be7ae46527a41a195b4be8dd89535d6b",
+    "managed.crossing-rejection.v2": "e5937d6f15b76c9ace0aaf65d5d3f96ea40f9c6a104eada70c20979afd27197b",
 }
 READOBJ = os.environ.get("FORGE_MEMORY_REFERENCE_READOBJ") or shutil.which("llvm-readobj")
 EXECUTED_REFERENCE = bool(READOBJ and importlib.util.find_spec("unicorn"))
@@ -61,18 +72,19 @@ class ReviewedManagedScope(unittest.TestCase):
     def test_capture_scope_covers_every_declared_reference_source(self):
         self.assertTrue(set(reference.SOURCE_PATHS) <= set(owner.SOURCE_PATHS))
         self.assertTrue(set(STARTUP_DEPENDENCIES) <= set(owner.SOURCE_PATHS))
+        self.assertTrue(set(NATIVE_BUILD_DEPENDENCIES) <= set(owner.SOURCE_PATHS))
 
-    def test_active_successors_cover_dependencies_without_rewriting_v1(self):
+    def test_active_successors_cover_dependencies_without_rewriting_prior_versions(self):
         document = associations()
         records = {row["id"]: row for row in document["observation_contracts"]}
         active = {row["observation_contract"] for form in document["forms"]
                   for row in form["associations"] if row.get("case", "").startswith("managed/")}
         required = set(owner.SOURCE_PATHS) | set(reference.SOURCE_PATHS)
         self.assertEqual(len(active), 5)
-        for identifier, expected in ORIGINAL_CONTRACTS.items():
+        for identifier, expected in {**ORIGINAL_CONTRACTS, **PUBLISHED_V2_CONTRACTS}.items():
             with self.subTest(contract=identifier):
                 original = records[identifier]
-                successor = records[identifier.removesuffix(".v1") + ".v2"]
+                successor = records[identifier.rsplit(".v", 1)[0] + ".v3"]
                 self.assertEqual(qualification.digest(original), expected)
                 self.assertIn(successor["id"], active)
                 self.assertNotIn(identifier, active)
@@ -156,6 +168,13 @@ class CommittedManagedDependencies(unittest.TestCase):
 
     def test_committed_reference_helpers_require_reassessment(self):
         for name in DEPENDENCIES:
+            with self.subTest(source=name):
+                self.change(name)
+                self.assertEqual(self.applicability(self.original_receipt)["status"], "changed")
+                self.assert_reassessment(name)
+
+    def test_committed_native_build_helpers_require_reassessment(self):
+        for name in NATIVE_BUILD_DEPENDENCIES:
             with self.subTest(source=name):
                 self.change(name)
                 self.assertEqual(self.applicability(self.original_receipt)["status"], "changed")

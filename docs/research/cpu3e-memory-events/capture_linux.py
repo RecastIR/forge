@@ -107,9 +107,11 @@ class Capture:
                   "-isystem", self.llvm.parent / "include"]
         if rtti == "NO":
             common.append("-fno-rtti")
+        # Match the production core's HOST.1 native target and ABI dependencies.
         flags = shlex.split(self.run("llvm-link-flags", [self.llvm / "llvm-config", "--ldflags", "--libs",
             "debuginfodwarf", "object", "transformutils", "core", "x86disassembler", "x86desc",
-            "x86info", "analysis", "asmparser", "--system-libs"]))
+            "x86info", "analysis", "irreader", "asmparser", "aarch64codegen", "aarch64desc",
+            "aarch64info", "--system-libs"]))
         if self.args.xml2_library:
             if flags.count("-lxml2") != 1:
                 raise ValueError("XML override requires exactly one llvm-config -lxml2 flag")

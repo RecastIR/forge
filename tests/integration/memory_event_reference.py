@@ -787,7 +787,12 @@ def _failure_status(failure, observation, regions):
             raise ValueError("reference unavailable module is not identified")
         return "execution-failure" if failure["started"] else "unavailable"
     if kind == "os-error":
-        if set(details) != {"errno", "filename"} or type(details["errno"]) is not int or not isinstance(details["filename"], str):
+        # Python OS failures may carry a diagnostic without a numeric errno
+        # (for example a native backend's dynamic-library loading failure).
+        # Keep that absence explicit instead of losing the original attempt.
+        if (set(details) != {"errno", "filename"}
+                or (details["errno"] is not None and type(details["errno"]) is not int)
+                or not isinstance(details["filename"], str)):
             raise ValueError("reference OS failure is not identified")
         return "execution-failure" if failure["started"] else "unavailable"
     if kind == "incompatible-version":
@@ -989,7 +994,8 @@ def capture(fixtures, readobj, *, checkpoint=None, testing_control=None):
                 raise
             row["failure"] = _exception(error, started=True)
             row["observation"] = error.observation.serialized() if isinstance(error, MemoryReferenceFailure) else None
-            row.update(status=_failure_status(row["failure"], row["observation"], regions), stage="execution", reason=str(error))
+            row.update(status=_failure_status(row["failure"], row["observation"], regions),
+                       stage="execution", reason=row["failure"]["message"])
         finally:
             report["costs"]["reference_execution_seconds"] += time.perf_counter() - before
             publish()

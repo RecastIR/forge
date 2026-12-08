@@ -1,6 +1,7 @@
 #include "diagnostic.h"
 #include "output/publication.h"
 #include "pe/image.h"
+#include "target/configuration.h"
 
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/ADT/SmallString.h"
@@ -284,6 +285,7 @@ int main(int argc, char **argv) try {
 
     llvm::LLVMContext context;
     llvm::Module module("detached_publication", context);
+    resolveNativeTarget().configureModule(module);
     checkDetachedAliases(directory / "detached", bytes, module);
     checkDetachedPublicationFailures(directory / "failures", bytes, module);
 } catch (const std::exception &error) {

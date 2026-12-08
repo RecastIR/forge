@@ -74,13 +74,19 @@ LEGACY_SOURCE_PATHS = (
     "tests/CMakeLists.txt", "CMakeLists.txt", "cmake/llvm.cmake",
     "compiler/CMakeLists.txt", "runtime/CMakeLists.txt", ".github/actions/native-test/action.yml",
 )
-SOURCE_PATHS = LEGACY_SOURCE_PATHS + (
+# Original v2 captures predate HOST.1 and retain exactly this recorded scope.
+PRE_HOST_SOURCE_PATHS = LEGACY_SOURCE_PATHS + (
     "tests/integration/unicorn_reference.py", "tests/fixtures/provider_pair.py",
     "tests/integration/test_memory_event_reference.py",
     # test_process imports these before selecting its managed capture method.
     "tests/differential/reference/amsg_exit.py", "tests/differential/reference/crt_streams.py",
     "tests/differential/reference/lifecycle.py",
     "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+)
+SOURCE_PATHS = PRE_HOST_SOURCE_PATHS + (
+    # These included recipes sit outside the compiler/runtime tree identities.
+    "cmake/native_target.cmake", "cmake/native_target.h.in",
+    "cmake/runtime_target.cmake", "cmake/native_archive.cmake",
 )
 
 
