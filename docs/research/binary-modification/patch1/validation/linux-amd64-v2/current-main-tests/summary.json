@@ -1,0 +1,22 @@
+{
+  "schema": "PATCH.1a/current-helper-tests-v1",
+  "selected_current_revision": "192dba43a347735aa2d706a488228a1c7410daca",
+  "exit_code": 0,
+  "test_count": 29,
+  "expected_test_count": 29,
+  "successful_completion": true,
+  "source_files_unchanged_through_run": true,
+  "elapsed_seconds": 25.468870664997667,
+  "stdout_identity": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "stderr_identity": {
+    "sha256": "adda00b57c64bc61701327f5d41b1b16c0ed1162a1e60f1f29dbb8d7e74a91bf",
+    "length": 4377
+  },
+  "compatibility_scope": "Existing PATCH.1 consumed single-file read/object/ancestry methods only; newly inherited read_many remains unconsumed and is not qualified by this run.",
+  "retained_corrected_producer": "09bb6df109dc975fda34092dbb67e635f4282b59",
+  "retained_corrected_capture": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+  "historical_evidence_modified": false
+}

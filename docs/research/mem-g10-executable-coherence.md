@@ -121,10 +121,10 @@ rules are rejected for every version.
 
 - **CPU qualification.** The differential oracle (`lift_diagnostics.py`, `differential.py`) gains the
   `ENTRY_WRITABLE_CODE` catalogue entry and a writable-code entry restriction. Every active ordinary
-  observation contract binds both files, so each of the seven is retained unchanged and gains one
+  observation contract binds both files, so each of the thirteen is retained unchanged and gains one
   successor that binds the new observer sources. Its case, observations, inputs, manifest,
-  definitions, comparison policy, scope and limitations are unchanged. The twelve affected form
-  contracts and the seven observation contracts each have one recorded transition in
+  definitions, comparison policy, scope and limitations are unchanged. The eighteen affected form
+  contracts and the thirteen observation contracts each have one recorded transition in
   `qualification-baseline.json`. The transitions record review, not fresh execution. They need
   code-owner review, and the hosted gate must still supply fresh evidence.
 - **BUILD.0b evidence.** Hermetic checks used today's `compiler/src/diagnostics.def` as the captures'

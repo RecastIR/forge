@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build import INTEGER_WITNESSES, call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, leaf_instructions, register_call_targets
+from build import INTEGER_WITNESSES, SEQUENCE_PROJECTIONS, SEQUENCE_WITNESSES, call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, check_sequence_leaf, leaf_instructions, register_call_targets
 from lstrlen_shape import check_listing as check_string_listing
 
 
@@ -24,6 +24,83 @@ NESTED = """
 
 
 class FixtureShapeTests(unittest.TestCase):
+    def sequence_body(self, name):
+        body = (["sub rsp,0x38"] if name == "sequence_stack" else []) + ["mov r11,rdx", "mov rdx,0x0"]
+        core = len(body)
+        body.extend(SEQUENCE_WITNESSES[name])
+        selection = len(body)
+        first, second, third, fourth = SEQUENCE_PROJECTIONS[name]
+        body.extend(["cmp r11,0x0", "je ", "cmp r11,0x1", "je ", "cmp r11,0x2", "je ",
+                     f"mov rax,{fourth}", "jmp ", f"mov rax,{first}", "jmp ", f"mov rax,{second}",
+                     "jmp ", f"mov rax,{third}", "ret"])
+        for source, target in {"sequence_flag_preserve": ((7, 10), (9, selection - core)),
+                               "sequence_join": ((3, 7), (6, 8))}.get(name, ()):
+            body[core + source] += f"{0x10 + core + target:x}"
+        if name == "sequence_stack":
+            body[core + 7] += "500 <sequence_stack_reload>"
+        for source, target in ((1, 8), (3, 10), (5, 12), (7, 13), (9, 13), (11, 13)):
+            body[selection + source] += f"{0x10 + selection + target:x}"
+        return dict(enumerate(body, 0x10)), core, selection
+
+    def test_sequence_dependencies_and_observation_paths(self):
+        for name in SEQUENCE_WITNESSES:
+            with self.subTest(name=name):
+                body, core, selection = self.sequence_body(name)
+                check_sequence_leaf(name, body)
+                changed = dict(body)
+                changed[0x10 + core + 1] = "cmp r8,r8"
+                with self.assertRaisesRegex(ValueError, "dependency instruction"):
+                    check_sequence_leaf(name, changed)
+                changed = dict(body)
+                changed[0x10 + selection + 8] = "mov eax,r9d"
+                with self.assertRaisesRegex(ValueError, "full-width projection"):
+                    check_sequence_leaf(name, changed)
+                changed = dict(body)
+                changed[0x10 + selection + 1] = f"je {0x10 + selection + 10:x} <misleading>"
+                with self.assertRaisesRegex(ValueError, "wrong full-width projection"):
+                    check_sequence_leaf(name, changed)
+
+    def test_sequence_selector_cannot_affect_observed_state(self):
+        body, _, _ = self.sequence_body("sequence_alias")
+        body[0x11] = "mov rdx,r11"
+        with self.assertRaisesRegex(ValueError, "selector initialization"):
+            check_sequence_leaf("sequence_alias", body)
+        body, _, _ = self.sequence_body("sequence_alias")
+        # Extra setup instruction uses the selector, even if the dependency and
+        # projection blocks retain the exact expected text.
+        rows = {0x0f: "mov r11,rdx", 0x10: "mov rdx,0x0", 0x11: "mov rcx,r11",
+                **{address: text for address, text in body.items() if address >= 0x12}}
+        with self.assertRaisesRegex(ValueError, "projection selector"):
+            check_sequence_leaf("sequence_alias", rows)
+
+    def test_sequence_join_edges_bind_numeric_predecessors(self):
+        for name, branch in (("sequence_join", 3), ("sequence_flag_preserve", 7)):
+            body, core, selection = self.sequence_body(name)
+            body[0x10 + core + branch] = f"jb {0x10 + selection:x} <wrong-predecessor>"
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "wrong predecessor"):
+                check_sequence_leaf(name, body)
+
+    def test_sequence_setup_cannot_bypass_dependencies_to_a_return(self):
+        body, _, selection = self.sequence_body("sequence_alias")
+        for destination in (0x13, 0x10 + selection + 8, 0x10 + selection + 13):
+            rows = {0x0d: "mov r11,rdx", 0x0e: "mov rdx,0x0", 0x0f: "cmp rcx,0x0",
+                    0x10: f"je {destination:x}", 0x11: "jmp 12",
+                    **{address: text for address, text in body.items() if address >= 0x12}}
+            with self.subTest(destination=destination), self.assertRaisesRegex(ValueError, "bypasses"):
+                check_sequence_leaf("sequence_alias", rows)
+
+    def test_sequence_stack_call_targets_real_helper_and_preserves_flags(self):
+        body, _, selection = self.sequence_body("sequence_stack")
+        listing = "10 <sequence_stack>:\n" + "".join(f"{a:x}: {text}\n" for a, text in body.items())
+        listing += "\n500 <sequence_stack_reload>:\n500: mov rax,rcx\n501: ret\n"
+        pe_report = f" 900: 00000010 {0x10 + selection + 14:08x} 00000950\n 90c: 00000500 00000502 00000958\n"
+        check_call_group("sequence_stack", listing, pe_report, "debug")
+        with self.assertRaisesRegex(ValueError, "direct call target"):
+            check_call_group("sequence_stack", listing.replace("call 500", "call 501"), pe_report, "debug")
+        with self.assertRaisesRegex(ValueError, "preserve flags"):
+            check_call_group("sequence_stack", listing.replace("500: mov rax,rcx", "500: add rax,rcx"),
+                             pe_report, "release")
+
     def test_architectural_observation_boundary_preserves_captured_state(self):
         for name in ("observe_add_byte", "observe_mov_ah", "observe_mov_ax", "observe_mov_eax", "observe_shr_dword"):
             body = [*INTEGER_WITNESSES[name], "mov rax,r10", "mov rax,r9", "mov rax,rdx", "mov rax,r8", "ret"]

@@ -19,7 +19,9 @@ import sys
 import time
 
 from measure import measure, process_rows
+from contracts import BUILD1A_SOURCE_CONTRACT, resolve_observation_contract
 from run import BASELINE, ROOT, capture, digest, records, write_json
+from validate_lifetimes import BUILD1A, LIFETIME_SCHEMA, profile_contract, validate_lifetimes
 from workloads import pe_inventory
 
 
@@ -94,7 +96,7 @@ def unsampled(argv, directory, timeout):
             "stdout": "stdout.txt", "stderr": "stderr.txt"}
 
 
-def qualify(receipt, text, profile_enabled, output):
+def qualify(receipt, text, profile_enabled, output, *, contract=None):
     diagnostics = []
     for line in text.splitlines():
         try:
@@ -103,9 +105,21 @@ def qualify(receipt, text, profile_enabled, output):
             continue
         if isinstance(value, dict) and value.get("schema_version") == 1 and "category" in value:
             diagnostics.append({key: value.get(key) for key in ("stage", "category", "code", "message")})
-    profiles = [row for row in records(text) if row.get("schema") == "forge.compilation-profile.v1"]
     errors = list(receipt.get("sampling_errors", receipt.get("cleanup_errors", [])))
+    try:
+        found = records(text, contract)
+    except ValueError as error:
+        found = []
+        errors.append(str(error))
+    profiles = [row for row in found if row.get("schema") == "forge.compilation-profile.v1"]
+    lifetimes = [row for row in found if row.get("schema") == LIFETIME_SCHEMA]
     profile = profiles[0] if len(profiles) == 1 else None
+    lifetime = None
+    try:
+        lifetime = validate_lifetimes(lifetimes, profile, receipt, contract=contract, execution="cli",
+                                      mode="native", optimization="O2", profiling=profile_enabled)
+    except ValueError as error:
+        errors.append(str(error))
     if len(profiles) != int(profile_enabled):
         errors.append("profile record count differs from requested profiling mode")
     success = receipt["returncode"] == 0
@@ -141,8 +155,11 @@ def qualify(receipt, text, profile_enabled, output):
     else:
         failures = [row for row in diagnostics if row.get("category") != "success"]
         status = failures[-1]["category"] if failures else "compiler-failure"
-    return {"status": status, "validation_errors": errors, "diagnostics": diagnostics,
-            "profile": profile}
+    result = {"status": status, "validation_errors": errors, "diagnostics": diagnostics,
+              "profile": profile}
+    if profile_contract(contract) == BUILD1A:
+        result["lifetimes"] = lifetime["record"] if lifetime is not None else None
+    return result
 
 
 def summarize(rows, repetitions):
@@ -217,6 +234,12 @@ def main(argv=None):
                             "status": capture(["git", "-C", ROOT, "status", "--porcelain=v1"]),
                             "helpers": {name: digest(Path(__file__).with_name(name))
                                         for name in ("calibrate.py", "measure.py", "run.py", "workloads.py")}}
+        report["source"]["source_sha256"] = {name: digest(ROOT / name) for name in BUILD1A_SOURCE_CONTRACT}
+        if (report["source"]["revision"]["returncode"] or report["source"]["status"]["returncode"]
+                or report["source"]["status"]["stdout"]):
+            raise ValueError("calibration requires a clean committed checkout")
+        contract = resolve_observation_contract(report["source"]["revision"]["stdout"].strip(),
+                                                source_sha256=report["source"]["source_sha256"])
         report["status"] = "running"
         write_json(destination, report)
         for repetition in range(args.repetitions):
@@ -236,7 +259,8 @@ def main(argv=None):
                                if sampling else unsampled(command, directory, args.timeout))
                     write_json(directory / "measurement.json", receipt)
                     text = (directory / "stderr.txt").read_text(errors="replace")
-                    result = qualify(receipt, text, profile, output)
+                    result = qualify(receipt, text, profile, output, contract=contract)
+                    row["lifetimes"] = result.get("lifetimes")
                     if digest(snapshot) != source_input["sha256"]:
                         result["validation_errors"].append("input snapshot changed during calibration")
                         result["status"] = "measurement-error"

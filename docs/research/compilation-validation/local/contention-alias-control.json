@@ -1,0 +1,26 @@
+{
+  "scope": "Linux-only synthetic CPU contention; not a hosted macOS simulation",
+  "original_cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "selected_cpu": 0,
+  "competitors": 1,
+  "arm_watchdog_seconds": 125,
+  "attempts": [
+    {
+      "name": "corrected-alias-contention",
+      "returncode": 0,
+      "wall_seconds": 44.960495498000455
+    }
+  ],
+  "competitor_returncode": -15,
+  "cleanup": "owned competitor reaped"
+}
