@@ -1,0 +1,8 @@
+executables_sha256=6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed
+source_run=48063178086
+compiler=gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+compiler_target=x86_64-w64-mingw32
+probe 6b358ec06524bc5fec0889f8e3395215b25dc516e45e3c605d0621c79aed93d0 *probe-crt.exe
+probe a795692189aba85d5413a00e753b576f9c7f010749cf436b7c1ad85072c8be0e *probe-nocrt.exe
+probe_imports_crt=DLL Name: KERNEL32.dll DLL Name: api-ms-win-crt-environment-l1-1-0.dll DLL Name: api-ms-win-crt-heap-l1-1-0.dll DLL Name: api-ms-win-crt-math-l1-1-0.dll DLL Name: api-ms-win-crt-private-l1-1-0.dll DLL Name: api-ms-win-crt-runtime-l1-1-0.dll DLL Name: api-ms-win-crt-stdio-l1-1-0.dll DLL Name: api-ms-win-crt-string-l1-1-0.dll DLL Name: api-ms-win-crt-time-l1-1-0.dll 
+probe_imports_nocrt=DLL Name: KERNEL32.dll 

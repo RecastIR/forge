@@ -411,6 +411,8 @@ The Wine capture parent writes a `failure` record (`category=<loader|operation|c
 
 `crt_streams.launch` retains a `forge.wine-capture-failure.v1` record. It holds the parent's status, the readiness and exit records, the parent's `failure` record and the stream digests. A nonzero status without a `failure` record came from below the capture parent, in Wine. The fatal CRT observer (`amsg-exit/capture.c`) drains its child's pipes while it waits. It records the wait, termination and stream-drain results in `lifecycle.txt`, which failure retention keeps. It exits 2 for an observer failure, 3 for a child that did not terminate and 64 for invalid arguments.
 
+**Reading a Windows stall.** A guest whose only remaining thread is `ntdll!TppWorkerThread`, idle in `ntdll!NtWaitForWorkViaWorkerFactory` (`ntdll.dll+0xa3ec4` on the current runner build), returned from its entry point while a loader worker was still alive. Returning from a raw `/entry` point exits only the main thread, so the process ends only when its last thread does. This is the confirmed cause of the recurring Windows reference timeouts. Reference programs that load a DLL and return from their entry point remain exposed to it until they end through process exit. [Findings and remaining obligations](../../docs/research/reference-process-reliability.md#findings)
+
 None of this retries, extends a deadline or relaxes a comparison. The [reproduction workflow](../../.github/workflows/reference-reliability.yml) repeats the launches on hosted runners for research only. [CI.4 investigation](../../docs/research/reference-process-reliability.md)
 
 ### CI timing and worker selection
