@@ -577,6 +577,8 @@ jobs:
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
           /usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only
+      - name: Verify retained BUILD compilation evidence
+        run: python3 -B tests/benchmarks/compilation/test_historical_evidence.py
       - uses: ./.github/actions/llvm
       - name: Check whole-tree formatting
         id: formatting
@@ -770,7 +772,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.evidence.outcome == 'success'
         with:
-          name: windows-crt-stream-observations
+          # Keep unsuccessful observations when this job is retried.
+          name: windows-crt-stream-observations-a${{ github.run_attempt }}
           path: |
             windows-crt-evidence/
             !windows-crt-evidence/stream-observations/file-36.std*
@@ -944,7 +947,13 @@ jobs:
         env:
           JOBS: ${{ toJSON(needs) }}
           FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 -B tests/differential/coverage_report.py --jobs "$JOBS" --qualification-report build/differential/coverage/qualification.json
+        # Support-expansion PRs add the exact instruction-form IDs here. These
+        # bounded observations do not qualify their enclosing ADD or SHR forms.
+        run: >-
+          python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
+          --qualification-report build/differential/coverage/qualification.json
+          --require-qualified x86-64.observation.differential-flag-add
+          --require-qualified x86-64.observation.differential-shift-dword
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

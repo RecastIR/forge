@@ -4,6 +4,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import struct
 import subprocess
@@ -12,7 +13,7 @@ import unittest
 from unittest.mock import patch
 
 from amsg_exit import (check_forge_sweep, check_windows_reference, forge_messages, forge_stderr, PREFIX,
-                       prose_frame, summarize_case, windows_evidence, windows_observations)
+                       prose_frame, summarize_case, verify_windows, windows_evidence, windows_observations)
 from crt_streams import evidence, observe, observe_stream_case, stream_digest, stream_observation
 
 
@@ -141,6 +142,195 @@ class FatalCrtEvidence(unittest.TestCase):
         self.assertNotIn(diagnostic.hex(), observed["output"])
         with self.assertRaisesRegex(ValueError, "unexpected bytes"):
             stream_observation(37, 255, records + b"extra", diagnostic, row, False)
+
+
+class CaptureFailureDiagnostics(unittest.TestCase):
+    def test_stream_timeout_preserves_partial_bytes_and_original_failure(self):
+        stdout, stderr = b"partial record\0", b"#|"
+        for redirect in ("pipe", "file"):
+            with self.subTest(redirect=redirect), tempfile.TemporaryDirectory() as tmp:
+                destination = Path(tmp)
+                failure = subprocess.TimeoutExpired(["probe.exe", "47"], 20,
+                                                    output=stdout if redirect == "pipe" else None,
+                                                    stderr=stderr if redirect == "pipe" else None)
+
+                def launch(pe, args, wine, **streams):
+                    if redirect == "file":
+                        streams["stdout"].write(stdout)
+                        streams["stderr"].write(stderr)
+                    raise failure
+
+                with patch("crt_streams.launch", launch), self.assertRaises(subprocess.TimeoutExpired) as caught:
+                    observe_stream_case(None, 47, redirect, destination, {}, None)
+                self.assertIs(caught.exception, failure)
+                detail = json.loads((destination / f"{redirect}-47.timeout.json").read_bytes())
+                self.assertEqual((detail["case"], detail["redirect"], detail["timeout_seconds"], detail["status"]),
+                                 (47, redirect, 20, "timeout"))
+                for stream, data in (("stdout", stdout), ("stderr", stderr)):
+                    self.assertEqual((destination / f"{redirect}-47.{stream}").read_bytes(), data)
+                    self.assertEqual(detail["streams"][stream]["sha256"], hashlib.sha256(data).hexdigest())
+                    self.assertEqual(detail["streams"][stream]["size"], len(data))
+
+    def test_private_stream_timeout_does_not_publish_raw_diagnostics(self):
+        marker = b"private fatal diagnostic"
+        for case in (36, 37):
+            for redirect in ("pipe", "file"):
+                with self.subTest(case=case, redirect=redirect), tempfile.TemporaryDirectory() as tmp:
+                    destination = Path(tmp)
+                    failure = subprocess.TimeoutExpired(["probe.exe", str(case)], 20,
+                                                        output=marker, stderr=marker)
+
+                    def launch(pe, args, wine, **streams):
+                        if redirect == "file":
+                            streams["stdout"].write(marker)
+                            streams["stderr"].write(marker)
+                        raise failure
+
+                    with patch("crt_streams.launch", launch), self.assertRaises(subprocess.TimeoutExpired) as caught:
+                        observe_stream_case(None, case, redirect, destination, {}, None)
+                    self.assertIs(caught.exception, failure)
+                    paths = list(destination.iterdir())
+                    self.assertEqual([path.name for path in paths], [f"{redirect}-{case}.timeout.json"])
+                    retained = paths[0].read_bytes()
+                    for encoded in (marker, marker.hex().encode(), marker.decode().encode("utf-16-le")):
+                        self.assertNotIn(encoded, retained)
+                    self.assertFalse(any(row["retained"] for row in json.loads(retained)["streams"].values()))
+
+    def test_stream_timeout_distinguishes_unavailable_capture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp)
+            failure = subprocess.TimeoutExpired(["probe.exe", "47"], 20)
+            with patch("crt_streams.launch", side_effect=failure), self.assertRaises(subprocess.TimeoutExpired):
+                observe_stream_case(None, 47, "pipe", destination, {}, None)
+            self.assertFalse((destination / "pipe-47.stdout").exists())
+            self.assertFalse((destination / "pipe-47.stderr").exists())
+            detail = json.loads((destination / "pipe-47.timeout.json").read_bytes())
+            self.assertTrue(all(row == {"retained": False, "reason": "partial stream unavailable"}
+                                for row in detail["streams"].values()))
+
+    def test_timeout_retention_error_does_not_replace_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            failure = subprocess.TimeoutExpired(["probe.exe", "47"], 20, output=b"partial")
+            console = io.StringIO()
+            with (patch("crt_streams.launch", side_effect=failure),
+                  patch.object(Path, "write_bytes", side_effect=OSError("destination unavailable")),
+                  contextlib.redirect_stderr(console),
+                  self.assertRaises(subprocess.TimeoutExpired) as caught):
+                observe_stream_case(None, 47, "pipe", Path(tmp), {}, None)
+            self.assertIs(caught.exception, failure)
+            self.assertIn("Could not retain timeout evidence", console.getvalue())
+
+    @staticmethod
+    def windows_inputs(root):
+        inputs = root / "inputs"
+        inputs.mkdir()
+        fixture = b"fixture executable"
+        fixture_sha256 = hashlib.sha256(fixture).hexdigest()
+        (inputs / "fixture.exe").write_bytes(fixture)
+        manifest = f"{fixture_sha256}  fixture.exe\n".encode()
+        (inputs / "SHA256SUMS").write_bytes(manifest)
+        observer = root / "capture.exe"
+        observer.write_bytes(b"observer executable")
+        observer_sha256 = hashlib.sha256(observer.read_bytes()).hexdigest()
+        historical = {"pe_sha256": {"fixture.exe": fixture_sha256, "capture.exe": "old-observer"},
+                      "environment": {"dll_sha256": "dll-digest", "architecture": "AMD64", "user_ui_language": 1033},
+                      "observations": {"cases": {}, "error_id_sweep": []}}
+        return inputs, observer, observer_sha256, manifest, historical
+
+    def test_amsg_failure_retains_operational_records_and_omits_prose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs, observer, observer_sha256, manifest, historical = self.windows_inputs(root)
+            destination = root / "evidence"
+            marker = b"private CRT diagnostic"
+            operational = b"AllocConsole: Windows error 5\r\n"
+            status = b"exit=255\r\n"
+            failure = subprocess.CalledProcessError(1, ["observer", "--sweep"])
+            workspaces = []
+
+            def run(command, *, cwd, **options):
+                workspaces.append(cwd)
+                raw = cwd / "raw"
+                (raw / "unused-console-pipe").mkdir(parents=True)
+                (raw / "unused-console-pipe/launcher-stderr.bin").write_bytes(operational)
+                (raw / "31-pipe").mkdir()
+                (raw / "31-pipe/observation.txt").write_bytes(status)
+                (raw / "31-pipe/stderr.bin").write_bytes(marker)
+                (raw / "31-pipe/after.utf16le").write_bytes(marker.decode().encode("utf-16-le"))
+                (raw / "unneeded.exe").write_bytes(b"binary")
+                aggregate = {"environment": historical["environment"],
+                             "pe_sha256": {**historical["pe_sha256"], "capture.exe": observer_sha256},
+                             "cases": {"31": {"pipe": {"exit_code": 255, "stderr_hex": marker.hex()}}}}
+                (raw / "results.json").write_text(json.dumps(aggregate), encoding="utf-8")
+                raise failure
+
+            with (patch.dict(os.environ, {"PE_MANIFEST_SHA256": hashlib.sha256(manifest).hexdigest()}),
+                  patch("amsg_exit.windows_evidence", return_value=historical),
+                  patch("amsg_exit.subprocess.run", run), self.assertRaises(subprocess.CalledProcessError) as caught):
+                verify_windows(inputs, observer, observer_sha256, destination)
+            self.assertIs(caught.exception, failure)
+            self.assertFalse(workspaces[0].exists())
+            self.assertEqual((destination / "raw/unused-console-pipe/launcher-stderr.bin").read_bytes(), operational)
+            self.assertEqual((destination / "raw/31-pipe/observation.txt").read_bytes(), status)
+            retained = b"\n".join(path.read_bytes() for path in destination.rglob("*") if path.is_file())
+            for encoded in (marker, marker.hex().encode(), marker.decode().encode("utf-16-le")):
+                self.assertNotIn(encoded, retained)
+            self.assertEqual({path.relative_to(destination).as_posix() for path in destination.rglob("*")
+                              if path.is_file()},
+                             {"failure.json", "raw/unused-console-pipe/launcher-stderr.bin",
+                              "raw/31-pipe/observation.txt"})
+            report = json.loads((destination / "failure.json").read_bytes())
+            self.assertEqual(report["environment"], historical["environment"])
+            self.assertEqual(report["pe_sha256"]["capture.exe"], observer_sha256)
+            self.assertEqual(report["producer_manifest_sha256"], hashlib.sha256(manifest).hexdigest())
+            records = {row["path"]: row for row in report["records"]}
+            self.assertEqual(records["raw/31-pipe/stderr.bin"]["sha256"], hashlib.sha256(marker).hexdigest())
+            self.assertFalse(records["raw/31-pipe/stderr.bin"]["retained"])
+            self.assertEqual(report["failure"]["returncode"], 1)
+
+    def test_amsg_reference_mismatch_still_fails_and_retains_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs, observer, observer_sha256, manifest, historical = self.windows_inputs(root)
+            destination = root / "evidence"
+
+            def run(command, *, cwd, **options):
+                raw = cwd / "raw"
+                raw.mkdir()
+                aggregate = {"pe_sha256": {**historical["pe_sha256"], "capture.exe": observer_sha256},
+                             "environment": {**historical["environment"], "architecture": "different"}}
+                (raw / "results.json").write_text(json.dumps(aggregate), encoding="utf-8")
+                return subprocess.CompletedProcess(command, 0)
+
+            with (patch.dict(os.environ, {"PE_MANIFEST_SHA256": hashlib.sha256(manifest).hexdigest()}),
+                  patch("amsg_exit.windows_evidence", return_value=historical),
+                  patch("amsg_exit.subprocess.run", run),
+                  self.assertRaisesRegex(ValueError, "reference identity changed for architecture")):
+                verify_windows(inputs, observer, observer_sha256, destination)
+            report = json.loads((destination / "failure.json").read_bytes())
+            self.assertEqual(report["failure"]["type"], "ValueError")
+            self.assertEqual(report["environment"]["architecture"], "different")
+
+    def test_amsg_retention_failure_preserves_original_failure_and_previous_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs, observer, observer_sha256, manifest, historical = self.windows_inputs(root)
+            destination = root / "evidence"
+            destination.mkdir()
+            sentinel = destination / "previous.txt"
+            sentinel.write_bytes(b"previous failure")
+            failure = subprocess.CalledProcessError(1, ["observer", "--sweep"])
+            console = io.StringIO()
+            with (patch.dict(os.environ, {"PE_MANIFEST_SHA256": hashlib.sha256(manifest).hexdigest()}),
+                  patch("amsg_exit.windows_evidence", return_value=historical),
+                  patch("amsg_exit.subprocess.run", side_effect=failure),
+                  contextlib.redirect_stderr(console),
+                  self.assertRaises(subprocess.CalledProcessError) as caught):
+                verify_windows(inputs, observer, observer_sha256, destination)
+            self.assertIs(caught.exception, failure)
+            self.assertEqual(sentinel.read_bytes(), b"previous failure")
+            self.assertEqual(list(destination.iterdir()), [sentinel])
+            self.assertIn("Could not retain Windows fatal-probe failure evidence", console.getvalue())
 
 
 if __name__ == "__main__":

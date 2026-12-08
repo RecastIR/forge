@@ -36,6 +36,7 @@ the original inventory and evidence are unchanged.
 | Boundary | Status |
 | --- | --- |
 | Form identity, semantic obligations, case associations, explicit configurations and qualification accounting | CPU.3b foundation |
+| Reviewed ordinary observation identities, baseline transitions, named hosted acceptance and precise negative evidence | CPU.3b.1 hardening; no additional observers or instruction support |
 | Existing case definitions, comparison policies, native/differential runners and historical receipt validators | Reused owners; expectations and observations stay with them |
 | Direct ISA-specific LLVM lowering, current proof transfer, execution ownership and memory authority | Preserved production contracts |
 | Additional architectural observers and independent reference execution after target failure | Deferred to CPU.3c and later consumers |
@@ -78,7 +79,7 @@ existing [program contracts](program-architecture.md#design-contracts) and
 | **CPU-QI3 — Bounded claims** | Qualification applies only to declared forms, restrictions, inputs, observations, boundaries and configurations. Evidence sharing requires an explicit justification. |
 | **CPU-QI4 — Complete accounting** | Every applicable obligation and required configuration remains represented. Required observations cannot silently disappear or be replaced by optional evidence. |
 | **CPU-QI5 — Defined comparisons** | A defined mismatch cannot be hidden by an exclusion, mask, normalization or changed expected result. Every non-applicable effect has an architectural justification. |
-| **CPU-QI6 — Bound evidence** | Evidence consistently binds its inputs, original producer and comparison policy, applicable execution stages, artifacts and actual observations. A scalar pass cannot repair missing execution evidence. |
+| **CPU-QI6 — Bound evidence** | Evidence consistently binds its inputs, original producer and comparison policy, applicable execution stages, artifacts and actual observations. Fresh ordinary execution must also remain applicable to the reviewed observation implementation and case contract. A scalar pass cannot repair missing execution evidence or approve a changed observer. |
 | **CPU-QI7 — Distinct configurations** | Baseline, optimized and reference configurations retain separate outcomes even when their artifact bytes or observations coincide. |
 | **CPU-QI8 — Visible disagreement** | Reference disagreement and failed comparisons remain visible. Majority agreement and optional passes do not discharge an unresolved required mismatch. |
 | **CPU-QI9 — Evidence availability** | Missing, failed, unavailable, incompatible or incomplete evidence cannot satisfy a required qualification obligation. |
@@ -186,6 +187,50 @@ obligations and observation relationships that those manifests do not represent;
 it does not copy expected streams, scalar values or captured results. Production
 compilation has no dependency on the qualification tool or research code.
 
+### Reviewed ordinary observation contracts
+
+A stable case ID does not prove that the current fixture still observes the
+effects associated with it. Each ordinary association therefore references a
+reviewed, versioned observation contract in the same companion document. Several
+form associations can reuse one contract. The case owner continues to own its
+implementation, inputs, expectations and execution receipts.
+
+| Identity | Reviewed binding |
+| --- | --- |
+| Fixture | Existing stable case ID and source-content digests |
+| Shared projection and initialization | Relevant assembly helpers and the observer/harness implementation |
+| Manifest | Existing manifest path and exact content digest |
+| Enabled configuration | Digests of the selected case-owned Debug/Release definitions |
+| Input contract | Digest of the existing manifest's argument declaration; no copied vectors |
+| Comparison | Exact comparison-policy identity and source identities of its implementation |
+| Semantic scope | Reviewed observation names, boundary, limitations and source-scope rationale |
+
+The initial consumers remain `arithmetic/flag_add` (six ADD flag projections)
+and `arithmetic/shift_dword` (SHR result plus four flag projections). The shared
+assembly file is bound in full so changes to its initialization and projection
+macros cannot escape a top-level-function-only check. Other relevant helpers
+are explicitly listed in each contract. This is a conservative source scope,
+not an inferred dependency graph. Unrelated case definitions need no duplicate
+entry, input list or expected result in the qualification companion.
+
+The report compares those identities with the existing case owners. Any change
+identifies the reviewed and current values and requires reassessment. Fresh
+successful execution against changed code does not satisfy the old observation
+contract: current qualification becomes `stale`, with the execution outcome and
+observation-contract applicability retained separately. A changed source is not
+an instruction correctness defect. Already established failures and incompatible
+identities remain visible and cannot become a pass through reassessment.
+
+An intentional update adds a replacement contract version, retains the previous
+version unchanged, updates the applicable associations, and records the exact
+previous/replacement IDs and digests plus the reason in the reviewed baseline.
+Initial adoption has an explicit absent previous identity. The affected
+per-form baseline digests change too. Updating current digests alone does not
+establish review: comparison with the reviewed Git base rejects an unrecorded
+transition or a rewritten old contract. The explicit record is a request for
+maintainer review, not automated certification that approval occurred. Fresh
+execution under every required configuration remains necessary after the update.
+
 ## Admission and qualification accounting
 
 Admission and qualification are independent dimensions. Preserve admission
@@ -229,6 +274,33 @@ Complete evidence also requires a complete reviewed claim scope. Automation
 cannot infer every required architectural effect from an instruction name. A
 `qualified` result therefore means complete *within the explicit reviewed
 contract*, not correctness across all encodings, inputs or execution contexts.
+
+### Ordinary failures and unavailable evidence
+
+`coverage_report.py` remains the sole owner of ordinary execution validation.
+It retains structured negative facts at the point where it establishes them,
+alongside its original errors and case diagnostics. The qualification adapter
+consumes that fresh in-memory result; it neither reopens a second evidence
+format nor infers outcomes from error-message wording.
+
+| Owner evidence | Qualification treatment |
+| --- | --- |
+| Validated semantic mismatch | `failed` for the established case/execution variant |
+| Validated failure of a required stage | `failed` at the scope established by the owner |
+| Missing reference or producer; skipped or unexecuted stage | `unavailable` |
+| Contradictory producer, reference or artifact identity | `incompatible` evidence; cannot satisfy a claim |
+| Failure with no independent baseline/O2 attribution | Retain the broader producer/build/case failure; keep unestablished variant outcomes unavailable |
+| Passing case within a failed overall owner gate | No positive ordinary qualification imported |
+
+A producer or build failure is not duplicated as an independently observed
+failure of every variant or flag. Conversely, an established variant mismatch
+is not reduced to missing evidence. The report preserves broad owner outcomes,
+configuration outcomes and original failure details together. An applicable
+broader required failure makes the form summary `failed`, while unestablished
+baseline/O2 outcomes remain `unavailable`; the association's `owner_outcomes`
+records the scope that caused the form to fail.
+An incompatible cell is retained as such even where the existing form summary
+uses `failed` to express that complete qualification is blocked.
 
 ## Historical evidence and present applicability
 
@@ -376,13 +448,22 @@ claim. Missing required evidence blocks the expansion; a separate experimental
 path must stay explicitly isolated from supported admission. Existing gaps do
 not block unrelated changes and cannot justify extending a gap to new support.
 
-Use the report's explicit `--require-qualified FORM_ID` acceptance check for each
+Use the existing hosted regression gate's repeatable `--require-qualified FORM_ID`
+acceptance check for each
 changed form whose support is being expanded. It fails unless that named claim's
 current evidence derives `qualified`; the option is repeatable. This targets the
 requested expansion without imposing qualification of the entire existing
 inventory. Select the claim that describes the requested support: a qualified
 `observation` entry cannot substitute for the enclosing `instruction` claim.
-Passing that check still requires the semantic review below.
+Passing that check still requires the semantic review below. The supported
+selection mechanism is the explicit argument list in the `regression-gate`
+invocation of `coverage_report.py` in [the CI workflow](../.github/workflows/ci.yml).
+Add every affected **instruction-form ID** to that list in the support PR and
+describe those selections in its acceptance record. Merely retaining the two
+passing `observation` selections does not accept new instruction support.
+Selection is visible in the PR, and an unknown or unsatisfied explicitly selected
+ID cannot be silently omitted. Semantic review identifies all affected forms;
+there is no automatic instruction-support-change detector.
 
 ### Automated enforcement and maintainer review
 
@@ -392,7 +473,8 @@ Passing that check still requires the semantic review below.
 | Associations remain within declared case observations | Whether the required architectural obligations and observation boundary are complete |
 | Required configurations, references and producer compatibility are accounted for | Whether evidence sharing and the chosen reference independence are sufficient |
 | Evidence-derived outcomes preserve failure, unavailability and staleness | Whether exclusions and definedness rules follow the ISA/profile |
-| Reviewed associations and required observations/configurations cannot silently disappear | Whether an intentional scope change is justified and its effect on support is acceptable |
+| Reviewed associations, observation implementation identities and required observations/configurations cannot silently disappear | Whether an intentional scope change is justified and its effect on support is acceptable |
+| Every explicitly selected hosted claim must pass with its exact identity and kind | Whether the PR selected every instruction form whose support it expands |
 
 A passing structural validator establishes these mechanical relationships. It
 does not automatically prove the judgments in the right-hand column. Review must
@@ -406,7 +488,7 @@ Keep a small
 for the qualification contract, separate from the
 existing executable/differential coverage baselines. It protects form
 associations, required observations, configuration requirements, reference
-strength and comparison policies. A removed form, weakened obligation or promoted
+strength, comparison policies and reviewed ordinary observation contracts. A removed form, weakened obligation or promoted
 claim requires an explicit contract diff and maintainer review. Updating a local
 baseline is not evidence that a change has been approved; preserve a comparison
 with the reviewed base revision in the PR workflow.
@@ -425,6 +507,17 @@ revision that predates this file. Validation against the PR base catches
 changes to both the association and local baseline that would otherwise conceal
 a removal. The record makes a change reviewable; maintainer review decides
 whether the change is acceptable.
+
+The baseline also retains every reviewed observation-contract ID and digest,
+its case and whether associations currently select it. `observation_changes`
+records exact `from_id`, `from_sha256`, `to_id`, `to_sha256` and `reason` values
+for the case. The previous version cannot be edited or removed. Including the
+selected observation contract in each affected form's digest makes a fixture,
+manifest, helper or comparison change reviewable even when the form, obligation,
+case, association and enabled-configuration IDs are otherwise unchanged. A
+changed fixture plus matching updated expected results and fresh execution still
+requires this review transition. Old captures are never interpreted under the
+replacement contract.
 
 The baseline contains contract obligations and relationships, not expected values
 or duplicated execution receipts. New forms and stronger requirements can be
@@ -527,7 +620,9 @@ report from that same in-memory result:
 
 ```sh
 python3 -B tests/differential/coverage_report.py --jobs "$JOBS" \
-  --qualification-report build/differential/coverage/qualification.json
+  --qualification-report build/differential/coverage/qualification.json \
+  --require-qualified x86-64.observation.differential-flag-add \
+  --require-qualified x86-64.observation.differential-shift-dword
 ```
 
 `JOBS` is the existing GitHub `needs` context consumed by the regression gate;
@@ -536,8 +631,10 @@ standalone replacement for running those producers. The bridge accounts for
 the selected ordinary cases' Debug and Release baseline, O2 and Wine
 configurations through their original observation and comparison policies.
 Passing rows require a complete successful hosted evidence validation bound to
-the exact clean revision. An incomplete or failed owner result supplies no
-passing qualification rows and keeps its failure details visible.
+the exact clean revision and an applicable reviewed observation contract. An
+incomplete or failed owner result supplies no passing qualification rows and
+keeps validated failures, incompatibilities and unavailable evidence distinct at
+their established scopes.
 It does not read an asserted pass from a previous qualification or coverage JSON
 file. The ordinary case owners continue to define all inputs, expectations,
 producer responsibilities and evidence validation.
@@ -557,8 +654,25 @@ validated there and their broader effects remain unresolved. Keep the complete
 projection claims' exact scope instead of silently broadening them to force a
 `partial` status.
 
-The existing `regression-gate` invokes this option and uploads the resulting JSON
-in the same regression-coverage artifact directory. No additional native job,
+The existing `regression-gate` selects those two exact observation claims and
+uploads both reports in the same regression-coverage artifact directory. Use
+additional repeatable arguments for instruction-form claims required by a support
+PR. The hosted path calls the same `require_qualified()` implementation as the
+standalone tool, using the coverage owner's freshly validated in-memory result.
+It rejects unknown, unsupported/not-admitted, partial, unqualified, failed,
+unavailable, stale and incompatible required claims. An ordinary coverage pass
+cannot compensate for an unsatisfied named qualification requirement.
+
+Both JSON reports retain the requested IDs, each claim's kind and derived
+obligation/configuration outcomes, and the exact acceptance failures. Coverage
+retains `ordinary_gate` separately from the final gate result. A named acceptance
+failure returns a failing exit status after writing the ordinary coverage and
+qualification diagnostics. Selecting claims without `--qualification-report`
+still writes the default `build/differential/coverage/qualification.json`; there
+is no report-file import option. The hosted review compares the qualification
+baseline with the existing `FORGE_STYLE_BASE` revision.
+
+No additional native job,
 macOS allocation or comparison run is introduced. Default standalone inspection
 continues to show missing ordinary evidence because it does not accept local
 ordinary artifacts or previously exported summaries.

@@ -1,0 +1,32 @@
+forge-memory-trace 1
+name protection
+# VirtualProtect assigns read-only and read-write page state within eligible pages, reports the
+# previous protection, loses its output when the change makes the output read-only, and
+# rejects ranges, protections and outputs as Windows does.
+image 7 0x6000 headers 0x400
+section 0x1000 0x3000 rw
+section 0x4000 0x2000 r
+template 0x3000 writable fill 0x77
+row 0x1000 0x3000 0 0 rw
+row 0x4000 0x800 0 0 r
+malloc out 16
+protect image+0x1000 0x1000 2 out -> changed 8
+protect image+0x1000 0x1000 4 out -> changed 2
+write image+0x1000 01 -> ok
+protect image+0x1000 0x1000 2 out -> changed 4
+write image+0x1000 01 -> fault image+0x1000 permission
+protect image+0x1000 0x2000 4 out -> changed 2
+protect image+0x2000 0x10 2 image+0x2008 -> lost
+read image+0x2008 4 -> ok
+protect image+0x2000 1 4 out -> changed 2
+protect image+0x3000 0x1000 0x10 out -> unsupported
+protect image+0x3000 0 2 out -> failed 87
+protect image+0x3000 0x1000 0 out -> failed 87
+protect image+0x3000 0x1000 0x101 out -> failed 87
+protect image+0x4000 0x1000 2 out -> unsupported
+# Crossing the image end is ERROR_INVALID_ADDRESS, or ERROR_INVALID_PARAMETER past the
+# highest user address at the top base.
+protect image+0x5fff 2 2 out
+protect image-0x1000 0x1000 2 out -> failed 487
+read out 4 -> ok
+protect image+0x3000 0x1000 2 image+0x4000 -> failed 998

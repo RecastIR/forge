@@ -1,0 +1,41 @@
+forge-memory-trace 1
+name precedence
+# Exit evidence 9: a result that discards realization keeps its precedence over an allocation
+# failure. Each injected failure targets an operation whose probe or output would realize a
+# pristine page. Unsupported results and guest faults publish nothing, so they are reported
+# whatever the allocation does; only a result that publishes may become exhausted.
+image 6 0x9000
+section 0x1000 0x3000 rw
+section 0x5000 0x1000 r
+section 0x7000 0x2000 rw
+template 0x5000 writable fill 0x3c
+row 0x1000 0x3000 0 0 rw
+row 0x5000 0x1000 0 0x3000 r
+row 0x7000 0x7e0 0 0x4000 rw
+malloc out 64
+# The target lies in the hole after the read-only section.
+inject 1
+query image+0x6000 image+0x1000 48 -> unsupported
+# A region that ends at that hole is not described either.
+inject 1
+query image+0x5000 image+0x1ff8 48 -> unsupported
+# The result bytes reach unlent bytes of a writable section: the probe would realize the
+# output page, but the output is one Windows would accept, so the query is unsupported.
+inject 1
+query image+0x1000 image+0x77d0 48 -> unsupported
+# Execute protection, an ineligible range and a read-only target are unsupported.
+inject 1
+protect image+0x1000 0x1000 0x10 image+0x2000 -> unsupported
+inject 1
+protect image+0x7000 0x1000 2 image+0x2000 -> unsupported
+inject 1
+protect image+0x5000 0x1000 4 image+0x2000 -> unsupported
+# A write that faults publishes nothing.
+inject 1
+write image+0x3ffe 01020304 -> fault image+0x4000 unmapped
+# Results that publish their realization report the failure, and nothing is published.
+inject 1
+query 0x7fffffff0000 image+0x3000 48 -> exhausted
+inject 1
+query image+0x1000 image+0x3000 48 -> exhausted
+query image+0x1000 image+0x3000 48 -> described

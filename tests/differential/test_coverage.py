@@ -882,5 +882,176 @@ printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
             self.assertTrue(forge.is_file())
 
 
+class HostedQualificationAcceptanceTests(unittest.TestCase):
+    """Synthetic owner records exercise the real hosted adapter and named gate."""
+
+    CLAIMS = ("x86-64.observation.differential-flag-add",
+              "x86-64.observation.differential-shift-dword")
+
+    def invoke(self, names, *, mutate_owner=None, mutate_cases=None, adapter_error=None,
+               hosted=True, base_ref=""):
+        import qualification_evidence as evidence
+        from test_qualification_evidence import synthetic_hosted_result
+
+        owner_result = synthetic_hosted_result()
+        owner_result["fixture_count"] = 2
+        for summary in owner_result["configurations"].values():
+            summary.update(counts=dict.fromkeys(coverage.STATUSES, 0), by_category={},
+                           references_validated=2, passing_by_scope={"function": 2, "application": 0})
+            summary["counts"]["passed"] = 2
+        if mutate_owner:
+            mutate_owner(owner_result)
+        original_adapter = evidence.load_hosted_cases
+
+        def adapt(report):
+            self.assertIs(report, owner_result)
+            if adapter_error:
+                raise ValueError(adapter_error)
+            cases, metadata = original_adapter(report)
+            if mutate_cases:
+                mutate_cases(cases)
+            return cases, metadata
+
+        with tempfile.TemporaryDirectory(prefix="forge-hosted-qualification-gate-test-") as temporary:
+            root = Path(temporary)
+            argv = ["coverage_report.py"] + (["--jobs", "{}"] if hosted else [])
+            for name in names:
+                argv.extend(["--require-qualified", name])
+            output = io.StringIO()
+            with patch.object(coverage, "hosted_report", return_value=owner_result) as hosted_owner, \
+                    patch.object(coverage, "aggregate", return_value=owner_result) as local_owner, \
+                    patch.object(diff, "BUILD", root), \
+                    patch.object(evidence, "History") as history, \
+                    patch.object(evidence, "working_changes", return_value=[]), \
+                    patch.object(evidence, "load_hosted_cases", side_effect=adapt) as adapter, \
+                    patch.dict(os.environ, {"FORGE_TEST_RUN_ID": owner_result["run_id"],
+                                            "FORGE_STYLE_BASE": base_ref, "GITHUB_STEP_SUMMARY": ""}), \
+                    patch("sys.argv", argv), contextlib.redirect_stdout(output):
+                history.return_value.commit.return_value = owner_result["revision"]
+                result = coverage.main()
+            if hosted:
+                hosted_owner.assert_called_once()
+                local_owner.assert_not_called()
+                adapter.assert_called_once()
+            else:
+                local_owner.assert_called_once()
+                hosted_owner.assert_not_called()
+                adapter.assert_not_called()
+            folder = root / "differential/coverage"
+            return (result, diff.read_json(folder / "coverage.json"),
+                    diff.read_json(folder / "qualification.json"), output.getvalue())
+
+    def test_multiple_selected_observations_consume_live_owner_and_default_report(self):
+        import qualification
+
+        with patch.object(qualification, "require_qualified", wraps=qualification.require_qualified) as gate:
+            result, ordinary, report, summary = self.invoke(self.CLAIMS)
+        gate.assert_called_once()
+        self.assertEqual(gate.call_args.args[1], list(self.CLAIMS))
+        self.assertEqual(result, 0)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(ordinary["gate"], "passed")
+        acceptance = report["acceptance"]
+        self.assertEqual(acceptance, ordinary["qualification_acceptance"])
+        self.assertEqual(acceptance["required_claims"], list(self.CLAIMS))
+        self.assertEqual(acceptance["status"], "passed")
+        self.assertEqual(acceptance["failures"], [])
+        self.assertEqual([form["kind"] for form in acceptance["claims"]], ["observation", "observation"])
+        self.assertTrue(all(form["status"] == "qualified" for form in acceptance["claims"]))
+        self.assertTrue(all(form["status"] != "qualified" for form in report["forms"]
+                            if form["kind"] == "instruction"))
+        self.assertIn("Ordinary regression: **passed**", summary)
+
+    def test_passing_observation_does_not_satisfy_enclosing_instruction_claim(self):
+        name = "x86-64.add.r8-r8.low-byte.leaf"
+        result, ordinary, report, summary = self.invoke([self.CLAIMS[0], name])
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(ordinary["gate"], "failed")
+        self.assertEqual(report["evidence"]["ordinary_owner"]["gate"], "passed")
+        self.assertEqual(report["evidence"]["ordinary_owner"]["errors"], [])
+        observation, instruction = report["acceptance"]["claims"]
+        self.assertEqual(observation["status"], "qualified")
+        self.assertEqual((instruction["id"], instruction["kind"], instruction["status"]),
+                         (name, "instruction", "unqualified"))
+        self.assertTrue(instruction["obligations"])
+        self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
+                            for row in instruction["obligations"]))
+        self.assertIn("derived unqualified", report["acceptance"]["failures"][0])
+        self.assertIn("Ordinary regression: **passed**", summary)
+        self.assertIn("qualification acceptance: **failed**", summary)
+
+    def test_unknown_and_unsupported_selections_are_never_omitted(self):
+        names = [self.CLAIMS[0], "synthetic-test-only.unknown", "x86-64.shr.m32-cl.unsupported"]
+        result, ordinary, report, _ = self.invoke(names)
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(report["acceptance"]["required_claims"], names)
+        self.assertEqual([row["id"] for row in report["acceptance"]["claims"]], names)
+        self.assertEqual(report["acceptance"]["claims"][1]["status"], "unknown")
+        self.assertIsNone(report["acceptance"]["claims"][1]["kind"])
+        self.assertEqual(report["acceptance"]["claims"][2]["admission"]["status"], "unsupported")
+        self.assertEqual(len(report["acceptance"]["failures"]), 2)
+        self.assertTrue(any("required support claim is unknown" in text
+                            for text in report["acceptance"]["failures"]))
+
+    def test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success(self):
+        for outcome, status in (("failed", "failed"), ("incompatible", "failed"),
+                                ("unavailable", "unavailable"), ("stale", "stale"), ("missing", "partial")):
+            def mutate(cases):
+                configurations = cases["differential/arithmetic/flag_add"]["configurations"]
+                key = "differential-debug-baseline"
+                if outcome == "missing":
+                    del configurations[key]
+                    return
+                configurations[key].update(status=outcome, historical_status="passed" if outcome == "stale" else outcome,
+                                           reason="synthetic test-only qualification outcome")
+                if outcome == "stale":
+                    configurations[key]["source_applicability"]["status"] = "changed"
+            with self.subTest(outcome=outcome):
+                result, ordinary, report, _ = self.invoke([self.CLAIMS[0]], mutate_cases=mutate)
+                self.assertEqual(result, 1)
+                self.assertEqual(ordinary["ordinary_gate"], "passed")
+                self.assertEqual(ordinary["gate"], "failed")
+                self.assertEqual(report["acceptance"]["claims"][0]["status"], status)
+                self.assertIn(f"derived {status}", report["acceptance"]["failures"][0])
+
+    def test_failed_owner_cannot_import_its_unrelated_passing_cases(self):
+        def fail_owner(report):
+            report.update(gate="failed", errors=["synthetic unrelated producer failed"])
+        result, ordinary, report, _ = self.invoke(self.CLAIMS, mutate_owner=fail_owner)
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "failed")
+        self.assertTrue(all(row["status"] == "passed" for row in ordinary["cases"]))
+        self.assertTrue(all(row["status"] == "unavailable" for row in report["acceptance"]["claims"]))
+        self.assertIn("synthetic unrelated producer failed", report["evidence"]["ordinary_owner"]["errors"])
+
+    def test_structural_failure_retains_requested_claims_and_both_reports(self):
+        result, ordinary, report, summary = self.invoke(self.CLAIMS, adapter_error="synthetic producer identity conflict")
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(ordinary["gate"], "failed")
+        self.assertEqual(report["acceptance"]["required_claims"], list(self.CLAIMS))
+        self.assertEqual(report["forms"], [])
+        self.assertIn("synthetic producer identity conflict", report["acceptance"]["failures"])
+        self.assertIn("synthetic producer identity conflict", summary)
+
+    def test_named_acceptance_rejects_local_evidence_and_still_writes_reports(self):
+        result, ordinary, report, _ = self.invoke(self.CLAIMS, hosted=False)
+        self.assertEqual(result, 1)
+        self.assertEqual(ordinary["ordinary_gate"], "passed")
+        self.assertEqual(report["acceptance"]["required_claims"], list(self.CLAIMS))
+        self.assertTrue(any("requires fresh --jobs" in text for text in report["validation_failures"]))
+
+    def test_hosted_acceptance_compares_the_reviewed_base(self):
+        import qualification
+
+        baseline = qualification.read_json(qualification.BASELINE)
+        with patch.object(qualification, "previous_baseline", return_value=baseline) as previous:
+            result, _, _, _ = self.invoke(self.CLAIMS, base_ref="synthetic-test-only-reviewed-base")
+        self.assertEqual(result, 0)
+        previous.assert_called_once_with("synthetic-test-only-reviewed-base")
+
+
 if __name__ == "__main__":
     unittest.main()

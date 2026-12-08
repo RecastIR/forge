@@ -1,0 +1,31 @@
+forge-memory-trace 1
+name failed-publication
+# An allocation failure inside a transaction leaves every record as it was, maps to the
+# documented result, and the retried operation then succeeds. Each operation realizes a
+# pristine page, so its first allocation is reached.
+image 7 0x7000 headers 0x400
+section 0x1000 0x6000 rw
+template 0x6000 writable fill 0x42
+row 0x1000 0x6000 0 0 rw
+inject 1
+malloc a 24 -> enomem
+malloc a 24 -> ok
+inject 2
+malloc b 24 -> enomem
+malloc b 24 -> ok
+inject 1
+write image+0x1ffe 01020304 -> exhausted
+write image+0x1ffe 01020304 -> ok
+inject 1
+resolve image+0x3000 8 w -> exhausted
+resolve image+0x3000 8 w -> pointer
+inject 1
+protect image+0x2000 0x1000 2 image+0x4008 -> exhausted
+protect image+0x2000 0x1000 2 image+0x4008 -> changed 4
+inject 1
+query image+0x3000 image+0x5fd0 0x49 -> exhausted
+query image+0x3000 image+0x5fd0 0x49 -> described
+inject 1
+free a -> ok
+inject 1
+read image+0x1000 8 -> ok

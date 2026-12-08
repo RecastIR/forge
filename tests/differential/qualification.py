@@ -84,6 +84,13 @@ def validate_case(name, case, configurations):
     string(field(case, "comparison_policy", str), f"{name} comparison policy")
     string(field(case, "scope", str), f"{name} scope")
     strings(field(case, "limitations", list), f"{name} limitations")
+    for outcome in case.get("owner_outcomes", []):
+        require(outcome.get("status") in {"failed", "incompatible", "unavailable"},
+                f"{name}: broader owner evidence cannot assert positive qualification")
+        affected = strings(field(outcome, "configurations", list), f"{name} owner configurations", nonempty=True)
+        require(set(affected) <= configurations.keys(), f"{name}: unknown broader owner configuration")
+        string(field(outcome, "scope", str), f"{name} owner outcome scope")
+        string(field(outcome, "reason", str), f"{name} owner outcome reason")
     for config, outcome in field(case, "configurations", dict).items():
         require(config in configurations, f"{name}: unknown configuration {config}")
         require(outcome.get("status") in OUTCOMES, f"{name}/{config}: unknown evidence outcome")
@@ -105,8 +112,10 @@ def validate_case(name, case, configurations):
 
 
 def validate_contract(document, cases, configurations):
-    keys(document, {"schema_version", "implementation_baseline", "provenance", "forms"}, "association document")
-    require(field(document, "schema_version", int) == 1, "unsupported association schema")
+    version = field(document, "schema_version", int)
+    require(version in {1, 2}, "unsupported association schema")
+    fields = {"schema_version", "implementation_baseline", "provenance", "forms"}
+    keys(document, fields | ({"observation_contracts"} if version == 2 else set()), "association document")
     require(re.fullmatch(r"[0-9a-f]{40}", field(document, "implementation_baseline", str)),
             "invalid implementation baseline")
     provenance = field(document, "provenance", dict)
@@ -124,6 +133,7 @@ def validate_contract(document, cases, configurations):
                 f"{name}: execution variant is incompatible with configuration role")
     for name, case in cases.items():
         validate_case(name, case, configurations)
+    observation_contracts = validate_observation_contracts(document, cases)
 
     forms, identities, obligation_ids = set(), set(), set()
     for form in field(document, "forms", list):
@@ -163,8 +173,9 @@ def validate_contract(document, cases, configurations):
 
         associated = set()
         for association in field(form, "associations", list):
-            keys(association, {"case", "obligations", "configurations", "comparison_policy", "scope",
-                               "limitations", "required"}, f"{name} association")
+            fields = {"case", "obligations", "configurations", "comparison_policy", "scope", "limitations", "required"}
+            ordinary = str(association.get("case", "")).startswith("differential/")
+            keys(association, fields | ({"observation_contract"} if ordinary else set()), f"{name} association")
             case_id = identity(association["case"], f"{name} case")
             require(case_id in cases, f"{name}: unknown case reference {case_id}")
             require(case_id not in associated, f"{name}: duplicate case association {case_id}")
@@ -173,6 +184,10 @@ def validate_contract(document, cases, configurations):
             observed = strings(association["obligations"], f"{name}/{case_id} obligations", nonempty=True)
             require(set(observed) <= obligations.keys(), f"{name}/{case_id}: unknown obligation reference")
             case = cases[case_id]
+            if ordinary:
+                reviewed = association["observation_contract"]
+                require(reviewed in observation_contracts and observation_contracts[reviewed]["case"] == case_id,
+                        f"{name}/{case_id}: missing or incompatible reviewed observation contract")
             for oid in observed:
                 obligation = obligations[oid]
                 require(obligation["classification"] == "required",
@@ -181,28 +196,93 @@ def validate_contract(document, cases, configurations):
                         f"{name}/{oid}: observation outside case declared scope: {case_id}")
             configs = strings(association["configurations"], f"{name}/{case_id} configurations")
             require(set(configs) <= configurations.keys(), f"{name}/{case_id}: unknown associated configuration")
+            if ordinary:
+                defined = observation_contracts[association["observation_contract"]]["definition"]["configurations"]
+                require(all(config.startswith("differential-") and config.split("-")[1] in defined for config in configs),
+                        f"{name}/{case_id}: observation contract does not bind all associated build configurations")
             require(association["comparison_policy"] == case["comparison_policy"],
                     f"{name}/{case_id}: comparison policy differs from case owner")
             string(association["scope"], f"{name}/{case_id} evidence scope")
             strings(association["limitations"], f"{name}/{case_id} limitations", nonempty=True)
 
 
+def contract_path(value, label):
+    string(value, label)
+    require(not Path(value).is_absolute() and ".." not in Path(value).parts
+            and Path(value).as_posix() == value, f"{label}: invalid repository path")
+
+
+def contract_digest(value, label):
+    require(type(value) is str and DIGEST.fullmatch(value), f"{label}: invalid SHA-256 identity")
+
+
+def validate_observation_contracts(document, cases):
+    """Validate review data, never interpret a current digest as approval."""
+    records = {}
+    for row in document.get("observation_contracts", []):
+        keys(row, {"id", "case", "sources", "manifest", "definition", "inputs_sha256", "observations",
+                   "comparison_policy", "scope", "limitations", "source_scope"}, "observation contract")
+        name = identity(row["id"], "observation contract")
+        require(name not in records, f"duplicate observation contract: {name}")
+        records[name] = row
+        require(row["case"] in cases and row["case"].startswith("differential/"),
+                f"{name}: unknown ordinary observation case")
+        strings(row["observations"], f"{name} observations", nonempty=True)
+        strings(row["limitations"], f"{name} limitations", nonempty=True)
+        for key in ("comparison_policy", "scope", "source_scope"):
+            string(row[key], f"{name} {key}")
+        sources = field(row, "sources", dict)
+        require(sources, f"{name}: empty observation source scope")
+        for path, value in sources.items():
+            contract_path(path, f"{name} source")
+            contract_digest(value, f"{name}/{path}")
+        keys(row["manifest"], {"path", "sha256"}, f"{name} manifest")
+        contract_path(row["manifest"]["path"], f"{name} manifest")
+        contract_digest(row["manifest"]["sha256"], f"{name} manifest")
+        keys(row["definition"], {"path", "configurations"}, f"{name} definition")
+        require(row["definition"]["path"] == "tests/differential/cases.json",
+                f"{name}: ordinary definition must retain its existing owner")
+        defined = field(row["definition"], "configurations", dict)
+        require(defined and set(defined) <= {"debug", "release"}, f"{name}: invalid definition configurations")
+        for config, value in defined.items():
+            contract_digest(value, f"{name} definition/{config}")
+        contract_digest(row["inputs_sha256"], f"{name} inputs")
+    return records
+
+
 def contract_projection(document):
     """Review footprint: obligations and evidence relationships, never captured results."""
     rows = []
+    reviewed = {row["id"]: row for row in document.get("observation_contracts", [])}
     for form in document["forms"]:
         # Freeze explanations too: reclassifying an effect by editing only its prose
         # must be a visible contract change, not a way around an enabled obligation.
         contract = {key: form[key] for key in ("kind", "identity", "admission", "obligations", "associations")}
         contract["obligations"] = sorted(contract["obligations"], key=lambda item: item["id"])
         contract["associations"] = sorted(contract["associations"], key=lambda item: item["case"])
+        selected = sorted({row["observation_contract"] for row in contract["associations"]
+                           if "observation_contract" in row})
+        if selected:
+            contract["observation_contracts"] = [reviewed[name] for name in selected]
         rows.append({"id": form["id"], "contract_sha256": digest(contract)})
     return sorted(rows, key=lambda item: item["id"])
 
 
+def observation_projection(document):
+    active = {row["observation_contract"] for form in document["forms"] for row in form["associations"]
+              if "observation_contract" in row}
+    return sorted([{"id": row["id"], "case": row["case"], "contract_sha256": digest(row),
+                    "active": row["id"] in active} for row in document.get("observation_contracts", [])],
+                  key=lambda row: row["id"])
+
+
 def baseline_entries(baseline):
-    keys(baseline, {"schema_version", "required_forms", "changes"}, "reviewed baseline")
-    require(field(baseline, "schema_version", int) == 1, "unsupported qualification baseline")
+    version = field(baseline, "schema_version", int)
+    require(version in {1, 2}, "unsupported qualification baseline")
+    fields = {"schema_version", "required_forms", "changes"}
+    keys(baseline, fields | ({"observation_contracts", "observation_changes"} if version == 2 else set()),
+         "reviewed baseline")
+    observation_baseline(baseline)
     result = {}
     for row in field(baseline, "required_forms", list):
         keys(row, {"id", "contract_sha256"}, "baseline form")
@@ -222,16 +302,71 @@ def baseline_entries(baseline):
     return result
 
 
+def observation_baseline(baseline):
+    records, active = {}, {}
+    for row in baseline.get("observation_contracts", []):
+        keys(row, {"id", "case", "contract_sha256", "active"}, "baseline observation contract")
+        name = identity(row["id"], "baseline observation contract")
+        identity(row["case"], f"{name} case")
+        require(name not in records, f"duplicate baseline observation contract: {name}")
+        contract_digest(row["contract_sha256"], name)
+        require(type(row["active"]) is bool, f"{name}: active must be boolean")
+        records[name] = row
+        if row["active"]:
+            require(row["case"] not in active, f"{row['case']}: multiple active observation contracts")
+            active[row["case"]] = row
+    for row in baseline.get("observation_changes", []):
+        keys(row, {"case", "from_id", "from_sha256", "to_id", "to_sha256", "reason"},
+             "observation contract review transition")
+        identity(row["case"], "observation transition case")
+        for side in ("from", "to"):
+            name, value = row[side + "_id"], row[side + "_sha256"]
+            require((name is None) == (value is None), "incomplete observation transition identity")
+            if name is not None:
+                identity(name, "observation transition")
+                contract_digest(value, name)
+        require(row["from_id"] != row["to_id"], "observation update must retain the previous immutable version")
+        string(row["reason"], "observation change needs a review reason")
+    return records, active
+
+
+def check_observation_baseline(document, baseline, previous):
+    required = baseline.get("observation_contracts", [])
+    require(observation_projection(document) == required,
+            "reviewed observation baseline differs from retained contracts or active associations")
+    current, active = observation_baseline(baseline)
+    old, old_active = observation_baseline(previous or {})
+    for name, row in old.items():
+        require(name in current and all(current[name][key] == row[key]
+                                       for key in ("case", "contract_sha256")),
+                f"{name}: previous reviewed observation contract must be retained unchanged")
+    if previous is None:
+        return []
+    changes = []
+    for case_id in sorted(active.keys() | old_active.keys()):
+        before, after = old_active.get(case_id, {}), active.get(case_id, {})
+        if before.get("id") == after.get("id"):
+            continue
+        matches = [row for row in baseline.get("observation_changes", []) if row["case"] == case_id
+                   and row["from_id"] == before.get("id") and row["from_sha256"] == before.get("contract_sha256")
+                   and row["to_id"] == after.get("id") and row["to_sha256"] == after.get("contract_sha256")]
+        require(len(matches) == 1,
+                f"{case_id}: observation contract changed without one explicit old/new contract review record")
+        changes.append(matches[0])
+    return changes
+
+
 def check_baseline(document, baseline, previous=None):
     current = {row["id"]: row["contract_sha256"] for row in contract_projection(document)}
     required = baseline_entries(baseline)
+    observation_changes = check_observation_baseline(document, baseline, previous)
     require(current == required,
             "reviewed qualification baseline differs: "
             f"removed {sorted(required.keys() - current.keys())}, "
             f"unlisted {sorted(current.keys() - required.keys())}, "
             f"changed {sorted(name for name in current.keys() & required.keys() if current[name] != required[name])}")
     if previous is None:
-        return []
+        return observation_changes
     old = baseline_entries(previous)
     changes = []
     for name in sorted(old.keys() | current.keys()):
@@ -241,7 +376,7 @@ def check_baseline(document, baseline, previous=None):
                    and row["from_sha256"] == old.get(name) and row["to_sha256"] == current.get(name)]
         require(len(matches) == 1, f"{name}: baseline changed without one explicit old/new contract review record")
         changes.append(matches[0])
-    return changes
+    return changes + observation_changes
 
 
 def previous_baseline(ref):
@@ -272,14 +407,21 @@ def combine(statuses):
     return "passed" if statuses else "missing"
 
 
-def configuration_cell(obligation, config, associations, cases):
+def associated_outcome(association, case, config, observation_contracts):
+    from qualification_observations import applicable_outcome
+
+    outcome = case["configurations"].get(config, missing_outcome("case has no evidence for this execution configuration"))
+    reviewed = observation_contracts.get(association.get("observation_contract"))
+    return applicable_outcome(outcome, reviewed)
+
+
+def configuration_cell(obligation, config, associations, cases, observation_contracts):
     relevant = [row for row in associations if obligation["id"] in row["obligations"]
                 and config in row["configurations"]]
     mandatory = [row for row in relevant if row["required"]]
     evidence, required_statuses, historical = [], [], []
     for row in relevant:
-        outcome = cases[row["case"]]["configurations"].get(
-            config, missing_outcome("case has no evidence for this execution configuration"))
+        outcome = associated_outcome(row, cases[row["case"]], config, observation_contracts)
         evidence.append({"case": row["case"], "required": row["required"], **outcome})
         if row["required"]:
             required_statuses.append(outcome["status"])
@@ -330,20 +472,19 @@ def status_for(obligations, historical=False):
     return "unqualified" if required else "unknown"
 
 
-def derive_form(form, cases, configurations):
+def derive_form(form, cases, configurations, observation_contracts):
     obligations = []
     for obligation in form["obligations"]:
         cells, supplemental = [], []
         if obligation["classification"] == "required":
-            cells = [configuration_cell(obligation, config, form["associations"], cases)
+            cells = [configuration_cell(obligation, config, form["associations"], cases, observation_contracts)
                      for config in obligation["required_configurations"]]
             for association in form["associations"]:
                 if obligation["id"] not in association["obligations"]:
                     continue
                 for config in association["configurations"]:
                     if config not in obligation["required_configurations"]:
-                        outcome = cases[association["case"]]["configurations"].get(
-                            config, missing_outcome("supplementary case configuration is missing"))
+                        outcome = associated_outcome(association, cases[association["case"]], config, observation_contracts)
                         supplemental.append({"case": association["case"], "configuration": config, **outcome})
         obligations.append({**obligation, "configurations": cells,
                             "supplemental_evidence": supplemental,
@@ -351,6 +492,11 @@ def derive_form(form, cases, configurations):
                             if obligation["classification"] == "required" else []})
     current = status_for(obligations)
     historical = status_for(obligations, historical=True)
+    owner_outcomes = [outcome for row in form["associations"]
+                      for outcome in cases[row["case"]].get("owner_outcomes", [])
+                      if set(outcome["configurations"]) & set(row["configurations"])]
+    if any(row["status"] in {"failed", "incompatible"} for row in owner_outcomes):
+        current = "failed"
     if form["admission"]["status"] == "unsupported":
         require(current != "qualified" and historical != "qualified",
                 f"{form['id']}: unsupported form cannot be promoted as qualified")
@@ -364,8 +510,9 @@ def derive_form(form, cases, configurations):
         case = cases[row["case"]]
         associated_evidence.append({**row, "case_scope": case["scope"],
                                     "case_limitations": case["limitations"],
-                                    "outcomes": {name: case["configurations"].get(
-                                        name, missing_outcome("case configuration is missing"))
+                                    "owner_outcomes": [outcome for outcome in case.get("owner_outcomes", [])
+                                                       if set(outcome["configurations"]) & set(row["configurations"])],
+                                    "outcomes": {name: associated_outcome(row, case, name, observation_contracts)
                                         for name in row["configurations"]}})
     return {"id": form["id"], "label": form["label"], "kind": form["kind"], "identity": form["identity"],
             "admission": form["admission"], "status": current, "historical_status": historical,
@@ -373,10 +520,17 @@ def derive_form(form, cases, configurations):
 
 
 def evaluate(document, cases, configurations, baseline, previous=None):
+    from qualification_observations import assess
+
     validate_contract(document, cases, configurations)
     changes = check_baseline(document, baseline, previous)
+    active = {row["observation_contract"] for form in document["forms"] for row in form["associations"]
+              if "observation_contract" in row}
+    observation_contracts = {row["id"]: assess(row, cases[row["case"]])
+                             for row in document.get("observation_contracts", []) if row["id"] in active}
     return {"schema": "forge.instruction-qualification.v1", "implementation_baseline": document["implementation_baseline"],
-            "forms": [derive_form(form, cases, configurations) for form in document["forms"]],
+            "forms": [derive_form(form, cases, configurations, observation_contracts) for form in document["forms"]],
+            "observation_contracts": list(observation_contracts.values()),
             "contract_changes_requiring_review": changes, "validation_failures": [],
             "scope": "Bounded obligations only; no overall ISA certification denominator."}
 
@@ -419,9 +573,16 @@ def text_report(report):
                              f"(historical {evidence['historical_status']}; {evidence['case']})")
         for association in form["associations"]:
             lines.append(f"  Case {association['case']}: {association['scope']}")
+            for outcome in association["owner_outcomes"]:
+                lines.append(f"    Owner outcome: {json.dumps(outcome, sort_keys=True)}")
             for limitation in association["limitations"]:
                 lines.append(f"    Limit: {limitation}")
     metadata = report.get("evidence", {})
+    for reviewed in report.get("observation_contracts", []):
+        lines.extend(["", f"Observation contract {reviewed['id']}: {reviewed['status']}",
+                      f"  {reviewed['reason']}"])
+        for change in reviewed["changed_identities"]:
+            lines.append(f"  Changed {change['identity']}: {json.dumps(change, sort_keys=True)}")
     if metadata:
         lines.extend(["", "Evidence applicability:", json.dumps(metadata, sort_keys=True, indent=2)])
     lines.extend(["", report.get("scope", "Structural validation did not complete.")])

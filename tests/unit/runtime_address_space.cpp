@@ -1342,7 +1342,7 @@ namespace {
         ProcessImage image(artifact);
         REQUIRE(image.prepare() == FORGE_RT_OK);
         REQUIRE(image.reserveImportAddresses(4096, 16) == FORGE_RT_OK);
-        image.reservePrimaryStackSlot();
+        REQUIRE(image.reservePrimaryStackSlot() == FORGE_RT_OK);
         const auto &space = image.instance.addressSpace;
         const auto imports = image.functionAddresses;
         const std::array claims{image.backings[0].claim, image.backings[1].claim};

@@ -408,6 +408,100 @@ def hosted_case(row, case, build, producer):
                   "ordinary baseline/O2 canonical IR bindings differ")
 
 
+def owner_configurations(outcome):
+    """Map an owner's explicit scope, without inferring a failed variant."""
+    build = outcome.get("config")
+    producer = outcome.get("producer")
+    if build is None:
+        build = {"macos-dev": "release", "macos-sanitize": "debug"}.get(producer)
+    builds = [build] if build in ("debug", "release") else []
+    if not builds and producer == "windows-fixtures":
+        builds = ["debug", "release"]
+    variants = ["baseline", "o2", "wine"]
+    if outcome["scope"] == "fixture-variant":
+        variant = outcome.get("variant")
+        pilot.require(variant in ("baseline", "o2"), "ordinary owner negative evidence has unknown variant")
+        variants = [variant]
+    elif outcome["scope"] == "reference":
+        variants = ["wine"]
+    elif producer in ("macos-dev", "macos-sanitize"):
+        variants = ["baseline", "o2"]
+    return [f"differential-{build}-{variant}" for build in builds for variant in variants]
+
+
+def negative_owner_outcomes(owner):
+    """Read negative facts produced by the existing execution validator only."""
+    outcomes = owner.get("qualification_outcomes", [])
+    pilot.require(isinstance(outcomes, list), "ordinary owner negative outcomes must be a list")
+    for outcome in outcomes:
+        pilot.require(isinstance(outcome, dict) and outcome.get("status") in {"failed", "unavailable", "incompatible"}
+                      and outcome.get("scope") in {"producer", "build", "fixture-build", "fixture-variant", "reference"},
+                      "ordinary owner negative evidence has unknown status or scope")
+        field(outcome, "stage", str)
+        field(outcome, "reason", str)
+    return outcomes
+
+
+def failed_hosted_cases(report, selected, cases):
+    """Preserve established negatives, keeping broader failures out of variants.
+
+    A hosted stage failure does not establish that every fixture, variant or
+    individual projected effect failed. Case-level owner outcomes retain that
+    wider attribution; the qualification evaluator consumes the failed required
+    boundary separately. Passing rows remain unavailable after any owner failure.
+    """
+    broad = negative_owner_outcomes(report)
+    for name, case in cases.items():
+        if not name.startswith("differential/"):
+            continue
+        case["owner_outcomes"] = []
+        for outcome in case["configurations"].values():
+            outcome.update(status="unavailable", historical_status="unavailable",
+                           reason="Hosted owner gate failed; no positive evidence imported. See ordinary_owner for exact failures.")
+        fixture = name.removeprefix("differential/")
+        relevant = [outcome for outcome in broad if outcome.get("fixture_id", fixture) == fixture]
+        for outcome in relevant:
+            configurations = owner_configurations(outcome)
+            if configurations:
+                case["owner_outcomes"].append({**outcome, "configurations": configurations})
+        for row in selected:
+            if row.get("fixture_id") != fixture:
+                continue
+            build = row.get("config")
+            if build not in ("debug", "release"):
+                continue
+            outcomes = negative_owner_outcomes(row)
+            # Older in-memory owner rows can establish an overall semantic
+            # mismatch without recording which baseline/O2 comparison failed.
+            # Keep it at fixture/build scope; never parse its prose for a variant.
+            if not outcomes and row.get("status") == "failed":
+                outcomes = [dict(status="failed", scope="fixture-build", stage="comparison",
+                                 fixture_id=fixture, config=build,
+                                 reason=row.get("reason") or "Validated owner comparison failed.")]
+            for outcome in outcomes:
+                pilot.require(outcome.get("fixture_id") == fixture and outcome.get("config") == build,
+                              "ordinary owner negative evidence differs from its case/configuration")
+                configurations = owner_configurations(outcome)
+                blockers = [fact for fact in case["owner_outcomes"]
+                            if fact["status"] in {"incompatible", "unavailable"}
+                            and set(configurations) & set(fact["configurations"])]
+                if blockers:
+                    # Exact original diagnostics remain in ordinary_owner. A
+                    # contradictory/missing producer cannot attest a new failure.
+                    continue
+                if outcome["scope"] not in {"fixture-variant", "reference"}:
+                    case["owner_outcomes"].append({**outcome, "configurations": configurations})
+                    continue
+                for configuration in configurations:
+                    target = case["configurations"][configuration]
+                    target.update(status=outcome["status"], historical_status=outcome["status"],
+                                  reason=outcome["reason"], failure_scope=outcome["scope"],
+                                  observation_scope="Owner failure is scoped to this fixture/configuration, not individual projected effects.")
+                    target["provenance"].update(owner_run_id=report.get("run_id"),
+                                                source_revision=report.get("revision"),
+                                                owner_outcome=outcome)
+
+
 def load_hosted_cases(report):
     """Associate the coverage owner's fresh, in-memory hosted result only.
 
@@ -424,18 +518,16 @@ def load_hosted_cases(report):
     selected = [row for row in field(report, "cases", list) if row.get("fixture_id") in ORDINARY_OBSERVATIONS]
     metadata["ordinary_owner"] = {
         "gate": report.get("gate"), "revision": report.get("revision"), "run_id": report.get("run_id"),
-        "errors": field(report, "errors", list),
-        "case_outcomes": [{key: row[key] for key in ("fixture_id", "config", "status", "reason") if key in row}
+        "errors": list(field(report, "errors", list)),
+        "jobs": report.get("jobs", {}), "job_stages": report.get("job_stages", {}),
+        "qualification_outcomes": report.get("qualification_outcomes", []),
+        "case_outcomes": [{key: row[key] for key in ("fixture_id", "config", "status", "reason", "stages",
+                                                     "reference_status", "qualification_outcomes", "recorded_failure") if key in row}
                           for row in selected],
     }
     if report.get("gate") != "passed":
         pilot.require(report.get("gate") == "failed", "ordinary owner has an unknown gate outcome")
-        for name, case in cases.items():
-            if not name.startswith("differential/"):
-                continue
-            for outcome in case["configurations"].values():
-                outcome.update(status="unavailable", historical_status="unavailable",
-                               reason="Hosted owner gate failed; no positive evidence imported. See ordinary_owner for exact failures.")
+        failed_hosted_cases(report, selected, cases)
         metadata["incomplete"] = True
         return cases, metadata
 

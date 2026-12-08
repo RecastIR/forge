@@ -1,4 +1,4 @@
-# CPU.3b implementation and validation
+# CPU.3b and CPU.3b.1 implementation and validation
 
 ## Baseline and scope
 
@@ -20,6 +20,22 @@ validation records are unchanged. Its 49 support categories remain historical
 audit categories with unknown whole-category qualification. The retained pilot's
 2,320 scalar observations and zero observed mismatches are historical results,
 not new observations produced by CPU.3b's offline validation.
+
+CPU.3b.1 continues from reviewed PR #68 revision
+[`fd9699ef06b71e23b6fabe4bade1fecbb9494d97`](https://github.com/RecastIR/forge/commit/fd9699ef06b71e23b6fabe4bade1fecbb9494d97).
+It closes ordinary observation-contract binding, fresh hosted named acceptance,
+and precise failure accounting. The original baseline, adopted CPU-QD1–12,
+CPU-QI identifiers and bounded inventory are retained. No production compiler or
+runtime source, instruction support, fixture input or expected value changes.
+
+The final integration includes `main` at
+`4726d08f9c27431ac1067423f9a8346ac30bc6c6`. Its existing BUILD instrumentation
+changed `compiler/src/lift/lift.cpp`, one of the historical audit's 39 files.
+Consequently, the original inventory still validates at its recorded audit
+revision, while its current source applicability correctly reports that path as
+changed. CPU.3b.1 preserves the audit and does not refresh or promote it. The
+CPU and BUILD Linux validation steps both remain after resolving their insertion
+conflict; current main's other changes are preserved.
 
 ## Implementation decisions
 
@@ -83,10 +99,15 @@ fixture inputs and projections only:
 | `x86-64.observation.differential-flag-add` | Six arithmetic flag projections from the existing `flag_add` case; no ADD destination result or full-state claim |
 | `x86-64.observation.differential-shift-dword` | The existing `shift_dword` result and four declared flags; no AF/OF or full-register-preservation claim |
 
-A failed owner gate imports no positive ordinary evidence. The adapter reports
-that evidence as unavailable and retains the owner's exact failures without
-guessing which unvalidated individual variant failed. A bridge failure also
-fails the requested check while preserving the original coverage diagnostics.
+A failed owner gate imports no positive ordinary evidence. CPU.3b.1 preserves
+validated negative facts at the scope the owner established: fixture/variant
+comparison or native-stage failure, shared fixture/build failure, reference
+incompatibility, or broader build/producer failure. Missing/skipped evidence is
+unavailable. A broader failure is retained in `owner_outcomes` and can fail the
+form without manufacturing independent failures in baseline and O2. A fixture
+comparison failure does not localize a defect to each projected flag. Original
+owner errors are copied before later qualification acceptance errors are added,
+so ordinary regression and qualification failure remain separate.
 
 ### Conservative applicability
 
@@ -113,6 +134,52 @@ reviewed Git base catches coordinated changes to both the association and local
 baseline unless an exact old/new digest transition and reason are recorded.
 That record requires review; it does not certify approval. The baseline follows
 the existing `CODEOWNERS` convention with `@ziflex` as owner.
+
+CPU.3b.1 extends that footprint to reviewed ordinary observation contracts.
+The two existing cases each have one versioned contract in the existing
+association document; the ADD/SHR instruction associations and bounded observation
+associations reuse those same records. Contracts store identities and semantic
+scope, without copying implementation, inputs, expected results or receipts.
+The new `qualification_observations.py` helper reads the existing owners and
+compares their content identities using the existing SHA-256 helper.
+
+The reviewed source scope includes the complete shared integer assembly file
+(initialization, leaf/finish and flag-projection macros), Windows driver and
+local input/stream headers, native decimal-pair harness, applicable build rules,
+case readers, target/reference observer implementations and exact comparison
+helpers. Relevant case definitions are hashed per existing case/configuration,
+and the manifest and its input declaration remain with their current owners.
+This conservative explicit scope includes the reference runner's transitive
+capture/image inputs; it introduces no dependency inference engine.
+
+A changed identity is listed with reviewed and current values. Fresh matching
+execution stays visible as an execution outcome but cannot satisfy the obsolete
+observation contract. The report derives reassessment/staleness without claiming
+an instruction defect. Replacements retain the previous version unchanged and
+require exact old/new contract IDs and digests with a reason, alongside the
+affected per-form baseline transitions. These records expose intended review;
+they do not assert that a maintainer has approved it. Fresh evidence remains a
+separate requirement after an accepted transition.
+
+### Hosted CPU-D9 acceptance
+
+The existing `regression-gate` now explicitly selects both bounded ordinary
+observation claims using repeatable `--require-qualified` arguments to
+`coverage_report.py`. This workflow argument list is the supported PR-visible
+selection mechanism. Instruction-support PRs add their actual instruction-form
+IDs to it; neither passing observation automatically qualifies its enclosing
+instruction. Unrelated historical debt is still reported without becoming an
+implicit required claim.
+
+The path passes the owner's freshly validated in-memory result through the
+existing adapter, `evaluate()` and `require_qualified()`. There is no imported
+asserted-success JSON or alternate status evaluator. Unknown, non-admitted,
+incomplete, failed, unavailable, stale and incompatible selected claims fail the
+acceptance requirement. Both reports retain selected identities/kinds, derived
+obligations and exact failures. Coverage records `ordinary_gate` separately from
+the final gate, so ordinary regression success cannot conceal failed acceptance.
+The reports remain in the existing artifact even when acceptance fails. No native
+job or macOS allocation is added.
 
 The existing differential/executable coverage baselines, enabled cases, fixture
 inputs, expected streams and the `differential` CTest identity are unchanged.
@@ -143,9 +210,10 @@ AF/OF behavior; sequence helper semantics; and memory store occurrence, full
 write sets, faults and partial commitment. Native-store occurrence is not
 inferred from a scalar-equivalent optimized stack readback.
 
-## Local validation
+## Initial CPU.3b validation
 
-All commands below were run against the implementation checkout. Research
+The commands and measurements in this section describe the original CPU.3b
+implementation at `fd9699ef`; CPU.3b.1 results are recorded separately below. Research
 history was fetched explicitly; no current files were substituted for missing
 recorded Git objects.
 
@@ -199,6 +267,65 @@ entries; no dedicated native job or fourth ordinary macOS allocation was added.
 Full historical validation remains opt-in. Ordinary report generation reuses
 the existing gate's already-required artifact validation and needs no new native
 execution. Hosted step timings remain available in the publication run.
+
+## CPU.3b.1 validation
+
+The final local correction was checked after integrating the main revision
+recorded above. All synthetic records remain test-only. The full historical
+report validates retained observations; it is not a new native capture.
+
+| Check | Result |
+| --- | --- |
+| `python3 -B tests/differential/test_qualification.py` | 70 passed, including 24 new observation identity/review transition controls |
+| `python3 -B tests/differential/test_qualification_evidence.py` | 42 passed, including 12 new failure-attribution controls |
+| `python3 -B tests/differential/test_coverage.py` | 46 passed, including eight hosted named-claim/report-preservation controls |
+| Structural reports with `--base-ref fd9699ef06b71e23b6fabe4bade1fecbb9494d97` and `--base-ref origin/main` | Passed; both observation contracts apply; the reviewed-head comparison exposes four form and two observation transitions |
+| Full historical qualification report | Passed; seven pilot consumers retain historical `partial` / current `stale`; ordinary execution absent in this standalone view; no category promotion |
+| CPU.3a validator regression tests | 27 passed, zero skipped |
+| Historical evidence revision tests | 21 passed, zero skipped |
+| Capture ledger validation | All six original outcomes, producer identities, selected five configurations / 2,320 scalar observations and supplemental v2 controls preserved |
+| Support inventory at recorded audit revision | 39 source identities and 49 categories verified; all categories remain `unknown` |
+| Support inventory at current HEAD | Reassessment required: upstream BUILD changed `compiler/src/lift/lift.cpp`; this is a source applicability failure, not a semantic failure or a rewritten audit |
+| Historical source inventory | 107 revision/path identities, 81 pinned links, 38 relative links and all 12 decision IDs verified; optional upstream caches not supplied |
+| Manifest validation and tests | Passed; six tests |
+| Differential infrastructure | 50 passed; one existing case-insensitive-filesystem control skipped on this case-sensitive host |
+| Fixture shape, reference runner, provider-pair reference and fatal-reference tests | 25, 17, 22 and eight passed respectively |
+| Changed Python syntax at the Python 3.9 grammar, workflow YAML, relative documentation paths, all CPU-QD/CPU-QI IDs, `git diff --check` | Passed |
+| Production sources, original CPU.3a artifacts, ordinary inputs/expectations and coverage baseline relative to integrated main | Unchanged |
+
+Local `make format-check` remains unavailable because CMake is not installed.
+`make lint` and `make test CONFIG=Debug` stop at the existing missing-preset
+checks. These are unavailable local checks, not passes; final-head hosted
+quality, native Dev/Sanitize, reference and regression results are recorded in
+PR #68. No intentionally failing workflow is published to demonstrate rejection.
+
+### Correction cost relative to CPU.3b
+
+Three serial wall-clock samples per operation were measured on the same local
+host, including Python startup. The original measurements use an isolated
+checkout of `fd9699ef`; corrected measurements use the integrated correction.
+
+| Operation | Original median | Corrected median | Difference |
+| --- | ---: | ---: | ---: |
+| Structural report and reviewed-base comparison | 0.182 s | 0.140 s | -0.042 s |
+| Accounting/contract controls, 46 to 70 tests | 0.239 s | 1.862 s | +1.622 s |
+| Evidence-adapter controls, 30 to 42 tests | 1.400 s | 1.989 s | +0.590 s |
+| Existing coverage suite, 38 to 46 tests | 1.999 s | 2.812 s | +0.813 s |
+| Three CPU.3b structural operations combined | 1.821 s | 3.992 s | +2.170 s |
+| Including the existing coverage suite | 3.820 s | 6.803 s | +2.983 s |
+
+These small local samples do not estimate end-to-end hosted runtime. The
+correction adds no native execution or hosted job. The two observations share
+the existing Debug/Release baseline/O2/Wine evidence; expanded hermetic controls
+run in the already registered CTest suites and existing Linux validation step.
+
+Independent review corrected two integration details before publication: the
+reviewed source scope now includes transitive reference capture/image inputs,
+and the adapter snapshots original owner errors before the acceptance path adds
+its own failures. Negative controls exercise both. Shared assembly initialization
+and projection helpers, case definitions, manifests, native/reference observers
+and comparison changes all require explicit reassessment, even with otherwise
+consistent fresh successful records.
 
 ## Self-review and limits
 

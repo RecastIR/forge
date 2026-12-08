@@ -1,0 +1,26 @@
+forge-memory-trace 1
+name reserved-and-committed
+# A two-page SectionAlignment leaves the page after the headers reserved. Reserved pages are
+# described as MEM_RESERVE without access and charge nothing; committed pages charge each byte.
+# A hole between sections has no proved state, so neither it nor a region ending at it is
+# described.
+alignment 0x2000
+image 7 0xa000 headers 0x400
+section 0x2000 0x3800 rw
+section 0x6000 0x1000 r
+section 0x8000 0x2000 rw
+template 0x3000 writable fill 0x5a
+row 0x2000 0x2800 0 0 rw
+row 0x6000 0x800 0 0x2800 r
+malloc out 64
+query image out 48 -> described
+query image+0x1000 out 48 -> described
+query image+0x2000 out 48 -> described
+query image+0x6000 out 48 -> unsupported
+query image+0x7000 out 48 -> unsupported
+query image+0x8000 out 48 -> described
+read image+0xfff 2 -> fault image+0xfff unmapped
+write image+0x1000 00 -> fault image+0x1000 unmapped
+write image+0x47ff 0102 -> fault image+0x4800 unmapped
+read image+0x47fc 4 -> ok
+write image+0x6000 00 -> fault image+0x6000 permission

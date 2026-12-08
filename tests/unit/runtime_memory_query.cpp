@@ -407,9 +407,8 @@ namespace {
         CHECK(clean && clean->size == page && clean->access == PageAccess::ImageCopy);
         CHECK(facts.permitsMapping(base, {base + page, 4 * page, 0, 0, rw}));
         ProtectionUpdate change;
-        const StagedRealization none;
         const auto protect = [&](uint64_t va) {
-            return queryProtection(space, va, {va, va + page - 1}, none, change);
+            return queryProtection(space, va, {va, va + page - 1}, nullptr, change);
         };
         CHECK(protect(base + 4 * page) == ProtectionResult::Supported);
         CHECK(change.previous == PageAccess::ImageCopy);

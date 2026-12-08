@@ -191,7 +191,7 @@ namespace forge::runtime {
     }
 
     ProtectionResult queryProtection(const AddressSpace &space, uint64_t address,
-                                     PageInterval pages, const StagedRealization &output,
+                                     PageInterval pages, const PendingRealization *output,
                                      ProtectionUpdate &update) {
         const auto allocations = space.allocations();
         const auto *allocation = space.allocationAt(address);
@@ -233,7 +233,7 @@ namespace forge::runtime {
             return ProtectionResult::Supported;
         }
 
-        if (isPrivatePage(space, *allocation, pages.first, &output)) {
+        if (isPrivatePage(space, *allocation, pages.first, output)) {
             update.previous = PageAccess::ReadWrite;
             return ProtectionResult::Supported;
         }

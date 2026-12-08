@@ -1,0 +1,122 @@
+"""Hermetic identity and observer-qualification controls; no Git history or native work."""
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+from zipfile import ZipFile
+
+import contracts
+import verify
+
+
+ARCHIVES = verify.ROOT / "docs/research/compilation-scalability"
+FINAL = ARCHIVES / "native-a36f45f-observer-qualification.zip"
+
+
+class HistoricalContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with ZipFile(FINAL) as archive:
+            cls.manifest = json.loads(archive.read("manifest.json"))
+            cls.capture = json.loads(archive.read("capture.json"))
+            cls.results = json.loads(archive.read("results.json"))
+            cls.provenance = {path: archive.read(path) for path in cls.capture["provenance"].values()}
+
+    def test_old_observer_hash_cannot_downgrade_a_new_revision(self):
+        manifest = copy.deepcopy(self.manifest)
+        manifest["measurement_revision"] = "f" * 40
+        manifest["producer_sha256"]["measure.py"] = next(iter(contracts.LEGACY_OBSERVERS.values()))
+        with self.assertRaisesRegex(ValueError, "observer producer contract"):
+            contracts.resolve_contract(manifest)
+
+    def test_producer_digest_must_select_an_existing_contract(self):
+        manifest = copy.deepcopy(self.manifest)
+        manifest["producer_sha256"]["run.py"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "unqualified compilation producer contract"):
+            contracts.resolve_contract(manifest)
+
+    def test_committed_compiler_profile_contract_is_checked(self):
+        manifest = copy.deepcopy(self.manifest)
+        paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
+        paths.update(contracts.SOURCE_CONTRACT)
+        paths.add(contracts.CALIBRATION_WORKFLOW)
+        sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+        manifest["producer_sha256"] = {
+            name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
+            for name in manifest["producer_sha256"]}
+
+        def read(revision, path):
+            self.assertEqual(revision, manifest["measurement_revision"])
+            return sources[path]
+
+        # Exercise the contract boundary through an explicit in-memory history
+        # reader. Historical object availability belongs to the separate suite.
+        history = mock.Mock(spec=["read"])
+        history.read.side_effect = read
+        self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
+        sources["compiler/src/compilation_profile.cpp"] = b"changed profile semantics"
+        with self.assertRaisesRegex(ValueError, "unqualified compiler observation contract"):
+            contracts.resolve_contract(manifest, history)
+
+    def test_ledger_rejects_another_measurement_revision_or_workflow(self):
+        for location, key, value in ((None, "measurement_revision", "f" * 40),
+                                     ("run", "id", 47963698835),
+                                     ("artifact", "id", 16126253466)):
+            capture = copy.deepcopy(self.capture)
+            (capture if location is None else capture[location])[key] = value
+            with self.subTest(location=location), self.assertRaisesRegex(ValueError, "execution ledger"):
+                verify.ledger_identity(capture)
+
+    def test_artifact_api_cannot_be_reassigned_to_another_run_after_rehashing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            capture = copy.deepcopy(self.capture)
+            for relative, raw in self.provenance.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            path = root / capture["provenance"]["artifact"]
+            artifact = json.loads(path.read_text())
+            artifact["workflow_run"]["id"] += 1
+            path.write_text(json.dumps(artifact))
+            capture["retained_file_sha256"][str(path.relative_to(root))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            with self.assertRaisesRegex(ValueError, "artifact API identity"):
+                verify.provenance_records(root, capture, contracts.resolve_contract(self.manifest),
+                                          capture["retained_file_sha256"])
+
+    def test_current_capture_requires_retained_provenance(self):
+        capture = copy.deepcopy(self.capture)
+        del capture["provenance"]
+        with self.assertRaisesRegex(verify.MissingEvidence, "requires retained workflow"):
+            verify.provenance_records(Path("unused"), capture, contracts.resolve_contract(self.manifest), {})
+
+    def test_delayed_cleanup_sequence_cannot_be_changed(self):
+        rows = copy.deepcopy(self.results)
+        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        # Zero RSS with a different state is no longer the retained discovery.
+        row["receipt"]["cleanup"]["observations"][1]["members"][0]["state"] = "Z"
+        with self.assertRaisesRegex(ValueError, "cleanup state sequence"):
+            verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))
+
+    def test_cleanup_cannot_enter_compilation_samples(self):
+        rows = copy.deepcopy(self.results)
+        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        receipt = row["receipt"]
+        receipt["samples"][-1]["scan_end_unix_ns"] = receipt["cleanup"]["observations"][0]["scan_end_unix_ns"]
+        with self.assertRaisesRegex(ValueError, "cleanup observations entered"):
+            verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))
+
+    def test_signal_failure_is_not_qualified(self):
+        rows = copy.deepcopy(self.results)
+        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        row["receipt"]["cleanup"]["group_kill_sent"] = False
+        with self.assertRaisesRegex(ValueError, "timeout/cleanup outcome"):
+            verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -353,6 +353,9 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
         self.assertEqual(metadata["ordinary_owner"]["errors"], report["errors"])
         self.assertEqual(metadata["ordinary_owner"]["case_outcomes"][0]["reason"],
                          "baseline: synthetic stdout mismatch")
+        broad = cases["differential/arithmetic/flag_add"]["owner_outcomes"]
+        self.assertEqual((broad[0]["status"], broad[0]["scope"]), ("failed", "fixture-build"))
+        self.assertNotIn("variant", broad[0])
         for name, case in cases.items():
             if name.startswith("differential/"):
                 self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
@@ -504,6 +507,208 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             self.assertEqual(saved["cases"], report["cases"])
             self.assertIn("synthetic invalid producer", saved["errors"][-1])
             self.assertEqual(json.loads(output.read_bytes())["forms"], [])
+
+
+class OrdinaryFailureAccountingTests(unittest.TestCase):
+    """Exercise owner validation on real publication formats before association.
+
+    The existing coverage test's executions are controlled test doubles. Mapping
+    their case ID to the ordinary catalog below is explicitly test-only; no
+    synthetic publication or observation enters the production inventory.
+    """
+
+    def setUp(self):
+        from test_coverage import CoverageTests
+
+        self.fixture = CoverageTests("test_actual_matrix")
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.addCleanup(self.fixture.tearDown)
+
+    def owner(self, needs=None):
+        return self.fixture.hosted(needs or self.fixture.needs())
+
+    def project(self, owner):
+        report = synthetic_hosted_result()
+        report.update(gate=owner["gate"], errors=owner["errors"], jobs=owner["jobs"],
+                      job_stages=owner["job_stages"],
+                      qualification_outcomes=copy.deepcopy(owner["qualification_outcomes"]))
+        for row in owner["cases"]:
+            if row["fixture_id"] != "unit/enabled":
+                continue
+            selected = next(item for item in report["cases"]
+                            if item["fixture_id"] == "arithmetic/flag_add" and item["config"] == row["config"])
+            selected.update({key: copy.deepcopy(row[key]) for key in
+                             ("status", "reason", "stages", "reference_status", "qualification_outcomes") if key in row})
+            for outcome in selected["qualification_outcomes"]:
+                outcome["fixture_id"] = "arithmetic/flag_add"
+        cases, metadata = evidence.load_hosted_cases(report)
+        self.assertTrue(metadata["incomplete"])
+        for name, case in cases.items():
+            if name.startswith("differential/"):
+                self.assertFalse(any(row["status"] == "passed" for row in case["configurations"].values()))
+        return cases["differential/arithmetic/flag_add"], metadata
+
+    def test_actual_semantic_mismatch_keeps_only_validated_variant_failure(self):
+        folder = self.fixture.output / "release/unit/enabled"
+        (folder / "baseline/stdout.bin").write_bytes(b"synthetic mismatch")
+        owner = self.owner()
+        self.assertEqual(owner["gate"], "failed")
+        row = next(row for row in owner["cases"] if row["status"] == "failed")
+        self.assertEqual(len(row["qualification_outcomes"]), 1)
+        fact = row["qualification_outcomes"][0]
+        self.assertEqual((fact["status"], fact["scope"], fact["variant"], fact["stage"]),
+                         ("failed", "fixture-variant", "baseline", "comparison"))
+        case, metadata = self.project(owner)
+        self.assertEqual(case["configurations"]["differential-release-baseline"]["status"], "failed")
+        self.assertEqual(case["configurations"]["differential-release-o2"]["status"], "unavailable")
+        self.assertEqual(case["configurations"]["differential-release-wine"]["status"], "unavailable")
+        self.assertIn("synthetic mismatch", metadata["ordinary_owner"]["case_outcomes"][2]["reason"])
+
+    def test_required_variant_build_and_execution_stage_failures_are_precise(self):
+        import differential
+
+        for variant, stage in (("baseline", "native_compilation"), ("o2", "native_execution")):
+            with self.subTest(variant=variant, stage=stage):
+                def build(ir, harness, work, config, current):
+                    if current == variant and stage == "native_compilation":
+                        raise ValueError("synthetic native compiler failed")
+                    return self.fixture.build_fixture(ir, harness, work, config, current)
+
+                def execute(exe, args, work):
+                    if work.name == variant and stage == "native_execution":
+                        raise differential.native.ExecutionFailure("timeout", "synthetic deadline")
+                    return self.fixture.execute_fixture(exe, args, work)
+
+                self.assertEqual(self.fixture.run_config("release", build=build, execute=execute), 1)
+                needs = self.fixture.needs()
+                needs["macos-dev"]["result"] = "failure"
+                needs["macos-dev"]["outputs"]["release_outcome"] = "failure"
+                owner = self.owner(needs)
+                case, _ = self.project(owner)
+                result = case["configurations"][f"differential-release-{variant}"]
+                self.assertEqual(result["status"], "failed")
+                self.assertEqual(result["provenance"]["owner_outcome"]["stage"], stage)
+                other = "o2" if variant == "baseline" else "baseline"
+                self.assertEqual(case["configurations"][f"differential-release-{other}"]["status"], "unavailable")
+
+    def test_shared_lifting_failure_is_not_copied_to_baseline_and_o2(self):
+        import differential
+
+        with mock.patch.object(differential, "lift", side_effect=differential.Unsupported("synthetic unsupported lifting")):
+            self.assertEqual(self.fixture.run_config("release", lift=differential.lift), 1)
+        owner = self.owner()
+        case, _ = self.project(owner)
+        facts = [row for row in case["owner_outcomes"] if row["stage"] == "lifting"]
+        self.assertEqual(len(facts), 1)
+        self.assertEqual((facts[0]["status"], facts[0]["scope"]), ("failed", "fixture-build"))
+        self.assertNotIn("variant", facts[0])
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+
+    def test_build_level_failure_retains_broader_attribution(self):
+        needs = self.fixture.needs()
+        needs["macos-dev"]["result"] = "failure"
+        needs["macos-dev"]["outputs"]["release_outcome"] = "failure"
+        case, _ = self.project(self.owner(needs))
+        facts = [row for row in case["owner_outcomes"] if row["stage"] == "differential_release"]
+        self.assertEqual(len(facts), 1)
+        self.assertEqual((facts[0]["status"], facts[0]["scope"]), ("failed", "build"))
+        self.assertNotIn("variant", facts[0])
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+
+    def test_missing_reference_producer_is_unavailable_without_fabricated_failure(self):
+        needs = self.fixture.needs()
+        del needs["windows-fixtures"]
+        case, metadata = self.project(self.owner(needs))
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+        self.assertTrue(case["owner_outcomes"])
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["owner_outcomes"]))
+        self.assertEqual(metadata["ordinary_owner"]["jobs"]["windows-fixtures"], "missing")
+
+    def test_skipped_execution_imports_no_success_from_present_result_files(self):
+        needs = self.fixture.needs()
+        needs["macos-dev"]["outputs"]["release_outcome"] = "skipped"
+        case, _ = self.project(self.owner(needs))
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+        facts = [row for row in case["owner_outcomes"] if row["stage"] == "differential_release"]
+        self.assertEqual(facts[0]["status"], "unavailable")
+
+    def test_incompatible_producer_identity_suppresses_unattributable_execution(self):
+        needs = self.fixture.needs()
+        needs["macos-dev"]["outputs"]["evidence_run_id"] = "42-1-" + "c" * 40
+        (self.fixture.output / "release/unit/enabled/baseline/stdout.bin").write_bytes(b"mismatch")
+        case, metadata = self.project(self.owner(needs))
+        self.assertTrue(any(row["status"] == "incompatible" for row in case["owner_outcomes"]))
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+        self.assertTrue(any(row["stage"] == "producer_identity"
+                            for row in metadata["ordinary_owner"]["qualification_outcomes"]))
+
+    def test_reference_identity_contradiction_remains_incompatible(self):
+        import differential
+
+        path = self.fixture.references / "release/unit/enabled/result.json"
+        record = differential.read_json(path)
+        record["binary_sha256"] = "0" * 64
+        differential.write_json(path, record)
+        case, _ = self.project(self.owner())
+        result = case["configurations"]["differential-release-wine"]
+        self.assertEqual(result["status"], "incompatible")
+        self.assertEqual(result["failure_scope"], "reference")
+        self.assertEqual(case["configurations"]["differential-release-baseline"]["status"], "unavailable")
+
+    def test_failed_overall_gate_imports_no_unrelated_passing_cases(self):
+        needs = self.fixture.needs()
+        needs["critical-section-windows"]["result"] = "failure"
+        stages = json.loads(needs["critical-section-windows"]["outputs"]["stages"])
+        stages["oracle"] = "failure"
+        needs["critical-section-windows"]["outputs"]["stages"] = json.dumps(stages)
+        owner = self.owner(needs)
+        self.assertTrue(any(row["status"] == "passed" for row in owner["cases"]))
+        case, metadata = self.project(owner)
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+        fact = next(row for row in metadata["ordinary_owner"]["qualification_outcomes"]
+                    if row.get("producer") == "critical-section-windows")
+        self.assertEqual((fact["status"], fact["scope"]), ("failed", "producer"))
+
+    def test_failure_with_no_variant_identity_remains_at_case_build_scope(self):
+        report = synthetic_hosted_result()
+        report["gate"] = "failed"
+        report["cases"][0].update(status="failed", reason="synthetic comparison failure with no variant attribution")
+        cases, _ = evidence.load_hosted_cases(report)
+        case = cases["differential/arithmetic/flag_add"]
+        self.assertEqual(len(case["owner_outcomes"]), 1)
+        self.assertEqual(case["owner_outcomes"][0]["scope"], "fixture-build")
+        self.assertEqual(case["owner_outcomes"][0]["status"], "failed")
+        self.assertNotIn("variant", case["owner_outcomes"][0])
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+
+    def test_failure_with_unknown_build_remains_in_owner_diagnostics(self):
+        report = synthetic_hosted_result()
+        report["gate"] = "failed"
+        report["cases"][0].update(status="failed", config="unattributed", reason="synthetic failed comparison")
+        cases, metadata = evidence.load_hosted_cases(report)
+        case = cases["differential/arithmetic/flag_add"]
+        self.assertFalse(case["owner_outcomes"])
+        self.assertTrue(all(row["status"] == "unavailable" for row in case["configurations"].values()))
+        self.assertEqual(metadata["ordinary_owner"]["case_outcomes"][0]["status"], "failed")
+        self.assertEqual(metadata["ordinary_owner"]["case_outcomes"][0]["config"], "unattributed")
+
+    def test_multi_observation_failure_keeps_the_complete_fixture_scope(self):
+        report = synthetic_hosted_result()
+        report["gate"] = "failed"
+        row = next(row for row in report["cases"]
+                   if row["fixture_id"] == "arithmetic/shift_dword" and row["config"] == "release")
+        row.update(status="failed", qualification_outcomes=[dict(
+            status="failed", scope="fixture-variant", stage="comparison", fixture_id=row["fixture_id"],
+            config="release", variant="o2", reason="synthetic complete-stream mismatch")])
+        cases, _ = evidence.load_hosted_cases(report)
+        case = cases["differential/arithmetic/shift_dword"]
+        self.assertEqual(case["observations"], ["shr-result32", "shr-flags-four"])
+        failure = case["configurations"]["differential-release-o2"]
+        self.assertEqual(failure["status"], "failed")
+        self.assertEqual(failure["failure_scope"], "fixture-variant")
+        self.assertIn("not individual projected effects", failure["observation_scope"])
+        self.assertNotIn("observation", failure["provenance"]["owner_outcome"])
 
 
 if __name__ == "__main__":

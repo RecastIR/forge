@@ -1,0 +1,354 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 147172338957,
+          "name": "critical-section-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172339451,
+          "name": "dynamic-tls-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172339532,
+          "name": "windows-fixtures",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172339578,
+          "name": "runners",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172339630,
+          "name": "matherr-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172339655,
+          "name": "quality-linux",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172554617,
+          "name": "dynamic-tls-wine",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147172585447,
+          "name": "critical-section-wine",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147173129885,
+          "name": "macos-presets",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147174433759,
+          "name": "macos-sanitize",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147174433856,
+          "name": "macos-dev",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147178372838,
+          "name": "windows-executable-reference",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147178372956,
+          "name": "wine-query-capture",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147178372970,
+          "name": "legacy-windows-capture",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 147178373026,
+          "name": "windows-integer-reference",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 147180217669,
+          "name": "regression-gate",
+          "status": "completed"
+        }
+      ],
+      "reference_failure": {
+        "command": "python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe \"$AMSG_OBSERVER_SHA256\" windows-crt-evidence/amsg-windows-observations.json",
+        "interpretation": "The reference observer failed; the underlying operational error was written under a temporary capture directory and not retained by the caller. The cause is not established. No reference comparison is treated as passed after the failed sweep.",
+        "job_id": 147178373026,
+        "observation": "raw\\unused-console-pipe: launcher exit 2"
+      },
+      "successful_jobs": 14,
+      "total_jobs": 16,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47975676438/attempts/1"
+    },
+    {
+      "attempt": 2,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 147180417512,
+          "name": "dynamic-tls-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 147180417658,
+          "name": "windows-integer-reference",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180417993,
+          "name": "runners",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180418419,
+          "name": "macos-sanitize",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180418497,
+          "name": "macos-dev",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180418730,
+          "name": "dynamic-tls-wine",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180418938,
+          "name": "macos-presets",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180419573,
+          "name": "wine-query-capture",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180419621,
+          "name": "windows-executable-reference",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180419903,
+          "name": "legacy-windows-capture",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180455630,
+          "name": "matherr-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180464233,
+          "name": "windows-fixtures",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180466592,
+          "name": "critical-section-windows",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180469557,
+          "name": "quality-linux",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 147180484840,
+          "name": "critical-section-wine",
+          "status": "completed"
+        },
+        {
+          "conclusion": "failure",
+          "id": 147180789603,
+          "name": "regression-gate",
+          "status": "completed"
+        }
+      ],
+      "reference_failure": {
+        "command": "python -B tests/differential/reference/crt_streams.py executables windows-crt-evidence/stream-observations 0<> stream-probe-stdin",
+        "earlier_amsg_observation": "passed",
+        "interpretation": "Case 47 is the zero-element fwrite control with stderr selected. It does not intentionally read stdin. Its partial output was not retained, so this trace cannot localize the stall or establish a cause. The different first-attempt failure does not establish a common cause.",
+        "job_id": 147180417658,
+        "last_completed_case": "pipe-46",
+        "observation": "crt-stream-reference.exe 47 timed out after 20 seconds in subprocess._communicate",
+        "uncompleted_required_stages": [
+          "crt_streams",
+          "crt_vfprintf",
+          "virtual_protect",
+          "startup",
+          "provider_pair"
+        ]
+      },
+      "retry_scope": "Previously failed jobs only, same commit and producer inputs; successful prior jobs were retained.",
+      "successful_jobs": 14,
+      "total_jobs": 16,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47975676438/attempts/2"
+    }
+  ],
+  "ci_head_revision": "2c204728a61429692bf734215840b3a24723da15",
+  "ci_merge_revision": "dc1284a0fc67f899dd014e07bd462b83cf9474ff",
+  "diagnostic_follow_up": {
+    "conditions": "No fixture, compiler/runtime, expected reference result or timeout limit changes. Exceptions remain failures; private diagnostic bytes remain omitted.",
+    "local_validation": [
+      {
+        "command": "python3 -B tests/differential/reference/test_amsg_exit.py",
+        "result": "passed",
+        "tests": 15
+      },
+      {
+        "command": "python3 -B tests/differential/reference/test_runner.py",
+        "result": "passed",
+        "tests": 17
+      },
+      {
+        "command": "python3 -B tests/differential/test_coverage.py CoverageTests.test_required_jobs_fail_closed",
+        "result": "passed",
+        "tests": 1
+      },
+      {
+        "command": "Python 3.9 grammar parse of changed reference modules; git diff --check",
+        "result": "passed"
+      }
+    ],
+    "producer_sha256": {
+      ".github/workflows/ci.yml": "a019e3745ed12a00b1dd90ef783cf6d5de196f06bebfe612da1a40698cb02a1d",
+      "tests/differential/reference/amsg_exit.py": "6061fa40ef13f03093759e918a360780c85fb5a51ce48ca7ca81e83385369011",
+      "tests/differential/reference/crt_streams.py": "0daaeb2377251f1ee3b5fa3d899c6c0b025e75e39a5471a0f4efe8c9344748b0",
+      "tests/differential/reference/test_amsg_exit.py": "f338f76bd33562cd439e6ba8fb2be3d8cd897ce6fd8bbe32653db4563d45284f"
+    }
+  },
+  "follow_up": "Reference helpers retain failed diagnostics before rethrowing; private fatal diagnostic bytes remain excluded. Windows reference artifacts receive attempt-specific names so retries preserve earlier unsuccessful evidence. Subsequent hosted validation is attached to the published PR head.",
+  "interpretation": "These unsuccessful CI observations remain recorded as failures. They do not change the four historical compilation-capture interpretations or the canonical performance findings. No compiler/runtime behavior, expected Windows result, or resource limit was changed to obtain a pass.",
+  "measured_research_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+  "original_failed_artifact": {
+    "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16129609829/zip",
+    "created_at": "2026-12-08T03:21:44Z",
+    "digest": "sha256:f0fd2d927a6d87c0ce744af6419425a8b495f5ab024e5913410944f5723ed792",
+    "expired": false,
+    "expires_at": "2027-03-08T03:20:57Z",
+    "id": 16129609829,
+    "name": "windows-crt-stream-observations",
+    "size_in_bytes": 36130,
+    "updated_at": "2026-12-08T03:21:44Z",
+    "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16129609829",
+    "workflow_run": {
+      "head_branch": "research/build-0-compilation-scalability",
+      "head_repository_id": 1454654117,
+      "head_sha": "2c204728a61429692bf734215840b3a24723da15",
+      "id": 47975676438,
+      "repository_id": 1454654117
+    }
+  },
+  "passed_checks_in_attempt_1": {
+    "debug_differential": {
+      "blocked": 2,
+      "executed": 64,
+      "passed": 64,
+      "reference_only": 16
+    },
+    "historical_evidence": "Four-capture replay passed",
+    "native_debug_ctest": {
+      "passed": 52,
+      "seconds": 247.92,
+      "total": 52
+    },
+    "native_sanitizer_ctest": {
+      "passed": 52,
+      "seconds": 596.29,
+      "total": 52
+    },
+    "negative_differential": {
+      "passed": 26
+    },
+    "preset_smoke_tests": {
+      "configurations": 3,
+      "passed": true,
+      "tests_per_configuration": 2
+    },
+    "release_differential": {
+      "blocked": 2,
+      "executed": 64,
+      "passed": 64,
+      "reference_only": 16
+    },
+    "standalone_process_observer": {
+      "debug_passed": 3,
+      "sanitizer_passed": 3
+    },
+    "static_analysis": {
+      "nonfatal_diagnostics": "Existing C++ maintainability warnings; no failing analysis diagnostic",
+      "owner": "macos-presets",
+      "result": "passed"
+    },
+    "whole_tree_formatting": "passed"
+  },
+  "retention": {
+    "archive": "docs/research/compilation-scalability/build-0a-ci-attempt-2-evidence.zip",
+    "archive_records": 168,
+    "archive_scope": "Original downloaded bytes, unchanged. No copied executable products or excluded Windows stream cases 36/37.",
+    "archive_sha256": "f0fd2d927a6d87c0ce744af6419425a8b495f5ab024e5913410944f5723ed792",
+    "archive_size_bytes": 36130,
+    "log_excerpts": "docs/research/compilation-scalability/build-0a-ci-failures.json",
+    "log_excerpts_sha256": "88b8dda2cfae7aeb4b78de121b4ef0097d6f77665061be42ab45a43db90711cf",
+    "log_excerpts_size_bytes": 49383,
+    "log_scope": "Selected verbatim failed-step log lines stored as JSON strings; line terminators and other job-log lines are not retained.",
+    "omissions": [
+      "Attempt-1 temporary launcher diagnostic records were not available.",
+      "Attempt-2 pipe-47 partial streams were not available; absence of files is not proof of no output.",
+      "Successful job logs and large build products remain in the workflow; only their observed results are summarized here."
+    ]
+  },
+  "run_id": 47975676438,
+  "schema": "forge.build-ci-validation-history.v1",
+  "task": "BUILD.0a",
+  "validated_code_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933",
+  "workflow": ".github/workflows/ci.yml"
+}
