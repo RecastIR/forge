@@ -617,9 +617,10 @@ def _validate_independent_execution_v2(receipt, provenance):
 
 def validate_independent_execution(receipt, provenance):
     """Select the recorded producer contract without upgrading old evidence."""
-    if receipt["schema"] == "forge.cpu3a-pilot.v2":
+    from applicability import validate_independent_contract
+    contract = validate_independent_contract(provenance, receipt)
+    if contract == "v2":
         return _validate_independent_execution_v2(receipt, provenance)
-    require(receipt["schema"] == "forge.cpu3a-pilot.v3", "unknown independent execution contract")
     if receipt["mode"] == "darwin":
         return _independent_native_v3(receipt, provenance)
     if receipt["mode"] == "linux-reference":

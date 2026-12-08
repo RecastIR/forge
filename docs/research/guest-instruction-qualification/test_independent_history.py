@@ -6,11 +6,13 @@ CPU.3a's separate v1 historical-source replay remains in test_validate_evidence.
 An original v2 pass does not establish newly required v3 toolchain facts.
 """
 
+import copy
 import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import pilot
@@ -68,7 +70,8 @@ class RetainedIndependentHistory(unittest.TestCase):
     def validate_inputs(self):
         # The source inventory/digests remain bound inside these original
         # records. Their Git objects are deliberately not replayed by this
-        # inexpensive test; original v1 source replay has a separate owner.
+        # inexpensive test; reviewed producer-contract fingerprints still
+        # apply, and original v1 source replay has a separate owner.
         pilot.validate_input_provenance(self.inputs, self.root / "inputs", check_sources=False)
 
     def test_all_original_run415_raw_files_are_preserved(self):
@@ -104,6 +107,33 @@ class RetainedIndependentHistory(unittest.TestCase):
         totals["native-windows-x64"] = self.observations(self.windows, "native-windows-x64")
         self.assertEqual(totals, {backend: 464 for backend in totals})
         self.assertEqual(sum(totals.values()), 1856)
+
+    def test_reviewed_v2_record_validation_needs_no_ephemeral_merge_history(self):
+        from applicability import independent_producer_contract
+        # This directory contains extracted artifacts, not a Git repository.
+        # Explicit record-only validation still applies the real resolver.
+        with patch.object(pilot, "ROOT", self.root):
+            self.assertEqual(independent_producer_contract(self.inputs), "v2")
+            self.validate_inputs()
+            for receipt, directory in ((self.nominal, "target/ordinary"), (self.windows, "windows")):
+                with self.subTest(mode=receipt["mode"]):
+                    self.assertTrue(pilot.validate_independent_receipt(
+                        receipt, self.inputs, require_complete=True, artifact_directory=self.root / directory))
+
+    def test_retained_v2_sources_cannot_be_relabelled_as_v3(self):
+        inputs = copy.deepcopy(self.inputs)
+        inputs["schema"] = "forge.cpu3a-input.v3"
+        inputs["producer_sha256"] = pilot.sha256(pilot.canonical(inputs["source_files"]))
+        with self.assertRaisesRegex(ValueError, "producer contract v2"):
+            pilot.validate_input_provenance(inputs, self.root / "inputs", check_sources=False)
+        for original, directory in ((self.nominal, "target/ordinary"), (self.windows, "windows")):
+            receipt = copy.deepcopy(original)
+            receipt["schema"] = "forge.cpu3a-pilot.v3"
+            receipt["producer_sha256"] = pilot.sha256(pilot.canonical(receipt["source_files"]))
+            receipt["input_sha256"] = pilot.sha256((json.dumps(inputs, indent=2) + "\n").encode())
+            with self.subTest(mode=receipt["mode"]), self.assertRaisesRegex(ValueError, "producer contract v2"):
+                pilot.validate_independent_receipt(receipt, inputs, require_complete=True,
+                                                   artifact_directory=self.root / directory)
 
     def test_original_control_keeps_failure_and_one_shared_windows_capture(self):
         self.validate_inputs()

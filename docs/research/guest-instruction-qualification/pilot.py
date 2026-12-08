@@ -608,7 +608,6 @@ def independent_sources(revision, allow_dirty=False):
 def validate_input_provenance(provenance, directory, check_sources=True, allow_dirty=False):
     require(provenance.get("schema") in ("forge.cpu3a-input.v2", "forge.cpu3a-input.v3") and provenance.get("status") == "prepared",
             "independent input provenance is unavailable")
-    v3 = provenance["schema"] == "forge.cpu3a-input.v3"
     require(provenance.get("catalog") == catalog() and provenance.get("catalog_sha256") == sha256(canonical(catalog())),
             "independent input or comparison policy differs")
     require(provenance.get("profile") == INDEPENDENT_PROFILE, "independent execution context differs")
@@ -632,6 +631,8 @@ def validate_input_provenance(provenance, directory, check_sources=True, allow_d
         require(set(provenance.get("production_source_objects", {})) == set(SOURCE_SCOPE) and
                 all(history.object_id(revision, name) == value for name, value in provenance["production_source_objects"].items()),
                 "independent production source identity differs")
+    from applicability import validate_independent_contract
+    v3 = validate_independent_contract(provenance) == "v3"
     images = {kind: independent_image((Path(directory) / ("pilot." + kind)).read_bytes(), kind) for kind in ("exe", "dll")}
     require(provenance.get("images") == images, "independent image/context identity differs")
     require(all(images["exe"]["code"][name]["hex"] == images["dll"]["code"][name]["hex"] for name in FUNCTIONS),
@@ -1031,10 +1032,8 @@ def independent_linux(receipt, args, provenance):
 def validate_independent_receipt(receipt, provenance, require_complete=False, artifact_directory=None):
     """Validate actual independent outcomes; failure is evidence, never qualification."""
     require(receipt.get("schema") in ("forge.cpu3a-pilot.v2", "forge.cpu3a-pilot.v3"), "wrong independent receipt schema")
-    if receipt["schema"] == "forge.cpu3a-pilot.v3":
-        require(provenance.get("schema") == "forge.cpu3a-input.v3", "v3 receipt requires v3 prepared inputs")
-    else:
-        require(provenance.get("schema") == "forge.cpu3a-input.v2", "v2 receipt requires its original prepared-input contract")
+    from applicability import validate_independent_contract
+    validate_independent_contract(provenance, receipt)
     require(receipt.get("input_sha256") == sha256((json.dumps(provenance, indent=2) + "\n").encode()),
             "independent receipt input binding differs")
     require(receipt.get("source_files") == provenance["source_files"] and receipt.get("source_revision") == provenance["source_revision"],
@@ -1214,6 +1213,8 @@ def main():
     independent_verify.add_argument("--receipt", type=Path, action="append", required=True)
     independent_verify.add_argument("--require-complete", action="store_true")
     independent_verify.add_argument("--require-control", action="store_true")
+    independent_verify.add_argument("--require-contract", choices=("v3",),
+                                    help="require the current producer contract for fresh hosted evidence")
     verify = sub.add_parser("verify")
     verify.add_argument("receipt", type=Path)
     verify.add_argument("--allow-dirty", action="store_true", help="development receipts only")
@@ -1226,6 +1227,8 @@ def main():
     elif args.action == "verify-independent":
         provenance = json.loads((args.input_directory / "input.json").read_text(), object_pairs_hook=unique_keys)
         validate_input_provenance(provenance, args.input_directory)
+        from applicability import validate_independent_contract
+        validate_independent_contract(provenance, required=args.require_contract)
         for path in args.receipt:
             receipt = json.loads(path.read_text(), object_pairs_hook=unique_keys)
             validate_independent_receipt(receipt, provenance, require_complete=args.require_complete, artifact_directory=path.parent)

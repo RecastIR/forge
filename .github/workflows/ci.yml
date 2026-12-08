@@ -339,7 +339,7 @@ jobs:
           test "$status" -eq 1
           python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
             --input-directory "$RUNNER_TEMP/cpu3c-inputs" \
-            --receipt "$RUNNER_TEMP/cpu3c-target/control/receipt.json" --require-control
+            --receipt "$RUNNER_TEMP/cpu3c-target/control/receipt.json" --require-control --require-contract v3
       - name: Measure the bounded CPU reference reset strategies
         if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
         run: >-
@@ -1058,19 +1058,21 @@ jobs:
           mkdir -p build/differential/coverage
           ordinary=0
           python3 -B tests/differential/qualification.py --format json \
+            --require-independent-contract v3 \
             --independent-inputs build/cpu3c/inputs \
             --independent-receipt build/cpu3c/target/ordinary/receipt.json \
             --independent-receipt build/cpu3c/windows/receipt.json \
             > build/differential/coverage/cpu3c-independent.json || ordinary=$?
           control=0
           python3 -B tests/differential/qualification.py --format json \
+            --require-independent-contract v3 \
             --independent-inputs build/cpu3c/inputs \
             --independent-receipt build/cpu3c/target/control/receipt.json \
             --independent-receipt build/cpu3c/windows/receipt.json \
             > build/differential/coverage/cpu3c-failure-control.json || control=$?
           python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
             --input-directory build/cpu3c/inputs \
-            --receipt build/cpu3c/target/control/receipt.json --require-control
+            --receipt build/cpu3c/target/control/receipt.json --require-control --require-contract v3
           test "$ordinary" -eq 0
           test "$control" -eq 2
           python3 - <<'PY'

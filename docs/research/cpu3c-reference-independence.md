@@ -15,6 +15,13 @@ v3 input/receipt contract described under
 The run 415 and earlier receipts retain their original v2 interpretation and
 limitations; no missing operation or tool query is added to historical evidence.
 
+CPU.3c.2 continues from reviewed `94b59030edcda53481ba9521767f5ae56b4ece2c`.
+Before implementation, integration commit
+`38433040f53943675b29cdb310a39443f8d43976` incorporates main
+`f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5`, including PATCH.0. The correction
+binds schema applicability to reviewed producer source identities and makes
+the existing hosted path explicitly require v3; it introduces no new schema.
+
 ## Decision and data flow
 
 The existing `pilot.py` now has a bounded `independent` action. Preparation
@@ -170,6 +177,68 @@ old prepared input by changing its schema label. Every consumer still validates
 the guest images, exact seven bodies, EXE/DLL context relation, original vectors,
 comparison policy, source identities and preparation artifacts.
 
+### Producer-bound schema applicability (CPU.3c.2)
+
+The producer's reviewed source identity establishes the permitted contract
+before either public owner or execution dispatcher selects a version-specific
+validator. The input and receipt labels must agree with that result. Pairing
+two matching labels or recomputing record digests cannot establish eligibility
+for a weaker historical policy.
+
+The existing `applicability.py` owner recognizes immutable reviewed fingerprints
+of the contract-emitting `pilot.py`. Historical v2 additionally requires one of
+the three reviewed complete eleven-file producer identities for runs 405, 410
+and 415. V3 recognizes the reviewed CPU.3c.1 emitter and this correction's
+emitter. The policy lives beside the existing applicability requirements;
+there is no separate evidence registry or validator framework.
+
+Recognition is based on exact source identities, not a commit-date cutoff,
+ancestor relationship, current checkout version or a claimed producer-version
+field. Merge, squash and later revisions containing unchanged applicable
+producer sources therefore retain the same contract eligibility. A changed or
+unrecognized emitter requires explicit review and a corresponding applicability
+update. Missing or unknown producer-contract evidence is unavailable; it never
+falls back to v2.
+
+| Recognized producer | Input / execution schemas | Result |
+| --- | --- | --- |
+| Historical v2 | v2 / v2 | Eligible for original validation |
+| Reviewed v3 | v3 / v3 | Eligible for strengthened validation |
+| Reviewed v3 | v2 / v2 | Rejected: producer-to-contract mismatch |
+| Historical v2 | v3 / v3 | Rejected: producer-to-contract mismatch |
+| Either | v2 / v3 or v3 / v2 | Rejected: schemas do not match the applicable producer contract |
+| Unknown | Any / any | Unavailable; no positive qualification |
+
+Producer-contract recognition does not replace source integrity or execution
+validation. Full input validation still checks all recorded source digests and
+production scopes against their committed Git revision. The hermetic path for
+retained records may explicitly omit Git replay, but still checks the immutable
+reviewed producer fingerprints, input/receipt relationship and original
+execution invariants. That narrower check does not establish current source
+applicability or fresh qualification. Missing historical Git objects remain
+missing evidence when full replay is requested; current files are never used
+as substitutes.
+
+The current hosted nominal and deliberate-control commands pass
+`--require-independent-contract v3` to the existing qualification evaluator.
+Both hosted control-owner checks also pass `--require-contract v3` to
+`pilot.py verify-independent`. Thus even a genuine, internally valid v2 capture
+with unchanged source applicability cannot satisfy current v3 acceptance.
+Historical inspection remains available without that fresh-contract requirement.
+The adapter records recognized and required contracts separately from actual
+execution outcomes and source applicability.
+
+The principal downgrade control removes v3-only queries and prerequisite
+records, changes both labels to v2 and recomputes affected digests while
+preserving producer source identities, case observations and artifact
+relationships. It establishes that the isolated legacy execution validator
+accepts the resulting record, then checks that the public owner rejects it for
+producer-to-contract incompatibility. A related control substitutes an
+incompatible optimizer identity through the legacy path. These are synthetic
+validation controls, not additional instruction-semantic evidence.
+
+### Reference and native prerequisites
+
 Unicorn validation reads its own pinned package/core/model and per-input
 completion contract independently of native producer, compiler and SDK success.
 Native validation requires a fixed ordered prefix of setup operations. These
@@ -283,12 +352,12 @@ python3 -B docs/research/guest-instruction-qualification/pilot.py independent \
 
 python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
   --input-directory "$RUNNER_TEMP/cpu3c-inputs" \
-  --receipt "$RUNNER_TEMP/cpu3c-target/receipt.json" --require-complete
+  --receipt "$RUNNER_TEMP/cpu3c-target/receipt.json" --require-complete --require-contract v3
 ```
 
 Repeat the Darwin capture with a separate output directory and
 `--inject-failure forge-baseline/cpuq_alias8/codegen`, assert exit 1, then verify
-that receipt with `--require-control`. Download the complete input directory
+that receipt with `--require-control --require-contract v3`. Download the complete input directory
 in the existing Windows reference job and run:
 
 ```powershell
@@ -304,6 +373,10 @@ is not inherited from its merge; its disposition remains in the main
 qualification implementation report.
 
 ## Local validation and remaining evidence
+
+The following original CPU.3c results remain historical. CPU.3c.1 and CPU.3c.2
+control counts and current validation outcomes are recorded separately in the
+[implementation report](cpu3c-implementation.md#cpu3c2-producer-to-contract-applicability).
 
 At implementation time, the local Linux host provided Python, GNU `g++`, `as`,
 `objcopy` and `nm`. It did not provide the pinned LLVM toolchain, Forge's Darwin

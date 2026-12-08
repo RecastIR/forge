@@ -185,6 +185,73 @@ INDEPENDENT_LLVM_DISTRIBUTION = {
 }
 
 
+# Reviewed producer identities, not receipt-selected compatibility. Each v2
+# entry binds the entire eleven-file source inventory and its contract emitter.
+# These are the unchanged run405, run410 and run415 producers, respectively.
+# Recognition is independent of Git topology and remains available for hermetic
+# retained-record checks. Full source/Git verification is a separate mandatory
+# step in the public input validator's default mode and qualification adapter.
+_INDEPENDENT_V2_PRODUCERS = {
+    "12475c874cb38c1989eff7e08ff950d0c7394bb40586cb0cfa7169f5a21ea27a":
+        "bc91555f8031294d2ad91f1f3808c125e5c23b032bd5f25cb9e29c2d72d33b8d",
+    "d3759ae9ced7e81331213c1a6e067ad33ce4526c033342e1cb07138ee652c07d":
+        "d9db509904242b535e86147a5ba4bb9e7767d40b1a669d659fca078de3025936",
+    "472835775d226a4beb4c0f64c557ec3ac88ddb28bf83ce29d5e4afa4b96dabbd":
+        "af3d4ef980563fcaf1f40e271438c77a238874a83aed6d3141aa84d056c8573f",
+}
+# V3 requires the stronger policy regardless of changes in its other verified
+# dependencies. The complete pilot emitter is pinned: an unknown changed pilot
+# needs an explicit applicability review, never a fallback to either version.
+# The first entry is reviewed CPU.3c.1 94b5903; the second is CPU.3c.2's emitter.
+# Keeping these anchors outside pilot.py avoids a self-referential file digest.
+_INDEPENDENT_V3_PILOTS = {
+    "8d8a4159ef49625be0a6212135d7692b42074a9f6a8dc90d2259ef4e8a923f14",
+    "9982c0fb39eed0828570fe1f59c63efd5910b383380411a29d10b83c8a6b5524",
+}
+
+
+def independent_producer_contract(record):
+    """Recognize a reviewed source identity; do not infer source authenticity.
+
+    The caller still owns complete source/Git verification. Skipping that replay
+    for hermetic controls does not skip these immutable compatibility anchors.
+    Schema strings, current files, commit ancestry and recomputed arbitrary
+    producer digests cannot choose a contract here.
+    """
+    from evidence_revisions import MissingEvidence
+    from pilot import INDEPENDENT_PRODUCERS, canonical, sha256
+    sources = record.get("source_files") if isinstance(record, dict) else None
+    require(isinstance(sources, dict) and set(sources) == set(INDEPENDENT_PRODUCERS) and
+            all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in sources.values()),
+            "independent producer contract has an incomplete source identity")
+    digest = sha256(canonical(sources))
+    require(record.get("producer_sha256") == digest, "independent producer digest differs from contract source identity")
+    pilot = sources["docs/research/guest-instruction-qualification/pilot.py"]
+    if _INDEPENDENT_V2_PRODUCERS.get(digest) == pilot:
+        return "v2"
+    if pilot in _INDEPENDENT_V3_PILOTS:
+        return "v3"
+    raise MissingEvidence("independent producer contract is unavailable: unrecognized reviewed producer source identity")
+
+
+def validate_independent_contract(provenance, receipt=None, required=None):
+    """Bind schemas to the applicable producer before choosing a validator."""
+    contract = independent_producer_contract(provenance)
+    expected_input = "forge.cpu3a-input." + contract
+    require(provenance.get("schema") == expected_input,
+            f"independent producer contract {contract} requires prepared schema {expected_input}")
+    if receipt is not None:
+        execution_contract = independent_producer_contract(receipt)
+        require(execution_contract == contract, "independent input and execution producer contracts differ")
+        expected_receipt = "forge.cpu3a-pilot." + execution_contract
+        require(receipt.get("schema") == expected_receipt,
+                f"independent producer contract {execution_contract} requires execution schema {expected_receipt}")
+    if required is not None:
+        require(required in ("v2", "v3"), "unknown required independent producer contract")
+        require(contract == required, f"required independent producer contract {required}; recorded producer is {contract}")
+    return contract
+
+
 def independent_tool_version(name, command):
     """Read this executable's successful query, with an exact release match."""
     require(name in LLVM_TOOLS and isinstance(command, dict), "v3 applicability: unknown LLVM tool")

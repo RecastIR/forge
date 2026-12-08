@@ -54,9 +54,12 @@ def specimen(kind):
 
 
 def provenance(directory):
+    # Synthetic containers exercise the frozen v2 shape with a genuinely
+    # reviewed historical producer identity, never today's v3 source hashes.
+    historical = json.loads((pilot.HERE / "evidence/cpu3c-run415-inputs-a1.json").read_bytes())
     for kind in ("exe", "dll"):
         (directory / ("pilot." + kind)).write_bytes(specimen(kind))
-    sources = {name: pilot.sha256((pilot.ROOT / name).read_bytes()) for name in pilot.INDEPENDENT_PRODUCERS}
+    sources = historical["source_files"]
     (directory / "coff.s").write_bytes(b".set COFF, 1\n" + (pilot.HERE / "pilot.s").read_bytes())
     (directory / "pilot.obj").write_bytes(b"test-only object; never qualification evidence")
     common = ["/test/llvm/lld-link", "/threads:1", "/nodefaultlib", "/timestamp:0", *["/export:" + name for name in pilot.FUNCTIONS]]
@@ -66,8 +69,9 @@ def provenance(directory):
                 ("link-reference-dll", [*common, "/dll", "/noentry", "/out:" + str(directory / "pilot.dll"), directory / "pilot.obj"])]
     return {"schema": "forge.cpu3a-input.v2", "status": "prepared", "profile": pilot.INDEPENDENT_PROFILE,
             "catalog": pilot.catalog(), "catalog_sha256": pilot.sha256(pilot.canonical(pilot.catalog())),
-            "source_revision": "1" * 40, "source_files": sources, "producer_sha256": pilot.sha256(pilot.canonical(sources)),
-            "production_source_objects": {name: "2" * 40 for name in pilot.SOURCE_SCOPE},
+            "source_revision": historical["source_revision"], "source_files": sources,
+            "producer_sha256": pilot.sha256(pilot.canonical(sources)),
+            "production_source_objects": historical["production_source_objects"],
             "committed_source": True, "dirty_source_files": [], "llvm_version": "LLVM version 23.1.5",
             "tool_sha256": {"llvm-mc": "1" * 64, "lld-link": "2" * 64},
             "commands": [{"label": label, "argv": [str(value) for value in argv], "stdin": None,
@@ -82,6 +86,10 @@ def provenance_v3(directory):
     from applicability import INDEPENDENT_LLVM_DISTRIBUTION
     value = provenance(directory)
     value["schema"] = "forge.cpu3a-input.v3"
+    sources = {name: pilot.sha256((pilot.ROOT / name).read_bytes()) for name in pilot.INDEPENDENT_PRODUCERS}
+    value.update(source_revision="1" * 40, source_files=sources,
+                 producer_sha256=pilot.sha256(pilot.canonical(sources)),
+                 production_source_objects={name: "2" * 40 for name in pilot.SOURCE_SCOPE})
     value["llvm_distribution"] = copy.deepcopy(INDEPENDENT_LLVM_DISTRIBUTION)
     linker = copy.deepcopy(value["commands"][0])
     linker.update(label="lld-link-version", argv=["/test/llvm/lld-link", "--version"], stdout="LLD 23.1.5\n")
@@ -195,13 +203,15 @@ class InputProvenance(unittest.TestCase):
 
 
 class FailureIndependence(unittest.TestCase):
+    input_provenance = staticmethod(provenance)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name).resolve()
         self.inputs = self.directory / "inputs"
         self.inputs.mkdir()
-        self.provenance = provenance(self.inputs)
+        self.provenance = self.input_provenance(self.inputs)
         self.output = self.directory / "target"
         self.output.mkdir()
         self.llvm = self.directory / "llvm"
@@ -212,14 +222,14 @@ class FailureIndependence(unittest.TestCase):
         self.forge.write_bytes(b"test-only forge")
         historical = json.loads((pilot.HERE / "evidence/darwin-exe.json").read_text())
         producer = historical["forge_producer"]
-        producer.update(revision="1" * 40, run_id="1-1-" + "1" * 40)
+        producer.update(revision=self.provenance["source_revision"], run_id="1-1-" + self.provenance["source_revision"])
         producer["products"]["forge"]["sha256"] = pilot.sha256(self.forge.read_bytes())
         self.producer = producer
         (self.directory / "producer.json").write_text(json.dumps(producer, indent=2) + "\n")
 
     def capture(self, injection=None, extra_failure=None, missing_producer=False):
         receipt = {"schema": "forge.cpu3a-pilot.v2", "mode": "darwin", "status": "failed", "commands": [],
-                   "source_revision": "1" * 40, "source_files": self.provenance["source_files"],
+                   "source_revision": self.provenance["source_revision"], "source_files": self.provenance["source_files"],
                    "producer_sha256": self.provenance["producer_sha256"],
                    "production_source_objects": copy.deepcopy(self.provenance["production_source_objects"]),
                    "committed_source": True, "dirty_source_files": [],
@@ -237,7 +247,7 @@ class FailureIndependence(unittest.TestCase):
             receipt["runs"]["unicorn"][case["name"]] = {"status": "completed", "case_sha256": pilot.sha256(pilot.canonical(case)),
                     "observations": len(case["inputs"]), "exit_code": 0, "stdout": pilot.raw_expected(case), "stderr": "",
                     "instruction_limit": 100, "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"}
-        args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision="1" * 40,
+        args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision=self.provenance["source_revision"],
                                output=self.output, input_directory=self.inputs, inject_failure=injection)
         if missing_producer:
             # Exercise an actual filesystem read failure, not a forged reason
@@ -561,9 +571,10 @@ class FailureIndependence(unittest.TestCase):
 class NativePrerequisites(unittest.TestCase):
     """Hermetic v3 operations and commands; synthetic streams are controls only."""
 
+    input_provenance = staticmethod(provenance_v3)
+
     def setUp(self):
         FailureIndependence.setUp(self)
-        self.provenance = provenance_v3(self.inputs)
 
     def capture(self, injection=None, missing_producer=False, command_failure=None,
                 command_timeout=None, command_unavailable=None, command_outputs=None,
@@ -574,7 +585,7 @@ class NativePrerequisites(unittest.TestCase):
         if missing_producer:
             (self.directory / "producer.json").unlink()
         receipt = {"schema": "forge.cpu3a-pilot.v3", "mode": "darwin", "status": "failed", "commands": [],
-                   "source_revision": "1" * 40, "source_files": self.provenance["source_files"],
+                   "source_revision": self.provenance["source_revision"], "source_files": self.provenance["source_files"],
                    "producer_sha256": self.provenance["producer_sha256"],
                    "production_source_objects": copy.deepcopy(self.provenance["production_source_objects"]),
                    "committed_source": True, "dirty_source_files": [],
@@ -593,7 +604,7 @@ class NativePrerequisites(unittest.TestCase):
             receipt["runs"]["unicorn"][case["name"]] = {"status": "completed", "case_sha256": pilot.sha256(pilot.canonical(case)),
                     "observations": len(case["inputs"]), "exit_code": 0, "stdout": pilot.raw_expected(case), "stderr": "",
                     "instruction_limit": 100, "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"}
-        args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision="1" * 40,
+        args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision=self.provenance["source_revision"],
                                output=self.output, input_directory=self.inputs, inject_failure=injection)
 
         def command(argv, **kwargs):
@@ -654,7 +665,7 @@ class NativePrerequisites(unittest.TestCase):
     def test_relabeling_v2_cannot_invent_v3_queries(self):
         value = provenance(self.inputs)
         value["schema"] = "forge.cpu3a-input.v3"
-        with self.assertRaisesRegex(ValueError, "preparation command inventory"):
+        with self.assertRaisesRegex(ValueError, "producer contract v2"):
             pilot.validate_input_provenance(value, self.inputs, check_sources=False)
 
     def test_complete_native_prerequisites_and_different_installation_paths(self):
@@ -831,6 +842,180 @@ class NativePrerequisites(unittest.TestCase):
         self.check_incomplete(receipt, "host-cxx-version", "failed")
         with self.assertRaisesRegex(ValueError, "independent control lacks"):
             pilot.validate_independence_control(receipt)
+
+
+class ProducerContractApplicability(unittest.TestCase):
+    """Real committed source identities with synthetic native execution only."""
+
+    def setUp(self):
+        self.native = NativePrerequisites("test_complete_native_prerequisites_and_different_installation_paths")
+        self.native.setUp()
+        self.addCleanup(self.native.doCleanups)
+        self.repository = self.native.directory / "producer-sources"
+        self.repository.mkdir()
+        for name in pilot.INDEPENDENT_PRODUCERS:
+            path = self.repository / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((pilot.ROOT / name).read_bytes())
+        for name in pilot.SOURCE_SCOPE:
+            path = self.repository / name
+            if path.exists():
+                continue
+            if "." in path.name:
+                path.write_text("Synthetic producer-contract source scope; never a build.\n")
+            else:
+                path.mkdir(parents=True)
+                (path / "scope.txt").write_text("Synthetic source identity for this control.\n")
+        self.git("init", "--quiet")
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", "Synthetic committed producer sources")
+        baseline = self.git("rev-parse", "HEAD")
+        # Route the existing History owner to real test Git objects. Resolver,
+        # source verification and public validation verdicts are never mocked.
+        for name, value in (("ROOT", self.repository), ("BASELINE", baseline)):
+            patched = patch.object(pilot, name, value)
+            patched.start()
+            self.addCleanup(patched.stop)
+        self.bind_revision()
+
+    def git(self, *arguments):
+        return subprocess.check_output(
+            ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+             "-c", "user.name=Producer contract control", "-c", "user.email=control@example.invalid", *arguments],
+            cwd=self.repository, stderr=subprocess.PIPE, text=True).strip()
+
+    def bind_revision(self):
+        history = pilot.History(self.repository)
+        revision = history.commit("HEAD")
+        sources = {name: pilot.sha256(history.read(revision, name)) for name in pilot.INDEPENDENT_PRODUCERS}
+        self.native.provenance.update(
+            source_revision=revision, source_files=sources, producer_sha256=pilot.sha256(pilot.canonical(sources)),
+            production_source_objects={name: history.object_id(revision, name) for name in pilot.SOURCE_SCOPE})
+        self.native.producer.update(revision=revision, run_id="1-1-" + revision)
+        (self.native.directory / "producer.json").write_text(json.dumps(self.native.producer, indent=2) + "\n")
+
+    def capture(self):
+        pilot.validate_input_provenance(self.native.provenance, self.native.inputs)
+        return self.native.capture()
+
+    @staticmethod
+    def rehash(inputs, receipt):
+        inputs["producer_sha256"] = pilot.sha256(pilot.canonical(inputs["source_files"]))
+        receipt["producer_sha256"] = pilot.sha256(pilot.canonical(receipt["source_files"]))
+        receipt["input_sha256"] = pilot.sha256((json.dumps(inputs, indent=2) + "\n").encode())
+        receipt["forge_producer_sha256"] = pilot.sha256((json.dumps(receipt["forge_producer"], indent=2) + "\n").encode())
+
+    @classmethod
+    def downgrade(cls, inputs, receipt):
+        inputs, receipt = copy.deepcopy(inputs), copy.deepcopy(receipt)
+        inputs["schema"] = "forge.cpu3a-input.v2"
+        inputs.pop("llvm_distribution")
+        inputs["commands"] = [row for row in inputs["commands"] if row["label"] != "lld-link-version"]
+        receipt["schema"] = "forge.cpu3a-pilot.v2"
+        receipt.pop("target_setup")
+        receipt.pop("llvm_distribution")
+        receipt["commands"] = [row for row in receipt["commands"]
+                               if row["label"] not in ("target-opt-version", "target-llc-version")]
+        cls.rehash(inputs, receipt)
+        return inputs, receipt
+
+    def assert_public_downgrade_rejected(self, inputs, receipt):
+        from execution_evidence import validate_independent_execution
+        for check_sources in (False, True):
+            with self.subTest(source_check=check_sources), self.assertRaisesRegex(ValueError, "producer contract v3"):
+                pilot.validate_input_provenance(inputs, self.native.inputs, check_sources=check_sources)
+        with self.assertRaisesRegex(ValueError, "producer contract v3"):
+            pilot.validate_independent_receipt(receipt, inputs, require_complete=True, artifact_directory=self.native.output)
+        with self.assertRaisesRegex(ValueError, "producer contract v3"):
+            validate_independent_execution(receipt, inputs)
+
+    def test_current_producer_rejects_each_schema_downgrade(self):
+        original = self.capture()
+        for input_version, receipt_version in (("v2", "v3"), ("v3", "v2"), ("v2", "v2")):
+            with self.subTest(inputs=input_version, receipt=receipt_version):
+                inputs, receipt = copy.deepcopy(self.native.provenance), copy.deepcopy(original)
+                inputs["schema"] = "forge.cpu3a-input." + input_version
+                receipt["schema"] = "forge.cpu3a-pilot." + receipt_version
+                self.rehash(inputs, receipt)
+                with self.assertRaisesRegex(ValueError, "producer contract v3"):
+                    pilot.validate_independent_receipt(receipt, inputs, artifact_directory=self.native.output)
+
+    def test_stripped_rehashed_downgrade_passes_legacy_but_public_owner_rejects(self):
+        from execution_evidence import _validate_independent_execution_v2
+        original = self.capture()
+        inputs, receipt = self.downgrade(self.native.provenance, original)
+        for field in ("source_revision", "source_files", "production_source_objects"):
+            self.assertEqual(inputs[field], self.native.provenance[field])
+            self.assertEqual(receipt[field], original[field])
+        self.assertEqual(receipt["runs"], original["runs"])
+        self.assertEqual(receipt["artifact_sha256"], original["artifact_sha256"])
+        self.assertNotEqual(receipt["input_sha256"], original["input_sha256"])
+        for name, digest in receipt["artifact_sha256"].items():
+            self.assertEqual(pilot.sha256((self.native.output / name).read_bytes()), digest)
+        # The isolated old structural owner accepts this exact command and
+        # artifact history. The public boundary must reject its producer's
+        # attempt to select that weaker contract, before version dispatch.
+        _validate_independent_execution_v2(receipt, inputs)
+        self.assert_public_downgrade_rejected(inputs, receipt)
+
+    def test_incompatible_actual_optimizer_cannot_use_the_historical_path(self):
+        from execution_evidence import _validate_independent_execution_v2
+        receipt = self.capture()
+        tool = self.native.llvm / "opt"
+        tool.write_bytes(b"test-only incompatible LLVM 24 optimizer; never execution evidence")
+        receipt["tool_sha256"]["opt"] = pilot.sha256(tool.read_bytes())
+        read = next(row for row in receipt["target_setup"]["steps"] if row["name"] == "opt-read")
+        read.update(sha256=receipt["tool_sha256"]["opt"], size_bytes=tool.stat().st_size)
+        query = next(row for row in receipt["commands"] if row["label"] == "target-opt-version")
+        query["stdout"] = "LLVM version 24.0.0\n"
+        with self.assertRaisesRegex(ValueError, "native identity failure differs"):
+            pilot.validate_independent_receipt(receipt, self.native.provenance, artifact_directory=self.native.output)
+        inputs, downgraded = self.downgrade(self.native.provenance, receipt)
+        self.assertEqual(downgraded["tool_sha256"]["opt"], pilot.sha256(tool.read_bytes()))
+        _validate_independent_execution_v2(downgraded, inputs)
+        self.assert_public_downgrade_rejected(inputs, downgraded)
+
+    def test_later_revision_with_unchanged_contract_sources_is_eligible(self):
+        from applicability import independent_producer_contract
+        self.capture()
+        original = copy.deepcopy(self.native.provenance)
+        self.git("commit", "--quiet", "--allow-empty", "-m", "Later revision with unchanged producer sources")
+        self.bind_revision()
+        self.assertNotEqual(self.native.provenance["source_revision"], original["source_revision"])
+        self.assertEqual(self.native.provenance["source_files"], original["source_files"])
+        self.assertEqual(independent_producer_contract(self.native.provenance), "v3")
+        receipt = self.capture()
+        self.assertTrue(pilot.validate_independent_receipt(receipt, self.native.provenance, require_complete=True,
+                                                         artifact_directory=self.native.output))
+
+    def test_unknown_committed_producer_is_not_a_legacy_fallback(self):
+        from applicability import independent_producer_contract
+        self.capture()
+        path = self.repository / "docs/research/guest-instruction-qualification/pilot.py"
+        path.write_bytes(path.read_bytes() + b"\n# Unreviewed test-only producer change.\n")
+        self.git("add", str(path.relative_to(self.repository)))
+        self.git("commit", "--quiet", "-m", "Unrecognized producer control")
+        self.bind_revision()
+        for version in ("v2", "v3"):
+            inputs = copy.deepcopy(self.native.provenance)
+            inputs["schema"] = "forge.cpu3a-input." + version
+            with self.subTest(version=version), self.assertRaisesRegex(pilot.MissingEvidence, "producer contract"):
+                independent_producer_contract(inputs)
+            with self.subTest(public_version=version), self.assertRaisesRegex(pilot.MissingEvidence, "producer contract"):
+                pilot.validate_input_provenance(inputs, self.native.inputs)
+
+    def test_historical_pilot_hash_cannot_replace_the_complete_v2_producer_identity(self):
+        from applicability import independent_producer_contract
+        historical = json.loads((pilot.HERE / "evidence/cpu3c-run415-inputs-a1.json").read_bytes())
+        inputs = copy.deepcopy(self.native.provenance)
+        name = "docs/research/guest-instruction-qualification/pilot.py"
+        inputs["schema"] = "forge.cpu3a-input.v2"
+        inputs["source_files"][name] = historical["source_files"][name]
+        inputs["producer_sha256"] = pilot.sha256(pilot.canonical(inputs["source_files"]))
+        with self.assertRaisesRegex(pilot.MissingEvidence, "producer contract"):
+            independent_producer_contract(inputs)
+        with self.assertRaisesRegex(pilot.MissingEvidence, "producer contract"):
+            pilot.validate_input_provenance(inputs, self.native.inputs, check_sources=False)
 
 
 def load_tests(loader, standard_tests, pattern):

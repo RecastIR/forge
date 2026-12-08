@@ -8,7 +8,7 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**CPU.3c and the CPU.3c.1 validation correction are implemented and locally
+**CPU.3c and the CPU.3c.1/CPU.3c.2 validation corrections are implemented and locally
 validated; combined hosted acceptance is not met.** Fresh v3 native capture
 has not been established in the local Linux workspace. The follow-up baseline,
 review closure, validation and historical limits are recorded below.
@@ -179,6 +179,111 @@ new production miscompilation. Its findings concern evidence validation.
 Additional local test durations above measure validation controls only; they
 do not update the original execution-cost measurements below or establish a
 fresh native v3 capture cost.
+
+## CPU.3c.2 producer-to-contract applicability
+
+The follow-up addresses review finding **P2: evidence could select a historical
+schema without establishing that its producer was eligible for that schema**.
+It continues from reviewed
+`94b59030edcda53481ba9521767f5ae56b4ece2c`. Before implementation, published
+merge `38433040f53943675b29cdb310a39443f8d43976` incorporated main
+`f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5`, including PATCH.0. The merge was
+conflict-free and preserved both tracks' documentation. This correction adds
+no new evidence schema, architectural observation or native experiment.
+
+### Resolution and boundaries
+
+| Review finding | Resolution | Evidence | Status |
+| --- | --- | --- | --- |
+| Producer-to-evidence-schema applicability | The existing applicability owner resolves the permitted contract from immutable reviewed producer source fingerprints before input, receipt or execution dispatch can select v2/v3. Fresh hosted nominal and failure-control acceptance explicitly require v3. | Consistent schema downgrades preserve verified committed sources, streams and artifacts, recompute affected digests, pass the isolated legacy execution validator, and fail through the public producer-contract boundary. Genuine historical v2 evidence remains readable; required-v3 acceptance rejects it even with unchanged applicability. | Implemented and locally validated. Fresh native v3 execution and combined hosted acceptance remain outstanding. |
+
+The [producer-bound schema contract](cpu3c-reference-independence.md#producer-bound-schema-applicability-cpu3c2)
+describes the authoritative relationship. Three historical complete eleven-file
+producer fingerprints establish v2 eligibility. Their recorded merge revisions
+are `d348c54c19a6338cb6e644e839487b1f881af1dd` (run 405),
+`739317360b467ab867bfc66e6315d80637b33b00` (run 410), and
+`969e0cd0d7c79149a04904da04ae337d6fc43312` (run 415). These fingerprints were
+checked against the committed source bytes; their matching branch-parent
+sources have the same identities. Recognizing their original contract does not
+change their failed, incomplete or completed execution outcomes.
+
+V3 recognizes the complete reviewed CPU.3c.1 `pilot.py` source fingerprint and
+this correction's complete emitter fingerprint:
+`9982c0fb39eed0828570fe1f59c63efd5910b383380411a29d10b83c8a6b5524`.
+The anchors reside in existing `applicability.py`, outside the fingerprinted
+file, avoiding a self-referential digest. They do not use the current checkout,
+a revision cutoff or a supplied schema label as the contract authority. An
+unrecognized changed emitter requires explicit applicability review.
+
+Full input validation continues to verify all recorded source files and
+production trees against Git. A hermetic retained-record check can explicitly
+omit that replay, but cannot omit reviewed producer-contract recognition.
+This keeps original record validation usable without depending on ephemeral
+merge objects after squash integration; it makes no claim about fresh source
+applicability. Missing source history during a requested full replay remains
+missing evidence, and an unknown producer contract cannot fall back to v2.
+
+The adapter records `independent_contract`, `required_independent_contract`
+and each capture's `producer_contract`. Actual execution outcomes, historical
+validity and current source applicability remain separate. The qualification
+CLI's `--require-independent-contract v3` is mandatory in both existing hosted
+nominal/control calls. Both hosted control-owner verifications use
+`--require-contract v3`. A missing or unknown contract produces an explicit
+incomplete result with no positive qualification; a recognized producer with
+incompatible schema or acceptance requirement is rejected.
+
+### Controls and validation
+
+The principal negative control uses real temporary Git commits for the exact
+producer sources and synthetic native execution records. It changes both
+schemas to v2, removes v3-only tool queries, native prerequisites and
+distribution fields, then recomputes input and producer-related digests. It
+preserves committed source identities, observations and generated artifact
+bytes. The private original v2 validator accepts this structural record;
+public input, receipt and execution dispatch reject it specifically because
+the verified producer requires v3. The incompatible-optimizer variant exercises
+the same bypass with an altered optimizer content identity.
+
+Other controls reject individual schema downgrades, historical-v2 relabeling
+as v3, unknown committed producers and a historical pilot fingerprint mixed
+with current dependencies. Positive controls retain v3 setup-failure behavior,
+accept an unchanged producer at a later commit, and validate genuine run 415
+records without a Git checkout. The adapter acceptance control uses the actual
+retained record/payload owners with an explicitly synthetic unchanged-source
+comparison, proving that current-v3 rejection does not depend on incidental
+source drift. Neither set of controls mocks the contract resolver or adds
+instruction-semantic observations.
+
+| Command or check | Actual CPU.3c.2 result |
+| --- | --- |
+| `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py` | 107 passed, zero skipped, in 4.857 s: all 99 previous controls plus six producer-contract and two historical controls |
+| `python3 -B tests/differential/test_qualification_evidence.py` | 64 passed, zero skipped, in 5.382 s: six new acceptance/accounting controls; the real 464-input reference/setup-failure control remains passing |
+| `python3 -B tests/differential/test_qualification.py` | 74 passed in 15.763 s |
+| `python3 -B tests/differential/test_coverage.py` | 48 passed in 5.330 s |
+| `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py` | 27 passed, zero skipped, in 14.520 s |
+| `python3 -B docs/research/guest-instruction-qualification/validate_evidence.py` | Full original producer/source replay passed; zero new instruction observations |
+| `python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main --format json` | Passed; 15 claims, 96 obligations and seven unchanged active contracts |
+| Python 3.9 grammar/compilation for eight changed Python files; workflow parsing | Passed |
+| Retained evidence preservation against reviewed CPU.3c | All 49 files, totaling 5,576,068 bytes, unchanged |
+| Workflow and architectural-scope preservation | All sixteen job identities/allocations and seven named selections preserved; five fixtures and 168 projections per configuration unchanged |
+| `git diff --check origin/main` | Passed |
+| `make format-check` | Unavailable: CMake absent; make exit 2, nested command 127 |
+| `make lint` / `make test CONFIG=Debug` / `make sanitize` | Unavailable: corresponding presets unprovisioned; each make exits 2 |
+
+These checks used the same local Python 3.12.16 / Linux x64 environment and
+pinned Unicorn 2.1.4 as CPU.3c.1. Frozen v1/v2 capture and validation bodies
+remain unchanged; only public dispatch adds producer-contract enforcement.
+No new ordinary observer identity was introduced, so no additional
+observation-contract transition is required. No compiler/runtime semantics,
+fresh-instance reset policy, baseline/O2 behavior or supplementary Linux status
+changed. Original measurements and all six CPU.3a receipts remain unchanged.
+
+The final-head hosted status is recorded in PR #72 without waiting for the
+known CI bottleneck. This correction supplies no fresh native v3 execution or
+combined CPU.3b.1 hosted acceptance. Both obligations remain explicit. No new
+runtime resource owner is introduced: source recognition is read-only, existing
+subprocess bounds remain intact, and temporary test repositories use scoped
+cleanup without global Git configuration changes.
 
 ## Decisions and implementation
 

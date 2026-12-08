@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,7 @@ from types import SimpleNamespace
 import unittest
 from pathlib import Path
 from unittest import mock
+from zipfile import ZipFile
 
 import qualification_evidence as evidence
 
@@ -726,13 +728,15 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
         (self.root / "input.json").write_bytes(self.input_raw)
         self.validation = mock.patch.object(evidence.pilot, "validate_input_provenance")
         self.owner = mock.patch.object(evidence.pilot, "validate_independent_receipt", return_value=True)
+        self.contract = mock.patch.object(evidence, "validate_independent_contract", return_value="v3")
         self.applicability = mock.patch.object(evidence, "source_applicability", return_value={"status": "unchanged"})
         self.history = mock.patch.object(evidence, "History")
         self.validator = self.validation.start()
         self.reader = self.owner.start()
+        self.resolve_contract = self.contract.start()
         self.assess = self.applicability.start()
         self.history.start().return_value.commit.return_value = "a" * 40
-        for patch in (self.validation, self.owner, self.applicability, self.history):
+        for patch in (self.validation, self.owner, self.contract, self.applicability, self.history):
             self.addCleanup(patch.stop)
 
     def receipt(self, mode, control=None):
@@ -775,10 +779,12 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
             with self.subTest(schema=schema):
                 target = self.receipt("darwin")
                 target["schema"] = schema
+                self.resolve_contract.return_value = schema.rsplit(".", 1)[1]
                 cases, metadata = self.project(target, self.receipt("windows-reference"))
                 observed = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
                 self.assertEqual(observed["provenance"]["validation_policy"], schema + " owner validation")
                 self.assertEqual(metadata["independent_captures"][0]["receipt_schema"], schema)
+                self.assertEqual(metadata["independent_contract"], schema.rsplit(".", 1)[1])
 
     def test_unattempted_target_retains_actual_setup_failure_and_completed_reference(self):
         for status in ("unavailable", "incompatible", "failed", "timeout"):
@@ -980,13 +986,15 @@ class IndependentSetupOwnerIntegration(unittest.TestCase):
                 self.assertEqual(receipt["commands"], [])
                 self.assertEqual(sum(row["observations"] for row in receipt["runs"]["unicorn"].values()), 464)
 
-                cases, metadata = evidence.load_independent_cases(inputs, [path])
+                cases, metadata = evidence.load_independent_cases(inputs, [path], required_contract="v3")
                 observed = cases["cpu3a/cpuq_alias8"]["configurations"]
                 self.assertEqual(observed["unicorn"]["status"], "passed")
                 self.assertEqual(observed["forge-baseline"]["status"], "missing")
                 self.assertEqual(observed["forge-o2"]["status"], "missing")
                 self.assertEqual(observed["forge-baseline"]["provenance"]["target_setup"], receipt["target_setup"])
                 self.assertTrue(metadata["incomplete"])
+                self.assertEqual(metadata["independent_contract"], "v3")
+                self.assertEqual(metadata["required_independent_contract"], "v3")
 
                 missing_operation = copy.deepcopy(receipt)
                 del missing_operation["target_setup"]["steps"][0]["error"]
@@ -1007,6 +1015,119 @@ class IndependentSetupOwnerIntegration(unittest.TestCase):
                         path.write_text(json.dumps(changed, indent=2) + "\n")
                         with self.assertRaisesRegex(ValueError, diagnostic):
                             evidence.load_independent_cases(inputs, [path])
+
+
+class IndependentContractAcceptanceTests(unittest.TestCase):
+    """Actual retained owners with an explicitly synthetic applicability result.
+
+    Historical Git availability is outside this hermetic acceptance-policy
+    control. Record, producer-contract and payload validation remain real.
+    An unchanged source comparison cannot replace a required current contract.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from test_independent_history import RUN415_DIGESTS
+
+        cls.temporary = tempfile.TemporaryDirectory(prefix="forge-contract-acceptance-")
+        cls.addClassCleanup(cls.temporary.cleanup)
+        cls.root = Path(cls.temporary.name)
+        for stem in ("inputs", "target", "windows"):
+            name = f"cpu3c-run415-{stem}-a1.zip"
+            raw = (evidence.RESEARCH / "evidence" / name).read_bytes()
+            if evidence.sha256(raw) != RUN415_DIGESTS[name]:
+                raise AssertionError("original retained archive changed: " + name)
+            with ZipFile(io.BytesIO(raw)) as archive:
+                archive.extractall(cls.root / stem)
+        cls.inputs = cls.root / "inputs"
+        cls.receipts = [cls.root / "target/ordinary/receipt.json", cls.root / "windows/receipt.json"]
+        cls.provenance = evidence.read_json(cls.inputs / "input.json")
+
+    @contextlib.contextmanager
+    def historical_scope(self):
+        # The retained-record owner still executes. Only Git/source-currentness
+        # routing is synthetic, so the stronger acceptance requirement must
+        # reject even when source applicability would otherwise be unchanged.
+        validate = evidence.pilot.validate_input_provenance
+        with mock.patch.object(evidence.pilot, "validate_input_provenance",
+                               side_effect=lambda value, directory: validate(value, directory, check_sources=False)), \
+                mock.patch.object(evidence, "source_applicability", return_value={"status": "unchanged"}), \
+                mock.patch.object(evidence, "History") as history:
+            history.return_value.commit.return_value = self.provenance["source_revision"]
+            yield
+
+    def test_retained_v2_remains_readable_without_a_fresh_contract_requirement(self):
+        with self.historical_scope():
+            cases, metadata = evidence.load_independent_cases(self.inputs, self.receipts,
+                                                              target=self.provenance["source_revision"])
+        self.assertEqual(metadata["independent_contract"], "v2")
+        self.assertIsNone(metadata["required_independent_contract"])
+        self.assertFalse(metadata["incomplete"])
+        for backend in ("forge-baseline", "forge-o2", "unicorn", "native-windows-x64"):
+            observed = cases["cpu3a/cpuq_alias8"]["configurations"][backend]
+            self.assertEqual(observed["status"], "passed")
+            self.assertEqual(observed["provenance"]["producer_contract"], "v2")
+
+    def test_current_contract_rejects_genuine_v2_even_with_unchanged_sources(self):
+        with self.historical_scope(), self.assertRaisesRegex(ValueError, "contract.*v3|v3.*contract"):
+            evidence.load_independent_cases(self.inputs, self.receipts,
+                                            target=self.provenance["source_revision"], required_contract="v3")
+
+    def invoke(self, *options):
+        import qualification
+
+        output = io.StringIO()
+        argv = ["qualification.py", "--format", "json", "--independent-inputs", str(self.inputs)]
+        for receipt in self.receipts:
+            argv.extend(("--independent-receipt", str(receipt)))
+        argv.extend(options)
+        with self.historical_scope(), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(output):
+            status = qualification.main()
+        return status, json.loads(output.getvalue())
+
+    def test_hosted_cli_requires_current_contract_before_qualification(self):
+        status, report = self.invoke("--require-independent-contract", "v3")
+        self.assertEqual(status, 1)
+        self.assertEqual(report["forms"], [])
+        self.assertRegex(" ".join(report["validation_failures"]), "contract.*v3|v3.*contract")
+
+    def test_unknown_producer_contract_is_explicitly_incomplete(self):
+        original = (self.inputs / "input.json").read_bytes()
+        changed = copy.deepcopy(self.provenance)
+        changed["source_files"]["docs/research/guest-instruction-qualification/pilot.py"] = "f" * 64
+        changed["producer_sha256"] = evidence.sha256(evidence.pilot.canonical(changed["source_files"]))
+        try:
+            (self.inputs / "input.json").write_text(json.dumps(changed, indent=2) + "\n")
+            status, report = self.invoke("--require-independent-contract", "v3")
+        finally:
+            (self.inputs / "input.json").write_bytes(original)
+        self.assertEqual(status, 2)
+        self.assertEqual(report["forms"], [])
+        self.assertTrue(report["evidence"]["incomplete"])
+        self.assertIn("producer contract", report["evidence"]["reason"])
+
+    def test_required_contract_cannot_be_ignored_without_input_evidence(self):
+        import qualification
+
+        output = io.StringIO()
+        with mock.patch.object(sys, "argv", ["qualification.py", "--format", "json", "--structural-only",
+                                             "--require-independent-contract", "v3"]), contextlib.redirect_stdout(output):
+            self.assertEqual(qualification.main(), 1)
+        self.assertIn("needs independent input evidence", json.loads(output.getvalue())["validation_failures"][0])
+
+    def test_hosted_nominal_and_control_paths_require_v3_and_preserve_named_claims(self):
+        workflow = (evidence.ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertEqual(workflow.count("--require-independent-contract v3"), 2)
+        self.assertEqual(workflow.count("--require-control --require-contract v3"), 2)
+        self.assertEqual(re.findall(r"--require-qualified ([^\s]+)", workflow), [
+            "x86-64.observation.differential-flag-add",
+            "x86-64.observation.differential-shift-dword",
+            "x86-64.observation.differential-observe-add-byte",
+            "x86-64.observation.differential-observe-mov-ah",
+            "x86-64.observation.differential-observe-mov-ax",
+            "x86-64.observation.differential-observe-mov-eax",
+            "x86-64.observation.differential-observe-shr-dword",
+        ])
 
 
 if __name__ == "__main__":

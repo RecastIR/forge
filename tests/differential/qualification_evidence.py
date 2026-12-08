@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "docs/research/guest-instruction-qualification"
 sys.path.insert(0, str(RESEARCH))
 import pilot
+from applicability import validate_independent_contract
 from evidence_revisions import History, MissingEvidence, Observation, compare, sha256
 
 
@@ -359,7 +360,7 @@ def load_cases(target="HEAD"):
     return cases, metadata
 
 
-def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
+def load_independent_cases(input_directory, receipt_paths, target="HEAD", required_contract=None):
     """Use fresh pilot captures through their owner, without importing history.
 
     The cpu3a/ identifiers name the unchanged seven case definitions. Independent
@@ -373,10 +374,12 @@ def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
     input_raw = (input_directory / "input.json").read_bytes()
     provenance = json.loads(input_raw, object_pairs_hook=unique_keys)
     pilot.validate_input_provenance(provenance, input_directory)
+    contract = validate_independent_contract(provenance, required=required_contract)
     pilot.require(receipt_paths, "independent qualification needs at least one actual capture")
     metadata.update(mode="independent-pilot", target=target, target_revision=History(ROOT).commit(target),
                     pilot={"status": "not-imported", "reason": "Original historical receipts remain unchanged."},
-                    independent_inputs_sha256=sha256(input_raw), independent_captures=[])
+                    independent_inputs_sha256=sha256(input_raw), independent_captures=[],
+                    independent_contract=contract, required_independent_contract=required_contract)
     for name, case in cases.items():
         if not name.startswith("cpu3a/"):
             continue
@@ -408,6 +411,7 @@ def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
         metadata["independent_captures"].append({
             "receipt": str(path), "receipt_sha256": sha256(raw), "mode": receipt["mode"],
             "receipt_schema": receipt["schema"],
+            "producer_contract": contract,
             "status": receipt["status"], "testing_control": control,
             "source_revision": receipt["source_revision"], "producer_sha256": receipt["producer_sha256"],
             "source_applicability": applicability, "target_setup": receipt.get("target_setup"),
@@ -435,6 +439,7 @@ def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
                         "input_sha256": receipt["input_sha256"], "case_sha256": run["case_sha256"],
                         "execution_outcome": run, "testing_control": control,
                         "validation_policy": f"{receipt['schema']} owner validation",
+                        "producer_contract": contract,
                         **({"target_setup": receipt["target_setup"]}
                            if configuration in ("forge-baseline", "forge-o2") and "target_setup" in receipt else {}),
                     },

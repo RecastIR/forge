@@ -332,7 +332,12 @@ contradictory observation remains visible.
 
 The existing pilot distinguishes fresh v3 records from the frozen v1/v2
 contracts. New requirements do not reconstruct missing historical operations
-or upgrade an older receipt. See the
+or upgrade an older receipt. CPU.3c.2 resolves contract eligibility from reviewed
+producer source fingerprints before schema dispatch; matching input/receipt
+labels alone cannot select a historical policy. The current hosted independent
+acceptance path explicitly requires v3, separately from historical validity and
+current source applicability. Unknown producer contracts supply no positive
+qualification. See the
 [CPU.3c.1 prerequisite and version contract](research/cpu3c-reference-independence.md#cpu3c1-independent-prerequisite-validation)
 for the bounded implementation and historical limitations. No new instruction
 claim, observation scope or architectural decision is introduced by this correction.
