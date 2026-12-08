@@ -765,10 +765,6 @@ namespace forge::runtime {
                                                 return std::pair{range.backing.value, range.last};
                                             });
         }
-
-        bool overlaps(PageInterval left, uint64_t first, uint64_t last) {
-            return left.first <= last && first <= left.last;
-        }
     } // namespace
 
     std::optional<uint64_t> AddressSpace::firstRealized(BackingId id,
@@ -837,14 +833,17 @@ namespace forge::runtime {
         return found->last;
     }
 
-    void AddressSpace::stageRealization(const View &view, PageInterval bytes,
-                                        StagedRealization &stage) const {
+    PageInterval realizedPlacement(const View &view, PageInterval bytes) noexcept {
         const auto viewLast = view.start + (view.size - 1);
         const auto first = std::max(bytes.first & ~guestPageMask, view.start);
         const auto last = std::min(bytes.last | guestPageMask, viewLast);
         const auto offset = view.offset + (first - view.start);
-        const PageInterval placed{offset, offset + (last - first)};
+        return {offset, offset + (last - first)};
+    }
 
+    void AddressSpace::stageRealization(const View &view, PageInterval bytes,
+                                        StagedRealization &stage) const {
+        const auto placed = realizedPlacement(view, bytes);
         const auto found = firstAfter(realized, view.backing, placed.first);
         const bool published = found != realized.end() && found->backing == view.backing &&
                                found->first <= placed.first && found->last >= placed.last;
@@ -1016,59 +1015,5 @@ namespace forge::runtime {
         return std::ranges::any_of(backing, [&](const RealizedRange &range) {
             return range.backing == id && range.first <= bytes.first && range.last >= bytes.last;
         });
-    }
-
-    std::optional<uint64_t> StagedRealization::firstRealized(BackingId id,
-                                                             PageInterval bytes) const noexcept {
-        std::optional<uint64_t> found;
-
-        for (const auto &range : backing) {
-            if (range.backing == id && overlaps(bytes, range.first, range.last)) {
-                const auto start = std::max(range.first, bytes.first);
-                found = found ? std::min(*found, start) : start;
-            }
-        }
-
-        return found;
-    }
-
-    std::optional<uint64_t> StagedRealization::firstOmitted(AllocationId id,
-                                                            PageInterval pages) const noexcept {
-        std::optional<uint64_t> found;
-
-        for (const auto &range : omitted) {
-            if (range.allocation == id && overlaps(pages, range.first, range.last)) {
-                const auto start = std::max(range.first, pages.first);
-                found = found ? std::min(*found, start) : start;
-            }
-        }
-
-        return found;
-    }
-
-    std::optional<uint64_t> StagedRealization::realizedReach(BackingId id,
-                                                             PageInterval bytes) const noexcept {
-        std::optional<uint64_t> found;
-
-        for (const auto &range : backing) {
-            if (range.backing == id && overlaps(bytes, range.first, range.last)) {
-                found = found ? std::max(*found, range.last) : range.last;
-            }
-        }
-
-        return found;
-    }
-
-    std::optional<uint64_t> StagedRealization::omittedReach(AllocationId id,
-                                                            PageInterval pages) const noexcept {
-        std::optional<uint64_t> found;
-
-        for (const auto &range : omitted) {
-            if (range.allocation == id && overlaps(pages, range.first, range.last)) {
-                found = found ? std::max(*found, range.last) : range.last;
-            }
-        }
-
-        return found;
     }
 } // namespace forge::runtime

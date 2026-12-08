@@ -1,3 +1,4 @@
+#include "guest_cursor.h"
 #include "instance.h"
 #include "page_protection.h"
 
@@ -18,78 +19,6 @@ using namespace forge;
 using namespace forge::runtime;
 
 namespace {
-    struct Segment {
-        const uint8_t *bytes;
-        size_t size;
-        uint32_t permissions;
-        const Thread *stackOwner;
-        uint8_t *marks;
-        const Allocation *allocation = nullptr;
-        const View *view = nullptr;
-    };
-
-    // Locate the first allocation and view with two binary searches. Copies of this cursor
-    // walk the same approved views during preflight and transfer under the instance lock.
-    class Cursor {
-      public:
-        Cursor(const AddressSpace &space, uint64_t address)
-            : Cursor(space.allocations(), space.views(), address) {}
-
-        Segment next(uint64_t address, uint64_t remaining) {
-            if (allocation == allocationsEnd || address < allocation->base ||
-                address - allocation->base >= allocation->size) {
-                return {};
-            }
-
-            // A view lies inside one allocation. A gap between views is an unmapped hole.
-            if (view == viewsEnd || address < view->start || address - view->start >= view->size) {
-                return {};
-            }
-
-            const auto offset = address - view->start;
-            Segment segment{view->bytes + offset,
-                            static_cast<size_t>(std::min(remaining, view->size - offset)),
-                            view->permissions,
-                            allocation->stackOwner,
-                            nullptr,
-                            &*allocation,
-                            &*view};
-
-            // Stack marks are execution-safety metadata of the activation, not backing bytes.
-            if (const auto *owner = allocation->stackOwner) {
-                segment.marks = owner->stack.marks + (address - owner->stack.base);
-            }
-
-            if (segment.size == allocation->size - (address - allocation->base)) {
-                ++allocation;
-            }
-
-            ++view;
-            return segment;
-        }
-
-      private:
-        Cursor(std::span<const Allocation> allocations, std::span<const View> views,
-               uint64_t address)
-            : allocation(std::ranges::upper_bound(allocations, address, {}, &Allocation::base)),
-              allocationsEnd(allocations.end()),
-              view(std::ranges::upper_bound(views, address, {}, &View::start)),
-              viewsEnd(views.end()) {
-            if (allocation != allocations.begin()) {
-                --allocation;
-            }
-
-            if (view != views.begin()) {
-                --view;
-            }
-        }
-
-        std::span<const Allocation>::iterator allocation;
-        std::span<const Allocation>::iterator allocationsEnd;
-        std::span<const View>::iterator view;
-        std::span<const View>::iterator viewsEnd;
-    };
-
     forge_rt_status report(forge_rt_memory_fault &fault, uint64_t address, uint32_t access,
                            uint32_t reason) {
         fault = {address, access, reason};
@@ -145,12 +74,6 @@ namespace {
         return limit == segment.size ? FORGE_RT_OK : FORGE_RT_UNSUPPORTED_CALLBACK_ARGUMENT;
     }
 
-    // Writes through a managed image's views realize their backing. Other storage is private.
-    // An empty segment lends nothing and realizes nothing.
-    bool realizes(const Segment &segment) {
-        return segment.view && segment.allocation && segment.allocation->facts;
-    }
-
     // Admission of every requested byte. It allocates nothing, so a fault anywhere in the range
     // takes precedence over a resource failure of later preparation.
     forge_rt_status preflight(const AddressSpace &space, Cursor cursor, const Thread &active,
@@ -193,27 +116,14 @@ namespace {
 
     // Stage the realization of a write whose every byte passed preflight. Staging allocates, so
     // it follows the complete validation of the operation.
-    void stageWrite(const AddressSpace &space, Cursor cursor, uint64_t start, uint64_t count,
+    void stageWrite(const AddressSpace &space, uint64_t start, uint64_t count,
                     StagedRealization &stage) {
-        uint64_t offset = 0;
-
-        while (offset < count) {
-            const auto address = start + offset;
-            const auto segment = cursor.next(address, count - offset);
-
-            if (realizes(segment)) {
-                space.stageRealization(*segment.view, {address, address + (segment.size - 1)},
-                                       stage);
-            }
-
-            offset += segment.size;
-        }
+        const PendingRealization pending{{start, start + (count - 1)}};
+        pending.stage(space, stage);
     }
 
     void stageGuestWrite(const forge_rt_instance &instance, GuestWrite &write) {
-        const auto &space = instance.addressSpace;
-        stageWrite(space, Cursor(space, write.address), write.address, write.size,
-                   write.realization);
+        stageWrite(instance.addressSpace, write.address, write.size, write.realization);
     }
 
     struct HostBuffers {
@@ -281,7 +191,7 @@ namespace {
                 StagedRealization stage;
 
                 if (host.source) {
-                    stageWrite(space, cursor, address, count, stage);
+                    stageWrite(space, address, count, stage);
                 }
 
                 // Capacity is the last fallible step. The cursor borrows no realization record.
@@ -297,30 +207,11 @@ namespace {
         });
     }
 
-    uint64_t probedPageEnd(const AddressSpace &space, const Segment &segment, uint64_t address,
-                           StagedRealization *probe) {
-        auto end = address + (segment.size - 1);
-        if (segment.stackOwner) {
-            // Stack marks are byte-specific. Check any further page start independently.
-            return address | guestPageMask;
-        }
-
-        if (const auto denied = space.deniedAccess({address, end}, FORGE_RT_WRITE)) {
-            end = *denied - 1; // The starting byte passed preflight.
-        }
-
-        // Every page start in [address, end] is probed. Each realizes its whole page in this view.
-        if (probe && realizes(segment)) {
-            space.stageRealization(*segment.view, {address, end}, *probe);
-        }
-
-        return end | guestPageMask;
-    }
 } // namespace
 
 forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &instance,
                                                      const Thread &active, const GuestWrite &result,
-                                                     uint64_t length, StagedRealization *probe,
+                                                     uint64_t length,
                                                      forge_rt_memory_fault &fault) {
     const auto &space = instance.addressSpace;
     auto address = result.address;
@@ -335,10 +226,12 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
             preflight(space, cursor, active, address, 1, FORGE_RT_WRITE, fault, false);
         std::optional<uint64_t> end;
         if (checked == FORGE_RT_OK) {
-            end = probedPageEnd(space, cursor.next(address, last - address + 1), address, probe);
+            // Every page start that the admitted point covers is probed with it.
+            const auto segment = cursor.next(address, last - address + 1);
+            end = probedBytes(space, segment, address).last | guestPageMask;
         } else if (checked == FORGE_RT_GUEST_FAULT && fault.reason == FORGE_RT_FAULT_UNMAPPED &&
                    address - result.address >= result.size) {
-            end = probeOmittedImagePages(space, address, last, probe);
+            end = probeOmittedImagePages(space, address, last);
         }
 
         if (!end) {

@@ -3,10 +3,11 @@
 
 #include <algorithm>
 
-// The sparse-query test counts privacy steps in a test-only copy of this file. The shipped
-// archive contains neither the probe nor a branch.
+// The sparse-query test counts privacy steps and replays of pending realization in a test-only
+// copy of this file. The shipped archive contains neither the probes nor a branch.
 #ifdef FORGE_RUNTIME_TEST_QUERY
 void forgeQueryPrivacyStep() noexcept;
+void forgeQueryReplayStep() noexcept;
 #endif
 
 namespace forge::runtime {
@@ -33,13 +34,23 @@ namespace forge::runtime {
             return {offset, offset + (end - start)};
         }
 
+        // Each read of pending realization replays its admitted traversal once.
+        void countReplay() noexcept {
+#ifdef FORGE_RUNTIME_TEST_QUERY
+            forgeQueryReplayStep();
+#endif
+        }
+
         std::optional<uint64_t> firstRealized(const AddressSpace &space, BackingId id,
-                                              PageInterval bytes, const StagedRealization *staged) {
+                                              PageInterval bytes,
+                                              const PendingRealization *pending) {
             auto found = space.firstRealized(id, bytes);
 
-            if (staged) {
-                if (const auto pending = staged->firstRealized(id, bytes)) {
-                    found = found ? std::min(*found, *pending) : *pending;
+            if (pending) {
+                countReplay();
+
+                if (const auto covered = pending->firstRealized(space, id, bytes)) {
+                    found = found ? std::min(*found, *covered) : *covered;
                 }
             }
 
@@ -47,12 +58,15 @@ namespace forge::runtime {
         }
 
         std::optional<uint64_t> firstOmitted(const AddressSpace &space, AllocationId id,
-                                             PageInterval pages, const StagedRealization *staged) {
+                                             PageInterval pages,
+                                             const PendingRealization *pending) {
             auto found = space.firstOmitted(id, pages);
 
-            if (staged) {
-                if (const auto pending = staged->firstOmitted(id, pages)) {
-                    found = found ? std::min(*found, *pending) : *pending;
+            if (pending) {
+                countReplay();
+
+                if (const auto covered = pending->firstOmitted(space, id, pages)) {
+                    found = found ? std::min(*found, *covered) : *covered;
                 }
             }
 
@@ -74,15 +88,16 @@ namespace forge::runtime {
         // up to there is private, because one view lends contiguous realized bytes to each.
         // None means the page is pristine.
         std::optional<uint64_t> privateExtent(const AddressSpace &space, const Allocation &image,
-                                              uint64_t page, const StagedRealization *staged) {
+                                              uint64_t page, const PendingRealization *pending) {
 #ifdef FORGE_RUNTIME_TEST_QUERY
             forgeQueryPrivacyStep();
 #endif
             const PageInterval pages{page & ~guestPageMask, page | guestPageMask};
             auto extent = space.omittedReach(image.id, pages);
 
-            if (staged) {
-                extent = furthest(extent, staged->omittedReach(image.id, pages));
+            if (pending) {
+                countReplay();
+                extent = furthest(extent, pending->omittedReach(space, image.id, pages));
             }
 
             for (const auto &view : viewsFrom(space, image, pages.first)) {
@@ -97,8 +112,9 @@ namespace forge::runtime {
                 const auto bytes = placed(view, pages.first, pages.last);
                 auto reach = space.realizedReach(view.backing, bytes);
 
-                if (staged) {
-                    reach = furthest(reach, staged->realizedReach(view.backing, bytes));
+                if (pending) {
+                    countReplay();
+                    reach = furthest(reach, pending->realizedReach(space, view.backing, bytes));
                 }
 
                 if (reach) {
@@ -122,13 +138,13 @@ namespace forge::runtime {
         };
 
         Privacy privacyFrom(const AddressSpace &space, const Allocation &image, uint64_t page,
-                            uint64_t limit, const StagedRealization *staged) {
-            if (const auto extent = privateExtent(space, image, page, staged)) {
+                            uint64_t limit, const PendingRealization *pending) {
+            if (const auto extent = privateExtent(space, image, page, pending)) {
                 auto last = std::min(*extent, limit);
 
                 // Each step passes the end of the furthest interval that touches its page.
                 while (last < limit) {
-                    const auto next = privateExtent(space, image, last + 1, staged);
+                    const auto next = privateExtent(space, image, last + 1, pending);
 
                     if (!next) {
                         break;
@@ -142,7 +158,7 @@ namespace forge::runtime {
 
             auto last = limit;
 
-            if (const auto next = firstOmitted(space, image.id, {page, limit}, staged)) {
+            if (const auto next = firstOmitted(space, image.id, {page, limit}, pending)) {
                 last = *next - 1;
             }
 
@@ -157,7 +173,7 @@ namespace forge::runtime {
 
                 const auto bytes = placed(view, page, last);
 
-                if (const auto offset = firstRealized(space, view.backing, bytes, staged)) {
+                if (const auto offset = firstRealized(space, view.backing, bytes, pending)) {
                     // This page is pristine, so the first realized byte lies on a later page.
                     last = ((view.start + (*offset - view.offset)) & ~guestPageMask) - 1;
                 }
@@ -219,7 +235,7 @@ namespace forge::runtime {
         }
 
         std::optional<Run> describe(const AddressSpace &space, const Allocation &image,
-                                    uint64_t page, const StagedRealization *staged) {
+                                    uint64_t page, const PendingRealization *pending) {
             const auto rva = page - image.base;
             const auto source = geometry(image, rva);
 
@@ -261,7 +277,7 @@ namespace forge::runtime {
                 return {};
             }
 
-            const auto privacy = privacyFrom(space, image, page, last, staged);
+            const auto privacy = privacyFrom(space, image, page, last, pending);
 
             if (privacy.isPrivate) {
                 return Run{privacy.last, PageAccess::ReadWrite};
@@ -292,8 +308,8 @@ namespace forge::runtime {
     } // namespace
 
     bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
-                       const StagedRealization *staged) noexcept {
-        return privateExtent(space, image, page, staged).has_value();
+                       const PendingRealization *pending) noexcept {
+        return privateExtent(space, image, page, pending).has_value();
     }
 
     const Allocation *queryImage(const AddressSpace &space, uint64_t address) {
@@ -301,7 +317,7 @@ namespace forge::runtime {
     }
 
     std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
-                                                const StagedRealization *probe) {
+                                                const PendingRealization *probe) {
         const auto page = address & ~guestPageMask;
         const auto *image = queryImage(space, page);
 
@@ -337,7 +353,7 @@ namespace forge::runtime {
     }
 
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, StagedRealization *probe) {
+                                                   uint64_t last) {
         const auto *image = describedImage(space, address);
 
         if (!image) {
@@ -360,11 +376,8 @@ namespace forge::runtime {
             last = std::min(last, next->start - 1);
         }
 
-        // Only the probed page starts are realized. The pages stay without backing or access.
-        if (probe) {
-            space.stageOmitted(image->id, {address & ~guestPageMask, last | guestPageMask}, *probe);
-        }
-
+        // Only the probed page starts are realized, once the probe is staged. The pages stay
+        // without backing or access.
         return last | guestPageMask;
     }
 

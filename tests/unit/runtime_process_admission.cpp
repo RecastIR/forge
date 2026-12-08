@@ -1100,19 +1100,165 @@ namespace {
         }
 
         // An image target is supported, so the output fault is reported. Whether an image
-        // description is supported can depend on the staged probe, so the call still stages
-        // before deciding. Under allocation failure it then reports exhaustion, as MEM.2a.4
-        // exit evidence 9 records. Either outcome publishes nothing.
+        // description is supported can depend on the probe, which the description reads while
+        // it is still pending. The fault discards the probe, so it is decided before staging
+        // and allocation failure leaves it unchanged. Neither outcome publishes anything.
         constexpr auto target = adjacentImage + 2 * page;
-        REQUIRE(query(target, false) == FORGE_RT_GUEST_FAULT);
         const forge_rt_memory_fault ordinary{heap + page - 32, FORGE_RT_WRITE,
                                              FORGE_RT_FAULT_UNMAPPED};
-        REQUIRE(sameFault(fault, ordinary) && unchanged());
 
-        const auto rejected = query(target, true);
-        REQUIRE(rejected == FORGE_RT_RESOURCE_EXHAUSTED ||
-                (rejected == FORGE_RT_GUEST_FAULT && sameFault(fault, ordinary)));
+        for (const bool rejected : {false, true}) {
+            REQUIRE(query(target, rejected) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(sameFault(fault, ordinary) && unchanged());
+        }
+
+        returnToHost(execution);
+    }
+
+    // One page each: a loader page and an ordinary read-only page, a loader page that no probe
+    // reaches, a fixed read-only page, then two ordinary writable pages. The heap block of
+    // nonImageOutputPrecedence ends 32 bytes before the image, so a 64-byte query probe from
+    // its last 48 bytes reaches only the first loader page.
+    constexpr uint64_t probedLoaderPage = adjacentImage, readOnlySection = adjacentImage + page,
+                       unreachedLoaderPage = adjacentImage + 2 * page,
+                       fixedPage = adjacentImage + 3 * page,
+                       protectOutput = adjacentImage + 4 * page,
+                       executeTarget = adjacentImage + 5 * page;
+
+    void runLoaderPrecedenceImage(void (*entry)(forge_rt_execution *)) {
+        constexpr uint64_t size = 6 * page;
+        constexpr uint32_t r = FORGE_RT_READ, rw = r | FORGE_RT_WRITE;
+        constexpr uint32_t loader = rw | FORGE_RT_LOADER_MAY_WRITE;
+        const std::vector<uint8_t> initial(size, 0xa5);
+        const forge_rt_fragment fragment{0, size, initial.data()};
+        const forge_rt_backing backing{size, nullptr, &fragment, 1};
+        const forge_rt_region_template rows[]{{probedLoaderPage, page, 0, 0, rw},
+                                              {readOnlySection, page, 0, page, r},
+                                              {unreachedLoaderPage, page, 0, 2 * page, rw},
+                                              {fixedPage, page, 0, 3 * page, r},
+                                              {protectOutput, 2 * page, 0, 4 * page, rw}};
+        const forge_rt_section_protection sections[]{
+            {0, page, loader},
+            {page, page, r},
+            {2 * page, page, loader},
+            {3 * page, page, r | FORGE_RT_FIXED_PROTECTION},
+            {4 * page, 2 * page, rw}};
+        const forge_rt_loader_pages loaderPages[]{{0, 0}, {2 * page, 2 * page}};
+        constexpr forge_rt_import imports[]{{"msvcrt.dll", "__getmainargs"},
+                                            {"kernel32.dll", "GetStartupInfoA"},
+                                            {"kernel32.dll", "GetStartupInfoW"}};
+        const forge_rt_artifact descriptor{FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION,
+                                           adjacentImage,
+                                           size,
+                                           0,
+                                           0,
+                                           &backing,
+                                           1,
+                                           rows,
+                                           std::size(rows),
+                                           imports,
+                                           std::size(imports),
+                                           entry};
+        const forge_rt_loader_pages_artifact artifact{
+            {{{{{{descriptor, "loader.exe"}, nullptr, 0}, nullptr, 0}, 3},
+              sections,
+              std::size(sections)},
+             0},
+            loaderPages,
+            std::size(loaderPages)};
+        forge_rt_process *process = nullptr;
+        REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_register(
+                    process, &artifact.header.protection.pe.functions.crt.named.artifact) ==
+                FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK &&
+                result.value == 42);
+        REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+    }
+
+    // Results that discard pending realization are decided before it is staged, so allocation
+    // failure cannot replace them with exhaustion. Each call publishes nothing.
+    void loaderTargetPrecedence(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &space = instance->addressSpace;
+        uint64_t heap{};
+        REQUIRE(forge_rt_msvcrt_calloc(instance, thread, 1, page - 32, &heap) == FORGE_RT_OK);
+        REQUIRE(heap + page == adjacentImage);
+
+        const auto output = heap + page - 48;
+        constexpr forge_rt_memory_fault untouched{0xfeedface, 0x5a5a, 0xa5a5};
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        const auto before = memoryState(*instance);
+        uint64_t result = UINT64_MAX;
+        int32_t changed = -1;
+        forge_rt_memory_fault fault = untouched;
+        const auto unchanged = [&] {
+            uint32_t error{};
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK);
+            return result == UINT64_MAX && changed == -1 && error == 73 &&
+                   memoryState(*instance) == before &&
+                   pristine(guestBytes<48>(execution, probedLoaderPage)) &&
+                   pristine(guestBytes<48>(execution, protectOutput));
+        };
+        const auto query = [&](uint64_t target, bool rejected) {
+            fault = untouched;
+            rejectAllocations = rejected;
+            const auto status =
+                forge_rt_virtual_query(instance, thread, target, output, 64, &result, &fault);
+            rejectAllocations = false;
+            return status;
+        };
+
+        // Neither description depends on the probe, which reaches only the first page.
+        for (const auto target : {fixedPage, unreachedLoaderPage}) {
+            for (const bool rejected : {false, true}) {
+                REQUIRE(query(target, rejected) == FORGE_RT_UNSUPPORTED_MEMORY_QUERY);
+                REQUIRE(sameFault(fault, untouched) && unchanged());
+            }
+        }
+
+        // The pristine loader page has no supported description. The pending probe realizes
+        // it, which makes it describable, so the output fault is reported.
+        REQUIRE(!forge::runtime::queryImageRegion(space, probedLoaderPage));
+        const forge_rt_memory_fault ordinary{heap + page - 32, FORGE_RT_WRITE,
+                                             FORGE_RT_FAULT_UNMAPPED};
+
+        for (const bool rejected : {false, true}) {
+            REQUIRE(query(probedLoaderPage, rejected) == FORGE_RT_GUEST_FAULT);
+            REQUIRE(sameFault(fault, ordinary) && unchanged());
+        }
+
+        // The old protection would realize the pristine output page, which allocates. An
+        // execute request, a target without facts, an ineligible read-only section and a
+        // pristine loader page are unsupported whatever the output realizes.
+        const auto protect = [&](uint64_t target, uint32_t protection, bool rejected) {
+            fault = untouched;
+            rejectAllocations = rejected;
+            const auto status = forge_rt_virtual_protect(instance, thread, target, 1, protection,
+                                                         protectOutput, &changed, &fault);
+            rejectAllocations = false;
+            return status;
+        };
+        constexpr uint32_t execute = 0x10, readWrite = 4, readOnly = 2;
+        const std::pair<uint64_t, uint32_t> discarded[]{{executeTarget, execute},
+                                                        {heap, readWrite},
+                                                        {readOnlySection, readWrite},
+                                                        {unreachedLoaderPage, readWrite}};
+
+        for (const auto &[target, protection] : discarded) {
+            for (const bool rejected : {false, true}) {
+                REQUIRE(protect(target, protection, rejected) ==
+                        FORGE_RT_UNSUPPORTED_PAGE_PROTECTION);
+                REQUIRE(sameFault(fault, untouched) && unchanged());
+            }
+        }
+
+        // A supported change publishes the output, so its staging can still exhaust resources.
+        REQUIRE(protect(executeTarget, readOnly, true) == FORGE_RT_RESOURCE_EXHAUSTED);
         REQUIRE(unchanged());
+        REQUIRE(protect(executeTarget, readOnly, false) == FORGE_RT_OK && changed == 1);
         returnToHost(execution);
     }
 
@@ -1424,6 +1570,7 @@ int main() {
     runPrecedenceImage(probePrecedence);
     runTrimmedImage(resultBytesPrecedence);
     checkProtectionAllocation(nonImageOutputPrecedence, adjacentImage);
+    runLoaderPrecedenceImage(loaderTargetPrecedence);
     checkMixedOmittedQuery();
 
     // Failed publications consume no identity and move no heap placement.

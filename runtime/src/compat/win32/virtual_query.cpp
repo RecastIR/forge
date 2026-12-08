@@ -36,14 +36,14 @@ namespace {
         return bytes;
     }
 
-    // Stage the prefix of a probe that a classifying traversal already decided. The second
-    // traversal of the unchanged address space reaches the same outcome and only allocates.
-    void stageProbe(forge_rt_instance &owner, const Thread &thread, const GuestWrite &write,
-                    uint64_t length, forge_rt_status classified, StagedRealization &probe) {
-        forge_rt_memory_fault repeated{};
-        [[maybe_unused]] const auto staged =
-            probeGuestWritePages(owner, thread, write, length, &probe, repeated);
-        assert(staged == classified);
+    // Stage the admitted part of a probe that the classifying traversal decided, which
+    // allocates: every probe point before the faulting one, which is the fault address.
+    void stagePrefix(const forge_rt_instance &owner, uint64_t output, uint64_t fault,
+                     StagedRealization &probe) {
+        if (fault > output) {
+            const PendingRealization prefix{{output, fault - 1}, PendingRealization::Mode::Probe};
+            prefix.stage(owner.addressSpace, probe);
+        }
     }
 
     forge_rt_status queryMemory(forge_rt_instance &owner, Thread &thread, uint64_t address,
@@ -68,12 +68,12 @@ namespace {
             return fail(inaccessible);
         }
 
-        // The first traversal only classifies the probe and allocates nothing, so an outcome that
+        // The traversal only classifies the probe and allocates nothing, so an outcome that
         // discards the probed prefix keeps its precedence over a resource failure. Staging the
         // prefix, which a later Windows failure still publishes, follows.
         forge_rt_memory_fault detail{};
         GuestWrite write{output, sizeof(QueryBytes), nullptr};
-        const auto checked = probeGuestWritePages(owner, thread, write, length, nullptr, detail);
+        const auto checked = probeGuestWritePages(owner, thread, write, length, detail);
 
         if (checked != FORGE_RT_OK) {
             if (checked != FORGE_RT_GUEST_FAULT || detail.reason == FORGE_RT_FAULT_STACK) {
@@ -83,12 +83,15 @@ namespace {
             if (unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
-            stageProbe(owner, thread, write, length, checked, probe);
+            stagePrefix(owner, output, detail.address, probe);
             return fail(inaccessible);
         }
 
+        const PendingRealization probed{{output, output + (length - 1)},
+                                        PendingRealization::Mode::Probe};
+
         if (address > highestUser) {
-            stageProbe(owner, thread, write, length, checked, probe);
+            probed.stage(owner.addressSpace, probe);
             return fail(invalidParameter);
         }
 
@@ -105,17 +108,17 @@ namespace {
         }
 
         // A target outside every describable Windows user image is unsupported whatever the
-        // probe realizes, so it too is decided before staging. An embedder can reserve guest
-        // VAs that cannot hold such an image. Only the description of a target inside one can
-        // depend on the staged probe.
+        // probe realizes. An embedder can reserve guest VAs that cannot hold such an image.
+        // The description of a target inside one counts the pending probe as published. Both
+        // results, and the fault of the result bytes, discard the probe, so all are decided
+        // before staging.
         const auto *image = queryImage(owner.addressSpace, address);
 
         if (!image || image->base < lowestUser || image->base + (image->size - 1) > highestUser) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
         }
 
-        stageProbe(owner, thread, write, length, checked, probe);
-        const auto region = queryImageRegion(owner.addressSpace, address, &probe);
+        const auto region = queryImageRegion(owner.addressSpace, address, &probed);
 
         if (!region) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
@@ -126,6 +129,8 @@ namespace {
             return ready;
         }
 
+        // Only the description's success publishes, so staging allocates here.
+        probed.stage(owner.addressSpace, probe);
         const auto bytes = imageInformation(*region);
         write.source = bytes.data();
         [[maybe_unused]] const auto staged = checkGuestWrite(owner, thread, write, detail);

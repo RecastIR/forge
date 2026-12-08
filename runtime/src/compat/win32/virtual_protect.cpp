@@ -88,15 +88,15 @@ namespace {
             return fail(invalidParameter);
         }
 
-        // The previous protection counts the output's staged realization as published.
-        stageAdmittedOutput(owner, active, out);
-
+        // The previous protection counts the output's pending realization as published. Every
+        // result that discards it is decided before staging, which allocates.
         const PageInterval pages{address & ~guestPageMask, (address + (size - 1)) | guestPageMask};
         const PageInterval outBytes{output, output + sizeof(uint32_t) - 1};
+        const PendingRealization pendingOutput{outBytes};
         ProtectionUpdate update;
         const auto status = address < lowestUser ? ProtectionResult::Unmapped
                                                  : queryProtection(owner.addressSpace, address,
-                                                                   pages, out.realization, update);
+                                                                   pages, &pendingOutput, update);
         // The enclave-unvalidated bit is ignored on an ordinary image data page
         // for this measured read-only request.
         const bool requestsReadOnly =
@@ -114,7 +114,9 @@ namespace {
             return FORGE_RT_UNSUPPORTED_PAGE_PROTECTION;
         }
 
-        // Every fallible step precedes the first observable effect.
+        // Both remaining outcomes publish the output. Every fallible step precedes the first
+        // observable effect.
+        stageAdmittedOutput(owner, active, out);
         auto &space = owner.addressSpace;
 
         if (!error) {
