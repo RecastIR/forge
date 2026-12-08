@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "reviewed_baseline": "51441f27fefc1b92aca82694b93d811118979075",
+  "qualified_producer": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+  "observed_utc": "2026-12-08T18:29:42.017882+00:00",
+  "status": "passed",
+  "preserved_original_files": [
+    {
+      "path": "docs/research/guest-networking-qualification/development/README.md",
+      "sha256": "62dab349114d688cd78def902bfd710165758f880f2b75979653156a59486a6a"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/development/linux-1b172af/receipt.json",
+      "sha256": "35c3641f3720ac771ed3737e1ddac1fe0760d2581974c7fab4bed0d3b72b02f2"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/development/manifest.json",
+      "sha256": "f19f8103cbc21de9bdc0fbf1621d0dcf005a9c1684b58f291a1ae9e57d618ff3"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/development/model-1b172af/receipt.json",
+      "sha256": "51fd963eb7e06c30eb3ec4bf5f5e92f7ff58cb26c1e7094cf5bba39dece459c5"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/development/producer-1b172af.bundle",
+      "sha256": "1bf478a1341363c7cca471a252487ded74692aa2951b39f05729a35f359ca9b8"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-asan-1bb869a-failed/receipt.json",
+      "sha256": "c7379753877480bb89bae90f9f5641871744245f6c8d983cfc946c0ca57287c9"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-asan-4c8fdb4/receipt.json",
+      "sha256": "cbe030efbb6d0c7c962c4809ad90880f78532ab06aeb72d4fa4a432f43c7d457"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-asan-f4cfc24-failed/receipt.json",
+      "sha256": "bb85a2263e536752aa65c1c193c7edd0f22529651a6f2e4ff8f5aaac2940d54c"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-release-1bb869a-failed/receipt.json",
+      "sha256": "f631bd009951a9fd48849692b9cf3541b64041a4114a545d9d95e7c694e12479"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-release-4c8fdb4/receipt.json",
+      "sha256": "eb831a289d688ae1a04797d6420d639a1c7a8256f6a3e854a8bc051710a1d338"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/darwin-release-f4cfc24-failed/receipt.json",
+      "sha256": "b4df63c6a7d96c702fe5a4cf8baf8068bfb65509c5f84eb6ffa43420e88a475e"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/linux-1bb869a/receipt.json",
+      "sha256": "224a9a8c0c50311931d374bd877ab6fae59b6952effd812594cb92569a217b32"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/linux-f4cfc24/receipt.json",
+      "sha256": "f72dd33c7ba299365d3d1bff40a42a4c75a806335d011f1ed481f68703148e04"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/model-f4cfc24/receipt.json",
+      "sha256": "c2e56d9133c459fe6ef861ed6dd53d0956ce7a8093c3850f937871f2c5c94e2e"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/windows-1bb869a/receipt.json",
+      "sha256": "8aa808438afedc9eb6cbd07d7c7bb66a4d3f02f8b3ea093d03e3a1672a916991"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/evidence/windows-f4cfc24-failed/receipt.json",
+      "sha256": "48c23b9dc06e12a57a7212077cdc5c311f503850e2b87c1fb7e848077d2a339c"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/hosted-provenance.json",
+      "sha256": "57c9d9226cde3b84cba7336265ad444601d51a8afa41c5ce32a5322bc08cc2cd"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-1bb869a-failed/artifact.zip",
+      "sha256": "c36ad6abda7fd4cc47fcb93d7bb2640279e9bd4b3120c70ae23f7590ca5f8d78"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-1bb869a-failed/artifacts.json",
+      "sha256": "f12e5ab7b712c561d7a5883d7077ad4671b3b253953d686d309530cae8c791f3"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-1bb869a-failed/jobs.json",
+      "sha256": "d415e235f946cee99bac88df5e12b1c8f32cd57f512233b280ecc50dcb3cd784"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-1bb869a-failed/run.json",
+      "sha256": "4406a5e59af068459e24d6b39cfdd00c82ea9afa466e9b51521dfc250442ec67"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-4c8fdb4/artifact.zip",
+      "sha256": "6dfa01bb9353abbbd13f8f8428c50e2dfafe77c4dfc7d3e3671cd483b5e1ce89"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-4c8fdb4/artifacts.json",
+      "sha256": "0529a28c751857371e3d25b98fcd8e6f620ba81a875b0c32230f465d06624e62"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-4c8fdb4/jobs.json",
+      "sha256": "ed85790ee973024985fdf1b57d63d77bd509a4277d551aada25c8b56d51ab6ee"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-4c8fdb4/run.json",
+      "sha256": "ffe717b9cce366ea2149d73fecd843aac54104b8e2618b03c786f152133c3f44"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-f4cfc24-failed/artifact.zip",
+      "sha256": "3df0db368812b1e19d017750542bb64fbca84062f1e71116af2fa9a86106ab0b"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-f4cfc24-failed/artifacts.json",
+      "sha256": "efe0f7b0ff8ff6b0b11c0951cc27cd851cd5aa4427bee3cabee513dc96069425"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-f4cfc24-failed/jobs.json",
+      "sha256": "94c273b5c33dab3b7a43aabccfbe8fdf5e4220a461c4390f4ac53408ad261270"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-asan-f4cfc24-failed/run.json",
+      "sha256": "16a3cc1987407ed89b5d334bc19f4f4b4a3a2c322733a3814d728ee929c1dd81"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-1bb869a-failed/artifact.zip",
+      "sha256": "c2c3a6b0a1f610ac77990cb72b357c24d3ad0e895f6ef0d0fc6c013d6e1364d5"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-1bb869a-failed/artifacts.json",
+      "sha256": "c0e9b32523d2d4998f829d4374648643a2a93f268908f6267704f05abe1ac7b6"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-1bb869a-failed/jobs.json",
+      "sha256": "12735c9c1f5a6e4bcbc47c252954757e3a2e062bc77d92265ae530e127618639"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-1bb869a-failed/run.json",
+      "sha256": "335fc1c622b173168357215a7f9bede77d45b57905aa8d7a2a9c1b844343e245"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-4c8fdb4/artifact.zip",
+      "sha256": "22120f40139df276196deb92f5d3fe89a0beb8d6b65d62d7f4c1a856ad8f39d5"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-4c8fdb4/artifacts.json",
+      "sha256": "e13e6e9f4610e5c629ba4ff5ffbc871da0ada84729cbe6b09f6a4aeb3dd31e25"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-4c8fdb4/jobs.json",
+      "sha256": "49999aa21718fdca9cd0413381d68ba4a95db5f32b11112b6bda711360c46c8d"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-4c8fdb4/run.json",
+      "sha256": "ab58669db6eb7555f2d2e11dc709d8f3902b0931c736aeb89567fbb0c8fe0eb6"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-f4cfc24-failed/artifact.zip",
+      "sha256": "37ab5ec0c74f12ed8779f142a76f76ec786a8f5cb91aff32b0f69af27d11527f"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-f4cfc24-failed/artifacts.json",
+      "sha256": "0c5b467f220fe2ae4445f242d2ed64456b5fe3d0f32640fe611e4554ea30d3f7"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-f4cfc24-failed/jobs.json",
+      "sha256": "32d85ff6387d5fbbbafb2051a60e4b9b2f86b2d721de941e8fcbb93e16815cd5"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/darwin-release-f4cfc24-failed/run.json",
+      "sha256": "b9560a339b645add2979111fe4f6a9e17d26d1598e6cf793978d677eac8d2e37"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-1bb869a/artifact.zip",
+      "sha256": "05ba4045387080e0db345a2a0c24396b8a50b3de4382e251a54f041d643e3d48"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-1bb869a/artifacts.json",
+      "sha256": "7d6daf36e90740ce1b8fe20cb5f8ea2901ea58ab12d42aaf6be0934c82489272"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-1bb869a/jobs.json",
+      "sha256": "0a0959673431044aa80dd4eaf3b7fb02049f24e4c8d1ee57c706f964bc25951d"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-1bb869a/run.json",
+      "sha256": "09c14f4384f71dbe30e78889388251160737631968e1dd122c03f22b286e5eca"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-f4cfc24-failed/artifact.zip",
+      "sha256": "29a26cfac5c44eb50f0442cbd28fa9f610954c40061f7036de975f9caeb705b9"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-f4cfc24-failed/artifacts.json",
+      "sha256": "9786aefa37254c30d5e9c4034445ed4be36c9e2d5b6f1f28bbab361ed6702937"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-f4cfc24-failed/jobs.json",
+      "sha256": "859eaf3b2cb0ee6c3b1b920862f938355038ca0443de40c464feb1ccb136c9a5"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/provenance/windows-f4cfc24-failed/run.json",
+      "sha256": "08ab8b8690763a8e226fdb4bd8d578bf545fca909c68147516e673186c876606"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/source-audit.json",
+      "sha256": "1d0030966d42581519e6c1a0c50f43887d5230db01f991c114babb8ab12d541d"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/source-audit.md",
+      "sha256": "a1d9c05b2e518d732bece38ca661c918c70ea4725830ce6b3882c9637a8ae5d4"
+    }
+  ],
+  "original_ordered_inventories": [
+    {
+      "path": "docs/research/guest-networking-qualification/captures.json",
+      "original_entries": 11,
+      "current_entries": 12,
+      "original_sha256": "cd6de4831039fa9a4ef9601ed1d90509a83a4e8ff0023265c12ac13feefc680a",
+      "current_sha256": "bb4e95f7d3ff713e5810c8b09cfe699189dc8f8d46aa5aefcc129ceb437c9ffd",
+      "ordered_original_prefix_unchanged": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/contracts.json",
+      "original_entries": 11,
+      "current_entries": 12,
+      "original_sha256": "e7f86068c85d6f2dc44fe5f9123a39ede97dd110f332713bbf50e01ab2288c64",
+      "current_sha256": "d47fbb00862e5c621689080997d109f9162ce8be09e2c2b3258298977d714371",
+      "ordered_original_prefix_unchanged": true
+    }
+  ],
+  "unchanged_legacy_code": [
+    {
+      "path": "docs/research/guest-networking-qualification/native.cpp",
+      "sha256": "83b2a9878a9bdb046f3c204c28872545dae00887db22b43be8d353459dd5b986"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/model.go",
+      "sha256": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/native_semantics.go",
+      "sha256": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/qualify_test.go",
+      "sha256": "fb69446591566d55112c132ddecbfbadae737e261cdfe2d031ef97fec7bd40c2"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/go.mod",
+      "sha256": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc"
+    }
+  ],
+  "architecture_sections_1_through_end_unchanged": true,
+  "qualified_source_applicability": [
+    {
+      "path": "docs/research/guest-networking-qualification/bootstrap/launch.go",
+      "sha256": "b75d11f48f32a4fe8525f05b15eea4532482e3bf7fad086ec437c97719317916",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/go-inputs.json",
+      "sha256": "bdd0d5a9f34c6f376406b246786c823ba90dc26629284006f779e946e1a46935",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/execution_policy.go",
+      "sha256": "d49305e8514d020ae31330e5b33c7412bf748a309dd5267aece5d056af52996c",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/go.mod",
+      "sha256": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/model.go",
+      "sha256": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/model_v3.go",
+      "sha256": "b9788219b3341fdfb0704893a1f366bc435fa2a52fecb4a01f2c902701bc4798",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/native_semantics.go",
+      "sha256": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/qualify.go",
+      "sha256": "96a07a8be1f760f1ea9e038f979ca7e848d2bb99287eba21f1c9a0fb79a2abe6",
+      "committed_and_working_equal": true
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/source_contract.go",
+      "sha256": "9a8af52fc6cd95d6f0aa48235382b1218bb79dd2d1722f4a1ed2172327afff4d",
+      "committed_and_working_equal": true
+    }
+  ],
+  "preserved_producer_ancestors": [
+    "51441f27fefc1b92aca82694b93d811118979075",
+    "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+    "1bb869aef76ee64ef7f4260243d65ec5bba1a964",
+    "4c8fdb42c71f4bb07a7f857620c34bd5ce498108",
+    "43ede05cee009af0154f53ebd807b3791ee86d54",
+    "f903bfa2c3422fcc4b28794a16a6c905869f66c4",
+    "9b12d6a164404687d0150ed7fbbcfacb30792610"
+  ],
+  "preserved_ref_observations": "net1a-preserved-refs.json",
+  "new_incomplete_attempt": {
+    "producer": "9b12d6a164404687d0150ed7fbbcfacb30792610",
+    "stage": "source-admission",
+    "semantic_stage_checks": "driver build succeeded; driver exit1 stderr matches receipt; no specimen commands, admitted source map or observations; original candidate input hashes match commit",
+    "classification": "unsupported incomplete source-admission failure contract; no registered qualification claimed",
+    "files": {
+      "driver-build.json": "f77b26e6393d5f543a5673435888de226fee9c049591b8c6b03b7490456abfac",
+      "driver-execution.json": "58ab897d114748dd1e83d6bb31d6e86acebd1881c7a2899e666c75d5c7cca966",
+      "receipt.json": "68be4aebe65e45251591c4b6e188b7cf4db53bb70d50573b0c602d09b2360990"
+    }
+  }
+}

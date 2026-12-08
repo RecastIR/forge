@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "capture_id": "windows-release-f4cfc249ea77-run48085463811-attempt1",
+  "profile": "windows-release",
+  "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+  "sources": {
+    ".github/workflows/net1-research.yml": "a4bd2de06e6f0e405e3d9705db4a598ab4f91bd29705fcd67e6686c38e36b480",
+    "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+    "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+    "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+    "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+    "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+  },
+  "workspace": "D:/a/forge/forge",
+  "output": "D:\\a\\_temp\\net1-windows",
+  "goos": "windows",
+  "goarch": "amd64",
+  "host_environment": {
+    "ASAN_OPTIONS": "",
+    "CPATH": "",
+    "CPLUS_INCLUDE_PATH": "",
+    "DEVELOPER_DIR": "",
+    "DYLD_LIBRARY_PATH": "",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "LD_PRELOAD": "",
+    "LIBRARY_PATH": "",
+    "LSAN_OPTIONS": "",
+    "MACOSX_DEPLOYMENT_TARGET": "",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows",
+    "SDKROOT": "",
+    "UBSAN_OPTIONS": "",
+    "VCToolsVersion": "14.44.35207",
+    "WindowsSDKVersion": "10.0.26100.0\\"
+  },
+  "hosted": {
+    "GITHUB_ACTIONS": "true",
+    "GITHUB_EVENT_NAME": "pull_request",
+    "GITHUB_HEAD_REF": "research/net-1-networking",
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48085463811",
+    "GITHUB_SHA": "80e59457e542be6b2f7a288acb42a5525884e9b7",
+    "GITHUB_WORKFLOW_REF": "RecastIR/forge/.github/workflows/net1-research.yml@refs/pull/71/merge",
+    "event_base": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+    "event_head": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+    "event_number": "71"
+  },
+  "commands": [
+    {
+      "name": "go-identity",
+      "argv": [
+        "go",
+        "version"
+      ],
+      "cwd": "D:/a/forge/forge",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "go version go1.26.5 windows/amd64\n",
+      "stderr": ""
+    },
+    {
+      "name": "host-identity",
+      "argv": [
+        "powershell",
+        "-NoProfile",
+        "-Command",
+        "[System.Environment]::OSVersion.VersionString; [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture"
+      ],
+      "cwd": "D:/a/forge/forge",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "Microsoft Windows NT 10.0.20348.0\r\nX64\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "compiler-identity",
+      "argv": [
+        "cl",
+        "/?"
+      ],
+      "cwd": "D:/a/forge/forge",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "                         C/C++ COMPILER OPTIONS\r\n\r\n\r\n                              -OPTIMIZATION-\r\n\r\n/O1 maximum optimizations (favor space) /O2 maximum optimizations (favor speed)\r\n/Ob\u003cn\u003e inline expansion (default n=0)   /Od disable optimizations (default)\r\n/Og enable global optimization          /Oi[-] enable intrinsic functions\r\n/Os favor code space                    /Ot favor code speed\r\n/Ox optimizations (favor speed)         \r\n/favor:\u003cblend|AMD64|INTEL64|ATOM\u003e select processor to optimize for, one of:\r\n    blend - a combination of optimizations for several different x64 processors\r\n    AMD64 - 64-bit AMD processors\r\n    INTEL64 - Intel(R)64 architecture processors\r\n    ATOM - Intel(R) Atom(TM) processors\r\n\r\n                             -CODE GENERATION-\r\n\r\n/Gu[-] ensure distinct functions have distinct addresses\r\n/Gw[-] separate global variables for linker\r\n/GF enable read-only string pooling     /Gy[-] separate functions for linker\r\n/GS[-] enable security checks           /GR[-] enable C++ RTTI\r\n/guard:cf[-] enable CFG (control flow guard)\r\n/guard:ehcont[-] enable EH continuation metadata (CET)\r\n/EHs enable C++ EH (no SEH exceptions)  /EHa enable C++ EH (w/ SEH exceptions)\r\n/EHc extern \"C\" defaults to nothrow     \r\n/EHr always generate noexcept runtime termination checks\r\n/fp:\u003ccontract|except[-]|fast|precise|strict\u003e choose floating-point model:\r\n    contract - consider floating-point contractions when generating code\r\n    except[-] - consider floating-point exceptions when generating code\r\n    fast - \"fast\" floating-point model; results are less predictable\r\n    precise - \"precise\" floating-point model; results are predictable\r\n    strict - \"strict\" floating-point model (implies /fp:except)\r\n/Qfast_transcendentals generate inline FP intrinsics even with /fp:except\r\n/Qspectre[-] enable mitigations for CVE 2017-5753\r\n/Qpar[-] enable parallel code generation\r\n/Qpar-report:1 auto-parallelizer diagnostic; indicate parallelized loops\r\n/Qpar-report:2 auto-parallelizer diagnostic; indicate loops not parallelized\r\n/Qvec-report:1 auto-vectorizer diagnostic; indicate vectorized loops\r\n/Qvec-report:2 auto-vectorizer diagnostic; indicate loops not vectorized\r\n/GL[-] enable link-time code generation \r\n/volatile:\u003ciso|ms\u003e choose volatile model:\r\n    iso - Acquire/release semantics not guaranteed on volatile accesses\r\n    ms  - Acquire/release semantics guaranteed on volatile accesses\r\n/GA optimize for Windows Application    /Ge force stack checking for all funcs\r\n/Gs[num] control stack checking calls   /Gh enable _penter function call\r\n/GH enable _pexit function call         /GT generate fiber-safe TLS accesses\r\n/RTC1 Enable fast checks (/RTCsu)       /RTCc Convert to smaller type checks\r\n/RTCs Stack Frame runtime checking      /RTCu Uninitialized local usage checks\r\n/clr[:option] compile for common language runtime, where option is:\r\n    pure : produce IL-only output file (no native executable code)\r\n    safe : produce IL-only verifiable output file\r\n    netcore : produce assemblies targeting .NET Core runtime\r\n    noAssembly : do not produce an assembly\r\n    nostdlib : ignore the system .NET framework directory when searching for assemblies\r\n    nostdimport : do not import any required assemblies implicitly\r\n    initialAppDomain : enable initial AppDomain behavior of Visual C++ 2002\r\n    implicitKeepAlive- : turn off implicit emission of System::GC::KeepAlive(this)\r\n    char_t- : turn off metadata support for char8_t, char16_t and char32_t\r\n    ECMAParamArray : use rules specified in ECMA-372/14.6 for overloads with parameter arrays (implied by /clr)\r\n    ECMAParamArray- : use new rules for overloads with parameter arrays (implied by /clr:netcore)\r\n/fsanitize=address Enable address sanitizer codegen\r\n/homeparams Force parameters passed in registers to be written to the stack\r\n/GZ Enable stack checks (/RTCs)         /Gv __vectorcall calling convention\r\n(Preview) /dynamicdeopt Enable dynamic debugging; place deoptimized breakpoints and step in anywhere with on-demand function deoptimization\r\n(Preview) /dynamicdeopt:suffix \u003csuffix\u003e File extension suffix for deoptimized output (default: .alt)\r\n(Preview) /dynamicdeopt:sync Build deoptimized output after optimized output instead of in parallel\r\n/arch:\u003cSSE2|SSE4.2|AVX|AVX2|AVX512|AVX10.x\u003e minimum CPU architecture requirements, one of:\r\n   SSE2 - (default) enable use of instructions available with SSE2-enabled CPUs\r\n   SSE4.2 - enable use of instructions available with SSE 4.2-enabled CPUs\r\n   AVX - enable use of instructions available with AVX-enabled CPUs\r\n   AVX2 - enable use of instructions available with AVX2-enabled CPUs\r\n   AVX512 - enable use of instructions available with AVX-512-enabled CPUs\r\n   AVX10.x - enable use of instructions available with AVX10.x-enabled CPUs. Valid values of x are 1\r\n/QIntel-jcc-erratum enable mitigations for Intel JCC erratum\r\n/Qspectre-load Enable spectre mitigations for all instructions which load memory\r\n/Qspectre-load-cf Enable spectre mitigations for all control-flow instructions which load memory\r\n/Qspectre-jmp[-] Enable spectre mitigations for unconditional jump instructions\r\n/fpcvt:\u003cIA|BC\u003e FP to unsigned integer conversion compatibility\r\n   IA - results compatible with VCVTTSD2USI instruction\r\n   BC - results compatible with VS2017 and earlier compiler\r\n/jumptablerdata Place jump tables for switch case statements in .rdata section\r\n/vlen=\u003c256|512\u003e Choose vector length of either 256 or 512 for automatic code-generation\r\n/vlen Choose default vector length based on /arch setting\r\n\r\n                              -OUTPUT FILES-\r\n\r\n/Fa[file] name assembly listing file    /FA[scu] configure assembly listing\r\n/Fd[file] name .PDB file                /Fe\u003cfile\u003e name executable file\r\n/Fm[file] name map file                 /Fo\u003cfile\u003e name object file\r\n/Fp\u003cfile\u003e name precompiled header file  /Fr[file] name source browser file\r\n/FR[file] name extended .SBR file       /Fi[file] name preprocessed file\r\n/Fd: \u003cfile\u003e name .PDB file              /Fe: \u003cfile\u003e name executable file\r\n/Fm: \u003cfile\u003e name map file               /Fo: \u003cfile\u003e name object file\r\n/Fp: \u003cfile\u003e name .PCH file              /FR: \u003cfile\u003e name extended .SBR file\r\n/Fi: \u003cfile\u003e name preprocessed file      \r\n/Ft\u003cdir\u003e location of the header files generated for #import\r\n/doc[file] process XML documentation comments and optionally name the .xdc file\r\n\r\n                              -PREPROCESSOR-\r\n\r\n/AI\u003cdir\u003e add to assembly search path    /FU\u003cfile\u003e import .NET assembly/module\r\n/FU:asFriend\u003cfile\u003e import .NET assembly/module as friend\r\n/C don't strip comments                 /D\u003cname\u003e{=|#}\u003ctext\u003e define macro\r\n/E preprocess to stdout                 /EP preprocess to stdout, no #line\r\n/P preprocess to file                   /Fx merge injected code to file\r\n/FI\u003cfile\u003e name forced include file      /U\u003cname\u003e remove predefined macro\r\n/u remove all predefined macros         /I\u003cdir\u003e add to include search path\r\n/X ignore \"standard places\"             \r\n/PH generate #pragma file_hash when preprocessing\r\n/PD print all macro definitions         \r\n\r\n                                -LANGUAGE-\r\n\r\n/std:\u003cc++14|c++17|c++20|c++latest\u003e C++ standard version\r\n    c++14 - ISO/IEC 14882:2014 (default)\r\n    c++17 - ISO/IEC 14882:2017\r\n    c++20 - ISO/IEC 14882:2020\r\n    c++latest - latest draft standard (feature set subject to change)\r\n/std:\u003cc11|c17|clatest\u003e C standard version\r\n    c11 - ISO/IEC 9899:2011\r\n    c17 - ISO/IEC 9899:2018\r\n    clatest - latest draft standard (feature set subject to change)\r\n/permissive[-] enable some nonconforming code to compile\r\n               (feature set subject to change) (off by default in C++20 and later)\r\n/Za disable extensions (not recommended for C++)\r\n/ZW enable WinRT language extensions    /Zs syntax check only\r\n/await enable resumable functions extension\r\n/await:strict enable standard C++20 coroutine support with earlier language versions\r\n/constexpr:depth\u003cN\u003e     recursion depth limit for constexpr evaluation (default: 512)\r\n/constexpr:backtrace\u003cN\u003e show N constexpr evaluations in diagnostics (default: 10)\r\n/constexpr:steps\u003cN\u003e     terminate constexpr evaluation after N steps (default: 1048576)\r\n/Zi enable debugging information        /Z7 enable old-style debug info\r\n/Zo[-] generate richer debugging information for optimized code (on by default)\r\n/ZH:[MD5|SHA1|SHA_256] hash algorithm for calculation of file checksum in debug info (default: SHA_256)\r\n/Zp[n] pack structs on n-byte boundary  /Zl omit default library name in .OBJ\r\n/vd{0|1|2} disable/enable vtordisp      /vm\u003cx\u003e type of pointers to members\r\n/Zc:arg1[,arg2] language conformance, where arguments can be:\r\n  forScope[-]           enforce Standard C++ for scoping rules\r\n  wchar_t[-]            wchar_t is the native type, not a typedef\r\n  auto[-]               enforce the new Standard C++ meaning for auto\r\n  trigraphs[-]          enable trigraphs (off by default)\r\n  rvalueCast[-]         enforce Standard C++ explicit type conversion rules\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  strictStrings[-]      disable string-literal to [char|wchar_t]*\r\n                        conversion (on by default in C++20 or later, implied by /permissive-)\r\n  implicitNoexcept[-]   enable implicit noexcept on required functions\r\n  threadSafeInit[-]     enable thread-safe local static initialization\r\n  inline[-]             remove unreferenced function or data if it is\r\n                        COMDAT or has internal linkage only (off by default)\r\n  sizedDealloc[-]       enable C++14 global sized deallocation\r\n                        functions (on by default)\r\n  throwingNew[-]        assume operator new throws on failure (off by default)\r\n  referenceBinding[-]   a temporary will not bind to a non-const\r\n                        lvalue reference (on by default in C++20 or later, implied by /permissive-)\r\n  twoPhase-             disable two-phase name lookup\r\n  ternary[-]            enforce C++11 rules for conditional operator\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  noexceptTypes[-]      enforce C++17 noexcept rules (on by default in C++17 or later)\r\n  alignedNew[-]         enable C++17 alignment of dynamically allocated objects (on by default)\r\n  hiddenFriend[-]       enforce Standard C++ hidden friend rules\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  externC[-]            enforce Standard C++ rules for 'extern \"C\"' functions\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  lambda[-]             better lambda support by using the newer lambda processor\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  tlsGuards[-]          generate runtime checks for TLS variable initialization (on by default)\r\n  zeroSizeArrayNew[-]   call member new/delete for 0-size arrays of objects (on by default)\r\n  static_assert[-]      strict handling of 'static_assert' (on by default in C++20 or later,\r\n                        implied by /permissive-)\r\n  gotoScope[-]          cannot jump past the initialization of a variable (implied by /permissive-)\r\n  templateScope[-]      enforce Standard C++ template parameter shadowing rules\r\n  enumTypes[-]          enable Standard C++ underlying enum types (off by default)\r\n  checkGwOdr[-]         enforce Standard C++ one definition rule violations\r\n                        when /Gw has been enabled (off by default)\r\n  nrvo[-]               enable optional copy and move elision (on by default in C++20 or later,\r\n                        implied by /permissive- or /O2)\r\n  __STDC__              define __STDC__ to 1 in C\r\n  __cplusplus[-]        __cplusplus macro reports the supported C++ standard (off by default)\r\n  char8_t[-]            enable C++20 native `u8` literal support as `const char8_t`\r\n                        (on by default in C++20 or later)\r\n  externConstexpr[-]    enable external linkage for constexpr variables in C++\r\n                        (on by default in C++20 or later, implied by /permissive-)\r\n  preprocessor[-]       enable standard conforming preprocessor in C/C++\r\n                        (on by default in C11 or later)\r\n/ZI enable Edit and Continue debug info \r\n/openmp enable OpenMP 2.0 language extensions\r\n/openmp:experimental enable OpenMP 2.0 language extensions plus select OpenMP 3.0+ language extensions\r\n/openmp:llvm OpenMP language extensions using LLVM runtime\r\n\r\n                              -MISCELLANEOUS-\r\n\r\n@\u003cfile\u003e options response file           /?, /help print this help message\r\n/bigobj generate extended object format /c compile only, no link\r\n/FC use full pathnames in diagnostics   /H\u003cnum\u003e max external name length\r\n/J default char type is unsigned        \r\n/MP[n] use up to 'n' processes for compilation\r\n/nologo suppress copyright message      /showIncludes show include file names\r\n/Tc\u003csource file\u003e compile file as .c     /Tp\u003csource file\u003e compile file as .cpp\r\n/TC compile all files as .c             /TP compile all files as .cpp\r\n/V\u003cstring\u003e set version string           /Yc[file] create .PCH file\r\n/Yd put debug info in every .OBJ        /Yl[sym] inject .PCH ref for debug lib\r\n/Yu[file] use .PCH file                 /Y- disable all PCH options\r\n/Zm\u003cn\u003e max memory alloc (% of default)  /FS force to use MSPDBSRV.EXE\r\n/source-charset:\u003ciana-name\u003e|.nnnn set source character set\r\n/execution-charset:\u003ciana-name\u003e|.nnnn set execution character set\r\n/utf-8 set source and execution character set to UTF-8\r\n/validate-charset[-] validate UTF-8 files for only legal characters\r\n/fastfail[-] enable fast-fail mode      /JMC[-] enable native just my code\r\n/presetPadding[-] zero initialize padding for stack based class types\r\n/volatileMetadata[-] generate metadata on volatile memory accesses\r\n/sourcelink [file] file containing source link information\r\n\r\n                                -LINKING-\r\n\r\n/LD Create .DLL                         /LDd Create .DLL debug library\r\n/LN Create a .netmodule                 /F\u003cnum\u003e set stack size\r\n/link [linker options and libraries]    /MD link with MSVCRT.LIB\r\n/MT link with LIBCMT.LIB                /MDd link with MSVCRTD.LIB debug lib\r\n/MTd link with LIBCMTD.LIB debug lib    \r\n\r\n                              -CODE ANALYSIS-\r\n\r\n/analyze[-] Enable native analysis      /analyze:quiet[-] No warning to console\r\n/analyze:log\u003cname\u003e Warnings to file     /analyze:autolog Log to *.pftlog\r\n/analyze:autolog:ext\u003cext\u003e Log to *.\u003cext\u003e/analyze:autolog- No log file\r\n/analyze:WX- Warnings not fatal         /analyze:stacksize\u003cnum\u003e Max stack frame\r\n/analyze:max_paths\u003cnum\u003e Max paths       /analyze:only Analyze, no code gen\r\n\r\n                              -DIAGNOSTICS-\r\n\r\n/diagnostics:\u003cargs,...\u003e controls the format of diagnostic messages:\r\n             classic   - retains prior format\r\n             column[-] - prints column information\r\n             caret[-]  - prints column and the indicated line of source\r\n/Wall enable all warnings               /w   disable all warnings\r\n/W\u003cn\u003e set warning level (default n=1)   \r\n/Wv:xx[.yy[.zzzzz]] disable warnings introduced after version xx.yy.zzzzz\r\n/WX treat warnings as errors            /WL enable one line diagnostics\r\n/wd\u003cn\u003e disable warning n                /we\u003cn\u003e treat warning n as an error\r\n/wo\u003cn\u003e issue warning n once             /w\u003cl\u003e\u003cn\u003e set warning level 1-4 for n\r\n/external:I \u003cpath\u003e      - location of external headers\r\n/external:env:\u003cvar\u003e     - environment variable with locations of external headers\r\n/external:anglebrackets - treat all headers included via \u003c\u003e as external\r\n/external:W\u003cn\u003e          - warning level for external headers\r\n/external:templates[-]  - evaluate warning level across template instantiation chain\r\n/sdl enable additional security features and warnings\r\n/options:strict unrecognized compiler options are an error\r\n\r\n",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\n"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c++17",
+        "/EHsc",
+        "/W4",
+        "/WX",
+        "/O2",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-networking-qualification\\native.cpp",
+        "/Fe:D:\\a\\_temp\\net1-windows\\net1-probe.exe",
+        "/Fo:D:\\a\\_temp\\net1-windows\\native.obj",
+        "Ws2_32.lib"
+      ],
+      "cwd": "D:/a/forge/forge",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "native.cpp\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "execute",
+      "argv": [
+        "D:\\a\\_temp\\net1-windows\\net1-probe.exe"
+      ],
+      "cwd": "D:/a/forge/forge",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 90,
+      "exit": 2,
+      "timed_out": false,
+      "stdout": "{\"schema\":1,\"scenario\":\"NET-ABI\",\"platform\":\"windows-x64\",\"values\":{\"pointer_bytes\":8,\"socket_bytes\":8,\"sockaddr_bytes\":16,\"sockaddr_in_bytes\":16,\"sockaddr_in_family_offset\":0,\"sockaddr_in_port_offset\":2,\"sockaddr_in_address_offset\":4,\"sockaddr_in6_bytes\":28,\"fd_set_bytes\":520,\"fd_set_capacity\":64,\"timeval_bytes\":8,\"linger_bytes\":4,\"address_length_bytes\":4,\"fd_set_count_offset\":0,\"fd_set_array_offset\":8,\"wsabuf_bytes\":16,\"wsabuf_pointer_offset\":8,\"overlapped_bytes\":32,\"overlapped_event_offset\":24}}\r\n{\"schema\":1,\"scenario\":\"NET-W01\",\"platform\":\"windows-x64\",\"values\":{\"before_startup_invalid\":true,\"before_startup_error\":10093,\"startup_first_return\":0,\"startup_second_return\":0,\"negotiated_version\":514,\"highest_version\":514,\"live_socket\":\"228\",\"cleanup_first_return\":0,\"cleanup_first_error\":0,\"type_after_nonfinal_cleanup\":1,\"parent_wsa_error_after_child\":10004,\"child_wsa_error_before\":187,\"child_wsa_error_after\":10013,\"wsa_after_win32_set\":5,\"win32_after_wsa_set\":10035,\"cleanup_final_return\":0,\"cleanup_final_error\":0,\"close_without_startup_return\":-1,\"close_without_startup_error\":10093,\"startup_restart_return\":0,\"close_retired_socket_return\":-1,\"close_retired_socket_error\":10038,\"cleanup_restart_return\":0,\"cleanup_restart_error\":0}}\r\n",
+      "stderr": "NET.1 native characterization failed: integer getsockopt (native_error=0)\r\n"
+    }
+  ],
+  "instrumentation": "none",
+  "binary_sha256": "c10f516f9f3dee69f17f562dd48b3a58539695178f9975713f827f2cf08b9d49",
+  "observations": [
+    {
+      "platform": "windows-x64",
+      "scenario": "NET-ABI",
+      "schema": 1,
+      "values": {
+        "address_length_bytes": 4,
+        "fd_set_array_offset": 8,
+        "fd_set_bytes": 520,
+        "fd_set_capacity": 64,
+        "fd_set_count_offset": 0,
+        "linger_bytes": 4,
+        "overlapped_bytes": 32,
+        "overlapped_event_offset": 24,
+        "pointer_bytes": 8,
+        "sockaddr_bytes": 16,
+        "sockaddr_in6_bytes": 28,
+        "sockaddr_in_address_offset": 4,
+        "sockaddr_in_bytes": 16,
+        "sockaddr_in_family_offset": 0,
+        "sockaddr_in_port_offset": 2,
+        "socket_bytes": 8,
+        "timeval_bytes": 8,
+        "wsabuf_bytes": 16,
+        "wsabuf_pointer_offset": 8
+      }
+    },
+    {
+      "platform": "windows-x64",
+      "scenario": "NET-W01",
+      "schema": 1,
+      "values": {
+        "before_startup_error": 10093,
+        "before_startup_invalid": true,
+        "child_wsa_error_after": 10013,
+        "child_wsa_error_before": 187,
+        "cleanup_final_error": 0,
+        "cleanup_final_return": 0,
+        "cleanup_first_error": 0,
+        "cleanup_first_return": 0,
+        "cleanup_restart_error": 0,
+        "cleanup_restart_return": 0,
+        "close_retired_socket_error": 10038,
+        "close_retired_socket_return": -1,
+        "close_without_startup_error": 10093,
+        "close_without_startup_return": -1,
+        "highest_version": 514,
+        "live_socket": "228",
+        "negotiated_version": 514,
+        "parent_wsa_error_after_child": 10004,
+        "startup_first_return": 0,
+        "startup_restart_return": 0,
+        "startup_second_return": 0,
+        "type_after_nonfinal_cleanup": 1,
+        "win32_after_wsa_set": 10035,
+        "wsa_after_win32_set": 5
+      }
+    }
+  ],
+  "outcome": "failed",
+  "failure_stage": "execute",
+  "failure": "execute exit=2 timeout=false"
+}

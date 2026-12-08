@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "capture_id": "darwin-release-f4cfc249ea77-run48085463513-attempt1",
+  "profile": "darwin-release",
+  "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+  "sources": {
+    ".github/actions/llvm/action.yml": "68cadff97b06fba2b8ab2ea5a05e5b209a3d1dac7009107a6577c91aeae140d3",
+    ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+    ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
+    ".github/workflows/ci.yml": "7437d84302c0f88fc98f264fd69952b951afbd6736eefd6ce8b6a33e06ebbab2",
+    "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+    "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+    "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+    "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+    "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+    "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+  },
+  "workspace": "/Users/runner/work/_temp/net1-source",
+  "output": "/Users/runner/work/_temp/net1-darwin-release",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "host_environment": {
+    "ASAN_OPTIONS": "",
+    "CPATH": "",
+    "CPLUS_INCLUDE_PATH": "",
+    "DEVELOPER_DIR": "/Applications/Xcode_26.6.app/Contents/Developer",
+    "DYLD_LIBRARY_PATH": "",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1",
+    "LD_PRELOAD": "",
+    "LIBRARY_PATH": "",
+    "LSAN_OPTIONS": "",
+    "MACOSX_DEPLOYMENT_TARGET": "",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS",
+    "SDKROOT": "",
+    "UBSAN_OPTIONS": "",
+    "VCToolsVersion": "",
+    "WindowsSDKVersion": ""
+  },
+  "hosted": {
+    "GITHUB_ACTIONS": "true",
+    "GITHUB_EVENT_NAME": "pull_request",
+    "GITHUB_HEAD_REF": "research/net-1-networking",
+    "GITHUB_JOB": "macos-dev",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48085463513",
+    "GITHUB_SHA": "80e59457e542be6b2f7a288acb42a5525884e9b7",
+    "GITHUB_WORKFLOW_REF": "RecastIR/forge/.github/workflows/ci.yml@refs/pull/71/merge",
+    "event_base": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+    "event_head": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+    "event_number": "71"
+  },
+  "commands": [
+    {
+      "name": "go-identity",
+      "argv": [
+        "go",
+        "version"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "go version go1.26.5 darwin/arm64\n",
+      "stderr": ""
+    },
+    {
+      "name": "host-identity",
+      "argv": [
+        "uname",
+        "-srm"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "Darwin 25.6.0 arm64\n",
+      "stderr": ""
+    },
+    {
+      "name": "compiler-identity",
+      "argv": [
+        "/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "name": "os-identity",
+      "argv": [
+        "sw_vers"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "stderr": ""
+    },
+    {
+      "name": "sdk-path",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk\n",
+      "stderr": ""
+    },
+    {
+      "name": "sdk-identity",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "26.5\n",
+      "stderr": ""
+    },
+    {
+      "name": "sdk-build-identity",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-build-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "25F70\n",
+      "stderr": ""
+    },
+    {
+      "name": "xcode-identity",
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "Xcode 26.6\nBuild version 17F113\n",
+      "stderr": ""
+    },
+    {
+      "name": "build",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-O2",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "/Users/runner/work/_temp/net1-source/docs/research/guest-networking-qualification/native.cpp",
+        "-o",
+        "/Users/runner/work/_temp/net1-darwin-release/net1-probe"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "execute",
+      "argv": [
+        "/Users/runner/work/_temp/net1-darwin-release/net1-probe"
+      ],
+      "cwd": "/Users/runner/work/_temp/net1-source",
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "CFLAGS": "",
+        "CL": "",
+        "CXXFLAGS": "",
+        "LDFLAGS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "",
+        "_CL_": ""
+      },
+      "timeout_seconds": 90,
+      "exit": 0,
+      "timed_out": false,
+      "stdout": "{\"schema\":1,\"scenario\":\"NET-ABI\",\"platform\":\"darwin-arm64\",\"values\":{\"pointer_bytes\":8,\"socket_bytes\":4,\"sockaddr_bytes\":16,\"sockaddr_in_bytes\":16,\"sockaddr_in_family_offset\":1,\"sockaddr_in_port_offset\":2,\"sockaddr_in_address_offset\":4,\"sockaddr_in6_bytes\":28,\"fd_set_bytes\":128,\"fd_set_capacity\":1024,\"timeval_bytes\":16,\"linger_bytes\":8,\"address_length_bytes\":4}}\n{\"schema\":1,\"scenario\":\"NET-H01\",\"platform\":\"darwin-arm64\",\"values\":{\"listener\":\"3\",\"client\":\"4\",\"accepted\":\"5\",\"listener_port\":49266,\"client_port\":49267,\"accepted_local_port\":49266,\"accepted_peer_port\":49267,\"accepted_family\":2,\"accepted_address\":2130706433,\"accepted_nodelay\":4,\"accepted_nonblocking\":true}}\n{\"schema\":1,\"scenario\":\"NET-H03a\",\"platform\":\"darwin-arm64\",\"values\":{\"send_return\":5,\"send_error\":0,\"receive_counts\":[2,3],\"receive_total\":5,\"payload_hex\":\"6162636465\",\"zero_send_return\":0,\"zero_send_error\":0,\"shutdown_write_return\":0,\"shutdown_write_error\":0,\"eof_receive_return\":0,\"eof_receive_error\":0,\"zero_receive_at_eof_return\":0,\"zero_receive_at_eof_error\":0}}\n{\"schema\":1,\"scenario\":\"NET-H02\",\"platform\":\"darwin-arm64\",\"values\":{\"empty_accept_invalid\":true,\"empty_accept_error\":35,\"connect_return\":-1,\"connect_error\":36,\"success_ready_return\":1,\"success_ready_error\":0,\"success_ready_read\":false,\"success_ready_write\":true,\"success_ready_exception\":false,\"success_ready_timeout_seconds\":5,\"success_ready_timeout_microseconds\":0,\"success_so_error\":0,\"connected_peer_port\":49270,\"listener_port\":49270,\"refused_connect_return\":-1,\"refused_connect_error\":36,\"failure_ready_return\":0,\"failure_ready_error\":0,\"failure_ready_read\":false,\"failure_ready_write\":false,\"failure_ready_exception\":false,\"failure_ready_timeout_seconds\":5,\"failure_ready_timeout_microseconds\":0,\"failure_so_error\":0,\"failed_getpeername_return\":-1,\"failed_getpeername_error\":57}}\n{\"schema\":1,\"scenario\":\"NET-H03\",\"platform\":\"darwin-arm64\",\"values\":{\"seed_send_return\":1,\"seed_send_error\":0,\"before_return\":1,\"before_error\":0,\"before_read\":true,\"before_write\":false,\"before_exception\":false,\"before_timeout_seconds\":5,\"before_timeout_microseconds\":0,\"consume_return\":1,\"consume_error\":0,\"consumed_byte\":82,\"after_consume_receive_return\":-1,\"after_consume_receive_error\":35,\"unchanged_destination\":63,\"after_return\":0,\"after_error\":0,\"after_read\":false,\"after_write\":false,\"after_exception\":false,\"after_timeout_seconds\":0,\"after_timeout_microseconds\":0}}\n{\"schema\":1,\"scenario\":\"NET-H04\",\"platform\":\"darwin-arm64\",\"values\":{\"zero_send_return\":0,\"zero_send_error\":0,\"zero_receive_return\":0,\"zero_receive_error\":0,\"zero_source_port\":55988,\"zero_source_length\":16,\"sender_port\":55988,\"long_send_return\":8,\"long_send_error\":0,\"truncated_receive_return\":3,\"truncated_receive_error\":0,\"truncated_prefix_hex\":\"414243\",\"truncated_source_port\":55988,\"truncated_source_length\":16,\"discarded_tail_receive_return\":-1,\"discarded_tail_receive_error\":35,\"next_send_return\":2,\"next_send_error\":0,\"peek_receive_return\":2,\"peek_receive_error\":0,\"peek_hex\":\"5051\",\"next_receive_return\":2,\"next_receive_error\":0,\"next_hex\":\"5051\"}}\n{\"schema\":1,\"scenario\":\"NET-H05\",\"platform\":\"darwin-arm64\",\"values\":{\"original_identity\":\"4\",\"duplicate_return\":3,\"duplicate_error\":0,\"duplicate_identity\":\"3\",\"close_original_return\":0,\"close_original_error\":0,\"duplicate_send_return\":1,\"duplicate_send_error\":0,\"peer_receive_return\":1,\"peer_receive_error\":0,\"peer_byte\":68,\"shutdown_write_return\":0,\"shutdown_write_error\":0,\"peer_eof_return\":0,\"peer_eof_error\":0,\"reverse_send_return\":1,\"reverse_send_error\":0,\"reverse_receive_return\":1,\"reverse_receive_error\":0,\"reverse_byte\":66,\"close_duplicate_return\":0,\"close_duplicate_error\":0}}\n{\"schema\":1,\"scenario\":\"NET-H06\",\"platform\":\"darwin-arm64\",\"values\":{\"duplicate_return\":3,\"duplicate_error\":0,\"duplicate_identity\":\"3\",\"original_identity\":\"4\",\"close_original_return\":0,\"close_original_error\":0,\"replacement_identity\":\"4\",\"replacement_getpeername_return\":-1,\"replacement_getpeername_error\":57,\"retained_send_return\":1,\"retained_send_error\":0,\"peer_receive_return\":1,\"peer_receive_error\":0,\"peer_byte\":73}}\n{\"schema\":1,\"scenario\":\"NET-H07\",\"platform\":\"darwin-arm64\",\"values\":{\"stream_implicit_valid\":true,\"stream_implicit_error\":0,\"stream_implicit_close_return\":0,\"stream_implicit_close_error\":0,\"stream_tcp_valid\":true,\"stream_tcp_error\":0,\"stream_tcp_close_return\":0,\"stream_tcp_close_error\":0,\"datagram_implicit_valid\":true,\"datagram_implicit_error\":0,\"datagram_implicit_close_return\":0,\"datagram_implicit_close_error\":0,\"datagram_udp_valid\":true,\"datagram_udp_error\":0,\"datagram_udp_close_return\":0,\"datagram_udp_close_error\":0,\"stream_type\":1,\"nodelay_default\":0,\"set_nodelay_return\":0,\"set_nodelay_error\":0,\"nodelay_enabled\":4,\"reuse_default\":0,\"keepalive_default\":0,\"set_send_buffer_return\":0,\"set_send_buffer_error\":0,\"send_buffer_observed\":8192,\"get_linger_return\":0,\"get_linger_error\":0,\"linger_enabled\":0,\"linger_value_raw\":0,\"linger_length\":8,\"set_receive_timeout_return\":0,\"set_receive_timeout_error\":0,\"get_receive_timeout_return\":0,\"get_receive_timeout_error\":0,\"receive_timeout_length\":16,\"receive_timeout_seconds\":0,\"receive_timeout_microseconds\":200000,\"bind_first_return\":0,\"bind_first_error\":0,\"bind_conflict_return\":-1,\"bind_conflict_error\":48,\"mismatched_protocol_invalid\":true,\"mismatched_protocol_error\":41,\"datagram_type\":2,\"broadcast_default\":0,\"set_shared_first_return\":0,\"set_shared_first_error\":0,\"set_shared_second_return\":0,\"set_shared_second_error\":0,\"shared_bind_return\":-1,\"shared_bind_error\":48}}\n{\"schema\":1,\"scenario\":\"NET-H08\",\"platform\":\"darwin-arm64\",\"values\":{\"send_request_bytes\":65536,\"send_buffer\":4096,\"receive_buffer\":265408,\"send_returns\":[4096,-1],\"send_errors\":[0,35],\"send_total\":4096,\"partial_observed\":true,\"receive_counts\":[4096],\"receive_total\":4096,\"payload_matches\":true}}\n",
+      "stderr": ""
+    }
+  ],
+  "instrumentation": "none",
+  "binary_sha256": "43cb3afed7b92e50e1e6ca60c322b97204e1a9b1ee23059a96458a5e59103588",
+  "observations": null,
+  "outcome": "failed",
+  "failure_stage": "semantics",
+  "failure": "NET-H01: invalid accepted TCP_NODELAY observation"
+}
