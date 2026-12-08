@@ -1,0 +1,2 @@
+# Preserve Git's literal trailing space after the prerequisite ref in raw output.
+patch0a-v1/producer-bundle.stdout whitespace=-blank-at-eol

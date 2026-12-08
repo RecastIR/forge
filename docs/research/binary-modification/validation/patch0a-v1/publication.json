@@ -1,0 +1,122 @@
+{
+  "version": "PATCH.0a/publication-replay-v1",
+  "verifier_revision": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+  "environment": {
+    "GO111MODULE": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CGO_ENABLED": "0"
+  },
+  "commands": [
+    {
+      "name": "fresh-published-history-clone",
+      "argv": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-local",
+        "--single-branch",
+        "--branch",
+        "research/patch-0-preservation",
+        "/workspace/scratch/2a961974d331/forge",
+        "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work",
+      "started_utc": "2026-12-08T18:17:59.003006+00:00",
+      "exit_status": 0,
+      "expected_exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "published-checkpoint",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout",
+      "started_utc": "2026-12-08T18:18:00.292800+00:00",
+      "exit_status": 0,
+      "expected_exit_status": 0,
+      "stdout": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047\n",
+      "stderr": ""
+    },
+    {
+      "name": "producer-absent-before-import",
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "b6b73f563a9b8921a256526b09217b259a3f64ba^{commit}"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout",
+      "started_utc": "2026-12-08T18:18:00.295240+00:00",
+      "exit_status": 128,
+      "expected_exit_status": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name b6b73f563a9b8921a256526b09217b259a3f64ba^{commit}\n"
+    },
+    {
+      "name": "original-producer-bundle-import",
+      "argv": [
+        "git",
+        "fetch",
+        "--quiet",
+        "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification/producer.bundle",
+        "refs/research/patch0-producer:refs/research/patch0-producer"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout",
+      "started_utc": "2026-12-08T18:18:00.297128+00:00",
+      "exit_status": 0,
+      "expected_exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "fresh-verifier-build",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "build",
+        "-o",
+        "/workspace/scratch/2a961974d331/patch0a-work/fresh-patch0-replay",
+        "."
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:18:00.317694+00:00",
+      "exit_status": 0,
+      "expected_exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "fresh-published-history-replay",
+      "argv": [
+        "/workspace/scratch/2a961974d331/patch0a-work/fresh-patch0-replay",
+        "verify",
+        "-source",
+        "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification",
+        "-out",
+        "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification/evidence/linux-x86_64-v1",
+        "-history",
+        "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout",
+        "-applicability",
+        "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+        "-report",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/validation/patch0a-v1/publication-replay.json"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:18:01.006452+00:00",
+      "exit_status": 0,
+      "expected_exit_status": 0,
+      "stdout": "PATCH.0a historical evidence valid (PATCH.0a/historical-v1); revision applicability=changed; working-tree applicability=changed; all five integration/reference lanes remain unavailable.\n",
+      "stderr": ""
+    }
+  ],
+  "result": "valid",
+  "new_native_execution": false
+}

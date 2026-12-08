@@ -1,0 +1,21 @@
+{
+  "version": "PATCH.0/research-v1",
+  "baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+  "scope": "Research mechanisms and explicit models; no Forge, CPU, BUILD or application support admission",
+  "experiments": ["E1", "E2", "E3", "E4", "E5", "E6"],
+  "target_cases": ["exact-rva", "missing-signature", "ambiguous-signature", "interior-instruction", "unexpected-bytes", "wrong-version", "rebased-rva", "rebased-old-va"],
+  "substitution_cases": ["original", "replacement", "bad-preserved-state", "bad-signature"],
+  "coherence_cases": ["unchanged", "data-write", "code-write-denied", "stale-compiled-model", "invalidated-dispatch"],
+  "composition_cases": ["independent", "overlap", "missing-prerequisite", "invalidated-target", "control-flow-change", "application-asset"],
+  "commands": ["platform", "go-version", "gcc-version", "objdump-version", "objdump-original", "objdump-derived", "native-build", "native-execute"],
+  "blocked_lanes": ["forge-original", "forge-derived", "windows-reference", "darwin-translated-original", "darwin-translated-modified"],
+  "original_return": 40,
+  "derived_return": 42,
+  "argument": 7,
+  "original_addend": 2,
+  "replacement_addend": 5,
+  "preserved_rbx": 1234605616436508552,
+  "preserved_flags": 514,
+  "preserved_rsp": 32768,
+  "memory_guard": 3735928559
+}
