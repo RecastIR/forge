@@ -292,10 +292,17 @@ class WindowsSnapshot(unittest.TestCase):
 
     def test_failed_dump_leaves_no_file(self):
         import lifecycle_windows
-        with tempfile.TemporaryDirectory() as directory:
-            result = lifecycle_windows.Win32().minidump(None, 0, Path(directory))
-            self.assertIn("error", result)
-            self.assertEqual(list(Path(directory).iterdir()), [])
+        win32 = lifecycle_windows.Win32()
+        # A SYNCHRONIZE-only handle cannot be read, so the dump must fail.
+        handle = win32.kernel32.OpenProcess(0x00100000, False, os.getpid())
+        self.assertTrue(handle)
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                result = win32.minidump(handle, os.getpid(), Path(directory))
+                self.assertIn("error", result)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+        finally:
+            win32.close(handle)
 
     def test_failed_job_assignment_kills_the_suspended_guest(self):
         import lifecycle_windows
