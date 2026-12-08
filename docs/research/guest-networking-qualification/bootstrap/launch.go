@@ -88,7 +88,7 @@ func environment() map[string]string {
 		"CL": "", "_CL_": "", "CFLAGS": "", "CXXFLAGS": "", "LDFLAGS": "",
 		"ASAN_OPTIONS": "", "UBSAN_OPTIONS": "", "LSAN_OPTIONS": "",
 		"GOOS": runtime.GOOS, "GOARCH": runtime.GOARCH, "CGO_ENABLED": "0",
-		"GOENV": "off", "GOFLAGS": "", "GOWORK": "off", "GOTOOLCHAIN": "local",
+		"GOENV": "off", "GOFLAGS": "", "GOWORK": "off", "GOTOOLCHAIN": "local", "GOROOT": "",
 		"GO111MODULE": "on", "GOPROXY": "off", "GOSUMDB": "off", "GOEXPERIMENT": "",
 		"GOCACHEPROG": "", "GOAMD64": "v1", "GOARM64": "v8.0",
 	}
@@ -137,9 +137,31 @@ func auxiliary(name string) bool {
 	return name == "go.sum"
 }
 
+func standardLibrary() (build.Context, error) {
+	lookup := execute(command{Name: "go-source-toolchain", Argv: []string{"go", "env", "-json", "GOROOT", "GOVERSION"}, Environment: environment(), TimeoutSeconds: 10})
+	if lookup.Exit != 0 || lookup.TimedOut || lookup.Stderr != "" {
+		return build.Context{}, fmt.Errorf("qualified Go tool lookup failed: exit=%d timeout=%t stderr=%q", lookup.Exit, lookup.TimedOut, lookup.Stderr)
+	}
+	var identity struct {
+		GOROOT    string
+		GOVERSION string
+	}
+	if err := json.Unmarshal([]byte(lookup.Stdout), &identity); err != nil {
+		return build.Context{}, fmt.Errorf("qualified Go tool identity: %w", err)
+	}
+	if identity.GOVERSION != goVersion || !filepath.IsAbs(identity.GOROOT) || filepath.Clean(identity.GOROOT) != identity.GOROOT {
+		return build.Context{}, fmt.Errorf("Go source admission requires installed %s with a clean absolute GOROOT; observed version=%q root=%q", goVersion, identity.GOVERSION, identity.GOROOT)
+	}
+	return build.Context{GOROOT: identity.GOROOT, GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, Compiler: "gc"}, nil
+}
+
 func selected(files map[string][]byte) ([]string, error) {
 	if !bytes.Equal(files["go.mod"], []byte("module recastir.local/net1qualification\n\ngo 1.23\n")) {
 		return nil, errors.New("unqualified module, dependency, replacement or toolchain declaration")
+	}
+	library, err := standardLibrary()
+	if err != nil {
+		return nil, err
 	}
 	ctx := build.Default
 	ctx.GOOS, ctx.GOARCH, ctx.CgoEnabled = runtime.GOOS, runtime.GOARCH, false
@@ -201,7 +223,9 @@ func selected(files map[string][]byte) ([]string, error) {
 			if err != nil || importPath == "C" || importPath == "embed" {
 				return nil, errors.New("unqualified cgo or embedded input")
 			}
-			pkg, err := build.Default.Import(importPath, "", build.FindOnly)
+			// The installed qualified tool supplies GOROOT even when this
+			// launcher is built with -trimpath. No GOPATH/module fallback.
+			pkg, err := library.Import(importPath, "", build.FindOnly|build.IgnoreVendor)
 			if err != nil || !pkg.Goroot {
 				return nil, fmt.Errorf("nonstandard Go dependency: %s", importPath)
 			}

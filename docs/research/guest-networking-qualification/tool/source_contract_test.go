@@ -1,10 +1,12 @@
 package main
 
 import (
+	"debug/buildinfo"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -108,7 +110,7 @@ func TestGoExplicitBuildHasNoPackageOrAmbientFlags(t *testing.T) {
 	if !reflect.DeepEqual(record.Argv, want) || record.Cwd != "/repo/tool" || record.Name != "build" || record.TimeoutSeconds != 120 {
 		t.Fatalf("explicit build differs: %+v", record)
 	}
-	for key, value := range map[string]string{"GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0", "GOENV": "off", "GOTOOLCHAIN": "local", "GOWORK": "off", "GOFLAGS": "", "GOEXPERIMENT": "", "GOPROXY": "off", "GOSUMDB": "off", "GOCACHEPROG": ""} {
+	for key, value := range map[string]string{"GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0", "GOENV": "off", "GOTOOLCHAIN": "local", "GOWORK": "off", "GOFLAGS": "", "GOEXPERIMENT": "", "GOPROXY": "off", "GOSUMDB": "off", "GOCACHEPROG": "", "GOROOT": ""} {
 		if actual, present := record.Environment[key]; !present || actual != value {
 			t.Errorf("Go environment %s = %q (present %t), want %q", key, actual, present, value)
 		}
@@ -186,6 +188,106 @@ func TestSourceManifestContainsEveryCurrentOrdinaryGoInput(t *testing.T) {
 		eligible, err := eligibleGoFiles(files, target[0], target[1])
 		if err != nil || !reflect.DeepEqual(eligible, manifest.Files) {
 			t.Fatalf("current manifest for %v: %v: %v", target, eligible, err)
+		}
+	}
+}
+
+func TestGoLibraryRejectsAmbientSDKAndGOPATHImports(t *testing.T) {
+	ambient := t.TempDir()
+	dependency := filepath.Join(ambient, "src", "example.invalid", "dependency")
+	if err := os.MkdirAll(dependency, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dependency, "dependency.go"), []byte("package dependency\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GOROOT", ambient)
+	t.Setenv("GOPATH", ambient)
+	library, err := qualifiedGoLibrary(runtime.GOOS, runtime.GOARCH)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if library.GOROOT == ambient || library.GOPATH != "" {
+		t.Fatalf("ambient source root entered qualified library context: %+v", library)
+	}
+	if err = checkGoUnit("stdlib.go", []byte("package main\nimport _ \"bytes\"\n"), library); err != nil {
+		t.Fatalf("qualified standard library rejected: %v", err)
+	}
+	err = checkGoUnit("external.go", []byte("package main\nimport _ \"example.invalid/dependency\"\n"), library)
+	if err == nil || !strings.Contains(err.Error(), "standard-library-only") {
+		t.Fatalf("ambient SDK/GOPATH dependency admitted: %v", err)
+	}
+}
+
+// Exercise the actual compilation boundary: ordinary go test and go run
+// binaries have a default GOROOT that a -trimpath driver deliberately lacks.
+func TestGoTrimpathDriverResolvesStandardLibraryWithoutGOROOT(t *testing.T) {
+	root, err := repository()
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(goInputsPath)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest, err := parseGoInputs(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	inv := goSourceInventory{GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, Files: map[string]string{}}
+	for _, name := range manifest.Files {
+		inv.Files[goToolPath+"/"+name] = "development-only-explicit-build"
+	}
+	binary := filepath.Join(t.TempDir(), "net1-driver")
+	if runtime.GOOS == "windows" {
+		binary += ".exe"
+	}
+	build := run(explicitGoBuildCommand(inv, filepath.Join(root, filepath.FromSlash(goToolPath)), binary))
+	if !commandOK(build) || build.Stderr != "" {
+		t.Fatalf("actual trimpath driver build: %+v", build)
+	}
+	info, err := buildinfo.ReadFile(binary)
+	if err != nil {
+		t.Fatal(err)
+	}
+	trimpath := false
+	for _, setting := range info.Settings {
+		if setting.Key == "-trimpath" && setting.Value == "true" {
+			trimpath = true
+		}
+	}
+	if !trimpath || info.GoVersion != qualifiedGoVersion {
+		t.Fatalf("actual driver build metadata: trimpath=%t version=%q", trimpath, info.GoVersion)
+	}
+	t.Setenv("GOROOT", "")
+	if err = os.Unsetenv("GOROOT"); err != nil {
+		t.Fatal(err)
+	}
+	env := goSourceEnvironment(runtime.GOOS, runtime.GOARCH)
+	delete(env, "GOROOT")
+	execution := run(planned("trimpath-driver-self-check", root, []string{binary, "self-check"}, 120, env))
+	if !commandOK(execution) || execution.Stderr != "" {
+		t.Fatalf("actual trimpath driver without GOROOT: %+v", execution)
+	}
+	var report struct {
+		Schema   int             `json:"schema"`
+		Controls []controlResult `json:"controls"`
+	}
+	if err = json.Unmarshal([]byte(execution.Stdout), &report); err != nil || report.Schema != 1 {
+		t.Fatalf("actual driver self-check report: %v: %s", err, execution.Stdout)
+	}
+	seen := map[string]string{}
+	for _, control := range report.Controls {
+		seen[control.Name] = control.Result
+	}
+	for name, result := range map[string]string{
+		"NET1a-N19-uncommitted-eligible-source": "rejected",
+		"NET1a-N20-committed-unrecorded-source": "rejected",
+		"NET1a-N22-disconnected-driver-model":   "rejected",
+		"NET1a-P-source-build-excluded":         "accepted",
+	} {
+		if seen[name] != result {
+			t.Errorf("actual driver omitted source control %s=%s", name, result)
 		}
 	}
 }

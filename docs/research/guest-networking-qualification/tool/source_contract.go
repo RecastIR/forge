@@ -87,7 +87,7 @@ func goSourceEnvironment(goos, goarch string) map[string]string {
 	env := baseEnvironment()
 	for k, v := range map[string]string{
 		"GOOS": goos, "GOARCH": goarch, "CGO_ENABLED": "0", "GOENV": "off",
-		"GOFLAGS": "", "GOWORK": "off", "GOTOOLCHAIN": "local", "GO111MODULE": "on",
+		"GOFLAGS": "", "GOWORK": "off", "GOTOOLCHAIN": "local", "GO111MODULE": "on", "GOROOT": "",
 		"GOPROXY": "off", "GOSUMDB": "off", "GOEXPERIMENT": "", "GOCACHEPROG": "",
 		"GOAMD64": "v1", "GOARM64": "v8.0",
 	} {
@@ -135,7 +135,28 @@ func goBuildAuxiliary(name string) bool {
 	return name == "go.sum"
 }
 
-func checkGoUnit(name string, raw []byte) error {
+// A -trimpath binary has no embedded runtime GOROOT. Resolve the installed
+// qualified tool once per inventory inspection, without inheriting a different
+// SDK root. The absolute root is a local lookup detail, not historical identity.
+func qualifiedGoLibrary(goos, goarch string) (build.Context, error) {
+	lookup := run(planned("go-source-toolchain", "", []string{"go", "env", "-json", "GOROOT", "GOVERSION"}, 10, goSourceEnvironment(goos, goarch)))
+	if !commandOK(lookup) || lookup.Stderr != "" {
+		return build.Context{}, fmt.Errorf("qualified Go tool lookup failed: exit=%d timeout=%t stderr=%q", lookup.Exit, lookup.TimedOut, lookup.Stderr)
+	}
+	var identity struct {
+		GOROOT    string
+		GOVERSION string
+	}
+	if err := json.Unmarshal([]byte(lookup.Stdout), &identity); err != nil {
+		return build.Context{}, fmt.Errorf("qualified Go tool identity: %w", err)
+	}
+	if identity.GOVERSION != qualifiedGoVersion || !filepath.IsAbs(identity.GOROOT) || filepath.Clean(identity.GOROOT) != identity.GOROOT {
+		return build.Context{}, fmt.Errorf("Go source admission requires installed %s with a clean absolute GOROOT; observed version=%q root=%q", qualifiedGoVersion, identity.GOVERSION, identity.GOROOT)
+	}
+	return build.Context{GOROOT: identity.GOROOT, GOOS: goos, GOARCH: goarch, Compiler: "gc"}, nil
+}
+
+func checkGoUnit(name string, raw []byte, library build.Context) error {
 	file, err := parser.ParseFile(token.NewFileSet(), name, raw, parser.ParseComments)
 	if err != nil {
 		return fmt.Errorf("Go source syntax %s: %w", name, err)
@@ -157,7 +178,9 @@ func checkGoUnit(name string, raw []byte) error {
 		if err != nil || name == "C" || name == "embed" {
 			return errors.New("unqualified cgo or embedded Go input")
 		}
-		pkg, err := build.Default.Import(name, "", build.FindOnly)
+		// IgnoreVendor also prevents go/build from invoking an ambient module
+		// lookup. This context has no GOPATH and admits only the resolved SDK.
+		pkg, err := library.Import(name, "", build.FindOnly|build.IgnoreVendor)
 		if err != nil || !pkg.Goroot {
 			return fmt.Errorf("Go dependency is not standard-library-only: %s", name)
 		}
@@ -174,6 +197,10 @@ func eligibleGoFiles(files map[string][]byte, goos, goarch string) ([]string, er
 	}
 	if !bytes.Equal(files["go.mod"], []byte(qualifiedGoModule)) {
 		return nil, errors.New("Go module/dependency contract forbids replacement, requirements and toolchain overrides")
+	}
+	library, err := qualifiedGoLibrary(goos, goarch)
+	if err != nil {
+		return nil, err
 	}
 	context := build.Default
 	context.GOOS, context.GOARCH, context.CgoEnabled = goos, goarch, false
@@ -217,7 +244,7 @@ func eligibleGoFiles(files map[string][]byte, goos, goarch string) ([]string, er
 		if !match {
 			continue
 		}
-		if err := checkGoUnit(name, raw); err != nil {
+		if err := checkGoUnit(name, raw, library); err != nil {
 			return nil, err
 		}
 		result = append(result, name)
