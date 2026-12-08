@@ -88,6 +88,14 @@
       "producer": "4c8fdb42c71f4bb07a7f857620c34bd5ce498108",
       "profile": "darwin-release",
       "outcome": "passed"
+    },
+    {
+      "id": "model-go-b7dafb6b1232-net1a-model-b7dafb6",
+      "path": "evidence/model-v3-b7dafb6/receipt.json",
+      "sha256": "6b262e16f419508c682f6df85c8fa719c0be3fb964c4197abc600475a0b9c213",
+      "producer": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+      "profile": "model-go",
+      "outcome": "passed"
     }
   ]
 }

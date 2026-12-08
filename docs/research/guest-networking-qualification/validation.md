@@ -1,5 +1,12 @@
 # NET.1 validation record
 
+This is the historical NET.1 publication record for reviewed revision
+`51441f27fefc1b92aca82694b93d811118979075`. Its eleven-receipt inventory and
+thirteen-schedule model describe that publication. Current model qualification,
+the strengthened producer contract, preservation checks and publication status
+are recorded in [NET.1a validation](net1a-validation.md). Later main-branch
+workflow changes are not attributed to the original NET.1 task.
+
 ## Scope and completion status
 
 The production audit is `20b0d8d984ec8a35e253c034d59194d252bf93bb`.

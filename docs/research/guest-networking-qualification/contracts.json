@@ -163,6 +163,41 @@
         "docs/research/guest-networking-qualification/tool/qualify.go": "b76ac745fffcdf4d97d8c494ca23af65ceb0974cdf6204a215c09c54753f4ec9"
       },
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "producer": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+      "profile": "model-go",
+      "sources": {
+        "docs/research/guest-networking-qualification/bootstrap/launch.go": "b75d11f48f32a4fe8525f05b15eea4532482e3bf7fad086ec437c97719317916",
+        "docs/research/guest-networking-qualification/go-inputs.json": "bdd0d5a9f34c6f376406b246786c823ba90dc26629284006f779e946e1a46935",
+        "docs/research/guest-networking-qualification/tool/execution_policy.go": "d49305e8514d020ae31330e5b33c7412bf748a309dd5267aece5d056af52996c",
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/model_v3.go": "b9788219b3341fdfb0704893a1f366bc435fa2a52fecb4a01f2c902701bc4798",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "96a07a8be1f760f1ea9e038f979ca7e848d2bb99287eba21f1c9a0fb79a2abe6",
+        "docs/research/guest-networking-qualification/tool/source_contract.go": "9a8af52fc6cd95d6f0aa48235382b1218bb79dd2d1722f4a1ed2172327afff4d"
+      },
+      "workflow": "",
+      "producer_contract": "net1a-explicit-go-v1",
+      "go_source_inventory": {
+        "schema": 1,
+        "contract": "net1a-explicit-go-v1",
+        "producer": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+        "goos": "linux",
+        "goarch": "amd64",
+        "files": {
+          "docs/research/guest-networking-qualification/tool/execution_policy.go": "d49305e8514d020ae31330e5b33c7412bf748a309dd5267aece5d056af52996c",
+          "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+          "docs/research/guest-networking-qualification/tool/model_v3.go": "b9788219b3341fdfb0704893a1f366bc435fa2a52fecb4a01f2c902701bc4798",
+          "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+          "docs/research/guest-networking-qualification/tool/qualify.go": "96a07a8be1f760f1ea9e038f979ca7e848d2bb99287eba21f1c9a0fb79a2abe6",
+          "docs/research/guest-networking-qualification/tool/source_contract.go": "9a8af52fc6cd95d6f0aa48235382b1218bb79dd2d1722f4a1ed2172327afff4d"
+        },
+        "module_sha256": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "inventory_sha256": "bdd0d5a9f34c6f376406b246786c823ba90dc26629284006f779e946e1a46935",
+        "launcher_sha256": "b75d11f48f32a4fe8525f05b15eea4532482e3bf7fad086ec437c97719317916"
+      }
     }
   ]
 }

@@ -6,11 +6,19 @@ or certify a translated instruction sequence. The
 [architecture report](../guest-networking-architecture.md) owns the proposed
 networking decisions; MEM, EXEC, CONC, IO and RTP retain their existing authority.
 
+NET.1a strengthens lifecycle guard necessity, execution diagnostics and Go
+build-input provenance. The [review disposition](net1a-review.md),
+[schema 3 model](model-v3.md), and [source-inventory contract](source-inventory.md)
+describe those corrections. Original captures and their narrower historical
+contracts remain preserved.
+
 ## Reproduction and qualification levels
 
 The driver uses the Go standard library; no package download is needed. The
-module supports Go 1.23+ for development; registered capture profiles require
-Go 1.26.5, matching the committed hosted recipe. Run from the repository root:
+module retains its Go 1.23 language declaration. Use installed Go 1.26.5 on PATH
+for the checks below: capture and source/receipt validation select that exact
+toolchain, including when a trimmed driver has no embedded GOROOT. Run from the
+repository root:
 
 ```sh
 go -C docs/research/guest-networking-qualification/tool test ./...
@@ -19,30 +27,37 @@ go -C docs/research/guest-networking-qualification/tool run . self-check
 go -C docs/research/guest-networking-qualification/tool run . model
 ```
 
-A development invocation is not historical qualification. To retain a capture,
-commit the producer source first, then run the matching profile on that native
-platform. The output directory must not already exist. The driver checks the
-working source bytes against `git show HEAD:path`; unrelated research edits do
-not affect producer admission.
+A development invocation is not historical qualification. New authoritative
+model capture uses the committed single-file `bootstrap/launch.go` entry and
+the explicit Go environment in the [source-inventory recipe](source-inventory.md).
+Commit its producer first. The launcher inspects the complete eligible package
+inventory, builds the capture driver from the explicit manifest, records that
+build separately, and then invokes capture. Direct `go run . capture` is no
+longer an authoritative entry. The model executable has its own explicit build
+command and binary identity. Output and driver-build directories must be fresh
+and separate. Unrelated documentation edits do not grant or revoke source
+admission; selected working inputs must match their exact committed bytes.
 
-```sh
-go -C docs/research/guest-networking-qualification/tool run . capture \
-  --profile linux-portability --output /absolute/new/capture-directory
-```
-
-Available profiles are `windows-release` (Windows AMD64), `darwin-release` and
+Retained profiles are `windows-release` (Windows AMD64), `darwin-release` and
 `darwin-asan` (Darwin ARM64), `linux-portability` (Linux AMD64), and `model-go`.
 Linux results never satisfy Darwin or Windows gates. `darwin-asan` instruments
 only `native.cpp` and exercised paths, with AddressSanitizer and UBSan, immediate
 undefined-behavior termination and `detect_leaks=0`. It makes no LeakSanitizer,
 race, Forge, system-library or kernel instrumentation claim. The Go model is
-unsanitized and has no native networking effect.
+unsanitized and has no native networking effect. NET.1a recaptures only the model;
+the new launcher is deliberately bounded to that consumer. Future native
+recapture requires a reviewed invocation/hosted recipe for the selected producer
+contract; the retained original recipes remain historical evidence.
 
 `capture` writes one self-contained `receipt.json`: exact producer revision,
 source hashes, native profile and ABI, recorded host/toolchain environment,
 ordered commands with argv/cwd/configured environment/timeout/exit/stdout/stderr,
 executable digest, typed normalized observations, and the actual outcome/failure
-stage. Successful API error fields retain their immediate raw values; they are
+stage. A successful specimen execution requires zero exit, no timeout, complete
+valid stdout and **empty execution stderr**. Host and compiler commands retain
+their separate diagnostic contracts. Unexpected execution diagnostics preserve
+raw stdout/stderr and any independently valid observations, with the new
+`execute-diagnostics` failure stage. Successful API error fields retain their immediate raw values; they are
 not assumed to be meaningful success-status outputs. Native scenarios flush
 complete JSONL rows immediately. Failed execution retains the observed prefix
 and diagnostics rather than inventing rows for unexecuted scenarios.
@@ -72,7 +87,7 @@ After inspecting a newly retained receipt and its producer, registration is:
 go -C docs/research/guest-networking-qualification/tool run . register \
   --receipt ../evidence/CAPTURE/receipt.json --ledger ../captures.json
 go -C docs/research/guest-networking-qualification/tool run . validate \
-  --ledger ../captures.json --self-check --require-native
+  --ledger ../captures.json --self-check --require-native --require-strengthened-model
 ```
 
 `register` rejects a substituted producer, malformed commands or observations
@@ -90,12 +105,18 @@ ID/attempt/job, repository, event, PR number, workflow ref and base SHA remain
 separate identities. Git history must contain the synthetic merge object for
 that check; fetch and retain it when collecting artifacts.
 
-`--require-native` requires successful Windows release, Darwin release,
-Darwin ASan/UBSan and model captures. An empty ledger or missing profile fails;
+`--require-native` retains its original requirement for successful Windows
+release, Darwin release, Darwin ASan/UBSan and model captures.
+**`--require-strengthened-model` additionally requires a successful schema 3
+model under the named strengthened Go producer contract.** The original schema 2
+model cannot satisfy that gate. Both flags are required for NET.1a publication.
+An empty ledger or missing profile fails;
 failed capture integrity never supplies a successful capability gate. The
 native scenario inventory and semantic acceptance rules are described in
-[native-scenarios.md](native-scenarios.md), while the actual retained results
-belong in [validation.md](validation.md).
+[native-scenarios.md](native-scenarios.md). The
+[original NET.1 validation record](validation.md) preserves the historical native
+results. The [NET.1a validation record](net1a-validation.md) records the new model,
+current qualification, preservation checks and publication status.
 
 ### Independent hosted provenance
 
@@ -145,7 +166,8 @@ must equal the provider's artifact size; its selected member must match the
 exact registered receipt bytes. An enclosing CI run/job may
 still be running or may fail later for an unrelated stage: neither circumstance
 rewrites the independently completed native capture. Final repository CI remains
-a separate required gate.
+a separately reported gate. The maintainer's known ordinary-CI exception does
+not turn a failed or unfinished regression gate into a pass.
 
 Two focused controls coordinate changed receipt run/attempt fields, capture ID
 and enclosing receipt digest, then require rejection against the unchanged
@@ -182,6 +204,7 @@ Linux portability cannot satisfy this native profile.
 | `build` | Complete successful host/toolchain prefix; exact build command; nonzero exit or timeout and raw diagnostic; no binary or observations | Preserves failed compilation; no native behavior |
 | `execute` | Successful build and binary digest; exact execution command and failed status; all completed native rows satisfy their exact ordered prefix predicates; matching raw/normalized prefix | No full scenario inventory or successful profile |
 | `semantics` | Successful execution; original complete-observation predicate rejects with the exact recorded reason; no successful normalized claim | Preserves the rejected experiment; changing the predicate requires a separately reviewed contract |
+| `execute-diagnostics` (strengthened producer only) | Zero exit/no timeout, unexpected execution stderr, exact diagnostic failure classification, and matching independently validated complete model or native-prefix observations | Failed capture; never a successful profile. Invalid/incomplete observations remain raw evidence and require explicit failure-contract review. |
 | Other or unrecorded stage | Receipt remains retained, but historical qualification rejects the unknown/incomplete contract explicitly | Requires an audited stage-specific extension; no blanket digest-only acceptance |
 
 A partial malformed JSON line or incomplete model output is explicitly outside
@@ -252,80 +275,40 @@ correction against existing recorded fields; the native specimen, capture
 commands, original producer identities, source maps and receipt bytes remain
 unchanged. It requires revalidation of retained evidence, not native recapture.
 
-## Sequential networking ownership model
+## Sequential networking ownership models
 
-The authoritative model uses schema 2 (`network-lifecycle-v2`). The original
-prepublication schema-1 development capture remains archived with its exact
-producer under `development/`; it is excluded from authoritative profile gates.
+The current strengthened contract is schema 3 (`network-lifecycle-v3`), described
+in [model-v3.md](model-v3.md). It preserves the thirteen original scenario
+families and adds two independently targeted schedules. Separate records retain
+the original and replacement resource, native owner, binding, registration,
+queued event, operation, notification and admitted memory identities. Actual
+before/action/admission/after records receive independent causal replay and
+identity-specific final-settlement validation.
 
-The model separates process admission, socket-binding incarnation, acquisition,
-native ownership, local connected capability, a monotonic external accepted
-connection effect, read/write halves, admitted operation,
-native terminal outcome, cancellation request, retained and active readiness
-registration state, queued event targets, original
-MEM generation, committed bytes, publication, notifications and final cleanup.
-An original socket number and native descriptor can be reused for a replacement
-without moving an old operation or registration to the replacement owner.
+The original schema 2 model (`network-lifecycle-v2`) remains unchanged in
+`tool/model.go`, with its original authoritative receipt and controls. NET.1a
+reproduces its narrower coverage: removing socket identity, registration identity
+or notification-cutoff checks leaves the original thirteen schedules accepted.
+Original M03 had no live replacement binding/registration, and M07 had no
+otherwise eligible notification. That historical pass cannot establish necessity
+of those guards and cannot satisfy `--require-strengthened-model`.
 
-| Schedule | Actual ordered actions and disputed obligation |
-| --- | --- |
-| NET-M01 | Native accept, guest publication rejection, final owner destruction; the accepted connection existed before publication failed |
-| NET-M02 | Native accept, process cutoff, denied binding publication, final cleanup |
-| NET-M03 | Register and queue readiness with original binding/owner/registration identities, close old binding and stop registration admission, reuse socket/descriptor identity, reject the stale target, unregister, destroy old owner |
-| NET-M04 | Write half-close while native owner and connected transport remain retained; close and final destruction are later |
-| NET-M05 | Nonconsuming close failure leaves admission live; receive, publication, operation settlement, later consuming close |
-| NET-M06 | Admit receive, remove initiating binding, request cancellation, native progress completes, original-binding publication, ownership settles |
-| NET-M07 | Cutoff and binding removal precede cancellation/completion; committed progress survives, publication and notification are suppressed |
-| NET-M08 | Replace memory generation before completion; preserve consumed bytes and reject publication into replacement storage |
-| NET-M09 | Complete and publish an operation, deliver one registered notification, then retire registration and owner |
-| NET-M10 | Admit a write before write half-close; preserve already admitted native progress and settle it independently |
-| NET-M11 | Retained storage after close cannot authorize a new operation |
-| NET-M12 | Reuse socket/descriptor number while an old operation survives; complete and publish through original identities |
-| NET-M13 | Queue and deliver valid readiness while the original binding and registration remain admitted; positive counterpart to NET-M03 |
+The new model rejects stale events while a replacement binding and registration
+are live, qualifies registration replacement on the same socket, separates guest
+slot reuse from native-number reuse after release, and completes an admitted
+operation through its original resource and operand while replacement state
+remains untouched. A matched completion-notification pair isolates process cutoff
+without depending on a readiness registration. Producer-side guard omissions
+must cause actual erroneous admissions before independent replay rejects them.
+Valid replacement readiness and pre-cutoff completion remain positive cases.
 
-Every accepted native acquisition records an external accepted-connection effect
-that survives publication rejection and final local owner cleanup. The
-`connected` field describes the retained local capability; clearing it on owner
-destruction does not undo the external connection.
-
-Every event records the actual before/after state, admission decision, ordered
-sequence, original process/binding/owner/operation/registration identities, and
-the queued readiness event target. Replay checks those targets against current
-incarnations and active admission; it also requires the positive delivery route.
-Replay does not call the producer transition function. It checks exact schedule
-inventory and independently reconstructs every state delta, so matching final
-counters alone cannot qualify a trace. State labels are model symbols, not
-observed native identifiers or an assertion that production encodings are fixed.
-
-NET-M03 models rejection of a newly surfaced stale readiness event at the
-registration/admission boundary. It has no Windows message-queue carrier and
-does **not** prohibit a previously queued `WSAAsyncSelect` message from remaining
-in a Windows queue after cancellation or close; that documented guest behavior
-requires separate notification-policy qualification. Likewise, final owner
-cleanup settles Forge-owned descriptors, buffers, callbacks and borrowers. It
-does not claim that the kernel TCP stack must finish all later packet
-transmission before a legitimate close or process-terminal return.
-
-Twenty-one deliberate model corruptions reject reused socket/descriptor
-association, retired-registration delivery, cutoff publication/delivery, MEM
-replacement publication, lost/invented progress, half-close destruction,
-consuming nonconsuming-close failure, premature/duplicate cleanup,
-counter-preserving reordering/relabeling, storage-only admission, cancellation
-mistaken for native completion, schedule substitution, queued event owner/binding
-reassociation, rejection of valid readiness, and reversal of the already
-accepted external effect. The unchanged model
-is a positive control. Native semantic controls and full receipt command/source
-controls are reported separately by `validate --self-check` so their validation
-layer is explicit. Additional native controls coordinate raw and normalized
-changes, recompute the enclosing receipt/ledger digest, and exercise the same
-ledger-bound validation path for stale readiness, UDP truncation, failed
-connection classification, invented select counts and profile-specific
-descriptor width or Windows failed-connect readiness.
-
-This is a small, deterministic sequential model of proposed IO.1a/IO.1b
-composition. It does not run Winsock, Darwin sockets, concurrent schedules or
-production Forge. Native closure behavior, wait interruption, actual concurrent
-linearization and MEM/EXEC integration remain consumer qualification gates.
+The original prepublication schema-1 development capture stays archived under
+`development/` and supplies no authoritative gate. All models remain bounded,
+sequential logical experiments; none establishes native transport behavior,
+concurrent synchronization, callback ordering, deadlock freedom, bounded native
+drain or production Forge correctness. Detached logical event storage remains
+separate from a native subscription borrower. The model does not impose a rule
+that already queued Windows messages disappear after cancellation or close.
 
 ### Final Darwin recapture ordering
 

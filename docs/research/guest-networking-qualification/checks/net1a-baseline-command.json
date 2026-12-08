@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "reviewed_revision": "51441f27fefc1b92aca82694b93d811118979075",
+  "production_audit": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+  "recorded_after_execution_utc": "2026-12-08T18:04:19.315584+00:00",
+  "command": [
+    "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+    "-C",
+    "docs/research/guest-networking-qualification/tool",
+    "run",
+    ".",
+    "validate",
+    "--ledger",
+    "../captures.json",
+    "--self-check",
+    "--require-native"
+  ],
+  "cwd": "/workspace/scratch/9fbb274d3252/forge",
+  "exit": 0,
+  "stderr": "",
+  "go_identity": "go version go1.26.5 linux/amd64\n",
+  "report_path": "net1a-baseline-qualification.json",
+  "report_sha256": "4de9fa75ac50fe196da10ae9f1fdc9ef5504e33b4bcb03060d51e20e9d7ec52b",
+  "receipts": 11,
+  "successful": 6,
+  "failed": 5,
+  "controls": 301,
+  "model_schedules": [
+    13
+  ],
+  "source_sha256": {
+    "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+    "docs/research/guest-networking-qualification/tool/qualify.go": "d11ce329dee0009d0cb00b2a65ab1be29daffc11e217444ab374031dd9562170",
+    "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+    "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c"
+  }
+}

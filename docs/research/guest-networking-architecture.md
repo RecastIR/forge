@@ -36,13 +36,20 @@ synchronous original-binding contract and IO-I14/15 govern the proposal.
 
 The [qualification package](guest-networking-qualification/README.md) separates
 native Windows, native Darwin, Linux portability and logical-model evidence.
-The [validation record](guest-networking-qualification/validation.md) is the
-authority for executed profiles, failures, producer applicability and final CI.
+The [original validation record](guest-networking-qualification/validation.md)
+records the NET.1 native profiles, failures and producer applicability. The
+[NET.1a validation record](guest-networking-qualification/net1a-validation.md)
+records strengthened model qualification, evidence preservation and current CI.
 The [semantic assessment](guest-networking-qualification/semantics.md) and
 [upstream source inventory](guest-networking-qualification/upstream-sources.md)
 identify documented contracts and reference implementations. Native fixtures
 are not production Forge differential tests. A model is not a native networking
 implementation or proof of concurrency correctness.
+
+The [NET.1a corrections](guest-networking-qualification/net1a-review.md) add a
+separately captured schema 3 lifecycle model, explicit execution-diagnostic
+policy and qualified Go build inputs. Historical native discoveries, the
+production audit, proposed NET-D/NET-I ledgers and consumer gates are unchanged.
 
 | Label | Meaning |
 | --- | --- |
