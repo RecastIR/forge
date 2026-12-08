@@ -27,6 +27,8 @@ FORGE_NATIVE_FUNCTION(forge_rt_leave);
 FORGE_NATIVE_FUNCTION(forge_rt_report_scalar_boundary);
 FORGE_NATIVE_FUNCTION(forge_rt_resolve_process_scalar);
 FORGE_NATIVE_FUNCTION(forge_rt_primary_teb);
+FORGE_NATIVE_FUNCTION(forge_lifted_artifact);
+FORGE_NATIVE_FUNCTION(forge_lifted_image);
 FORGE_NATIVE_FUNCTION(forge_rt_get_std_handle);
 FORGE_NATIVE_FUNCTION(forge_rt_write_file);
 FORGE_NATIVE_FUNCTION(forge_rt_lstrlen_a);
@@ -71,6 +73,46 @@ FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_cexit);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_exit);
 FORGE_NATIVE_FUNCTION(forge_rt_msvcrt_abort);
 #undef FORGE_NATIVE_FUNCTION
+
+/* Descriptor versions and native binding offsets are observed from the public
+ * declarations. The LLVM validator does not maintain numeric layout copies. */
+#define FORGE_NATIVE_ARTIFACT(type, version)                                                       \
+    const uint64_t forge_native_artifact_version_##type[] = {version}
+FORGE_NATIVE_ARTIFACT(forge_rt_artifact, FORGE_RT_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_named_artifact, FORGE_RT_NAMED_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_crt_artifact, FORGE_RT_CRT_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_function_import_artifact, FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_pe_artifact, FORGE_RT_PE_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_protection_artifact, FORGE_RT_PROTECTION_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_query_header_artifact, FORGE_RT_QUERY_HEADER_ARTIFACT_VERSION);
+FORGE_NATIVE_ARTIFACT(forge_rt_loader_pages_artifact, FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION);
+#undef FORGE_NATIVE_ARTIFACT
+
+const uint64_t forge_native_artifact_binding_offsets[] = {offsetof(forge_rt_artifact, version),
+                                                          offsetof(forge_rt_artifact, entry)};
+const uint64_t forge_native_image_binding_offsets[] = {offsetof(forge_rt_image, regions),
+                                                       offsetof(forge_rt_image, count)};
+
+/* The actual C calls identify which native argument carries each callback.
+ * Loading a declared function-pointer object keeps that role visible at -O0
+ * without copying a parameter index or a native function signature. */
+extern forge_rt_initializer_dispatch forge_probe_initializer_binding;
+extern forge_rt_termination_dispatch forge_probe_termination_binding;
+extern const forge_rt_image *forge_probe_image_binding;
+
+void forge_probe_bind_image(void) { (void)forge_rt_enter(0, 0, forge_probe_image_binding, 0, 0); }
+
+void forge_probe_bind_initializer(void) {
+    (void)forge_rt_msvcrt_initterm(0, 0, 0, 0, 0, forge_probe_initializer_binding);
+}
+
+void forge_probe_bind_cexit(void) {
+    (void)forge_rt_msvcrt_cexit(0, 0, forge_probe_termination_binding);
+}
+
+void forge_probe_bind_exit(void) {
+    (void)forge_rt_msvcrt_exit(0, 0, 0, forge_probe_termination_binding);
+}
 
 /* Indirect calls preserve the callback function type even with opaque LLVM
  * pointers. The function-pointer declarations still come from the runtime ABI. */

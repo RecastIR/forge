@@ -1,8 +1,11 @@
 forge_llvm_tool(clang)
 set(native_abi_probe "${CMAKE_CURRENT_SOURCE_DIR}/probes/native_abi.c")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-  "${native_abi_probe}" "${PROJECT_SOURCE_DIR}/runtime/src/native_contract.h")
-execute_process(COMMAND "${clang}" "--target=${FORGE_NATIVE_TARGET_TRIPLE}" -std=c11
+  "${native_abi_probe}" "${PROJECT_SOURCE_DIR}/runtime/src/native_contract.h"
+  "${PROJECT_SOURCE_DIR}/runtime/src/native_contract_values.def"
+  "${PROJECT_SOURCE_DIR}/runtime/src/native_target_observation.h")
+execute_process(COMMAND "${clang}" "--target=${FORGE_NATIVE_TARGET_TRIPLE}"
+  "-mcpu=${FORGE_NATIVE_TARGET_CPU}" -std=c11
   -ffreestanding -fno-lto -S -emit-llvm -O0
   -Wall -Wextra -Wpedantic -Wconversion -Wshadow
   -I "${PROJECT_SOURCE_DIR}/runtime/include" -I "${PROJECT_SOURCE_DIR}/runtime/src"
@@ -27,7 +30,7 @@ add_library(forge_core STATIC
   src/output/publication.cpp src/output/executable.cpp src/output/build_environment.cpp src/output/darwin.cpp)
 configure_forge_output(forge_core ARCHIVE_OUTPUT_DIRECTORY LIBRARY_OUTPUT_PATH)
 target_include_directories(forge_core PUBLIC src "${PROJECT_SOURCE_DIR}/runtime/include")
-target_include_directories(forge_core PRIVATE "${FORGE_NATIVE_GENERATED_INCLUDE}")
+target_include_directories(forge_core PRIVATE "${FORGE_NATIVE_GENERATED_INCLUDE}" "${PROJECT_SOURCE_DIR}/runtime/src")
 target_include_directories(forge_core SYSTEM PUBLIC ${LLVM_INCLUDE_DIRS})
 target_link_libraries(forge_core PUBLIC LLVMDebugInfoDWARF LLVMObject LLVMTransformUtils LLVMCore
   LLVMIRReader LLVMAsmParser LLVMAArch64CodeGen LLVMAArch64Desc LLVMAArch64Info

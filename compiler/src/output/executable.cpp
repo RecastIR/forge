@@ -21,7 +21,7 @@ namespace forge {
 
         fs::path emitObject(const llvm::Module &module, const ParsedImage &input,
                             const fs::path &directory, const ExecutableToolchain &tools,
-                            const ResolvedTarget &target, bool optimize,
+                            const ResolvedTarget &target, NativeArtifactRole role, bool optimize,
                             CompilationProfile *profile) {
             auto source = directory / "guest.ll";
             const auto object = directory / "guest.o";
@@ -47,7 +47,7 @@ namespace forge {
                 }
 
                 target.validateModule(*optimized);
-                validateNativeABI(*optimized);
+                validateNativeABI(*optimized, role);
 
                 if (profile) {
                     profile->recordArtifact(CompilationArtifact::OptimizedBitcode, bitcode);
@@ -76,7 +76,9 @@ namespace forge {
             const auto destination = checkedOutputDestination(input, output);
             const auto target = resolveNativeTarget(tools.target);
             target.validateModule(module);
-            validateNativeABI(module);
+            const auto role = product == NativeProduct::Executable ? NativeArtifactRole::Process
+                                                                   : nativeArtifactRole(module);
+            validateNativeABI(module, role);
             build::requireTool(tools.llc, "native object generation");
 
             if (optimize) {
@@ -100,12 +102,14 @@ namespace forge {
                 build::snapshotArtifact(tools.startup, stagedTools.startup);
                 build::snapshotArtifact(tools.runtime, stagedTools.runtime);
                 requiredDeployment = std::max(
-                    darwin::validateArchive(stagedTools.startup, darwin::ArchiveRole::Startup),
-                    darwin::validateArchive(stagedTools.runtime, darwin::ArchiveRole::Runtime));
+                    darwin::validateArchive(stagedTools.startup, darwin::ArchiveRole::Startup,
+                                            stagedTools.linkFlags),
+                    darwin::validateArchive(stagedTools.runtime, darwin::ArchiveRole::Runtime,
+                                            stagedTools.linkFlags));
             }
 
             auto native =
-                emitObject(module, input, directory, stagedTools, target, optimize, profile);
+                emitObject(module, input, directory, stagedTools, target, role, optimize, profile);
 
             if (product == NativeProduct::Executable) {
                 const auto generated =

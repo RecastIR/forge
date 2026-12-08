@@ -69,10 +69,27 @@ substituted for generated PE identity.
 | `tests/differential/cases.json` | `3d0d25bce2bd03d8c0133a7e534c1484a37d36d3ebdb1fd75037dffcaef18be9` |
 | `tests/differential/qualification-associations.json` | `bed0fabc27a57b83962f2e3f383092226872d5b56f2dc709410ad32af429bb64` |
 
-The association-file digest identifies the integrated review base's accepted
-contracts. HOST.1's subsequent `.v5` identity transitions are recorded in the
-existing qualification baseline; a final execution capture must bind the actual
-accepted association version used by that producer.
+The association-file digest identifies that historical integrated review base's
+accepted contracts. The source table remains the original subject inventory.
+The earlier integration `b6218836aeb758f8895ed64107f7d45cdf055a9e` consumes
+accepted CPU.3c/IO.2a main `9860bc2bac5a7536ffa863abd8b00b4685ccf24b` and uses
+seven distinct `.host1a.v1` observation successors while preserving all 20
+accepted-main objects. Producer
+`7f8f64760930321b36f72615842b8c3540fe9121` retains those contracts. Current
+source includes CPU.3d/ARCH.2 main
+`49405676941d95289b7e6fd7d3993eed2519ae0f` and selects 13 successors: seven
+`.host1a.v2` contracts for the earlier ordinary cases and six `.host1a.v1`
+contracts for the new sequence cases. All accepted-main objects and the prior
+HOST successors remain unchanged. The
+[shared registry provenance](../../tests/differential/qualification-associations.json)
+and [review transitions](../../tests/differential/qualification-baseline.json)
+record the exact sources and identities. Historical HOST and CPU contracts with
+the same `.v5` label retain their different producer-specific meanings; the
+[HOST history and current applicability](../host-architecture.md#existing-evidence-contracts)
+remain separate. A new capture must bind the actual contract selected by its
+producer, not relabel an older observation under a newer name.
+The final producer receipt/report must identify the actual tested source commit
+and configuration; the incoming-main hash alone does not identify that producer.
 
 The five assembly whole-process fixtures use the existing SDK-free
 `tests/fixtures/generate.py` recipes: `llvm-mc` for
@@ -136,13 +153,19 @@ both their positive assertions and the obligations they do not observe.
 | Memory and reset | Identify observed guest bytes by image/allocation identity and offset, preserve aliases and untouched sentinels where the claim requires them, and reset all state declared by that case. Repeated execution of a mutable occurrence is not a fresh run. |
 | Guest errors and provider state | Compare only guest-defined last-error/errno/return behavior. Retain raw native categories/codes as diagnostics, not as the guest equality criterion. Slot/resource identity comparisons preserve relationships rather than numeric OS handles. |
 | Control and callbacks | Observe the required continuation and forbidden post-terminal effects, callback origin/count, protected return behavior and settlement. Equal scalar output alone does not establish all of these. |
-| Native ABI | Independently compare target-compiled header layout against emitted IR, then execute native caller/callee tests for register/stack arguments, alignment, native nonvolatile preservation, results and helper linkage. Compile-time layout alone cannot observe native calls. |
+| Native ABI | Independently compare target-compiled header layout/signatures against actual generated accessors, returned descriptors, helper calls and bound callbacks, both before and after optimization. Then execute native caller/callee tests for register/stack arguments, alignment, native nonvolatile preservation, results and helper linkage. Static agreement alone cannot observe native calls. |
 
 No generic newline, pointer, flag or error normalization is permitted. Any
 allowed exclusion must be declared before results and retain raw data. Native
 ASLR addresses can be represented as stable allocation-plus-offset only where
 the observer independently validates the mapping and relationships. Undefined
 guest effects may be excluded only by their architectural/input contract.
+
+[CPU.3d's stack/call observations](cpu3d-llvm-semantics.md#actual-baseline-and-optimized-ir-inspection)
+illustrate this limit: O2 can remove the selected local storage and helper while
+preserving the scalar projections. Those results establish the declared value
+semantics, not a native store occurrence, memory-event trace or full-state
+observer. Preserve this distinction when selecting HOST observations.
 
 ## Completion and observer prerequisites
 
@@ -159,9 +182,13 @@ avoid interpreting matching stdout followed by timeout as success.
    Until then the corresponding R completion claim is blocked or failed
    according to the actual receipt. Returning from a raw entry is not process
    exit, and the Darwin exit mask is not a Windows DWORD observer.
-2. Consume accepted CPU.3c independent-reference/reset/architectural observers
-   for claims that require them. A raw full-state observer is not created merely
-   by selecting a Windows target.
+2. Consume CPU.3c independent-reference/reset/architectural observers and
+   [CPU.3d's bounded sequence observations](cpu3d-implementation.md) through
+   their existing owners where required. Retain Debug/Release fixture variants,
+   baseline/O2 IR and matching Wine references for the ordinary CPU claims.
+   Fresh v3 CPU.3c capture and combined hosted named acceptance remain required;
+   merging their machinery does not supply those receipts. A sequence claim
+   does not certify its participating forms or create a full-state observer.
 3. Add a reviewed structured observation channel for full completion values
    `0`, `42`, `255`, `256` and high-bit DWORDs. Preserve the original case and
    record exact derived fixture bytes/observer identities. Compare full guest
@@ -171,10 +198,20 @@ avoid interpreting matching stdout followed by timeout as success.
    still valid and every acquired duplicate is released exactly once.
 
 These are downstream acceptance gates rather than revisions to current fixture
-expectations. HOST.1 changes no existing expected output, form, admission or
-projection. Its [ordinary observation identity transitions](../host-architecture.md#existing-evidence-contracts)
-bind changed build/diagnostic consumers through `.v5` records, retain all accepted
-`.v1`–`.v4` records unchanged and require fresh current execution. Those review records cannot make
+expectations. CPU.3d's ordinary references do not replace the selected HOST
+whole-process subjects or their independent native-Windows R path. Its
+supplemental Linux scalar runs and emitted Darwin objects supply no R/W/D
+execution or native ABI witness. The diagnostic experiment uses `llc -O=2` for
+both IR variants; that does not revise the ordinary pipeline's separate native
+code-generation settings.
+
+HOST.1 changes no accepted-main expected output, form, admission or projection.
+Current [observation identity transitions](../host-architecture.md#existing-evidence-contracts)
+bind the four changed HOST build/diagnostic source paths through the current
+ordinary `.host1a.v2` and sequence `.host1a.v1` successors. Historical HOST and
+CPU records remain bound to their own producers; no earlier result fills a new
+execution requirement.
+Fresh current execution remains required, and a review transition cannot make
 an unexecuted target pass.
 
 ## Required negative controls
@@ -184,7 +221,10 @@ an unexecuted target pass.
 | Target resolution | Unavailable Windows/other native profile, incompatible ABI, invalid feature/deployment setting, and contradictory guest mode/machine reject before IR/product publication. Default and explicit current profile agree. |
 | Module identity | Change only triple or layout on emitted IR; native publication rejects the disagreement rather than retargeting the module. |
 | ABI oracle | Alter one consumed offset, pointer width/alignment, aggregate alignment or helper signature; compilation/admission fails before output. The target-compiled observer must be independent of the LLVM mirror it checks. |
-| Native artifacts | Supply wrong-machine/format runtime or startup, incompatible metadata/layout, missing required tool, invalid object/link output or an input/output/archive alias; retain old output and clean staging. |
+| Actual native bindings | Keep a correctly named unused callback while binding an incompatible implementation; remove or change a required process/checked-image accessor, return an unrelated descriptor, change its version/nested prefix, or change a helper's actual callback operand. Reject at the applicable unoptimized and optimized admission boundaries; retain supported absent interfaces and guest-valued optional targets. |
+| Tool discovery | Required selected-package Clang, `opt` or archive tools are absent while unrelated tools exist on `PATH`; selection still fails at that consumer's boundary. Contradictory explicit selection and a real failed target-C observation remain separate negative controls. Runtime-only and reduced core configurations must not acquire unused dependencies. |
+| Native artifacts | Supply wrong-machine/format runtime or startup, incompatible metadata/layout, invalid object/link output or an input/output/archive alias. Missing, unexpected, duplicate, stale, packed or mixed-configuration implementation members fail even with a correct archive-level record. Derive the expected inventory from BUILD, independently of the selected archive. |
+| Archive publication rollback | Reach archive rejection after private startup/runtime snapshots are created, separately for each selected archive. Retain the classified archive error and exact existing destination bytes; remove staging resources. Direct calls to the archive inspector do not replace this native publication control. |
 | Independent execution | Deliberately fail W translation and later D translation in separate controls. R still builds/runs and the other target retains its actual stages/outcome. |
 | Observation sensitivity | Inject a wrong defined return/memory/state effect and a forbidden continuation; the relevant comparator detects the mismatch. Mutations are diagnostic derivatives with their own identities, not replacements for the original corpus. |
 | Completeness/provenance | Remove, duplicate or substitute a required arm/configuration/guest PE, use a stale observer or different runtime identity, and forge a later-stage success after a failed prerequisite; existing evidence validation refuses qualification. |
@@ -204,12 +244,71 @@ producer contract. Existing historical Mach-O receipts retain their original
 validator and cannot be retagged as Windows evidence. A cryptographic digest
 binds bytes; it does not attest correct native execution or a complete observer.
 
-HOST.2a supplies Windows native products, artifact/ABI/startup witnesses and
-compatible tool/runtime identities. HOST.2b supplies actual Windows resource,
-wait and ordinary-storage results. HOST.2c integrates the selected exact PE
-subjects. HOST.3 declares and completes the R/W/D matrix, including failure
-controls, attaches observations to the existing owners, and measures the
-additional CI cost without silently changing the production runner allocation.
+### HOST.2a prerequisites and acceptance
+
+HOST.2a consumes the corrected
+[native binding inventory](../host-architecture.md#runtime-facing-binding-inventory)
+and [implementation-member contract](../host-architecture.md#runtime-and-startup-archive-compatibility).
+It must supply Windows native products, artifact/ABI/startup witnesses and
+compatible tool/runtime identities with the following prerequisites intact:
+
+- Resolve one explicit Windows target, CPU/feature floor, SDK/CRT/native library
+  and deployment profile before target-sensitive IR. Use the selected target
+  compiler for independent C observations; no build-host layout or unrelated
+  `PATH` tool may substitute for it.
+- Observe and validate process and checked-image accessors, actual returned
+  descriptor representations, native entry/initializer/termination bindings
+  and all existing helper call sites. Preserve artifact-role requirements and
+  legitimate optimized representations. Execute native caller/callee witnesses
+  in addition to static C/LLVM comparisons.
+- Implement COFF archive/object admission for the BUILD-derived required member
+  inventories and actual per-member source/header/configuration observations.
+  Qualify retention and lookup of records under the chosen compiler and archive
+  tools; current Mach-O symbol spelling/sections are not a COFF implementation.
+  Keep wrong-role, stale, missing, duplicate and same-machine incompatible
+  member controls, including an unchanged compatible archive-level observation.
+- Qualify the selected C++ ABI, CRT/STL linkage, sanitizer and unwind combination,
+  machine/features and required OS/API floor. IPO/unity packaging is admissible
+  only under a reviewed inventory/inspection contract; unsupported archive forms
+  must fail explicitly. A newly generated `.lib` suffix establishes none of this.
+- Preserve private snapshot consumption, alias checks, old-output retention and
+  rollback at the actual executable-publication boundary. Native startup and
+  full guest-completion observation must execute on Windows before admission.
+
+The producer is still trusted to report its supported build honestly. This
+handoff requires observed structure and composition plus native qualification;
+it does not create signing or general build-attestation infrastructure.
+
+### HOST.2b prerequisites and acceptance
+
+HOST.2b supplies actual Windows resource, wait and ordinary-storage results while
+preserving the guest owners and the archive producer contract:
+
+- Register Windows mechanism sources in the existing runtime/startup source
+  targets so BUILD derives the expected implementation inventory from the same
+  selected sources. Do not hand-maintain an additional HOST member list.
+- Compile every implementation member with its own source/configuration and
+  actual C-derived native observation. Keep runtime-only configuration independent
+  of compiler-package/Python discovery; new backend source selection must not
+  silently omit compatibility metadata or reuse stale Darwin members.
+- Retain the existing public ABI, callback and descriptor lifetime contracts.
+  Test acquired resources, owned duplicates versus borrowed originals, exact
+  partial effects, error mapping, startup failure and retirement on real Windows
+  mechanisms. Use the existing memory and execution owners for ordinary backing,
+  native TLS routing and synchronization; sparse VM remains independently owned.
+- Exercise compatible and incompatible native archives with HOST.2a's consumer,
+  including mixed configurations and link-consumed sanitizer/CRT requirements.
+  A passing portable mechanism test or standalone archive build does not qualify
+  Windows process execution.
+
+The tracks may proceed in parallel, but their first integrated executable must
+use one declared compatible target/ABI/provider profile and the actual validated
+archives. Neither track may waive the other's admission or native evidence.
+
+HOST.2c integrates the selected exact PE subjects. HOST.3 declares and completes
+the R/W/D matrix, including failure controls, attaches observations to the
+existing owners, and measures the additional CI cost without silently changing
+the production runner allocation.
 
 Current Darwin Debug/Release, native integration/differential and ASan/UBSan
 results remain separate required HOST.1 preservation evidence. Portable

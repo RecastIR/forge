@@ -1,0 +1,1411 @@
+{
+  "archive": {
+    "bytes": 873667,
+    "path": "historical-ci-48132348039.zip",
+    "sha256": "b4188770fed3f9cd7371a5c7186b0e6b2488e9cd93138866ed8cb0de9c8b5150"
+  },
+  "github_artifact_members": {
+    "diagnostics-presets-a1.zip": {
+      "_temp/forge-host.json": {
+        "bytes": 1391,
+        "sha256": "1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2"
+      },
+      "_temp/presets-ccache.log": {
+        "bytes": 84274,
+        "sha256": "b4f6f9b9b1ff07334482748d447c1563ff7687bc0c06f598aa8cc744ea8b80e8"
+      },
+      "_temp/presets.tsv": {
+        "bytes": 272,
+        "sha256": "2f2407b8a7089be7837bff69cba4b605db4c2ae3a21d5d31028e743c530019f3"
+      },
+      "_temp/quality/macos-lint.log": {
+        "bytes": 1265486,
+        "sha256": "70b1d07d572d36e463bd1a01048e02cd949635065b8b4d39b796a8cb335ca9dd"
+      },
+      "_temp/quality/macos-timings.tsv": {
+        "bytes": 52,
+        "sha256": "7db3bba87ce4159f1412df934e5557d9971f4efce0585b950dae2bc4f76fc368"
+      },
+      "_temp/quality/macos/analysis.json": {
+        "bytes": 40755,
+        "sha256": "183e50c275e42e40dbdf85d9d31d21d01b82c91df22251edd045e480ffd44a72"
+      },
+      "_temp/quality/macos/changed/cli/src/analysis_input.cpp.log": {
+        "bytes": 529,
+        "sha256": "562082513240bc813ca05c9d11a896152035d59756f16e9f9047d1855bcf0a61"
+      },
+      "_temp/quality/macos/changed/cli/src/analysis_report.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/commands/analyze.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/commands/inspect.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/commands/lift.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/commands/lift_execution.cpp.log": {
+        "bytes": 438,
+        "sha256": "4772b6363ddac762b277fe489f211bdb4b2386314cc9dae19febf1d2802bcd51"
+      },
+      "_temp/quality/macos/changed/cli/src/diagnostic.cpp.log": {
+        "bytes": 166,
+        "sha256": "040934c54ebce35b3709ee86ba7223866d52918a879fa04154f7d6ef6d76abe6"
+      },
+      "_temp/quality/macos/changed/cli/src/main.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/parsing.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/cli/src/report.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/analysis/analysis.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/analysis/exception_scope.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/compilation_profile.cpp.log": {
+        "bytes": 82,
+        "sha256": "dd62905257ed4036f47c10c4d17ba860d7c2a859c80041219ae88817683a5a49"
+      },
+      "_temp/quality/macos/changed/compiler/src/diagnostic.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/address_fact.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/bounded_table.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/branch_proof.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/call_flow.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/call_inputs.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/cfg.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/executable.cpp.log": {
+        "bytes": 84,
+        "sha256": "4d30183b4189920e3214ec65db2bd0ba3f83ad5741d5ab821ac7576b8b8bcc68"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/execution_checks.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/execution_context.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/group_analysis.cpp.log": {
+        "bytes": 84,
+        "sha256": "f5bda8e3f96edc4a8640a57b77166a3a969935b9d97d44543c9c035d1b3565f2"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/guarded_call.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/image_memory.cpp.log": {
+        "bytes": 84,
+        "sha256": "f5bda8e3f96edc4a8640a57b77166a3a969935b9d97d44543c9c035d1b3565f2"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/initializer_table.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/integer.cpp.log": {
+        "bytes": 68,
+        "sha256": "744d824421ed1c707ec8ccedb46ec678d69e8bfa474c4f46480f10759d56d4ca"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/jump_table.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/leaf_recovery.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/lift.cpp.log": {
+        "bytes": 263,
+        "sha256": "4f9c20556f9a1ff6be15feeb776d3cae857ffdb2c26d03ce721c0e9730a58825"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/memory.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/operands.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/lift/recovery.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/compiler/src/output/build_environment.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/output/darwin.cpp.log": {
+        "bytes": 67,
+        "sha256": "2e13167b7f684ac15347e1f9620d40e0790f6546aa175aa9be5944a1dc6fce8e"
+      },
+      "_temp/quality/macos/changed/compiler/src/output/executable.cpp.log": {
+        "bytes": 67,
+        "sha256": "2e13167b7f684ac15347e1f9620d40e0790f6546aa175aa9be5944a1dc6fce8e"
+      },
+      "_temp/quality/macos/changed/compiler/src/output/publication.cpp.log": {
+        "bytes": 67,
+        "sha256": "2e13167b7f684ac15347e1f9620d40e0790f6546aa175aa9be5944a1dc6fce8e"
+      },
+      "_temp/quality/macos/changed/compiler/src/pe/dependencies.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/pe/input.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/pe/pe.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/target/configuration.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/compiler/src/target/native_abi.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/crt_parameters.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/fatal.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/format.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/initterm.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/math_error.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/msvcrt.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/process_heap.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/standard_streams.cpp.log": {
+        "bytes": 84,
+        "sha256": "1d7b29509827cab7286807519a7592c4fad7e8e3104d1afdbd946abbe1ad9e64"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/crt/termination.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/process_state.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/console.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/critical_section.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/dynamic_tls.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/process_parameters.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/services.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/standard_handles.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/startup_info.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/virtual_protect.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/compat/win32/virtual_query.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/address_space.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/guest_memory.cpp.log": {
+        "bytes": 226,
+        "sha256": "0960581e1f343e1f91ba30acf81d0a07fe5f9f7ae42ad4126cbecca71462b5d3"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/heap.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/image_query.cpp.log": {
+        "bytes": 224,
+        "sha256": "9b8e0031fd55771b3139a2704e084b88bdac192c290a1de27956af7fe10437b4"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/page_protection.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/process.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/realization_replay.cpp.log": {
+        "bytes": 82,
+        "sha256": "059e1feaa55b996ecb838dc4e03b12dd282f8d8f330a81c0454dcdeed0298e77"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/registration.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/core/runtime.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/runtime/src/managed_process.cpp.log": {
+        "bytes": 84,
+        "sha256": "6d685f69b381b0f02ca018d58cd84460e5257a144b0a82a758fc4ed51026ebb2"
+      },
+      "_temp/quality/macos/changed/runtime/src/native_contract.cpp.log": {
+        "bytes": 314,
+        "sha256": "a045d6c0672a267a66d72a113bde880c65d2e4a38388b796d82827af9c367cfe"
+      },
+      "_temp/quality/macos/changed/runtime/src/platform/darwin/io.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/runtime/src/platform/darwin/output.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/runtime/src/platform/darwin/startup.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/runtime/src/platform/darwin/wait.cpp.log": {
+        "bytes": 194,
+        "sha256": "522f1eecfab344cb3731c77c37b08c6ef9936e11d277dcb57089d1445271eeb6"
+      },
+      "_temp/quality/macos/changed/runtime/src/startup.cpp.log": {
+        "bytes": 206,
+        "sha256": "3d6ed45317cf01e1060ed206bac665b0fd221a68ade4c07928849e955482f7c0"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/allocation_failure.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/arena_store.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/candidates.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/chunk_store.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/guest_space.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/host_memory.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/main.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/measure.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/page_runs.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/range_store.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/reference_model.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/traces.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/verify.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/backing_storage/workloads.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/compilation/driver.cpp.log": {
+        "bytes": 224,
+        "sha256": "2ff120ea22cd9f1645a2d9c42902104a20a0cef9bfa3201c23f1c01342638b1d"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/address_space.cpp.log": {
+        "bytes": 254,
+        "sha256": "1e30002ba21d5634cc188a4d6bd4aee50b599f2d8b335a7b9fb1734c8e5300fb"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/candidates.cpp.log": {
+        "bytes": 248,
+        "sha256": "2ffc2ae60e0d462632ea49e0bff1f91690e02075d7aa3d4c7180d93005445813"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/fast_paths.cpp.log": {
+        "bytes": 248,
+        "sha256": "b5ebb996b454cc6376ec9acc45043d7b16e4bfdc8ca13426e458e334c574b9c1"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/main.cpp.log": {
+        "bytes": 236,
+        "sha256": "6582bfdd111f0b32e8fbeb46c4e532ee857ee34f0fcb8f00260f45a8899fe14c"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/oracle.cpp.log": {
+        "bytes": 240,
+        "sha256": "a37e1eda41cda3d7d8c8755798818143f80e3136fd18c2543df2d413d9b79f20"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/production.cpp.log": {
+        "bytes": 317,
+        "sha256": "17fccc94dd40b29386fd7dd720f6551fad184ba03e18a940f4ae123aed1c018e"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/timing.cpp.log": {
+        "bytes": 240,
+        "sha256": "80cf7baedafd15b6fa9b8994c34c16fd7f07940425a1cf04ff0e62b2f8e622ba"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/traces.cpp.log": {
+        "bytes": 240,
+        "sha256": "967c2e70f525e3ccd3daab84d22e54068dbf640ce65fd73d8f05b27fbe7db2b2"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/region_cache/verify.cpp.log": {
+        "bytes": 240,
+        "sha256": "b5493a5f18176c747f899fef7dd96b493512bda54ef4744142d3ce903f2cafb7"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/runtime_calls.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/benchmarks/runtime_direct.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/integration/runtime_ir_driver.c.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/integration/runtime_smoke.c.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/support/abi_services.cpp.log": {
+        "bytes": 82,
+        "sha256": "5d0f76d3dd3994157ff76eef5876c2111c813fcc7728e1f8c1ec988455fe3ebf"
+      },
+      "_temp/quality/macos/changed/tests/support/allocation_injection.cpp.log": {
+        "bytes": 297,
+        "sha256": "c402568e284f71862ab482df4f997538507b85347ec09c38e38cf8bb326f4445"
+      },
+      "_temp/quality/macos/changed/tests/support/checked_memory.cpp.log": {
+        "bytes": 236,
+        "sha256": "8746a835589dae9f6ba153cd19a8e52e99aacbf53da028195ef4df524b394be0"
+      },
+      "_temp/quality/macos/changed/tests/support/decimal_pairs.cpp.log": {
+        "bytes": 453,
+        "sha256": "66255a262efe6f1f2ad59bd0e37a9fee1d65b057f0f0bfec0656410df14a52c4"
+      },
+      "_temp/quality/macos/changed/tests/support/invalid_artifact.c.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/support/memory_model.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/support/memory_trace.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/support/native_harness.cpp.log": {
+        "bytes": 67,
+        "sha256": "2e13167b7f684ac15347e1f9620d40e0790f6546aa175aa9be5944a1dc6fce8e"
+      },
+      "_temp/quality/macos/changed/tests/support/process.cpp.log": {
+        "bytes": 263,
+        "sha256": "6318103558de4cfe7a9311dd7c035d63cc8bfe8b583ba005454a880e86ebb6e0"
+      },
+      "_temp/quality/macos/changed/tests/support/register_state.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/support/runtime_pairs.cpp.log": {
+        "bytes": 236,
+        "sha256": "2854b0665784547d6724b6d7aafb6b3af0e8afc30f3310b9c45ca61e94a790fc"
+      },
+      "_temp/quality/macos/changed/tests/support/string_service.cpp.log": {
+        "bytes": 236,
+        "sha256": "6f03b15de565fc0b349cffbe86c24c5b0c8a791cecbdd58fa0282b677a1ef96a"
+      },
+      "_temp/quality/macos/changed/tests/unit/asm_info.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/executable.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/input.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/integer.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/lift.cpp.log": {
+        "bytes": 84,
+        "sha256": "4d30183b4189920e3214ec65db2bd0ba3f83ad5741d5ab821ac7576b8b8bcc68"
+      },
+      "_temp/quality/macos/changed/tests/unit/lift_command.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/native_abi.cpp.log": {
+        "bytes": 751,
+        "sha256": "272e014268609cebe9fb4e3feb10441288df064f71709c6b2a5ec0fce7690aa1"
+      },
+      "_temp/quality/macos/changed/tests/unit/recovery.cpp.log": {
+        "bytes": 84,
+        "sha256": "4d30183b4189920e3214ec65db2bd0ba3f83ad5741d5ab821ac7576b8b8bcc68"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_address_space.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_commitment.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_console_process.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_critical_section.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_dynamic_tls.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_host_output.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_math_error.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_memory.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_memory_qualification.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_memory_query.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_memory_replay.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_memory_traces.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_page_protection.cpp.log": {
+        "bytes": 84,
+        "sha256": "4d30183b4189920e3214ec65db2bd0ba3f83ad5741d5ab821ac7576b8b8bcc68"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_page_state.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_process.cpp.log": {
+        "bytes": 84,
+        "sha256": "4d30183b4189920e3214ec65db2bd0ba3f83ad5741d5ab821ac7576b8b8bcc68"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_process_admission.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_service_state.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_sleep_adapter.cpp.log": {
+        "bytes": 36,
+        "sha256": "692d68aed4d267f8a275558a61b8cd404b442fcbbde75353a0053e30755826d2"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_startup_contract.cpp.log": {
+        "bytes": 38,
+        "sha256": "1445828e7dfd4aedfed20c88354d321a23d9fc1813c9981577125ff1c2c4be9c"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_startup_info.cpp.log": {
+        "bytes": 84,
+        "sha256": "c735bf106ed1aba3a1acb2769ead91ace1bea18212a5bd8655b4868b11b00cd4"
+      },
+      "_temp/quality/macos/changed/tests/unit/runtime_write.cpp.log": {
+        "bytes": 38,
+        "sha256": "0f26baf542ede169d43692c2a033420a76602d137fc0991c0cdc4eebd190feae"
+      },
+      "_temp/quality/macos/changed/tests/unit/target.cpp.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "_temp/quality/macos/producer.json": {
+        "bytes": 2590,
+        "sha256": "85e19f003ae25fc74765d071c6dd9036296786fe930f948b47aa88a3fe4a83a7"
+      },
+      "_temp/quality/macos/whole/cli/src/analysis_input.cpp.log": {
+        "bytes": 4106,
+        "sha256": "9e0170deba479b5ec0d007d3f31d2a991a3f92aceb07d851885834ce2ea34364"
+      },
+      "_temp/quality/macos/whole/cli/src/analysis_report.cpp.log": {
+        "bytes": 9681,
+        "sha256": "95adeb3c8a3507f22fc8a4a6582ff5676c7bb6e50af30570a6e99f490a87fa6a"
+      },
+      "_temp/quality/macos/whole/cli/src/commands/analyze.cpp.log": {
+        "bytes": 3384,
+        "sha256": "9e7c175c9472e12b7532dc134c58dfd3bbe9fc37e4384d56256e236dc22b583e"
+      },
+      "_temp/quality/macos/whole/cli/src/commands/inspect.cpp.log": {
+        "bytes": 2259,
+        "sha256": "78f31e657aa86c550dddd5190029b33eef7fa07f9b8343395c4f052a784d847b"
+      },
+      "_temp/quality/macos/whole/cli/src/commands/lift.cpp.log": {
+        "bytes": 3790,
+        "sha256": "2766a1c97c99a2488541c77cbf82f8201b4108a07b9eb765a0e51ff16d49d6b3"
+      },
+      "_temp/quality/macos/whole/cli/src/commands/lift_execution.cpp.log": {
+        "bytes": 6111,
+        "sha256": "87419164e4057c223bcd886faedea293a079fbf7188f7a5a008ef390b3168dbe"
+      },
+      "_temp/quality/macos/whole/cli/src/diagnostic.cpp.log": {
+        "bytes": 22454,
+        "sha256": "c54c27ff235ba5686203e3e791e73a2604f2900fbdacc117df18e6e19c3779ba"
+      },
+      "_temp/quality/macos/whole/cli/src/main.cpp.log": {
+        "bytes": 4176,
+        "sha256": "a95c9d02e7bc47b29bc3663554c0c2097c51527eba703e26d36c57ef25a4d842"
+      },
+      "_temp/quality/macos/whole/cli/src/parsing.cpp.log": {
+        "bytes": 598,
+        "sha256": "4d7a6ddc691479f30a0834e6a4f7dfdbb6343b4485f6b95284bada9eba592a39"
+      },
+      "_temp/quality/macos/whole/cli/src/report.cpp.log": {
+        "bytes": 9576,
+        "sha256": "8714e07fcb0b84b6d28d45f68cea603ee372f716d2ede4e40cd8fd3c364a6f2e"
+      },
+      "_temp/quality/macos/whole/compiler/src/analysis/analysis.cpp.log": {
+        "bytes": 10389,
+        "sha256": "49389cae0df034390fea5b020c5fc8bff976c619cfdcc1ee6fd81e26b9e7afdf"
+      },
+      "_temp/quality/macos/whole/compiler/src/analysis/exception_scope.cpp.log": {
+        "bytes": 2633,
+        "sha256": "1ed20896c4a982d8ec42712aa0ce9a36513bcbb7986217cfe49a2ac72bf71962"
+      },
+      "_temp/quality/macos/whole/compiler/src/compilation_profile.cpp.log": {
+        "bytes": 14690,
+        "sha256": "9d11a7b33847d4c8993c339585366fdd045dd1b8333307fa6875578e9af1210d"
+      },
+      "_temp/quality/macos/whole/compiler/src/diagnostic.cpp.log": {
+        "bytes": 757,
+        "sha256": "64a3954d817430d2242804b55bbc80e0dbbc296c6f6ab5bc7d366c1aee6b73a3"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/address_fact.cpp.log": {
+        "bytes": 7259,
+        "sha256": "b843ab145fa0dbddd01947ca25aa0bcda293717f5c5e41582800e62dad24947d"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/bounded_table.cpp.log": {
+        "bytes": 18793,
+        "sha256": "632b348d32ed816023c29c86b169d663ce3eda0ee3d2886b7a0e9b83f8934499"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/branch_proof.cpp.log": {
+        "bytes": 4354,
+        "sha256": "59b6addfeba0a0c2754f972ef90847ed107e973c7df95dac57862e8bca0d5b71"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/call_flow.cpp.log": {
+        "bytes": 15042,
+        "sha256": "be0e23ead145c551ea5c1ebea20acfe8981cf75b8b75c088a1fcb5473f4e4061"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/call_inputs.cpp.log": {
+        "bytes": 15759,
+        "sha256": "e943df2d0974418dc2420e48688d3de88d937e9057fb65db844ed361e99f584b"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/cfg.cpp.log": {
+        "bytes": 8622,
+        "sha256": "c5ad334d7776fb59e9176095e3b176b6f41a9b52f7e24c5853f10e368f902fbb"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/executable.cpp.log": {
+        "bytes": 22459,
+        "sha256": "07a62ee76f1c93c7794aa63cdbc72f69132d951bc3d2e502f07b42d07cfb15cd"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/execution_checks.cpp.log": {
+        "bytes": 5558,
+        "sha256": "cea682e40d43ab2930b9ab08dad955d9c5ca5453e017253df99facb72a079f48"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/execution_context.cpp.log": {
+        "bytes": 8151,
+        "sha256": "931a8f3dc7ef36d550a06e9f12113ade8d70358e75a1685b6c7c286ec0d1f4e4"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/group_analysis.cpp.log": {
+        "bytes": 57062,
+        "sha256": "30fcd22cdfd372081daa3ffe8f6f289c097e71a8314faba173fdc2b6a72838a9"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/guarded_call.cpp.log": {
+        "bytes": 6080,
+        "sha256": "3ce8bd5a5782f41c5d1a72aa55197e8af0ab4a774be35db839de45427ad80dab"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/image_memory.cpp.log": {
+        "bytes": 26597,
+        "sha256": "308367eac3a87867afff86baf7496398944a86cbc3cc1f6cfa0525987602e258"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/initializer_table.cpp.log": {
+        "bytes": 16055,
+        "sha256": "d4c04e44fb68fa8c741495f02b04896fa01319a43bf4db0a04c8c56d6b915cba"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/integer.cpp.log": {
+        "bytes": 9414,
+        "sha256": "9fb9b203304b952cf6f2b7b193d299b95ad527348456f10961c9c18b00e006dd"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/jump_table.cpp.log": {
+        "bytes": 4051,
+        "sha256": "ee53469d044ead2ee6c96afc73355e719bd7ed876993b7de243c57043fc1c2e5"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/leaf_recovery.cpp.log": {
+        "bytes": 15856,
+        "sha256": "61cde5d7401b3c1a430a4a22bc118485bb0d4bb75c778bd2b19fda5bbeea7dca"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/lift.cpp.log": {
+        "bytes": 35120,
+        "sha256": "0b87b2011e41024812a9444cc2549e7ddcb499f44611d0faab3bf33cd77efed5"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/memory.cpp.log": {
+        "bytes": 7091,
+        "sha256": "9449ea0478cdb8434768c6e70496b68746ff7209427956a4f02556caf8d87792"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/operands.cpp.log": {
+        "bytes": 3854,
+        "sha256": "42fb6dff97ffa6a6740c972e4ec5724a1adbe237ee91912eb196ddeb22d091e5"
+      },
+      "_temp/quality/macos/whole/compiler/src/lift/recovery.cpp.log": {
+        "bytes": 51637,
+        "sha256": "ca2d3b0c1bfecd0c19c378ebe7b8b4e4e42926bdfafb8fe81145e7356b4cbbfb"
+      },
+      "_temp/quality/macos/whole/compiler/src/output/build_environment.cpp.log": {
+        "bytes": 3231,
+        "sha256": "7be95b5821287c4612ddec2e56431aaf55e51a3b1d8a089e809343cefbafec5c"
+      },
+      "_temp/quality/macos/whole/compiler/src/output/darwin.cpp.log": {
+        "bytes": 5075,
+        "sha256": "af683a1c6965228dbd4dd699778e9abeaadc76557afd2780741e63a147ed901c"
+      },
+      "_temp/quality/macos/whole/compiler/src/output/executable.cpp.log": {
+        "bytes": 3676,
+        "sha256": "8a58ee8f0328f421913fe3a094a26d9c09199bb2b726504e81003cd6fea73157"
+      },
+      "_temp/quality/macos/whole/compiler/src/output/publication.cpp.log": {
+        "bytes": 3736,
+        "sha256": "8f06f519cf45c62638c60f411893d67eff8db20267efcd526e81e46af865dbb9"
+      },
+      "_temp/quality/macos/whole/compiler/src/pe/dependencies.cpp.log": {
+        "bytes": 7152,
+        "sha256": "a39fe600cc0116a68ac693a27c60b4c0917660ef95c8cbef305e49ac6bcb5192"
+      },
+      "_temp/quality/macos/whole/compiler/src/pe/input.cpp.log": {
+        "bytes": 1679,
+        "sha256": "4670ca2143af166be037728cdbd9ce4afcf854855091af7d495856c4ba916ea4"
+      },
+      "_temp/quality/macos/whole/compiler/src/pe/pe.cpp.log": {
+        "bytes": 17106,
+        "sha256": "13f8bd9ec7d7a0ab1c967fbf401831b8de2c5f5959cab36c181327380c05225e"
+      },
+      "_temp/quality/macos/whole/compiler/src/target/configuration.cpp.log": {
+        "bytes": 2315,
+        "sha256": "02d928387d2e7a8b65047bdeae1d8cc830bfd9509c052b12bf97956ae8b22be3"
+      },
+      "_temp/quality/macos/whole/compiler/src/target/native_abi.cpp.log": {
+        "bytes": 2732,
+        "sha256": "640c7897d70c62e25e2d71b33f8c85b50117af1370d7688761ec5c9cf472ffbf"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/crt_parameters.cpp.log": {
+        "bytes": 8161,
+        "sha256": "2ac6c8d8d50d85fc94a95216b8a999b63b00dc498e848b61bd80bcc0080a7e98"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/fatal.cpp.log": {
+        "bytes": 6186,
+        "sha256": "b09d0790b40ceb5a2ad110d2ebebbe673cb149ac8cf321d47a0f832005070ffe"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/format.cpp.log": {
+        "bytes": 11034,
+        "sha256": "d0047054f383ea8316f50ae5cc7c3bc722bbefd06834b53c0108f84347adbaf6"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/initterm.cpp.log": {
+        "bytes": 11229,
+        "sha256": "8ca90fff89f32977e1f019af7b3a6266db78ef703c18e03e589c8a4c9c5ce847"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/math_error.cpp.log": {
+        "bytes": 3984,
+        "sha256": "daefd36f45b1dd793a52d30bdf7646c6f2acf04686e24950fb5c9dae8b048a42"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/msvcrt.cpp.log": {
+        "bytes": 18986,
+        "sha256": "8aee66794bb855a31b4e92c1cddbe72f9a780c0787466f3953603bd9dea48724"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/process_heap.cpp.log": {
+        "bytes": 5299,
+        "sha256": "d1ee314ebc78bf2dad92d0e194f88fce172a6df9cf3210548ea5af0afee85b6c"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/standard_streams.cpp.log": {
+        "bytes": 28025,
+        "sha256": "b2e86f5ecca327502133fee1de1a8a53ed0198b257563da0eb521dfa3837b90f"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/crt/termination.cpp.log": {
+        "bytes": 7167,
+        "sha256": "0ef324476768d745449132e02785db8b089aeb8a80b6cfc31693f1b22f9ac9df"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/process_state.cpp.log": {
+        "bytes": 2435,
+        "sha256": "991d6dbdfd2c65e60bea403e1997d7f3aa8d596db2ff3d1ba89ea7890956ebcc"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/console.cpp.log": {
+        "bytes": 17353,
+        "sha256": "5bde8ff9cd0a644e60d46a23771f67576e0340d4af209b56fbb2dbaefe2dad5d"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/critical_section.cpp.log": {
+        "bytes": 11378,
+        "sha256": "a90827c1a113460dfdcf436a1dfcac39978e2e0d9f338c802e285c93622726c1"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/dynamic_tls.cpp.log": {
+        "bytes": 2435,
+        "sha256": "991d6dbdfd2c65e60bea403e1997d7f3aa8d596db2ff3d1ba89ea7890956ebcc"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/process_parameters.cpp.log": {
+        "bytes": 2435,
+        "sha256": "991d6dbdfd2c65e60bea403e1997d7f3aa8d596db2ff3d1ba89ea7890956ebcc"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/services.cpp.log": {
+        "bytes": 20193,
+        "sha256": "d9ab98a34178054b8cb106f5d44d814b46e1bf73b24c47da6d41066c4c6c1506"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/standard_handles.cpp.log": {
+        "bytes": 1235,
+        "sha256": "2852f5a2d5872fdcf815168c9e3fd3f75383faab155ab3cffef3d22e5e62b2d6"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/startup_info.cpp.log": {
+        "bytes": 14368,
+        "sha256": "4871baf23362282db3eb4fcf3702568906b7543e1b1e2317550240e7b4672c10"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/virtual_protect.cpp.log": {
+        "bytes": 3715,
+        "sha256": "ca90c5991de044c0a1c41fb2fb1698be31070f4c920e52aa753148b06a1de13c"
+      },
+      "_temp/quality/macos/whole/runtime/src/compat/win32/virtual_query.cpp.log": {
+        "bytes": 1698,
+        "sha256": "f8d08955e2ed8a99a7c67ca75915bbdf61baa7a1e099bbeb9c73220aae31d87d"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/address_space.cpp.log": {
+        "bytes": 20975,
+        "sha256": "7b57bbb3fef158535b1ce713586f996bd593e4483080d63b41eee7b46047ca9a"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/guest_memory.cpp.log": {
+        "bytes": 12150,
+        "sha256": "24b079cae09052661c26ba46067d8a311c600b3a49e7b38e79af38b4e2e4211a"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/heap.cpp.log": {
+        "bytes": 624,
+        "sha256": "205eb41c05f896cbddf01c34b8cf3542ee4074e10faa434843785e7e497ae83c"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/image_query.cpp.log": {
+        "bytes": 1545,
+        "sha256": "76db3687c460f0d603b560c16b5b82fb333d7c631e4f45933ba1178ad0f2fd5b"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/page_protection.cpp.log": {
+        "bytes": 1429,
+        "sha256": "43fc931f373525102970722bfa49f0821c31f70bfd2affb73e05b6221c800246"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/process.cpp.log": {
+        "bytes": 9063,
+        "sha256": "f1213a60c76539c015cdb2e846eadddff5a1b52bfd7d4c923ca5d6fa0c884eee"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/realization_replay.cpp.log": {
+        "bytes": 2424,
+        "sha256": "490e40cd2e4c530f67a739436e41f6f47807c4a4c9715a649aeb4262d4a63593"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/registration.cpp.log": {
+        "bytes": 2154,
+        "sha256": "321340ad48b1240746070044875d371309a9dd183194b9b70ac950508d095313"
+      },
+      "_temp/quality/macos/whole/runtime/src/core/runtime.cpp.log": {
+        "bytes": 624,
+        "sha256": "9df2a4d670b1b16bda339f404127a4c5a183cd8605f62bf7ef143de1773a673c"
+      },
+      "_temp/quality/macos/whole/runtime/src/managed_process.cpp.log": {
+        "bytes": 19006,
+        "sha256": "366e93bcfe44a461adcfcb998dfe1bae3d585e8e7df5718ac587d0cc94aae019"
+      },
+      "_temp/quality/macos/whole/runtime/src/native_contract.cpp.log": {
+        "bytes": 746,
+        "sha256": "e17b29c0732bb570f416b5346564f4cda3d0eaf64189dccc95a9285601638bd5"
+      },
+      "_temp/quality/macos/whole/runtime/src/platform/darwin/io.cpp.log": {
+        "bytes": 3583,
+        "sha256": "29820e59b4e90564c16af5cf69e33edd9ad8e2865492412e007026bc40b8b840"
+      },
+      "_temp/quality/macos/whole/runtime/src/platform/darwin/output.cpp.log": {
+        "bytes": 1387,
+        "sha256": "2f883ffb4e5fb1cbb11a30f02a0105c9fb2e675911bdb83e093a9057f2d5f5c5"
+      },
+      "_temp/quality/macos/whole/runtime/src/platform/darwin/startup.cpp.log": {
+        "bytes": 7254,
+        "sha256": "a34161341442354802355d48672ef07641dbbd52c77cd34d590329d43bd34bfe"
+      },
+      "_temp/quality/macos/whole/runtime/src/platform/darwin/wait.cpp.log": {
+        "bytes": 848,
+        "sha256": "ca193796e95d17d90f5979c79bfe0405828ba776bd99248688fb4cf1b3fe2537"
+      },
+      "_temp/quality/macos/whole/runtime/src/startup.cpp.log": {
+        "bytes": 921,
+        "sha256": "f03de041d0fe6988eeb0e9e9760ccfdcc093dbc6f82911b3a4bbc783418fb4f2"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/allocation_failure.cpp.log": {
+        "bytes": 231,
+        "sha256": "21133cc1809f907dd39dd70a94540a912b3c5fb22e8986c0f4aabf996bfb1cd7"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/arena_store.cpp.log": {
+        "bytes": 4465,
+        "sha256": "1f23f6a7a0731b4e997266e97e36327445f150eb60639c69e51c93bfdbd2dbfd"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/candidates.cpp.log": {
+        "bytes": 231,
+        "sha256": "45df80922371a5499953efb3aff68a7b2350d5539f711ebb3ed5d010d6043d10"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/chunk_store.cpp.log": {
+        "bytes": 2912,
+        "sha256": "43afe23ad516eab19ee2b4ec2ca82f1f232a9fdffb5f4bdd4b917a4d0427cdc3"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/guest_space.cpp.log": {
+        "bytes": 7503,
+        "sha256": "04571018792340ee90a28f1779f995bc4f5406f34c4392103a9230555490231a"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/host_memory.cpp.log": {
+        "bytes": 231,
+        "sha256": "a5739056f46312b18b8c3486108d99949004a4a6b5edeb85105affc426d5f956"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/main.cpp.log": {
+        "bytes": 1158,
+        "sha256": "c80156c2406b9bac73747d03b7a5f79923c8aafae9effbb484a8acba206ef8bd"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/measure.cpp.log": {
+        "bytes": 1158,
+        "sha256": "8215281f846bd15a621bee9e572d6c0f8b1065d8f60e4bf63dff03ffd57b1f43"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/page_runs.cpp.log": {
+        "bytes": 1907,
+        "sha256": "99d02deac09b6bb53350a9e9d885b1ddc63964f86fe107ddb51957a6bab75cfd"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/range_store.cpp.log": {
+        "bytes": 4492,
+        "sha256": "a0aefb1b34d4e1b3d5dbc00f193828f121bdb9c90c5dd8d199f09c8884bc76de"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/reference_model.cpp.log": {
+        "bytes": 10559,
+        "sha256": "9b44c885a99136825dc8ffb8400b536da5e207c4bb55392a181c2ab63f982272"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/traces.cpp.log": {
+        "bytes": 3664,
+        "sha256": "983bedcabe5668e85b9c362af3bb3fa737f20ef5064e755afe9b399d19009fe4"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/verify.cpp.log": {
+        "bytes": 6072,
+        "sha256": "f6865d55200380131b78da0f4dc7bb9c20c7a96883f33927d54d6d29db1701d7"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/backing_storage/workloads.cpp.log": {
+        "bytes": 4483,
+        "sha256": "422010d1c863572ce6fbb0d5fd16b517b13b5af2efcb6bb518948a5731a574db"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/compilation/driver.cpp.log": {
+        "bytes": 8343,
+        "sha256": "2fe933a89770628a3f092ab337f2f473ee7508cb4af90f33363e2648f8a68119"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/address_space.cpp.log": {
+        "bytes": 3269,
+        "sha256": "f4611d50f12498b8a5481b7cbf0cb77e6ba1c5bad7ba8fc38cfd5dc72449d98d"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/candidates.cpp.log": {
+        "bytes": 2439,
+        "sha256": "faea6b12ba87757d03a97a4983ca7f8f4090fb81c651c4a8c40a50fb5447c3b9"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/fast_paths.cpp.log": {
+        "bytes": 13768,
+        "sha256": "e0a07ea8e7cb23ece664bb11cc43d9bad49592d7f0fad53c1a3a625e1c5adf50"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/main.cpp.log": {
+        "bytes": 3354,
+        "sha256": "522daabf695c1c0dca6a34a3ade1d753daa2bf0e5302d5ee4ad8c76cc0d72f4d"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/oracle.cpp.log": {
+        "bytes": 3620,
+        "sha256": "6203d071aec7c7db35d66befb4b9280c19d4821d30b1eb6c533ed3914dbf1671"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/production.cpp.log": {
+        "bytes": 465,
+        "sha256": "8a78db0bae2d56af970068d9e3fc641f0fb9899e851673e9786c90b42495131f"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/timing.cpp.log": {
+        "bytes": 19644,
+        "sha256": "9d436be8c240f805e9c39be89ad8def130be235385c7a6ff163782320f931400"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/traces.cpp.log": {
+        "bytes": 2885,
+        "sha256": "51fd3abf218f87e1fcfafe8900023806143baaf3d3c1483ebf45d122591c0409"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/region_cache/verify.cpp.log": {
+        "bytes": 4739,
+        "sha256": "32eab247d887acc6ccf747d913ea802cdc2e8276ed12cad66da614ffb68f6a27"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/runtime_calls.cpp.log": {
+        "bytes": 231,
+        "sha256": "65b579a7040395625e54a92abea33fc7a2c43dbf0dcb434a02e2692435243d35"
+      },
+      "_temp/quality/macos/whole/tests/benchmarks/runtime_direct.cpp.log": {
+        "bytes": 225,
+        "sha256": "20539706bbbad400e9d2dd2319f8c7d155764a42cb879c98c9e7cc3c5bb10bfa"
+      },
+      "_temp/quality/macos/whole/tests/integration/runtime_ir_driver.c.log": {
+        "bytes": 225,
+        "sha256": "20539706bbbad400e9d2dd2319f8c7d155764a42cb879c98c9e7cc3c5bb10bfa"
+      },
+      "_temp/quality/macos/whole/tests/integration/runtime_smoke.c.log": {
+        "bytes": 231,
+        "sha256": "21133cc1809f907dd39dd70a94540a912b3c5fb22e8986c0f4aabf996bfb1cd7"
+      },
+      "_temp/quality/macos/whole/tests/support/abi_services.cpp.log": {
+        "bytes": 13911,
+        "sha256": "30180b9ac66532543fd61a4af817b1f8309b161232d6e26e072c1b901a65abf4"
+      },
+      "_temp/quality/macos/whole/tests/support/allocation_injection.cpp.log": {
+        "bytes": 2198,
+        "sha256": "ae6a0d47fbfe7455c65222978c5935b715e192e915a1e09dc8fde317fd08ae12"
+      },
+      "_temp/quality/macos/whole/tests/support/checked_memory.cpp.log": {
+        "bytes": 231,
+        "sha256": "d8d81b594dea793c6956c595b25ca1d6ffc9e394ceafe06640a4d9e86a771152"
+      },
+      "_temp/quality/macos/whole/tests/support/decimal_pairs.cpp.log": {
+        "bytes": 439,
+        "sha256": "1e70c156ef98124ec09452eee6aa2eafdc24b0dfd1bd1597a6a7b6606701c945"
+      },
+      "_temp/quality/macos/whole/tests/support/invalid_artifact.c.log": {
+        "bytes": 231,
+        "sha256": "21133cc1809f907dd39dd70a94540a912b3c5fb22e8986c0f4aabf996bfb1cd7"
+      },
+      "_temp/quality/macos/whole/tests/support/memory_model.cpp.log": {
+        "bytes": 43148,
+        "sha256": "f75856a1e80c869d0c64cd0931a47eda7a7ed2aa3a8827735045a2d3eddbe5bc"
+      },
+      "_temp/quality/macos/whole/tests/support/memory_trace.cpp.log": {
+        "bytes": 21324,
+        "sha256": "22c208172b693ad57ed9c9c4e5cf0339797014756300cb439d63f08f35010459"
+      },
+      "_temp/quality/macos/whole/tests/support/native_harness.cpp.log": {
+        "bytes": 231,
+        "sha256": "65b579a7040395625e54a92abea33fc7a2c43dbf0dcb434a02e2692435243d35"
+      },
+      "_temp/quality/macos/whole/tests/support/process.cpp.log": {
+        "bytes": 5448,
+        "sha256": "bfa8c47c92f0c0fe5ec04b3079ae151b781a7e3964264b14ec97f8ca7f8578c8"
+      },
+      "_temp/quality/macos/whole/tests/support/register_state.cpp.log": {
+        "bytes": 231,
+        "sha256": "5e27919dfecc5cae4c0c7ab20bfab9c37e31e31067a1b1b3682a302b609d6f82"
+      },
+      "_temp/quality/macos/whole/tests/support/runtime_pairs.cpp.log": {
+        "bytes": 231,
+        "sha256": "82812587be0da969d66e9c58aad5166fc059dec77b52239f1c26ced4e266f70b"
+      },
+      "_temp/quality/macos/whole/tests/support/string_service.cpp.log": {
+        "bytes": 231,
+        "sha256": "45df80922371a5499953efb3aff68a7b2350d5539f711ebb3ed5d010d6043d10"
+      },
+      "_temp/quality/macos/whole/tests/unit/asm_info.cpp.log": {
+        "bytes": 231,
+        "sha256": "7e56b8ad7e2acc82ee372a9bbe6b4fcbb880d8b43ce397a22fd36b111a383809"
+      },
+      "_temp/quality/macos/whole/tests/unit/executable.cpp.log": {
+        "bytes": 4158,
+        "sha256": "9bc181d9a187e95d2cfdf78777ec90d1d0cdad3deec7b02d45545013a47b67b7"
+      },
+      "_temp/quality/macos/whole/tests/unit/input.cpp.log": {
+        "bytes": 1891,
+        "sha256": "b65ce0e428d50f2560bf0217cf3d3eac16fecf73f1025d505acb8314e67f9ace"
+      },
+      "_temp/quality/macos/whole/tests/unit/integer.cpp.log": {
+        "bytes": 2708,
+        "sha256": "4463344d8af728d097d711639cd2fb1e7e8c83c292da97ca3749d9ea1e34812f"
+      },
+      "_temp/quality/macos/whole/tests/unit/lift.cpp.log": {
+        "bytes": 23478,
+        "sha256": "8857be47fd8ed80a7ad50f80c05d310e7575fa9f5d1ba357309fde0564560f8e"
+      },
+      "_temp/quality/macos/whole/tests/unit/lift_command.cpp.log": {
+        "bytes": 4310,
+        "sha256": "71ba433d220a270aedeafe5c9712d6f183e6e30d1cf041e37d79d58563b96bd0"
+      },
+      "_temp/quality/macos/whole/tests/unit/native_abi.cpp.log": {
+        "bytes": 5600,
+        "sha256": "d3e587b8fffe47f5c26038b26b482ef69872f7a5e405acfb15384cf388dd7a1c"
+      },
+      "_temp/quality/macos/whole/tests/unit/recovery.cpp.log": {
+        "bytes": 24645,
+        "sha256": "70df6da15e46ff72f8dfc02934e719df7d5ae84a5c6ee5d2b4febbb7e3174cce"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime.cpp.log": {
+        "bytes": 231,
+        "sha256": "d3476646b14e4d312e7f5cce6c0c1fe029355d834612c534acba98e64b0e4c2d"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_address_space.cpp.log": {
+        "bytes": 3043,
+        "sha256": "70c8763b2d1e01b89417b87a3acb347f4337e257791e9b5a11e0dd0a3447de1d"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_commitment.cpp.log": {
+        "bytes": 5078,
+        "sha256": "09ef325fd534ac053cef3ebcdfb32beb0ec545210e412605b351325c27c07537"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_console_process.cpp.log": {
+        "bytes": 14912,
+        "sha256": "64a048929303aa7f4654f240892cbebf0a62ea7d550feef060986cabe5ddac53"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_critical_section.cpp.log": {
+        "bytes": 10975,
+        "sha256": "901c748057328608ee991a716b757cb094cdb6952048c06f8852468004124bc8"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_dynamic_tls.cpp.log": {
+        "bytes": 2435,
+        "sha256": "bef0f6971431edb20125c61fa473e3bc28cbd9f6dbd49ab6600eb7c7a1b12a00"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_host_output.cpp.log": {
+        "bytes": 1048,
+        "sha256": "8960b285c76ded57416e352d9e809210ad33740e1ec6ccc5d00293fda79d0ebc"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_math_error.cpp.log": {
+        "bytes": 10975,
+        "sha256": "470f83e99f6f5c9b815beeaf7bbb5211d22f4677708270bd887bcab7df0710a2"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_memory.cpp.log": {
+        "bytes": 11229,
+        "sha256": "c2ef81706dddb1bfff3e3b776689ea83889680923f694e59ab045527260d070f"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_memory_qualification.cpp.log": {
+        "bytes": 56316,
+        "sha256": "ea6e829ff2f323155b7b0b50169aaeccafd1f326dffbc39d262c355025944b16"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_memory_query.cpp.log": {
+        "bytes": 1024,
+        "sha256": "f7064d97589ed91ce393cc31d116403d747814ba063bcd2595a500b4af46f79f"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_memory_replay.cpp.log": {
+        "bytes": 16666,
+        "sha256": "901c8baa14f24b3db5360a60cc4d360c1f00b262b17ccc81c86482704c85af28"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_memory_traces.cpp.log": {
+        "bytes": 30561,
+        "sha256": "cd4c9ff0b9fd8609f81bf160b17a7de5a349e834e32b0abbfb1884f89e9545bd"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_page_protection.cpp.log": {
+        "bytes": 7894,
+        "sha256": "796ebf269d6e193ab9d298332ca7ba7560d530bc6580f24209759540428a84d0"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_page_state.cpp.log": {
+        "bytes": 825,
+        "sha256": "ebf25355134c528672987c8876ccaf821b2ac4b7295629bf558cfeb0d29baab0"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_process.cpp.log": {
+        "bytes": 4208,
+        "sha256": "bc437af58e9c1480a0d6a070a46ac08cde24e4f1e745e1ba1f227c6e70b37b7e"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_process_admission.cpp.log": {
+        "bytes": 15846,
+        "sha256": "1f9d57c7cd718978e10833665a164718613cdc31cad8d6318e1e26ab3f150dd8"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_service_state.cpp.log": {
+        "bytes": 9169,
+        "sha256": "a1f35e98ee94a2fbc22b65257cf621841dfc70fef149e99c06d9fa07c510f004"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_sleep_adapter.cpp.log": {
+        "bytes": 231,
+        "sha256": "eac3d11fe9e9618a08863be2a2c34edc1473e16b6d3bd3a364f914a3f2ff78cd"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_startup_contract.cpp.log": {
+        "bytes": 736,
+        "sha256": "c1e89b563de8275317602ebd7bf4b8ac0ce20100e40b5b87eda1bd2844c8741b"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_startup_info.cpp.log": {
+        "bytes": 12453,
+        "sha256": "7ad227499133f21ec097e693a7ab8b67e23cf2d64b51ab2e28b4c57a350715f4"
+      },
+      "_temp/quality/macos/whole/tests/unit/runtime_write.cpp.log": {
+        "bytes": 2665,
+        "sha256": "8f28ad41fad617086d9dfef12489634c01f8b177ed25670990f7e64df437c746"
+      },
+      "_temp/quality/macos/whole/tests/unit/target.cpp.log": {
+        "bytes": 6185,
+        "sha256": "18f473b95fd2c6d2525dfb5dac82da6ea9ecc9cc1d8999201010394b4e706bba"
+      },
+      "forge/forge/build/lint/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 285964,
+        "sha256": "3d3d689f1f09e8448fae1c7d9568294c7ff82ca0071bbd2476e7a084346d262a"
+      },
+      "forge/forge/build/release/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 336023,
+        "sha256": "be991cdd800128b67c8d071e0f384df665830294f5d372474298ba7ed6f33464"
+      },
+      "forge/forge/build/release/Testing/Temporary/LastTest.log": {
+        "bytes": 2726,
+        "sha256": "97560335a70483fd7b9e3c3b3fd4efc3b4fa2daf1706c6be59d0b9b321815bfd"
+      },
+      "forge/forge/build/xcode/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 463792,
+        "sha256": "587da89ef6d5d918e50743b86da92900bdb8986b1d4510260ddfeebb0bbd32fb"
+      },
+      "forge/forge/build/xcode/Testing/Temporary/LastTest.log": {
+        "bytes": 2724,
+        "sha256": "9f999c244f0c5dbe9a042077e0728e6d6b3915cebf6cb5b5f83aee5abe4db33e"
+      }
+    },
+    "native-diagnostics-sanitize-a1.zip": {
+      "sanitize/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 339077,
+        "sha256": "751f4f51893642eaf500505891ac6df9c44601d575f35346d295730f9bdc356d"
+      },
+      "sanitize/Testing/Temporary/LastTest.log": {
+        "bytes": 147372,
+        "sha256": "767faa8866b28fa0efbdc037c15b39d8a79c62ff1dc24b1ca6c15e3fb48bd20d"
+      },
+      "sanitize/Testing/Temporary/LastTestsFailed.log": {
+        "bytes": 16,
+        "sha256": "f9e56fe0a748b21ecda29d759a4a0a244ea0d36351d8e4cd4811b3e0c1724401"
+      },
+      "sanitize/required-tests.xml": {
+        "bytes": 101529,
+        "sha256": "33fd5d70dde95223d35b66af97b440e9ade6183ed036a6e49663db22cbe6dd10"
+      }
+    },
+    "native-timings-sanitize-a1.zip": {
+      "required-tests.xml": {
+        "bytes": 101529,
+        "sha256": "33fd5d70dde95223d35b66af97b440e9ade6183ed036a6e49663db22cbe6dd10"
+      },
+      "stages.tsv": {
+        "bytes": 135,
+        "sha256": "4610e9cd5fc5e9f17454fe9a5b87ceaa7e2b30e2cb9c7b0b65b66036fe0335a1"
+      }
+    },
+    "quality-presets-a1.zip": {
+      "analysis.json": {
+        "bytes": 40755,
+        "sha256": "183e50c275e42e40dbdf85d9d31d21d01b82c91df22251edd045e480ffd44a72"
+      },
+      "producer.json": {
+        "bytes": 2590,
+        "sha256": "85e19f003ae25fc74765d071c6dd9036296786fe930f948b47aa88a3fe4a83a7"
+      }
+    },
+    "regression-coverage.zip": {
+      "coverage.json": {
+        "bytes": 349688,
+        "sha256": "d11f270f418150afd70e369c5f033391181ac2f6d3aeec4b26ed0d42e1f096c3"
+      },
+      "qualification.json": {
+        "bytes": 408941,
+        "sha256": "173546cfbb36602709b8fd47d639e03c9a13aad324f6e72ca9d2904f72c53c87"
+      }
+    }
+  },
+  "members": {
+    "artifacts.json": {
+      "bytes": 10588,
+      "sha256": "5e256349f8f707df3ae810b48340daa7023202d7474fa0da107637046c92088c"
+    },
+    "artifacts/diagnostics-presets-a1.zip": {
+      "bytes": 431378,
+      "sha256": "ddd63ce84162e3b56aa6f371b384ae98fd265734c64be2a95cacd137ce80737b"
+    },
+    "artifacts/native-diagnostics-sanitize-a1.zip": {
+      "bytes": 54751,
+      "sha256": "a35835db28db06910a26b617735b520aeda8df6ebc91c5527f5d81b9e278cc2e"
+    },
+    "artifacts/native-timings-sanitize-a1.zip": {
+      "bytes": 17029,
+      "sha256": "c784d7251e5c52854985f88e022eb09760758660d25c96e47d25b98f77de2c33"
+    },
+    "artifacts/quality-presets-a1.zip": {
+      "bytes": 5796,
+      "sha256": "9eb0c0152f5c655807de2904d0f605f357f2beb81d8af870d4f0dba33cb9d106"
+    },
+    "artifacts/regression-coverage.zip": {
+      "bytes": 63813,
+      "sha256": "1b17b5a791766fba60106c3a59dc41a6cad9879fcfbb88f0fe0fd5f5359a997f"
+    },
+    "decoded-log-lengths.json": {
+      "bytes": 419,
+      "sha256": "ef75f88c91e9e6b17437fc55b36191cb94b4da68795558453ae62ad1b1ef8f7d"
+    },
+    "jobs.json": {
+      "bytes": 31443,
+      "sha256": "7868244c2fb8c96f610680ec004c3e6ed08c6b1c2e499664c8d16526311bf208"
+    },
+    "logs/macos-presets.log": {
+      "bytes": 3165856,
+      "sha256": "b132b96390f2f60b513498551cbbc412158747ceec276574d344dac7c622f54a"
+    },
+    "logs/macos-sanitize.log": {
+      "bytes": 142847,
+      "sha256": "bfa28764e2d59ef2448a6731d6c16398f537e99f060d0fbe153127c1865f6e53"
+    },
+    "logs/regression-gate.log": {
+      "bytes": 63898,
+      "sha256": "1533f7ac345521fd3d30c38487f10827217146571c1444ffce7c815664e21137"
+    },
+    "macos-dev-log-fetch-error.json": {
+      "bytes": 948,
+      "sha256": "f65231927abedb1ed4124d13142bf0c190af19eb8acf14a84bcc66ed5654dbd5"
+    },
+    "merge-commit.json": {
+      "bytes": 2606,
+      "sha256": "e63ab9502099f7f1aab02f8a44d7dd6064c078369bed94f4c72a68071e72c1dd"
+    },
+    "retain.py": {
+      "bytes": 11376,
+      "sha256": "0985fde214e125a5f57ff60c53340cd65c90c81a04bc2d65e020554e1cceefeb"
+    },
+    "run.json": {
+      "bytes": 12384,
+      "sha256": "359a73d30bf28fa458dfc3cdfd77269356bcf10f9456c5eb3672576550371d5b"
+    },
+    "source-identities.json": {
+      "bytes": 2116,
+      "sha256": "efd1586fabe105773def94b73f20e192ea0e3ec820dd242fe57f4141a3b08aa5"
+    },
+    "source/.github/actions/native-test/action.yml": {
+      "bytes": 3496,
+      "sha256": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9"
+    },
+    "source/.github/actions/presets-quality/action.yml": {
+      "bytes": 3561,
+      "sha256": "bedf2d235895f032bcf98a8a3126557c1e960899eb48494b191406dad80b563e"
+    },
+    "source/.github/workflows/ci.yml": {
+      "bytes": 46569,
+      "sha256": "b6233da0debaf1e4da7dfff930245a9e8215aff39837bca3cc42f8d82bb53bda"
+    },
+    "source/CMakePresets.json": {
+      "bytes": 2026,
+      "sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30"
+    },
+    "source/cmake/ci_host.py": {
+      "bytes": 5675,
+      "sha256": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce"
+    },
+    "source/cmake/llvm.cmake": {
+      "bytes": 6067,
+      "sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483"
+    },
+    "source/cmake/quality.cmake": {
+      "bytes": 2340,
+      "sha256": "9d23f6d3ee075472c1f92feba31a7277bb5f94707338b36620dd1ee124336ead"
+    },
+    "source/cmake/workflow.py": {
+      "bytes": 18481,
+      "sha256": "8615cae38ac84ea51750cfcee60a364dac2ee6ae27004766f9f3d6b475a2e83a"
+    },
+    "source/compiler/CMakeLists.txt": {
+      "bytes": 2740,
+      "sha256": "88477538c1dd0e5a16160ac3e5edc99c271d9bef3594f6f88fa844fe7dd9efef"
+    },
+    "source/compiler/targets/darwin-arm64.json": {
+      "bytes": 256,
+      "sha256": "0cd771e3fbd5e0fa607aeefed462f7631041c9ae037f085ce6c96857c3a196d9"
+    },
+    "source/tests/integration/test_build.py": {
+      "bytes": 48639,
+      "sha256": "cb60c30977e4e634442dea26ceaa43973992dbc0c8797aec38e12f71203e6d28"
+    }
+  },
+  "purpose": "Integrity inventory for one historical Actions retention; not a qualification ledger.",
+  "schema": "forge.host-retained-files.v1"
+}

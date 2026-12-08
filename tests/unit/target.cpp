@@ -225,12 +225,13 @@ int main(int argc, char **argv) try {
         return 0;
     }
 
-    if (argc == 4 && std::string_view(argv[1]) == "--archive") {
+    if (argc >= 4 && std::string_view(argv[1]) == "--archive") {
         const std::string_view role(argv[2]);
         check(role == "runtime" || role == "startup", "invalid archive role");
         const auto kind = role == "runtime" ? forge::darwin::ArchiveRole::Runtime
                                             : forge::darwin::ArchiveRole::Startup;
-        llvm::outs() << forge::darwin::validateArchive(argv[3], kind) << '\n';
+        const std::vector<std::string> linkFlags(argv + 4, argv + argc);
+        llvm::outs() << forge::darwin::validateArchive(argv[3], kind, linkFlags) << '\n';
         return 0;
     }
 

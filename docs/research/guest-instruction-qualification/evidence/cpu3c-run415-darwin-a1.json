@@ -1,0 +1,1473 @@
+{
+  "schema": "forge.cpu3a-pilot.v2",
+  "mode": "darwin",
+  "status": "completed",
+  "commands": [
+    {
+      "label": "host-cxx-version",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "--version"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": "",
+      "elapsed_seconds": 0.15823429199997463
+    },
+    {
+      "label": "host-sdk-version",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "26.5\n",
+      "stderr": "",
+      "elapsed_seconds": 2.55716320800002
+    },
+    {
+      "label": "compile-target-harness",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-c",
+        "/Users/runner/work/forge/forge/tests/support/native_harness.cpp",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 2.1546500830000923
+    },
+    {
+      "label": "lift/cpuq_add8",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1000",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05213349999996808
+    },
+    {
+      "label": "forge-baseline/cpuq_add8/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.053438999999912085
+    },
+    {
+      "label": "forge-baseline/cpuq_add8/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.15250516600008268
+    },
+    {
+      "label": "forge-baseline/cpuq_add8/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.36721283299993956
+    },
+    {
+      "label": "forge-baseline/cpuq_add8/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+      "stderr": "",
+      "elapsed_seconds": 0.008238125000048058
+    },
+    {
+      "label": "forge-o2/cpuq_add8/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.059571207999965736
+    },
+    {
+      "label": "forge-o2/cpuq_add8/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04453033400000095
+    },
+    {
+      "label": "forge-o2/cpuq_add8/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.2350127079999993
+    },
+    {
+      "label": "forge-o2/cpuq_add8/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_add8forge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0491092080000044
+    },
+    {
+      "label": "lift/cpuq_alias8",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1015",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.12320616700003484
+    },
+    {
+      "label": "forge-baseline/cpuq_alias8/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.11032904199998939
+    },
+    {
+      "label": "forge-baseline/cpuq_alias8/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05934391699997832
+    },
+    {
+      "label": "forge-baseline/cpuq_alias8/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.12223500000004606
+    },
+    {
+      "label": "forge-baseline/cpuq_alias8/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.010193500000013955
+    },
+    {
+      "label": "forge-o2/cpuq_alias8/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.028632000000015978
+    },
+    {
+      "label": "forge-o2/cpuq_alias8/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03658370800008015
+    },
+    {
+      "label": "forge-o2/cpuq_alias8/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.09843291599997883
+    },
+    {
+      "label": "forge-o2/cpuq_alias8/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias8forge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.00688004199992065
+    },
+    {
+      "label": "lift/cpuq_alias16",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x101b",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0326655840000285
+    },
+    {
+      "label": "forge-baseline/cpuq_alias16/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.021560374999921805
+    },
+    {
+      "label": "forge-baseline/cpuq_alias16/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.026812958000050457
+    },
+    {
+      "label": "forge-baseline/cpuq_alias16/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.09541745899991838
+    },
+    {
+      "label": "forge-baseline/cpuq_alias16/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.007231582999907005
+    },
+    {
+      "label": "forge-o2/cpuq_alias16/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.027646375000017542
+    },
+    {
+      "label": "forge-o2/cpuq_alias16/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03701204100002542
+    },
+    {
+      "label": "forge-o2/cpuq_alias16/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.10605229199995847
+    },
+    {
+      "label": "forge-o2/cpuq_alias16/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias16forge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.007862999999929343
+    },
+    {
+      "label": "lift/cpuq_alias32",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1022",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04676712500008762
+    },
+    {
+      "label": "forge-baseline/cpuq_alias32/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.025820749999979853
+    },
+    {
+      "label": "forge-baseline/cpuq_alias32/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05469025000002148
+    },
+    {
+      "label": "forge-baseline/cpuq_alias32/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.18036625000002005
+    },
+    {
+      "label": "forge-baseline/cpuq_alias32/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.01346974999989925
+    },
+    {
+      "label": "forge-o2/cpuq_alias32/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0894695420000744
+    },
+    {
+      "label": "forge-o2/cpuq_alias32/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.07370345800006817
+    },
+    {
+      "label": "forge-o2/cpuq_alias32/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.12303529100006472
+    },
+    {
+      "label": "forge-o2/cpuq_alias32/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_alias32forge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.07101233399998819
+    },
+    {
+      "label": "lift/cpuq_shift32",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1028",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03519245799998316
+    },
+    {
+      "label": "forge-baseline/cpuq_shift32/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.026062000000024454
+    },
+    {
+      "label": "forge-baseline/cpuq_shift32/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.027225292000025547
+    },
+    {
+      "label": "forge-baseline/cpuq_shift32/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.07992404200001602
+    },
+    {
+      "label": "forge-baseline/cpuq_shift32/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 1f\n0 20\n0 21\n0 3f\n0 40\n0 41\n0 ff\n1 0\n1 1\n1 2\n1 1f\n1 20\n1 21\n1 3f\n1 40\n1 41\n1 ff\n7f 0\n7f 1\n7f 2\n7f 1f\n7f 20\n7f 21\n7f 3f\n7f 40\n7f 41\n7f ff\n80 0\n80 1\n80 2\n80 1f\n80 20\n80 21\n80 3f\n80 40\n80 41\n80 ff\nff 0\nff 1\nff 2\nff 1f\nff 20\nff 21\nff 3f\nff 40\nff 41\nff ff\n80000000 0\n80000000 1\n80000000 2\n80000000 1f\n80000000 20\n80000000 21\n80000000 3f\n80000000 40\n80000000 41\n80000000 ff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 2\n8000000000000000 1f\n8000000000000000 20\n8000000000000000 21\n8000000000000000 3f\n8000000000000000 40\n8000000000000000 41\n8000000000000000 ff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 2\nffffffffffffffff 1f\nffffffffffffffff 20\nffffffffffffffff 21\nffffffffffffffff 3f\nffffffffffffffff 40\nffffffffffffffff 41\nffffffffffffffff ff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0076727910000045085
+    },
+    {
+      "label": "forge-o2/cpuq_shift32/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03331512500005829
+    },
+    {
+      "label": "forge-o2/cpuq_shift32/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.025539083000012397
+    },
+    {
+      "label": "forge-o2/cpuq_shift32/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0779571659999192
+    },
+    {
+      "label": "forge-o2/cpuq_shift32/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_shift32forge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 1f\n0 20\n0 21\n0 3f\n0 40\n0 41\n0 ff\n1 0\n1 1\n1 2\n1 1f\n1 20\n1 21\n1 3f\n1 40\n1 41\n1 ff\n7f 0\n7f 1\n7f 2\n7f 1f\n7f 20\n7f 21\n7f 3f\n7f 40\n7f 41\n7f ff\n80 0\n80 1\n80 2\n80 1f\n80 20\n80 21\n80 3f\n80 40\n80 41\n80 ff\nff 0\nff 1\nff 2\nff 1f\nff 20\nff 21\nff 3f\nff 40\nff 41\nff ff\n80000000 0\n80000000 1\n80000000 2\n80000000 1f\n80000000 20\n80000000 21\n80000000 3f\n80000000 40\n80000000 41\n80000000 ff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 2\n8000000000000000 1f\n8000000000000000 20\n8000000000000000 21\n8000000000000000 3f\n8000000000000000 40\n8000000000000000 41\n8000000000000000 ff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 2\nffffffffffffffff 1f\nffffffffffffffff 20\nffffffffffffffff 21\nffffffffffffffff 3f\nffffffffffffffff 40\nffffffffffffffff 41\nffffffffffffffff ff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006981124999924759
+    },
+    {
+      "label": "lift/cpuq_sequence",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1061",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.037734125000042695
+    },
+    {
+      "label": "forge-baseline/cpuq_sequence/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.020510709000063798
+    },
+    {
+      "label": "forge-baseline/cpuq_sequence/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03038149999997586
+    },
+    {
+      "label": "forge-baseline/cpuq_sequence/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.09119141600001512
+    },
+    {
+      "label": "forge-baseline/cpuq_sequence/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.013344542000027104
+    },
+    {
+      "label": "forge-o2/cpuq_sequence/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.021994667000058143
+    },
+    {
+      "label": "forge-o2/cpuq_sequence/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequence.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.02628770900003019
+    },
+    {
+      "label": "forge-o2/cpuq_sequence/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.07783649999998943
+    },
+    {
+      "label": "forge-o2/cpuq_sequence/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_sequenceforge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.005901208999944174
+    },
+    {
+      "label": "lift/cpuq_memory",
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "--rva",
+        "0x1071",
+        "--signature",
+        "i64(i64,i64)",
+        "--output",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.044710499999951026
+    },
+    {
+      "label": "forge-baseline/cpuq_memory/verify",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.forge-baseline.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.02383341699999164
+    },
+    {
+      "label": "forge-baseline/cpuq_memory/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.forge-baseline.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-baseline.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.03106999999999971
+    },
+    {
+      "label": "forge-baseline/cpuq_memory/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-baseline.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-baseline"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.08146349999992708
+    },
+    {
+      "label": "forge-baseline/cpuq_memory/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-baseline"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006272333999959301
+    },
+    {
+      "label": "forge-o2/cpuq_memory/optimize",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.forge-o2.ll"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.02473312500001157
+    },
+    {
+      "label": "forge-o2/cpuq_memory/codegen",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memory.forge-o2.ll",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-o2.o"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.026619208999932198
+    },
+    {
+      "label": "forge-o2/cpuq_memory/link",
+      "argv": [
+        "xcrun",
+        "clang++",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/harness.o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-o2.o",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-o2"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.11608158399997137
+    },
+    {
+      "label": "forge-o2/cpuq_memory/execute",
+      "argv": [
+        "/Users/runner/work/_temp/cpu3c-target/ordinary/cpuq_memoryforge-o2"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006687999999940075
+    }
+  ],
+  "runs": {
+    "forge-baseline": {
+      "cpuq_add8": {
+        "status": "completed",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "exit_code": 0,
+        "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.008238125000048058
+      },
+      "cpuq_alias8": {
+        "status": "completed",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "exit_code": 0,
+        "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.010193500000013955
+      },
+      "cpuq_alias16": {
+        "status": "completed",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.007231582999907005
+      },
+      "cpuq_alias32": {
+        "status": "completed",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.01346974999989925
+      },
+      "cpuq_shift32": {
+        "status": "completed",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "exit_code": 0,
+        "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+        "stderr": "",
+        "observations": 80,
+        "elapsed_seconds": 0.0076727910000045085
+      },
+      "cpuq_sequence": {
+        "status": "completed",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "exit_code": 0,
+        "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.013344542000027104
+      },
+      "cpuq_memory": {
+        "status": "completed",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "exit_code": 0,
+        "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.006272333999959301
+      }
+    },
+    "forge-o2": {
+      "cpuq_add8": {
+        "status": "completed",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "exit_code": 0,
+        "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.0491092080000044
+      },
+      "cpuq_alias8": {
+        "status": "completed",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "exit_code": 0,
+        "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.00688004199992065
+      },
+      "cpuq_alias16": {
+        "status": "completed",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.007862999999929343
+      },
+      "cpuq_alias32": {
+        "status": "completed",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.07101233399998819
+      },
+      "cpuq_shift32": {
+        "status": "completed",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "exit_code": 0,
+        "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+        "stderr": "",
+        "observations": 80,
+        "elapsed_seconds": 0.006981124999924759
+      },
+      "cpuq_sequence": {
+        "status": "completed",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "exit_code": 0,
+        "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.005901208999944174
+      },
+      "cpuq_memory": {
+        "status": "completed",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "exit_code": 0,
+        "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.006687999999940075
+      }
+    },
+    "unicorn": {
+      "cpuq_add8": {
+        "status": "completed",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "exit_code": 0,
+        "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.03829700000005687,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias8": {
+        "status": "completed",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "exit_code": 0,
+        "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.04664333400000942,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias16": {
+        "status": "completed",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.049313374999996995,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias32": {
+        "status": "completed",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.03790591699998913,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_shift32": {
+        "status": "completed",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "exit_code": 0,
+        "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+        "stderr": "",
+        "observations": 80,
+        "elapsed_seconds": 0.04279554200002167,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_sequence": {
+        "status": "completed",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "exit_code": 0,
+        "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.028712375000054635,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_memory": {
+        "status": "completed",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "exit_code": 0,
+        "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.018475875000035558,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      }
+    }
+  },
+  "started_utc": "2026-12-08T16:58:54.842917+00:00",
+  "execution_limit_seconds": 45,
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE",
+    "python": "3.12.10"
+  },
+  "testing_control": null,
+  "source_root": "/Users/runner/work/forge/forge",
+  "output_directory": "/Users/runner/work/_temp/cpu3c-target/ordinary",
+  "input_directory": "/Users/runner/work/_temp/cpu3c-inputs",
+  "llvm_bin": "/Users/runner/work/_temp/forge-llvm/bin",
+  "python_executable": "/Users/runner/work/_temp/forge-python/bin/python3",
+  "source_revision": "969e0cd0d7c79149a04904da04ae337d6fc43312",
+  "source_files": {
+    "docs/research/guest-instruction-qualification/pilot.py": "af3d4ef980563fcaf1f40e271438c77a238874a83aed6d3141aa84d056c8573f",
+    "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+    "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tools/host_evidence.py": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0",
+    "docs/research/guest-instruction-qualification/execution_evidence.py": "555c87b109d9050e06fcaf752e117e78d13122781d3f11ca60b1daee764c6016",
+    "docs/research/guest-instruction-qualification/applicability.py": "2f291a4fb3322942e4983d577734b23f6552893272015a544f6c7796fc77cc35"
+  },
+  "producer_sha256": "472835775d226a4beb4c0f64c557ec3ac88ddb28bf83ce29d5e4afa4b96dabbd",
+  "committed_source": true,
+  "dirty_source_files": [],
+  "production_source_objects": {
+    "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+    "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4",
+    "cmake": "35c3da25583ceccb31c82cafca290edf87ea9b3f",
+    "tests": "6a42fd6b493de595d1a9826c389ad8faaf4f88c9",
+    "cli": "8c80ea8dcd4405dc04ee2e1e25a6a84adb22e281",
+    "CMakeLists.txt": "ac991fab7f5c7bdb54cd3f6bf103ed5c0583c2fb",
+    "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+    "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+    "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8"
+  },
+  "input_sha256": "ab1937537587cb200ffdb857a6d2e997c938c7bf47e65261d4d058ffe952d1ce",
+  "reference_identity": {
+    "backend": "unicorn-and-independent-formulas",
+    "version": "2.1.4",
+    "unicorn_core_version": [
+      2,
+      1,
+      33621247
+    ],
+    "unicorn_cpu_model_policy": "Unicorn 2.1.4 x86-64 default; no explicit CPU model override"
+  },
+  "target_setup": {
+    "status": "completed",
+    "stage": "tested-native-producer",
+    "forge_path": "/Users/runner/work/forge/forge/build/dev/forge",
+    "producer_path": "/Users/runner/work/forge/forge/build/dev/producer.json",
+    "expected_revision": "969e0cd0d7c79149a04904da04ae337d6fc43312",
+    "expected_role": "dev"
+  },
+  "forge_producer": {
+    "host": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261130.0538.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.2",
+      "os_build": "25G332",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "role": "dev",
+    "run_id": "48109164427-1-969e0cd0d7c79149a04904da04ae337d6fc43312",
+    "revision": "969e0cd0d7c79149a04904da04ae337d6fc43312",
+    "llvm": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+    "llvm_version": "23.1.5",
+    "build_tools": {
+      "python": "3.12.10",
+      "conan": "2.34.0",
+      "unicorn": "2.1.4",
+      "ninja": "1.11.1.4"
+    },
+    "archives": {
+      "libforge_runtime.a": "c70b4abf76f3fd4090e723eaee3ed1430efb40f4666c681eb2f706d45581db26",
+      "libforge_startup.a": "ae552027adc3b1c87385577fe9111a5e3033aab0b8e22b8b87352c16c69b82ef"
+    },
+    "products": {
+      "forge": {
+        "arch": "arm64",
+        "minos": "26.0",
+        "sdk": "26.5",
+        "sha256": "e738b83b6ccccfbec8bd96c5cd268c7bed6d36039e1fb400e6e63a2b93bb02b2"
+      },
+      "recovery_contract": {
+        "arch": "arm64",
+        "minos": "26.0",
+        "sdk": "26.5",
+        "sha256": "3233b4240f949118b43de4b411f75c53ed6dd43c170b4611ed1e8e5ae94cacd7"
+      },
+      "lift_contract": {
+        "arch": "arm64",
+        "minos": "26.0",
+        "sdk": "26.5",
+        "sha256": "0210d8cccc195a6ce7663d389eb649f094868763e0823a7781e1db2d5f3fa1f3"
+      }
+    }
+  },
+  "forge_producer_sha256": "fda77eeb632450615282addb3996c0f43a54d60648be33487db1399e016d3304",
+  "forge_sha256": "e738b83b6ccccfbec8bd96c5cd268c7bed6d36039e1fb400e6e63a2b93bb02b2",
+  "forge_path": "/Users/runner/work/forge/forge/build/dev/forge",
+  "tool_sha256": {
+    "opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+    "llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411"
+  },
+  "configuration": {
+    "forge-baseline": "opt -passes=verify; llc -O=2; harness -O2",
+    "forge-o2": "opt -passes=verify,default<O2>,verify; llc -O=2; harness -O2"
+  },
+  "elapsed_seconds": 13.029440582999996,
+  "artifact_sha256": {
+    "cpuq_alias16.forge-baseline.ll": "e76a81ea0b7f0cf607beff109b6be61e6cc53caf04d3d29e4853b4c2694804de",
+    "cpuq_add8forge-o2.o": "60bb22bd07095cc9622cef9ec07b1d98c1f04b6849b724901cebdee2c93d87e5",
+    "cpuq_alias32forge-o2.o": "0d2a57be9072e6a396d97bca73c18dc97a847c3ac3a344de4060657b62fc8eba",
+    "cpuq_memoryforge-o2.o": "b4ca3db0c241ba4dca42ce1641fb9da6410f0889ca11f2c90752f86ff70b2702",
+    "cpuq_memory.ll": "8e6c9e69b240f575ba3790a829c94469c68e71b90612a2be31d452081c56eb4a",
+    "cpuq_add8.forge-o2.ll": "ec28c7cce76e9809aa422ad4bfd16252eaf07706f8c93fc7148e778b36216774",
+    "cpuq_add8forge-baseline": "10bee6dfbd55492d2bd8ba5473295849364ab44e99ab1035c5226820a7f7d2bb",
+    "cpuq_add8.ll": "734fdde811aefb521fe26a7bc9ffe7b9c5d5e7eecf7e75d5606b2667bdb73691",
+    "cpuq_sequence.forge-o2.ll": "c475d4f2beb629a346c1ac63113780c57f8d933b8245a8255e773ad5b88de51b",
+    "cpuq_shift32.forge-baseline.ll": "80bc68c062a63cc0c43be7ff5ad9834bb9a8c19726e5c8257adcb53b272febec",
+    "cpuq_add8forge-baseline.o": "321b86615ac2588a0e0816c92920433772e565530a4505ba312d096b5e0760d3",
+    "cpuq_alias32.forge-o2.ll": "258f876560e99dc0c3520b40fdd824b2bea6cf80d932937c2a9f743166920281",
+    "cpuq_alias8.forge-o2.ll": "44414d6a56ee5440b24160ce008093bcc6fbba13707a6b4a0e126ccd0f2845ac",
+    "cpuq_memoryforge-baseline": "10d4cb93a6c65c84a57af66b6c0e8b97e9a993321e852b33ed3ce9f7c10cdcf7",
+    "cpuq_sequenceforge-baseline": "c1741641c6e3676247b1086f7ed1c80e204c680a1304155148a4194443f1ff8d",
+    "cpuq_add8.forge-baseline.ll": "f3d3670c70853e2495d778e61dc2144fdf30b018f1a5cce8a64f4945d72fff96",
+    "cpuq_sequenceforge-o2.o": "c391486ccd908f56dff288b661c7c3a4459369f52ceb32f8ecafc2a42c023dd8",
+    "cpuq_shift32forge-baseline.o": "4d761dcc78c167b6c9019f0aba561017369dafad904e68fb335e65459e4acbbb",
+    "cpuq_add8forge-o2": "102cca69da4505a3a76460862c873c40404ba87db1bdad3238e1859ef6b00b3b",
+    "cpuq_memoryforge-baseline.o": "66a621f2ff7776572c823b0dc94bee6703ed9355debcf7f95fecc44abe05b1bb",
+    "cpuq_alias16.forge-o2.ll": "4a0035ce0115158b42f77becfd69178582f99b800df1ca30026cefd66ab3ded2",
+    "cpuq_alias16.ll": "cc624e0e780474b9d51a160d51dbe560b67be03635e1fb5acc076a2fbab48ebb",
+    "cpuq_alias32forge-baseline.o": "2d0e061c99c595865e3af81e07b85a999a83e28a7dfa389f111fd670048d51c8",
+    "cpuq_alias16forge-baseline.o": "f72e5a30c8b576a14db54ab74f59416c922e25ab5b0bd41c5efe48c37e672560",
+    "cpuq_alias32.ll": "58b96ad35f42ebd3d22a79350bca0c9296c4f3b1cc800ef329b885f2822bb067",
+    "cpuq_shift32forge-o2": "50e28ced69410697c126fe515925a3e457c62722e23beb97c7110049a74a415f",
+    "cpuq_alias8forge-o2.o": "bc5559e0eb62c374f4007614e0e9f1ea441e8bfb37d32f2dfe8b7a1d70773add",
+    "cpuq_sequenceforge-o2": "751f8c3ea3d60beffda0a29cfa77936ddbaef72b841411d8e684c1b0950d49ed",
+    "cpuq_alias8forge-o2": "cdf8d88bca3fb8481e38980bbc390f76ce2ddceefeb2a824260e82dadcda942d",
+    "cpuq_alias8.ll": "a4371abbd18076b3f129db22de0f702ae137b1b4faecf80112c30b6174823c23",
+    "cpuq_alias32forge-baseline": "aa5638867a8facd32fa1c6aed60310b942f7659c19a47ce50f819dbfd9b8b965",
+    "cpuq_alias32forge-o2": "8dc66df6679a4681603c3ec8103c8187f340b6378a4d4e6caf8d6d1ce17e61e0",
+    "cpuq_shift32forge-o2.o": "1c34d8437fb0f06470a1fcf43e60bd49bf05b196466695dd11f8867e7ad4d81b",
+    "harness.o": "cc0b9e17022ba298a1b9ee1ecd8c741db1e8943287284b2388de02c3b4472cf6",
+    "cpuq_sequence.forge-baseline.ll": "38ad4a6b7e692fb5390ca94302c0e71c79cbce68c822b474fc3c43d7b63ab9f3",
+    "cpuq_alias8.forge-baseline.ll": "db9d4b8bfa944700c6e974d6a4a435d847a255b81a7497a6a6cc579dae415e52",
+    "cpuq_memoryforge-o2": "8e000ae33914d29ded7a9a654e1cf7b3cc3498aa2593e59bb5f23113a4b22b9e",
+    "cpuq_sequenceforge-baseline.o": "d0787bf12b2a531e8c3cff88551ccfc6f58244272b613984ba45feca928f3340",
+    "cpuq_memory.forge-baseline.ll": "ce94ce70dae01fae9d5db2b09234091fa52084ca645be86a2f2f30a3d52a7b61",
+    "cpuq_shift32.forge-o2.ll": "1719627f7adbc993f73fda9ecccfeecd1a43a4e8d1c811b7f377a480ea88780a",
+    "cpuq_memory.forge-o2.ll": "9bb1fb49910069b9cf88a5dd0a2bb8055cb099782b6d3b73e5eaaf9303296352",
+    "cpuq_alias32.forge-baseline.ll": "f5019cb334151904fa203cd090b251d9a5397a46908197020cb217367743e579",
+    "cpuq_shift32forge-baseline": "abc5f9fbdfadadcf2c24a95bfc964990caf8ddffc7236a8f12876937475c0143",
+    "cpuq_alias8forge-baseline": "7c9dfffdd132fcb595c1f48d6258615abf2eae9c88ef420c13db07274fb2bd11",
+    "cpuq_sequence.ll": "7ddd975242b94fb94b89556cc8a316c06f86aa2a0e242f9d217e507f930169a9",
+    "cpuq_alias8forge-baseline.o": "c01f157f5f345fa46f08961ac2cb6c006425f891945c9db35b6786f3a471c95f",
+    "cpuq_alias16forge-o2": "6a9e4ba426d5224f581a4279c1197babbbd62c7837b42328ede4b5805762c830",
+    "cpuq_alias16forge-baseline": "b91b57c8d8a75bcdc6b6917f8c31a8c4ada0e6271ec0ded939cc02ad8ef3b92f",
+    "cpuq_shift32.ll": "274ca9551189f527772c41c247daa1bcf5c40f57822673f8bf0b04e70477b9a0",
+    "cpuq_alias16forge-o2.o": "5dc8d21b3df693624da5c4415308a3574a71404b172a4c88fa37fe50036d2124"
+  },
+  "artifact_bytes_before_receipt": 663153
+}

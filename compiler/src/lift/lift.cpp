@@ -1155,6 +1155,15 @@ namespace forge {
 
             GuestBodies bodies;
             const bool process = request.output == LiftOutput::ProcessArtifact;
+            auto role = NativeArtifactRole::StandaloneFunction;
+
+            if (process) {
+                role = NativeArtifactRole::Process;
+            } else if (request.checkedMemory) {
+                role = NativeArtifactRole::CheckedFunction;
+            }
+
+            setNativeArtifactRole(*module, role);
             auto *returns = process ? Type::getInt1Ty(context) : Type::getVoidTy(context);
             SmallVector<Type *, 2> parameters{PointerType::getUnqual(context)};
             if (analysis.hasGuestCallbacks) {
@@ -1293,7 +1302,15 @@ namespace forge {
                 CompilationPhase emissionPhase(profile, CompilationStage::IRConstruction);
                 auto module = emitGroup(group, prepared, request, context, target);
                 target.validateModule(*module);
-                validateNativeABI(*module);
+                auto role = NativeArtifactRole::StandaloneFunction;
+
+                if (process) {
+                    role = NativeArtifactRole::Process;
+                } else if (request.checkedMemory) {
+                    role = NativeArtifactRole::CheckedFunction;
+                }
+
+                validateNativeABI(*module, role);
                 emissionPhase.finish();
 
                 if (profile) {

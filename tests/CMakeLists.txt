@@ -380,6 +380,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
     target_compile_definitions(native_abi_contract PRIVATE FORGE_TEST_NATIVE_ABI=1
       FORGE_NATIVE_CONTRACT_SYMBOL=forge_test_native_contract)
     target_include_directories(native_abi_contract PRIVATE "${FORGE_NATIVE_GENERATED_INCLUDE}")
+    target_compile_options(native_abi_contract PRIVATE "-mcpu=${FORGE_NATIVE_TARGET_CPU}")
   endif()
   add_executable(recovery_contract unit/recovery.cpp)
   target_include_directories(recovery_contract PRIVATE ../runtime/include)
@@ -403,7 +404,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   if(BUILD_TESTING)
     add_test(NAME integer_semantics COMMAND integer_semantics)
     add_test(NAME asm_info_lifetime COMMAND asm_info_lifetime)
-    add_test(NAME native_abi_contract COMMAND native_abi_contract)
+    add_test(NAME native_abi_contract COMMAND native_abi_contract "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
   else()
     set_target_properties(integer_semantics asm_info_lifetime input_lifetime executable_contract native_abi_contract target_contract recovery_contract lift_contract lift_command register_state_harness PROPERTIES EXCLUDE_FROM_ALL ON)
   endif()
@@ -421,7 +422,7 @@ set_tests_properties(runtime_target_profile PROPERTIES TIMEOUT 30)
 add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
 add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
-  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py")
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py" -v)
 set_tests_properties(compilation_scalability_harness compilation_scalability_summary PROPERTIES TIMEOUT 30)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
@@ -455,6 +456,18 @@ add_test(NAME instruction_qualification_validation COMMAND "${Python3_EXECUTABLE
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification.py")
 add_test(NAME instruction_qualification_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification_evidence.py")
+add_test(NAME unicorn_reference_reset COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_unicorn_reference.py")
+set_tests_properties(unicorn_reference_reset PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 60)
+add_test(NAME architectural_observations COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_architectural_observations.py")
+set_tests_properties(architectural_observations PROPERTIES TIMEOUT 60)
+add_test(NAME sequence_observations COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_sequence_observations.py")
+set_tests_properties(sequence_observations PROPERTIES TIMEOUT 60)
+add_test(NAME independent_cpu_reference COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/guest-instruction-qualification/test_independent_reference.py")
+set_tests_properties(independent_cpu_reference PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 60)
 # Historical evidence binding uses throwaway Git repositories. Retained-evidence mutations
 # also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
 add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
@@ -539,7 +552,7 @@ add_test(NAME lift_contract COMMAND lift_contract "${fixtures}/add.exe" "${fixtu
   "${fixtures}/image.exe" "${fixtures}/stack.exe")
 add_test(NAME lift_command COMMAND lift_command "${fixtures}/add.exe")
 add_test(NAME target_contract COMMAND target_contract "${fixtures}/add.exe")
-set_tests_properties(input_lifetime recovery_contract lift_contract lift_command target_contract PROPERTIES FIXTURES_REQUIRED pe_images)
+set_tests_properties(input_lifetime recovery_contract lift_contract lift_command native_abi_contract target_contract PROPERTIES FIXTURES_REQUIRED pe_images)
 forge_llvm_tool(llvm-ar)
 add_test(NAME native_archive_contract COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_native_target.py" "$<TARGET_FILE:target_contract>"

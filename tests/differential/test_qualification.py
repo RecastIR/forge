@@ -393,10 +393,41 @@ class RepositoryContractTests(unittest.TestCase):
         cases, metadata = evidence.load_catalog()
         result = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
         self.assertEqual(metadata["pilot"]["status"], "not-run")
-        self.assertEqual(len(result["forms"]), 10)
+        self.assertEqual(len(result["forms"]), 21)
         self.assertFalse(any(form["status"] == "qualified" for form in result["forms"]))
         self.assertEqual(set(name for name in cases if name.startswith("cpu3a/")),
                          {"cpu3a/" + name for name in evidence.PILOT_OBSERVATIONS})
+
+    def test_cpu3c_keeps_original_required_backends_and_unresolved_full_state(self):
+        document = q.read_json(q.ASSOCIATIONS)
+        original = {"forge-baseline", "forge-o2", "unicorn", "native-windows-x64"}
+        for form in document["forms"]:
+            if form["kind"] != "instruction" or form["admission"]["status"] == "unsupported":
+                continue
+            for obligation in form["obligations"]:
+                if obligation["classification"] == "non-applicable" or obligation["id"].endswith((".source-register", ".initialized-r8", ".preserved-arithmetic-flags")):
+                    continue
+                self.assertTrue(original <= set(obligation["required_configurations"]), obligation["id"])
+            self.assertTrue(any(row["classification"] in {"unresolved", "deferred"} for row in form["obligations"]))
+        shr = next(form for form in document["forms"] if form["id"] == "x86-64.shr.r32-cl.leaf")
+        for name in ("shr32.af", "shr32.of"):
+            self.assertEqual(next(row for row in shr["obligations"] if row["id"] == name)["classification"], "unresolved")
+
+    def test_sequence_claims_keep_every_required_target_and_reference_configuration(self):
+        document = q.read_json(q.ASSOCIATIONS)
+        sequences = [form for form in document["forms"]
+                     if form["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        required = {f"differential-{build}-{variant}" for build in ("debug", "release")
+                    for variant in ("baseline", "o2", "wine")}
+        for form in sequences:
+            with self.subTest(form=form["id"]):
+                self.assertEqual(form["kind"], "sequence")
+                effects = [row for row in form["obligations"] if row["classification"] == "required"]
+                self.assertEqual(len(effects), 4)
+                self.assertTrue(all(set(row["required_configurations"]) == required for row in effects))
+                self.assertTrue(all(row["required"] and set(row["configurations"]) == required
+                                    for row in form["associations"]))
 
     def test_review_base_reads_committed_baseline_and_rejects_missing_history(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -557,6 +588,21 @@ class ObservationContractTests(unittest.TestCase):
         self.assertEqual(self.form(report)["status"], "stale")
         self.assertIn("source:" + self.ASSEMBLY, self.changed(report))
 
+    def test_sequence_projection_change_is_stale_even_with_fresh_matching_results(self):
+        source = "tests/differential/fixtures/arithmetic/sequence_observations.S"
+        self.mutate(source, ".macro sequence_six_flags\n    seto %al",
+                    ".macro sequence_six_flags\n    movb $0, %al")
+        report = self.evaluate()
+        sequences = [row for row in report["forms"]
+                     if row["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        for form in sequences:
+            self.assertEqual(form["status"], "stale")
+            outcomes = form["associations"][0]["outcomes"].values()
+            self.assertTrue(all(row["execution_status"] == "passed" for row in outcomes))
+        self.assertIn("source:" + source, self.changed(report))
+        self.assertEqual(self.form(report)["status"], "qualified")
+
     def test_case_manifest_and_input_changes_are_named(self):
         self.edit_json("tests/differential/manifests/arithmetic_flag_add.json",
                        lambda row: row["args"].__setitem__(0, "2"))
@@ -700,6 +746,38 @@ class ObservationContractTests(unittest.TestCase):
         cases["differential/arithmetic/flag_add"]["configurations"]["differential-debug-o2"] = outcome("failed")
         report = q.evaluate(self.document, cases, configurations, self.reviewed)
         self.assertEqual(self.form(report)["status"], "failed")
+
+    def test_new_architectural_observer_change_invalidates_every_dependent_claim(self):
+        self.mutate("tests/differential/fixtures/arithmetic/architectural_observations.S",
+                    "    movabsq $\\witness, %r8", "    movq $0, %r8")
+        report = self.evaluate()
+        fresh = [row for row in report["forms"] if row["id"].startswith("x86-64.observation.differential-observe-")]
+        self.assertEqual(len(fresh), 5)
+        self.assertTrue(all(row["status"] == "stale" for row in fresh))
+        self.assertEqual(self.form(report)["status"], "qualified")
+        self.assertEqual(self.form(report, self.SHIFT)["status"], "qualified")
+
+    def test_new_claims_require_reference_baseline_and_o2_separately(self):
+        cases, configurations = self.fresh_cases()
+        selected = [name for name in cases if name.startswith("differential/arithmetic/observe_")]
+        self.assertEqual(len(selected), 5)
+        for name in selected:
+            claim = "x86-64.observation.differential-" + name.rsplit("/", 1)[-1].replace("_", "-")
+            for config in list(cases[name]["configurations"]):
+                with self.subTest(case=name, configuration=config):
+                    saved = cases[name]["configurations"].pop(config)
+                    report = q.evaluate(self.document, cases, configurations, self.reviewed)
+                    self.assertNotEqual(self.form(report, claim)["status"], "qualified")
+                    self.assertFalse(q.require_qualified(report, [claim]))
+                    cases[name]["configurations"][config] = saved
+
+    def test_new_claim_target_failure_is_not_repaired_by_a_passing_reference(self):
+        cases, configurations = self.fresh_cases()
+        cases["differential/arithmetic/observe_mov_ah"]["configurations"]["differential-debug-baseline"] = outcome("failed")
+        report = q.evaluate(self.document, cases, configurations, self.reviewed)
+        form = self.form(report, "x86-64.observation.differential-observe-mov-ah")
+        self.assertEqual(form["status"], "failed")
+        self.assertEqual(form["associations"][0]["outcomes"]["differential-debug-wine"]["status"], "passed")
 
     def test_broad_owner_failure_does_not_fabricate_variant_failure(self):
         cases, configurations = self.fresh_cases()

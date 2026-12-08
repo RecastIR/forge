@@ -55,6 +55,18 @@ def inspect_pe(path, fixture_id):
 # each configuration. Operand spelling matters for byte aliases and widths.
 INTEGER_WITNESSES = {
     "flag_add": ("add cl,dl", "seto al", "lahf"),
+    "observe_add_byte": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov rcx,rax", "add cl,dl", "mov r9,rcx",
+                         "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_ah": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov ah,dl", "mov r9,rax",
+                       "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_ax": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov ax,dx", "mov r9,rax",
+                       "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_eax": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov eax,edx", "mov r9,rax",
+                        "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_shr_dword": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "shr eax,cl", "mov rdx,rcx",
+                          "setb r9b", "setp r10b", "sete cl", "sets ch", "movzx r9d,r9b",
+                          "movzx r10d,r10b", "movzx ecx,cx", "shl r10d,0x8", "shl ecx,0x10",
+                          "or r10d,ecx", "or r10d,r9d", "mov r9,rax"),
     "flag_sub": ("sub cx,dx", "lahf"),
     "flag_adc": ("cmp rcx,rdx", "adc cl,dl", "lahf"),
     "flag_sbb": ("cmp r9,r9", "sete r9b", "cmp rcx,rdx", "sbb r8,r8", "sbb cl,dl", "lahf"),
@@ -85,6 +97,39 @@ INTEGER_WITNESSES = {
     "integer_mix": ("shl ", "xor ", "imul "),
     "global_rmw": ("add BYTE PTR [rip", "seto ", "inc WORD PTR [rip", "dec BYTE PTR [rip", "setb ",
                    "sub DWORD PTR [rip", "setb ", "mov r8,QWORD PTR [rip"),
+}
+
+
+# CPU.3d's dependencies and their projections are checked as contiguous linked
+# instructions. A mnemonic occurring elsewhere cannot witness the sequence.
+SEQUENCE_WITNESSES = {
+    "sequence_alias": ("cmp r9,r10", "mov ah,dl", "add ax,0x1", "mov r8,rax", "mov r9,r8",
+                       "mov eax,edx", "mov r8,rax", "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "sequence_carry_borrow": ("mov r9,rax", "mov r10,rdx", "add rax,rcx", "adc rdx,r8",
+                              "sub r9,rcx", "sbb r10,r8"),
+    "sequence_flag_preserve": ("cmp r9,r10", "mov rcx,rax", "cmp rcx,rdx", "mov rax,rcx",
+                               "lea r8,[rax+0x8]", "cmovb r8,rdx", "setb al", "jb ",
+                               "movabs r9,0x1020304050607080", "jmp ", "movabs r9,0xfedcba9876543210"),
+    "sequence_shift": ("cmp r9,r10", "shr eax,cl", "mov r9,rax", "cmove rax,r8", "setb r10b",
+                       "setp ch", "sete dl", "sets dh", "movzx r10d,r10b", "movzx ecx,ch",
+                       "movzx edx,dx", "mov r8,0x0", "adc r8,r9", "shl ecx,0x8", "shl edx,0x10",
+                       "or r10d,ecx", "or r10d,edx"),
+    "sequence_join": ("cmp r9,r10", "mov rcx,rax", "cmp rcx,rdx", "jb ", "mov rax,rdx",
+                      "cmp rax,rax", "jmp ", "mov ah,dl", "mov r9,rax", "mov r8,0x0",
+                      "adc r8,rax", "mov rcx,r8", "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "sequence_stack": ("cmp r9,r10", "mov QWORD PTR [rsp+0x28],rax", "mov QWORD PTR [rsp+0x30],rdx",
+                       "mov WORD PTR [rsp+0x2a],dx", "mov BYTE PTR [rsp+0x2f],0x5a", "cmp rax,rdx",
+                       "mov rcx,QWORD PTR [rsp+0x28]", "call ", "mov r9,rax", "mov rdx,QWORD PTR [rsp+0x30]",
+                       "mov r8,0x0", "adc r8,r9", "mov rcx,r8", "seto al", "lahf", "movzx eax,ax",
+                       "mov r10,rax", "lea rsp,[rsp+0x38]"),
+}
+SEQUENCE_PROJECTIONS = {
+    "sequence_alias": ("r9", "rdx", "r8", "r10"),
+    "sequence_carry_borrow": ("rax", "rdx", "r9", "r10"),
+    "sequence_flag_preserve": ("rax", "rdx", "r8", "r9"),
+    "sequence_shift": ("r9", "rax", "r8", "r10"),
+    "sequence_join": ("r9", "rcx", "rdx", "r10"),
+    "sequence_stack": ("r9", "rdx", "rcx", "r10"),
 }
 
 
@@ -683,6 +728,7 @@ def check_padding(path):
 # Numeric CALL targets must identify the linked helper entry even if the
 # disassembler's printed symbol happens to look right.
 CALL_GRAPHS = {
+    "sequence_stack": {"sequence_stack": ["sequence_stack_reload"], "sequence_stack_reload": []},
     "call_continuations": {"call_continuations": ["read_continuation"] * 9 + ["return_continuation"],
                            "read_continuation": [], "return_continuation": []},
     "call_recursive": {"call_recursive": ["descend"], "descend": ["descend", "combine"], "combine": []},
@@ -763,6 +809,8 @@ def check_call_group(name, listing, pe_report, config):
         if symbol == "add_carry" and live != ["push rbx", "mov rbx,rdx", "mov rax,rcx", "adc rax,rbx",
                                               "pop rbx", "ret"]:
             raise ValueError("helper must consume carry and save and restore its incoming RBX")
+        if symbol == "sequence_stack_reload" and live != ["mov rax,rcx", "ret"]:
+            raise ValueError("sequence stack helper must preserve flags and return the reloaded value")
         if symbol == "inspect_return":
             parent = bodies["call_flags"]
             site, = (a for a, text in parent.items() if text.startswith("call ")
@@ -780,7 +828,74 @@ def check_call_group(name, listing, pe_report, config):
             raise ValueError("descend must write both outgoing stack arguments")
 
 
+def check_sequence_leaf(name, instructions):
+    addresses, texts = list(instructions), list(instructions.values())
+    entry = (["sub rsp,0x38"] if name == "sequence_stack" else []) + ["mov r11,rdx", "mov rdx,0x0"]
+    if texts[:len(entry)] != entry or texts.count("cmp r11,0x0") != 1:
+        raise ValueError("sequence selector initialization or observation boundary changed")
+    selection = texts.index("cmp r11,0x0")
+    if any(re.search(r"\br11(?:b|w|d)?\b", text) for text in texts[len(entry):selection]):
+        raise ValueError("sequence state depends on its projection selector")
+
+    core = SEQUENCE_WITNESSES[name]
+    starts = [index for index, text in enumerate(texts[:selection]) if text == core[0]]
+    if len(starts) != 1 or starts[0] + len(core) != selection:
+        raise ValueError("sequence dependency boundary or capture was changed")
+    boundary = starts[0]
+    for actual, expected in zip(texts[boundary:selection], core):
+        if actual != expected and not (expected.endswith(" ") and actual.startswith(expected)):
+            raise ValueError(f"sequence dependency instruction changed: expected {expected!r}, got {actual!r}")
+
+    # Branches must select their own predecessor value and converge at the
+    # declared consumer, independently of objdump's non-authoritative comments.
+    edges = {"sequence_flag_preserve": ((7, 10), (9, len(core))),
+             "sequence_join": ((3, 7), (6, 8))}.get(name, ())
+    for source, target in edges:
+        if direct_target(texts[boundary + source].split(" ", 1)[1]) != addresses[boundary + target]:
+            raise ValueError("sequence branch selects the wrong predecessor or consumer")
+
+    first, second, third, fourth = SEQUENCE_PROJECTIONS[name]
+    tail = ["cmp r11,0x0", "je ", "cmp r11,0x1", "je ", "cmp r11,0x2", "je ",
+            f"mov rax,{fourth}", "jmp ", f"mov rax,{first}", "jmp ", f"mov rax,{second}",
+            "jmp ", f"mov rax,{third}", "ret"]
+    if len(texts) < selection + len(tail):
+        raise ValueError("sequence has an incomplete full-width projection")
+    for actual, expected in zip(texts[selection:selection + len(tail)], tail):
+        if actual != expected and not (expected.endswith(" ") and actual.startswith(expected)):
+            raise ValueError("sequence full-width projection was changed")
+    for source, target in ((1, 8), (3, 10), (5, 12), (7, 13), (9, 13), (11, 13)):
+        if direct_target(texts[selection + source].split(" ", 1)[1]) != addresses[selection + target]:
+            raise ValueError("sequence selects the wrong full-width projection")
+
+    following = dict(zip(addresses, addresses[1:]))
+    graph = reachable_instructions(addresses[0], lambda a: (instructions[a], following.get(a)),
+                                   instructions.__contains__, lambda _: name == "sequence_stack",
+                                   FALLTHROUGH | {"adc", "sbb", "lahf", "cmovb", "cmove", "setp", "sete", "sets"})
+    if not set(addresses[boundary:selection + len(tail)]) <= set(graph):
+        raise ValueError("sequence dependency or projection is unreachable")
+    pending, visited = [addresses[0]], set()
+    protected = set(addresses[boundary + 1:selection + len(tail)])
+    while pending:
+        address = pending.pop()
+        if address == addresses[boundary] or address in visited:
+            continue
+        visited.add(address)
+        if address in protected or instructions[address] == "ret":
+            raise ValueError("sequence path bypasses the declared dependency boundary")
+        pending.extend(graph[address])
+
+
 def check_leaf(path, config="debug", pe_report=""):
+    if path.stem in SEQUENCE_WITNESSES:
+        listing = subprocess.check_output(["x86_64-w64-mingw32-objdump", "-d", "--no-show-raw-insn",
+                                           "-Mintel", path], text=True)
+        try:
+            check_sequence_leaf(path.stem, leaf_instructions(listing, path.stem))
+            if path.stem == "sequence_stack":
+                check_call_group(path.stem, listing, pe_report, config)
+        except ValueError as error:
+            raise ValueError(f"{path}: {path.stem} instruction contract: {error}") from error
+        return
     if path.stem in CALL_GRAPHS:
         listing = subprocess.check_output(["x86_64-w64-mingw32-objdump", "-d", "--no-show-raw-insn",
                                            "-Mintel", path], text=True)
@@ -829,6 +944,14 @@ def check_leaf(path, config="debug", pe_report=""):
             for witness in witnesses:
                 if not any(inst.startswith(witness) for inst in body):
                     raise ValueError(f"missing {witness!r}")
+            if path.stem.startswith("observe_"):
+                boundary = texts.index("cmp r9,r10")
+                if (texts[:2] != ["mov r11,rdx", "mov rdx,0x0"] or texts.count("cmp r9,r10") != 1
+                        or texts[boundary:boundary + len(witnesses) - 2] != list(witnesses[2:])):
+                    raise ValueError("architectural observation boundary or capture was changed")
+                for projection in ("mov rax,r10", "mov rax,r9", "mov rax,rdx", "mov rax,r8"):
+                    if texts.count(projection) != 1:
+                        raise ValueError(f"missing unique full-width projection {projection!r}")
     except ValueError as error:
         raise ValueError(f"{path}: {path.stem} instruction contract: {error}\n{output}") from error
 

@@ -38,15 +38,48 @@ accepted reference changes from this newer review base. Fresh results identify
 which fixture/observer revision produced them; earlier fixture products are not
 relabeled as the integrated corpus.
 
+**Initial HOST.1a reconciliation:** the reviewed HOST.1 head is
+`8a13178853461d0887545ce5f9f8ee7a12ec4118`. Before its corrections,
+`dd56a444a02b0ff3e1467f1ffe6ea405144e05ec` integrates accepted main
+`d506ded76d20c8575bbf78373a9eb147659e0770`, whose NET.1/NET.1a changes are
+research documentation only. Production, test, build and workflow sources are
+unchanged by that reconciliation. The
+[HOST.1a validation record](research/host-portability/host1a-validation.md)
+retains the reviewed head's historical native run under its actual Actions
+merge checkout, separately from later corrected-source qualification.
+
+**CPU.3c/IO.2a integration:** `b6218836aeb758f8895ed64107f7d45cdf055a9e`
+merges accepted main `9860bc2bac5a7536ffa863abd8b00b4685ccf24b`, including
+CPU.3c (`a6a96f2063fd445f45faa526559e900a6de1f4a9`) and IO.2a. The accepted
+CPU independent-reference and bounded architectural-observation consumers are
+therefore available from this phase. IO.2a supplies a merged
+reconciliation proposal whose decisions remain subject to its stated
+architectural acceptance gates. Producer
+`7f8f64760930321b36f72615842b8c3540fe9121` retains this phase's contracts.
+
+**Current main integration:** accepted main
+`49405676941d95289b7e6fd7d3993eed2519ae0f` adds CPU.3d and ARCH.2
+(`9a2c31afd1298f9d297440ea1055c57e0d7dd8a6`). CPU.3d's bounded sequence
+qualification machinery is merged; its native and hosted evidence requirements
+remain open. [ARCH.2](guest-architecture.md) remains a composition proposal
+awaiting explicit architectural acceptance. Its source audit describes its own
+`9860bc2bac5a7536ffa863abd8b00b4685ccf24b` baseline, including the then-pending
+HOST.1 work. It does not change the corrected host contracts here. Current
+applicability follows the [shared observation transitions](#existing-evidence-contracts).
+The final producer receipt/report must identify the exact tested source commit
+and configuration; an incoming-main identity is not that producer identity.
+Earlier review bases and observations retain their historical contracts in the
+[HOST.1a validation record](research/host-portability/host1a-validation.md).
+
 | Owner | Applicable baseline and consequence for HOST.1 |
 | --- | --- |
-| ARCH | [ARCH.1](research/guest-architecture-extensibility.md) keeps executable facts, guest ISA/mode/data model and native generation distinct. PE32 and x86 guests remain unavailable. |
-| CPU | [Instruction qualification](instruction-qualification.md), including CPU-D9 and CPU-QI, is adopted. Existing selectors and forms remain the instruction admission authority. HOST.1 changes no form, admission, projection or expected outcome; the [ordinary observation identity transitions](#existing-evidence-contracts) retain old contracts and require fresh execution. CPU.3c's independent-reference and architectural-observer changes are absent from this baseline and are downstream prerequisites where required. |
+| ARCH | [ARCH.1](research/guest-architecture-extensibility.md) retains its historical recommendations. Merged [ARCH.2](guest-architecture.md) proposes guest machine/mode, platform, per-boundary ABI and format composition separately from HOST's native target. ARCH2-D01–D18 still require explicit acceptance. Future integration reconciles with the final HOST boundary; PE32 and x86 guests remain unavailable. |
+| CPU | [Instruction qualification](instruction-qualification.md), including CPU-D9 and CPU-QI, is adopted. Existing selectors and forms remain the instruction admission authority. Current integration includes CPU.3c independent-reference/architectural observers and [CPU.3d's six bounded sequence claims](research/cpu3d-implementation.md). HOST preserves their semantics, scopes and required configurations. Sequence success cannot certify participating instruction forms; the [observation transitions](#existing-evidence-contracts) preserve producer-specific history and require fresh current execution. |
 | MEM | [Guest memory architecture](guest-memory-architecture.md), through MEM.2a.4 / #67, owns logical allocations, backing identity, views, page state, transactions and commitment accounting. Current ordinary C++ storage stays in use. Sparse native backing remains MEM.2b work. |
 | EXEC / CONC | Current [managed execution](runtime-architecture.md) and tagged outcomes are implemented; [EXEC.1](research/guest-execution-state-research.md) and [CONC.1](research/concurrent-guest-execution-research.md) describe broader proposed transitions. Preserve one managed chain. Native threads, SEH and host TLS do not admit guest concurrency, resumable snapshots or exception dispatch. |
 | RTP | [Provider architecture](runtime-provider-architecture.md) owns provider identity, state domains and future composition. The existing service catalogue and native C adapters remain authoritative. A host OS change cannot select another guest CRT or enable direct API passthrough. |
-| IO / FS | [IO.1a](research/guest-resource-architecture.md), [IO.1b](research/guest-io-execution-architecture.md) and [FS.1](research/guest-filesystem-architecture.md) are merged research. General resource tables, filesystem operations and asynchronous operation ownership are not implemented by those merges. Current standard-output contracts are the concrete HOST consumer. |
-| NET | NET.1 is not present in this baseline. Native socket-backed output supplies no guest socket identity, Winsock API or networking admission. Consume accepted NET requirements only at a future concrete consumer. |
+| IO / FS | [IO.1a](research/guest-resource-architecture.md), [IO.1b](research/guest-io-execution-architecture.md) and [FS.1](research/guest-filesystem-architecture.md) remain historical research. Merged [IO.2a](guest-io-architecture.md) reconciles resource, operation, filesystem and networking proposals, with its architectural acceptance and implementation gates still explicit. It implements no general resource tables, filesystem operations or asynchronous engine. Existing standard-output contracts remain the concrete HOST consumer. |
+| NET | [NET.1/NET.1a](research/guest-networking-architecture.md) is accepted research in the HOST.1a reconciled base; it was absent at the original HOST.1 baseline. Native socket-backed output supplies no guest socket identity, Winsock API or networking admission. Consume the accepted contracts only at a concrete guest networking consumer. |
 | BUILD | [BUILD.1 contracts](research/compilation-unit-contracts.md) are now available as merged research, superseding HOST.0's “open PR” description. Semantic snapshots, partitioned compilation, persistent artifacts and caching remain unimplemented. HOST supplies native identity inputs to that owner; no HOST cache or parallel ledger is introduced. |
 | COMP | [COMP.2/COMP.2a](research/pcrecomp-comparative-investigation.md) supports explicit guest-width marshalling and normal same-ISA recompilation. Its corrected observer experiments are not Forge CPU evidence. Application-specific patches, annotations and native delegation remain separate owners. |
 | CI | Existing [runner allocation and evidence rules](testing.md#hosted-macos-runners) remain in force. [CI.4/CI.4a and the process-exit fix](research/reference-process-reliability.md) are accepted in the integrated review base. Their lifecycle collectors, capture-failure publication and reviewed reference-entry wrappers are available. A raw PE-entry return outside those wrapper recipes is still not full process completion; the qualification plan records the remaining per-fixture gates. |
@@ -67,7 +100,7 @@ is narrower than adopting every mechanism considered in HOST.0.
 | HOST-D06 | [MEM authority](guest-memory-architecture.md) | Host allocation supplies bytes beneath logical allocation/backing/view/page state. Native pointers, page sizes and resource identities do not become guest state. Ordinary storage is sufficient for the first Windows host. | Existing allocation/alias/transaction/recommit tests; sparse native realization requires MEM.2b's own contract and evidence. |
 | HOST-D07 | EXEC/CPU admission; native backend unwind policy | Native exceptions/unwind describe generated host frames. They do not imply a coherent guest snapshot or guest SEH. Preserve current tagged faults and existing unsupported cases. | Fault/return/terminal tests now; any native-to-guest exception mapping needs an explicit future EXEC consumer. |
 | HOST-D08 | BUILD identity, RTP compatibility, CPU configuration owners | Bind every consumed native layout/ABI/codegen/runtime/startup fact at the applicable boundary. Matching names or pointer widths are insufficient. No parallel HOST qualification or artifact store. | Wrong-layout/module/archive negatives; BUILD.1 extraction and future BUILD.3 persistence consume the [identity requirements](#artifact-and-provider-identity). |
-| HOST-D09 | CPU evidence owners; HOST.3 configuration plan | R, W and D remain separate outcomes. A missing or failed arm cannot become success; R must run independently of either translation. | Failure/substitution controls and complete declared denominator; accepted CPU.3c/CI.4 consumers and HOST.3. |
+| HOST-D09 | CPU evidence owners; HOST.3 configuration plan | R, W and D remain separate outcomes. A missing or failed arm cannot become success; R must run independently of either translation. | Failure/substitution controls and complete declared denominator; accepted CPU.3c/CPU.3d/CI.4 consumers and HOST.3. |
 | HOST-D10 | ARCH/CPU guest data model, RTP and future PATCH provenance | Guest pointer arithmetic/serialized layouts stay at the admitted guest width. Native target choice does not widen the guest or silently change its provider/patch contract. | Current guest width/relocation/service tests; future x86 or PATCH profiles require their own admission/evidence. |
 | HOST-D11 | Core tagged completion and native startup/embedding policy | Guest exit is a full guest outcome until retirement settles. Only native startup renders a host process status. Ordinary guest services do not terminate the host. | Full-result versus Darwin low-byte tests and cleanup witnesses; Windows DWORD process reporting is HOST.2a/2c. |
 | HOST-D12 | Existing producer/evidence contracts | Cross-generated objects and alternative-toolchain results establish only the recorded mechanism. Unrun native execution, wrong pins and missing required stages remain explicit. | Retain exact tool, producer, input and target identities; all HOST handoffs and [evidence revisions](research/evidence-revisions.md). |
@@ -106,6 +139,14 @@ target-compiled ABI probe and native archive compatibility identity through
 [CMake's profile configuration](../cmake/native_target.cmake). Consumers do not
 maintain independent copies of its triple, CPU/features and codegen settings.
 
+[ARCH.2](guest-architecture.md#2-composition-and-one-source-of-configuration-truth)
+recommends that a future ARCH.3 consumer reconcile `GuestInterpretation` as a
+narrow immutable view of the guest facts selected by RTP's proposed resolved
+compilation plan. That proposal retains HOST's native-target result and avoids
+a second independently mutable guest selector. It remains subject to ARCH.2's
+acceptance and concrete-consumer gates; it introduces no profile registry,
+legacy-artifact reinterpretation or current resolver change.
+
 The current profile is Windows / PE32+ / AMD64 long mode with the existing
 bounded Windows x64 guest ABI, producing macOS / ARM64 / Darwin native ABI /
 Mach-O. Existing CPU, entry and runtime admission remains in force. Unsupported
@@ -136,6 +177,13 @@ No public CLI target selector is required for this extraction. Native target
 validation is an internal compiler boundary. Future selectors must feed that
 same resolver and must not silently reinterpret already emitted Darwin IR.
 
+Tool discovery follows the [consumer matrix](building.md#required-tools-by-consumer).
+The compiler core requires Clang from the explicitly selected LLVM package for
+its independent target-C observation. Optional differential, fixture, native
+product and quality consumers retain their own discovery boundaries. A missing
+selected-package tool cannot be replaced implicitly by an unrelated executable
+on `PATH`; the runtime-only build remains independent of the compiler package.
+
 ## Target-sensitive LLVM and native ABI
 
 The order is admission → native target resolution → module triple/layout →
@@ -160,28 +208,172 @@ be insufficient when the compiler and product targets differ. A mismatch is a
 compilation/admission failure before native output publication.
 
 [`validateNativeABI`](../compiler/src/target/native_abi.h) consumes the independent
-[target-C observation](../compiler/probes/native_abi.c). The private
-[native contract record](../runtime/src/native_contract.cpp) travels with each
-runtime/startup archive and is compiled by that archive's **C++ compiler** with
-its actual target settings from the authoritative headers and
-[consumed-field inventory](../runtime/src/native_abi_fields.def). The
-[shared private definition](../runtime/src/native_contract.h) supports both C and
-C++ observations without copying numeric native layouts into compiler source.
-It records native sizes/alignments/offsets, scalar representation, public
-ABI/artifact versions and the configuration/header identity. Runtime and startup
-roles remain distinct; the Darwin product boundary verifies the expected role,
-actual native format/machine and exact compatibility record before linking.
-This private link-time record does not change the public guest/native C ABI.
-Comparing the target-C observer with the separately C++-compiled archive record
-also catches a runtime build whose native packing/alignment settings differ
-from the ABI used by generated code.
+[target-C observation](../compiler/probes/native_abi.c). The
+[consumed-field inventory](../runtime/src/native_abi_fields.def) lists C types and
+field names, and the probe references authoritative C declarations and invokes
+their function-pointer types. It contains no independently maintained numeric
+layout or callback signature. The target C compiler supplies calling convention,
+return/argument representation, variadic status and physical ABI attributes.
 
-This layout check establishes agreement with the selected native definitions;
-it does not prove that an arbitrary archive found at a pathname implements
-them. Runtime and startup artifact compatibility is a separate admission
-boundary. Neither check replaces executing a target-native caller/callee ABI
-witness. Windows layout, stack alignment, native nonvolatile registers,
-aggregate lowering and unwind qualification remain HOST.2a obligations.
+### Runtime-facing binding inventory
+
+The inventory follows the current image emitter, execution adapter, scalar
+boundary helpers and service catalogue. It is not inferred only from names
+found in one emitted module. Every callable row below uses the **resolved target's
+native C calling convention**, independently of the Windows guest calling
+convention. Where present, sign/zero/no extension, register placement,
+`sret`/`byval`/`byref`, `inalloca`/`preallocated`, nested or Swift context and stack
+alignment attributes must match the observation, including type/integer payloads.
+Inferred optimizer facts such as `noundef` and memory effects are not ABI identity.
+
+| Interface and authoritative declaration | Generated representation and actual binding | Required role and validation |
+| --- | --- | --- |
+| Process accessor, `forge_lifted_artifact` in [process.h](../runtime/include/forge/process.h) | External native C `ptr ()` definition emitted by `ImagePlan::emitProcess`; native startup calls it and consumes the returned descriptor. | Required for a process artifact. Validate signature, definition/linkage and the actual returned immutable local object; an unrelated opaque pointer or missing accessor fails. |
+| Process entry, `forge_rt_artifact::entry` in [process.h](../runtime/include/forge/process.h) | Native callable pointer in the actual returned descriptor's base prefix; the C witness calls this field with `forge_rt_execution *`. | Required local definition with the observed native callback ABI. Follow the actual field, not a function named `forge_process_entry`; null, declaration-only, incompatible or unresolved bindings fail. |
+| Checked image accessor, `forge_lifted_image` in [runtime.h](../runtime/include/forge/runtime.h) | External native C `ptr ()` definition emitted by `ImagePlan::emit`; its result supplies the image argument of `forge_rt_enter` in the generated execution adapter. | Required for a checked standalone function. Validate the accessor and the actual image-descriptor relationship. Ordinary standalone functions do not acquire this requirement. Backing initialization inside the accessor remains permitted. |
+| Invocation helpers, `forge_rt_enter`/`forge_rt_leave` in [runtime.h](../runtime/include/forge/runtime.h) | External declarations and actual calls in [execution_context.cpp](../compiler/src/lift/execution_context.cpp); checked entry supplies the observed `forge_rt_image`, optional stack and invocation-token storage. | Validate declared and call-site native ABI. The checked image operand must refer to that artifact's accessor or its descriptor after inlining. Stack optionality and invocation ownership remain runtime contracts. |
+| Scalar/TEB helpers, `forge_rt_report_scalar_boundary`, `forge_rt_resolve_process_scalar`, `forge_rt_primary_teb` in [process.h](../runtime/include/forge/process.h) | External calls from [execution_checks.cpp](../compiler/src/lift/execution_checks.cpp) and [lift.cpp](../compiler/src/lift/lift.cpp), borrowing the active execution view. | Validate declarations, actual calls and pointer representation against their C declarations. Guest access semantics and tagged outcomes remain CPU/MEM/EXEC-owned. |
+| Win32 and CRT service adapters in [runtime.h](../runtime/include/forge/runtime.h) and [msvcrt_process.h](../runtime/include/forge/msvcrt_process.h) | [Service catalogue](../runtime/include/forge/service_signature.h) selects native symbol and lowering; the probe's explicit `FORGE_NATIVE_FUNCTION` inventory retains each currently emitted adapter declaration. | Validate every emitted helper declaration and its actual uses. Unsupported escaping/indirect helper bindings fail. The catalogue still owns guest argument widths, pointer direction, error and control-flow semantics. |
+| Initializer dispatcher, `forge_rt_initializer_dispatch` and `forge_rt_msvcrt_initterm` in [msvcrt_process.h](../runtime/include/forge/msvcrt_process.h) | Actual dispatcher argument to the native helper; the C call witness derives its argument position, and a C indirect-call witness derives its signature. | Every reachable selected/PHI-bound implementation must be a compatible local definition. A helper call requires its dispatcher; absence of the entire unused interface remains valid. |
+| Termination dispatcher, `forge_rt_termination_dispatch`, `forge_rt_msvcrt_cexit` and `forge_rt_msvcrt_exit` in [msvcrt_process.h](../runtime/include/forge/msvcrt_process.h) | Actual dispatcher argument at each helper call, with argument position and signature observed independently from C. | Apply the same local-definition, convention and attribute checks. Retained `_onexit` targets and callback-origin values are guest integers, not native function pointers; their existing null/absent guest cases remain unchanged. |
+| Native records in [runtime.h](../runtime/include/forge/runtime.h) and [process.h](../runtime/include/forge/process.h) | `forge.native.*` LLVM structures for execution/result/fault/stack, image regions, backing/fragments/imports and every versioned artifact prefix; the field inventory identifies all consumed fields. | Compare native type shape, allocation size, alignment and every consumed field offset/size/alignment. Actual accessor bindings additionally identify the descriptor object and, for process artifacts, the version-selected complete nested prefix. Runtime registration continues to validate semantic contents and lifetime requirements. |
+
+The process descriptor versions are observed from the authoritative version
+macros. The base `forge_rt_artifact` is extended through named, CRT,
+function-import, PE, protection, query-header and loader-page records. Validation
+uses the version in the actual returned object to select the complete observed
+structure. A matching opaque pointer or a correct unused descriptor does not
+satisfy this relationship. For checked standalone functions the descriptor is
+the independently observed `forge_rt_image`, with no process-artifact version.
+
+The caller-selected `forge_lifted` entry itself belongs to the existing
+`EntryMode`/native caller contract and its integration harness. There is no one
+universal runtime C declaration for all entry modes. Private guest bodies,
+internal LLVM helpers and intrinsics are not additional runtime exports.
+Adding a new generated/runtime interface requires extending this bounded
+inventory, the independent declaration/witness and its regression controls.
+
+### Binding validation and optimization
+
+Emission records the artifact role before creating runtime-facing IR. The gate
+runs at generated-module verification, serialized IR publication, admission of
+the optimized module and the native object boundary. Native publication retains
+the original required role across an external optimizer; losing required
+bindings cannot silently turn a process or checked artifact into an ordinary
+standalone function.
+
+Bindings may use supported local aliases, zero-offset address expressions,
+bitcasts and bounded selected/PHI/frozen callback values. Every reachable
+callback alternative must satisfy its role. Descriptor traversal follows the
+actual object and its native structure; incidental LLVM global/function names
+need not survive optimization. The process accessor's currently generated
+return-only form is bounded separately from the checked image accessor, which
+legitimately performs initialization before returning its stable descriptor.
+General pointer analysis and arbitrary semantic equivalence are outside this
+gate. The checks do not prove that initialization or callback bodies implement
+the desired guest behavior.
+
+## Runtime and startup archive compatibility
+
+The selected mechanism combines **BUILD-derived expected inventories with
+per-translation-unit native observations**. A separately compiled compatible
+record cannot establish how the remaining implementations were compiled. The
+original archive-level observation remains useful as a unique role-specific
+header/ABI record, but admission now also inspects every implementation member.
+
+[`cmake/native_archive.cmake`](../cmake/native_archive.cmake) derives runtime and
+startup inventories from the same CMake source lists used for compilation. It
+generates the compiler's expected member table and the producer's per-source and
+per-configuration headers. The expected inventory is established before selecting
+an archive; neither archive filenames nor an archive's own claimed member list
+define it. BUILD remains the owner of source/dependency identity and future
+persistent artifact encoding. No HOST registry or cache is introduced.
+
+Each implementation translation unit receives
+[`native_member.h`](../runtime/src/native_member.h) through its target's forced
+include. Its retained local record contains the archive role, source-path and
+source-byte identities, runtime public/private header closure, source-specific
+recipe identity, producer configuration, compiler facts and native observations.
+The [shared expression inventory](../runtime/src/native_contract_values.def)
+evaluates actual sizes, alignments, field offsets and scalar/target facts in that
+same compilation. Its data cannot be supplied solely by a companion observation
+object. The private member schema and archive ABI record are versioned; they do
+not change the public guest/runtime ABI versions.
+
+### Configuration and composition checks
+
+| Input | What admission establishes | Distinction retained |
+| --- | --- | --- |
+| Required members | Exactly one member for each expected source identity and role; reject missing, unexpected or duplicate implementations. Only `runtime/src/native_contract.cpp` may own the unique archive-level observation and size record. | A valid architecture and familiar symbol spelling do not establish the expected implementation inventory. |
+| Source, headers and source options | Member source/header/source-recipe digests agree with the compiler's BUILD-derived expectations; stale source or header objects fail. CMake tracks these inputs for reconfiguration and generated-header dependencies. | The header closure includes public/private runtime headers, field/observation definitions, relevant CMake recipes and the native profile. Source bytes have individual identities, avoiding a gratuitous rebuild of every member for one source edit. |
+| Producer configuration | All members of an archive share the applicable producer recipe and observed compiler/language/C++ ABI, exception/RTTI, optimization/fast-math and sanitizer facts. | A compatible complete archive may come from a separate native build. The compiler's own build configuration is not imposed as the runtime configuration, and runtime/startup roles have distinct producer recipes. Mixed members from different configurations fail. |
+| Native ABI and target | Every implementation's observed layout, scalar model, endianness, native ISA/ABI and feature requirements agree with the independent target-C observation. Packing/alignment and unsupported optional ISA requirements fail even on the same native machine. | The observation evaluates the implementation compiler's actual macros and layout, rather than repeating only the requested triple or CPU. |
+| Deployment | Inspect every actual object's format/machine/platform/load commands and compare its native deployment declaration with the member's compiler observation. The maximum compatible input floor constrains the executable. | An allowed newer archive floor does not retarget the generated guest object. Other Apple platforms remain unavailable. |
+| Sanitizers | The member's observed instrumentation must be supported by the selected native link options; unsupported instrumentation is rejected. | Instrumented objects do not become link-compatible merely because public structures have the same layout. A static record is not evidence that sanitizer execution passed. |
+
+The producer recipe binds selected compiler identity, target/sysroot/SDK,
+configuration flags, target and directory options/definitions/include paths,
+C++ mode and IPO settings. Source-specific settings have their own expected
+identity. Optimization choices belong to BUILD provenance and the coherent
+archive producer; they are not compared to the independent C probe as though
+`-O0` and `-O2` necessarily define different public C ABIs. The actual native
+observations and product inspection remain independent checks of material ABI
+effects.
+
+The implementation archives opt out of CMake unity compilation so one expected
+translation unit remains one inspectable object member. Per-configuration
+headers support both single- and multi-configuration builds. Runtime-only builds
+generate their records with CMake and the native C++ compiler, without acquiring
+Python or compiler-LLVM discovery requirements. IPO settings remain represented
+in producer identity; archive admission still requires actual inspectable native
+object members. A bitcode-only archive is not accepted as Mach-O merely because
+its build requested IPO. Wider LTO/archive formats require a separately reviewed
+product contract.
+
+### Selected mechanism and alternatives
+
+| Alternative | Assessment for the current supported producer |
+| --- | --- |
+| Archive-level observation alone | Small, but it does not bind implementation composition or per-member compiler settings; this is the original F3 gap. |
+| Per-translation-unit ABI records alone | Observe actual member layout/target effects, but an arbitrary collection of compatible records would not establish the required source inventory or stale-source rejection. |
+| Build-generated member manifest alone | Supplies expected sources and recipes, but a requested recipe alone cannot observe actual packing or compiler target effects in each implementation. A detached mutable sidecar also needs its own byte binding. |
+| Producer identity over a whole archive only | Can bind exact archive bytes if an independent expected identity is supplied, but adds post-archive identity/publication machinery and still needs a compatible producer contract. It would duplicate future BUILD artifact responsibilities here. |
+| Selected combined inventory and in-member record | Uses existing CMake source ownership and compile dependencies; actual ABI expressions are compiled inside each member, with no separate compiler invocation per member and no detached admission sidecar. It supplies both expected composition and native observations. |
+
+The cost is a retained record and size word in each member, repeated evaluation
+of the bounded public layout expressions, configuration/header generation and
+inspection of each archive member. These records intentionally duplicate
+observations, not layout authorities. This task claims no measured compilation
+speedup or negligible overhead; native build/size measurements must identify
+their actual configuration. Future COFF admission must preserve the independent
+inventory and per-member observations while qualifying COFF symbol retention,
+sections, compiler-option realization and archive behavior. Current Mach-O
+symbol lookup is not automatically a portable COFF implementation.
+
+### Snapshot and trust boundary
+
+Native publication snapshots the selected startup and runtime bytes into its
+private destination-local staging directory. It validates those snapshots and
+passes the same snapshot paths to the linker. Member metadata is read from the
+snapshot's object bytes, not an independently reopened sidecar or the original
+mutable archive pathname. Rejection preserves the previous destination, retains
+the classified archive diagnostic and releases staging resources through the
+existing owner; input/output/archive alias protections remain in force.
+
+This contract assumes an honest supported Forge producer. Source/configuration
+records describe that producer's compilation, and actual object observations
+check its composition, native format and bounded ABI effects. They are not
+cryptographic build/execution attestation or proof that arbitrary third-party
+objects truthfully implement the runtime. Publisher trust, exact artifact-byte
+identity, semantic implementation correctness and executed qualification remain
+different obligations. BUILD/RTP retain their applicable identity/provider
+requirements; HOST introduces neither signing nor a competing ledger.
+
+Independent C layout/signature agreement, generated LLVM binding validation,
+archive composition admission and executed native ABI qualification are four
+separate checks. None replaces an executing target-native caller/callee witness.
+Windows stack alignment, nonvolatile registers, aggregate lowering, unwind and
+actual native startup remain HOST.2a obligations.
 
 ## Native products and build-machine operations
 
@@ -289,7 +481,7 @@ continues to distinguish semantic snapshot, native unit and final assembly.
 | Guest image interpretation | Exact PE bytes/length, parser and guest ISA/mode/ABI/profile, selected base/relocation policy and entry contract | Reject contradictory input/configuration; invalidate affected guest facts rather than retagging them. |
 | Native IR/unit | Resolved OS/ISA/ABI, canonical target triple/data layout, CPU/features, code/relocation model, target-sensitive native ABI observation and relevant emission contract | Regenerate target-sensitive IR; reject a mixed configuration even if the LLVM verifier accepts it. |
 | Native object | Exact input IR/optimized bitcode, LLVM identity, IR and native optimization settings, native format, deployment and feature requirements, runtime/body ABI | Reject incompatible assembly or reuse. Equal symbol names or native pointer widths are insufficient. |
-| Runtime/startup selection | Actual native machine/format, public runtime ABI and descriptor contract, target-compiled ABI observation, startup policy, minimum deployment, compiler/CRT/native-library requirements and archive identities | Reject at artifact selection/linking or runtime registration, according to which owner can establish the property. A filename is not a compatibility proof. |
+| Runtime/startup selection | Actual native machine/format, public runtime ABI and descriptor contract, independent expected source/member inventory, per-member source/header/recipe and producer observations, startup policy, deployment, sanitizer/CRT/native-library requirements and archive bytes | Reject stale/mixed/missing/incompatible implementations before linking; runtime registration retains semantic admission. A filename or one compatible observation is not composition proof. |
 | Provider selection | Existing guest API/CRT contract, implementation and state-domain identity, buffer/callback/effect policy, native adapter ABI and required target capability | RTP re-resolves or rejects; never silently select the Windows host CRT as the guest CRT. |
 | Final product | Exact objects, runtime/startup inputs, linker/SDK/import-library identity, flags, subsystem/entry/unwind requirements and independently inspected native product | Publish only after product validation; keep previous output on failure. |
 | Qualification | Guest input/observer/comparison contracts, producer revision, build environment, resolved target, runtime/provider identities, execution OS/architecture, every required stage/configuration | Retain failure, skip or blocked outcome; derive status through the existing evidence owner. |
@@ -299,9 +491,10 @@ native pointers and wall-clock timestamps are provenance rather than semantic
 identity. The implementation must not claim that merely listing these future
 inputs supplies a persistent artifact system.
 
-Current enforcement covers the resolved module identity, independent native
-layout/signatures, archive role/format/machine/compatibility records, inspected
-deployment floors and snapshot-bound native input. Exact persistent LLVM,
+Current enforcement covers the resolved module/artifact role, independent native
+layout/signatures and actual accessor/descriptor/callback bindings, BUILD-derived
+archive membership and per-member source/configuration/native observations,
+inspected deployment floors and snapshot-bound native input. Exact persistent LLVM,
 linker/SDK/library and full artifact identities in the table are requirements
 for their existing BUILD/RTP/evidence consumers; HOST.1 does not implement a
 durable compilation identity or attest arbitrary tool binaries from a pathname.
@@ -310,7 +503,8 @@ durable compilation identity or attest arbitrary tool binaries from a pathname.
 
 This is the selected bounded implementation direction for HOST.2a/2b, **not an
 available target**. The current ordinary guest profile is deliberately retained
-so the first port can isolate target/ABI/mechanism differences.
+so the first port can isolate target/ABI/mechanism differences. The hypothetical
+Linux walkthroughs in [ARCH.2](guest-architecture.md) leave this sequencing intact.
 
 | Dimension | Selection or explicit deferral | Owner and acceptance gate |
 | --- | --- | --- |
@@ -321,7 +515,7 @@ so the first port can isolate target/ABI/mechanism differences.
 | LLVM and linker family | Repository-pinned stable LLVM family with `lld-link` and explicitly supplied Windows SDK libraries. Exact compatible release/SDK revision is deferred. | HOST.2a records checksum/tool identities and demonstrates actual linking/native execution without an implicit SDK download. |
 | Native CRT/library family | Microsoft/UCRT-compatible native C/C++ runtime family for Forge itself. Exact static/dynamic linkage and C++ support-library packaging are deferred. Guest legacy MSVCRT behavior stays with the current provider. | HOST.2a selects one coherent compiler/CRT/STL/unwind combination, inventories required DLLs and demonstrates clean-host startup; RTP reviews any guest provider change separately. |
 | Deployment version | Initial reference/qualification infrastructure may reuse the existing `windows-2022` x64 job family. That runner label does not define a supported Windows client range. Exact minimum Windows build and SDK API floor are deferred. | HOST.2a declares the version before execution, verifies imports/API availability and records the actual OS build. No Windows 10/11 compatibility claim before its required matrix runs. |
-| Archives | COFF static runtime and startup archives (`.lib`), distinct from generated guest object and original guest PE. | HOST.2a rejects Darwin/wrong-machine/ABI inputs and retains exact archive identities. |
+| Archives | COFF static runtime and startup archives (`.lib`), distinct from generated guest object and original guest PE. | HOST.2a qualifies record retention/inspection and BUILD-derived expected membership, rejects stale/mixed/wrong-machine/ABI inputs, and binds the same validated snapshots to linking. |
 | Startup/result | Dedicated Windows native entry; shared managed startup/retirement; full guest DWORD completion reported under a declared process policy. Unicode command-line/environment capture requires explicit guest conversion. | HOST.2a/2c full-value, empty/Unicode argument/environment, startup-failure, resource-closure and embedding tests. |
 | Storage | Current ordinary C++ backing and MEM authority, preserving existing guest addresses/page/accounting rules. Sparse native reservation is not required. | HOST.2b existing allocation/isolation/zeroing/rollback tests; MEM.2b owns any later sparse realization. |
 | Required mechanisms | Owned standard-stream resources; synchronous exact-prefix writes; native error classification; yield/wait; existing native TLS and locks; native startup signal/error policy equivalent in scope. | HOST.2b actual Windows acquisition, borrowing, failure/partial-write/close/retirement and wait tests. No general files, sockets or async framework. |
@@ -333,20 +527,73 @@ before publishing or executing claimed Windows products.
 
 ## Existing evidence contracts
 
-The existing ordinary `flag_add` and `shift_dword` observations receive explicit
-`.v5` identity contracts because HOST.1 changes root/tests CMake target, ABI and
-test wiring and the shared diagnostic consumers. All accepted `.v1`–`.v4`
-contract objects remain unchanged; `.v4` is the active CI.4/process-exit
-predecessor. The active associations and four affected per-form digests move
-through exact old/new records in the existing qualification baseline, compared
-with integrated main `7cfd438fa77baa7feff14261b03a206b8738ffe5`. Explicit net
-transitions also retain comparison with the original `800a1d74` baseline.
-The guest assembly,
-initialization/projection helpers, native harness, manifests, selected case
-entries, inputs, expected outcomes and accepted CI.4 reference behavior are
-unchanged from that integrated base. This is a maintainer review
-transition; fresh execution in every required configuration remains necessary.
-It creates no instruction form, admission, observation scope or qualification.
+The historical HOST.1 producer gave ordinary `flag_add` and `shift_dword`
+observations `.v5` identity contracts for its build/ABI wiring and diagnostic
+consumers. CPU.3c independently allocated those same two `.v5` labels to different
+source contracts. Equal labels in the two historical producer documents do not
+make their observations interchangeable. The shared registry's
+[`host1a_main_reconciliation` provenance](../tests/differential/qualification-associations.json)
+records both exact contract digests and their producer context.
+
+The original HOST associations and baseline remain byte-identical in
+`review/producer-qualification-associations.json` and
+`review/producer-qualification-baseline.json` inside the unchanged
+[HOST.1 capture](research/host-portability/host1/linux-eb9eea9-local.zip).
+The [original producer bundle](research/host-portability/host1/producer.bundle)
+retains that tested source, and reviewed head
+`8a13178853461d0887545ce5f9f8ee7a12ec4118` retains the published historical
+documents. Those HOST contracts are not renamed, relabeled or rewritten to
+resolve the collision with accepted CPU history.
+
+The earlier `b6218836aeb758f8895ed64107f7d45cdf055a9e` integration, retained by
+producer `7f8f64760930321b36f72615842b8c3540fe9121`, preserved all **20
+observation objects** from main `9860bc2bac5a7536ffa863abd8b00b4685ccf24b` and
+added **seven `.host1a.v1` successors**. Its **15 form semantics were unchanged**;
+**12 projected form digests** changed because they selected those successors.
+Those counts describe that historical integration and remain bound to it.
+
+The current CPU.3d integration preserves all **33 observation objects** from
+main `49405676941d95289b7e6fd7d3993eed2519ae0f` and the **seven prior HOST
+`.host1a.v1` objects**, then adds **13 active successors**, for **53 retained
+objects**. The current ordinary cases select these versions:
+
+| Cases | Active HOST successor | Count |
+| --- | --- | --- |
+| Seven ordinary cases present before CPU.3d | `.host1a.v2` | 7 |
+| Six CPU.3d sequence cases | `.host1a.v1` | 6 |
+
+The shared registry's
+[`host1a_cpu3d_reconciliation` provenance](../tests/differential/qualification-associations.json)
+and [review transitions](../tests/differential/qualification-baseline.json)
+record the exact identities and source applicability. Each successor changes
+its identity and the hashes of only four HOST paths in its existing source
+scope, relative to its accepted-main contract:
+
+- `CMakeLists.txt` resolves native target/ABI inputs before target-sensitive
+  compilation.
+- `tests/CMakeLists.txt` wires the native contracts, uses the canonical CPU for
+  the native C++ witness and supplies actual fixtures to checked-image controls.
+- `tests/differential/differential.py` and
+  `tests/differential/lift_diagnostics.py` recognize target-configuration failure
+  without classifying an unsupported native target as an unsupported guest
+  instruction.
+
+All **21 accepted-main form semantics remain unchanged**; **18 projected form
+digests** change because their associations select the current successors:
+12 existing forms and six sequence forms. Obligations, scopes,
+guest assembly, initialization/projection helpers, native harnesses, manifests,
+case definitions, inputs, expected outcomes, configurations, comparison policies,
+admission and unresolved effects retain their accepted-main meaning. The
+unpublished intermediate HOST.1a `.v6` work is superseded; it is not accepted
+execution evidence or the current handoff identity. This description is scoped
+to that unpublished HOST correction; CPU.3d's separately retained versioned
+contracts keep their independent identities.
+
+These are explicit source-contract reassessment transitions. They create no new
+instruction admission or successful qualification. Fresh execution in every
+required configuration remains necessary, and historical results continue to
+use their actual producer-specific contracts. A capture from `7f8f647...` cannot
+be relabeled as execution under the current CPU.3d/HOST source contracts.
 
 The historical BUILD.0 reader now obtains its original diagnostic vocabulary
 from a [versioned, hash-checked source snapshot](../tests/benchmarks/compilation/fixtures/README.md).
@@ -361,15 +608,20 @@ BUILD.0 digest, result or historical acceptance gate is rewritten.
 
 The [HOST.1 implementation validation record](research/host-portability/host1-validation.md)
 binds the actual local producer, source-publication tree, commands, artifacts,
-baseline comparisons and outstanding native/quality gates.
+baseline comparisons and its native/quality limits. The separate
+[HOST.1a record](research/host-portability/host1a-validation.md) retains the
+subsequent historical macOS observations and corrected-source qualification.
+Each result remains bound to its actual producer; a later pass does not rewrite
+an earlier failed or unexecuted gate.
 
 The focused checks are registered with the existing CTest inventory:
 
 | Check | Observed boundary and limit |
 | --- | --- |
 | [`target_contract`](../tests/unit/target.cpp) | Default/explicit profile agreement, guest/configuration contradictions, unavailable target/ABI, module triple/layout/features and output preservation after refusal. |
-| [`native_abi_contract`](../tests/unit/native_abi.cpp) | Independent target-C layout/type/signature agreement and mutation sensitivity. The target-native C++ record comparison runs only on the production host; portable checks do not claim native execution. |
-| [`native_archive_contract`](../tests/integration/test_native_target.py) | Real cross-compiled Mach-O objects/archives, exact generated-object deployment, contradictory Apple platform commands, archive role and header/layout record admission, wrong machine/format/pointer model, packed layout, mixed/duplicate/malformed members and maximum archive deployment requirement. It inspects products without executing a target program. |
+| [`native_abi_contract`](../tests/unit/native_abi.cpp) | Independent C layout/type/signature and attribute-payload agreement; actual process/checked-image accessors, descriptors and entry/initializer/termination bindings before and after optimization. The target-native C++ observation comparison remains production-host-only; portable checks do not claim native execution. |
+| [`native_archive_contract`](../tests/integration/test_native_target.py) | Actual cross-target Mach-O objects, independent expected inventories and per-member observations; packed production startup, stale/mixed/missing/duplicate implementations, correct archive-level record with an incompatible implementation, native platform/deployment and role controls. Static archive acceptance is not target execution. Native publication rollback controls require their actual macOS execution. |
+| [`build_config`](../tests/integration/test_build.py) | Real selected-package tool discovery, independent missing-Clang/`opt`/archive-tool and failed-observation conditions, explicit selector conflicts, reduced core and runtime-only boundaries. Platform-specific cases remain distinct from portable configuration checks. |
 | [`runtime_host_output`](../tests/unit/runtime_host_output.cpp) | Owned capture, retained borrowing, category/native-error observations, acquisition failure and resource release under the current native implementation. |
 | [`runtime_startup_contract`](../tests/unit/runtime_startup_contract.cpp) | Shared startup stages, process-ABI failure cleanup and full tagged result preservation through controlled ABI outcomes. Native process startup still requires integration execution. |
 
@@ -378,17 +630,24 @@ differential suites retain the wider guest semantics and native behavior checks.
 Test registration describes the assertions available; actual outcomes and
 environment limits must accompany the implementation evidence.
 
-**HOST.2a** consumes the resolved target, independent target-compiled ABI
-observation and native product boundary. It must implement COFF/PE generation
-and validation, select compatible runtime/startup/SDK/CRT artifacts, qualify
-native ABI/unwind and startup, and preserve build-machine publication guarantees.
+**HOST.2a** consumes the resolved target, complete bounded binding inventory,
+independent target-C observation and native product boundary. It must implement
+COFF/PE generation, member-record retention/inspection and independent expected
+inventory admission; select compatible runtime/startup/SDK/CRT artifacts; execute
+native ABI/unwind/startup witnesses; and preserve snapshot/publication guarantees.
+The [detailed prerequisites](research/host-contracts-qualification.md#host2a-prerequisites-and-acceptance)
+include optimized bindings and same-machine incompatible archive controls.
 Producing a COFF file alone does not satisfy its executable gate.
 
 **HOST.2b** implements the private runtime host mechanism contracts on Windows
 while keeping guest identities, memory, TLS, errors, callbacks and terminal
 policy with existing owners. It must exercise real acquired resources and
 failure/partial-effect settlement; stubs alone cannot establish Windows behavior.
-It can proceed alongside HOST.2a without waiting for sparse VM support.
+Its source selection must feed the same BUILD inventory and per-member
+observations while preserving runtime-only independence. The
+[detailed prerequisites](research/host-contracts-qualification.md#host2b-prerequisites-and-acceptance)
+include actual integrated archive compatibility with HOST.2a. It can proceed
+alongside HOST.2a without waiting for sparse VM support.
 
 **HOST.2c/3** integrate the exact guest fixtures from the
 [qualification plan](research/host-contracts-qualification.md), preserving

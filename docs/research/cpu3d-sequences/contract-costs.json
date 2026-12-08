@@ -1,0 +1,246 @@
+{
+  "baseline_revision": "a6a96f2063fd445f45faa526559e900a6de1f4a9",
+  "scope": "Local subprocess wall time including Python startup; validator controls, not native instruction execution.",
+  "commands": {
+    "structural": [
+      "python3",
+      "-B",
+      "tests/differential/qualification.py",
+      "--structural-only",
+      "--format",
+      "json",
+      "--base-ref",
+      "a6a96f2063fd445f45faa526559e900a6de1f4a9"
+    ],
+    "accounting": [
+      "python3",
+      "-B",
+      "tests/differential/test_qualification.py"
+    ]
+  },
+  "baseline": {
+    "structural": [
+      {
+        "seconds": 0.4341788310011907,
+        "exit": 0,
+        "stdout_bytes": 1315926,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.3590501699982269,
+        "exit": 0,
+        "stdout_bytes": 1315926,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.43208625400075107,
+        "exit": 0,
+        "stdout_bytes": 1315926,
+        "stderr_tail": ""
+      }
+    ],
+    "accounting": [
+      {
+        "seconds": 14.98689934399954,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "..........................................................................\n----------------------------------------------------------------------\nRan 74 tests in 14.869s\n\nOK\n"
+      },
+      {
+        "seconds": 17.044772175002436,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "..........................................................................\n----------------------------------------------------------------------\nRan 74 tests in 16.923s\n\nOK\n"
+      },
+      {
+        "seconds": 14.144110870998702,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "..........................................................................\n----------------------------------------------------------------------\nRan 74 tests in 14.004s\n\nOK\n"
+      }
+    ]
+  },
+  "development_current": {
+    "structural": [
+      {
+        "seconds": 0.41268140800093533,
+        "exit": 0,
+        "stdout_bytes": 2004537,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.401251246999891,
+        "exit": 0,
+        "stdout_bytes": 2004537,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.3411377539996465,
+        "exit": 0,
+        "stdout_bytes": 2004537,
+        "stderr_tail": ""
+      }
+    ],
+    "accounting": [
+      {
+        "seconds": 24.36998498200046,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 24.278s\n\nOK\n"
+      },
+      {
+        "seconds": 27.067999535000126,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 26.877s\n\nOK\n"
+      },
+      {
+        "seconds": 28.369458494002174,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 28.269s\n\nOK\n"
+      }
+    ]
+  },
+  "development_current_note": "Initial current-branch benchmark. The sequence expectation source received an ordered-input validation correction during this development interval; these timing samples are retained but are not final source-bound evidence.",
+  "current_source_revision": "bd57698d0634b262f9fa3701ce8b83fed11ce99c",
+  "current_sources_committed": true,
+  "current_source_sha256": {
+    "tests/differential/qualification.py": "fd7e8336ceb9be234db7b49ed2e533b856f1e13f850cdf056439c998f011bcb0",
+    "tests/differential/qualification_evidence.py": "d7c3a5acd4270e8b78e107a5664a871b415f9123c839f4e8a1cc0fc40d5c9211",
+    "tests/differential/qualification_observations.py": "027e5364adb39a5eb7a2770361e5def8d5008336462d68c30d03ae72c5bf5359",
+    "tests/differential/qualification-associations.json": "7d4022302796647884a21595bc88a6059b480ad0995b7bef672f1de463877ffc",
+    "tests/differential/qualification-baseline.json": "39dd0934624dac1f0aa5e6b6360b5386e3a8ed82c264465f0f9c8a04df41459b",
+    "tests/differential/test_qualification.py": "3c8d625919562084027e41bdf97cf1285771b78dfb07441c8e8d492d7280c500",
+    "tests/differential/test_sequence_observations.py": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
+  },
+  "current": {
+    "structural": [
+      {
+        "seconds": 0.3379997829979402,
+        "exit": 0,
+        "stdout_bytes": 2004568,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.3553897270030575,
+        "exit": 0,
+        "stdout_bytes": 2004568,
+        "stderr_tail": ""
+      },
+      {
+        "seconds": 0.3424480969988508,
+        "exit": 0,
+        "stdout_bytes": 2004568,
+        "stderr_tail": ""
+      }
+    ],
+    "accounting": [
+      {
+        "seconds": 28.814333819998865,
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 28.720s\n\nOK\n"
+      }
+    ]
+  },
+  "current_sources_unchanged_after_measurement": true,
+  "superseded_current_measurements": [
+    {
+      "current": {
+        "structural": [
+          {
+            "seconds": 0.43723165699702804,
+            "exit": 0,
+            "stdout_bytes": 2004537,
+            "stderr_tail": ""
+          },
+          {
+            "seconds": 0.3598622380013694,
+            "exit": 0,
+            "stdout_bytes": 2004537,
+            "stderr_tail": ""
+          },
+          {
+            "seconds": 0.33908506099760416,
+            "exit": 0,
+            "stdout_bytes": 2004537,
+            "stderr_tail": ""
+          }
+        ],
+        "accounting": [
+          {
+            "seconds": 26.36341430200264,
+            "exit": 0,
+            "stdout_bytes": 0,
+            "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 26.273s\n\nOK\n"
+          }
+        ]
+      },
+      "current_source_revision": "a6a96f2063fd445f45faa526559e900a6de1f4a9",
+      "current_sources_committed": false,
+      "current_source_sha256": {
+        "tests/differential/qualification.py": "fd7e8336ceb9be234db7b49ed2e533b856f1e13f850cdf056439c998f011bcb0",
+        "tests/differential/qualification_evidence.py": "d7c3a5acd4270e8b78e107a5664a871b415f9123c839f4e8a1cc0fc40d5c9211",
+        "tests/differential/qualification_observations.py": "027e5364adb39a5eb7a2770361e5def8d5008336462d68c30d03ae72c5bf5359",
+        "tests/differential/qualification-associations.json": "4171d291ae85f2fd13a9ada8b472b72b32a95da0dce6e61834f8eb62188b1f22",
+        "tests/differential/qualification-baseline.json": "9da08e8d30af1a145f7bcd8aabf9b5d6338ca6fe5623d62fe3d8337e9dd18ebc",
+        "tests/differential/test_qualification.py": "3c8d625919562084027e41bdf97cf1285771b78dfb07441c8e8d492d7280c500",
+        "tests/differential/test_sequence_observations.py": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
+      },
+      "current_sources_unchanged_after_measurement": true,
+      "note": "Prior source-bound measurement before the stack ADC obligation was narrowed to loads and the internal MOV helper/return; retained as historical development timing, not the final current-source measurement."
+    },
+    {
+      "current_source_revision": "57e4617e19b1efbcc458d87246b9ccb0b7a0f1b5",
+      "current_sources_committed": true,
+      "current_source_sha256": {
+        "tests/differential/qualification.py": "fd7e8336ceb9be234db7b49ed2e533b856f1e13f850cdf056439c998f011bcb0",
+        "tests/differential/qualification_evidence.py": "d7c3a5acd4270e8b78e107a5664a871b415f9123c839f4e8a1cc0fc40d5c9211",
+        "tests/differential/qualification_observations.py": "027e5364adb39a5eb7a2770361e5def8d5008336462d68c30d03ae72c5bf5359",
+        "tests/differential/qualification-associations.json": "7d4022302796647884a21595bc88a6059b480ad0995b7bef672f1de463877ffc",
+        "tests/differential/qualification-baseline.json": "39dd0934624dac1f0aa5e6b6360b5386e3a8ed82c264465f0f9c8a04df41459b",
+        "tests/differential/test_qualification.py": "3c8d625919562084027e41bdf97cf1285771b78dfb07441c8e8d492d7280c500",
+        "tests/differential/test_sequence_observations.py": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
+      },
+      "current": {
+        "structural": [
+          {
+            "seconds": 0.3757658069989702,
+            "exit": 0,
+            "stdout_bytes": 2004568,
+            "stderr_tail": ""
+          },
+          {
+            "seconds": 0.3685024149999663,
+            "exit": 0,
+            "stdout_bytes": 2004568,
+            "stderr_tail": ""
+          },
+          {
+            "seconds": 0.31940010800099117,
+            "exit": 0,
+            "stdout_bytes": 2004568,
+            "stderr_tail": ""
+          }
+        ],
+        "accounting": [
+          {
+            "seconds": 24.321817873998953,
+            "exit": 0,
+            "stdout_bytes": 0,
+            "stderr_tail": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 24.178s\n\nOK\n"
+          }
+        ]
+      },
+      "current_sources_unchanged_after_measurement": true,
+      "current_measurement_revision_start": "a6a96f2063fd445f45faa526559e900a6de1f4a9",
+      "current_measurement_note": "Final current source bytes after the stack carry-preservation description correction. Baseline samples are reused unchanged. Wall times include Python startup on the shared local host; they are validator/control costs, not target instruction execution.",
+      "current_measurement_revision_end": "57e4617e19b1efbcc458d87246b9ccb0b7a0f1b5",
+      "note": "Previous final-source measurement at the original local implementation commit. The same source tree was subsequently published through the connected GitHub interface under a different publicly retrievable commit. This batch retains its actual original commit identities and is not relabelled as a public-commit execution."
+    }
+  ],
+  "current_measurement_revision_start": "bd57698d0634b262f9fa3701ce8b83fed11ce99c",
+  "current_measurement_note": "Final current-source measurements performed with HEAD at the publicly retrievable implementation commit bd57698d0634b262f9fa3701ce8b83fed11ce99c. Baseline samples remain unchanged. Wall times include Python startup on the shared local host and measure validation controls, not target instruction execution. Older executions retain their original identities in the superseded/development batches.",
+  "current_measurement_revision_end": "bd57698d0634b262f9fa3701ce8b83fed11ce99c"
+}

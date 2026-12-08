@@ -33,10 +33,57 @@ authoritative runtime C headers for the resolved native target and retain an
 independent LLVM ABI/layout observation. This is a freestanding compile; it
 does not execute a target program or derive the target layout from the build
 machine. Missing or incompatible observation tooling fails configuration.
-Runtime/startup archives carry a private compatibility record compiled by their
-actual C++ compiler; native output compares it with the target-C observation
-before linking. See the
-[host ABI contract](host-architecture.md#target-sensitive-llvm-and-native-abi).
+Runtime/startup archives carry a private record in every implementation object,
+compiled under that object's actual C++ settings. Native output compares the
+member observations with the target-C observation and the expected BUILD source
+inventory before linking. A current archive-level record cannot conceal a stale
+or incompatibly compiled member. See the
+[host ABI contract](host-architecture.md#target-sensitive-llvm-and-native-abi) and
+[archive compatibility contract](host-architecture.md#runtime-and-startup-archive-compatibility).
+
+## Required tools by consumer
+
+The selected LLVM package is authoritative for its tools. `LLVM_DIR` and
+`LLVM_CONFIG`, when both supplied, must identify the same stable LLVM 23.x
+installation; its package and `llvm-config` must agree on version and binary
+directory. After package selection,
+[`forge_llvm_tool`](../cmake/llvm.cmake) searches only that package's binary
+directory. An explicit tool path may be an alias of the selected executable;
+an unrelated executable is a configuration error. `PATH` is not a fallback
+for a required tool missing from the selected package.
+
+| Configuration or operation | Required tools and discovery boundary | Optional consumers and failure behavior |
+| --- | --- | --- |
+| Compiler core, including `FORGE_BUILD_CLI=OFF`, `BUILD_TESTING=OFF` | Selected LLVM package, `llvm-config`, headers/libraries and package `clang`. [Compiler configuration](../compiler/CMakeLists.txt) uses Clang to compile the freestanding target-C ABI observer. | `opt`, `llc`, fixture tools and `llvm-ar` are not prerequisites for this reduced configuration. Missing Clang fails as a required-tool error; an unsuccessful real probe compile fails as a native ABI observation error. The observer does not execute a target program. |
+| CLI build | Core prerequisites, the provisioned CLI11 dependency and native C/C++ build tools. The [CLI settings](../cli/executable_tools.cmake) embed `opt`/`llc` paths from the selected LLVM binary directory. | With testing disabled, embedding those paths does not itself require the executables at CMake configure time. The CLI's enabled test consumers impose their own tool requirements below. |
+| Native object generation | The requested operation requires the explicit `llc` path; optimization also requires its explicit `opt` path. [Native publication](../compiler/src/output/executable.cpp) checks and invokes those tools before publishing. | Unoptimized object generation does not acquire an optimizer requirement. An absent or failed tool is a classified native-product failure and preserves the previous output. |
+| Native executable linking | Object-generation requirements, `/usr/bin/xcrun`, the selected macOS SDK/linker and compatible runtime/startup archives. | The native C++ compiler and Apple SDK/linker are separate from the target-C observer's LLVM Clang. Missing native tools, incompatible archives and linker failure remain distinct boundaries. |
+| Enabled compiler fixture tests | Selected-package `llvm-mc`, `lld-link`, `llvm-dlltool` and `clang`, resolved in [the test configuration](../tests/CMakeLists.txt). | `llvm-readobj` is required for the CLI test inventory. Core-only tests use its provider-pair shape oracle only when the selected package supplies it. Absent oracle facts are not reported as passing shape checks. |
+| Native archive admission tests | Selected-package `llvm-ar` and Clang construct real cross-target archives. | Production archive inspection uses LLVM's object/archive libraries; it does not launch `llvm-ar`. A runtime-only build uses its native CMake archiver without discovering the compiler LLVM package. |
+| Explicit differential harness configuration | On macOS, selected-package `opt` and `llc`, plus the configured native harness toolchain and SDK. | Both are required even when ordinary CTest registration is disabled. A selected package missing `opt` must fail despite an unrelated `opt` on `PATH`; the controlled fixture supplies Clang so it reaches that intended boundary. |
+| Optional ARM64 runtime IR smoke test | Eligible native Darwin ARM64 builds use matching runnable LLVM 23 `opt`/ARM64-capable `llc`. Core-only builds examine the selected package; standalone runtime builds opt in with `FORGE_RUNTIME_IR_TOOLS_DIR`. | Missing or incompatible optional tools omit this test without invalidating the reduced build. The CLI-enabled native test configuration requires the selected tools instead. The standalone runtime does not discover a compiler LLVM package implicitly. |
+| Runtime-only build | Native C/C++ compiler, CMake and native archive tools; runtime tests add their existing platform dependencies. | `FORGE_RUNTIME_ONLY=ON` uses a separate build directory and does not require the compiler's LLVM package or target-C observer. Its optional IR test remains explicitly selected. |
+| Formatting and lint | [Quality script](../cmake/quality.cmake) resolves its selected-package `clang-format` or `clang-tidy` when that action runs, requiring the pinned 23.1.5 tool version. Managed lint configuration also selects package `clang`/`clang++`, verifies the native compilers, and configures the core observer. | A format-only action does not acquire differential/archive tools. Runtime-only formatting discovers its pinned formatter when invoked without requiring LLVM package metadata. Lint still requires a complete applicable compile-command inventory; a partial analysis is supplemental. |
+
+The [build configuration regression tests](../tests/integration/test_build.py)
+exercise actual controlled packages: a core-only package with the selected
+Clang, missing Clang with another Clang on `PATH`, a contradictory explicit
+Clang launcher, an actual target-C compile failure, and the separate missing
+`opt` and archive-tool conditions. Package incompatibility, explicit selector
+conflicts, missing tools and failed observation remain independent diagnoses.
+The [HOST.1a record](research/host-portability/host1a-validation.md) retains the
+original native failure and records the scope of subsequent qualification.
+
+The archive inventories and member configuration headers are generated by
+CMake from the runtime/startup target source lists. Source, runtime header and
+relevant recipe changes participate in reconfiguration/dependency tracking;
+copying an old object into a current archive does not update its retained
+identity. These two implementation archives disable unity compilation so each
+source remains one independently inspected member. Their records are generated
+for each configuration; no additional compiler process is launched per member.
+Runtime-only builds use this same producer without requiring Python or the
+compiler's LLVM package. Native product admission still requires inspectable
+Mach-O members; recording IPO settings does not admit bitcode-only archives.
 
 ## Hosted Apple toolchains
 

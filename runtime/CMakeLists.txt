@@ -69,3 +69,6 @@ target_compile_options(forge_startup PRIVATE ${runtime_target_options})
 target_link_libraries(forge_startup PUBLIC forge_runtime)
 configure_forge_output(forge_startup ARCHIVE_OUTPUT_DIRECTORY LIBRARY_OUTPUT_PATH)
 configure_forge_cxx(forge_startup)
+
+include("${PROJECT_SOURCE_DIR}/cmake/native_archive.cmake")
+forge_configure_native_archives()

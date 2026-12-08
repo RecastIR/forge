@@ -31,6 +31,8 @@ set(native_abi_inputs
   runtime/include/forge/msvcrt_process.h
   runtime/include/forge/service_signature.h
   runtime/src/native_contract.h
+  runtime/src/native_contract_values.def
+  runtime/src/native_target_observation.h
   runtime/src/native_abi_fields.def)
 set(native_abi_identity "")
 foreach(input IN LISTS native_abi_inputs)

@@ -39,7 +39,9 @@ the original inventory and evidence are unchanged.
 | Reviewed ordinary observation identities, baseline transitions, named hosted acceptance and precise negative evidence | CPU.3b.1 hardening; no additional observers or instruction support |
 | Existing case definitions, comparison policies, native/differential runners and historical receipt validators | Reused owners; expectations and observations stay with them |
 | Direct ISA-specific LLVM lowering, current proof transfer, execution ownership and memory authority | Preserved production contracts |
-| Additional architectural observers and independent reference execution after target failure | Deferred to CPU.3c and later consumers |
+| Fresh per-input Unicorn isolation, independent prepared-input captures and bounded ADD/MOV/SHR register/flag projections | CPU.3c implementation; actual qualification remains evidence-derived, with required hosted acceptance reported separately |
+| Independent native prerequisite validation, actual LLVM tool compatibility and supplementary Linux body/bridge binding | CPU.3c.1 hardening of the existing evidence owners; versioned fresh records preserve historical contract limits |
+| Mixed-width, carry/borrow, flag, shift, join and stack/call sequence projections | CPU.3d bounded sequence claims through the existing ordinary owners; supplemental experiments do not fill missing native/hosted evidence |
 | General definedness-mask engine, input generator, fuzzer, complete state observer or dependency graph | Deferred; no current implementation claim |
 | Fault, partial commitment and retry observations | Concrete CPU.3e consumers coordinated with CPU.2/EXEC, CPU.4 and MEM |
 | Overall x64 certification or retrospective qualification of existing admission | Not established |
@@ -205,8 +207,25 @@ implementation, inputs, expectations and execution receipts.
 | Comparison | Exact comparison-policy identity and source identities of its implementation |
 | Semantic scope | Reviewed observation names, boundary, limitations and source-scope rationale |
 
-The initial consumers remain `arithmetic/flag_add` (six ADD flag projections)
-and `arithmetic/shift_dword` (SHR result plus four flag projections). The shared
+The initial consumers are `arithmetic/flag_add` (six ADD flag projections)
+and `arithmetic/shift_dword` (SHR result plus four flag projections). CPU.3c adds
+five exact `arithmetic/observe_*` cases for ADD CL,DL, MOV AH/AX/EAX aliases and
+SHR EAX,CL. They use multiple ordinary scalar projections with declared identical
+initial state to observe complete destination/source registers, initialized R8
+and applicable arithmetic flags. Dynamic SHR AF/OF and full-state preservation
+remain unresolved. [Scope and evidence](research/cpu3c-implementation.md)
+
+CPU.3d adds six `arithmetic/sequence_*` ordinary cases with 200 ordered scalar
+projections per execution configuration. Their `kind: sequence` claims identify
+exact dependencies, complete input matrices and projection boundaries. Alias
+composition, carry/borrow, preserved flags, dynamic shifts, joins and a bounded
+stack/internal-call sequence remain separate from full certification of their
+participating instructions. Both fixture configurations, both target IR variants
+and matching Wine references are required. Existing instruction-form debt and
+fresh v3 CPU.3c capture requirements remain.
+[Scope, controls and evidence](research/cpu3d-implementation.md)
+
+The shared
 assembly file is bound in full so changes to its initialization and projection
 macros cannot escape a top-level-function-only check. Other relevant helpers
 are explicitly listed in each contract. This is a conservative source scope,
@@ -301,6 +320,38 @@ baseline/O2 outcomes remain `unavailable`; the association's `owner_outcomes`
 records the scope that caused the form to fail.
 An incompatible cell is retained as such even where the existing form summary
 uses `failed` to express that complete qualification is blocked.
+
+### Independent reference and native prerequisites
+
+CPU-QI6–CPU-QI10 also apply when a reference finishes before native preparation.
+Validated guest provenance remains mandatory for both paths. Reference-specific
+applicability is checked independently of target producer, tool, compiler, SDK
+and harness success. A valid native setup failure retains its actual operation
+or command evidence and its completed prerequisites; downstream native work
+remains unattempted. Passing reference observations cannot satisfy those missing
+target requirements. Contradictory records and unsupported downstream execution
+are rejected by the existing receipt owner before accounting.
+
+Fresh CPU.3c.1 records bind the actual `llvm-mc`, `lld-link`, `opt` and `llc`
+identities and version queries to their respective stages and the required
+LLVM 23.1.5 profile. A preparation tool's version cannot establish the version
+of a separately selected optimizer or code generator. Baseline and O2 pipeline
+bindings remain distinct. Supplementary Linux evidence must bind symbol
+extents, exact body bytes and the selected ABI bridge to the prepared specimen.
+Optional unavailability does not add a required configuration, while an actual
+contradictory observation remains visible.
+
+The existing pilot distinguishes fresh v3 records from the frozen v1/v2
+contracts. New requirements do not reconstruct missing historical operations
+or upgrade an older receipt. CPU.3c.2 resolves contract eligibility from reviewed
+producer source fingerprints before schema dispatch; matching input/receipt
+labels alone cannot select a historical policy. The current hosted independent
+acceptance path explicitly requires v3, separately from historical validity and
+current source applicability. Unknown producer contracts supply no positive
+qualification. See the
+[CPU.3c.1 prerequisite and version contract](research/cpu3c-reference-independence.md#cpu3c1-independent-prerequisite-validation)
+for the bounded implementation and historical limitations. No new instruction
+claim, observation scope or architectural decision is introduced by this correction.
 
 ## Historical evidence and present applicability
 

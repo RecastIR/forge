@@ -1,0 +1,869 @@
+{
+  "archive": {
+    "bytes": 873667,
+    "path": "historical-ci-48132348039.zip",
+    "sha256": "b4188770fed3f9cd7371a5c7186b0e6b2488e9cd93138866ed8cb0de9c8b5150"
+  },
+  "inventory": {
+    "bytes": 65852,
+    "path": "historical-ci-files.json",
+    "sha256": "8514113afb8d787bd4ab17ef3d44a6df1a18de5bfe29d6a39c0e33a6a146454b"
+  },
+  "jobs": [
+    {
+      "completed_at": "2026-12-08T20:01:06Z",
+      "conclusion": "success",
+      "head_sha": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+      "id": 147712524377,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-presets",
+      "runner_id": 1000005283,
+      "started_at": "2026-12-08T19:46:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-08T19:46:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-08T19:46:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:46:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "started_at": "2026-12-08T19:46:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:00:53Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/presets-quality",
+          "number": 3,
+          "started_at": "2026-12-08T19:46:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:00:59Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/presets-quality",
+          "number": 5,
+          "started_at": "2026-12-08T20:00:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:01:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 6,
+          "started_at": "2026-12-08T20:00:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:01:03Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "started_at": "2026-12-08T20:01:00Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-08T20:06:07Z",
+      "conclusion": "cancelled",
+      "head_sha": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+      "id": 147713707501,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-dev",
+      "runner_id": 0,
+      "started_at": "2026-12-08T18:40:06Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2026-12-08T19:31:04Z",
+      "conclusion": "failure",
+      "head_sha": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+      "id": 147713707542,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-sanitize",
+      "runner_id": 1000005230,
+      "started_at": "2026-12-08T19:08:05Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-08T19:08:07Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-08T19:08:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:08:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "started_at": "2026-12-08T19:08:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:30:59Z",
+          "conclusion": "failure",
+          "name": "Run ./.github/actions/native-test",
+          "number": 3,
+          "started_at": "2026-12-08T19:08:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:30:59Z",
+          "conclusion": "skipped",
+          "name": "Download validated Windows fixture inputs",
+          "number": 4,
+          "started_at": "2026-12-08T19:30:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:30:59Z",
+          "conclusion": "skipped",
+          "name": "Compare Debug fixtures",
+          "number": 5,
+          "started_at": "2026-12-08T19:30:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:30:59Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/native-test",
+          "number": 9,
+          "started_at": "2026-12-08T19:30:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:30:59Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 10,
+          "started_at": "2026-12-08T19:30:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T19:31:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "started_at": "2026-12-08T19:30:59Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-08T20:06:21Z",
+      "conclusion": "failure",
+      "head_sha": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+      "id": 147773598675,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "regression-gate",
+      "runner_id": 1000005299,
+      "started_at": "2026-12-08T20:06:09Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-08T20:06:11Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-08T20:06:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "started_at": "2026-12-08T20:06:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:15Z",
+          "conclusion": "skipped",
+          "name": "Download dev native evidence",
+          "number": 3,
+          "started_at": "2026-12-08T20:06:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:16Z",
+          "conclusion": "success",
+          "name": "Download sanitize native evidence",
+          "number": 4,
+          "started_at": "2026-12-08T20:06:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:16Z",
+          "conclusion": "success",
+          "name": "Download macOS analysis inventory",
+          "number": 5,
+          "started_at": "2026-12-08T20:06:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:16Z",
+          "conclusion": "skipped",
+          "name": "Download Linux analysis inventory",
+          "number": 6,
+          "started_at": "2026-12-08T20:06:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:17Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@v4",
+          "number": 7,
+          "started_at": "2026-12-08T20:06:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:17Z",
+          "conclusion": "skipped",
+          "name": "Download Debug evidence",
+          "number": 8,
+          "started_at": "2026-12-08T20:06:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:17Z",
+          "conclusion": "skipped",
+          "name": "Download Release evidence",
+          "number": 9,
+          "started_at": "2026-12-08T20:06:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:17Z",
+          "conclusion": "skipped",
+          "name": "Download negative evidence",
+          "number": 10,
+          "started_at": "2026-12-08T20:06:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:18Z",
+          "conclusion": "failure",
+          "name": "Reconcile required executions with observed behavior",
+          "number": 11,
+          "started_at": "2026-12-08T20:06:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:19Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 12,
+          "started_at": "2026-12-08T20:06:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:19Z",
+          "conclusion": "success",
+          "name": "Link diagnostic artifacts",
+          "number": 13,
+          "started_at": "2026-12-08T20:06:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:19Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 26,
+          "started_at": "2026-12-08T20:06:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T20:06:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "started_at": "2026-12-08T20:06:19Z",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Historical passes do not qualify later corrected sources.",
+    "The original HOST.1 local receipts remain unchanged and retain eb9eea9 as their actual producer.",
+    "No full Dev, successful complete sanitizer gate, complete differential or successful regression-gate result is claimed.",
+    "Artifact digest checks establish retained byte integrity, not build attestation or semantic correctness."
+  ],
+  "presets": {
+    "configurations": [
+      "Release",
+      "Xcode Debug",
+      "Xcode Release"
+    ],
+    "full_native_debug_release_suite_claim": false,
+    "lint_phases": {
+      "changed": {
+        "all_exit_zero": true,
+        "units": 149
+      },
+      "whole": {
+        "all_exit_zero": true,
+        "units": 149
+      }
+    },
+    "owned_lint_translation_units": 149,
+    "producer": {
+      "build_tools": {
+        "conan": "2.34.0",
+        "python": "3.12.10",
+        "unicorn": "2.1.4"
+      },
+      "host": {
+        "architecture": "arm64",
+        "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "cpu": 3,
+        "deployment_target": "generator-default",
+        "image": "macos26",
+        "image_version": "20261130.0538.1",
+        "label": "macos-26",
+        "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+        "memory": 7516192768,
+        "os": "26.7.2",
+        "os_build": "25G332",
+        "profile": "macos-arm64-appleclang",
+        "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "sdk": "26.5",
+        "sdk_build": "25F70",
+        "system": "Darwin",
+        "toolchain": "baseline",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "lint": "success",
+      "llvm": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+      "llvm_version": "23.1.5",
+      "products": {
+        "release": {
+          "arch": "arm64",
+          "minos": "26.0",
+          "sdk": "26.5",
+          "sha256": "d215a8cc0bd623cceec1967a8cf5e035494d3835fd9a6271a80efa36e6268031"
+        },
+        "xcode_debug": {
+          "arch": "arm64",
+          "minos": "26.5",
+          "sdk": "26.5",
+          "sha256": "7ffe97022abcd1b20ef041e2b556dbf00e2a39d2315d9c3c43d2d859b5b88943"
+        },
+        "xcode_release_build": {
+          "arch": "arm64",
+          "minos": "26.5",
+          "sdk": "26.5",
+          "sha256": "3f48491cfaa05f9bfb7359c7e975943eaf159d5c38921c9996dc9ce9890e818c"
+        }
+      },
+      "revision": "7d9e119b6a67d2ffa87fdfcee89b0a9f1aaeac68",
+      "role": "presets",
+      "run_id": "48132348039-1-7d9e119b6a67d2ffa87fdfcee89b0a9f1aaeac68",
+      "stages": {
+        "layout": "success",
+        "release": "success",
+        "xcode_debug": "success",
+        "xcode_release_build": "success",
+        "xcode_release_ctest": "success"
+      }
+    },
+    "selected_ctests_per_configuration": [
+      "fixtures",
+      "cli"
+    ]
+  },
+  "regression_gate": {
+    "classification": "Required producer stages and fresh differential evidence are absent after cancelled Dev and failed sanitize; full downstream report retained.",
+    "conclusion": "failure",
+    "errors": [
+      "macos-dev: stages must be a str",
+      "macos-dev: debug=not_run",
+      "macos-dev: dev_oracles=not_run",
+      "macos-sanitize: sanitize=failure",
+      "macos-sanitize: sanitize_oracles=not_run",
+      "windows-executable-reference: stages must be a str",
+      "windows-executable-reference: matherr_wine=not_run",
+      "windows-executable-reference: executable_reference=not_run",
+      "windows-executable-reference: crt_streams=not_run",
+      "windows-executable-reference: crt_vfprintf=not_run",
+      "windows-executable-reference: crt_abort=not_run",
+      "windows-executable-reference: provider_pair=not_run",
+      "windows-integer-reference: stages must be a str",
+      "windows-integer-reference: cmp16mi=not_run",
+      "windows-integer-reference: prefixed_nop=not_run",
+      "windows-integer-reference: app_type=not_run",
+      "windows-integer-reference: amsg_exit=not_run",
+      "windows-integer-reference: guest_buffers=not_run",
+      "windows-integer-reference: tail_jump=not_run",
+      "windows-integer-reference: math_registration=not_run",
+      "windows-integer-reference: critical_section=not_run",
+      "windows-integer-reference: dynamic_tls=not_run",
+      "windows-integer-reference: bounded_call=not_run",
+      "windows-integer-reference: crt_streams=not_run",
+      "windows-integer-reference: crt_vfprintf=not_run",
+      "windows-integer-reference: virtual_protect=not_run",
+      "windows-integer-reference: startup=not_run",
+      "windows-integer-reference: provider_pair=not_run",
+      "macos-sanitize: native_tools must be a str",
+      "macos-dev: native_tools must be a str",
+      "standalone PE input checksums missing or different across macOS and Wine jobs",
+      "macos-dev: missing or invalid Windows capture decision (capture_requested)",
+      "macos-dev: missing or invalid Windows capture decision (query_requested)",
+      "macos-dev: missing host evidence run ID",
+      "macos-sanitize: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/quality/sanitize/producer.json'",
+      "macos-sanitize: differential_debug=skipped",
+      "macos-sanitize: missing or invalid debug_artifact_id",
+      "macos-dev: differential_release=not_run",
+      "macos-dev: missing or invalid release_artifact_id",
+      "macos-dev: missing or invalid release evidence run ID, attempt, or revision",
+      "macos-dev: negative_tests=not_run",
+      "macos-dev: missing or invalid negative_artifact_id",
+      "macos-dev: missing or invalid negative evidence run ID, attempt, or revision",
+      "macos-dev: abandoned",
+      "macos-sanitize: failure",
+      "windows-executable-reference: skipped",
+      "windows-integer-reference: skipped",
+      "negative tests: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/differential/negative-tests'",
+      "debug suite: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/differential/windows-x64'",
+      "debug: zero successful differential executions",
+      "release suite: required evidence producer identity is unavailable",
+      "release: zero successful differential executions",
+      "instruction qualification: x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived failed"
+    ]
+  },
+  "retained_artifacts": [
+    {
+      "bytes": 431378,
+      "github_digest_verified": true,
+      "id": 16210895104,
+      "name": "diagnostics-presets-a1",
+      "sha256": "ddd63ce84162e3b56aa6f371b384ae98fd265734c64be2a95cacd137ce80737b"
+    },
+    {
+      "bytes": 54751,
+      "github_digest_verified": true,
+      "id": 16206506645,
+      "name": "native-diagnostics-sanitize-a1",
+      "sha256": "a35835db28db06910a26b617735b520aeda8df6ebc91c5527f5d81b9e278cc2e"
+    },
+    {
+      "bytes": 17029,
+      "github_digest_verified": true,
+      "id": 16206571717,
+      "name": "native-timings-sanitize-a1",
+      "sha256": "c784d7251e5c52854985f88e022eb09760758660d25c96e47d25b98f77de2c33"
+    },
+    {
+      "bytes": 5796,
+      "github_digest_verified": true,
+      "id": 16210092013,
+      "name": "quality-presets-a1",
+      "sha256": "9eb0c0152f5c655807de2904d0f605f357f2beb81d8af870d4f0dba33cb9d106"
+    },
+    {
+      "bytes": 63813,
+      "github_digest_verified": true,
+      "id": 16210108228,
+      "name": "regression-coverage",
+      "sha256": "1b17b5a791766fba60106c3a59dc41a6cad9879fcfbb88f0fe0fd5f5359a997f"
+    }
+  ],
+  "retrieval": {
+    "artifacts": "Original ZIP bytes; every retained ZIP matches its GitHub-advertised SHA-256 and byte length.",
+    "date_utc": "2026-12-08",
+    "logs": "Complete connector-decoded UTF-8 job text, including returned BOM and final LF. Hashes describe those retained bytes, not an independently downloaded GitHub log ZIP.",
+    "operations": "Read-only GitHub run, job, commit and artifact reads; no rerun or workflow dispatch.",
+    "selection": "The complete run artifact listing is retained. Five relevant native/presets/gate artifacts are downloaded; unrelated Windows input/reference archives are listed but not copied.",
+    "unavailable": "macos-dev log endpoint returned HTTP404 BlobNotFound; the API error is retained. Metadata records no runner and no steps. No execution or cancellation cause is inferred."
+  },
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-08T18:37:05Z",
+    "event": "pull_request",
+    "head_sha": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+    "html_url": "https://github.com/RecastIR/forge/actions/runs/48132348039",
+    "id": 48132348039,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-08T20:06:21Z"
+  },
+  "sanitize": {
+    "abi_observer_and_llvm_tools": "Selected LLVM23.1.5 package, separate from the native C/C++ compiler.",
+    "classification": "task_related_F1_test_regression",
+    "complete_gate_pass": false,
+    "ctest_total": 67,
+    "failed": 1,
+    "failed_test": "build_config",
+    "failure": "BuildConfig.test_missing_differential_tool_ignores_path expects missing selected-package opt; native ABI observation reaches missing selected-package clang first.",
+    "native_compiler": "AppleClang21.0.0.21000101 via /usr/bin/cc and /usr/bin/c++; see configure log.",
+    "passed": 66,
+    "skipped": 0,
+    "stages_tsv": "stage\tseconds\texit_code\nsanitize Debug CMake configure\t6.4\t0\nsanitize Debug build\t420.6\t0\nsanitize Debug CTest\t882.5\t8\nsanitize\t1309\t2\n",
+    "tests": [
+      {
+        "name": "runtime_contract",
+        "result": "passed",
+        "seconds": "4.33907"
+      },
+      {
+        "name": "runtime_process_admission",
+        "result": "passed",
+        "seconds": "0.140449"
+      },
+      {
+        "name": "runtime_memory_qualification",
+        "result": "passed",
+        "seconds": "36.4103"
+      },
+      {
+        "name": "runtime_sleep_adapter",
+        "result": "passed",
+        "seconds": "0.0734186"
+      },
+      {
+        "name": "runtime_host_output",
+        "result": "passed",
+        "seconds": "0.0790368"
+      },
+      {
+        "name": "runtime_startup_contract",
+        "result": "passed",
+        "seconds": "0.0643255"
+      },
+      {
+        "name": "runtime_c_smoke",
+        "result": "passed",
+        "seconds": "0.0839439"
+      },
+      {
+        "name": "runtime_ir_smoke",
+        "result": "passed",
+        "seconds": "0.0689016"
+      },
+      {
+        "name": "integer_semantics",
+        "result": "passed",
+        "seconds": "0.132799"
+      },
+      {
+        "name": "asm_info_lifetime",
+        "result": "passed",
+        "seconds": "0.0814043"
+      },
+      {
+        "name": "native_abi_contract",
+        "result": "passed",
+        "seconds": "0.1126"
+      },
+      {
+        "name": "runtime_target_profile",
+        "result": "passed",
+        "seconds": "0.211264"
+      },
+      {
+        "name": "compilation_scalability_harness",
+        "result": "passed",
+        "seconds": "0.24614"
+      },
+      {
+        "name": "compilation_scalability_summary",
+        "result": "passed",
+        "seconds": "21.6774"
+      },
+      {
+        "name": "windows_fixture_manifests",
+        "result": "passed",
+        "seconds": "0.0781437"
+      },
+      {
+        "name": "windows_fixture_manifest_validation",
+        "result": "passed",
+        "seconds": "0.0733745"
+      },
+      {
+        "name": "windows_fixture_shape",
+        "result": "passed",
+        "seconds": "0.103963"
+      },
+      {
+        "name": "windows_reference_runner",
+        "result": "passed",
+        "seconds": "0.532565"
+      },
+      {
+        "name": "windows_provider_pair_reference",
+        "result": "passed",
+        "seconds": "0.891233"
+      },
+      {
+        "name": "windows_fatal_reference",
+        "result": "passed",
+        "seconds": "0.129383"
+      },
+      {
+        "name": "windows_reference_lifecycle",
+        "result": "passed",
+        "seconds": "12.4718"
+      },
+      {
+        "name": "windows_reference_reliability",
+        "result": "passed",
+        "seconds": "2.1695"
+      },
+      {
+        "name": "windows_reference_symbolize",
+        "result": "passed",
+        "seconds": "0.215898"
+      },
+      {
+        "name": "windows_differential_runner",
+        "result": "passed",
+        "seconds": "3.967"
+      },
+      {
+        "name": "differential_coverage",
+        "result": "passed",
+        "seconds": "5.9018"
+      },
+      {
+        "name": "instruction_qualification",
+        "result": "passed",
+        "seconds": "0.206085"
+      },
+      {
+        "name": "instruction_qualification_validation",
+        "result": "passed",
+        "seconds": "8.13194"
+      },
+      {
+        "name": "instruction_qualification_evidence",
+        "result": "passed",
+        "seconds": "2.90548"
+      },
+      {
+        "name": "research_evidence",
+        "result": "passed",
+        "seconds": "2.66485"
+      },
+      {
+        "name": "provider_pair_evidence",
+        "result": "passed",
+        "seconds": "0.172194"
+      },
+      {
+        "name": "reference_reliability_evidence",
+        "result": "passed",
+        "seconds": "5.23252"
+      },
+      {
+        "name": "build_config",
+        "result": "failed",
+        "seconds": "352.51"
+      },
+      {
+        "name": "build_provisioning",
+        "result": "passed",
+        "seconds": "92.7947"
+      },
+      {
+        "name": "cpp_style",
+        "result": "passed",
+        "seconds": "38.4387"
+      },
+      {
+        "name": "fixtures",
+        "result": "passed",
+        "seconds": "8.25981"
+      },
+      {
+        "name": "reference_process_exit",
+        "result": "passed",
+        "seconds": "0.162752"
+      },
+      {
+        "name": "provider_pair_shape",
+        "result": "passed",
+        "seconds": "1.42857"
+      },
+      {
+        "name": "input_lifetime",
+        "result": "passed",
+        "seconds": "0.256158"
+      },
+      {
+        "name": "recovery_contract",
+        "result": "passed",
+        "seconds": "0.459742"
+      },
+      {
+        "name": "lift_contract",
+        "result": "passed",
+        "seconds": "0.625551"
+      },
+      {
+        "name": "lift_command",
+        "result": "passed",
+        "seconds": "0.539514"
+      },
+      {
+        "name": "target_contract",
+        "result": "passed",
+        "seconds": "0.525602"
+      },
+      {
+        "name": "native_archive_contract",
+        "result": "passed",
+        "seconds": "5.60249"
+      },
+      {
+        "name": "executable_contract",
+        "result": "passed",
+        "seconds": "5.23373"
+      },
+      {
+        "name": "executable_object",
+        "result": "passed",
+        "seconds": "2.58752"
+      },
+      {
+        "name": "executable_readiness",
+        "result": "passed",
+        "seconds": "31.3946"
+      },
+      {
+        "name": "metadata",
+        "result": "passed",
+        "seconds": "0.594176"
+      },
+      {
+        "name": "dependencies",
+        "result": "passed",
+        "seconds": "4.05339"
+      },
+      {
+        "name": "malformed",
+        "result": "passed",
+        "seconds": "5.89447"
+      },
+      {
+        "name": "cli",
+        "result": "passed",
+        "seconds": "13.8389"
+      },
+      {
+        "name": "discovery",
+        "result": "passed",
+        "seconds": "9.46433"
+      },
+      {
+        "name": "lift",
+        "result": "passed",
+        "seconds": "45.1941"
+      },
+      {
+        "name": "guest_imports",
+        "result": "passed",
+        "seconds": "20.0537"
+      },
+      {
+        "name": "provider_pair_boundary",
+        "result": "passed",
+        "seconds": "1.22619"
+      },
+      {
+        "name": "codegen",
+        "result": "passed",
+        "seconds": "14.3701"
+      },
+      {
+        "name": "native",
+        "result": "passed",
+        "seconds": "22.3172"
+      },
+      {
+        "name": "differential",
+        "result": "passed",
+        "seconds": "13.2201"
+      },
+      {
+        "name": "native_executable",
+        "result": "passed",
+        "seconds": "68.7027"
+      },
+      {
+        "name": "native_console",
+        "result": "passed",
+        "seconds": "173.227"
+      },
+      {
+        "name": "guest_stack",
+        "result": "passed",
+        "seconds": "85.024"
+      },
+      {
+        "name": "guest_image",
+        "result": "passed",
+        "seconds": "75.9521"
+      },
+      {
+        "name": "guest_jump",
+        "result": "passed",
+        "seconds": "16.9863"
+      },
+      {
+        "name": "guest_indirect",
+        "result": "passed",
+        "seconds": "18.0235"
+      },
+      {
+        "name": "guest_checked_memory",
+        "result": "passed",
+        "seconds": "1.35722"
+      },
+      {
+        "name": "guest_service_abi",
+        "result": "passed",
+        "seconds": "16.0273"
+      },
+      {
+        "name": "guest_lstrlen",
+        "result": "passed",
+        "seconds": "3.47469"
+      },
+      {
+        "name": "guest_process",
+        "result": "passed",
+        "seconds": "38.5395"
+      }
+    ]
+  },
+  "schema": "forge.host-historical-ci-retention.v1",
+  "scope": "Historical HOST.1 native observations, not qualification of HOST.1a.",
+  "source": {
+    "base": "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+    "exact_head_and_merge_tree": "81ba629f385104bf36c1b430b19c85293ae247c1",
+    "executed_checkout": "7d9e119b6a67d2ffa87fdfcee89b0a9f1aaeac68",
+    "pr_head": "8a13178853461d0887545ce5f9f8ee7a12ec4118"
+  }
+}

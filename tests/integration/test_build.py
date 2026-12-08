@@ -404,10 +404,63 @@ class BuildConfig(BuildCase):
             (tools / name).symlink_to(LLVM_BIN / name)
         return package, tools
 
+    def test_core_abi_observation_requires_only_selected_clang(self):
+        package, tools = self.llvm_package_with_tools("clang")
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        configured = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", env=env)
+        self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
+        cache = read_cache(self.tmp / "configure")
+        self.assertEqual(Path(cache["clang"]), tools / "clang")
+        observation = self.tmp / "configure/compiler/native-abi.ll"
+        self.assertIn("@forge_native_layout_forge_rt_artifact", observation.read_text())
+        # These consumers are disabled. Their missing selected-package tools
+        # must not turn into new compiler-core requirements or PATH selections.
+        for tool in ("opt", "llc", "llvm-ar", "llvm-mc", "lld-link", "llvm-dlltool"):
+            self.assertFalse((tools / tool).exists())
+            self.assertNotIn(tool, cache)
+
+    def test_missing_abi_clang_ignores_path(self):
+        package, tools = self.llvm_package_with_tools()
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        self.assertEqual(Path(shutil.which("clang", path=env["PATH"])), LLVM_BIN / "clang")
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", env=env)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Missing required LLVM tool 'clang'", " ".join(failed.stderr.split()))
+        self.assertFalse((tools / "clang").exists())
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
+    def test_rejects_unrelated_explicit_abi_clang(self):
+        package, _ = self.llvm_package_with_tools("clang")
+        other = self.tmp / "other clang"
+        other.write_text(f'#!/bin/sh\nexec {shlex.quote(str(LLVM_BIN / "clang"))} "$@"\n')
+        other.chmod(0o755)
+        self.assertIn("clang version", self.invoke(other, "--version"))
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", f"-Dclang:FILEPATH={other}")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Conflicting clang", " ".join(failed.stderr.split()))
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
+    def test_selected_clang_must_produce_target_abi_observation(self):
+        package, tools = self.llvm_package_with_tools()
+        clang = tools / "clang"
+        # Run the actual selected compiler with an unavailable target. A real
+        # compilation failure must retain the ABI-observation diagnostic.
+        clang.write_text(f'#!/bin/sh\nexec {shlex.quote(str(LLVM_BIN / "clang"))} "$@" '
+                         '--target=unknown-unknown-unknown\n')
+        clang.chmod(0o755)
+        self.assertIn("clang version", self.invoke(clang, "--version"))
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Cannot independently observe the selected target's native ABI", " ".join(failed.stderr.split()))
+        # The native observer supplies its resolved CPU. LLVM 23 rejects that
+        # option for the unavailable target before diagnosing its triple.
+        self.assertIn("unsupported option '-mcpu=' for target 'unknown-unknown-unknown'", failed.stderr)
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
     def test_missing_differential_tool_ignores_path(self):
         if sys.platform != "darwin":
             self.skipTest("the differential harness configures on macOS")
-        package, _ = self.llvm_package_with_tools()
+        package, _ = self.llvm_package_with_tools("clang")
         env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
         failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF",
                                     f"-DFORGE_DIFFERENTIAL_IR={self.tmp / 'lift.ll'}", env=env)

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "net1a-diagnostic-false-pass-reproduction",
+  "qualification_level": "development reproduction of the reviewed verifier, not a new native capture",
+  "reviewed_revision": "51441f27fefc1b92aca82694b93d811118979075",
+  "source_files": [
+    {
+      "path": "docs/research/guest-networking-qualification/tool/go.mod",
+      "sha256": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/qualify.go",
+      "sha256": "d11ce329dee0009d0cb00b2a65ab1be29daffc11e217444ab374031dd9562170"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/model.go",
+      "sha256": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c"
+    },
+    {
+      "path": "docs/research/guest-networking-qualification/tool/native_semantics.go",
+      "sha256": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c"
+    }
+  ],
+  "reproduction_test": {
+    "local_path": "/workspace/scratch/9fbb274d3252/net1a-diagnostic-repro-51441/diagnostic_repro_test.go",
+    "sha256": "82d003e8e4a554b010f586195077c1cc0180acf25b137d35f6942c08813a0716",
+    "repeatable_repository_test": "TestReviewedVerifierExecutionDiagnosticGap in tool/execution_policy_test.go"
+  },
+  "original_receipt": {
+    "path": "docs/research/guest-networking-qualification/evidence/darwin-asan-4c8fdb4/receipt.json",
+    "sha256": "cbe030efbb6d0c7c962c4809ad90880f78532ab06aeb72d4fa4a432f43c7d457",
+    "capture_id": "darwin-asan-4c8fdb42c71f-run48100355342-attempt1",
+    "producer": "4c8fdb42c71f4bb07a7f857620c34bd5ce498108",
+    "profile": "darwin-asan",
+    "outcome": "passed",
+    "execution_exit": 0,
+    "execution_timed_out": false,
+    "execution_stderr_bytes": 0,
+    "stdout_sha256": "e073969e8369f91452c88e8ce788195ccab3637badc9fa21f1f1add5774933a2",
+    "observations": 11,
+    "provider_archive": "accepted"
+  },
+  "command": {
+    "argv": [
+      "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+      "test",
+      "-count=1",
+      "-run",
+      "TestDiagnosticBaselineProbe",
+      "-v",
+      "."
+    ],
+    "cwd": "/workspace/scratch/9fbb274d3252/net1a-diagnostic-repro-51441",
+    "environment_overrides": {
+      "NET1_REPRO_ROOT": "/workspace/scratch/9fbb274d3252/forge",
+      "GOWORK": "off",
+      "GOFLAGS": "",
+      "GOENV": "off",
+      "CGO_ENABLED": "0"
+    },
+    "timeout_seconds": 60,
+    "exit": 0,
+    "timed_out": false,
+    "stdout": "=== RUN   TestDiagnosticBaselineProbe\n    diagnostic_repro_test.go:36: baseline=51441f27fefc1b92aca82694b93d811118979075 original_capture=darwin-asan-4c8fdb42c71f-run48100355342-attempt1 original_receipt_sha256=cbe030efbb6d0c7c962c4809ad90880f78532ab06aeb72d4fa4a432f43c7d457 rows=11 original_artifact=accepted\n=== RUN   TestDiagnosticBaselineProbe/ASan\n    diagnostic_repro_test.go:56: mutation=ASan receipt_sha256=b45c5947982998c370beb27124f9bfa3ab076cd972f58a7859d8c8218543ad4f exit=0 timeout=false raw_and_normalized_unchanged=true validateReceipt=ACCEPTED(11) validateBoundReceipt=ACCEPTED(11) immutable_provider_archive=REJECTED(artifact receipt bytes differ from registered receipt)\n=== RUN   TestDiagnosticBaselineProbe/UBSan\n    diagnostic_repro_test.go:56: mutation=UBSan receipt_sha256=05074d62803903817aefb30008a6735d27d34e26fd51e760dd2fa2e812f666bb exit=0 timeout=false raw_and_normalized_unchanged=true validateReceipt=ACCEPTED(11) validateBoundReceipt=ACCEPTED(11) immutable_provider_archive=REJECTED(artifact receipt bytes differ from registered receipt)\n--- PASS: TestDiagnosticBaselineProbe (0.38s)\n    --- PASS: TestDiagnosticBaselineProbe/ASan (0.14s)\n    --- PASS: TestDiagnosticBaselineProbe/UBSan (0.12s)\nPASS\nok  \trecastir.local/net1qualification\t0.378s\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "diagnostic": "ASan",
+      "altered_receipt_sha256": "b45c5947982998c370beb27124f9bfa3ab076cd972f58a7859d8c8218543ad4f",
+      "exit": 0,
+      "timed_out": false,
+      "raw_and_normalized_unchanged": true,
+      "validateReceipt": {
+        "outcome": "accepted",
+        "observations": 11,
+        "layer": "command and semantic validation"
+      },
+      "validateBoundReceipt": {
+        "outcome": "accepted",
+        "observations": 11,
+        "layer": "recomputed receipt digest plus command and semantic validation"
+      },
+      "provider_archive": {
+        "outcome": "rejected",
+        "reason": "artifact receipt bytes differ from registered receipt",
+        "receipt_binding_digest_recomputed": true,
+        "archive_and_provider_records_unchanged": true
+      },
+      "injected_execution_stderr": "==4242==ERROR: AddressSanitizer: heap-use-after-free on address 0x1234\n"
+    },
+    {
+      "diagnostic": "UBSan",
+      "altered_receipt_sha256": "05074d62803903817aefb30008a6735d27d34e26fd51e760dd2fa2e812f666bb",
+      "exit": 0,
+      "timed_out": false,
+      "raw_and_normalized_unchanged": true,
+      "validateReceipt": {
+        "outcome": "accepted",
+        "observations": 11,
+        "layer": "command and semantic validation"
+      },
+      "validateBoundReceipt": {
+        "outcome": "accepted",
+        "observations": 11,
+        "layer": "recomputed receipt digest plus command and semantic validation"
+      },
+      "provider_archive": {
+        "outcome": "rejected",
+        "reason": "artifact receipt bytes differ from registered receipt",
+        "receipt_binding_digest_recomputed": true,
+        "archive_and_provider_records_unchanged": true
+      },
+      "injected_execution_stderr": "native.cpp:20:3: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'\n"
+    }
+  ],
+  "limitations": [
+    "No historical receipt, provider metadata, or original artifact archive was changed.",
+    "The altered receipt is accepted only at the demonstrated command/semantic and recomputed-envelope layers; the immutable provider archive rejects it.",
+    "Injected diagnostics are controlled mutations, not observed native sanitizer failures.",
+    "The reviewed source inventory is copied from the exact committed revision; this is not a claim that the old inventory qualified all possible working-tree build inputs."
+  ]
+}

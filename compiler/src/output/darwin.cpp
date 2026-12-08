@@ -2,11 +2,14 @@
 
 #include "compilation_profile.h"
 #include "diagnostic.h"
+#include "forge/native_archive_expected.h"
+#include "native_archive.h"
 #include "output/build_environment.h"
 #include "target/configuration.h"
 #include "target/native_abi.h"
 
 #include "llvm/ADT/ScopeExit.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/Object/Archive.h"
 #include "llvm/Object/MachO.h"
 #include "llvm/Support/Endian.h"
@@ -76,8 +79,8 @@ namespace forge::darwin {
             return *deployment;
         }
 
-        void compareContract(const object::MachOObjectFile &object, const object::SymbolRef &symbol,
-                             ArrayRef<uint8_t> expected) {
+        StringRef contractBytes(const object::MachOObjectFile &object,
+                                const object::SymbolRef &symbol, size_t size) {
             auto address = symbol.getAddress();
             auto section = symbol.getSection();
 
@@ -110,22 +113,206 @@ namespace forge::darwin {
                                       FailureCode::NativeArtifact);
             }
 
-            if (offset > bytes->size() || expected.size() > bytes->size() - offset ||
-                bytes->slice(offset, offset + expected.size()) !=
-                    StringRef(reinterpret_cast<const char *>(expected.data()), expected.size())) {
-                throw InspectionError("native archive ABI/layout/header identity is incompatible",
+            if (offset > bytes->size() || size > bytes->size() - offset) {
+                throw InspectionError("native archive contract exceeds its stored section bytes",
                                       FailureCode::NativeArtifact);
             }
 
             for (const auto &relocation : (*section)->relocations()) {
                 // Any relocation in the contract's section invalidates its independently
                 // observed bytes; the contract producer emits a relocation-free array.
-                if (relocation.getOffset() < offset + expected.size() &&
-                    relocation.getOffset() >= offset) {
+                if (relocation.getOffset() < offset + size && relocation.getOffset() >= offset) {
                     throw InspectionError("native archive contract contains relocations",
                                           FailureCode::NativeArtifact);
                 }
             }
+
+            // The object owns the section. Callers consume this borrow before the
+            // owning archive-member binary is destroyed at the end of the loop.
+            return bytes->slice(offset, offset + size);
+        }
+
+        void compareContract(const object::MachOObjectFile &object, const object::SymbolRef &symbol,
+                             ArrayRef<uint8_t> expected) {
+            if (contractBytes(object, symbol, expected.size()) !=
+                StringRef(reinterpret_cast<const char *>(expected.data()), expected.size())) {
+                throw InspectionError("native archive ABI/layout/header identity is incompatible",
+                                      FailureCode::NativeArtifact);
+            }
+        }
+
+        object::SymbolRef requireMemberSymbol(const object::MachOObjectFile &object,
+                                              StringRef wanted) {
+            std::optional<object::SymbolRef> found;
+
+            for (const auto &symbol : object.symbols()) {
+                auto name = symbol.getName();
+
+                if (!name) {
+                    throw InspectionError("unreadable native member symbol: " +
+                                              toString(name.takeError()),
+                                          FailureCode::NativeArtifact);
+                }
+
+                if (*name != wanted) {
+                    continue;
+                }
+
+                auto flags = symbol.getFlags();
+
+                if (!flags) {
+                    throw InspectionError("unreadable native member symbol: " +
+                                              toString(flags.takeError()),
+                                          FailureCode::NativeArtifact);
+                }
+
+                if (*flags & object::BasicSymbolRef::SF_Undefined) {
+                    continue;
+                }
+
+                if (found) {
+                    throw InspectionError("duplicate native implementation-member observation",
+                                          FailureCode::NativeArtifact);
+                }
+
+                found = symbol;
+            }
+
+            if (!found) {
+                throw InspectionError("missing native implementation-member observation: " +
+                                          wanted.str(),
+                                      FailureCode::NativeArtifact);
+            }
+
+            return *found;
+        }
+
+        uint64_t memberWord(StringRef bytes, size_t index) {
+            return support::endian::read64le(bytes.data() + index * sizeof(uint64_t));
+        }
+
+        archive_contract::Digest memberDigest(StringRef bytes, size_t index) {
+            archive_contract::Digest digest{};
+
+            for (auto &word : digest) {
+                word = memberWord(bytes, index++);
+            }
+
+            return digest;
+        }
+
+        using Producer = std::array<uint64_t, ForgeMemberDeployment - ForgeMemberProducer>;
+
+        struct MemberObservation {
+            size_t index;
+            Producer producer;
+        };
+
+        MemberObservation validateMember(const object::MachOObjectFile &object, ArchiveRole role,
+                                         ArrayRef<uint8_t> abi,
+                                         std::span<const archive_contract::Member> inventory,
+                                         uint32_t deployment, uint64_t linkedSanitizers) {
+            const auto contract = requireMemberSymbol(object, "forge_native_member_contract");
+            const auto size = requireMemberSymbol(object, "forge_native_member_contract_size");
+            const size_t prefixBytes = ForgeMemberPrefixWords * sizeof(uint64_t);
+            const size_t expectedSize = prefixBytes + abi.size();
+
+            if (memberWord(contractBytes(object, size, sizeof(uint64_t)), 0) != expectedSize) {
+                throw InspectionError(
+                    "native implementation-member observation size is incompatible",
+                    FailureCode::NativeArtifact);
+            }
+
+            const auto bytes = contractBytes(object, contract, expectedSize);
+
+            if (memberWord(bytes, ForgeMemberMagic) != FORGE_NATIVE_MEMBER_MAGIC ||
+                memberWord(bytes, ForgeMemberVersion) != FORGE_NATIVE_MEMBER_VERSION ||
+                memberWord(bytes, ForgeMemberRole) != static_cast<uint64_t>(role)) {
+                throw InspectionError("native implementation-member schema or role is incompatible",
+                                      FailureCode::NativeArtifact);
+            }
+
+            const auto identity = memberDigest(bytes, ForgeMemberPath);
+            const auto member =
+                std::find_if(inventory.begin(), inventory.end(),
+                             [&](const auto &entry) { return entry.identity == identity; });
+
+            if (member == inventory.end()) {
+                throw InspectionError("unexpected native implementation member identity",
+                                      FailureCode::NativeArtifact);
+            }
+
+            if (memberDigest(bytes, ForgeMemberSource) != member->source ||
+                memberDigest(bytes, ForgeMemberHeaders) != archive_contract::Headers ||
+                memberDigest(bytes, ForgeMemberSourceOptions) != member->options) {
+                throw InspectionError("stale native implementation source/header/build identity: " +
+                                          std::string(member->path),
+                                      FailureCode::NativeArtifact);
+            }
+
+            if (bytes.drop_front(prefixBytes) !=
+                StringRef(reinterpret_cast<const char *>(abi.data()), abi.size())) {
+                throw InspectionError("native implementation ABI/layout/target is incompatible: " +
+                                          std::string(member->path),
+                                      FailureCode::NativeArtifact);
+            }
+
+            const auto minimum = memberWord(bytes, ForgeMemberDeployment);
+            const auto major = minimum / 10000;
+            const auto minor = (minimum / 100) % 100;
+            const auto patch = minimum % 100;
+
+            if (major > UINT16_MAX || ((major << 16) | (minor << 8) | patch) != deployment) {
+                throw InspectionError("native member compiler and Mach-O deployment disagree: " +
+                                          std::string(member->path),
+                                      FailureCode::NativeArtifact);
+            }
+
+            if (memberWord(bytes, ForgeMemberSanitizers) & ~linkedSanitizers) {
+                throw InspectionError(
+                    "native member requires unavailable sanitizer link options: " +
+                        std::string(member->path),
+                    FailureCode::NativeArtifact);
+            }
+
+            Producer producer{};
+
+            for (size_t index = 0; index != producer.size(); ++index) {
+                producer[index] = memberWord(bytes, ForgeMemberProducer + index);
+            }
+
+            return {static_cast<size_t>(member - inventory.begin()), producer};
+        }
+
+        uint64_t sanitizerLinkOptions(std::span<const std::string> flags) {
+            uint64_t result = 0;
+
+            for (StringRef flag : flags) {
+                const bool remove = flag.consume_front("-fno-sanitize=");
+
+                if (!remove && !flag.consume_front("-fsanitize=")) {
+                    continue;
+                }
+
+                SmallVector<StringRef> choices;
+                flag.split(choices, ',');
+
+                for (const auto choice : choices) {
+                    uint64_t mask = 0;
+
+                    if (choice == "address" || (remove && choice == "all")) {
+                        mask |= ForgeSanitizerAddress;
+                    }
+
+                    if (choice == "undefined" || (remove && choice == "all")) {
+                        mask |= ForgeSanitizerUndefined;
+                    }
+
+                    result = remove ? result & ~mask : result | mask;
+                }
+            }
+
+            return result;
         }
 
         std::pair<size_t, size_t> validateContractSymbols(const object::MachOObjectFile &object,
@@ -239,7 +426,8 @@ namespace forge::darwin {
         return observation;
     }
 
-    uint32_t validateArchive(const fs::path &path, ArchiveRole role) {
+    uint32_t validateArchive(const fs::path &path, ArchiveRole role,
+                             std::span<const std::string> linkFlags) {
         auto binary = object::createBinary(path.native());
 
         if (!binary) {
@@ -256,6 +444,13 @@ namespace forge::darwin {
         }
 
         const auto expected = expectedNativeABIContract();
+        const std::span<const archive_contract::Member> inventory =
+            role == ArchiveRole::Runtime
+                ? std::span<const archive_contract::Member>(archive_contract::Runtime)
+                : std::span<const archive_contract::Member>(archive_contract::Startup);
+        std::vector<bool> seen(inventory.size());
+        std::optional<Producer> producer;
+        const auto linkedSanitizers = sanitizerLinkOptions(linkFlags);
         size_t contracts = 0;
         size_t sizes = 0;
         uint32_t minimumDeployment = 0;
@@ -272,10 +467,36 @@ namespace forge::darwin {
             }
 
             const auto *mach = dyn_cast<object::MachOObjectFile>(member->get());
-            minimumDeployment =
-                std::max(minimumDeployment,
-                         validateMachO(mach, Product::Object, FailureCode::NativeArtifact));
+            const auto deployment =
+                validateMachO(mach, Product::Object, FailureCode::NativeArtifact);
+            minimumDeployment = std::max(minimumDeployment, deployment);
+            const auto observed =
+                validateMember(*mach, role, expected, inventory, deployment, linkedSanitizers);
+            const auto &source = inventory[observed.index];
+
+            if (seen[observed.index]) {
+                throw InspectionError("duplicate native implementation member: " +
+                                          std::string(source.path),
+                                      FailureCode::NativeArtifact);
+            }
+
+            if (producer && *producer != observed.producer) {
+                throw InspectionError("mixed native implementation producer configurations: " +
+                                          std::string(source.path),
+                                      FailureCode::NativeArtifact);
+            }
+
+            seen[observed.index] = true;
+            producer = observed.producer;
             const auto counts = validateContractSymbols(*mach, role, expected);
+
+            if ((counts.first || counts.second) &&
+                source.path != "runtime/src/native_contract.cpp") {
+                throw InspectionError(
+                    "native archive observation has the wrong implementation owner",
+                    FailureCode::NativeArtifact);
+            }
+
             contracts += counts.first;
             sizes += counts.second;
         }
@@ -289,6 +510,14 @@ namespace forge::darwin {
             throw InspectionError("native archive requires exactly one compatible ABI/layout "
                                   "observation for its runtime/startup role",
                                   FailureCode::NativeArtifact);
+        }
+
+        for (size_t index = 0; index != inventory.size(); ++index) {
+            if (!seen[index]) {
+                throw InspectionError("missing required native implementation member: " +
+                                          std::string(inventory[index].path),
+                                      FailureCode::NativeArtifact);
+            }
         }
 
         return minimumDeployment;

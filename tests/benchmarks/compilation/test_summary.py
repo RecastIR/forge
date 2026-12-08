@@ -1,5 +1,12 @@
 """Small evidence-integrity and scenario-contract tests; no compiler workload runs."""
 
+import faulthandler
+
+if __name__ == "__main__":
+    # Include imports and test collection in diagnostics before the unchanged
+    # 30-second CTest limit. This only dumps; it does not interrupt execution.
+    faulthandler.dump_traceback_later(25)
+
 import copy
 import contextlib
 import hashlib
@@ -629,6 +636,9 @@ class CaptureVerifierTests(unittest.TestCase):
 if __name__ == "__main__":
     # Keep the existing lightweight CTest entry while exercising all evidence
     # consumers. No native scale matrix or compiler process is launched here.
-    unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
-                                     "test_verification", "test_ledger_evidence", "test_calibration_evidence",
-                                     *sys.argv[1:]])
+    try:
+        unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
+                                         "test_verification", "test_ledger_evidence", "test_calibration_evidence",
+                                         *sys.argv[1:]])
+    finally:
+        faulthandler.cancel_dump_traceback_later()

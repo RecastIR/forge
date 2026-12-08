@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <filesystem>
 #include <optional>
+#include <span>
+#include <string>
 
 namespace forge {
     class ResolvedTarget;
@@ -22,7 +24,8 @@ namespace forge {
                                          bool measureText);
         ProductObservation verifyObject(const std::filesystem::path &path,
                                         const ResolvedTarget &target, bool measureText);
-        uint32_t validateArchive(const std::filesystem::path &path, ArchiveRole role);
+        uint32_t validateArchive(const std::filesystem::path &path, ArchiveRole role,
+                                 std::span<const std::string> linkFlags = {});
         void validateLinker(const ExecutableToolchain &tools);
         std::filesystem::path linkExecutable(const std::filesystem::path &object,
                                              const ExecutableToolchain &tools,

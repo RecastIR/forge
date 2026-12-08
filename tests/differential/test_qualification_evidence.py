@@ -1,16 +1,19 @@
-"""Hermetic adapter controls; mocked validation results are never real evidence."""
+"""Owner/adapter controls; synthetic records are never qualification evidence."""
 
 import copy
 import contextlib
 import io
 import json
 import os
+import re
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
 from pathlib import Path
 from unittest import mock
+from zipfile import ZipFile
 
 import qualification_evidence as evidence
 
@@ -85,7 +88,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 9)
+        self.assertEqual(len(cases), 20)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -149,7 +152,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 9)
+        self.assertEqual(len(structural), 20)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -343,6 +346,24 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
         self.assertEqual(len(audit["categories"]), 49)
         self.assertTrue(all(row["qualification_status"] == "unknown" for row in audit["categories"]))
 
+    def test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims(self):
+        import qualification
+
+        cases, _ = self.project(synthetic_hosted_result())
+        report = qualification.evaluate(qualification.read_json(qualification.ASSOCIATIONS), cases,
+                                        evidence.CONFIGURATIONS, qualification.read_json(qualification.BASELINE))
+        sequences = [row for row in report["forms"]
+                     if row["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        self.assertTrue(all(row["kind"] == "sequence" and row["status"] == "qualified" for row in sequences))
+        for form in report["forms"]:
+            if form["kind"] == "instruction" or form["id"] in {
+                    "x86-64.sequence.cmp-mov-lea-jb.leaf", "x86-64.observation.stack-overlap-readback.leaf"}:
+                self.assertNotEqual(form["status"], "qualified", form["id"])
+                if form["admission"]["status"] != "unsupported":
+                    self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
+                                        for row in form["obligations"]), form["id"])
+
     def test_failed_owner_imports_no_success_and_preserves_exact_failure(self):
         report = synthetic_hosted_result()
         report["gate"] = "failed"
@@ -481,8 +502,9 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             self.assertEqual(saved["mode"], "hosted-ordinary")
             self.assertEqual(saved["evidence"]["pilot"]["status"], "not-run")
             qualified = [row for row in saved["forms"] if row["status"] == "qualified"]
-            self.assertEqual(len(qualified), 2)
-            self.assertTrue(all(row["kind"] == "observation" for row in qualified))
+            self.assertEqual(len(qualified), 13)
+            self.assertEqual(sum(row["kind"] == "observation" for row in qualified), 7)
+            self.assertEqual(sum(row["kind"] == "sequence" for row in qualified), 6)
             self.assertEqual(json.loads((root / "differential/coverage/coverage.json").read_bytes())["gate"], "passed")
 
     def test_bridge_failure_fails_requested_check_and_retains_owner_report(self):
@@ -563,7 +585,9 @@ class OrdinaryFailureAccountingTests(unittest.TestCase):
         self.assertEqual(case["configurations"]["differential-release-baseline"]["status"], "failed")
         self.assertEqual(case["configurations"]["differential-release-o2"]["status"], "unavailable")
         self.assertEqual(case["configurations"]["differential-release-wine"]["status"], "unavailable")
-        self.assertIn("synthetic mismatch", metadata["ordinary_owner"]["case_outcomes"][2]["reason"])
+        failure = next(row for row in metadata["ordinary_owner"]["case_outcomes"]
+                       if row["fixture_id"] == "arithmetic/flag_add" and row["config"] == "release")
+        self.assertIn("synthetic mismatch", failure["reason"])
 
     def test_required_variant_build_and_execution_stage_failures_are_precise(self):
         import differential
@@ -709,6 +733,454 @@ class OrdinaryFailureAccountingTests(unittest.TestCase):
         self.assertEqual(failure["failure_scope"], "fixture-variant")
         self.assertIn("not individual projected effects", failure["observation_scope"])
         self.assertNotIn("observation", failure["provenance"]["owner_outcome"])
+
+
+class IndependentCaptureAccountingTests(unittest.TestCase):
+    """Synthetic owner results exercise the existing adapter, never execution."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.inputs = {"schema": "synthetic-adapter-test-only"}
+        self.input_raw = (json.dumps(self.inputs, indent=2) + "\n").encode()
+        (self.root / "input.json").write_bytes(self.input_raw)
+        self.validation = mock.patch.object(evidence.pilot, "validate_input_provenance")
+        self.owner = mock.patch.object(evidence.pilot, "validate_independent_receipt", return_value=True)
+        self.contract = mock.patch.object(evidence, "validate_independent_contract", return_value="v3")
+        self.applicability = mock.patch.object(evidence, "source_applicability", return_value={"status": "unchanged"})
+        self.history = mock.patch.object(evidence, "History")
+        self.validator = self.validation.start()
+        self.reader = self.owner.start()
+        self.resolve_contract = self.contract.start()
+        self.assess = self.applicability.start()
+        self.history.start().return_value.commit.return_value = "a" * 40
+        for patch in (self.validation, self.owner, self.contract, self.applicability, self.history):
+            self.addCleanup(patch.stop)
+
+    def receipt(self, mode, control=None):
+        backends = {"darwin": ("forge-baseline", "forge-o2", "unicorn"),
+                    "windows-reference": ("native-windows-x64",),
+                    "linux-reference": ("native-linux-x64",)}[mode]
+        return dict(schema="synthetic-adapter-test-only", input_sha256=evidence.sha256(self.input_raw),
+                    mode=mode, status="completed", testing_control=control,
+                    source_revision="a" * 40, producer_sha256="b" * 64,
+                    runs={backend: {name: dict(status="completed", case_sha256="c" * 64)
+                                    for name in evidence.pilot.FUNCTIONS} for backend in backends})
+
+    def project(self, *receipts):
+        paths = []
+        for index, receipt in enumerate(receipts):
+            path = self.root / f"receipt-{index}.json"
+            path.write_text(json.dumps(receipt))
+            paths.append(path)
+        return evidence.load_independent_cases(self.root, paths)
+
+    def form(self, cases):
+        import qualification as q
+        report = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
+        return next(row for row in report["forms"] if row["id"] == "x86-64.mov.ah-dl.leaf")
+
+    def test_fresh_capture_reuses_case_definition_without_loading_history(self):
+        with mock.patch.object(evidence.pilot_evidence, "validate") as historical:
+            cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"))
+        historical.assert_not_called()
+        self.assertEqual(self.reader.call_count, 2)
+        self.validator.assert_called_once_with(self.inputs, self.root)
+        self.assertFalse(metadata["incomplete"])
+        self.assertEqual(metadata["pilot"]["status"], "not-imported")
+        actual = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
+        self.assertEqual(actual["status"], "passed")
+        self.assertEqual(actual["provenance"]["validation_policy"], "synthetic-adapter-test-only owner validation")
+
+    def test_owner_contract_version_is_preserved_without_upgrading_historical_evidence(self):
+        for schema in ("forge.cpu3a-pilot.v2", "forge.cpu3a-pilot.v3"):
+            with self.subTest(schema=schema):
+                target = self.receipt("darwin")
+                target["schema"] = schema
+                self.resolve_contract.return_value = schema.rsplit(".", 1)[1]
+                cases, metadata = self.project(target, self.receipt("windows-reference"))
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
+                self.assertEqual(observed["provenance"]["validation_policy"], schema + " owner validation")
+                self.assertEqual(metadata["independent_captures"][0]["receipt_schema"], schema)
+                self.assertEqual(metadata["independent_contract"], schema.rsplit(".", 1)[1])
+
+    def test_unattempted_target_retains_actual_setup_failure_and_completed_reference(self):
+        for status in ("unavailable", "incompatible", "failed", "timeout"):
+            with self.subTest(setup=status):
+                target = self.receipt("darwin")
+                target["status"] = "failed"
+                target["target_setup"] = {"status": status, "stage": "synthetic-setup-control"}
+                for backend in ("forge-baseline", "forge-o2"):
+                    for row in target["runs"][backend].values():
+                        row.update(status="not-run", stage="target-setup", reason="Recorded native prerequisite did not complete.")
+                self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "darwin"
+                cases, metadata = self.project(target, self.receipt("windows-reference"))
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+                for backend in ("forge-baseline", "forge-o2"):
+                    self.assertEqual(observed[backend]["status"], "missing")
+                    self.assertEqual(observed[backend]["execution_status"], "missing")
+                    self.assertEqual(observed[backend]["provenance"]["target_setup"], target["target_setup"])
+                for backend in ("unicorn", "native-windows-x64"):
+                    self.assertEqual(observed[backend]["status"], "passed")
+                    self.assertNotIn("target_setup", observed[backend]["provenance"])
+                self.assertEqual(metadata["independent_captures"][0]["target_setup"], target["target_setup"])
+                self.assertTrue(metadata["incomplete"])
+                self.assertNotEqual(self.form(cases)["status"], "qualified")
+
+    def test_failed_target_and_passing_reference_remain_distinct(self):
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", stage="codegen", failure="Original target failure")
+        self.reader.return_value = False
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["status"], "passed")
+        self.assertEqual(observed["native-windows-x64"]["status"], "passed")
+        self.assertEqual(self.form(cases)["status"], "failed")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_unavailable_supplementary_linux_does_not_require_a_fifth_configuration(self):
+        reference = self.receipt("linux-reference")
+        reference["status"] = "failed"
+        for row in reference["runs"]["native-linux-x64"].values():
+            row.update(status="unavailable", reason="Synthetic unavailable supplementary observation")
+        self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "linux-reference"
+        cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"), reference)
+        self.assertFalse(metadata["incomplete"])
+        self.assertEqual(metadata["missing_independent_configurations"], [])
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["native-linux-x64"]["status"], "unavailable")
+        self.assertNotEqual(self.form(cases)["status"], "failed")
+
+    def test_supplementary_linux_mismatch_remains_a_failed_observation(self):
+        reference = self.receipt("linux-reference")
+        reference["status"] = "failed"
+        reference["runs"]["native-linux-x64"]["cpuq_alias8"].update(
+            status="semantic-mismatch", failure="Synthetic original Linux mismatch")
+        self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "linux-reference"
+        cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"), reference)
+        self.assertTrue(metadata["incomplete"])
+        self.assertEqual(metadata["missing_independent_configurations"], [])
+        self.assertEqual(self.form(cases)["status"], "failed")
+
+    def test_invalid_supplementary_linux_is_rejected_before_accounting(self):
+        def validate(value, *args, **kwargs):
+            if value["mode"] == "linux-reference":
+                raise ValueError("Linux body identity is invalid")
+            return True
+        self.reader.side_effect = validate
+        with self.assertRaisesRegex(ValueError, "Linux body identity is invalid"):
+            self.project(self.receipt("darwin"), self.receipt("windows-reference"), self.receipt("linux-reference"))
+
+    def test_reference_failure_cannot_erase_target_failure(self):
+        target, reference = self.receipt("darwin"), self.receipt("windows-reference")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        reference["runs"]["native-windows-x64"]["cpuq_alias8"].update(status="timeout", failure="Original reference timeout")
+        cases, _ = self.project(target, reference)
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["reason"], "Original target failure")
+        self.assertEqual(observed["native-windows-x64"]["reason"], "Original reference timeout")
+        self.assertEqual(self.form(cases)["status"], "failed")
+
+    def test_not_attempted_o2_is_not_fabricated_from_baseline_or_reference(self):
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        target["runs"]["forge-o2"]["cpuq_alias8"].update(status="not-run", reason="Original prerequisite failure")
+        cases, _ = self.project(target, self.receipt("windows-reference"))
+        self.assertEqual(cases["cpu3a/cpuq_alias8"]["configurations"]["forge-o2"]["status"], "missing")
+
+    def test_missing_reference_is_incomplete_and_never_uses_historical_success(self):
+        cases, metadata = self.project(self.receipt("darwin"))
+        self.assertEqual(metadata["missing_independent_configurations"], ["native-windows-x64"])
+        self.assertTrue(metadata["incomplete"])
+        self.assertEqual(cases["cpu3a/cpuq_alias8"]["configurations"]["native-windows-x64"]["status"], "missing")
+        self.assertNotEqual(self.form(cases)["status"], "qualified")
+
+    def test_control_completions_remain_raw_outcomes_without_positive_qualification(self):
+        target = self.receipt("darwin", control="forge-baseline/cpuq_alias8/codegen")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Deliberately injected target failure")
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["execution_status"], "passed")
+        self.assertEqual(observed["forge-o2"]["status"], "missing")
+        self.assertEqual(observed["native-windows-x64"]["status"], "passed")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_changed_sources_cannot_hide_failure_or_reuse_fresh_success(self):
+        self.assess.return_value = {"status": "changed"}
+        target = self.receipt("darwin")
+        target["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", failure="Original target failure")
+        cases, metadata = self.project(target, self.receipt("windows-reference"))
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["forge-baseline"]["status"], "failed")
+        self.assertEqual(observed["forge-o2"]["status"], "stale")
+        self.assertTrue(metadata["incomplete"])
+
+    def test_duplicate_configuration_cannot_select_a_convenient_attempt(self):
+        with self.assertRaisesRegex(ValueError, "duplicate an execution configuration"):
+            self.project(self.receipt("darwin"), self.receipt("darwin"))
+
+    def test_invalid_input_never_loads_unrelated_reference(self):
+        self.validator.side_effect = ValueError("Unvalidated guest provenance")
+        with self.assertRaisesRegex(ValueError, "Unvalidated guest provenance"):
+            self.project(self.receipt("windows-reference"))
+        self.reader.assert_not_called()
+
+    def test_inconsistent_owner_receipt_is_rejected_without_fallback(self):
+        self.reader.side_effect = ValueError("Unbound execution command")
+        with self.assertRaisesRegex(ValueError, "Unbound execution command"):
+            self.project(self.receipt("darwin"))
+
+
+class IndependentSetupOwnerIntegration(unittest.TestCase):
+    """Real Unicorn/file failure, synthetic input preparation and Git repository.
+
+    This crosses the actual owner/adapter boundary without mocking a validation
+    verdict. It is a testing control, not a new Darwin or Windows capture.
+    """
+
+    def test_completed_reference_survives_actual_missing_producer_through_adapter(self):
+        if sys.version_info < (3, 10):
+            self.skipTest("The original pilot catalog requires Python 3.10 or newer")
+        try:
+            import unicorn
+        except ImportError:
+            self.skipTest("Pinned Unicorn is unavailable for the real reference control")
+        self.assertEqual(unicorn.__version__, "2.1.4")
+        from test_independent_reference import provenance_v3
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary).resolve()
+            repository, inputs, output = (directory / name for name in ("repository", "inputs", "capture"))
+            repository.mkdir()
+            inputs.mkdir()
+            for name in evidence.pilot.INDEPENDENT_PRODUCERS:
+                path = repository / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((evidence.pilot.ROOT / name).read_bytes())
+            for name in (*evidence.pilot.SOURCE_SCOPE, *evidence.ADDITIONAL_APPLICABILITY_SCOPE):
+                path = repository / name
+                if path.exists():
+                    continue
+                if "." in path.name and not path.name.startswith("."):
+                    path.write_text("Synthetic owner-integration source scope; never a build.\n")
+                else:
+                    path.mkdir(parents=True)
+                    (path / "scope.txt").write_text("Synthetic source identity for this control.\n")
+
+            def git(*arguments):
+                return subprocess.check_output(
+                    ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+                     "-c", "user.name=Owner integration control", "-c", "user.email=control@example.invalid", *arguments],
+                    cwd=repository, stderr=subprocess.PIPE, text=True).strip()
+
+            git("init", "--quiet")
+            git("add", ".")
+            git("commit", "--quiet", "-m", "Synthetic owner integration source snapshot")
+            revision = git("rev-parse", "HEAD")
+            working_changes = evidence.working_changes
+            with mock.patch.object(evidence.pilot, "ROOT", repository), \
+                    mock.patch.object(evidence.pilot, "BASELINE", revision), \
+                    mock.patch.object(evidence, "ROOT", repository), \
+                    mock.patch.object(evidence, "working_changes", side_effect=lambda paths: working_changes(paths, repository)):
+                provenance = provenance_v3(inputs)
+                provenance.update(evidence.pilot.independent_sources(revision))
+                (inputs / "input.json").write_text(json.dumps(provenance, indent=2) + "\n")
+                args = SimpleNamespace(mode="darwin", output=output, input_directory=inputs,
+                                       forge=directory / "absent-native" / "forge", llvm_bin=directory / "absent-llvm",
+                                       expected_revision=revision, allow_dirty=False, inject_failure=None)
+                # Only the declared host is simulated. Unicorn runs and the
+                # nonexistent producer read raises its actual OS exception.
+                with mock.patch.object(evidence.pilot.platform, "system", return_value="Darwin"), \
+                        mock.patch.object(evidence.pilot.platform, "machine", return_value="arm64"), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    self.assertFalse(evidence.pilot.independent_capture(args))
+                path = output / "receipt.json"
+                receipt = json.loads(path.read_bytes())
+                self.assertNotIn("validation_failure", receipt)
+                self.assertEqual(receipt["target_setup"]["stage"], "producer-read")
+                self.assertEqual(receipt["target_setup"]["status"], "unavailable")
+                self.assertEqual(receipt["commands"], [])
+                self.assertEqual(sum(row["observations"] for row in receipt["runs"]["unicorn"].values()), 464)
+
+                cases, metadata = evidence.load_independent_cases(inputs, [path], required_contract="v3")
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+                self.assertEqual(observed["unicorn"]["status"], "passed")
+                self.assertEqual(observed["forge-baseline"]["status"], "missing")
+                self.assertEqual(observed["forge-o2"]["status"], "missing")
+                self.assertEqual(observed["forge-baseline"]["provenance"]["target_setup"], receipt["target_setup"])
+                self.assertTrue(metadata["incomplete"])
+                self.assertEqual(metadata["independent_contract"], "v3")
+                self.assertEqual(metadata["required_independent_contract"], "v3")
+
+                missing_operation = copy.deepcopy(receipt)
+                del missing_operation["target_setup"]["steps"][0]["error"]
+                invalid_reference = copy.deepcopy(receipt)
+                invalid_reference["reference_identity"]["version"] = "incompatible-test-version"
+                downstream = copy.deepcopy(receipt)
+                case = next(case for case in evidence.pilot.catalog() if case["name"] == "cpuq_alias8")
+                row = copy.deepcopy(downstream["runs"]["unicorn"][case["name"]])
+                downstream["runs"]["forge-baseline"][case["name"]] = row
+                downstream["commands"].append({
+                    "label": "forge-baseline/cpuq_alias8/execute", "status": "completed", "exit_code": 0,
+                    "argv": [str(output / "cpuq_alias8forge-baseline")], "stdin": evidence.pilot.stdin_for(case),
+                    "stdout": row["stdout"], "stderr": row["stderr"], "elapsed_seconds": row["elapsed_seconds"]})
+                for changed, diagnostic in ((missing_operation, "operation evidence"),
+                                            (invalid_reference, "Unicorn version"),
+                                            (downstream, "prerequisite boundary")):
+                    with self.subTest(invariant=diagnostic):
+                        path.write_text(json.dumps(changed, indent=2) + "\n")
+                        with self.assertRaisesRegex(ValueError, diagnostic):
+                            evidence.load_independent_cases(inputs, [path])
+
+
+class IndependentContractAcceptanceTests(unittest.TestCase):
+    """Actual retained owners with an explicitly synthetic applicability result.
+
+    Historical Git availability is outside this hermetic acceptance-policy
+    control. Record, producer-contract and payload validation remain real.
+    An unchanged source comparison cannot replace a required current contract.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from test_independent_history import RUN415_DIGESTS
+
+        cls.temporary = tempfile.TemporaryDirectory(prefix="forge-contract-acceptance-")
+        cls.addClassCleanup(cls.temporary.cleanup)
+        cls.root = Path(cls.temporary.name)
+        for stem in ("inputs", "target", "windows"):
+            name = f"cpu3c-run415-{stem}-a1.zip"
+            raw = (evidence.RESEARCH / "evidence" / name).read_bytes()
+            if evidence.sha256(raw) != RUN415_DIGESTS[name]:
+                raise AssertionError("original retained archive changed: " + name)
+            with ZipFile(io.BytesIO(raw)) as archive:
+                archive.extractall(cls.root / stem)
+        cls.inputs = cls.root / "inputs"
+        cls.receipts = [cls.root / "target/ordinary/receipt.json", cls.root / "windows/receipt.json"]
+        cls.provenance = evidence.read_json(cls.inputs / "input.json")
+
+    @contextlib.contextmanager
+    def historical_scope(self):
+        # The retained-record owner still executes. Only Git/source-currentness
+        # routing is synthetic, so the stronger acceptance requirement must
+        # reject even when source applicability would otherwise be unchanged.
+        validate = evidence.pilot.validate_input_provenance
+        with mock.patch.object(evidence.pilot, "validate_input_provenance",
+                               side_effect=lambda value, directory: validate(value, directory, check_sources=False)), \
+                mock.patch.object(evidence, "source_applicability", return_value={"status": "unchanged"}), \
+                mock.patch.object(evidence, "History") as history:
+            history.return_value.commit.return_value = self.provenance["source_revision"]
+            yield
+
+    def test_retained_v2_remains_readable_without_a_fresh_contract_requirement(self):
+        with self.historical_scope():
+            cases, metadata = evidence.load_independent_cases(self.inputs, self.receipts,
+                                                              target=self.provenance["source_revision"])
+        self.assertEqual(metadata["independent_contract"], "v2")
+        self.assertIsNone(metadata["required_independent_contract"])
+        self.assertFalse(metadata["incomplete"])
+        for backend in ("forge-baseline", "forge-o2", "unicorn", "native-windows-x64"):
+            observed = cases["cpu3a/cpuq_alias8"]["configurations"][backend]
+            self.assertEqual(observed["status"], "passed")
+            self.assertEqual(observed["provenance"]["producer_contract"], "v2")
+
+    def test_current_contract_rejects_genuine_v2_even_with_unchanged_sources(self):
+        with self.historical_scope(), self.assertRaisesRegex(ValueError, "contract.*v3|v3.*contract"):
+            evidence.load_independent_cases(self.inputs, self.receipts,
+                                            target=self.provenance["source_revision"], required_contract="v3")
+
+    def invoke(self, *options):
+        import qualification
+
+        output = io.StringIO()
+        argv = ["qualification.py", "--format", "json", "--independent-inputs", str(self.inputs)]
+        for receipt in self.receipts:
+            argv.extend(("--independent-receipt", str(receipt)))
+        argv.extend(options)
+        with self.historical_scope(), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(output):
+            status = qualification.main()
+        return status, json.loads(output.getvalue())
+
+    def test_hosted_cli_requires_current_contract_before_qualification(self):
+        status, report = self.invoke("--require-independent-contract", "v3")
+        self.assertEqual(status, 1)
+        self.assertEqual(report["forms"], [])
+        self.assertRegex(" ".join(report["validation_failures"]), "contract.*v3|v3.*contract")
+
+    def test_unknown_producer_contract_is_explicitly_incomplete(self):
+        original = (self.inputs / "input.json").read_bytes()
+        changed = copy.deepcopy(self.provenance)
+        changed["source_files"]["docs/research/guest-instruction-qualification/pilot.py"] = "f" * 64
+        changed["producer_sha256"] = evidence.sha256(evidence.pilot.canonical(changed["source_files"]))
+        try:
+            (self.inputs / "input.json").write_text(json.dumps(changed, indent=2) + "\n")
+            status, report = self.invoke("--require-independent-contract", "v3")
+        finally:
+            (self.inputs / "input.json").write_bytes(original)
+        self.assertEqual(status, 2)
+        self.assertEqual(report["forms"], [])
+        self.assertTrue(report["evidence"]["incomplete"])
+        self.assertIn("producer contract", report["evidence"]["reason"])
+
+    def test_required_contract_cannot_be_ignored_without_input_evidence(self):
+        import qualification
+
+        output = io.StringIO()
+        with mock.patch.object(sys, "argv", ["qualification.py", "--format", "json", "--structural-only",
+                                             "--require-independent-contract", "v3"]), contextlib.redirect_stdout(output):
+            self.assertEqual(qualification.main(), 1)
+        self.assertIn("needs independent input evidence", json.loads(output.getvalue())["validation_failures"][0])
+
+    def test_hosted_nominal_and_control_paths_require_v3_and_preserve_named_claims(self):
+        workflow = (evidence.ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertEqual(workflow.count("--require-independent-contract v3"), 2)
+        self.assertEqual(workflow.count("--require-control --require-contract v3"), 2)
+        self.assertEqual(re.findall(r"--require-qualified ([^\s]+)", workflow), [
+            "x86-64.observation.differential-flag-add",
+            "x86-64.observation.differential-shift-dword",
+            "x86-64.observation.differential-observe-add-byte",
+            "x86-64.observation.differential-observe-mov-ah",
+            "x86-64.observation.differential-observe-mov-ax",
+            "x86-64.observation.differential-observe-mov-eax",
+            "x86-64.observation.differential-observe-shr-dword",
+            "x86-64.sequence.differential-sequence-alias",
+            "x86-64.sequence.differential-sequence-carry-borrow",
+            "x86-64.sequence.differential-sequence-flag-preserve",
+            "x86-64.sequence.differential-sequence-shift",
+            "x86-64.sequence.differential-sequence-join",
+            "x86-64.sequence.differential-sequence-stack",
+        ])
+        steps = re.findall(r"^      - .*?(?=^      - |^  \S|\Z)", workflow, re.MULTILINE | re.DOTALL)
+
+        def step(identifier):
+            matches = [block for block in steps if f"\n        id: {identifier}\n" in block]
+            self.assertEqual(len(matches), 1)
+            return matches[0]
+
+        diagnostics = [block for block in steps if "name: cpu3c-preparation-diagnostics-" in block]
+        self.assertEqual(len(diagnostics), 1)
+        diagnostic = diagnostics[0]
+        self.assertIn("if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'failure' }}\n", diagnostic)
+        self.assertIn("uses: actions/upload-artifact@v4\n", diagnostic)
+        self.assertIn("path: ${{ runner.temp }}/cpu3c-inputs/receipt.json\n", diagnostic)
+        self.assertNotRegex(diagnostic, r"(?m)^      (?:- |  )id:")
+        self.assertEqual(workflow.count("cpu3c-preparation-diagnostics-"), 1)
+        self.assertLess(workflow.index(step("cpu3c_prepare")), workflow.index(diagnostic))
+        self.assertLess(workflow.index(diagnostic), workflow.index(step("cpu3c_inputs_upload")))
+        self.assertNotIn("continue-on-error:", step("cpu3c_prepare"))
+        for identifier in ("cpu3c_inputs_upload", "cpu3c_target", "cpu3c_control", "cpu3c_target_upload"):
+            with self.subTest(step=identifier):
+                self.assertIn("if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}\n", step(identifier))
+        self.assertIn("cpu3c_inputs_artifact_id: ${{ steps.cpu3c_inputs_upload.outputs.artifact-id }}\n", workflow)
+        self.assertIn("if: ${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}\n",
+                      step("cpu3c_inputs"))
+        self.assertIn("artifact-ids: ${{ needs.macos-dev.outputs.cpu3c_inputs_artifact_id }}\n", step("cpu3c_inputs"))
+        for identifier in ("cpu3c_reference", "cpu3c_reference_upload"):
+            with self.subTest(step=identifier):
+                self.assertIn("if: ${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}\n", step(identifier))
 
 
 if __name__ == "__main__":
