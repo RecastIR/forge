@@ -1,0 +1,746 @@
+{
+  "schema": "forge-fs-capture-v1",
+  "kind": "native",
+  "platform": "windows",
+  "profile": "windows-ntfs",
+  "status": "passed",
+  "started_utc": "2026-12-07T23:39:00Z",
+  "expected_source_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+  "identity": {
+    "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+    "committed_source": true,
+    "source_files": {
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "docs/research/guest-filesystem-qualification/capture/main.go": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+      "docs/research/guest-filesystem-qualification/revision.py": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+      "docs/research/guest-filesystem-qualification/validate.py": "cc1f98037b458e6c8c05f3f5aa9de89fb6dae0280790e95a547ec52769709c17",
+      "docs/research/guest-filesystem-qualification/windows.cpp": "a0f45bd70cda9015e670faec37264f1358828f69659f109efb647172e98bdf23"
+    },
+    "source_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658"
+  },
+  "host": {
+    "architecture": "amd64",
+    "go": "go1.26.5",
+    "os": "windows",
+    "vc_tools": "14.44.35207",
+    "windows_sdk": "10.0.26100.0\\"
+  },
+  "hosted": {
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47946304512",
+    "GITHUB_SHA": "d9fc1493bdc46c810f429144fa31a22ed46fa3e3",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "commands": [
+    {
+      "stage": "source-identity",
+      "argv": [
+        "python",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\revision.py",
+        "--expected-revision",
+        "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "--kind",
+        "native",
+        "--platform",
+        "windows"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"cc1f98037b458e6c8c05f3f5aa9de89fb6dae0280790e95a547ec52769709c17\", \"docs/research/guest-filesystem-qualification/windows.cpp\": \"a0f45bd70cda9015e670faec37264f1358828f69659f109efb647172e98bdf23\"}, \"source_revision\": \"f729bf035ecdcbdc2a8374544f63cb8853682658\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c++20",
+        "/EHsc",
+        "/W4",
+        "/WX",
+        "/O2",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\windows.cpp",
+        "/Fe:D:\\a\\_temp\\fs1-windows\\fs-probe.exe",
+        "/Fo:D:\\a\\_temp\\fs1-windows\\probe.obj"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "windows.cpp\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "execute",
+      "argv": [
+        "D:\\a\\_temp\\fs1-windows\\fs-probe.exe"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 60,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"schema\":\"forge-fs-native-v1\",\"platform\":\"windows\",\"environment\":{\"os\":\"Windows 10.0.20348\",\"architecture\":\"x86_64\",\"filesystem\":\"NTFS\",\"compiler\":\"MSVC 194435230\",\"pointer_bits\":64,\"volume_serial\":2695480082,\"volume_flags\":65472255,\"maximum_component_utf16_units\":255,\"drive_type\":3,\"temporary_directory\":\"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\forge-fs-3012-304953-0\",\"directory_case_configuration\":{\"success\":true,\"error\":null,\"flags\":0},\"case_behavior_probe\":\"FS-Q05.case_variant\",\"configuration\":\"normal Win32 paths; no explicit POSIX disposition flag; isolated directory; no long-path manifest\"},\"scenarios\":[{\"id\":\"FS-Q01\",\"observations\":{\"cases\":[{\"disposition\":1,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":1,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":80},\"opened_size\":null,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":2,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":0},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":2,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":183},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":3,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":2},\"opened_size\":null,\"state_after\":{\"exists\":false,\"error\":2,\"size\":null},\"contents_after_hex\":null},{\"disposition\":3,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":4,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":4,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":0},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":4,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":183},\"opened_size\":4,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":5,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":2},\"opened_size\":null,\"state_after\":{\"exists\":false,\"error\":2,\"size\":null},\"contents_after_hex\":null},{\"disposition\":5,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"}],\"sharing_conflict\":{\"opened\":false,\"error\":32},\"conflict_size_after\":4,\"conflict_contents_after_hex\":\"61626364\"}},{\"id\":\"FS-Q02\",\"observations\":{\"first_byte\":97,\"duplicate_byte\":98,\"independent_byte\":97,\"shared_position\":2,\"independent_position\":1,\"original_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":726702},\"independent_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":726702},\"close_original_success\":true,\"read_after_original_close\":99,\"close_duplicate_success\":true,\"close_independent_success\":true}},{\"id\":\"FS-Q03\",\"observations\":{\"new_access_conflict\":{\"opened\":false,\"error\":32},\"after_original_close_conflict\":{\"opened\":false,\"error\":32},\"after_last_duplicate_close\":{\"opened\":true,\"error\":null},\"new_share_conflict\":{\"opened\":false,\"error\":32},\"metadata_only_open\":{\"opened\":true,\"error\":null},\"metadata_zero_share_during_exclusive_data\":{\"opened\":true,\"error\":null},\"data_after_metadata_zero_share\":{\"opened\":true,\"error\":null}}},{\"id\":\"FS-Q04\",\"observations\":{\"names\":{\"hard_link_success\":true,\"hard_link_error\":null,\"rename_success\":true,\"rename_error\":null,\"original_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726705},\"hard_link_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726705},\"renamed_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726705},\"replacement_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":726706},\"retained_byte_after_rename\":65,\"open_target_replacement\":{\"success\":false,\"error\":5},\"target_identity_after_open_attempt\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726705},\"target_byte_after_open_attempt\":65,\"retained_original_byte_before_close\":65,\"retained_alias_byte_before_close\":65,\"retained_source_byte_before_close\":66,\"source_state_after_open_attempt\":{\"exists\":true,\"error\":null,\"size\":1},\"target_state_after_open_attempt\":{\"exists\":true,\"error\":null,\"size\":1},\"closed_target_replacement\":{\"success\":true,\"error\":null},\"rebound_target_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":726706},\"reopened_hardlink_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726705},\"rebound_target_byte\":66,\"reopened_hardlink_byte\":65,\"source_state_after_closed_attempt\":{\"exists\":false,\"error\":2,\"size\":null}},\"delete_file_api\":{\"method\":\"DeleteFileW\",\"delete_success\":true,\"delete_error\":null,\"state_after_delete\":{\"exists\":false,\"error\":2,\"size\":null},\"reopen_while_open\":{\"opened\":false,\"error\":2},\"reopen_while_duplicate\":{\"opened\":false,\"error\":2},\"recreate_while_duplicate\":{\"opened\":true,\"error\":null},\"new_identity_while_duplicate\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726709},\"retained_duplicate_byte\":68,\"state_after_final_old_close\":{\"exists\":true,\"error\":null,\"size\":0},\"recreation_after_final_old_close\":{\"opened\":false,\"error\":80},\"new_identity_after_final_old_close\":null,\"old_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726708},\"final_name_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726709}},\"classic_disposition\":{\"method\":\"FileDispositionInfo\",\"delete_success\":true,\"delete_error\":null,\"state_after_delete\":{\"exists\":false,\"error\":5,\"size\":null},\"reopen_while_open\":{\"opened\":false,\"error\":5},\"reopen_while_duplicate\":{\"opened\":false,\"error\":5},\"recreate_while_duplicate\":{\"opened\":false,\"error\":5},\"new_identity_while_duplicate\":null,\"retained_duplicate_byte\":68,\"state_after_final_old_close\":{\"exists\":false,\"error\":2,\"size\":null},\"recreation_after_final_old_close\":{\"opened\":true,\"error\":null},\"new_identity_after_final_old_close\":{\"volume_serial\":2695480082,\"file_index_high\":262144,\"file_index_low\":726708},\"old_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":726708},\"final_name_identity\":{\"volume_serial\":2695480082,\"file_index_high\":262144,\"file_index_low\":726708}},\"delete_on_close\":{\"reopen_after_source_close\":{\"opened\":true,\"error\":null},\"reopen_after_duplicate_close\":{\"opened\":false,\"error\":5},\"independent_byte\":67,\"state_after_final_close\":{\"exists\":false,\"error\":2,\"size\":null}}}},{\"id\":\"FS-Q05\",\"observations\":{\"case_variant\":{\"result\":{\"opened\":true,\"error\":null},\"identity\":{\"volume_serial\":2695480082,\"file_index_high\":720896,\"file_index_low\":726710},\"same_object\":true},\"trailing_dot\":{\"result\":{\"opened\":true,\"error\":null},\"identity\":{\"volume_serial\":2695480082,\"file_index_high\":720896,\"file_index_low\":726710},\"same_object\":true},\"trailing_space\":{\"result\":{\"opened\":true,\"error\":null},\"identity\":{\"volume_serial\":2695480082,\"file_index_high\":720896,\"file_index_low\":726710},\"same_object\":true},\"dot_component\":{\"result\":{\"opened\":true,\"error\":null},\"identity\":{\"volume_serial\":2695480082,\"file_index_high\":720896,\"file_index_low\":726710},\"same_object\":true},\"extended_trailing_dot\":{\"result\":{\"opened\":false,\"error\":2},\"identity\":null,\"same_object\":null},\"unicode_nfc\":{\"opened\":true,\"error\":null},\"unicode_nfd\":{\"opened\":true,\"error\":null},\"unicode_nfc_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726711},\"unicode_nfd_identity\":{\"volume_serial\":2695480082,\"file_index_high\":131072,\"file_index_low\":726712},\"unicode_same_object\":false,\"unpaired_surrogate\":{\"opened\":true,\"error\":null}}},{\"id\":\"FS-Q06\",\"observations\":{\"zero_read\":{\"success\":true,\"error\":null,\"count\":0},\"zero_read_position\":0,\"zero_write\":{\"success\":true,\"error\":null,\"count\":0},\"zero_write_position\":0,\"size_after_zero\":4,\"short_read\":{\"success\":true,\"error\":null,\"count\":4},\"short_read_hex\":\"61626364\",\"eof_read\":{\"success\":true,\"error\":null,\"count\":0},\"position_after_eof\":4,\"large_position\":4294967313,\"size_after_large_seek\":4,\"negative_seek\":{\"success\":false,\"error\":131},\"truncate\":{\"success\":true,\"error\":null,\"size\":2,\"position\":2},\"flush\":{\"success\":true,\"error\":null},\"append\":{\"success\":true,\"error\":null,\"count\":1},\"reduced_rights_write\":{\"success\":false,\"error\":5,\"count\":null},\"contents_after_hex\":\"61625a\",\"close_success\":true,\"close_error\":null}},{\"id\":\"FS-Q08\",\"observations\":{\"child_before_close_exit\":32,\"child_after_original_close_exit\":32,\"child_after_last_duplicate_exit\":0,\"retiring_child_exit\":37,\"open_after_child_retirement\":{\"opened\":true,\"error\":null},\"byte_after_child_retirement\":82}}],\"cleanup_success\":true,\"failure\":null}\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "semantic-validation",
+      "argv": [
+        "python",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\validate.py",
+        "raw",
+        "--file",
+        "D:\\a\\_temp\\fs1-windows\\raw.json",
+        "--platform",
+        "windows"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\r\n  \"status\": \"passed\",\r\n  \"platform\": \"windows\",\r\n  \"negative_controls\": [],\r\n  \"positive_controls\": []\r\n}\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "source-identity-after",
+      "argv": [
+        "python",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\revision.py",
+        "--expected-revision",
+        "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "--kind",
+        "native",
+        "--platform",
+        "windows"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"cc1f98037b458e6c8c05f3f5aa9de89fb6dae0280790e95a547ec52769709c17\", \"docs/research/guest-filesystem-qualification/windows.cpp\": \"a0f45bd70cda9015e670faec37264f1358828f69659f109efb647172e98bdf23\"}, \"source_revision\": \"f729bf035ecdcbdc2a8374544f63cb8853682658\"}\r\n",
+      "stderr": ""
+    }
+  ],
+  "binary_sha256": "3c5a2f076caa13f151f3183f6a53da0966af1c92c803c3eb5ef0053fb43b9c42",
+  "raw_sha256": "5d622772bd86e60a69d9bd0aa2afad319386c459545b537412d29a24603c93ab",
+  "observations": {
+    "schema": "forge-fs-native-v1",
+    "platform": "windows",
+    "environment": {
+      "os": "Windows 10.0.20348",
+      "architecture": "x86_64",
+      "filesystem": "NTFS",
+      "compiler": "MSVC 194435230",
+      "pointer_bits": 64,
+      "volume_serial": 2695480082,
+      "volume_flags": 65472255,
+      "maximum_component_utf16_units": 255,
+      "drive_type": 3,
+      "temporary_directory": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\forge-fs-3012-304953-0",
+      "directory_case_configuration": {
+        "success": true,
+        "error": null,
+        "flags": 0
+      },
+      "case_behavior_probe": "FS-Q05.case_variant",
+      "configuration": "normal Win32 paths; no explicit POSIX disposition flag; isolated directory; no long-path manifest"
+    },
+    "scenarios": [
+      {
+        "id": "FS-Q01",
+        "observations": {
+          "cases": [
+            {
+              "disposition": 1,
+              "existed_before": false,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": null
+              },
+              "opened_size": 0,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 0
+              },
+              "contents_after_hex": ""
+            },
+            {
+              "disposition": 1,
+              "existed_before": true,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": false,
+                "error": 80
+              },
+              "opened_size": null,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 4
+              },
+              "contents_after_hex": "61626364"
+            },
+            {
+              "disposition": 2,
+              "existed_before": false,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": 0
+              },
+              "opened_size": 0,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 0
+              },
+              "contents_after_hex": ""
+            },
+            {
+              "disposition": 2,
+              "existed_before": true,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": 183
+              },
+              "opened_size": 0,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 0
+              },
+              "contents_after_hex": ""
+            },
+            {
+              "disposition": 3,
+              "existed_before": false,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": false,
+                "error": 2
+              },
+              "opened_size": null,
+              "state_after": {
+                "exists": false,
+                "error": 2,
+                "size": null
+              },
+              "contents_after_hex": null
+            },
+            {
+              "disposition": 3,
+              "existed_before": true,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": null
+              },
+              "opened_size": 4,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 4
+              },
+              "contents_after_hex": "61626364"
+            },
+            {
+              "disposition": 4,
+              "existed_before": false,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": 0
+              },
+              "opened_size": 0,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 0
+              },
+              "contents_after_hex": ""
+            },
+            {
+              "disposition": 4,
+              "existed_before": true,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": 183
+              },
+              "opened_size": 4,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 4
+              },
+              "contents_after_hex": "61626364"
+            },
+            {
+              "disposition": 5,
+              "existed_before": false,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": false,
+                "error": 2
+              },
+              "opened_size": null,
+              "state_after": {
+                "exists": false,
+                "error": 2,
+                "size": null
+              },
+              "contents_after_hex": null
+            },
+            {
+              "disposition": 5,
+              "existed_before": true,
+              "access": 3221225472,
+              "share": 7,
+              "result": {
+                "opened": true,
+                "error": null
+              },
+              "opened_size": 0,
+              "state_after": {
+                "exists": true,
+                "error": null,
+                "size": 0
+              },
+              "contents_after_hex": ""
+            }
+          ],
+          "sharing_conflict": {
+            "opened": false,
+            "error": 32
+          },
+          "conflict_size_after": 4,
+          "conflict_contents_after_hex": "61626364"
+        }
+      },
+      {
+        "id": "FS-Q02",
+        "observations": {
+          "first_byte": 97,
+          "duplicate_byte": 98,
+          "independent_byte": 97,
+          "shared_position": 2,
+          "independent_position": 1,
+          "original_identity": {
+            "volume_serial": 2695480082,
+            "file_index_high": 196608,
+            "file_index_low": 726702
+          },
+          "independent_identity": {
+            "volume_serial": 2695480082,
+            "file_index_high": 196608,
+            "file_index_low": 726702
+          },
+          "close_original_success": true,
+          "read_after_original_close": 99,
+          "close_duplicate_success": true,
+          "close_independent_success": true
+        }
+      },
+      {
+        "id": "FS-Q03",
+        "observations": {
+          "new_access_conflict": {
+            "opened": false,
+            "error": 32
+          },
+          "after_original_close_conflict": {
+            "opened": false,
+            "error": 32
+          },
+          "after_last_duplicate_close": {
+            "opened": true,
+            "error": null
+          },
+          "new_share_conflict": {
+            "opened": false,
+            "error": 32
+          },
+          "metadata_only_open": {
+            "opened": true,
+            "error": null
+          },
+          "metadata_zero_share_during_exclusive_data": {
+            "opened": true,
+            "error": null
+          },
+          "data_after_metadata_zero_share": {
+            "opened": true,
+            "error": null
+          }
+        }
+      },
+      {
+        "id": "FS-Q04",
+        "observations": {
+          "names": {
+            "hard_link_success": true,
+            "hard_link_error": null,
+            "rename_success": true,
+            "rename_error": null,
+            "original_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726705
+            },
+            "hard_link_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726705
+            },
+            "renamed_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726705
+            },
+            "replacement_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 196608,
+              "file_index_low": 726706
+            },
+            "retained_byte_after_rename": 65,
+            "open_target_replacement": {
+              "success": false,
+              "error": 5
+            },
+            "target_identity_after_open_attempt": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726705
+            },
+            "target_byte_after_open_attempt": 65,
+            "retained_original_byte_before_close": 65,
+            "retained_alias_byte_before_close": 65,
+            "retained_source_byte_before_close": 66,
+            "source_state_after_open_attempt": {
+              "exists": true,
+              "error": null,
+              "size": 1
+            },
+            "target_state_after_open_attempt": {
+              "exists": true,
+              "error": null,
+              "size": 1
+            },
+            "closed_target_replacement": {
+              "success": true,
+              "error": null
+            },
+            "rebound_target_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 196608,
+              "file_index_low": 726706
+            },
+            "reopened_hardlink_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726705
+            },
+            "rebound_target_byte": 66,
+            "reopened_hardlink_byte": 65,
+            "source_state_after_closed_attempt": {
+              "exists": false,
+              "error": 2,
+              "size": null
+            }
+          },
+          "delete_file_api": {
+            "method": "DeleteFileW",
+            "delete_success": true,
+            "delete_error": null,
+            "state_after_delete": {
+              "exists": false,
+              "error": 2,
+              "size": null
+            },
+            "reopen_while_open": {
+              "opened": false,
+              "error": 2
+            },
+            "reopen_while_duplicate": {
+              "opened": false,
+              "error": 2
+            },
+            "recreate_while_duplicate": {
+              "opened": true,
+              "error": null
+            },
+            "new_identity_while_duplicate": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726709
+            },
+            "retained_duplicate_byte": 68,
+            "state_after_final_old_close": {
+              "exists": true,
+              "error": null,
+              "size": 0
+            },
+            "recreation_after_final_old_close": {
+              "opened": false,
+              "error": 80
+            },
+            "new_identity_after_final_old_close": null,
+            "old_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726708
+            },
+            "final_name_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 131072,
+              "file_index_low": 726709
+            }
+          },
+          "classic_disposition": {
+            "method": "FileDispositionInfo",
+            "delete_success": true,
+            "delete_error": null,
+            "state_after_delete": {
+              "exists": false,
+              "error": 5,
+              "size": null
+            },
+            "reopen_while_open": {
+              "opened": false,
+              "error": 5
+            },
+            "reopen_while_duplicate": {
+              "opened": false,
+              "error": 5
+            },
+            "recreate_while_duplicate": {
+              "opened": false,
+              "error": 5
+            },
+            "new_identity_while_duplicate": null,
+            "retained_duplicate_byte": 68,
+            "state_after_final_old_close": {
+              "exists": false,
+              "error": 2,
+              "size": null
+            },
+            "recreation_after_final_old_close": {
+              "opened": true,
+              "error": null
+            },
+            "new_identity_after_final_old_close": {
+              "volume_serial": 2695480082,
+              "file_index_high": 262144,
+              "file_index_low": 726708
+            },
+            "old_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 196608,
+              "file_index_low": 726708
+            },
+            "final_name_identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 262144,
+              "file_index_low": 726708
+            }
+          },
+          "delete_on_close": {
+            "reopen_after_source_close": {
+              "opened": true,
+              "error": null
+            },
+            "reopen_after_duplicate_close": {
+              "opened": false,
+              "error": 5
+            },
+            "independent_byte": 67,
+            "state_after_final_close": {
+              "exists": false,
+              "error": 2,
+              "size": null
+            }
+          }
+        }
+      },
+      {
+        "id": "FS-Q05",
+        "observations": {
+          "case_variant": {
+            "result": {
+              "opened": true,
+              "error": null
+            },
+            "identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 720896,
+              "file_index_low": 726710
+            },
+            "same_object": true
+          },
+          "trailing_dot": {
+            "result": {
+              "opened": true,
+              "error": null
+            },
+            "identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 720896,
+              "file_index_low": 726710
+            },
+            "same_object": true
+          },
+          "trailing_space": {
+            "result": {
+              "opened": true,
+              "error": null
+            },
+            "identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 720896,
+              "file_index_low": 726710
+            },
+            "same_object": true
+          },
+          "dot_component": {
+            "result": {
+              "opened": true,
+              "error": null
+            },
+            "identity": {
+              "volume_serial": 2695480082,
+              "file_index_high": 720896,
+              "file_index_low": 726710
+            },
+            "same_object": true
+          },
+          "extended_trailing_dot": {
+            "result": {
+              "opened": false,
+              "error": 2
+            },
+            "identity": null,
+            "same_object": null
+          },
+          "unicode_nfc": {
+            "opened": true,
+            "error": null
+          },
+          "unicode_nfd": {
+            "opened": true,
+            "error": null
+          },
+          "unicode_nfc_identity": {
+            "volume_serial": 2695480082,
+            "file_index_high": 131072,
+            "file_index_low": 726711
+          },
+          "unicode_nfd_identity": {
+            "volume_serial": 2695480082,
+            "file_index_high": 131072,
+            "file_index_low": 726712
+          },
+          "unicode_same_object": false,
+          "unpaired_surrogate": {
+            "opened": true,
+            "error": null
+          }
+        }
+      },
+      {
+        "id": "FS-Q06",
+        "observations": {
+          "zero_read": {
+            "success": true,
+            "error": null,
+            "count": 0
+          },
+          "zero_read_position": 0,
+          "zero_write": {
+            "success": true,
+            "error": null,
+            "count": 0
+          },
+          "zero_write_position": 0,
+          "size_after_zero": 4,
+          "short_read": {
+            "success": true,
+            "error": null,
+            "count": 4
+          },
+          "short_read_hex": "61626364",
+          "eof_read": {
+            "success": true,
+            "error": null,
+            "count": 0
+          },
+          "position_after_eof": 4,
+          "large_position": 4294967313,
+          "size_after_large_seek": 4,
+          "negative_seek": {
+            "success": false,
+            "error": 131
+          },
+          "truncate": {
+            "success": true,
+            "error": null,
+            "size": 2,
+            "position": 2
+          },
+          "flush": {
+            "success": true,
+            "error": null
+          },
+          "append": {
+            "success": true,
+            "error": null,
+            "count": 1
+          },
+          "reduced_rights_write": {
+            "success": false,
+            "error": 5,
+            "count": null
+          },
+          "contents_after_hex": "61625a",
+          "close_success": true,
+          "close_error": null
+        }
+      },
+      {
+        "id": "FS-Q08",
+        "observations": {
+          "child_before_close_exit": 32,
+          "child_after_original_close_exit": 32,
+          "child_after_last_duplicate_exit": 0,
+          "retiring_child_exit": 37,
+          "open_after_child_retirement": {
+            "opened": true,
+            "error": null
+          },
+          "byte_after_child_retirement": 82
+        }
+      }
+    ],
+    "cleanup_success": true,
+    "failure": null
+  },
+  "sanitized": false,
+  "sanitizer_scope": "none"
+}

@@ -1,0 +1,2747 @@
+{
+  "schema": "forge.cpu3a-pilot.v1",
+  "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "mode": "windows-reference",
+  "status": "completed",
+  "commands": [
+    {
+      "label": "native-windows-x64/cpuq_add8",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_add8"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+      "stderr": "",
+      "elapsed_seconds": 0.09399999999999409
+    },
+    {
+      "label": "native-windows-x64/cpuq_alias8",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_alias8"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.07799999999997453
+    },
+    {
+      "label": "native-windows-x64/cpuq_alias16",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_alias16"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.10900000000003729
+    },
+    {
+      "label": "native-windows-x64/cpuq_alias32",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_alias32"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.09399999999999409
+    },
+    {
+      "label": "native-windows-x64/cpuq_shift32",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_shift32"
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 1f\n0 20\n0 21\n0 3f\n0 40\n0 41\n0 ff\n1 0\n1 1\n1 2\n1 1f\n1 20\n1 21\n1 3f\n1 40\n1 41\n1 ff\n7f 0\n7f 1\n7f 2\n7f 1f\n7f 20\n7f 21\n7f 3f\n7f 40\n7f 41\n7f ff\n80 0\n80 1\n80 2\n80 1f\n80 20\n80 21\n80 3f\n80 40\n80 41\n80 ff\nff 0\nff 1\nff 2\nff 1f\nff 20\nff 21\nff 3f\nff 40\nff 41\nff ff\n80000000 0\n80000000 1\n80000000 2\n80000000 1f\n80000000 20\n80000000 21\n80000000 3f\n80000000 40\n80000000 41\n80000000 ff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 2\n8000000000000000 1f\n8000000000000000 20\n8000000000000000 21\n8000000000000000 3f\n8000000000000000 40\n8000000000000000 41\n8000000000000000 ff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 2\nffffffffffffffff 1f\nffffffffffffffff 20\nffffffffffffffff 21\nffffffffffffffff 3f\nffffffffffffffff 40\nffffffffffffffff 41\nffffffffffffffff ff\n",
+      "exit_code": 0,
+      "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+      "stderr": "",
+      "elapsed_seconds": 0.09399999999999409
+    },
+    {
+      "label": "native-windows-x64/cpuq_sequence",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_sequence"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.09399999999999409
+    },
+    {
+      "label": "native-windows-x64/cpuq_memory",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-B",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-instruction-qualification\\pilot.py",
+        "windows-worker",
+        "D:\\a\\forge\\forge\\cpu3a-darwin\\pilot.dll",
+        "cpuq_memory"
+      ],
+      "stdin": "0 0\n0 1\n0 7f\n0 80\n0 ff\n0 80000000\n0 8000000000000000\n0 ffffffffffffffff\n1 0\n1 1\n1 7f\n1 80\n1 ff\n1 80000000\n1 8000000000000000\n1 ffffffffffffffff\n7f 0\n7f 1\n7f 7f\n7f 80\n7f ff\n7f 80000000\n7f 8000000000000000\n7f ffffffffffffffff\n80 0\n80 1\n80 7f\n80 80\n80 ff\n80 80000000\n80 8000000000000000\n80 ffffffffffffffff\nff 0\nff 1\nff 7f\nff 80\nff ff\nff 80000000\nff 8000000000000000\nff ffffffffffffffff\n80000000 0\n80000000 1\n80000000 7f\n80000000 80\n80000000 ff\n80000000 80000000\n80000000 8000000000000000\n80000000 ffffffffffffffff\n8000000000000000 0\n8000000000000000 1\n8000000000000000 7f\n8000000000000000 80\n8000000000000000 ff\n8000000000000000 80000000\n8000000000000000 8000000000000000\n8000000000000000 ffffffffffffffff\nffffffffffffffff 0\nffffffffffffffff 1\nffffffffffffffff 7f\nffffffffffffffff 80\nffffffffffffffff ff\nffffffffffffffff 80000000\nffffffffffffffff 8000000000000000\nffffffffffffffff ffffffffffffffff\n",
+      "exit_code": 0,
+      "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+      "stderr": "",
+      "elapsed_seconds": 0.09300000000001774
+    }
+  ],
+  "runs": {
+    "native-windows-x64": {
+      "cpuq_add8": {
+        "status": "completed",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09399999999999409
+      },
+      "cpuq_alias8": {
+        "status": "completed",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+        "stderr": "",
+        "elapsed_seconds": 0.07799999999997453
+      },
+      "cpuq_alias16": {
+        "status": "completed",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+        "stderr": "",
+        "elapsed_seconds": 0.10900000000003729
+      },
+      "cpuq_alias32": {
+        "status": "completed",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09399999999999409
+      },
+      "cpuq_shift32": {
+        "status": "completed",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "observations": 80,
+        "exit_code": 0,
+        "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09399999999999409
+      },
+      "cpuq_sequence": {
+        "status": "completed",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09399999999999409
+      },
+      "cpuq_memory": {
+        "status": "completed",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "observations": 64,
+        "exit_code": 0,
+        "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09300000000001774
+      }
+    }
+  },
+  "started_utc": "2026-12-08T00:05:12.170400+00:00",
+  "host": {
+    "system": "Windows",
+    "release": "2022Server",
+    "version": "10.0.20348",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "python": "3.12.10"
+  },
+  "catalog": [
+    {
+      "name": "cpuq_add8",
+      "family": "arithmetic-flags",
+      "observes": "result8, OF and LAHF including fixed bits",
+      "architectural_flags_observed": "0x8d5",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x4600",
+        "0x10200",
+        "0x7f0200",
+        "0x808200",
+        "0xff8600",
+        "0x4600",
+        "0x4600",
+        "0xff8600",
+        "0x10200",
+        "0x20200",
+        "0x809201",
+        "0x818600",
+        "0x5700",
+        "0x10200",
+        "0x10200",
+        "0x5700",
+        "0x7f0200",
+        "0x809201",
+        "0xfe9201",
+        "0xff8600",
+        "0x7e1700",
+        "0x7f0200",
+        "0x7f0200",
+        "0x7e1700",
+        "0x808200",
+        "0x818600",
+        "0xff8600",
+        "0x4701",
+        "0x7f0301",
+        "0x808200",
+        "0x808200",
+        "0x7f0301",
+        "0xff8600",
+        "0x5700",
+        "0x7e1700",
+        "0x7f0301",
+        "0xfe9300",
+        "0xff8600",
+        "0xff8600",
+        "0xfe9300",
+        "0x4600",
+        "0x10200",
+        "0x7f0200",
+        "0x808200",
+        "0xff8600",
+        "0x4600",
+        "0x4600",
+        "0xff8600",
+        "0x4600",
+        "0x10200",
+        "0x7f0200",
+        "0x808200",
+        "0xff8600",
+        "0x4600",
+        "0x4600",
+        "0xff8600",
+        "0xff8600",
+        "0x5700",
+        "0x7e1700",
+        "0x7f0301",
+        "0xfe9300",
+        "0xff8600",
+        "0xff8600",
+        "0xfe9300"
+      ]
+    },
+    {
+      "name": "cpuq_alias8",
+      "family": "partial-register",
+      "observes": "entire RAX after AH write",
+      "architectural_flags_observed": "0x0",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x0",
+        "0x100",
+        "0x7f00",
+        "0x8000",
+        "0xff00",
+        "0x0",
+        "0x0",
+        "0xff00",
+        "0x1",
+        "0x101",
+        "0x7f01",
+        "0x8001",
+        "0xff01",
+        "0x1",
+        "0x1",
+        "0xff01",
+        "0x7f",
+        "0x17f",
+        "0x7f7f",
+        "0x807f",
+        "0xff7f",
+        "0x7f",
+        "0x7f",
+        "0xff7f",
+        "0x80",
+        "0x180",
+        "0x7f80",
+        "0x8080",
+        "0xff80",
+        "0x80",
+        "0x80",
+        "0xff80",
+        "0xff",
+        "0x1ff",
+        "0x7fff",
+        "0x80ff",
+        "0xffff",
+        "0xff",
+        "0xff",
+        "0xffff",
+        "0x80000000",
+        "0x80000100",
+        "0x80007f00",
+        "0x80008000",
+        "0x8000ff00",
+        "0x80000000",
+        "0x80000000",
+        "0x8000ff00",
+        "0x8000000000000000",
+        "0x8000000000000100",
+        "0x8000000000007f00",
+        "0x8000000000008000",
+        "0x800000000000ff00",
+        "0x8000000000000000",
+        "0x8000000000000000",
+        "0x800000000000ff00",
+        "0xffffffffffff00ff",
+        "0xffffffffffff01ff",
+        "0xffffffffffff7fff",
+        "0xffffffffffff80ff",
+        "0xffffffffffffffff",
+        "0xffffffffffff00ff",
+        "0xffffffffffff00ff",
+        "0xffffffffffffffff"
+      ]
+    },
+    {
+      "name": "cpuq_alias16",
+      "family": "partial-register",
+      "observes": "entire RAX after AX write",
+      "architectural_flags_observed": "0x0",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x0",
+        "0x0",
+        "0xffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x0",
+        "0x0",
+        "0xffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x0",
+        "0x0",
+        "0xffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x0",
+        "0x0",
+        "0xffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x0",
+        "0x0",
+        "0xffff",
+        "0x80000000",
+        "0x80000001",
+        "0x8000007f",
+        "0x80000080",
+        "0x800000ff",
+        "0x80000000",
+        "0x80000000",
+        "0x8000ffff",
+        "0x8000000000000000",
+        "0x8000000000000001",
+        "0x800000000000007f",
+        "0x8000000000000080",
+        "0x80000000000000ff",
+        "0x8000000000000000",
+        "0x8000000000000000",
+        "0x800000000000ffff",
+        "0xffffffffffff0000",
+        "0xffffffffffff0001",
+        "0xffffffffffff007f",
+        "0xffffffffffff0080",
+        "0xffffffffffff00ff",
+        "0xffffffffffff0000",
+        "0xffffffffffff0000",
+        "0xffffffffffffffff"
+      ]
+    },
+    {
+      "name": "cpuq_alias32",
+      "family": "partial-register",
+      "observes": "entire RAX after EAX write",
+      "architectural_flags_observed": "0x0",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x0",
+        "0xffffffff"
+      ]
+    },
+    {
+      "name": "cpuq_shift32",
+      "family": "shift-boundaries",
+      "observes": "result32, CF/PF/ZF/SF; no AF/OF claim",
+      "architectural_flags_observed": "0xc5",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x2"
+        ],
+        [
+          "0x0",
+          "0x1f"
+        ],
+        [
+          "0x0",
+          "0x20"
+        ],
+        [
+          "0x0",
+          "0x21"
+        ],
+        [
+          "0x0",
+          "0x3f"
+        ],
+        [
+          "0x0",
+          "0x40"
+        ],
+        [
+          "0x0",
+          "0x41"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x2"
+        ],
+        [
+          "0x1",
+          "0x1f"
+        ],
+        [
+          "0x1",
+          "0x20"
+        ],
+        [
+          "0x1",
+          "0x21"
+        ],
+        [
+          "0x1",
+          "0x3f"
+        ],
+        [
+          "0x1",
+          "0x40"
+        ],
+        [
+          "0x1",
+          "0x41"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x2"
+        ],
+        [
+          "0x7f",
+          "0x1f"
+        ],
+        [
+          "0x7f",
+          "0x20"
+        ],
+        [
+          "0x7f",
+          "0x21"
+        ],
+        [
+          "0x7f",
+          "0x3f"
+        ],
+        [
+          "0x7f",
+          "0x40"
+        ],
+        [
+          "0x7f",
+          "0x41"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x2"
+        ],
+        [
+          "0x80",
+          "0x1f"
+        ],
+        [
+          "0x80",
+          "0x20"
+        ],
+        [
+          "0x80",
+          "0x21"
+        ],
+        [
+          "0x80",
+          "0x3f"
+        ],
+        [
+          "0x80",
+          "0x40"
+        ],
+        [
+          "0x80",
+          "0x41"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x2"
+        ],
+        [
+          "0xff",
+          "0x1f"
+        ],
+        [
+          "0xff",
+          "0x20"
+        ],
+        [
+          "0xff",
+          "0x21"
+        ],
+        [
+          "0xff",
+          "0x3f"
+        ],
+        [
+          "0xff",
+          "0x40"
+        ],
+        [
+          "0xff",
+          "0x41"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x2"
+        ],
+        [
+          "0x80000000",
+          "0x1f"
+        ],
+        [
+          "0x80000000",
+          "0x20"
+        ],
+        [
+          "0x80000000",
+          "0x21"
+        ],
+        [
+          "0x80000000",
+          "0x3f"
+        ],
+        [
+          "0x80000000",
+          "0x40"
+        ],
+        [
+          "0x80000000",
+          "0x41"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x2"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x20"
+        ],
+        [
+          "0x8000000000000000",
+          "0x21"
+        ],
+        [
+          "0x8000000000000000",
+          "0x3f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x40"
+        ],
+        [
+          "0x8000000000000000",
+          "0x41"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x2"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x20"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x21"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x3f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x40"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x41"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ]
+      ],
+      "expected": [
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000001",
+        "0x1010100000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000001",
+        "0x1010100000000",
+        "0x1010000000000",
+        "0x1010000000001",
+        "0x1010100000000",
+        "0x1010000000000",
+        "0x101000000007f",
+        "0x1010000003f",
+        "0x10000001f",
+        "0x1010000000000",
+        "0x101000000007f",
+        "0x1010000003f",
+        "0x1010000000000",
+        "0x101000000007f",
+        "0x1010000003f",
+        "0x1010000000000",
+        "0x1010000000080",
+        "0x40",
+        "0x20",
+        "0x1010000000000",
+        "0x1010000000080",
+        "0x40",
+        "0x1010000000000",
+        "0x1010000000080",
+        "0x40",
+        "0x1010000000000",
+        "0x10100000000ff",
+        "0x10000007f",
+        "0x1010000003f",
+        "0x1010000000000",
+        "0x10100000000ff",
+        "0x10000007f",
+        "0x1010000000000",
+        "0x10100000000ff",
+        "0x10000007f",
+        "0x1010000000000",
+        "0x1010080000000",
+        "0x10040000000",
+        "0x10020000000",
+        "0x1",
+        "0x1010080000000",
+        "0x10040000000",
+        "0x1",
+        "0x1010080000000",
+        "0x10040000000",
+        "0x1",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x1010000000000",
+        "0x10100ffffffff",
+        "0x1017fffffff",
+        "0x1013fffffff",
+        "0x100000001",
+        "0x10100ffffffff",
+        "0x1017fffffff",
+        "0x100000001",
+        "0x10100ffffffff",
+        "0x1017fffffff",
+        "0x100000001"
+      ]
+    },
+    {
+      "name": "cpuq_sequence",
+      "family": "flag-sequence",
+      "observes": "CMP carry through MOV/LEA to JB and selected RAX",
+      "architectural_flags_observed": "0x1",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x0",
+        "0x11",
+        "0x11",
+        "0x11",
+        "0x11",
+        "0x11",
+        "0x11",
+        "0x11",
+        "0x0",
+        "0x1",
+        "0x12",
+        "0x12",
+        "0x12",
+        "0x12",
+        "0x12",
+        "0x12",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x90",
+        "0x90",
+        "0x90",
+        "0x90",
+        "0x90",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0x91",
+        "0x91",
+        "0x91",
+        "0x91",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x110",
+        "0x110",
+        "0x110",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x80000011",
+        "0x80000011",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x8000000000000000",
+        "0x8000000000000011",
+        "0x0",
+        "0x1",
+        "0x7f",
+        "0x80",
+        "0xff",
+        "0x80000000",
+        "0x8000000000000000",
+        "0xffffffffffffffff"
+      ]
+    },
+    {
+      "name": "cpuq_memory",
+      "family": "memory-readback",
+      "observes": "all eight slot bytes after a two-byte store, through RAX",
+      "architectural_flags_observed": "0x0",
+      "comparison": "exact-u64-and-complete-stream; no result masks",
+      "inputs": [
+        [
+          "0x0",
+          "0x0"
+        ],
+        [
+          "0x0",
+          "0x1"
+        ],
+        [
+          "0x0",
+          "0x7f"
+        ],
+        [
+          "0x0",
+          "0x80"
+        ],
+        [
+          "0x0",
+          "0xff"
+        ],
+        [
+          "0x0",
+          "0x80000000"
+        ],
+        [
+          "0x0",
+          "0x8000000000000000"
+        ],
+        [
+          "0x0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x1",
+          "0x0"
+        ],
+        [
+          "0x1",
+          "0x1"
+        ],
+        [
+          "0x1",
+          "0x7f"
+        ],
+        [
+          "0x1",
+          "0x80"
+        ],
+        [
+          "0x1",
+          "0xff"
+        ],
+        [
+          "0x1",
+          "0x80000000"
+        ],
+        [
+          "0x1",
+          "0x8000000000000000"
+        ],
+        [
+          "0x1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x7f",
+          "0x0"
+        ],
+        [
+          "0x7f",
+          "0x1"
+        ],
+        [
+          "0x7f",
+          "0x7f"
+        ],
+        [
+          "0x7f",
+          "0x80"
+        ],
+        [
+          "0x7f",
+          "0xff"
+        ],
+        [
+          "0x7f",
+          "0x80000000"
+        ],
+        [
+          "0x7f",
+          "0x8000000000000000"
+        ],
+        [
+          "0x7f",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80",
+          "0x0"
+        ],
+        [
+          "0x80",
+          "0x1"
+        ],
+        [
+          "0x80",
+          "0x7f"
+        ],
+        [
+          "0x80",
+          "0x80"
+        ],
+        [
+          "0x80",
+          "0xff"
+        ],
+        [
+          "0x80",
+          "0x80000000"
+        ],
+        [
+          "0x80",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xff",
+          "0x0"
+        ],
+        [
+          "0xff",
+          "0x1"
+        ],
+        [
+          "0xff",
+          "0x7f"
+        ],
+        [
+          "0xff",
+          "0x80"
+        ],
+        [
+          "0xff",
+          "0xff"
+        ],
+        [
+          "0xff",
+          "0x80000000"
+        ],
+        [
+          "0xff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xff",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x80000000",
+          "0x0"
+        ],
+        [
+          "0x80000000",
+          "0x1"
+        ],
+        [
+          "0x80000000",
+          "0x7f"
+        ],
+        [
+          "0x80000000",
+          "0x80"
+        ],
+        [
+          "0x80000000",
+          "0xff"
+        ],
+        [
+          "0x80000000",
+          "0x80000000"
+        ],
+        [
+          "0x80000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x80000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x1"
+        ],
+        [
+          "0x8000000000000000",
+          "0x7f"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80"
+        ],
+        [
+          "0x8000000000000000",
+          "0xff"
+        ],
+        [
+          "0x8000000000000000",
+          "0x80000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ],
+        [
+          "0x8000000000000000",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x1"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x7f"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xff"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x80000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0x8000000000000000"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff"
+        ]
+      ],
+      "expected": [
+        "0x0",
+        "0x10000",
+        "0x7f0000",
+        "0x800000",
+        "0xff0000",
+        "0x0",
+        "0x0",
+        "0xffff0000",
+        "0x1",
+        "0x10001",
+        "0x7f0001",
+        "0x800001",
+        "0xff0001",
+        "0x1",
+        "0x1",
+        "0xffff0001",
+        "0x7f",
+        "0x1007f",
+        "0x7f007f",
+        "0x80007f",
+        "0xff007f",
+        "0x7f",
+        "0x7f",
+        "0xffff007f",
+        "0x80",
+        "0x10080",
+        "0x7f0080",
+        "0x800080",
+        "0xff0080",
+        "0x80",
+        "0x80",
+        "0xffff0080",
+        "0xff",
+        "0x100ff",
+        "0x7f00ff",
+        "0x8000ff",
+        "0xff00ff",
+        "0xff",
+        "0xff",
+        "0xffff00ff",
+        "0x0",
+        "0x10000",
+        "0x7f0000",
+        "0x800000",
+        "0xff0000",
+        "0x0",
+        "0x0",
+        "0xffff0000",
+        "0x8000000000000000",
+        "0x8000000000010000",
+        "0x80000000007f0000",
+        "0x8000000000800000",
+        "0x8000000000ff0000",
+        "0x8000000000000000",
+        "0x8000000000000000",
+        "0x80000000ffff0000",
+        "0xffffffff0000ffff",
+        "0xffffffff0001ffff",
+        "0xffffffff007fffff",
+        "0xffffffff0080ffff",
+        "0xffffffff00ffffff",
+        "0xffffffff0000ffff",
+        "0xffffffff0000ffff",
+        "0xffffffffffffffff"
+      ]
+    }
+  ],
+  "catalog_sha256": "d160ecc58db52996e5155286cb024b1c29f96e923c725a18a3f0de0ce30b8c4a",
+  "execution_limit_seconds": 45,
+  "random_seed": null,
+  "limits": "scalar return projections; no full GPR, write-set, DF, fault or transition claim",
+  "commands_scope": "research capture only; existing differential and regression gate unchanged",
+  "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+  "production_source_objects": {
+    "compiler": "d64730b60a715683cd7c42babcef18ace03eadbc",
+    "runtime": "af9c70107d7d0a1a44e25c017b8e8de8171af65d",
+    "cmake": "277f9a615c41d9bd6f9a05add04e269dc5ff93cf",
+    "tests": "211912537dd80a25e74579f68af4b6497a8e1252",
+    "cli": "ea85a3011709d8ec7a55ba8e96b64c524edb2016",
+    "CMakeLists.txt": "ac991fab7f5c7bdb54cd3f6bf103ed5c0583c2fb",
+    "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+    "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+    "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8"
+  },
+  "source_files": {
+    "docs/research/guest-instruction-qualification/pilot.py": "8b8e2c0e31299c69b0490b9b3494563d9d27d0807ab58a922eab5ef9f24a032a",
+    "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+    "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tools/host_evidence.py": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0"
+  },
+  "producer_sha256": "7bcb999190ebf4019b676a637755ed44978c551122eaae979b83e79f32573c4d",
+  "committed_source": true,
+  "dirty_source_files": [],
+  "code": {
+    "cpuq_add8": {
+      "rva": 4096,
+      "end_rva": 4117,
+      "hex": "00d10f90c09f0fb7c0440fb6c141c1e0104409c0c3",
+      "sha256": "27af1b92d91f1372890e76671d22816364e8472429eeb08de24aa8a214ab0b6b"
+    },
+    "cpuq_alias16": {
+      "rva": 4123,
+      "end_rva": 4130,
+      "hex": "4889c86689d0c3",
+      "sha256": "1322d05b5c125e8be5fdb6387dce4b5486d1aa54036d91dd1f715471fa7143c5"
+    },
+    "cpuq_alias32": {
+      "rva": 4130,
+      "end_rva": 4136,
+      "hex": "4889c889d0c3",
+      "sha256": "3aee7d69bb7957a9e0edf1a6811a1418fb0264156748902a5618ad2fdebbcc48"
+    },
+    "cpuq_alias8": {
+      "rva": 4117,
+      "end_rva": 4123,
+      "hex": "4889c888d4c3",
+      "sha256": "8bdcec9850aa9693cce275f6c1c0326dda60b435fe29b05661bc4b8cba3b057b"
+    },
+    "cpuq_memory": {
+      "rva": 4209,
+      "end_rva": 4233,
+      "hex": "4883ec1848894c2408668954240a488b4424084883c418c3",
+      "sha256": "6023b1a747203555e712859c0f35d973d60f31327a6ad9c58031b7819be32a5e"
+    },
+    "cpuq_sequence": {
+      "rva": 4193,
+      "end_rva": 4209,
+      "hex": "4839d14989c8498d401172034889d0c3",
+      "sha256": "d58f32ea7e26bf28eeb17728bde4e210cf103e33d5a7460d891268fdbdb62447"
+    },
+    "cpuq_shift32": {
+      "rva": 4136,
+      "end_rva": 4193,
+      "hex": "89c84889d14839d2d3e8410f92c0410f9ac10f94c20f98c6450fb6c0450fb6c90fb7d249c1e02049c1e12848c1e2304c09c04c09c84809d0c3",
+      "sha256": "552067dc1496c80670363de07ad3f4047fb981dc3c30d4f009551d9740804205"
+    }
+  },
+  "image_sha256": "27a09733331b279b4abf97c1099b5705a78a2e8275ffabd093fe26336be4ac1a",
+  "forge_receipt_sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3",
+  "container_profile": "exe-forge-dll-reference",
+  "forge_image_sha256": "179ce5696ab4a4f58993b26ffd738b90a7040df596df4ebe90118549756dbef7",
+  "reference_identity": {
+    "backend": "native-windows-x64",
+    "version": [
+      "2022Server",
+      "10.0.20348",
+      "SP0",
+      "Multiprocessor Free"
+    ],
+    "host": {
+      "system": "Windows",
+      "release": "2022Server",
+      "version": "10.0.20348",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+      "python": "3.12.10"
+    }
+  },
+  "reference_identity_sha256": "c0bf9bc7b3707db863ef82d86d170f3d6425e71a0c429e26dfc00a01478b5b6a",
+  "negative_controls": [
+    {
+      "name": "incorrect-arithmetic-result",
+      "status": "rejected",
+      "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]"
+    },
+    {
+      "name": "incorrect-defined-flag",
+      "status": "rejected",
+      "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]"
+    },
+    {
+      "name": "incorrect-register-preservation",
+      "status": "rejected",
+      "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]"
+    },
+    {
+      "name": "incorrect-memory-readback",
+      "status": "rejected",
+      "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]"
+    },
+    {
+      "name": "incorrect-definedness-mask",
+      "status": "rejected",
+      "reason": "case definitions or definedness mask changed"
+    },
+    {
+      "name": "incomplete-execution",
+      "status": "rejected",
+      "reason": "missing or extra executed probe"
+    },
+    {
+      "name": "skipped-execution",
+      "status": "rejected",
+      "reason": "incomplete or skipped execution"
+    },
+    {
+      "name": "stale-input-evidence",
+      "status": "rejected",
+      "reason": "stale input/case identity"
+    },
+    {
+      "name": "stale-reference-evidence",
+      "status": "rejected",
+      "reason": "stale reference identity"
+    },
+    {
+      "name": "stale-producer-evidence",
+      "status": "rejected",
+      "reason": "stale producer identity"
+    }
+  ],
+  "elapsed_seconds": 4.875,
+  "artifact_bytes_before_receipt": 0,
+  "artifact_sha256": {}
+}

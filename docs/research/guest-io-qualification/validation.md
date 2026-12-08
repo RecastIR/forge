@@ -8,6 +8,10 @@
 - Integrated main: `b2a44e51a89b0093dcbe1584e7ca401eb0993846` (MEM.2a.3).
   Its current page-state/realization contract remains consistent with IO §5.4.
   This integration does not move the production source audit or qualify an I/O API.
+- Final main reconciliation: `ba7b67f806896349065ead040185287b59294144`, retaining
+  merged CPU.3a and FS.1/FS.1a research. The only index conflict was resolved by
+  retaining every research link. FS.1 at `71fa3ac0694c0d2ecc54efdaeffe43dc25eb42d6`
+  was rechecked; its synchronous contract is unchanged from the inspected proposal.
 - Initial v2 producer: `2c4bdda56f08627b77ef40ca98346abdb5b84e4b`.
 - Final formatted v2 producer: `ced36e5e2c058d83439199dcc8b3ac57db0a4698`.
 - Full registered-evidence checkpoint: `a220c3828e04b92b0304987e1a33aef7121fa090`.
@@ -83,7 +87,7 @@ selects bounded staging and excludes concurrent content changes, including by
 the embedder. IO.1b's broader direct-access or snapshot policies need separate
 qualification. IO.2a must settle actual exclusion/capability admission,
 input/output ordering and alias policy, cursor/lock authority and retirement
-failure behavior. The [reconciliation tables](../guest-io-execution-architecture.md#fs 1-synchronous-handoff-reconciliation)
+failure behavior. The [reconciliation tables](../guest-io-execution-architecture.md#fs1-synchronous-handoff-reconciliation)
 map those choices to existing first-consumer gates. FS.1 artifacts were not edited.
 No asynchronous subsystem is required for initial synchronous filesystem support.
 
@@ -100,7 +104,7 @@ The original closure capture compiled and executed successfully. Its raw rows
 and exact typed normalized observations show explicit cancellation 995 and
 last-server-handle closure 109 under its qualified Windows configuration.
 The exact audited original predicate, retained as
-[historical_windows_v 1.py](historical_windows_v 1.py), expects 995 for closure and
+[historical_windows_v1.py](historical_windows_v1.py), expects 995 for closure and
 must reject for `ValueError: IO-O06.packet_error: semantic mismatch`.
 The receipt remains failed. A separately pinned corrected predicate validates
 all nine observed rows but cannot change the experiment's original result.
@@ -147,7 +151,7 @@ inventory or version admission. M07 and deliberate M18 retain their distinct
 safe/unsafe numeric-address publication observations.
 
 The complete twelve-receipt historical run rejects 566 control instances and
-accepts 35 positive variations;43 controls exercise the failed Windows record.
+accepts 35 positive variations; 43 controls exercise the failed Windows record.
 Full-record mutations preserve coordinated raw/normalized agreement where
 appropriate, recompute raw and enclosing digests, and require the intended
 validation layer. [historical.json](validation/historical.json) records every

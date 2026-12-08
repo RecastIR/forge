@@ -931,6 +931,9 @@ IO.1b.1 inspected FS.1 from PR #66 at
 [`58ed2223a9fac13e6e3b677a4fc815e193cdd4c7`](https://github.com/RecastIR/forge/commit/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7),
 particularly [§6–6.2](https://github.com/RecastIR/forge/blob/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7/docs/research/guest-filesystem-architecture.md#6-minimal-synchronous-operation-contract)
 and [§12–17](https://github.com/RecastIR/forge/blob/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7/docs/research/guest-filesystem-architecture.md#12-explicit-handoffs).
+FS.1/FS.1a subsequently merged at main `ba7b67f806896349065ead040185287b59294144`.
+Reinspection of PR #66 head `71fa3ac0694c0d2ecc54efdaeffe43dc25eb42d6`
+confirmed that the synchronous contract is unchanged from the proposal above.
 This is a separately versioned proposal, not an update to IO.1b's production
 source audit. IO.1b.1 does not edit FS.1's in-progress artifacts.
 

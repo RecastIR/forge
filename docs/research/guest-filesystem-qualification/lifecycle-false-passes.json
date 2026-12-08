@@ -1,0 +1,68 @@
+{
+  "schema": "forge-fs-lifecycle-false-pass-reproduction-v1",
+  "validator_revision": "58ed2223a9fac13e6e3b677a4fc815e193cdd4c7",
+  "validator_sha256": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69",
+  "evidence": "evidence/model-1462b80/raw.json",
+  "raw_sha256": "4a7fd51e0721ffd5852cf61a4ee2c8b074fcd40cf631ff12a764444e28784f2e",
+  "original_validation": "passed",
+  "reproductions": [
+    {
+      "id": "duplication-trace-swap",
+      "scenario": "duplicate-source-close-target-retirement",
+      "schedule_a": [
+        "close-source",
+        "publish",
+        "retire-target"
+      ],
+      "schedule_b": [
+        "publish",
+        "close-source",
+        "retire-target"
+      ],
+      "original_trace_bytes_equal": false,
+      "original_facts_equal": true,
+      "mutation": "exchange trace only; retain each schedule, facts and counters",
+      "baseline_validation": "accepted",
+      "interpretation": "false pass; v1 does not establish declared ordering or process retirement transitions"
+    },
+    {
+      "id": "completion-trace-swap",
+      "scenario": "operation-completion-retirement",
+      "schedule_a": [
+        "close-binding",
+        "complete",
+        "retire-process"
+      ],
+      "schedule_b": [
+        "complete",
+        "close-binding",
+        "retire-process"
+      ],
+      "original_trace_bytes_equal": false,
+      "original_facts_equal": true,
+      "mutation": "exchange trace only; retain each schedule, facts and counters",
+      "baseline_validation": "accepted",
+      "interpretation": "false pass; v1 does not establish declared ordering or process retirement transitions"
+    },
+    {
+      "id": "retirement-order-unobservable",
+      "scenario": "operation-completion-retirement",
+      "schedule_a": [
+        "close-binding",
+        "retire-process",
+        "complete"
+      ],
+      "schedule_b": [
+        "retire-process",
+        "close-binding",
+        "complete"
+      ],
+      "original_trace_bytes_equal": true,
+      "original_facts_equal": true,
+      "mutation": "exchange trace only; retain each schedule, facts and counters",
+      "baseline_validation": "accepted",
+      "interpretation": "false pass; v1 does not establish declared ordering or process retirement transitions"
+    }
+  ],
+  "historical_scope": "Original v1 receipts remain ownership-transition and aggregate evidence only; no v2 causality claim is retroactively attached."
+}

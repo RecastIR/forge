@@ -1,0 +1,207 @@
++ diskutil listFilesystems
+Formattable file systems
+
+These file system personalities can be used for erasing and partitioning.
+When specifying a personality as a parameter to a verb, case is not considered.
+Certain common aliases (also case-insensitive) are listed below as well.
+
+-------------------------------------------------------------------------------
+PERSONALITY                     USER VISIBLE NAME                               
+-------------------------------------------------------------------------------
+Case-sensitive APFS             APFS (Case-sensitive)                           
+  (or) APFSX
+APFS                            APFS                                            
+  (or) APFSI
+ExFAT                           ExFAT                                           
+Free Space                      Free Space                                      
+  (or) FREE
+MS-DOS                          MS-DOS (FAT)                                    
+MS-DOS FAT12                    MS-DOS (FAT12)                                  
+MS-DOS FAT16                    MS-DOS (FAT16)                                  
+MS-DOS FAT32                    MS-DOS (FAT32)                                  
+  (or) FAT32
+HFS+                            Mac OS Extended                                 
+Case-sensitive HFS+             Mac OS Extended (Case-sensitive)                
+  (or) HFSX
+Case-sensitive Journaled HFS+   Mac OS Extended (Case-sensitive, Journaled)     
+  (or) JHFSX
+Journaled HFS+                  Mac OS Extended (Journaled)                     
+  (or) JHFS+
++ help_status=0
++ hdiutil create -help
+hdiutil create: create a disk image image
+Usage:	hdiutil create <sizespec> <imagepath>
+	Size specifiers:
+	    -size < ?? | ??b | ??k | ??m | ??g | ??t | ??p | ??e >
+	    -sectors <count>
+	    -megabytes <count>
+
+	Image options:
+	    -library <MKDrivers>
+	    -layout <layout>			[GPTSPUD or per -fs]
+		MBRSPUD - Single partition - Master Boot Record Partition Map
+		SPUD - Single partition - Apple Partition Map
+		UNIVERSAL CD - CD/DVD
+		NONE - No partition map
+		GPTSPUD - Single partition - GUID Partition Map
+		SPCD - Single partition - CD/DVD
+		UNIVERSAL HD - Hard disk
+		ISOCD - Single partition - CD/DVD with ISO data
+	    -partitionType <partitionType>	[per -fs]
+	    -align <sector alignment>		[8 sectors]
+	    -ov
+
+	Filesystem options:
+	    -fs <filesystem>
+		UDF - Universal Disk Format (UDF)
+		MS-DOS FAT12 - MS-DOS (FAT12)
+		MS-DOS - MS-DOS (FAT)
+		MS-DOS FAT16 - MS-DOS (FAT16)
+		MS-DOS FAT32 - MS-DOS (FAT32)
+		HFS+ - Mac OS Extended
+		Case-sensitive HFS+ - Mac OS Extended (Case-sensitive)
+		Case-sensitive Journaled HFS+ - Mac OS Extended (Case-sensitive, Journaled)
+		Journaled HFS+ - Mac OS Extended (Journaled)
+		ExFAT - ExFAT
+		Case-sensitive APFS - APFS (Case-sensitive)
+		APFS - APFS
+	   -volname <volumename>		["untitled"]
+	   -stretch < ?? | ?b | ??k | ??m | ??g | ??t | ??p | ??e > (HFS+)
+
+	New Blank Image options:
+	    -type <image type>			[UDIF]
+		SPARSEBUNDLE - sparse bundle disk image
+		SPARSE - sparse disk image
+		UDIF - read/write disk image
+		UDTO - DVD/CD master
+	   -[no]spotlight		do (not) create a Spotlight™ index
+
+	Image from Folder options:
+	   -srcfolder <source folder>
+	   -[no]spotlight		do (not) create a Spotlight™ index
+	   -[no]anyowners		do (not) attempt to preserve owners
+	   -[no]skipunreadable		do (not) skip unreadable objects [no]
+	   -[no]atomic		do (not) copy to temp location and then rename [yes]
+	   -srcowners on|off|any|auto [auto]
+	   		on	enable owners on source
+	   		off	disable owners on source
+	   		any	leave owners state on source unchanged
+	   		auto	enable owners if source is a volume
+	   -format <image type>			[UDZO]
+		UDRO - read-only
+		UDCO - compressed (ADC)
+		UDZO - compressed
+		UDBZ - compressed (bzip2), deprecated
+		ULFO - compressed (lzfse)
+		ULMO - compressed (lzma)
+		UFBI - entire device
+		IPOD - iPod image
+		UDSB - sparsebundle
+		UDSP - sparse
+		UDRW - read/write
+		UDTO - DVD/CD master
+		UNIV - hybrid image (HFS+/ISO/UDF)
+		SPARSEBUNDLE - sparse bundle disk image
+		SPARSE - sparse disk image
+		UDIF - read/write disk image
+		UDTO - DVD/CD master
+
+	Image from Device options:
+	Note: Filesystem options (-fs, -volname, -stretch) ignored with -srcdevice
+	   -srcdevice <source dev node, e.g. disk1, disk2s1>
+	   -format <image type>			[UDZO]
+		UDRO - read-only
+		UDCO - compressed (ADC)
+		UDZO - compressed
+		UDBZ - compressed (bzip2), deprecated
+		ULFO - compressed (lzfse)
+		ULMO - compressed (lzma)
+		UFBI - entire device
+		IPOD - iPod image
+		UDSB - sparsebundle
+		UDSP - sparse
+		UDRW - read/write
+		UDTO - DVD/CD master
+	    -segmentSize < ?? | ??b | ??k | ??m | ??g | ??t | ??p | ??e > (deprecated)
+	                 (sectors, bytes, KiB, MiB, GiB, TiB, PiB, EiB)
+
+	Attach options:
+	   -attach			attach image after creation
+
+	Common options:
+	    -encryption <crypto method>
+	    	AES-128 - 128-bit AES encryption
+	    	AES-256 - 256-bit AES encryption (recommended)
+	    -stdinpass
+	    -agentpass
+	    -certificate <path-to-cert-file>
+	    -pubkey <public-key-hash>[,pkh2,...]
+	    -imagekey <key>=<value>
+	    -tgtimagekey <key>=<value>
+	    -plist
+	    -puppetstrings
+	    -verbose
+	    -debug
+	    -quiet
++ printf 'hdiutil create help exit=%s (diagnostic only)\n' 0
+hdiutil create help exit=0 (diagnostic only)
++ hdiutil create -type SPARSE -size 8g -fs 'Case-sensitive APFS' -volname ForgeFSCaseSensitive /Users/runner/work/_temp/fs1-case-sensitive.sparseimage
+created: /Users/runner/work/_temp/fs1-case-sensitive.sparseimage
++ hdiutil attach /Users/runner/work/_temp/fs1-case-sensitive.sparseimage -nobrowse -mountpoint /Users/runner/work/_temp/fs1-case-sensitive-mount
+/dev/disk7          	GUID_partition_scheme          	
+/dev/disk7s1        	EFI                            	
+/dev/disk7s2        	Apple_APFS                     	
+/dev/disk8          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk8s1        	41504653-0000-11AA-AA11-0030654	/Users/runner/work/_temp/fs1-case-sensitive-mount
++ mounted=1
++ diskutil info /Users/runner/work/_temp/fs1-case-sensitive-mount
+   Device Identifier:         disk8s1
+   Device Node:               /dev/disk8s1
+   Whole:                     No
+   Part of Whole:             disk8
+
+   Volume Name:               ForgeFSCaseSensitive
+   Mounted:                   Yes
+   Mount Point:               /Users/runner/work/_temp/fs1-case-sensitive-mount
+
+   Partition Type:            41504653-0000-11AA-AA11-00306543ECAC
+   File System Personality:   Case-sensitive APFS
+   Type (Bundle):             apfs
+   Name (User Visible):       APFS (Case-sensitive)
+   Owners:                    Disabled
+
+   OS Can Be Installed:       Yes
+   Media Type:                Generic
+   Protocol:                  Disk Image
+   SMART Status:              Not Supported
+   Volume UUID:               4E7BAE45-F3F5-49FC-874B-9FDBC0EC67FB
+   Disk / Partition UUID:     4E7BAE45-F3F5-49FC-874B-9FDBC0EC67FB
+
+   Disk Size:                 8.4 GB (8380178432 Bytes) (exactly 16367536 512-Byte-Units)
+   Device Block Size:         4096 Bytes
+
+   Volume Used Space:         28.7 KB (28672 Bytes) (exactly 56 512-Byte-Units)
+   Container Total Space:     8.4 GB (8380178432 Bytes) (exactly 16367536 512-Byte-Units)
+   Container Free Space:      8.4 GB (8353767424 Bytes) (exactly 16315952 512-Byte-Units)
+   Allocation Block Size:     4096 Bytes
+
+   Media OS Use Only:         No
+   Media Read-Only:           No
+   Volume Read-Only:          No
+
+   Device Location:           External
+   Removable Media:           Removable
+   Media Removal:             Software-Activated
+
+   Solid State:               Info not available
+
+   This disk is an APFS Volume.  APFS Information:
+   APFS Container:            disk8
+   APFS Physical Store:       disk7s2
+   Encrypted:                 No
+   FileVault:                 No
+   Sealed:                    No
+   Locked:                    No
+
++ set +x
+"disk7" ejected.
