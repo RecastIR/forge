@@ -274,7 +274,8 @@ build/dev/tests/runtime_memory_qualification tests/unit/memory_traces
 build/dev/tests/runtime_memory_qualification --trace tests/unit/memory_traces/protection.trace
 ```
 
-A run sweeps every allocation ordinal of each transaction, fails standard-handle
+A run sweeps every allocation ordinal of each transaction, and every host-mapping
+ordinal of a sparse reservation, fails standard-handle
 capture at each of its three positions, replays every trace in
 [`tests/unit/memory_traces`](../tests/unit/memory_traces/) and its
 `regressions` directory at four guest bases, and replays the recorded property
@@ -283,7 +284,9 @@ the occurrence, as the
 [architecture document](guest-memory-architecture.md#service-observation)
 describes. A run prints the ordinals and native acquisitions of each sweep, the
 descriptor positions, the trace and sequence counts, and how often each
-operation reached each outcome with the fault's access. MEM.2a.4 measured about
+operation reached each outcome with the fault's access. A managed retirement
+check refuses one host-mapping return and requires the close to report it.
+MEM.2b.1 measured about 12 seconds in Debug on an Apple M2 Max. MEM.2a.4 measured about
 7 seconds in Debug and 28 seconds with sanitizers on an Apple M2 Max. At
 MEM.2a.4a a runtime-only Debug build took about 11 seconds on a Linux x86-64
 container. The CTest timeout is 120 seconds.
@@ -291,6 +294,30 @@ container. The CTest timeout is 120 seconds.
 The descriptor sweep lowers the `RLIMIT_NOFILE` soft limit while it registers
 and restores it before it checks anything. It opens `/dev/null` for any closed
 standard handle and keeps it open for the rest of the run.
+
+### Sparse reservations and the native seam
+
+`runtime_reservation` checks the structure and lifecycle of sparse private
+reservations: their records, geometry, admission, rollback, release, refused
+returns and retirement, with extents from one guest page to 8 GiB and an
+attempted 64 GiB. It prints the host page and, for information only, each
+reservation's host address and resident-size change. It runs in the Dev,
+Sanitize and runtime-only builds, with a 60-second CTest timeout.
+
+```sh
+ctest --preset dev -R '^runtime_reservation$' --output-on-failure
+```
+
+`runtime_reservation` and `runtime_memory_qualification` link the test-only
+[native seam](../tests/support/native_injection.h). Each compiles its own copy
+of the Darwin host-memory backend with `mmap`, `munmap` and `sysconf` renamed to
+the seam's substitutes, so the archive's copy is never linked. The substitutes
+pass through to the host unless a control fails one acquisition ordinal,
+refuses one return or reports another host page size. They record every mapping
+without allocating, and abort the test on a return of a range they did not
+issue. A test that refuses a return releases the abandoned range itself before
+it ends. The controls are process-wide, so only one test thread may use the
+backend. [Architecture](guest-memory-architecture.md#native-acquisition-seam)
 
 ### Trace format
 
@@ -314,18 +341,25 @@ Declarations precede operations.
 | `query <address> <output> <length>` | `VirtualQuery` |
 | `malloc <name> <size>` | A CRT heap block, which later addresses can name |
 | `free <address>` | `free` |
+| `reserve <name> <size> [at <address>]` | A sparse private reservation, at the lowest vacant 64 KiB base or at the requested base, which later addresses can name. The replay calls core directly, because no guest service exists. |
+| `release <address>` | Release of a whole reservation |
 | `limit [+]<bytes>` | Sets the commit ceiling, or the current account plus the bytes with `+` |
 | `identities <count>`, `backing-identities <count>` | Leaves only this many allocation or backing identities |
 | `inject <ordinal>` | Fails that allocation ordinal of the next operation |
+| `inject-native <ordinal>` | Fails that host-mapping ordinal of the next operation with `ENOMEM` |
 
-An address is a number, `image+<offset>`, `image-<offset>` or a heap block's
-name with an optional offset, so a trace means the same at every base. An
+An address is a number, `image+<offset>`, `image-<offset>` or the name of a
+heap block or reservation with an optional offset, so a trace means the same at
+every base. A refused block or reservation names address zero. An
 operation may end with `-> <outcome>`: `ok`, `fault <address>
 <unmapped|permission>`, `exhausted`, `enomem`, `invalid`, `pointer`, `null`,
-`changed <old protection>`, `lost`, `unsupported`, `described` or
+`changed <old protection>`, `lost`, `unsupported`, `described`, `conflict` or
 `failed <Windows error>`. The replay checks it in addition to the model's
 prediction. After every operation the replay compares the outcome and every
-address-space record with the model.
+address-space record with the model, and requires the occurrence's live host
+mappings to equal its reservations. After the occurrence is destroyed, none
+may remain. Outcomes that depend on the base, such as a reservation at the
+image's own address, omit `->` and rely on the model.
 
 ### Outcome rules
 
@@ -345,6 +379,7 @@ declared access for `resolve`.
 | `null` | A null `resolve` with any of the three diagnostics above, its version 1 meaning |
 | `described` | A `VirtualQuery` result of exactly 48 and the 48 result bytes the model predicts |
 | `changed` and `failed` | A `VirtualProtect` result of 1 with the stored old protection, or of 0 with the last error the call set. `failed` is also a `VirtualQuery` result of 0 with its last error. |
+| `ok`, `invalid`, `conflict` and `exhausted` for `reserve` and `release` | `FORGE_RT_OK`, `FORGE_RT_INVALID_ARGUMENT`, `FORGE_RT_MAPPING_CONFLICT` or `FORGE_RT_RESOURCE_EXHAUSTED`. A successful `reserve` returns the model's base. |
 
 Any other result, such as a `VirtualQuery` length other than 0 or 48, is a
 contract violation reported with the trace and operation. So is a host output
