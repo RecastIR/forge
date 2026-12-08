@@ -1,0 +1,263 @@
+{
+  "classification": "tool-format investigation only; not a Forge native producer or instruction-semantic observation",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+  },
+  "distributions": {
+    "macos": {
+      "archive_inventory": {
+        "archive": "LLVM-23.1.5-macOS-ARM64.tar.zst",
+        "sha256": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+        "size_bytes": 870686518,
+        "members": [
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/llvm-config",
+            "size": 646992,
+            "type": "0",
+            "linkname": "",
+            "sha256": "73ec2189ce7b737638da6c05c0510aa686ea70c4638ef4eba02930b34f2b5c95"
+          },
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/lld",
+            "size": 146162912,
+            "type": "0",
+            "linkname": "",
+            "sha256": "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a"
+          },
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/llc",
+            "size": 135050640,
+            "type": "0",
+            "linkname": "",
+            "sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411"
+          },
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/llvm-mc",
+            "size": 46805376,
+            "type": "0",
+            "linkname": "",
+            "sha256": "bf2ceee542c55daac9531440d042e5e175c50497f4fad653984288f2dcb9fa2b"
+          },
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/opt",
+            "size": 139442048,
+            "type": "0",
+            "linkname": "",
+            "sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae"
+          },
+          {
+            "member": "LLVM-23.1.5-macOS-ARM64/bin/lld-link",
+            "size": 0,
+            "type": "2",
+            "linkname": "lld"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "tool": "llvm-mc",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llvm-mc",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llvm-mc",
+          "executable_sha256": "bf2ceee542c55daac9531440d042e5e175c50497f4fad653984288f2dcb9fa2b",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llvm-mc",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "unavailable",
+          "exit_code": null,
+          "stdout": null,
+          "stderr": null,
+          "error": {
+            "type": "OSError",
+            "errno": 8,
+            "filename": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llvm-mc",
+            "message": "[Errno 8] Exec format error: '/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llvm-mc'"
+          },
+          "elapsed_seconds": 0.0005968950026726816
+        },
+        {
+          "tool": "lld-link",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/lld-link",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/lld",
+          "executable_sha256": "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/lld-link",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "unavailable",
+          "exit_code": null,
+          "stdout": null,
+          "stderr": null,
+          "error": {
+            "type": "OSError",
+            "errno": 8,
+            "filename": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/lld-link",
+            "message": "[Errno 8] Exec format error: '/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/lld-link'"
+          },
+          "elapsed_seconds": 0.0005073309985164087
+        },
+        {
+          "tool": "opt",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/opt",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/opt",
+          "executable_sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/opt",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "unavailable",
+          "exit_code": null,
+          "stdout": null,
+          "stderr": null,
+          "error": {
+            "type": "OSError",
+            "errno": 8,
+            "filename": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/opt",
+            "message": "[Errno 8] Exec format error: '/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/opt'"
+          },
+          "elapsed_seconds": 0.000543083999218652
+        },
+        {
+          "tool": "llc",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llc",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llc",
+          "executable_sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llc",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "unavailable",
+          "exit_code": null,
+          "stdout": null,
+          "stderr": null,
+          "error": {
+            "type": "OSError",
+            "errno": 8,
+            "filename": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llc",
+            "message": "[Errno 8] Exec format error: '/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-macos-tools/llc'"
+          },
+          "elapsed_seconds": 0.0004951330010953825
+        }
+      ]
+    },
+    "linux": {
+      "archive_inventory": {
+        "archive_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.zst",
+        "archive_sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+        "archive_size_bytes": 1198896522,
+        "download_exit": 0,
+        "decompress_exit": 0,
+        "pump_errors": [],
+        "members": [
+          {
+            "member": "LLVM-23.1.5-Linux-X64/bin/llvm-mc",
+            "size": 57766840,
+            "type": "0",
+            "linkname": "",
+            "sha256": "9abab613a9424c2f2e7ec64c48b4d051337bd232d6959bc9f71af3cf81b2627a"
+          },
+          {
+            "member": "LLVM-23.1.5-Linux-X64/bin/lld-link",
+            "size": 0,
+            "type": "2",
+            "linkname": "lld"
+          },
+          {
+            "member": "LLVM-23.1.5-Linux-X64/bin/llc",
+            "size": 191075792,
+            "type": "0",
+            "linkname": "",
+            "sha256": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63"
+          },
+          {
+            "member": "LLVM-23.1.5-Linux-X64/bin/lld",
+            "size": 213113960,
+            "type": "0",
+            "linkname": "",
+            "sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337"
+          },
+          {
+            "member": "LLVM-23.1.5-Linux-X64/bin/opt",
+            "size": 200036656,
+            "type": "0",
+            "linkname": "",
+            "sha256": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "tool": "llvm-mc",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llvm-mc",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llvm-mc",
+          "executable_sha256": "9abab613a9424c2f2e7ec64c48b4d051337bd232d6959bc9f71af3cf81b2627a",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llvm-mc",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+          "stderr": "",
+          "elapsed_seconds": 0.0037174560020503122
+        },
+        {
+          "tool": "lld-link",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/lld-link",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/lld",
+          "executable_sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/lld-link",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n",
+          "stderr": "",
+          "elapsed_seconds": 0.011667601000226568
+        },
+        {
+          "tool": "opt",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/opt",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/opt",
+          "executable_sha256": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/opt",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n",
+          "stderr": "",
+          "elapsed_seconds": 0.006835524000052828
+        },
+        {
+          "tool": "llc",
+          "executable_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llc",
+          "resolved_path": "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llc",
+          "executable_sha256": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+          "argv": [
+            "/workspace/scratch/9d22a12b88c0/cpu3c3-pinned-linux-tools/llc",
+            "--version"
+          ],
+          "stdin": null,
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+          "stderr": "",
+          "elapsed_seconds": 0.011544039000000339
+        }
+      ]
+    }
+  }
+}

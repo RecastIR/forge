@@ -1,0 +1,135 @@
+Start testing: Dec 08 09:40 EST
+----------------------------------------------------------
+1/5 Testing: runtime_contract
+1/5 Test: runtime_contract
+Command: "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests/runtime_contract"
+Directory: /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests
+"runtime_contract" start time: Dec 08 09:40 EST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_contract" end time: Dec 08 09:40 EST
+"runtime_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: runtime_process_admission
+2/5 Test: runtime_process_admission
+Command: "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests/runtime_process_admission"
+Directory: /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests
+"runtime_process_admission" start time: Dec 08 09:40 EST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_process_admission" end time: Dec 08 09:40 EST
+"runtime_process_admission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: runtime_memory_qualification
+3/5 Test: runtime_memory_qualification
+Command: "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests/runtime_memory_qualification" "/workspace/scratch/9fbb274d3252/forge/tests/unit/memory_traces"
+Directory: /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests
+"runtime_memory_qualification" start time: Dec 08 09:40 EST
+Output:
+----------------------------------------------------------
+sweep managed registration: 45 allocation points, native at 1 3 4 14 18 19 22 32 33 38
+descriptor capture: failures at positions 0, 1 and 2 released and retried, 3 descriptors suffice
+sweep CRT stream buffer: 1 allocation points, native at 1
+sweep __getmainargs: 6 allocation points, native at 6
+sweep checked copy: 3 allocation points, native at none
+sweep GetStartupInfoA: 4 allocation points, native at none
+sweep GetStartupInfoW: 4 allocation points, native at none
+sweep InitializeCriticalSection: 3 allocation points, native at none
+sweep DeleteCriticalSection: 0 allocation points, native at none
+sweep checked read: 0 allocation points, native at none
+sweep host registration: 4 allocation points, native at none
+sweep host entry: 4 allocation points, native at none
+sweep host leave: 0 allocation points, native at none
+sweep host detach: 0 allocation points, native at none
+sweep managed entry: 0 allocation points, native at none
+sweep retirement: 0 allocation points, native at none
+repeated occurrences: 3 started fresh
+sweep checked write (op 1): 2 allocation points, native at none
+sweep scalar write resolution (op 1): 2 allocation points, native at none
+sweep VirtualProtect, pristine output (op 1): 2 allocation points, native at none
+sweep VirtualProtect, run growth (op 4): 1 allocation points, native at none
+sweep VirtualQuery, mixed omitted probe (op 1): 7 allocation points, native at none
+sweep heap allocation (op 1): 3 allocation points, native at 2
+sweep heap free (op 1): 0 allocation points, native at none
+sweep checked read (op 1): 0 allocation points, native at none
+memory traces: 11 files, 44 replays
+memory properties: 96 seeds, 384 sequences
+  injected failures reached: 44
+  free -> invalid: 28
+  free -> ok: 656
+  malloc -> enomem: 56
+  malloc -> exhausted: 80
+  malloc -> ok: 800
+  protect -> changed: 96
+  protect -> failed 487: 36
+  protect -> failed 87: 348
+  protect -> failed 998: 496
+  protect -> lost: 12
+  protect -> unsupported: 824
+  query -> described: 205
+  query -> exhausted: 11
+  query -> failed 24: 188
+  query -> failed 87: 28
+  query -> failed 998: 1006
+  query -> fault unmapped (access w): 12
+  query -> unsupported: 630
+  read -> fault unmapped (access r): 524
+  read -> ok: 724
+  resolve -> fault permission (access w): 108
+  resolve -> fault unmapped (access r): 180
+  resolve -> fault unmapped (access w): 144
+  resolve -> pointer: 600
+  resolve -> unsupported: 4
+  write -> exhausted: 17
+  write -> fault permission (access w): 736
+  write -> fault unmapped (access w): 1292
+  write -> ok: 1103
+<end of output>
+Test time =  12.37 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_memory_qualification" end time: Dec 08 09:40 EST
+"runtime_memory_qualification" time elapsed: 00:00:12
+----------------------------------------------------------
+
+4/5 Testing: runtime_sleep_adapter
+4/5 Test: runtime_sleep_adapter
+Command: "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests/runtime_sleep_adapter"
+Directory: /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests
+"runtime_sleep_adapter" start time: Dec 08 09:40 EST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_sleep_adapter" end time: Dec 08 09:40 EST
+"runtime_sleep_adapter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: runtime_c_smoke
+5/5 Test: runtime_c_smoke
+Command: "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests/runtime_c_smoke"
+Directory: /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime/tests
+"runtime_c_smoke" start time: Dec 08 09:40 EST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_c_smoke" end time: Dec 08 09:40 EST
+"runtime_c_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 08 09:40 EST

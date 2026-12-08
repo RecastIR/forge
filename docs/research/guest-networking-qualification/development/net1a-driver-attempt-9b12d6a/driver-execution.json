@@ -1,0 +1,43 @@
+{
+  "name": "driver-execute",
+  "argv": [
+    "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1a-driver-9b12d6a/net1-driver",
+    "capture",
+    "--profile",
+    "model-go",
+    "--output",
+    "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1a-model-9b12d6a",
+    "--driver-build",
+    "/workspace/scratch/9fbb274d3252/forge/build/tmp/net1a-driver-9b12d6a/driver-build.json"
+  ],
+  "cwd": "/workspace/scratch/9fbb274d3252/forge",
+  "environment": {
+    "ASAN_OPTIONS": "",
+    "CFLAGS": "",
+    "CGO_ENABLED": "0",
+    "CL": "",
+    "CXXFLAGS": "",
+    "GO111MODULE": "on",
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOARM64": "v8.0",
+    "GOCACHEPROG": "",
+    "GOENV": "off",
+    "GOEXPERIMENT": "",
+    "GOFLAGS": "",
+    "GOOS": "linux",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "LDFLAGS": "",
+    "LSAN_OPTIONS": "",
+    "UBSAN_OPTIONS": "",
+    "_CL_": ""
+  },
+  "timeout_seconds": 300,
+  "exit": 1,
+  "timed_out": false,
+  "stdout": "",
+  "stderr": "Go dependency is not standard-library-only: bytes\n"
+}

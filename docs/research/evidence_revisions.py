@@ -42,10 +42,17 @@ class MissingHistory(MissingEvidence):
 
 
 class History:
-    """Read committed objects from one Git repository, never from its working tree."""
+    """Read committed objects from one Git repository, never from its working tree.
+
+    Successful commit IDs and blob bytes are immutable and reused for this
+    reader's lifetime. Named refs, missing objects and ancestry remain live Git
+    queries, so a later commit or fetch is visible to the same reader.
+    """
 
     def __init__(self, repository):
         self.repository = Path(repository).resolve()
+        self._commits = set()
+        self._blobs = {}
         result = self._git("rev-parse", "--is-shallow-repository", check=False)
         if result.returncode != 0:
             raise MissingEvidence(f"not a Git repository: {self.repository}")
@@ -61,6 +68,8 @@ class History:
         """Return the full commit ID for a recorded or requested revision."""
         if not isinstance(revision, str) or not revision:
             raise ValueError(f"invalid revision: {revision!r}")
+        if revision in self._commits:
+            return revision
         result = self._git("rev-parse", "--verify", "--quiet", revision + "^{commit}", check=False)
         if result.returncode != 0:
             shallow = " The repository is shallow." if self.shallow else ""
@@ -68,7 +77,9 @@ class History:
                 f"revision {revision} is not available in {self.repository}.{shallow} Fetch it, "
                 f"for example with 'git fetch origin {revision}', or pass --history with a "
                 "repository that contains it. Current files are never substituted.")
-        return result.stdout.decode().strip()
+        commit = result.stdout.decode().strip()
+        self._commits.add(commit)
+        return commit
 
     def object_id(self, revision, path):
         """Return the blob or tree ID of path at revision, or None if the path is absent."""
@@ -79,9 +90,13 @@ class History:
     def read(self, revision, path):
         """Return the committed bytes of path. A recorded path must exist at its revision."""
         commit = self.commit(revision)
+        key = (commit, path)
+        if key in self._blobs:
+            return self._blobs[key]
         result = self._git("cat-file", "blob", f"{commit}:{path}", check=False)
         if result.returncode != 0:
             raise ValueError(f"{path} is not a file at recorded revision {commit}")
+        self._blobs[key] = result.stdout
         return result.stdout
 
     def is_ancestor(self, older, newer):

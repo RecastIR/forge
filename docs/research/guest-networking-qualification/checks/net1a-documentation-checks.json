@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "source_producer": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+  "recorded_utc": "2026-12-08T18:30:33.206133+00:00",
+  "markdown_files": [
+    "docs/README.md",
+    "docs/research/guest-networking-architecture.md",
+    "docs/research/guest-networking-qualification/README.md",
+    "docs/research/guest-networking-qualification/development/net1a-driver-attempt-9b12d6a/README.md",
+    "docs/research/guest-networking-qualification/development/net1a-source-gap/README.md",
+    "docs/research/guest-networking-qualification/model-v3.md",
+    "docs/research/guest-networking-qualification/net1a-review.md",
+    "docs/research/guest-networking-qualification/net1a-validation.md",
+    "docs/research/guest-networking-qualification/source-inventory.md",
+    "docs/research/guest-networking-qualification/validation.md"
+  ],
+  "local_path_links_checked": 147,
+  "missing_local_paths": [],
+  "scope": "Changed/new Markdown local path existence; external URLs and heading-anchor targets are not requalified.",
+  "tracked_whitespace": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "new_file_whitespace": {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--check",
+      "--",
+      "/dev/null",
+      "EACH_UNTRACKED_FILE"
+    ],
+    "files_checked": 38,
+    "diagnostics": []
+  }
+}

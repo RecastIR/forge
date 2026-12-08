@@ -55,6 +55,18 @@ def inspect_pe(path, fixture_id):
 # each configuration. Operand spelling matters for byte aliases and widths.
 INTEGER_WITNESSES = {
     "flag_add": ("add cl,dl", "seto al", "lahf"),
+    "observe_add_byte": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov rcx,rax", "add cl,dl", "mov r9,rcx",
+                         "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_ah": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov ah,dl", "mov r9,rax",
+                       "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_ax": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov ax,dx", "mov r9,rax",
+                       "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_mov_eax": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "mov eax,edx", "mov r9,rax",
+                        "seto al", "lahf", "movzx eax,ax", "mov r10,rax"),
+    "observe_shr_dword": ("mov r11,rdx", "mov rdx,0x0", "cmp r9,r10", "shr eax,cl", "mov rdx,rcx",
+                          "setb r9b", "setp r10b", "sete cl", "sets ch", "movzx r9d,r9b",
+                          "movzx r10d,r10b", "movzx ecx,cx", "shl r10d,0x8", "shl ecx,0x10",
+                          "or r10d,ecx", "or r10d,r9d", "mov r9,rax"),
     "flag_sub": ("sub cx,dx", "lahf"),
     "flag_adc": ("cmp rcx,rdx", "adc cl,dl", "lahf"),
     "flag_sbb": ("cmp r9,r9", "sete r9b", "cmp rcx,rdx", "sbb r8,r8", "sbb cl,dl", "lahf"),
@@ -829,6 +841,14 @@ def check_leaf(path, config="debug", pe_report=""):
             for witness in witnesses:
                 if not any(inst.startswith(witness) for inst in body):
                     raise ValueError(f"missing {witness!r}")
+            if path.stem.startswith("observe_"):
+                boundary = texts.index("cmp r9,r10")
+                if (texts[:2] != ["mov r11,rdx", "mov rdx,0x0"] or texts.count("cmp r9,r10") != 1
+                        or texts[boundary:boundary + len(witnesses) - 2] != list(witnesses[2:])):
+                    raise ValueError("architectural observation boundary or capture was changed")
+                for projection in ("mov rax,r10", "mov rax,r9", "mov rax,rdx", "mov rax,r8"):
+                    if texts.count(projection) != 1:
+                        raise ValueError(f"missing unique full-width projection {projection!r}")
     except ValueError as error:
         raise ValueError(f"{path}: {path.stem} instruction contract: {error}\n{output}") from error
 
