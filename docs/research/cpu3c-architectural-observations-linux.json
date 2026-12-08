@@ -1,0 +1,1589 @@
+{
+  "schema": "forge.cpu3c-observation-controls.v1",
+  "status": "passed",
+  "commands": [
+    {
+      "label": "g++-version",
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0014575790000890265
+    },
+    {
+      "label": "as-version",
+      "argv": [
+        "as",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001471068999990166
+    },
+    {
+      "label": "objdump-version",
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020689039999979286
+    },
+    {
+      "label": "compile-existing-harness",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-c",
+        "/workspace/scratch/9d22a12b88c0/forge/tests/support/native_harness.cpp",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.39501978799989956
+    },
+    {
+      "label": "assemble-original",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/workspace/scratch/9d22a12b88c0/forge/tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003509988999894631
+    },
+    {
+      "label": "extract-original-text",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0018831290001344314
+    },
+    {
+      "label": "original-symbols",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \nobserve_add_byte T 0 233\nobserve_mov_ah T 233 230\nobserve_mov_ax T 463 231\nobserve_mov_eax T 694 230\nobserve_shr_dword T 8c4 2b7\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0016957810000803875
+    },
+    {
+      "label": "link/observe_add_byte",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05875349500001903
+    },
+    {
+      "label": "execute/observe_add_byte",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa9910\n123456789abcd01\n123456789abcdef\n1200\n13579bdf2468ac80\nfedcba9876543201\nfedcba9876543210\n9201\n89abcdef01234500\n76543210fedcba01\n55aa55aa55aa55aa\n5700\n123456789abcd00\nfedcba9876543280\naa55aa55aa55aa55\n4701\nf0e1d2c3b4a59682\nf1e2d3c4b5a6901\n8000000000000001\n8600\n80000000000000fd\n7fffffffffffffff\n7ffffffffffffffe\n9300\n7fffffffffffffff\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002319385000191687
+    },
+    {
+      "label": "link/observe_mov_ah",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05253999699993983
+    },
+    {
+      "label": "execute/observe_mov_ah",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa010f\n123456789abcd01\n123456789abcdef\n9700\n13579bdf2468017f\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef012301ff\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab8080\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a50181\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000fffe\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffffaa55\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019861109999510518
+    },
+    {
+      "label": "link/observe_mov_ax",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.048343921999958184
+    },
+    {
+      "label": "execute/observe_mov_ax",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455662200\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaacd01\n123456789abcd01\n123456789abcdef\n9700\n13579bdf24683201\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef0123ba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab3280\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a56901\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000ffff\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffff00aa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018870850001349027
+    },
+    {
+      "label": "link/observe_mov_eax",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04772968300017055
+    },
+    {
+      "label": "execute/observe_mov_eax",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax"
+      ],
+      "exit_code": 0,
+      "stdout": "44332200\n8877665544332200\nc001d00d5a5a5a5a\n4600\n89abcd01\n123456789abcd01\n123456789abcdef\n9700\n76543201\nfedcba9876543201\nfedcba9876543210\n200\nfedcba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n76543280\nfedcba9876543280\naa55aa55aa55aa55\n8701\n4b5a6901\nf1e2d3c4b5a6901\n8000000000000001\n1600\nffffffff\n7fffffffffffffff\n7ffffffffffffffe\n200\naa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0021486329999333975
+    },
+    {
+      "label": "link/observe_shr_dword",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.044003863999932946
+    },
+    {
+      "label": "execute/observe_shr_dword",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\n0\nc001d00d5a5a5a5a\n10100\n80000001\n20\n123456789abcdef\n1000101\n80000001\n40\nfedcba9876543210\n1000101\n80000001\n60\n55aa55aa55aa55aa\n0\n40000000\n1\naa55aa55aa55aa55\n101\n1\n1\n8000000000000001\n0\n3fffffff\n2\n7ffffffffffffffe\n101\n1\n1f\n8899aabbccddeeff\n0\n1999a222\n21\n102030405060708\n100\n0\n3f\n1122334455667788\n10101\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002315309999858073
+    },
+    {
+      "label": "assemble/destination-byte",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.015576560999988942
+    },
+    {
+      "label": "link/destination-byte",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0480600719999984
+    },
+    {
+      "label": "execute/destination-byte",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667701\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020385499999520107
+    },
+    {
+      "label": "assemble/preserved-upper-parent",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003411082999946302
+    },
+    {
+      "label": "link/preserved-upper-parent",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0509456009999667
+    },
+    {
+      "label": "execute/preserved-upper-parent",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent"
+      ],
+      "exit_code": 0,
+      "stdout": "1122324455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0021009159997902316
+    },
+    {
+      "label": "assemble/source-register",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.002992686999959915
+    },
+    {
+      "label": "link/source-register",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.061328934999892226
+    },
+    {
+      "label": "execute/source-register",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n8877645544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0024049819999163446
+    },
+    {
+      "label": "assemble/nondestination-r8",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0025810579998051253
+    },
+    {
+      "label": "link/nondestination-r8",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.047630656000137606
+    },
+    {
+      "label": "execute/nondestination-r8",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667700\n8877665544332200\nc001f00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0021855630000118254
+    },
+    {
+      "label": "assemble/defined-add-carry",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003391177999901629
+    },
+    {
+      "label": "link/defined-add-carry",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05378930200004106
+    },
+    {
+      "label": "execute/defined-add-carry",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002011149000054502
+    },
+    {
+      "label": "assemble/preserved-mov-carry",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0033217200000308367
+    },
+    {
+      "label": "link/preserved-mov-carry",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04449422099992262
+    },
+    {
+      "label": "execute/preserved-mov-carry",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019822360000034678
+    },
+    {
+      "label": "assemble/preserved-shift-count",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003308940999886545
+    },
+    {
+      "label": "link/preserved-shift-count",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.s",
+        "-o",
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04572036600006868
+    },
+    {
+      "label": "execute/preserved-shift-count",
+      "argv": [
+        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\n1\nc001d00d5a5a5a5a\n10100\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020322999998825253
+    }
+  ],
+  "original_observations": [
+    {
+      "name": "observe_add_byte",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa9910\n123456789abcd01\n123456789abcdef\n1200\n13579bdf2468ac80\nfedcba9876543201\nfedcba9876543210\n9201\n89abcdef01234500\n76543210fedcba01\n55aa55aa55aa55aa\n5700\n123456789abcd00\nfedcba9876543280\naa55aa55aa55aa55\n4701\nf0e1d2c3b4a59682\nf1e2d3c4b5a6901\n8000000000000001\n8600\n80000000000000fd\n7fffffffffffffff\n7ffffffffffffffe\n9300\n7fffffffffffffff\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [],
+      "comparison_seconds": 0.00019764299986491096,
+      "status": "passed"
+    },
+    {
+      "name": "observe_mov_ah",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa010f\n123456789abcd01\n123456789abcdef\n9700\n13579bdf2468017f\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef012301ff\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab8080\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a50181\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000fffe\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffffaa55\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [],
+      "comparison_seconds": 0.00012253199997758202,
+      "status": "passed"
+    },
+    {
+      "name": "observe_mov_ax",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "1122334455662200\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaacd01\n123456789abcd01\n123456789abcdef\n9700\n13579bdf24683201\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef0123ba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab3280\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a56901\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000ffff\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffff00aa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [],
+      "comparison_seconds": 8.700900002622802e-05,
+      "status": "passed"
+    },
+    {
+      "name": "observe_mov_eax",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "44332200\n8877665544332200\nc001d00d5a5a5a5a\n4600\n89abcd01\n123456789abcd01\n123456789abcdef\n9700\n76543201\nfedcba9876543201\nfedcba9876543210\n200\nfedcba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n76543280\nfedcba9876543280\naa55aa55aa55aa55\n8701\n4b5a6901\nf1e2d3c4b5a6901\n8000000000000001\n1600\nffffffff\n7fffffffffffffff\n7ffffffffffffffe\n200\naa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [],
+      "comparison_seconds": 0.0001322859998253989,
+      "status": "passed"
+    },
+    {
+      "name": "observe_shr_dword",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n8 0\n8 1\n8 2\n8 3\n9 0\n9 1\n9 2\n9 3\n",
+      "stdout": "80000001\n0\nc001d00d5a5a5a5a\n10100\n80000001\n20\n123456789abcdef\n1000101\n80000001\n40\nfedcba9876543210\n1000101\n80000001\n60\n55aa55aa55aa55aa\n0\n40000000\n1\naa55aa55aa55aa55\n101\n1\n1\n8000000000000001\n0\n3fffffff\n2\n7ffffffffffffffe\n101\n1\n1f\n8899aabbccddeeff\n0\n1999a222\n21\n102030405060708\n100\n0\n3f\n1122334455667788\n10101\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [],
+      "comparison_seconds": 0.00013197599992054165,
+      "status": "passed"
+    }
+  ],
+  "mutation_controls": [
+    {
+      "name": "destination-byte",
+      "specimen": "observe_add_byte",
+      "classification": "deliberate-test-control",
+      "after_instruction": "addb %dl, %cl",
+      "inserted_instruction": "movb $1, %cl",
+      "projection": 0,
+      "source_sha256": "0485242ddd72239dddde7dc8b08c85f6e71b16efd3c7cce8119caddf458e431b",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455667701\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 15,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'2334455667700\\n8877665544332200\\nc'",
+          "actual": "b'2334455667701\\n8877665544332200\\nc'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "preserved-upper-parent",
+      "specimen": "observe_add_byte",
+      "classification": "deliberate-test-control",
+      "after_instruction": "addb %dl, %cl",
+      "inserted_instruction": "movabsq $0x1122324455667700, %rcx",
+      "projection": 0,
+      "source_sha256": "ecde06840de13a32a1330c02685e003c98f227ef2702b94c720b49000c23a8e6",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122324455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 5,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'1122334455667700\\n88776655'",
+          "actual": "b'1122324455667700\\n88776655'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "source-register",
+      "specimen": "observe_mov_ah",
+      "classification": "deliberate-test-control",
+      "after_instruction": "movb %dl, %ah",
+      "inserted_instruction": "movabsq $0x8877645544332200, %rdx",
+      "projection": 1,
+      "source_sha256": "1334ea3eb35d79edf1a5c1f495af14767f55a60a30472b26bd13965ae154eaba",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455660000\n8877645544332200\nc001d00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 22,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'660000\\n8877665544332200\\nc001d00d'",
+          "actual": "b'660000\\n8877645544332200\\nc001d00d'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "nondestination-r8",
+      "specimen": "observe_add_byte",
+      "classification": "deliberate-test-control",
+      "after_instruction": "addb %dl, %cl",
+      "inserted_instruction": "movabsq $0xc001f00d5a5a5a5a, %r8",
+      "projection": 2,
+      "source_sha256": "47da21c050b930c9cb6c0407cd306e78d1085c941c4941e641b54746da775893",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455667700\n8877665544332200\nc001f00d5a5a5a5a\n4600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 38,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'4332200\\nc001d00d5a5a5a5a\\n4600\\n'",
+          "actual": "b'4332200\\nc001f00d5a5a5a5a\\n4600\\n'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "defined-add-carry",
+      "specimen": "observe_add_byte",
+      "classification": "deliberate-test-control",
+      "after_instruction": "addb %dl, %cl",
+      "inserted_instruction": "stc",
+      "projection": 3,
+      "source_sha256": "876e6d443a65069f45ef31d52a75232a2e77b400b3dd31f134d3a2808e4df624",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 52,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'0d5a5a5a5a\\n4600\\n'",
+          "actual": "b'0d5a5a5a5a\\n4700\\n'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "preserved-mov-carry",
+      "specimen": "observe_mov_ah",
+      "classification": "deliberate-test-control",
+      "after_instruction": "movb %dl, %ah",
+      "inserted_instruction": "stc",
+      "projection": 3,
+      "source_sha256": "6fe6af32d564a0c1f6c8064a79ad242364b2d6e670be078924ea1953272c9bee",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 52,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'0d5a5a5a5a\\n4600\\n'",
+          "actual": "b'0d5a5a5a5a\\n4700\\n'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "preserved-shift-count",
+      "specimen": "observe_shr_dword",
+      "classification": "deliberate-test-control",
+      "after_instruction": "shrl %cl, %eax",
+      "inserted_instruction": "movq $1, %rcx",
+      "projection": 1,
+      "source_sha256": "8f803380a6a0e18eb5daf47423094181b6491626a87373b6038c2def64d62be0",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "80000001\n1\nc001d00d5a5a5a5a\n10100\n",
+      "stderr": "",
+      "exit_code": 0,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 9,
+          "expected_size": 34,
+          "actual_size": 34,
+          "expected": "b'80000001\\n0\\nc001d00d5a5a5a5a\\n1'",
+          "actual": "b'80000001\\n1\\nc001d00d5a5a5a5a\\n1'"
+        }
+      ],
+      "status": "detected-semantic-mismatch"
+    }
+  ],
+  "source_revision": "8c77a516eca781ae96cfd1fb71938d4253fc7b6f",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "scope": "supplemental native Linux x64; no Forge/macOS/Windows qualification inferred",
+  "source_sha256": {
+    "tests/differential/fixtures/arithmetic/architectural_observations.S": "bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tests/differential/test_architectural_observations.py": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests/arithmetic_observe_add_byte.json": "527e477ff03f70228936ce280fa973c4573d3cf7ad86c703eb51a3f2894a1d3d",
+    "tests/differential/manifests/arithmetic_observe_mov_ah.json": "35c17270694b411c18f52b68bef486f18414b100666d8e0094618ea28b41f05d",
+    "tests/differential/manifests/arithmetic_observe_mov_ax.json": "27a73295018311bf904dd570ba8e96965e0b931d040b58e905b690e193cb79ef",
+    "tests/differential/manifests/arithmetic_observe_mov_eax.json": "39bfd436134a5644d954da9582eb2c102f49fbbf8123527bbb5ee38a72de10d2",
+    "tests/differential/manifests/arithmetic_observe_shr_dword.json": "543e95886ce8618faf35aa7db72e6803f60a4e138ca8becc6e04c62cb583ed06"
+  },
+  "committed_sources": true,
+  "toolchain": {
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "as": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n"
+  },
+  "encoded_functions": {
+    "observe_add_byte": {
+      "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8007766554433221148ba002233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b87fac6824df9b571348ba0132547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b8ff452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d14889c100d14989c90f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+      "sha256": "b019f40d77625f1283c0931424360efdd0aad73aae8a9ce405a4396ed9216281"
+    },
+    "observe_mov_ah": {
+      "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8007766554433221148ba002233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b87fac6824df9b571348ba0132547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b8ff452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d188d44989c10f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+      "sha256": "08b8fd3e156ad5672af25d74d88f9c94ac91df1ddfc932c044acae5bf05db12c"
+    },
+    "observe_mov_ax": {
+      "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8007766554433221148ba002233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b87fac6824df9b571348ba0132547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b8ff452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d16689d04989c10f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+      "sha256": "8894c1a1ed89fd5036d1160a4a506ea3eab0a4f66e2acf8a214445cc1bfe7dca"
+    },
+    "observe_mov_eax": {
+      "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8007766554433221148ba002233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b87fac6824df9b571348ba0132547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b8ff452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d189d04989c10f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+      "sha256": "c22d846c836db9f7ddc798a3986512579cad6625aea39de019f3d9e75c2d2155"
+    },
+    "observe_shr_dword": {
+      "hex": "4989d348c7c2000000004883f9000f84840000004883f9010f84ae0000004883f9020f84d80000004883f9030f84020100004883f9040f842c0100004883f9050f84560100004883f9060f84800100004883f9070f84a70100004883f9080f84ce01000048b8010000400000ffff48c7c13f00000049b8887766554433221149b9ffffffffffffffff49ba0000000000000000e9c901000048b8010000804433221148c7c10000000049b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e99501000048b8010000804433221148c7c12000000049b8efcdab896745230149b9000000000000000049ba0100000000000000e96101000048b8010000804433221148c7c14000000049b81032547698badcfe49b9ffffffffffffff7f49baffffffffffffffffe92d01000048b8010000804433221148c7c16000000049b8aa55aa55aa55aa5549b9010000000000000049ba0000000000000000e9f900000048b80100008098badcfe48c7c10100000049b855aa55aa55aa55aa49b9000000000000008049ba0100000000000000e9c500000048b8020000007856341248c7c10100000049b8010000000000008049b9100000000000000049ba0100000000000000e99100000048b8ffffffff5a5a5a5a48c7c10200000049b8feffffffffffff7f49b9800000000000000049ba0000000000000000eb6048b8010000800dd001c048c7c11f00000049b8ffeeddccbbaa998849b9000000000000000049ba0000000000000000eb2f48b8444433332222111148c7c12100000049b8080706050403020149b9000000000000000049ba01000000000000004d39d1d3e84889ca410f92c1410f9ac20f94c10f98c5450fb6c9450fb6d20fb7c941c1e208c1e1104109ca4509ca4989c14983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+      "sha256": "53dbc1e00b2be957e74e65c3d02caedadd2af35fa0d81f863045629a216fd7d1"
+    }
+  },
+  "temporary_artifact_bytes": 241808,
+  "elapsed_seconds": 1.0939680250000947
+}
