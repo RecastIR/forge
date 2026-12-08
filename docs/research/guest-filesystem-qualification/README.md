@@ -23,7 +23,11 @@ source audit.
 | [capture/main.go](capture/main.go) | Go orchestration, compiler/execution records, source checks and failure preservation |
 | [revision.py](revision.py) | Thin bridge to the repository's shared `evidence_revisions.History` |
 | [validate.py](validate.py) | Typed semantic predicates, historical integrity, applicability and corruption controls |
-| [captures.json](captures.json) | Retained receipt/raw digests, producer revisions and hosted artifact provenance |
+| [lifecycle.py](lifecycle.py) | Independent v2 action, identity, admission and ownership replay |
+| [historical_inventory.py](historical_inventory.py) | Authoritative ledger membership, profile and hosted-provenance binding |
+| [producer_contracts.py](producer_contracts.py) | Exact command contracts selected by historical capture-driver bytes |
+| [captures.json](captures.json) | Versioned authoritative receipt/raw inventory, producer revisions and hosted artifact provenance |
+| [fs1a-review.md](fs1a-review.md) | Review-finding disposition, reproduced false passes and qualification boundaries |
 | [validation.md](validation.md) | Exact repository checks, results, failure history and resource-safety scope |
 
 The new orchestration and model use only the Go standard library. They are
@@ -37,9 +41,25 @@ implementation. The CMake/performance-specific helpers under
 `tools/internal/research` do not supply these native filesystem predicates and
 are not imported across their module's `internal` boundary.
 
+## FS.1a evidence correction
+
+FS.1a starts from reviewed head `58ed2223a9fac13e6e3b677a4fc815e193cdd4c7`.
+The [review disposition](fs1a-review.md) records three reproduced false-pass
+families and their separate fixes. The original 23 receipts, 21 retained raw
+files and three APFS setup logs remain byte-for-byte unchanged, including four
+failed captures and two failed setup attempts. Historical producer commits must
+remain reachable; merge this PR while preserving its commit identities.
+
+The original `forge-fs-model-v1` receipts establish their recorded aggregate
+ownership transitions. They do **not** establish schedule-specific process,
+handle, acquisition, operation or delivery causality. The new
+`forge-fs-model-v2` contract records those transitions during execution and is
+registered separately under profile `lifecycle-causality-v2`. Its production
+and native qualification boundaries are unchanged.
+
 ## Retained results
 
-The Windows/model/Linux producer is
+The original FS.1 Windows/v1-model/Linux producer is
 `1462b8028bf65d3974fb23c1f60a63d743751041`; the final Darwin producer is
 `5cddc7fdd21fb25b0730420e57e9074e05f58c53`. Their fixture/driver/validator source
 scopes agree. The later revision corrects and records the case-sensitive image
@@ -52,7 +72,7 @@ native observations or model results, not Forge implementation qualification.
 | Retained capture | Actual profile | Result and semantic controls |
 | --- | --- | --- |
 | [Windows reference](evidence/windows-1462b80/receipt.json) | Windows Server 2022 runner, OS 10.0.20348, x64, local NTFS, directory case flags 0; MSVC 194435230 from selected toolset 14.44.35207, SDK 10.0.26100.0 | Passed all seven native families, cleanup and historical integrity; 20 semantic negative controls, one coherent-identity positive control and four receipt controls. [Run 47951659725](https://github.com/RecastIR/forge/actions/runs/47951659725). |
-| [Lifecycle model](evidence/model-1462b80/receipt.json) | Go 1.26.5, Linux amd64; abstract state, no filesystem calls | Passed 21 bounded schedules and eight selected sharing tuples; 15 semantic negative controls and four receipt controls. |
+| [Historical lifecycle model v1](evidence/model-1462b80/receipt.json) | Go 1.26.5, Linux amd64; abstract state, no filesystem calls | Passed original aggregate-transition predicates for 21 bounded schedules/eight sharing tuples; FS.1a demonstrates that its trace cannot establish schedule-specific causality. Original receipt and controls remain preserved. |
 | [Linux portability](evidence/linux-1462b80/receipt.json) | Linux 6.18.64, x86_64, tmpfs, GCC 14.2.0, 64-bit off_t | Passed six native capability families; 15 semantic negatives, three positive variations and four receipt controls. This is not Darwin evidence. |
 | [Linux sanitizer portability](evidence/linux-sanitize-1462b80/receipt.json) | Same profile, standalone POSIX fixture instrumented with ASan/UBSan; leak detection disabled | Passed execution and the same controls; no Forge, kernel, race-detector or global leak-detection claim. |
 | [Darwin APFS case insensitive](evidence/darwin-default-5cddc7f/receipt.json) | macOS 26.7.2 (25G332), ARM64, kernel 25.6.0, APFS at `/System/Volumes/Data`, mount flags 76582912; Apple clang 21.0.0, Xcode 26.6, SDK 26.5 | Passed six capability families and cleanup; 16 semantic negative controls, three positive variations and eight receipt controls. |
@@ -61,8 +81,10 @@ native observations or model results, not Forge implementation qualification.
 
 Earlier successful captures at `f925607`, `5aa4cbd` and `f729bf0` remain in the
 ledger. Their historical passes are preserved, while source applicability reports
-producer-tooling and predicate changes separately. New captures at `1462b80` and `5cddc7f`
-establish the current producer scopes; they do not overwrite earlier observations.
+producer-tooling and predicate changes separately. The captures at `1462b80` and `5cddc7f`
+establish their historical producer scopes; they do not overwrite earlier observations.
+FS.1a preserves native fixture and capture-driver bytes while changing validator,
+revision-helper and model source applicability. Those are separate assessments.
 
 ### Windows observations that changed or constrain the recommendation
 
@@ -194,9 +216,22 @@ substitute for calling and qualifying them.
 The model has separate state for an object incarnation, open instance, live
 handle bindings, pending acquisition/publication, admitted operation, temporary
 storage pin, process admission, semantic cleanup and final native destruction.
-Its trace records every state transition and counter. The validator checks
-transitions independently, exact scenario inventories and complete bounded
-schedule permutations.
+The v2 trace records actual action entry/exit, process admission, each attempted
+close, publication and delivery decisions, identity-bearing transitions, and
+post-transition open snapshots. IDs are stable within each scenario: process,
+acquisition, operation, storage pin and open identities are distinct; handle
+bindings include process occurrence, slot and generation; filesystem objects
+carry explicit incarnation identities. No native pointers serve as identities.
+
+The independent Python replay owns sets of live bindings, pending acquisitions,
+admitted operations and storage pins. It derives counters, snapshots and final
+facts from those sets, checks the operands and operations required by each
+scheduled action, and requires cleanup at the applicable action boundary.
+Comparing action labels alone is insufficient: an additional negative control
+changes both schedule and labels while retaining the wrong action body. A
+`close-noop` event proves that an attempted close executed after retirement;
+omitting that call is rejected. v1 receipts continue through the original
+aggregate validator with their narrower scope explicitly reported.
 
 | Schedule group | Count | Checked relationship |
 | --- | ---: | --- |
@@ -225,8 +260,9 @@ The generation example concerns the identity token retained by an admitted
 lookup. It does not claim that an arbitrary stale raw Windows `HANDLE` value
 can never numerically equal a later valid handle, and it does not prescribe the
 guest-value allocator. Generation exhaustion and the public token representation
-remain production decisions. `close(number)` in the model is a scheduled close
-of a currently owned binding, not a qualified stale-handle API implementation.
+remain production decisions. A scheduled close names a retained binding token;
+its successful removal or no-effect attempt is observed. This is not a qualified
+stale-handle API implementation.
 
 Likewise, a modeled new-open reservation begins with an already identified
 object and candidate owner. The model does not exercise the host path traversal,
@@ -245,14 +281,17 @@ Capture refuses changed producer files both before and after execution.
 ```sh
 FS_REVISION="$(git rev-parse HEAD)"
 go run docs/research/guest-filesystem-qualification/capture/main.go \
-  --kind model --platform model --expected-revision "$FS_REVISION" \
+  --kind model --platform model --profile lifecycle-causality-v2 --expected-revision "$FS_REVISION" \
   --output /tmp/forge-fs-model-capture --go /absolute/path/to/go
 ```
 
 Use a real Go compiler: a program named `go` can also be the GNU Go game on some
-Linux development hosts. The committed-source scope includes `model.go` or the
+Linux development hosts. The historical v1 committed-source scope includes `model.go` or the
 selected native fixture, the capture driver, revision bridge, semantic validator
-and shared evidence helper. Documentation and receipts are outside producer
+and shared evidence helper. `forge-fs-producer-v2` additionally includes
+`lifecycle.py` for a model capture. Inventory and command-contract modules are
+loaded only by receipt/historical validation; the raw capture validator does not
+silently depend on unrecorded helper files. Documentation and receipts are outside producer
 scope. A changed producer requires a new capture or an explicit changed-source
 applicability result; historical receipts remain unchanged.
 
@@ -262,14 +301,18 @@ the default APFS volume require separate captures:
 
 ```sh
 go run docs/research/guest-filesystem-qualification/capture/main.go \
-  --kind native --platform darwin --expected-revision "$FS_REVISION" \
+  --kind native --platform darwin --profile darwin-apfs-case-sensitive \
+  --expected-revision "$FS_REVISION" \
   --output /tmp/forge-fs-apfs-capture --cxx clang++ \
   --parent /Volumes/FSResearch
 ```
 
 The driver checks native ARM64, captures `sw_vers`, the SDK version, compiler
-invocation, fixture environment and actual `fstatfs` type. The profile label is
-descriptive only: APFS case behavior comes from the fixture, not a volume name.
+invocation, fixture environment and actual `fstatfs` type. The profile label never substitutes for observed behavior: APFS case behavior
+comes from the fixture, not a volume name. Registered labels must agree with
+kind, platform, filesystem/case observations and instrumentation. Select
+`darwin-apfs-default` on the ordinary case-insensitive volume or
+`darwin-apfs-sanitize` with `--sanitize` for its instrumented capture.
 An APFS-CS disk-image setup recipe should retain its creation/mount command and
 cleanup result with the capture context. A root-directory mapping is not a
 confinement test.
@@ -279,7 +322,7 @@ In a Windows x64 native MSVC developer shell:
 ```powershell
 $fsRevision = git rev-parse HEAD
 go run docs/research/guest-filesystem-qualification/capture/main.go `
-  --kind native --platform windows --expected-revision $fsRevision `
+  --kind native --platform windows --profile windows-ntfs --expected-revision $fsRevision `
   --output C:\fs-research-capture --cxx cl --python python
 ```
 
@@ -289,8 +332,10 @@ directory if needed. MSVC identity, Windows build, SDK/toolset variables, volume
 configuration, immediate errors and child results are retained. No Wine run
 qualifies the native Windows profile.
 
-A Linux portability run uses `--platform linux --cxx g++`. It cannot satisfy
-either Darwin gate. Add `--sanitize` only for a POSIX fixture; the driver records
+A Linux portability run uses `--platform linux --profile linux-portability --cxx g++`.
+It cannot satisfy either Darwin gate. Add `--sanitize` with profile
+`linux-portability-sanitize` (or `darwin-apfs-sanitize`) only for the corresponding
+POSIX fixture; the driver records
 `ASAN_OPTIONS`/`UBSAN_OPTIONS`. This instruments the standalone probe and its
 executed paths, not Forge or system libraries. If leak detection is disabled
 for a particular environment, record the reason and do not claim a leak check.
@@ -317,28 +362,70 @@ python3 docs/research/guest-filesystem-qualification/validate.py applicability \
   --evidence docs/research/guest-filesystem-qualification/evidence --target HEAD
 ```
 
-`historical` checks raw/normalized equality, source hashes against the capture
-revision's Git objects, ancestry from the audit baseline, command outcomes,
-source identity before/after execution and semantic predicates. It also checks
-that kind/platform and host/fixture architecture agree; the recorded build uses
-the selected fixture and produces the binary actually executed; and a sanitizer
-claim carries ASan/UBSan, nonrecovering checks and frame pointers in the compiler
-arguments. Ordinary profiles cannot acquire a sanitizer label without those
-flags. The executable digest must be well formed; without retained binary bytes,
-that check does not authenticate the execution. Four receipt-level negative
-controls reject a false sanitizer label, a different executed target, a changed
-fixture architecture and a malformed binary digest. A retained
-failed run stays failed even when its historical integrity check passes.
-`applicability` compares only recorded source identities with the target; it
-does not compare host conditions, toolchains, performance or semantic equivalence.
-Missing history is exit 2; fetch the named commit or use `--history` with a full
-clone. No working-tree file is substituted for a missing historical object.
+The four validation paths have distinct authority:
 
-Add `--require-native` to require all three successful reference profiles:
+| Command | What it establishes | Historical/native gate authority |
+| --- | --- | --- |
+| `raw --file ... --platform ...` | Semantic predicates for the named observation schema | None |
+| `receipt --file .../receipt.json` | Standalone development receipt, historical source/command integrity and retained raw semantics | None; a successful unregistered receipt is not inventory qualification |
+| `historical --evidence .../evidence` | Complete versioned `captures.json` membership, digests, identities, outcomes, profiles, hosted relationships, historical producer commands and semantics | Only ledger-registered successful captures contribute |
+| `applicability --evidence .../evidence --target ...` | The same authoritative historical validation, plus comparison of recorded source identities with the requested Git revision | Source identity only; no semantic equivalence or current production claim |
+
+`historical` accepts the complete evidence directory, never an individual
+receipt. The ledger format is `forge-fs-captures-v1`, with the original audit
+baseline and a `captures` list. Duplicate names/paths, escaping or symlinked
+paths, missing receipts/raw files/logs, unregistered files, stale digests and
+contradictory revision/profile/outcome fields are rejected. Failed setup logs
+are inventoried separately from completed capture receipts.
+
+Hosted records bind repository, run/attempt, job, FS artifact identity/digest,
+producer, event revision and workflow source bytes. The selected historical
+workflow job must contain the capture profile and producer checkout contract.
+When the synthetic event object is available, its second parent must be the
+producer and its workflow bytes must agree. Missing event objects are explicitly
+reported as an unverified graph relationship; missing producer/workflow history
+is incomplete evidence. Local captures cannot borrow hosted provenance.
+Offline consistency does not independently authenticate hosted execution or
+rehash unavailable artifact archives or executables.
+
+The command validator selects one of two reviewed capture-driver byte contracts,
+before and after explicit Darwin SDK-path selection. Historical revision-helper
+bytes separately select the identity/output schema. It checks exact ordered
+stages, argument inventory, working directory, timeout, exit/timeout consistency,
+compiler probe linkage, fixture input, compiled/executed output, actual raw
+validation input, platform, validator path and source identity before/after.
+Unknown capture-driver or revision-helper bytes require an explicit applicability assessment.
+The early Windows producer intentionally had no separate compiler probe, and
+the failed early Darwin producer intentionally had no sysroot stage; neither is
+retroactively assigned a stage it did not execute.
+
+Exact compiler arguments reject trailing overrides such as
+`-fsanitize-recover=all`, extra source inputs and changed optimization/target/SDK
+options. Sanitizer builds retain the historical `-O2 ... -O1` order (effective
+`-O1`), ASan/UBSan, nonrecovering checks and frame pointers. Recorded
+`ASAN_OPTIONS=detect_leaks=0` and
+`UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` are checked without inventing
+other environment variables. LeakSanitizer and race detection are not claimed;
+instrumentation covers executed standalone POSIX fixture paths only.
+
+A failed receipt must preserve its actual failure stage and cannot acquire a
+successful profile. Native and model semantics still compare typed raw and
+normalized observations. Missing required history/evidence exits 2;
+contradictions exit 1. No current working-tree source replaces missing Git bytes.
+
+Add `--require-native` to require the original three successful profiles:
 Windows x64/local NTFS, native Darwin ARM64/APFS case-insensitive, and native
-Darwin ARM64/APFS case-sensitive. All are selected from actual observations.
-A passing model or Linux portability run cannot satisfy these gates. A native
-profile's availability also does not qualify a future Forge implementation.
+Darwin ARM64/APFS case-sensitive. The instrumented Darwin profile is separately
+reported. Add `--require-model-v2` to require the registered causality capture;
+none of the historical v1 captures can satisfy it. Neither gate qualifies a
+future Forge production implementation.
+
+For an unregistered development receipt:
+
+```sh
+python3 docs/research/guest-filesystem-qualification/validate.py receipt \
+  --file /tmp/forge-fs-model-capture/receipt.json --self-check
+```
 
 For focused development before capture:
 
@@ -348,7 +435,15 @@ python3 docs/research/guest-filesystem-qualification/validate.py raw \
   --file /tmp/fs-model.json --platform model --self-check
 ```
 
-`--self-check` changes raw and normalized views **together**, preserving their
+`--self-check` reports each control's rejection layer and reason. Lifecycle
+controls FS-N01–FS-N08 challenge trace swaps, action-body relabeling, retirement,
+publication, delivery, identity and no-effect actions. Inventory controls
+FS-N09–FS-N15 challenge authoritative membership and hosted relationships;
+producer controls FS-N16–FS-N23 challenge exact commands and instrumentation
+across every retained producer/platform form. Coordinated receipt mutations
+reach the contract layer directly after baseline validation, without mistaking
+a stale ledger digest for command validation. Raw semantic controls change raw
+and normalized views **together**, preserving their
 agreement so only semantic predicates reject the corruption. Controls include
 one-way sharing, publication after cutoff, lost committed effects, duplicate
 position divergence, incarnation confusion, missing pending authority, premature

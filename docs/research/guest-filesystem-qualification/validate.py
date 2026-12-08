@@ -21,7 +21,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from evidence_revisions import (APPLICABILITY_SCOPE, History, MissingEvidence,  # noqa: E402
                                 Observation, compare, require_commit, sha256)
-from revision import BASELINE, source_paths  # noqa: E402
+from revision import BASELINE, SOURCE_SCOPE_V1, SOURCE_SCOPE_V2, source_paths  # noqa: E402
 
 
 def require(condition, message):
@@ -601,7 +601,13 @@ def windows(doc):
 def semantic(doc, platform):
     require(isinstance(doc, dict), "observation document must be an object")
     if platform == "model":
-        model(doc)
+        if doc.get("schema") == "forge-fs-model-v2":
+            import lifecycle
+            lifecycle.validate(doc)
+        else:
+            # v1 remains readable at its original aggregate-transition scope.
+            # It cannot establish v2 action, process or identity causality.
+            model(doc)
     else:
         exact(doc.get("schema"), "forge-fs-native-v1", "native schema")
         if platform == "windows":
@@ -620,6 +626,9 @@ def validate_views(raw, normalized, platform):
 
 def self_check(doc, platform):
     semantic(doc, platform)
+    if platform == "model" and doc.get("schema") == "forge-fs-model-v2":
+        import lifecycle
+        return lifecycle.self_check(doc, validate_views)
     mutations = []
     def add(name, fn):
         changed = copy.deepcopy(doc)
@@ -693,16 +702,19 @@ def self_check(doc, platform):
             # Corrupt raw and normalized views together: equality succeeds and
             # only scenario predicates can reject the meaningful contradiction.
             validate_views(json.dumps(changed), copy.deepcopy(changed), platform)
-        except (ValueError, KeyError, TypeError, IndexError):
-            rejected.append(name)
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            rejected.append({"control": name,
+                             "layer": "legacy-model-semantics" if platform == "model" else "native-semantics",
+                             "reason": str(error)})
         else:
             raise ValueError(f"negative control was accepted: {name}")
     mismatch = copy.deepcopy(doc)
     mismatch["platform"] = "raw-normalized-mismatch"
     try:
         validate_views(json.dumps(doc), mismatch, platform)
-    except ValueError:
-        rejected.append("normalized-only-mismatch")
+    except ValueError as error:
+        rejected.append({"control": "normalized-only-mismatch", "layer": "raw-normalized-equality",
+                         "reason": str(error)})
     else:
         raise ValueError("normalized-only mismatch was accepted")
     return rejected
@@ -710,6 +722,9 @@ def self_check(doc, platform):
 
 def positive_check(doc, platform):
     if platform == "model":
+        if doc.get("schema") == "forge-fs-model-v2":
+            import lifecycle
+            return lifecycle.positive_check(doc)
         return []
     changed = copy.deepcopy(doc)
     replacements = {}
@@ -755,123 +770,14 @@ def positive_check(doc, platform):
 SANITIZER_SCOPE = "only the standalone POSIX probe and paths it executes; no Forge/system-library instrumentation"
 
 
-def normalized_path(value):
-    require(isinstance(value, str) and value, "missing command path")
-    return value.replace("\\", "/").rstrip("/")
+def receipt_contract(receipt, history=None, raw=None):
+    """Select the exact command contract from the recorded producer's bytes."""
+    import producer_contracts
+    return producer_contracts.validate(receipt, history or History(ROOT), raw=raw)
 
 
-def receipt_contract(receipt):
-    """Bind a successful label to its recorded build, execution and native host.
-
-    The executable itself need not be retained, so its SHA-256 is structurally
-    checked, not independently authenticated. This is a consistency check.
-    """
-    kind, platform = receipt.get("kind"), receipt.get("platform")
-    require(kind in ("model", "native"), "unknown capture kind")
-    require(platform in ("model", "linux", "darwin", "windows"), "unknown capture platform")
-    exact(kind == "model", platform == "model", "kind/platform consistency")
-    require(type(receipt.get("sanitized")) is bool, "sanitized label must be boolean")
-    require(isinstance(receipt.get("binary_sha256"), str) and
-            re.fullmatch(r"[0-9a-f]{64}", receipt["binary_sha256"]), "invalid binary SHA-256")
-    commands = receipt["commands"]
-    def command(stage):
-        selected = [row for row in commands if row["stage"] == stage]
-        require(len(selected) == 1, "missing/duplicate command: " + stage)
-        row = selected[0]
-        require(isinstance(row.get("argv"), list) and row["argv"] and
-                all(isinstance(arg, str) and arg for arg in row["argv"]), "invalid argv: " + stage)
-        require(isinstance(row.get("directory"), str) and row["directory"], "missing cwd: " + stage)
-        return row
-    build, execute = command("compile"), command("execute")
-    argv = build["argv"]
-    root = normalized_path(build["directory"])
-    fixture = "model.go" if kind == "model" else "windows.cpp" if platform == "windows" else "posix.cpp"
-    source = root + "/docs/research/guest-filesystem-qualification/" + fixture
-    require(sum(normalized_path(arg) == source for arg in argv) == 1, "build does not select the recorded fixture source")
-    if platform == "windows":
-        outputs = [arg[4:] for arg in argv if arg.startswith("/Fe:")]
-        require(len(outputs) == 1, "missing/duplicate MSVC output target")
-        for option in ("/std:c++20", "/EHsc", "/W4", "/WX", "/O2"):
-            require(option in argv, "missing Windows fixture compiler option: " + option)
-        binary = outputs[0]
-    else:
-        require(argv.count("-o") == 1 and argv.index("-o") + 1 < len(argv), "missing/duplicate compiler output target")
-        binary = argv[argv.index("-o") + 1]
-    exact(normalized_path(execute["argv"][0]), normalized_path(binary), "execute target differs from compiled binary")
-    executable_name = "/fs-probe.exe" if receipt.get("host", {}).get("os") == "windows" else "/fs-probe"
-    require(normalized_path(binary).endswith(executable_name), "unexpected fixture executable name")
-    exact(normalized_path(execute["directory"]), root, "compile/execute source roots differ")
-    if kind == "model" or platform == "windows":
-        exact(len(execute["argv"]), 1, "unexpected model/Windows fixture arguments")
-    else:
-        require(len(execute["argv"]) in (1, 2), "unexpected POSIX fixture arguments")
-        for option in ("-std=c++20", "-Wall", "-Wextra", "-Werror", "-Wconversion"):
-            require(option in argv, "missing POSIX compiler option: " + option)
-    if receipt["sanitized"]:
-        require(kind == "native" and platform in ("linux", "darwin"), "unsupported sanitizer platform/kind")
-        exact(receipt.get("sanitizer_scope"), SANITIZER_SCOPE, "sanitizer scope")
-        for option in ("-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer", "-g", "-O1"):
-            require(option in argv, "sanitized label lacks instrumentation option: " + option)
-        require(not any(arg.startswith("-fno-sanitize=") for arg in argv), "sanitizers disabled by later option")
-    else:
-        exact(receipt.get("sanitizer_scope"), "none", "unsanitized scope")
-        require(not any(arg.startswith("-fsanitize") or arg.startswith("-fno-sanitize") for arg in argv),
-                "ordinary capture unexpectedly carries sanitizer options")
-    host = receipt.get("host")
-    require(isinstance(host, dict), "capture host metadata")
-    for key in ("os", "architecture", "go"):
-        require(isinstance(host.get(key), str) and host[key], "missing capture host " + key)
-    env = receipt["observations"]["environment"]
-    if kind == "model":
-        exact(argv[1:3], ["build", "-o"], "model build invocation")
-        exact(len(argv), 5, "model build argument inventory")
-        exact(env["os"], host["os"], "model execution OS")
-        exact(env["architecture"], host["architecture"], "model execution architecture")
-        toolchain = command("toolchain")
-        exact(toolchain["argv"], [argv[0], "version"], "model compiler identity command")
-        exact(toolchain["stdout"].strip(), "go version " + env["compiler"] + " " + host["os"] + "/" + host["architecture"],
-              "model compiler/runtime identity")
-    else:
-        exact(host["os"], platform, "native capture host OS")
-        if platform == "windows":
-            exact(host["architecture"], "amd64", "Windows capture architecture")
-            require(env["os"].startswith("Windows "), "Windows fixture OS")
-            exact(env["architecture"], "x86_64", "Windows fixture architecture")
-        elif platform == "darwin":
-            exact(host["architecture"], "arm64", "Darwin capture architecture")
-            exact(env["os"], "Darwin", "Darwin fixture OS")
-            exact(env["architecture"], "arm64", "Darwin fixture architecture")
-            exact(command("darwin-os")["argv"], ["sw_vers"], "Darwin OS identity command")
-            exact(command("darwin-sdk")["argv"], ["xcrun", "--sdk", "macosx", "--show-sdk-version"], "Darwin SDK identity command")
-            sdk_command = command("darwin-sdk-path")
-            exact(sdk_command["argv"], ["xcrun", "--sdk", "macosx", "--show-sdk-path"], "Darwin SDK path command")
-            sdk_path = sdk_command["stdout"].strip()
-            require(sdk_path.startswith("/") and sdk_command["stdout"].splitlines() == [sdk_path],
-                    "Darwin SDK lookup must identify one absolute path")
-            exact(host.get("sdk_path"), sdk_path, "Darwin normalized SDK path")
-            require(argv.count("-isysroot") == 1 and argv.index("-isysroot") + 1 < len(argv),
-                    "Darwin compilation needs one recorded SDK sysroot")
-            exact(argv[argv.index("-isysroot") + 1], sdk_path, "Darwin compiler SDK differs from lookup")
-        else:
-            exact(env["os"], "Linux", "Linux fixture OS")
-            machines = {"amd64": {"x86_64"}, "arm64": {"aarch64", "arm64"}}
-            require(host["architecture"] in machines and env["architecture"] in machines[host["architecture"]],
-                    "Linux capture/fixture architecture disagreement")
-        if platform != "windows":
-            toolchain = command("toolchain")
-            exact(toolchain["argv"], [argv[0], "--version"], "native compiler identity command")
-            require(isinstance(toolchain["stdout"], str) and toolchain["stdout"].strip(), "missing native compiler version")
-    for stage in ("source-identity", "source-identity-after"):
-        identity_command = command(stage)
-        exact(normalized_path(identity_command["directory"]), root, "source identity cwd")
-        expected_args = [root + "/docs/research/guest-filesystem-qualification/revision.py", "--expected-revision",
-                         receipt["expected_source_revision"], "--kind", kind, "--platform", platform]
-        exact([normalized_path(identity_command["argv"][1]), *identity_command["argv"][2:]], expected_args,
-              "source identity command arguments")
-
-
-def receipt_self_check(receipt):
-    receipt_contract(receipt)
+def receipt_self_check(receipt, history):
+    receipt_contract(receipt, history)
     mutations = []
     changed = copy.deepcopy(receipt)
     changed.update(sanitized=True, sanitizer_scope=SANITIZER_SCOPE)
@@ -883,6 +789,9 @@ def receipt_self_check(receipt):
     mutations.append(("executed-binary-differs-from-build", changed))
     changed = copy.deepcopy(receipt)
     changed["observations"]["environment"]["architecture"] = "unrelated-architecture"
+    raw = json.dumps(changed["observations"])
+    next(row for row in changed["commands"] if row["stage"] == "execute")["stdout"] = raw
+    changed["raw_sha256"] = sha256(raw.encode())
     mutations.append(("fixture-host-architecture-disagreement", changed))
     changed = copy.deepcopy(receipt)
     changed["binary_sha256"] = "not-a-binary-digest"
@@ -906,9 +815,10 @@ def receipt_self_check(receipt):
     rejected = []
     for name, changed in mutations:
         try:
-            receipt_contract(changed)
-        except (ValueError, KeyError, TypeError, IndexError):
-            rejected.append(name)
+            receipt_contract(changed, history)
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            predicate = getattr(error, "predicate", "receipt")
+            rejected.append({"control": name, "layer": "producer-contract/" + predicate, "reason": str(error)})
         else:
             raise ValueError("receipt negative control accepted: " + name)
     return rejected
@@ -916,6 +826,13 @@ def receipt_self_check(receipt):
 
 def historical(path, history):
     receipt = parse(path.read_bytes())
+    require(isinstance(receipt, dict), "receipt must be an object")
+    raw_path = path.parent / "raw.json"
+    raw = raw_path.read_bytes() if raw_path.exists() else None
+    if "raw_sha256" in receipt and raw is None:
+        raise MissingEvidence(f"missing recorded raw observations: {raw_path}")
+    require(raw is None or "raw_sha256" in receipt, "unexpected raw observations without a receipt identity")
+    contract = receipt_contract(receipt, history, raw)
     exact(receipt.get("schema"), "forge-fs-capture-v1", "receipt schema")
     expected = require_commit(receipt.get("expected_source_revision"), "expected producer")
     history.commit(expected)
@@ -923,13 +840,16 @@ def historical(path, history):
     require(receipt.get("status") in ("passed", "failed"), "invalid capture status")
     if receipt["status"] == "failed" and "identity" not in receipt:
         require(isinstance(receipt.get("failure"), str) and receipt["failure"], "failed run lacks explanation")
-        return receipt, None
+        return receipt, None, contract
     identity_record = receipt["identity"]
     exact(identity_record.get("source_revision"), expected, "producer revision binding")
     exact(identity_record.get("audited_baseline"), BASELINE, "audit baseline binding")
     exact(identity_record.get("committed_source"), True, "committed source")
     sources = identity_record.get("source_files")
-    exact(set(sources), set(source_paths(receipt["kind"], receipt["platform"])), "source scope")
+    scope = identity_record.get("source_scope", SOURCE_SCOPE_V1)
+    exact(set(sources), set(source_paths(receipt["kind"], receipt["platform"], scope)), "source scope")
+    if receipt.get("observations", {}).get("schema") == "forge-fs-model-v2":
+        exact(scope, SOURCE_SCOPE_V2, "v2 lifecycle validator must be in committed producer scope")
     for source, digest in sources.items():
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "invalid source digest")
         exact(sha256(history.read(expected, source)), digest, "committed producer: " + source)
@@ -949,7 +869,6 @@ def historical(path, history):
         exact(sha256(raw), receipt.get("raw_sha256"), "raw observation digest")
         exact(raw.decode(), next(row["stdout"] for row in commands if row["stage"] == "execute"), "raw execution output")
         validate_views(raw, receipt.get("observations"), receipt["platform"])
-        receipt_contract(receipt)
         if receipt["kind"] == "native":
             exact(next(row["stderr"] for row in commands if row["stage"] == "execute"), "", "native cleanup/sanitizer diagnostics")
             exact(receipt["host"]["os"], receipt["platform"], "capture host matches native claim")
@@ -967,22 +886,52 @@ def historical(path, history):
             exact(raw.decode(), execution[0]["stdout"], "failed raw execution output")
             if "observations" in receipt:
                 exact(parse(raw), receipt["observations"], "failed raw/normalized typed equality")
-    return receipt, Observation(str(path), expected, sources)
+    return receipt, Observation(str(path), expected, sources), contract
+
+
+def qualification_scope(receipt):
+    if receipt["kind"] == "model":
+        if receipt.get("observations", {}).get("schema") == "forge-fs-model-v2":
+            return "bounded action/identity/admission causality; no native or production qualification"
+        return "historical v1 aggregate transitions only; no schedule-specific identity/admission proof"
+    if receipt["platform"] == "linux":
+        return "Linux portability only; not Windows or Darwin qualification"
+    return "recorded standalone native fixture/profile only; no Forge production qualification"
+
+
+def receipt_report(path, history, controls=False, target=None):
+    receipt, observation, contract = historical(path, history)
+    item = {"receipt": str(path), "receipt_integrity": "passed", "recorded_outcome": receipt["status"],
+            "platform": receipt["platform"], "qualification_scope": qualification_scope(receipt),
+            "producer_contract": contract}
+    if receipt["status"] == "passed" and controls:
+        item["negative_controls"] = self_check(receipt["observations"], receipt["platform"])
+        item["positive_controls"] = positive_check(receipt["observations"], receipt["platform"])
+        item["receipt_negative_controls"] = receipt_self_check(receipt, history)
+    if target is not None and observation:
+        item["applicability"] = compare(history, observation, target)
+    return item, receipt
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    raw = sub.add_parser("raw")
+    raw = sub.add_parser("raw", help="semantic checks only; no historical qualification")
     raw.add_argument("--file", type=Path, required=True)
     raw.add_argument("--platform", choices=("model", "linux", "darwin", "windows"), required=True)
     raw.add_argument("--self-check", action="store_true")
+    standalone = sub.add_parser("receipt", help="unregistered development receipt; no inventory or native gates")
+    standalone.add_argument("--file", type=Path, required=True)
+    standalone.add_argument("--history", type=Path, default=ROOT)
+    standalone.add_argument("--self-check", action="store_true")
+    standalone.add_argument("--target", help="optional source applicability assessment")
     for name in ("historical", "applicability"):
-        child = sub.add_parser(name)
+        child = sub.add_parser(name, help="complete authoritative captures.json inventory")
         child.add_argument("--evidence", type=Path, default=HERE / "evidence")
         child.add_argument("--history", type=Path, default=ROOT)
         child.add_argument("--self-check", action="store_true")
         child.add_argument("--require-native", action="store_true")
+        child.add_argument("--require-model-v2", action="store_true")
         child.add_argument("--target", default="HEAD")
     args = parser.parse_args()
     if args.command == "raw":
@@ -990,36 +939,66 @@ def main():
         semantic(doc, args.platform)
         negatives = self_check(doc, args.platform) if args.self_check else []
         positives = positive_check(doc, args.platform) if args.self_check else []
-        print(json.dumps({"status": "passed", "platform": args.platform, "negative_controls": negatives,
+        print(json.dumps({"status": "passed", "validation_layer": "raw-semantic", "platform": args.platform,
+                          "historical_qualification": False, "negative_controls": negatives,
                           "positive_controls": positives}, indent=2))
         return
-    paths = sorted(args.evidence.rglob("receipt.json")) if args.evidence.is_dir() else [args.evidence]
-    if not paths:
-        raise MissingEvidence(f"no retained receipts in {args.evidence}")
     history = History(args.history)
-    report, native = [], set()
-    for path in paths:
-        receipt, observation = historical(path, history)
-        item = {"receipt": str(path), "historical_integrity": "passed", "recorded_outcome": receipt["status"],
-                "platform": receipt["platform"]}
+    if args.command == "receipt":
+        item, _ = receipt_report(args.file, history, args.self_check, args.target)
+        print(json.dumps({"validation_layer": "standalone-development-receipt", "registered": False,
+                          "historical_qualification": False, "result": item}, indent=2))
+        return
+
+    # Only the complete, versioned ledger can supply historical profile gates.
+    # A selected receipt/raw file must use its explicitly unregistered command.
+    if not args.evidence.exists():
+        raise MissingEvidence(f"missing evidence directory: {args.evidence}")
+    require(args.evidence.is_dir() and not args.evidence.is_symlink() and args.evidence.name == "evidence",
+            "historical validation requires the complete evidence directory and captures.json; "
+            "use receipt --file for an unregistered development receipt")
+    import historical_inventory
+    import producer_contracts
+    directory = args.evidence.resolve().parent
+    captures = historical_inventory.validate_inventory(directory, history)
+    report, native, model_v2 = [], set(), False
+    receipts = []
+    for capture in captures:
+        entry, path = capture["entry"], Path(capture["path"])
+        item, receipt = receipt_report(path, history, args.self_check,
+                                       args.target if args.command == "applicability" else None)
+        exact(receipt, capture["receipt"], "receipt changed after authoritative ledger verification")
+        item.update(capture=entry["name"], profile=entry["profile"], historical_integrity="passed",
+                    ledger_integrity="passed", hosted_binding=capture["binding"])
+        receipts.append(receipt)
         if receipt["status"] == "passed":
-            if args.self_check:
-                item["negative_controls"] = self_check(receipt["observations"], receipt["platform"])
-                item["positive_controls"] = positive_check(receipt["observations"], receipt["platform"])
-                item["receipt_negative_controls"] = receipt_self_check(receipt)
-            if receipt["platform"] == "windows" and receipt["observations"]["environment"]["filesystem"].upper() == "NTFS":
+            profile = entry["profile"]
+            if profile == "windows-ntfs":
                 native.add("windows-ntfs")
-            if receipt["platform"] == "darwin" and receipt["observations"]["environment"]["filesystem"].lower() == "apfs":
-                q = next(row["observations"] for row in receipt["observations"]["scenarios"] if row["id"] == "FS-Q05")
-                native.add("darwin-apfs-" + ("ci" if q["case_lookup"]["return"] >= 0 else "cs"))
-        if args.command == "applicability" and observation:
-            item["applicability"] = compare(history, observation, args.target)
+            elif profile in ("darwin-apfs-default", "darwin-apfs-sanitize"):
+                native.add("darwin-apfs-ci")
+                if profile == "darwin-apfs-sanitize":
+                    native.add("darwin-apfs-sanitize")
+            elif profile == "darwin-apfs-case-sensitive":
+                native.add("darwin-apfs-cs")
+            elif profile == "lifecycle-causality-v2":
+                model_v2 = True
         report.append(item)
     required = {"windows-ntfs", "darwin-apfs-ci", "darwin-apfs-cs"}
     gaps = sorted(required - native)
-    print(json.dumps({"results": report, "native_gaps": gaps, "applicability_scope": APPLICABILITY_SCOPE}, indent=2))
+    controls = {}
+    if args.self_check:
+        controls["historical_inventory"] = historical_inventory.inventory_self_check(directory, history)
+        controls["producer_contracts"] = producer_contracts.self_check(receipts, history)
+    result = {"validation_layer": "authoritative-historical-inventory", "ledger": str(directory / "captures.json"),
+              "results": report, "qualified_native_profiles": sorted(native), "native_gaps": gaps,
+              "lifecycle_causality_v2": model_v2, "controls": controls,
+              "applicability_scope": APPLICABILITY_SCOPE}
+    print(json.dumps(result, indent=2))
     if args.require_native:
         require(not gaps, "missing native qualification: " + ", ".join(gaps))
+    if args.require_model_v2:
+        require(model_v2, "missing registered lifecycle causality v2 capture")
 
 
 if __name__ == "__main__":

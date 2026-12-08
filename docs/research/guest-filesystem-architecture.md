@@ -701,6 +701,17 @@ state space; it does not prove absence of arbitrary scheduling bugs, lock cycles
 allocation failures or crashes. Ordinary Forge CI does not run these research
 native fixtures unless the explicit capture recipe is installed for a capture.
 
+FS.1a strengthens the evidence mechanism without changing the recommendations
+or the production audit baseline. Its [review disposition](guest-filesystem-qualification/fs1a-review.md)
+records the reproduced trace-swap, historical-inventory and command-contract
+false passes. Historical model v1 captures retain only their original aggregate
+ownership-transition scope. A separately registered model v2 capture observes
+actual action bodies, stable process/binding/acquisition/operation identities,
+admission cutoffs and delivery decisions. The authoritative capture ledger binds
+all historical receipts, raw observations and setup logs; exact command contracts
+are selected from each historical producer's Git bytes. None of this retroactively
+adds observations to old receipts or closes a production integration gate.
+
 ## 11. Deferred capability ledger
 
 | Gate | Deferred family and reason | Admission condition / preserved assumption |

@@ -1,0 +1,82 @@
+{
+  "reviewed_revision": "58ed2223a9fac13e6e3b677a4fc815e193cdd4c7",
+  "receipt": "evidence/linux-sanitize-1462b80/receipt.json",
+  "validator_entry_point": "historical(path, History) from exact reviewed Git source; complete source identity, raw, semantic and receipt validation",
+  "results": [
+    {
+      "control": "FS-N16-sanitizer-recovery-override",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/compile-argv",
+      "corrected_reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "control": "FS-N17-unrelated-source",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/compile-argv",
+      "corrected_reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "control": "FS-N18-stage-reorder",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/stage-order",
+      "corrected_reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "control": "FS-N19-unrelated-raw",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/semantic-command",
+      "corrected_reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "control": "FS-N20-wrong-validator",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/semantic-command",
+      "corrected_reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "control": "FS-N22-compile-timeout",
+      "baseline_result": "FALSE PASS",
+      "baseline_layer": "historical(path, History): complete old historical validation",
+      "corrected_rejection_layer": "producer-contract/timeout-policy",
+      "corrected_reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    }
+  ],
+  "reviewed_validator_sha256": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69",
+  "receipt_sha256": "c67c6ee1cda931a437717951296f87c580f38b4ebf3ce373d09de1d00ff31a5c",
+  "producer_source": "docs/research/guest-filesystem-qualification/capture/main.go",
+  "producer_contracts": [
+    {
+      "name": "fs-capture-before-explicit-darwin-sdk",
+      "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+      "explicit_darwin_sdk": false,
+      "recorded_revisions": [
+        "5aa4cbd3546a60032271209c25585af1420dddf7",
+        "96260ece63fec881e421ecd0d17955d5cbf90c08",
+        "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "f925607bf2532e6e5f93f9b584d8ace5a4b98682"
+      ]
+    },
+    {
+      "name": "fs-capture-with-explicit-darwin-sdk",
+      "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+      "explicit_darwin_sdk": true,
+      "recorded_revisions": [
+        "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "5cddc7fdd21fb25b0730420e57e9074e05f58c53"
+      ]
+    }
+  ],
+  "mutation_details": {
+    "FS-N16-sanitizer-recovery-override": "append -fsanitize-recover=all to compile.argv",
+    "FS-N17-unrelated-source": "append /tmp/unrelated.cpp to compile.argv",
+    "FS-N18-stage-reorder": "exchange execute and semantic-validation commands",
+    "FS-N19-unrelated-raw": "replace semantic-validation.argv[4] with /tmp/unrelated.json",
+    "FS-N20-wrong-validator": "replace semantic-validation.argv[1] with /tmp/always-pass.py",
+    "FS-N22-compile-timeout": "replace compile.timeout_seconds with 1"
+  }
+}
