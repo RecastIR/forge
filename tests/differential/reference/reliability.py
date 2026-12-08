@@ -5,8 +5,12 @@ driver against either the instrumented harness in this checkout or the baseline
 harness of an earlier revision: `--harness` names the directory whose
 crt_streams.launch() is measured. Every launch is recorded, so near misses (slow
 but successful launches) are visible alongside failures. This is a measurement,
-not a qualification: it never replaces or retries a required CI stage, and it
-exits nonzero when any launch failed or produced an unexpected observation.
+not a qualification: it never replaces or retries a required CI stage.
+
+Each label's expected outcome comes from the observation the repository already
+pins for it (reliability_expectations.py), resolved from this checkout before
+any launch. An unresolved expectation exits 2 without launching. Otherwise the
+driver exits nonzero unless every launch is an expected completion.
 
 The record format is described in docs/research/reference-process-reliability.md.
 """
@@ -24,7 +28,11 @@ import sys
 import tempfile
 import time
 
-SCHEMA = "forge.reference-reliability-run.v1"
+import reliability_expectations as expectations
+
+SCHEMA = "forge.reference-reliability-run.v2"
+SCOPE = ("Reliability measurement of repeated reference launches. An expected completion matches the "
+         "repository's pinned observation for that label; this is not a semantic qualification.")
 NEAR_MISS_SECONDS = (1.0, 5.0)
 STDERR_TAIL = 2048
 
@@ -55,6 +63,7 @@ ARMS = {
         for case in ("24", "04", "19") for redirection in ("pipe", "file")
     ],
 }
+BACKENDS = {"windows-isolated": "windows", "windows-load": "windows", "wine-isolated": "wine"}
 
 
 def digest(data):
@@ -78,22 +87,41 @@ def launch_once(launch, pe, args, redirection, wine):
         return run.returncode, output.read(), errors.read()
 
 
-def measure(launch, executables, entry, wine):
+def failure_classification(error):
+    """Classify a launch that raised, by the harness's own exception types."""
+    if isinstance(error, subprocess.TimeoutExpired):
+        return expectations.TIMEOUT, {"phase": getattr(error, "lifecycle", None) and error.lifecycle.get("phase")}
+    name = type(error).__name__
+    if name == "ObserverFailure":
+        return expectations.OBSERVER_FAILURE, {"kind": getattr(error, "kind", None)}
+    if name == "CaptureParentFailure":
+        record = getattr(error, "record", None) or {}
+        return expectations.LAUNCH_FAILURE, {"attribution": record.get("attribution", "unresolved"),
+                                             "failure_record": (record.get("failure_record") or {}).get("state")}
+    if isinstance(error, OSError):
+        return expectations.LAUNCH_FAILURE, {"attribution": "unresolved"}
+    return expectations.INFRASTRUCTURE_FAILURE, {}
+
+
+def measure(launch, executables, entry, wine, expectation):
     label, name, args, redirection = entry
     started = time.monotonic()
     record = {"label": label}
     try:
-        status, stdout, stderr = launch_once(launch, (executables / name).resolve(), args, redirection, wine)
-        # Stream bytes are recorded but not compared: some cases legitimately vary,
-        # for example Wine's page-fault report for case 24. The status must not.
-        record.update(outcome="completed", status=status & 0xffffffff,
-                      streams=digest(json.dumps([digest(stdout), digest(stderr)]).encode()))
-    except subprocess.TimeoutExpired as error:
-        record.update(outcome="timeout", phase=getattr(error, "lifecycle", {}).get("phase"))
-    except Exception as error:  # Recorded by type; the run still fails.
-        record.update(outcome="error", error=f"{type(error).__name__}: {error}"[:2000])
+        returncode, stdout, stderr = launch_once(launch, (executables / name).resolve(), args, redirection, wine)
+    except Exception as error:  # Classified and recorded; the run still fails.
+        classification, detail = failure_classification(error)
+        record.update(classification=classification, error=f"{type(error).__name__}: {error}"[:2000], **detail)
         stderr = getattr(error, "redirected_stderr", None) or getattr(error, "stderr", None)
         if stderr:
+            record["stderr_tail"] = stderr[-STDERR_TAIL:].decode("utf-8", "backslashreplace")
+    else:
+        classification, status, reasons = expectations.classify(expectation, returncode, stdout, stderr)
+        record.update(classification=classification, returncode=returncode, status=status,
+                      streams=digest(json.dumps([digest(stdout or b""), digest(stderr or b"")]).encode()))
+        if reasons:
+            record["reasons"] = reasons
+        if classification != expectations.EXPECTED and stderr:
             record["stderr_tail"] = stderr[-STDERR_TAIL:].decode("utf-8", "backslashreplace")
     record["seconds"] = round(time.monotonic() - started, 6)
     return record
@@ -104,25 +132,32 @@ def quantile(values, fraction):
     return ordered[min(len(ordered) - 1, int(fraction * len(ordered)))] if ordered else None
 
 
-def summarize(records):
+def summarize(records, described):
     by_label = collections.defaultdict(list)
     for record in records:
         by_label[record["label"]].append(record)
     labels = {}
-    for label, rows in sorted(by_label.items()):
+    for label in sorted(by_label.keys() | described.keys()):
+        rows = by_label.get(label, [])
         seconds = [row["seconds"] for row in rows]
-        completed = [row for row in rows if row["outcome"] == "completed"]
+        completed = [row for row in rows if row.get("status") is not None]
         labels[label] = {
+            "expected": described.get(label),
             "launches": len(rows),
-            "outcomes": dict(collections.Counter(row["outcome"] for row in rows)),
+            "classifications": dict(collections.Counter(row["classification"] for row in rows)),
             "statuses": dict(collections.Counter(f"0x{row['status']:08x}" for row in completed)),
             "distinct_streams": len({row["streams"] for row in completed}),
-            "seconds": {"median": statistics.median(seconds), "p99": quantile(seconds, 0.99), "max": max(seconds)},
+            "seconds": {"median": statistics.median(seconds), "p99": quantile(seconds, 0.99),
+                        "max": max(seconds)} if seconds else None,
             "near_misses": {str(limit): sum(value > limit for value in seconds) for limit in NEAR_MISS_SECONDS},
         }
-    failures = sum(row["outcome"] != "completed" for row in records)
+    failures = sum(row["classification"] != expectations.EXPECTED for row in records)
     unstable = [label for label, summary in labels.items() if len(summary["statuses"]) > 1]
-    return {"launches": len(records), "failures": failures, "unstable_labels": unstable, "labels": labels}
+    unmeasured = [label for label, summary in labels.items() if not summary["launches"]]
+    return {"launches": len(records), "failures": failures, "unstable_labels": unstable,
+            "unmeasured_labels": unmeasured,
+            "classifications": dict(collections.Counter(row["classification"] for row in records)),
+            "labels": labels}
 
 
 def start_load(processes):
@@ -130,10 +165,30 @@ def start_load(processes):
     return [subprocess.Popen([sys.executable, "-c", "while True: pass"]) for _ in range(processes)]
 
 
+def resolve_arm(options, backend, executables):
+    """Resolve every expectation, or record why not and launch nothing."""
+    if BACKENDS[options.arm] != backend:
+        error = f"arm {options.arm} measures {BACKENDS[options.arm]}, but this launcher is {backend}"
+    else:
+        try:
+            return expectations.resolve(ARMS[options.arm], backend, executables)
+        except expectations.ExpectationError as failure:
+            error = str(failure)
+    options.output.mkdir(parents=True, exist_ok=True)
+    (options.output / "expectation-error.json").write_text(json.dumps(
+        {"schema": SCHEMA, "arm": options.arm, "backend": backend, "error": error}, indent=2) + "\n")
+    print(f"expectation unresolved, no launch: {error}", file=sys.stderr)
+    return None
+
+
 def run(options):
+    wine = os.environ.get("FORGE_WINE")
+    # Resolved from this checkout before the measured harness is importable.
+    resolved = resolve_arm(options, "wine" if wine else "windows", options.executables)
+    if resolved is None:
+        return 2
     sys.path.insert(0, str(options.harness.resolve()))
     launch = importlib.import_module("crt_streams").launch
-    wine = os.environ.get("FORGE_WINE")
     options.output.mkdir(parents=True, exist_ok=True)
     records = []
     load = start_load(options.load)
@@ -150,48 +205,90 @@ def run(options):
             while another_round():
                 rounds += 1
                 for entry in ARMS[options.arm]:
-                    record = measure(launch, options.executables, entry, wine)
+                    record = measure(launch, options.executables, entry, wine, resolved[entry[0]])
                     records.append(record)
                     log.write(json.dumps(record, sort_keys=True) + "\n")
-                    if record["outcome"] != "completed" or record["seconds"] > NEAR_MISS_SECONDS[0]:
+                    if record["classification"] != expectations.EXPECTED or record["seconds"] > NEAR_MISS_SECONDS[0]:
                         print(json.dumps(record, sort_keys=True), flush=True)
     finally:
         for process in load:
             process.kill()
             process.wait()
-    return publish(options, records, {"harness": str(options.harness), "load_processes": options.load,
-                                      "budget_seconds": options.seconds, "rounds": rounds})
+    described = {label: expectation.describe() for label, expectation in resolved.items()}
+    return publish(options, records, described, {"harness": str(options.harness), "load_processes": options.load,
+                                                  "budget_seconds": options.seconds, "rounds": rounds})
+
+
+def read_round(directory, arm):
+    """One fresh-container round: its records, its expectations, or why it is incomplete."""
+    labels = [entry[0] for entry in ARMS[arm]]
+    try:
+        lines = (directory / "launches.jsonl").read_text(encoding="utf-8").splitlines()
+        records = [json.loads(line) for line in lines]
+        summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return [], None, f"unreadable round evidence: {type(error).__name__}"
+    if any(not isinstance(row, dict) or row.get("classification") not in expectations.CLASSIFICATIONS
+           for row in records):
+        return [], None, "a launch record has no valid classification"
+    if [row["label"] for row in records] != labels:
+        return records, None, f"{len(records)} of {len(labels)} launches recorded"
+    described = {label: row.get("expected") for label, row in summary.get("labels", {}).items()}
+    return records, described, None
+
+
+def container_failure(directory, records):
+    """The container status unless it is exactly what the round's own records explain."""
+    try:
+        text = (directory / "container-status").read_text().strip()
+    except OSError:
+        return "container status missing"
+    if text not in ("0", "1"):
+        return f"container status {text!r}"
+    failed = any(row["classification"] != expectations.EXPECTED for row in records)
+    if (text == "1") != failed:
+        return f"container status {text} contradicts the round's launch records"
+    return None
 
 
 def combine(options):
-    """Summarize rounds that each ran in their own container (the fresh-container arm)."""
-    rounds = sorted(path for path in options.rounds_root.iterdir() if path.is_dir())
-    records, container_failures = [], []
+    """Summarize rounds that each ran in their own container (the fresh-container arm).
+
+    A round counts only when it recorded every launch of the arm against the same
+    expectations and its container status is the one those records imply (0 when
+    every launch was expected, 1 otherwise). Anything else is an incomplete round or
+    a container failure, never a guest observation.
+    """
+    rounds = sorted((path for path in options.rounds_root.iterdir() if path.is_dir()), key=lambda path: path.name)
+    records, container_failures, incomplete, described = [], [], [], None
     for directory in rounds:
-        log = directory / "launches.jsonl"
-        round_records = []
-        if log.is_file():
-            round_records = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        round_records, round_described, problem = read_round(directory, options.arm)
+        if problem is None and described is not None and round_described != described:
+            problem = "expectations differ from earlier rounds"
+        if problem is not None:
+            incomplete.append({"round": directory.name, "reason": problem})
+            continue
+        described = round_described
+        failure = container_failure(directory, round_records)
+        if failure is not None:
+            container_failures.append({"round": directory.name, "reason": failure})
+            continue
         records.extend(round_records)
-        # A round's own launch failure also fails its container; only an unexplained
-        # nonzero container status (or a missing one) is a separate container failure.
-        status = directory / "container-status"
-        explained = any(row["outcome"] != "completed" for row in round_records)
-        if not status.is_file() or (status.read_text().strip() != "0" and not explained):
-            container_failures.append(directory.name)
-    return publish(options, records, {"rounds": len(rounds), "container_failures": container_failures})
+    return publish(options, records, described or {},
+                   {"rounds": len(rounds), "container_failures": container_failures, "incomplete_rounds": incomplete})
 
 
-def publish(options, records, detail):
+def publish(options, records, described, detail):
     options.output.mkdir(parents=True, exist_ok=True)
-    summary = {"schema": SCHEMA, "arm": options.arm, "variant": options.label, **detail,
+    summary = {"schema": SCHEMA, "scope": SCOPE, "arm": options.arm, "variant": options.label, **detail,
                "host": {"system": platform.system(), "release": platform.release(), "version": platform.version(),
                         "machine": platform.machine(), "image": os.environ.get("ImageVersion")},
                "run": {key: os.environ.get(key) for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")},
-               **summarize(records)}
+               **summarize(records, described)}
     (options.output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     print(json.dumps({key: summary[key] for key in ("arm", "variant", "launches", "failures", "unstable_labels")}))
-    failed = summary["failures"] or summary["unstable_labels"] or detail.get("container_failures") or not records
+    failed = (summary["failures"] or summary["unstable_labels"] or summary["unmeasured_labels"] or not records
+              or not described or detail.get("container_failures") or detail.get("incomplete_rounds"))
     return 1 if failed else 0
 
 

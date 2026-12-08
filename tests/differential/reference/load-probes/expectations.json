@@ -1,0 +1,22 @@
+{
+  "schema": "forge.reference-load-probe-expectations.v1",
+  "status": "Derived from the probe sources; not yet observed on native Windows. A mismatch is reported as an unexpected completion with the observed bytes, never accepted.",
+  "probes": {
+    "probe-nocrt.exe": {
+      "source": "probe-nocrt.c",
+      "status": 42,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "identity": "built-in-job",
+      "derivation": "ExitProcess(42) from the entry point; no output."
+    },
+    "probe-crt.exe": {
+      "source": "probe-crt.c",
+      "status": 42,
+      "stdout_hex": "70726f62650d0a",
+      "stderr_hex": "",
+      "identity": "built-in-job",
+      "derivation": "puts(\"probe\") on a text-mode msvcrt stdout writes probe followed by CR LF; main returns 42."
+    }
+  }
+}
