@@ -1,0 +1,127 @@
+{
+  "starting_revision": "157c745e3676e139b99261bb7104b8304ce0cf02",
+  "validation_revision": "32a2f08d6abc3512011acd997a80b27a68a6c0ee",
+  "unchanged_original_receipts": [
+    "model-release",
+    "model-sanitize",
+    "windows-closure-predicate-failed",
+    "darwin-release",
+    "darwin-sanitize",
+    "windows-release",
+    "model-local-release",
+    "model-local-sanitize"
+  ],
+  "unchanged_original_ledger_entries": 8,
+  "unchanged_archive": {
+    "sha256": "61dea2dbc4072ba5bb7908cf443f3e10eb31e5979b4a2f41fe6cce44e81145f4",
+    "bytes": 83424
+  },
+  "audited_production_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "audited_production_sources": 36,
+  "fresh_history_missing_local_producer_before_import": true,
+  "restored_producer": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+  "restored_tree_matches": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+  "verified_archive_objects": 35,
+  "restored_historical_validation": {
+    "command": "historical",
+    "scope": "Offline integrity and scenario semantics; not independent execution authentication",
+    "captures": [
+      {
+        "name": "model-release",
+        "status": "passed",
+        "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "evidence_contract": "bounded-lifecycle-v1",
+        "rejected_controls": 40,
+        "accepted_variations": 3
+      },
+      {
+        "name": "model-sanitize",
+        "status": "passed",
+        "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "evidence_contract": "bounded-lifecycle-v1",
+        "rejected_controls": 41,
+        "accepted_variations": 3
+      },
+      {
+        "name": "windows-closure-predicate-failed",
+        "status": "failed",
+        "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "failure_stage": "semantic-validation",
+        "rejected_controls": 43,
+        "accepted_variations": 2
+      },
+      {
+        "name": "darwin-release",
+        "status": "passed",
+        "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "evidence_contract": "darwin-pipe-dispatch-v1",
+        "rejected_controls": 42,
+        "accepted_variations": 4
+      },
+      {
+        "name": "darwin-sanitize",
+        "status": "passed",
+        "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "evidence_contract": "darwin-pipe-dispatch-v1",
+        "rejected_controls": 43,
+        "accepted_variations": 4
+      },
+      {
+        "name": "windows-release",
+        "status": "passed",
+        "revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+        "evidence_contract": "windows-named-pipe-v2-closure109",
+        "rejected_controls": 54,
+        "accepted_variations": 5
+      },
+      {
+        "name": "model-local-release",
+        "status": "passed",
+        "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "evidence_contract": "bounded-lifecycle-v1",
+        "rejected_controls": 40,
+        "accepted_variations": 3
+      },
+      {
+        "name": "model-local-sanitize",
+        "status": "passed",
+        "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "evidence_contract": "bounded-lifecycle-v1",
+        "rejected_controls": 41,
+        "accepted_variations": 3
+      },
+      {
+        "name": "model-traces-v2-initial-release",
+        "status": "passed",
+        "revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+        "evidence_contract": "bounded-lifecycle-traces-v2",
+        "rejected_controls": 55,
+        "accepted_variations": 2
+      },
+      {
+        "name": "model-traces-v2-initial-sanitize",
+        "status": "passed",
+        "revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+        "evidence_contract": "bounded-lifecycle-traces-v2",
+        "rejected_controls": 56,
+        "accepted_variations": 2
+      },
+      {
+        "name": "model-traces-v2-release",
+        "status": "passed",
+        "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+        "evidence_contract": "bounded-lifecycle-traces-v2",
+        "rejected_controls": 55,
+        "accepted_variations": 2
+      },
+      {
+        "name": "model-traces-v2-sanitize",
+        "status": "passed",
+        "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+        "evidence_contract": "bounded-lifecycle-traces-v2",
+        "rejected_controls": 56,
+        "accepted_variations": 2
+      }
+    ]
+  }
+}

@@ -48,6 +48,7 @@ the user guides above for current support.
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
+- [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)

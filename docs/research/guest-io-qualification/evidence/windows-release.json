@@ -1,0 +1,336 @@
+{
+  "schema": "forge.guest-io-qualification.v1",
+  "baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "kind": "windows",
+  "profile": "release",
+  "scope": "native reference mechanism",
+  "status": "passed",
+  "expected_source_revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+  "started_utc": "2026-12-07T23:17:54.133127+00:00",
+  "commands": [
+    {
+      "label": "compiler",
+      "argv": [
+        "cl"
+      ],
+      "cwd": "D:\\a\\_temp\\io1b-windows",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "usage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\n",
+      "elapsed_seconds": 0.14099999999999113
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MD",
+        "/Bv",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-io-qualification\\windows.c",
+        "/Fe:D:\\a\\_temp\\io1b-windows\\fixture.exe"
+      ],
+      "cwd": "D:\\a\\_temp\\io1b-windows",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "windows.c\n",
+      "stderr": "Compiler Passes:\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1.dll:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c2.dll:        Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe:      Version 14.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.44.35230.0\n C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.44.35230.0\n\n",
+      "elapsed_seconds": 3.687000000000012
+    },
+    {
+      "label": "execute",
+      "argv": [
+        "D:\\a\\_temp\\io1b-windows\\fixture.exe"
+      ],
+      "cwd": "D:\\a\\_temp\\io1b-windows",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "{\"id\":\"IO-O01\",\"facts\":{\"write_ok\":1,\"write_bytes\":1,\"read_ok\":1,\"read_bytes\":1,\"byte\":65}}\n{\"id\":\"IO-O02\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"event_before\":258,\"query_ok\":0,\"query_error\":996,\"query_ex_ok\":0,\"query_ex_error\":996,\"timed_ok\":0,\"timed_error\":258,\"pending_status\":259,\"cancel_ok\":1,\"terminal_wait\":0,\"terminal_ok\":0,\"terminal_error\":995}}\n{\"id\":\"IO-O03\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"terminal_ok\":1,\"bytes\":1,\"byte\":83,\"internal\":0,\"internal_high\":1}}\n{\"id\":\"IO-O04\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"cancel_ok\":1,\"cancel_error\":0,\"terminal_wait\":0,\"terminal_ok\":0,\"terminal_error\":995,\"late_cancel_ok\":0,\"late_cancel_error\":1168}}\n{\"id\":\"IO-O05\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"cancel_ok\":1,\"cancel_error\":0,\"writer_join\":0,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"terminal_ok\":0,\"terminal_error\":995,\"bytes\":0,\"byte\":-1}}\n{\"id\":\"IO-O06\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"close_ok\":1,\"packet_ok\":0,\"packet_error\":109,\"packet_key\":4660,\"same_overlapped\":1,\"terminal_wait\":0}}\n{\"id\":\"IO-O07\",\"facts\":{\"submit_ok\":0,\"submit_error\":997,\"duplicate_before\":258,\"write_ok\":1,\"write_bytes\":1,\"duplicate_wait\":0,\"original_wait\":0,\"terminal_ok\":1,\"bytes\":1,\"byte\":69,\"internal\":0,\"internal_high\":1,\"reset_wait\":258,\"auto_first\":0,\"auto_second\":258}}\n{\"id\":\"IO-O08\",\"facts\":{\"pending\":{\"submit_ok\":0,\"submit_error\":997,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"packet_ok\":1,\"packet_error\":0,\"packet_bytes\":1,\"packet_key\":4660,\"packet_null\":0,\"same_overlapped\":1,\"byte\":80,\"next_ok\":0,\"next_error\":258,\"next_null\":1},\"immediate\":{\"submit_ok\":1,\"submit_error\":0,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"packet_ok\":1,\"packet_error\":0,\"packet_bytes\":1,\"packet_key\":4660,\"packet_null\":0,\"same_overlapped\":1,\"byte\":80,\"next_ok\":0,\"next_error\":258,\"next_null\":1},\"skip_immediate\":{\"submit_ok\":1,\"submit_error\":0,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"packet_ok\":0,\"packet_error\":258,\"packet_bytes\":0,\"packet_key\":0,\"packet_null\":1,\"same_overlapped\":0,\"byte\":80,\"next_ok\":0,\"next_error\":258,\"next_null\":1},\"skip_pending\":{\"submit_ok\":0,\"submit_error\":997,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"packet_ok\":1,\"packet_error\":0,\"packet_bytes\":1,\"packet_key\":4660,\"packet_null\":0,\"same_overlapped\":1,\"byte\":80,\"next_ok\":0,\"next_error\":258,\"next_null\":1},\"low_bit_pending\":{\"submit_ok\":0,\"submit_error\":997,\"write_ok\":1,\"write_bytes\":1,\"terminal_wait\":0,\"packet_ok\":0,\"packet_error\":258,\"packet_bytes\":0,\"packet_key\":0,\"packet_null\":1,\"same_overlapped\":0,\"byte\":80,\"next_ok\":0,\"next_error\":258,\"next_null\":1}}}\n{\"id\":\"IO-O09\",\"facts\":{\"submit_ok\":0,\"submit_error\":5,\"packet_ok\":0,\"packet_error\":258,\"packet_null\":1}}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.10899999999998045
+    }
+  ],
+  "observations": [
+    {
+      "id": "IO-O01",
+      "facts": {
+        "write_ok": 1,
+        "write_bytes": 1,
+        "read_ok": 1,
+        "read_bytes": 1,
+        "byte": 65
+      }
+    },
+    {
+      "id": "IO-O02",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "event_before": 258,
+        "query_ok": 0,
+        "query_error": 996,
+        "query_ex_ok": 0,
+        "query_ex_error": 996,
+        "timed_ok": 0,
+        "timed_error": 258,
+        "pending_status": 259,
+        "cancel_ok": 1,
+        "terminal_wait": 0,
+        "terminal_ok": 0,
+        "terminal_error": 995
+      }
+    },
+    {
+      "id": "IO-O03",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "write_ok": 1,
+        "write_bytes": 1,
+        "terminal_wait": 0,
+        "terminal_ok": 1,
+        "bytes": 1,
+        "byte": 83,
+        "internal": 0,
+        "internal_high": 1
+      }
+    },
+    {
+      "id": "IO-O04",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "cancel_ok": 1,
+        "cancel_error": 0,
+        "terminal_wait": 0,
+        "terminal_ok": 0,
+        "terminal_error": 995,
+        "late_cancel_ok": 0,
+        "late_cancel_error": 1168
+      }
+    },
+    {
+      "id": "IO-O05",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "cancel_ok": 1,
+        "cancel_error": 0,
+        "writer_join": 0,
+        "write_ok": 1,
+        "write_bytes": 1,
+        "terminal_wait": 0,
+        "terminal_ok": 0,
+        "terminal_error": 995,
+        "bytes": 0,
+        "byte": -1
+      }
+    },
+    {
+      "id": "IO-O06",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "close_ok": 1,
+        "packet_ok": 0,
+        "packet_error": 109,
+        "packet_key": 4660,
+        "same_overlapped": 1,
+        "terminal_wait": 0
+      }
+    },
+    {
+      "id": "IO-O07",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 997,
+        "duplicate_before": 258,
+        "write_ok": 1,
+        "write_bytes": 1,
+        "duplicate_wait": 0,
+        "original_wait": 0,
+        "terminal_ok": 1,
+        "bytes": 1,
+        "byte": 69,
+        "internal": 0,
+        "internal_high": 1,
+        "reset_wait": 258,
+        "auto_first": 0,
+        "auto_second": 258
+      }
+    },
+    {
+      "id": "IO-O08",
+      "facts": {
+        "pending": {
+          "submit_ok": 0,
+          "submit_error": 997,
+          "write_ok": 1,
+          "write_bytes": 1,
+          "terminal_wait": 0,
+          "packet_ok": 1,
+          "packet_error": 0,
+          "packet_bytes": 1,
+          "packet_key": 4660,
+          "packet_null": 0,
+          "same_overlapped": 1,
+          "byte": 80,
+          "next_ok": 0,
+          "next_error": 258,
+          "next_null": 1
+        },
+        "immediate": {
+          "submit_ok": 1,
+          "submit_error": 0,
+          "write_ok": 1,
+          "write_bytes": 1,
+          "terminal_wait": 0,
+          "packet_ok": 1,
+          "packet_error": 0,
+          "packet_bytes": 1,
+          "packet_key": 4660,
+          "packet_null": 0,
+          "same_overlapped": 1,
+          "byte": 80,
+          "next_ok": 0,
+          "next_error": 258,
+          "next_null": 1
+        },
+        "skip_immediate": {
+          "submit_ok": 1,
+          "submit_error": 0,
+          "write_ok": 1,
+          "write_bytes": 1,
+          "terminal_wait": 0,
+          "packet_ok": 0,
+          "packet_error": 258,
+          "packet_bytes": 0,
+          "packet_key": 0,
+          "packet_null": 1,
+          "same_overlapped": 0,
+          "byte": 80,
+          "next_ok": 0,
+          "next_error": 258,
+          "next_null": 1
+        },
+        "skip_pending": {
+          "submit_ok": 0,
+          "submit_error": 997,
+          "write_ok": 1,
+          "write_bytes": 1,
+          "terminal_wait": 0,
+          "packet_ok": 1,
+          "packet_error": 0,
+          "packet_bytes": 1,
+          "packet_key": 4660,
+          "packet_null": 0,
+          "same_overlapped": 1,
+          "byte": 80,
+          "next_ok": 0,
+          "next_error": 258,
+          "next_null": 1
+        },
+        "low_bit_pending": {
+          "submit_ok": 0,
+          "submit_error": 997,
+          "write_ok": 1,
+          "write_bytes": 1,
+          "terminal_wait": 0,
+          "packet_ok": 0,
+          "packet_error": 258,
+          "packet_bytes": 0,
+          "packet_key": 0,
+          "packet_null": 1,
+          "same_overlapped": 0,
+          "byte": 80,
+          "next_ok": 0,
+          "next_error": 258,
+          "next_null": 1
+        }
+      }
+    },
+    {
+      "id": "IO-O09",
+      "facts": {
+        "submit_ok": 0,
+        "submit_error": 5,
+        "packet_ok": 0,
+        "packet_error": 258,
+        "packet_null": 1
+      }
+    }
+  ],
+  "host": {
+    "system": "Windows",
+    "release": "2022Server",
+    "version": "10.0.20348",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "pointer_bytes": 8,
+    "windows": {
+      "major": 10,
+      "minor": 0,
+      "build": 20348,
+      "product_type": 3,
+      "edition_registry": {
+        "ProductName": "Windows Server 2022 Datacenter",
+        "EditionID": "ServerDatacenter",
+        "InstallationType": "Server",
+        "CurrentBuildNumber": "20348",
+        "UBR": 5870
+      },
+      "runner_image": "win22",
+      "runner_image_version": "20261129.381.1"
+    },
+    "sdk": "10.0.26100.0",
+    "vc_tools": "14.44.35207"
+  },
+  "source_root": "D:\\a\\forge\\forge",
+  "output_directory": "D:\\a\\_temp\\io1b-windows",
+  "hosted": {
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_SHA": "dc751365a314d9f7581a2bac1ae65983a1e68370",
+    "GITHUB_RUN_ID": "47942912753",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "windows",
+    "RUNNER_OS": "Windows",
+    "RUNNER_ARCH": "X64",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1"
+  },
+  "source_revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+  "source_files": {
+    "docs/research/guest-io-qualification/capture.py": "b7d1023201fa155fa3eb9c38e6d628d505595f14edf4ef7d04683c3026060b6a",
+    "docs/research/guest-io-qualification/windows.c": "bd835ba8d613d18e24b1bbb70f3f447ef56bba5a23071111057967273902899f",
+    "docs/research/guest-io-qualification/windows_semantics.py": "fca535fd6a3ac20a54f547afc1f8df45a8c32d826d02f45b31ddd198ee40a0fd",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "dirty_source_files": [],
+  "committed_source": true,
+  "compiler": "cl",
+  "instrumentation": {
+    "sanitizers": [],
+    "translation_units": [
+      "docs/research/guest-io-qualification/windows.c"
+    ],
+    "scope": "only the standalone fixture and executed paths; no Forge or system-library instrumentation",
+    "environment": {},
+    "race_detector": false,
+    "leak_detection_claim": false
+  },
+  "binary": {
+    "name": "fixture.exe",
+    "bytes": 25088,
+    "sha256": "367dcaff74245402e5e1ec71949bf909ccfc34ae7f8e6219f9c9f6800f9ffc18"
+  },
+  "stdout_sha256": "0a265789ce8f8f73446257a4f31813850ca19d179d2cfdd0887f8c6e7cc500a7",
+  "finished_utc": "2026-12-07T23:17:58.733071+00:00"
+}
