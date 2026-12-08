@@ -216,7 +216,8 @@ O0 and 73 successful O2 compilations, with no sampled-memory-budget stop.
 | [Native text evidence archive](compilation-scalability/native-2eeb9eb-evidence.zip) | 770 byte-preserved records plus capture metadata: original results/receipts, profiles, scans, logs, input manifests, component source/license closure, calibration, build configuration and original captured summary. |
 | [Recomputed summary and scenarios](compilation-scalability/native-2eeb9eb-summary.json) | Current summary validation, all 84 workload/configuration groups, descriptive distributions, stage metrics and qualified resource scenarios. |
 | [Historical/source verification](compilation-scalability/native-2eeb9eb-verification.json) | Passed integrity; eight committed producer identities; measured production/build source scope unchanged at the recorded postprocessing revision. |
-| [Execution ledger](compilation-scalability/execution-ledger.json) | Exact runs/revisions and the earlier archive-path setup failure, which produced no benchmark measurements. |
+| [Execution ledger](compilation-scalability/execution-ledger.json) | Exact runs/revisions, archive-path setup failure, observer test integration and cleanup-race findings. |
+| [Repeat with failed validation](compilation-scalability/native-177c453-validation-failure.zip) | A later native repeat, retained unchanged after its independent summary gate rejected one timeout cleanup observation. Excluded from aggregate resource models. |
 
 The original hosted ZIP is 25,164,036 bytes, SHA-256
 `965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76`.
@@ -277,7 +278,8 @@ times and RSS estimates to other machines.
 
 ## Observed compilation costs
 
-Unless a row states otherwise, values below are medians of three successful
+Unless explicitly identified as the later repeat, the tables and models below
+use the canonical `2eeb9eb` capture. Unless a row states otherwise, values are medians of three successful
 processes. RSS means the descriptive maximum of parent lifetime HWM and the
 sampled process-group RSS estimate. It is not unique physical memory.
 
@@ -626,7 +628,7 @@ prevent a stronger feasibility conclusion.
 
 Native capture build and the four focused CTest groups (`fixtures`,
 `lift_command`, harness, summary) passed. Local postprocessing validation passed
-46 harness/verification tests (43 hermetic and three live observer tests) plus
+50 harness/verification tests (47 hermetic and three live observer tests) plus
 exact LLVM 23.1.5 formatting. The retained archive checks
 passed, all 158 successful recovery counts match their declared expectations,
 and the 24 calibration output hashes and Mach-O headers were independently
@@ -640,6 +642,31 @@ gained a portable test. The execution ledger records the precise native
 capture and postprocessing checks. The [PR checks](https://github.com/RecastIR/forge/pull/63/checks)
 bind integration, sanitizer and quality results to each published revision;
 an old successful test is not substituted for a later implementation check.
+
+### Repeat validation failure and timeout variability
+
+The later [native repeat at `177c453`](https://github.com/RecastIR/forge/actions/runs/47952198496)
+completed all 188 cells and both calibrations. Its producer reported 162
+successful compilations, 16 timeouts and 10 admission failures in 799.7 seconds.
+The independent summary then rejected `recursive-100000-O2-r1`: its final
+post-timeout process scan saw a group that disappeared before `killpg`, which
+reported `ESRCH`. The exception was incorrectly retained as an observation
+failure. All original records and that validation error remain in the linked
+archive; this repeat is excluded from aggregate models.
+
+The correction handles only group disappearance at the final cleanup signal.
+An observed surviving child after normal root exit, permission or I/O failures,
+and process-table observation errors still fail validation. Four hermetic
+regressions distinguish those paths and ensure cleanup does not fabricate RSS
+samples or process observations. Production compiler code is unchanged.
+
+This repeat also exposes sensitivity near the wall limit: one wide 10k O2
+trial reported successful completion in 29.756 s, and all three deep 10k O2
+trials completed in 28.083–29.532 s; the corresponding canonical trials timed
+out. These are preserved observations from a capture with failed overall
+validation, not a replacement fit or a newly qualified capacity threshold.
+The 30-second guard and instrumentation conditions must therefore remain part
+of every interpretation of the timeout tables.
 
 ### Memory and Resource Safety
 

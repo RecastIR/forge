@@ -83,6 +83,53 @@
         "original_files_omitted": 154
       },
       "interpretation": "Native hosted Darwin ARM64 baseline. Cell completion is not a claim of complete-application compatibility, physical consumer hardware qualification or million-instruction success."
+    },
+    {
+      "source_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "run_id": 47952198496,
+      "run_attempt": 1,
+      "job_id": 147092886241,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47952198496",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T00:16:17Z",
+      "completed_at": "2026-12-08T00:43:29Z",
+      "outcome": "completed-native-experiment-with-summary-validation-failure",
+      "build": "passed",
+      "live_observer_tests": "3/3 passed",
+      "focused_ctest": "4/4 passed",
+      "calibration": "24/24 native compilations passed",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 162,
+        "timeout": 16,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 162,
+      "matrix_wall_seconds": 799.652919042,
+      "summary_validation_errors": [
+        {
+          "error": "resource sampling: [Errno 3] No such process",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16121871218,
+        "name": "compilation-scalability-native-177c453b4dca0a7f27564e66b593a573ac11a276-a1",
+        "size_bytes": 25412632,
+        "api_digest": "sha256:d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+        "downloaded_sha256": "d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+        "expires_at": "2027-01-07T00:43:19Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-177c453-validation-failure.zip",
+        "size_bytes": 2260063,
+        "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "interpretation": "Original measurements and error retained. A non-atomic final cleanup scan raced with process-group disappearance after a timeout. Compilation/calibration completed, but the capture failed the independent summary gate and supplies no validated aggregate model."
     }
   ],
   "postprocessing": {
@@ -160,7 +207,7 @@
     "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers.",
     "harness_tests": {
       "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
-      "outcome": "46 passed: 43 hermetic, 3 live observer tests"
+      "outcome": "50 passed: 47 hermetic, 3 live observer tests"
     }
   },
   "integration_findings": [
@@ -178,6 +225,25 @@
         "tests/benchmarks/compilation/test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
         ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
         ".github/workflows/compilation-scalability-native.yml": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50"
+      },
+      "correction_revision": "177c453b4dca0a7f27564e66b593a573ac11a276"
+    },
+    {
+      "source_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "run_id": 47952198496,
+      "job_id": 147092886241,
+      "run_cell": "recursive-100000-O2-r1",
+      "observation": "The timed-out compiler exited -9. The final cleanup process-group scan raced with group disappearance, and killpg ESRCH became a sampling error. The independent summary correctly rejected that record.",
+      "correction": "Catch ProcessLookupError only at the final cleanup killpg call. A successful signal to an unexpected surviving child, other signaling errors and process-table observation errors remain measurement failures. The archived receipt is not rewritten.",
+      "regression_tests": [
+        "timeout scan-to-signal group-disappearance race",
+        "genuine surviving child after normal root exit",
+        "EPERM and EIO signaling errors",
+        "ESRCH from observation rather than signaling"
+      ],
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/measure.py": "3f5a229b7d0a1edc461b38a7a9bd5edf448d0ac48c7da7c3f483ef07f3851696",
+        "tests/benchmarks/compilation/test_harness.py": "36ce766250ce0be06653a67c49c76741ec1a1bd6d5cdc2e2cecb3c57cd328066"
       }
     }
   ]

@@ -147,8 +147,13 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
                 remaining = [row for row in process_rows() if row["pgid"] == process.pid
                              and not row["state"].startswith(("Z", "X"))]
                 if remaining:
-                    os.killpg(process.pid, signal.SIGKILL)
-                    errors.append("descendants survived the compiler root")
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        # The last member can exit after the non-atomic process scan.
+                        pass
+                    else:
+                        errors.append("descendants survived the compiler root")
             except (OSError, subprocess.SubprocessError, ValueError) as error:
                 errors.append(str(error))
     elapsed = completed - started
