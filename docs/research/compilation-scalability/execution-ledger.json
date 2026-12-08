@@ -583,5 +583,44 @@
       }
     },
     "interpretation": "Both CI failures remain unresolved historical observations. Diagnostic retention and attempt-specific artifact names preserve future failure evidence without changing probe conditions. Final hosted validation is recorded on the published PR head. The four compilation captures and canonical performance findings remain unchanged."
+  },
+  "build_0b_validation": {
+    "validation_revision": "28c536610b8f088116c408301da62ea89921d70e",
+    "baseline_revision": "4726d08f9c27431ac1067423f9a8346ac30bc6c6",
+    "reviewed_revision": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+    "producer_sha256": {
+      "tests/benchmarks/compilation/contracts.py": "9513971495f89429a76220d9673e1d83619db3420df095efcf1b2d3915724a4b",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/verify.py": "4dc180a092769657fe8de6a7d5d157771cb648f7a345589dd393e699f708704b",
+      "tests/benchmarks/compilation/summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+      "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+      "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "outputs": {
+      "docs/research/compilation-scalability/native-2eeb9eb-build-0b-verification.json": {
+        "sha256": "6c140ab311fae6a8ff39c085c0fa9bd1c3b1ded0e15458f9f65174e5ceecb5f1",
+        "size_bytes": 38343
+      },
+      "docs/research/compilation-scalability/native-177c453-build-0b-verification.json": {
+        "sha256": "1fff20e5e3d4e257909d8d83bcb55651df9ae32590a49342faa28ee706f53b8d",
+        "size_bytes": 38701
+      },
+      "docs/research/compilation-scalability/native-673631e-build-0b-verification.json": {
+        "sha256": "b14a3c76482789934c18751eef0a2738c9e0786a16576be3a3c4b86be5355aa5",
+        "size_bytes": 38546
+      },
+      "docs/research/compilation-scalability/native-a36f45f-build-0b-verification.json": {
+        "sha256": "04875422bdcfdd141f6d2f5755d1b5b294768b2535abbdb6ac3a99ee7b7e9631",
+        "size_bytes": 38964
+      },
+      "docs/research/compilation-scalability/build-0b-validation.json": {
+        "sha256": "a8e36880bd823f5b0bdc29ba53a293b95d63811bff52e6a4df9aaf14a1c7d321",
+        "size_bytes": 25005
+      }
+    },
+    "canonical_numeric_results": "unchanged; 84 groups, all numeric observations and resource scenarios compare equal",
+    "historical_record_policy": "All prior ledger fields and recorded attempts are unchanged. BUILD.0b adds new validation bindings and separate reports; original raw archives and BUILD.0a reports are byte-identical.",
+    "ci_dependency": "Required hosted regression gate must pass before merge. CI.4 owns independent Windows/Wine reference reliability."
   }
 }

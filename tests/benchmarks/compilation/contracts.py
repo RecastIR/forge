@@ -41,6 +41,7 @@ HISTORICAL_WORKFLOWS = {
     "a36f45fc547cafec611944129648a08d11ed9e95":
         "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50",
 }
+WORKLOAD_FAMILIES = ("independent", "wide", "deep", "dense", "large-body", "branches", "data", "recursive")
 # These producer sources determine the emitted profile, diagnostic vocabulary
 # and stage order. They are identical in all four retained BUILD.0 captures.
 SOURCE_CONTRACT = {
@@ -57,11 +58,47 @@ SOURCE_CONTRACT = {
 }
 
 
-def resolve_contract(manifest, history=None):
+def hosted_matrix_contract(workflow_hash, committed):
+    """Reviewed semantics of the two pinned workflows and their exact producers.
+
+    These are historical facts, not imports from today's producer CLI. The
+    workflow digests select its explicit arguments; PRODUCERS selects the
+    defaults and fixed native O0/O2 schedule in run.py and components.py.
+    Inventory reconstruction still derives workload/cell identities rather
+    than accepting a claimed canonical count.
+    """
+    if workflow_hash not in CALIBRATION_WORKFLOW_HASHES:
+        raise ValueError("unqualified native compilation workflow contract")
+    return {
+        "workflow": CALIBRATION_WORKFLOW,
+        "workflow_sha256": workflow_hash,
+        "committed_workflow_verified": committed,
+        "workflow_values": {
+            "sizes": "1000,3000,10000,100000,1000000", "repetitions": 3,
+            "inputs": "build/tmp/compilation-scalability-components/inputs.json",
+            "timeout": 30, "total_seconds": 1200, "memory_limit_mib": 4096,
+        },
+        "producer_defaults": {
+            "families": ",".join(WORKLOAD_FAMILIES), "repeat_max_target": 10000,
+            "mode": "native", "interval": 0.02, "functions": 0, "body": 0,
+            "fanout": 0, "data_bytes": 0,
+        },
+        "producer_sha256": {name: PRODUCERS[name] for name in ("run.py", "workloads.py", "components.py")},
+        "optimization_configurations": ["O0", "O2"],
+        "optimization_order": "O0,O2 on odd repetitions; O2,O0 on even repetitions",
+        "external_source_revision": "0784374d561435f7c787a555aeab8ede699ed298",
+        "external_workloads": ["musl-strcmp-source-O0", "musl-strcmp-source-O2"],
+    }
+
+
+def resolve_contract(manifest, history=None, *, hosted_workflow=None):
     """Select known semantics; optionally bind every source to recorded Git.
 
 New producer behavior needs an explicitly reviewed contract. Merely declaring
 the old schema or omitting cleanup fields cannot downgrade a new capture.
+The historical verifier explicitly supplies the hosted workflow after binding
+the run identity. A local experiment at the same revision may select another
+matrix; producer/source identity alone does not select hosted configuration.
 """
     from validate_observations import parse_diagnostic_contract
 
@@ -96,10 +133,18 @@ the old schema or omitting cleanup fields cannot downgrade a new capture.
     if hashlib.sha256(diagnostic_source).hexdigest() != SOURCE_CONTRACT["compiler/src/diagnostics.def"]:
         raise ValueError("pinned diagnostic vocabulary unavailable; supply historical source verification")
     workflow_hash = HISTORICAL_WORKFLOWS.get(revision)
+    if hosted_workflow is not None and hosted_workflow != CALIBRATION_WORKFLOW:
+        raise ValueError("unqualified native compilation workflow contract: " + str(hosted_workflow))
     if history is not None:
-        workflow_hash = hashlib.sha256(history.read(revision, CALIBRATION_WORKFLOW)).hexdigest()
+        committed_hash = hashlib.sha256(history.read(revision, CALIBRATION_WORKFLOW)).hexdigest()
+        if workflow_hash is not None and committed_hash != workflow_hash:
+            raise ValueError("historical workflow differs from its exact recorded contract")
+        workflow_hash = committed_hash
         if workflow_hash not in CALIBRATION_WORKFLOW_HASHES:
             raise ValueError("unqualified native calibration workflow contract")
+    hosted_matrix = None
+    if hosted_workflow is not None:
+        hosted_matrix = hosted_matrix_contract(workflow_hash, history is not None)
     calibration = None
     if workflow_hash is not None:
         # Both reviewed workflows explicitly request three repetitions at these
@@ -110,10 +155,11 @@ the old schema or omitting cleanup fields cannot downgrade a new capture.
     return {
         "contract_id": "forge.compilation-observer.legacy" if legacy else "forge.compilation-observer.drain-v1",
         "inventory_contract": "forge.compilation-inventory.v1",
+        "hosted_matrix": hosted_matrix,
         "calibration": calibration,
         "cleanup_required": not legacy,
         "provenance_required": not legacy,
-        "workload_families": ["independent", "wide", "deep", "dense", "large-body", "branches", "data", "recursive"],
+        "workload_families": list(WORKLOAD_FAMILIES),
         "external_inputs_record": "components/inputs.json",
         "external_inputs_configuration_suffix": "build/tmp/compilation-scalability-components/inputs.json",
         "diagnostics": parse_diagnostic_contract(diagnostic_source.decode()),
