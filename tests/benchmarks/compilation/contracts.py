@@ -10,6 +10,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[3]
+# A watchdog for local source-object operations, not a compilation performance
+# requirement. Each BUILD validation invocation owns a fresh History reader.
+GIT_TIMEOUT_SECONDS = 5
 PRODUCER_DIRECTORY = "tests/benchmarks/compilation"
 PRODUCERS = {
     "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
@@ -106,6 +109,19 @@ matrix; producer/source identity alone does not select hosted configuration.
     producers = manifest.get("producer_sha256", {})
     if not isinstance(producers, dict):
         raise ValueError("producer_sha256 must be an identity mapping")
+    sources = None
+    if history is not None:
+        for name in producers:
+            if not isinstance(name, str) or Path(name).name != name or not name.endswith(".py"):
+                raise ValueError("producer differs from its committed capture source: " + str(name))
+        # One read-only snapshot, owned by this call, binds all declared
+        # producers and reviewed compiler/workflow sources to the same commit.
+        # No bytes or successful validation are retained for the next capture.
+        sources = history.read_many(revision, [*(f"{PRODUCER_DIRECTORY}/{name}" for name in producers),
+                                               *SOURCE_CONTRACT, CALIBRATION_WORKFLOW])
+        for name, expected in producers.items():
+            if hashlib.sha256(sources[f"{PRODUCER_DIRECTORY}/{name}"]).hexdigest() != expected:
+                raise ValueError("producer differs from its committed capture source: " + str(name))
     for name, expected in PRODUCERS.items():
         if producers.get(name) != expected:
             raise ValueError("unqualified compilation producer contract: " + name)
@@ -122,21 +138,17 @@ matrix; producer/source identity alone does not select hosted configuration.
                            "bind declarations to their committed measurement revision.")
         diagnostic_source = (ROOT / "compiler/src/diagnostics.def").read_bytes()
     else:
-        for name, expected in producers.items():
-            if (not isinstance(name, str) or Path(name).name != name or not name.endswith(".py")
-                    or hashlib.sha256(history.read(revision, f"{PRODUCER_DIRECTORY}/{name}")).hexdigest() != expected):
-                raise ValueError("producer differs from its committed capture source: " + str(name))
         for name, expected in SOURCE_CONTRACT.items():
-            if hashlib.sha256(history.read(revision, name)).hexdigest() != expected:
+            if hashlib.sha256(sources[name]).hexdigest() != expected:
                 raise ValueError("unqualified compiler observation contract: " + name)
-        diagnostic_source = history.read(revision, "compiler/src/diagnostics.def")
+        diagnostic_source = sources["compiler/src/diagnostics.def"]
     if hashlib.sha256(diagnostic_source).hexdigest() != SOURCE_CONTRACT["compiler/src/diagnostics.def"]:
         raise ValueError("pinned diagnostic vocabulary unavailable; supply historical source verification")
     workflow_hash = HISTORICAL_WORKFLOWS.get(revision)
     if hosted_workflow is not None and hosted_workflow != CALIBRATION_WORKFLOW:
         raise ValueError("unqualified native compilation workflow contract: " + str(hosted_workflow))
     if history is not None:
-        committed_hash = hashlib.sha256(history.read(revision, CALIBRATION_WORKFLOW)).hexdigest()
+        committed_hash = hashlib.sha256(sources[CALIBRATION_WORKFLOW]).hexdigest()
         if workflow_hash is not None and committed_hash != workflow_hash:
             raise ValueError("historical workflow differs from its exact recorded contract")
         workflow_hash = committed_hash

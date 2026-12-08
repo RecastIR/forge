@@ -502,7 +502,8 @@ def summarize(root, *, contract=None, **scenario_options):
             # New captures need their workflow configuration bound to committed
             # sources. This also supports the existing live research workflow,
             # which summarizes its clean checkout before archival metadata exists.
-            contract = contracts.resolve_contract(manifest, History(contracts.ROOT))
+            contract = contracts.resolve_contract(
+                manifest, History(contracts.ROOT, timeout=contracts.GIT_TIMEOUT_SECONDS))
     except (ValueError, KeyError, TypeError, AttributeError, OSError, MissingEvidence) as error:
         errors.append({"run": None, "error": "producer applicability: " + str(error)})
         contract = None

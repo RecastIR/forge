@@ -1,0 +1,74 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+    "--worker-script",
+    "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+    "--output",
+    "/workspace/scratch/e2c35d460145/build-0c-measurements/corrected-alias-full/attempt-2/metrics.json"
+  ],
+  "inputs_after_sha256": "2097302c87d13fda5a253b654f5b3285e0dabe12c88215e27185ef5e02c6ec10",
+  "inputs_before_sha256": "2097302c87d13fda5a253b654f5b3285e0dabe12c88215e27185ef5e02c6ec10",
+  "logs_sha256": {
+    "stderr.txt": "504c3faf3d59bbd2c6c4d9934e193d30cf41749b7ca2ea2561193fefb7631c5f",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "measurement": {
+    "children_resources": {
+      "peak_rss_bytes": 106225664,
+      "system_seconds": 0.750257,
+      "user_seconds": 1.3212899999999999
+    },
+    "cprofile": false,
+    "exit_code": 0,
+    "instrumentation_setup_seconds": 0.026843830999496276,
+    "operations": {
+      "contracts.resolve_contract": 101,
+      "inventory.inspect_inventory": 108,
+      "summarize.digest": 4229,
+      "summarize.summarize": 27,
+      "summarize.validate_row": 815,
+      "validate_calibration.validate_calibrations": 53,
+      "validate_observations.validate_run": 838,
+      "verify.historical": 25,
+      "verify.reconcile_ledger": 49,
+      "verify.verify_capture": 26
+    },
+    "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+    "schema": "forge.validation-attempt.v1",
+    "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+    "self_resources": {
+      "peak_rss_bytes": 106225664,
+      "system_seconds": 0.610298,
+      "user_seconds": 3.9666129999999997
+    },
+    "status": "passed",
+    "subprocesses": {
+      "git.add": 53,
+      "git.cat-file": 28,
+      "git.commit": 53,
+      "git.diff": 2,
+      "git.init": 29,
+      "git.merge-base": 24,
+      "git.rev-parse": 501,
+      "git_launch_attempts": 690,
+      "subprocess_launch_attempts": 697
+    },
+    "suite_wall_seconds": 7.25338951699996,
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "loaded": 185,
+      "run": 185,
+      "skipped": 0,
+      "unexpected_successes": 0
+    }
+  },
+  "measurement_status": "passed",
+  "process_wall_seconds": 7.404002106999542,
+  "returncode": 0,
+  "started_unix_ns": 1796755735918348462,
+  "status": "passed",
+  "watchdog_seconds": 30.0
+}

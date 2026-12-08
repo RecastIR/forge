@@ -1,0 +1,206 @@
+{
+  "classification": "A passed diagnostic requires the registered test, captured retirement/cleanup facts and unchanged clean source endpoints. The retained outer attempt remains a timeout; this is not a successful profiling measurement or a full-suite/native qualification.",
+  "comparison": "Old and corrected fixture adapters differ; both inspect active nested-worker survival after an outer execution timeout. Old evidence remains unchanged.",
+  "driver_errors": [],
+  "driver_sha256": "7229c742bd478e72700bed30bf41b1bbb07052ca1f8e419fc87a6653adb1a23b",
+  "events": [
+    {
+      "event": "nested_ready",
+      "record": {
+        "group": 10,
+        "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+        "pid": 11
+      }
+    },
+    {
+      "event": "outer_attempt_returned",
+      "status": "timeout"
+    },
+    {
+      "event": "retirement_eof",
+      "phase": "test_body",
+      "record": {
+        "group": 10,
+        "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+        "pid": 11
+      },
+      "success": true
+    },
+    {
+      "event": "original_doCleanups",
+      "reported_success": true,
+      "returned": true
+    },
+    {
+      "event": "retirement_eof",
+      "phase": "fixture_cleanup",
+      "record": {
+        "group": 10,
+        "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+        "pid": 11
+      },
+      "success": true
+    },
+    {
+      "descriptors_closed": true,
+      "event": "fixture_closed",
+      "success": true
+    }
+  ],
+  "facts": {
+    "active_nested_worker": {
+      "group": 10,
+      "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+      "pid": 11
+    },
+    "direct_reaped": true,
+    "fixture_cleanup_confirmed": true,
+    "nested_group_matches_owner": true,
+    "nested_owner_matches_outer": true,
+    "outer_cleanup_status": "confirmed",
+    "outer_group_empty": true,
+    "retired_eof_in_fixture_cleanup": true,
+    "retired_eof_in_test_body": true,
+    "timeout_retained": true
+  },
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "identity_limit": "Equal endpoint identities do not rule out intermediate edits that were later reverted.",
+  "outer_attempts": [
+    {
+      "cleanup": {
+        "delegated": false,
+        "direct_reaped": true,
+        "errors": [],
+        "group": 10,
+        "group_empty": true,
+        "operations": [
+          {
+            "error": null,
+            "operation": "SIGTERM direct worker"
+          },
+          {
+            "error": null,
+            "operation": "SIGKILL process group"
+          },
+          {
+            "error": null,
+            "operation": "SIGKILL direct worker"
+          }
+        ],
+        "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+        "scope": "process-group",
+        "seconds": 0.03284693300156505,
+        "status": "confirmed",
+        "worker_pid": 10
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+        "--worker-script",
+        "/tmp/tmpfeda179m/suite.py",
+        "--output",
+        "/tmp/tmpfeda179m/attempt/metrics.json"
+      ],
+      "execution": {
+        "returncode": 1,
+        "status": "timeout"
+      },
+      "logs_sha256": {
+        "stderr.txt": "22519532a26ba5ff0b53d68f3358a6ff9d264b8b1aec7ab9d2f59497bedcdd77",
+        "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "measurement": {
+        "children_resources": {
+          "peak_rss_bytes": 18219008,
+          "system_seconds": 0.057914999999999994,
+          "user_seconds": 0.077427
+        },
+        "cleanup": {
+          "errors": [],
+          "group": 10,
+          "owner_id": "0eeafe5267f84e9cb59ef247eb55f08c",
+          "reaped": 1,
+          "scope": "direct_children",
+          "seconds": 2.3964999854797497e-05,
+          "status": "confirmed",
+          "tracked": 1
+        },
+        "cprofile": false,
+        "error": "WorkerStopped: owning attempt requested worker termination",
+        "exit_code": 1,
+        "instrumentation_setup_seconds": 0.0002518229994166177,
+        "operations": {},
+        "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+        "schema": "forge.validation-attempt.v2",
+        "script": "/tmp/tmpfeda179m/suite.py",
+        "self_resources": {
+          "peak_rss_bytes": 21630976,
+          "system_seconds": 0.010169999999999998,
+          "user_seconds": 0.005572999999999995
+        },
+        "status": "incomplete",
+        "subprocesses": {
+          "subprocess_launch_attempts": 1
+        },
+        "suite_wall_seconds": 0.18477511500168475,
+        "tests": {}
+      },
+      "measurement_status": "incomplete",
+      "process_wall_seconds": 0.30079586599822505,
+      "returncode": 1,
+      "started_unix_ns": 1796763650353006951,
+      "status": "timeout",
+      "watchdog_seconds": 0.02
+    }
+  ],
+  "registered_test_passed": true,
+  "repository": "/workspace/scratch/e2c35d460145/forge",
+  "root_outside_profiling_environment": true,
+  "schema": "forge.build0c1.corrected-control.v1",
+  "scope": "Diagnostic execution of one registered correctness control; not a performance comparison.",
+  "source_after": {
+    "head": "501d5a2c2afadaebdf7d07462b89d8aa1bf36b30",
+    "source_worktree_status": "",
+    "sources_sha256": {
+      "tests/benchmarks/compilation/profile_ownership.py": "03b44f4b22a74a0dcbec3a338652b2ecf2f9f749465157ea758af3a4499cbdbd",
+      "tests/benchmarks/compilation/profile_validation.py": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "tests/benchmarks/compilation/test_profile_validation.py": "895c9b39b1c033e7bc95082a7cabbea3cb6876cd8015ce204fe4e3e56fc5a337"
+    }
+  },
+  "source_before": {
+    "head": "501d5a2c2afadaebdf7d07462b89d8aa1bf36b30",
+    "source_worktree_status": "",
+    "sources_sha256": {
+      "tests/benchmarks/compilation/profile_ownership.py": "03b44f4b22a74a0dcbec3a338652b2ecf2f9f749465157ea758af3a4499cbdbd",
+      "tests/benchmarks/compilation/profile_validation.py": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "tests/benchmarks/compilation/test_profile_validation.py": "895c9b39b1c033e7bc95082a7cabbea3cb6876cd8015ce204fe4e3e56fc5a337"
+    }
+  },
+  "source_endpoints_equal": true,
+  "source_files_clean": true,
+  "status": "passed",
+  "test": "test_profile_validation.ProfileValidationTests.test_outer_timeout_retires_an_active_nested_worker",
+  "test_result": {
+    "counts": {
+      "errors": 0,
+      "expected_failures": 0,
+      "failures": 0,
+      "run": 1,
+      "skipped": 0,
+      "unexpected_successes": 0
+    },
+    "errors": [],
+    "expected_failures": [],
+    "failures": [],
+    "run": 1,
+    "skipped": [],
+    "unexpected_successes": [],
+    "was_successful": true
+  },
+  "tests_loaded": 1
+}

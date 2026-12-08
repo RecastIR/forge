@@ -1,0 +1,641 @@
+{
+  "artifact_inventory": {
+    "native_artifact_count": 0,
+    "new_ids": [
+      16213401236
+    ],
+    "previously_retained_metadata": "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json",
+    "total_count": 9
+  },
+  "historical_outcomes": "The earlier allocation snapshots and failed first run remain unchanged. This later record settles the old run; it does not relabel prior observations as BUILD.0c.1 cleanup-qualified.",
+  "jobs": [
+    {
+      "completed_at": "2026-12-08T18:49:00Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719827724",
+      "id": 147719827724,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "runners",
+      "run_attempt": 1,
+      "runner_id": 1000005203,
+      "runner_name": "GitHub Actions 1000005203",
+      "started_at": "2026-12-08T18:48:55Z",
+      "status": "completed",
+      "step_count": 5
+    },
+    {
+      "completed_at": "2026-12-08T18:49:59Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828357",
+      "id": 147719828357,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "quality-linux",
+      "run_attempt": 1,
+      "runner_id": 1000005204,
+      "runner_name": "GitHub Actions 1000005204",
+      "started_at": "2026-12-08T18:48:55Z",
+      "status": "completed",
+      "step_count": 15
+    },
+    {
+      "completed_at": "2026-12-08T18:53:00Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828385",
+      "id": 147719828385,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "windows-fixtures",
+      "run_attempt": 1,
+      "runner_id": 1000005208,
+      "runner_name": "GitHub Actions 1000005208",
+      "started_at": "2026-12-08T18:48:53Z",
+      "status": "completed",
+      "step_count": 11
+    },
+    {
+      "completed_at": "2026-12-08T18:49:15Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828414",
+      "id": 147719828414,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "dynamic-tls-windows",
+      "run_attempt": 1,
+      "runner_id": 1000005205,
+      "runner_name": "GitHub Actions 1000005205",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:49:18Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828436",
+      "id": 147719828436,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "matherr-windows",
+      "run_attempt": 1,
+      "runner_id": 1000005207,
+      "runner_name": "GitHub Actions 1000005207",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:49:13Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828520",
+      "id": 147719828520,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "critical-section-windows",
+      "run_attempt": 1,
+      "runner_id": 1000005206,
+      "runner_name": "GitHub Actions 1000005206",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:50:19Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:49:14Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720095867",
+      "id": 147720095867,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "critical-section-wine",
+      "run_attempt": 1,
+      "runner_id": 1000005209,
+      "runner_name": "GitHub Actions 1000005209",
+      "started_at": "2026-12-08T18:49:15Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:50:18Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:49:16Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720118233",
+      "id": 147720118233,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "dynamic-tls-wine",
+      "run_attempt": 1,
+      "runner_id": 1000005210,
+      "runner_name": "GitHub Actions 1000005210",
+      "started_at": "2026-12-08T18:49:18Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T20:23:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:49:59Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720622644",
+      "id": 147720622644,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-presets",
+      "run_attempt": 1,
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:49:59Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:44:01Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:53:00Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698920",
+      "id": 147722698920,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-sanitize",
+      "run_attempt": 1,
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:53:00Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698944",
+      "id": 147722698944,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-dev",
+      "run_attempt": 1,
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336315",
+      "id": 147787336315,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-integer-reference",
+      "run_attempt": 1,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336361",
+      "id": 147787336361,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "legacy-windows-capture",
+      "run_attempt": 1,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336660",
+      "id": 147787336660,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "windows-executable-reference",
+      "run_attempt": 1,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336772",
+      "id": 147787336772,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "wine-query-capture",
+      "run_attempt": 1,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:44:16Z",
+      "conclusion": "failure",
+      "created_at": "2026-12-08T20:44:01Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147799399343",
+      "id": 147799399343,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "regression-gate",
+      "run_attempt": 1,
+      "runner_id": 1000005383,
+      "runner_name": "GitHub Actions 1000005383",
+      "started_at": "2026-12-08T20:44:03Z",
+      "status": "completed",
+      "step_count": 15
+    }
+  ],
+  "linux_quality": {
+    "conclusion": "success",
+    "format_check": {
+      "result": "success",
+      "wall_seconds": 3.07
+    },
+    "historical_build_replay": {
+      "result": "OK",
+      "tests": 2,
+      "wall_seconds": 4.821
+    },
+    "job_id": 147719828357,
+    "prior_record": "docs/research/compilation-validation/hosted-build-0c1-pre-mutation.json",
+    "prior_record_sha256": "ecd306282ebb7e1fad967758e1fda64b2e3dce4cc727c786bd3c92117b6e432e",
+    "static_analysis": "skipped by existing ownership selection; not macOS analysis qualification"
+  },
+  "native_observations": {
+    "cancellation_cause": "Not established by the returned metadata; no cancellation actor or cause is inferred.",
+    "note": "No failed native execution is inferred from an unallocated cancelled job. The workflow and gate nevertheless have actual failed conclusions.",
+    "producer_or_inventory_artifacts": [],
+    "status": "unexecuted; qualification incomplete",
+    "summary_test_count": null,
+    "summary_wall_seconds": null,
+    "timing_artifacts": [],
+    "watchdog_margin_seconds": null
+  },
+  "new_retained_artifact": {
+    "bytes": 61748,
+    "download_provenance": {
+      "artifact_id": 16213401236,
+      "client": "GitHub app download_workflow_artifact",
+      "downloaded_archive": "Original returned ZIP bytes; verified against the GitHub artifact digest before retention. The temporary transfer URL is intentionally not required for reproduction.",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "repository": "RecastIR/forge",
+      "run_attempt": 1,
+      "run_id": 48134620428
+    },
+    "github_digest_matches_download": true,
+    "members": [
+      {
+        "bytes": 407044,
+        "name": "qualification.json",
+        "sha256": "3b080f31eb725eb95a95f0ab9b926243f6b09e065aa70fd2bd87365f68e7c9ff"
+      },
+      {
+        "bytes": 350705,
+        "name": "coverage.json",
+        "sha256": "1a6f79b7428fe9fab9d9d78e5cf7ad53eb913a386303e41ed559456aaf7ffd87"
+      }
+    ],
+    "metadata": {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16213401236/zip",
+      "created_at": "2026-12-08T20:44:13Z",
+      "digest": "sha256:0b05faf783e52a9f858170fa3d29904ba34a5f4aaf4ba5fd4df00d4e2c68f5b6",
+      "expired": false,
+      "expires_at": "2026-12-15T20:44:12Z",
+      "id": 16213401236,
+      "name": "regression-coverage",
+      "node_id": "MDg6QXJ0aWZhY3QxNjIxMzQwMTIzNg==",
+      "size_in_bytes": 61748,
+      "updated_at": "2026-12-08T20:44:13Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16213401236",
+      "workflow_run": {
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_repository_id": 1454654117,
+        "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+        "id": 48134620428,
+        "repository_id": 1454654117
+      }
+    },
+    "path": "docs/research/compilation-validation/hosted-build-0c1-prior-gate-a1.zip",
+    "sha256": "0b05faf783e52a9f858170fa3d29904ba34a5f4aaf4ba5fd4df00d4e2c68f5b6"
+  },
+  "observed_at": "2026-12-08 21:02:06 UTC",
+  "provenance": {
+    "acquisition_client": "Read-only GitHub app GET endpoints and decoded gate job log",
+    "artifacts_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428/artifacts?per_page=100",
+    "gate_log_url": "https://api.github.com/repos/RecastIR/forge/actions/jobs/147799399343/logs",
+    "jobs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428/jobs?per_page=100",
+    "previous_evidence_modified": false,
+    "raw_acquisition_bytes": 74797,
+    "raw_acquisition_sha256": "717db4473142b585550b5d5019b7eabaf7afde6d63153b4b3f4d999984a8f5b2",
+    "run_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428",
+    "workflow_mutations_performed": false
+  },
+  "publication_blocking_execution": {
+    "basis": "All three macOS jobs are completed/cancelled, with runner ID 0, no runner name and no executed steps. The entire run is completed/failure.",
+    "executing_native_jobs": [],
+    "must_wait_for_existing_native_execution": false,
+    "queued_native_jobs": []
+  },
+  "pull_request": {
+    "base_sha": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "head": "fix/build-0c-validation-budgets",
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "merged": false,
+    "number": 78,
+    "state": "open",
+    "url": "https://github.com/RecastIR/forge/pull/78"
+  },
+  "regression_gate": {
+    "completed_at": "2026-12-08T20:44:16Z",
+    "conclusion": "failure",
+    "coverage": {
+      "configurations": {
+        "debug": {
+          "counts": {
+            "blocked": 0,
+            "error": 82,
+            "failed": 0,
+            "passed": 0,
+            "reference_only": 0
+          },
+          "executed": 0
+        },
+        "release": {
+          "counts": {
+            "blocked": 0,
+            "error": 82,
+            "failed": 0,
+            "passed": 0,
+            "reference_only": 0
+          },
+          "executed": 0
+        }
+      },
+      "errors_count": 66,
+      "gate": "failed",
+      "ordinary_gate": "failed",
+      "representative_errors": [
+        "macOS must retain mandatory analysis coverage",
+        "macos-dev: abandoned",
+        "macos-sanitize: abandoned",
+        "macos-presets: abandoned",
+        "debug suite: required evidence producer identity is unavailable",
+        "debug: zero successful differential executions",
+        "release suite: required evidence producer identity is unavailable",
+        "release: zero successful differential executions"
+      ],
+      "revision": "6de38146213b2d91a89236c2bf488d6367707ef6",
+      "run_id": "48134620428-1-6de38146213b2d91a89236c2bf488d6367707ef6"
+    },
+    "image": "ubuntu-24.04",
+    "image_version": "20261129.29.1",
+    "interpretation": "The gate failed closed on missing native, analysis and full-suite evidence. Its reports retain error/unavailable outcomes; they are not positive native execution evidence.",
+    "job_id": 147799399343,
+    "log_decoded_utf8_bytes": 59870,
+    "log_decoded_utf8_sha256": "a43909423e332e52f7bdd45ee80786fcb4eb0d172e67e94eeb22f51d3bc3117f",
+    "log_excerpts": [
+      "2026-12-08T20:44:03.8359237Z Image: ubuntu-24.04",
+      "2026-12-08T20:44:03.8359635Z Version: 20261129.29.1",
+      "2026-12-08T20:44:09.6579210Z HEAD is now at 6de3814 Merge 98458fa2c43e904f24eff8f9e3b9e553714c6fe0 into f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "2026-12-08T20:44:11.9769209Z ## Forge differential coverage \u2014 FAILED",
+      "2026-12-08T20:44:11.9776490Z - macos-dev: abandoned (debug=not_run, dev_oracles=not_run, differential_release=not_run, negative_tests=not_run)",
+      "2026-12-08T20:44:11.9777275Z - macos-sanitize: abandoned (sanitize=not_run, sanitize_oracles=not_run, differential_debug=not_run)",
+      "2026-12-08T20:44:11.9778471Z - macos-presets: abandoned (release=not_run, xcode_debug=not_run, xcode_release_build=not_run, xcode_release_ctest=not_run, layout=not_run)",
+      "2026-12-08T20:44:11.9809967Z - macOS must retain mandatory analysis coverage",
+      "2026-12-08T20:44:11.9813642Z - macos-dev: abandoned",
+      "2026-12-08T20:44:11.9813910Z - macos-sanitize: abandoned",
+      "2026-12-08T20:44:11.9814202Z - macos-presets: abandoned",
+      "2026-12-08T20:44:11.9816170Z - debug: zero successful differential executions",
+      "2026-12-08T20:44:11.9816939Z - release: zero successful differential executions",
+      "2026-12-08T20:44:11.9991801Z ##[error]Process completed with exit code 1."
+    ],
+    "qualification_acceptance": {
+      "claim_statuses": [
+        {
+          "id": "x86-64.observation.differential-flag-add",
+          "status": "unavailable"
+        },
+        {
+          "id": "x86-64.observation.differential-shift-dword",
+          "status": "unavailable"
+        }
+      ],
+      "failures": [
+        "x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived unavailable",
+        "x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived unavailable"
+      ],
+      "status": "failed"
+    },
+    "runner_name": "GitHub Actions 1000005383",
+    "steps": [
+      {
+        "completed_at": "2026-12-08T20:44:05Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-08T20:44:03Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:09Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@v6",
+        "number": 2,
+        "started_at": "2026-12-08T20:44:05Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:09Z",
+        "conclusion": "skipped",
+        "name": "Download dev native evidence",
+        "number": 3,
+        "started_at": "2026-12-08T20:44:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:09Z",
+        "conclusion": "skipped",
+        "name": "Download sanitize native evidence",
+        "number": 4,
+        "started_at": "2026-12-08T20:44:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:09Z",
+        "conclusion": "skipped",
+        "name": "Download macOS analysis inventory",
+        "number": 5,
+        "started_at": "2026-12-08T20:44:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:09Z",
+        "conclusion": "skipped",
+        "name": "Download Linux analysis inventory",
+        "number": 6,
+        "started_at": "2026-12-08T20:44:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:11Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@v4",
+        "number": 7,
+        "started_at": "2026-12-08T20:44:09Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:11Z",
+        "conclusion": "skipped",
+        "name": "Download Debug evidence",
+        "number": 8,
+        "started_at": "2026-12-08T20:44:11Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:11Z",
+        "conclusion": "skipped",
+        "name": "Download Release evidence",
+        "number": 9,
+        "started_at": "2026-12-08T20:44:11Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:11Z",
+        "conclusion": "skipped",
+        "name": "Download negative evidence",
+        "number": 10,
+        "started_at": "2026-12-08T20:44:11Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:12Z",
+        "conclusion": "failure",
+        "name": "Reconcile required executions with observed behavior",
+        "number": 11,
+        "started_at": "2026-12-08T20:44:11Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:13Z",
+        "conclusion": "success",
+        "name": "Run actions/upload-artifact@v4",
+        "number": 12,
+        "started_at": "2026-12-08T20:44:12Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:13Z",
+        "conclusion": "success",
+        "name": "Link diagnostic artifacts",
+        "number": 13,
+        "started_at": "2026-12-08T20:44:13Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:13Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@v6",
+        "number": 26,
+        "started_at": "2026-12-08T20:44:13Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-08T20:44:13Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 27,
+        "started_at": "2026-12-08T20:44:13Z",
+        "status": "completed"
+      }
+    ]
+  },
+  "remaining_qualification": [
+    "New-source native Debug and sanitizer execution, summary timings and margins below the unchanged 30-second watchdog.",
+    "New-source applicable macOS presets/quality and successful regression-gate reconciliation."
+  ],
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-08T18:48:34Z",
+    "event": "pull_request",
+    "head_branch": "fix/build-0c-validation-budgets",
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428",
+    "id": 48134620428,
+    "name": "Forge CI",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-08T20:44:16Z"
+  },
+  "schema": "forge.build0c1.hosted-pre-publication.v1",
+  "scope": "Final state of the previous BUILD.0c ordinary PR run, read once before publication of the BUILD.0c.1 source correction. These observations do not test or qualify the new source.",
+  "source": {
+    "actual_checkout": {
+      "basis": "Linux checkout identity was retained in the earlier record. The gate checkout log and coverage artifact both identify the same PR merge commit. Native jobs executed no checkout.",
+      "linux_quality": "6de38146213b2d91a89236c2bf488d6367707ef6",
+      "merge_parents": [
+        "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+        "98458fa2c43e904f24eff8f9e3b9e553714c6fe0"
+      ],
+      "merge_tree": "404111dbebf71ecc9f5b84df795b304506fb7072",
+      "native": null,
+      "regression_gate": "6de38146213b2d91a89236c2bf488d6367707ef6"
+    },
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "head_tree": "25bcd06303908e06b23590d8721b1736d5401636",
+    "old_profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90"
+  }
+}
