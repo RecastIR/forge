@@ -16,6 +16,7 @@ for Apple Silicon.
 ## Develop or embed Forge
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
+- [Binary transformation contracts](binary-transformation.md) defines PATCH.1's exact input/plan/stage identities, finite precompilation edit profile, provenance, rollback and qualification requirements. Its bounded model is research only; production integration and executable-content enforcement remain PATCH.2 owner gates.
 - [Guest machine, platform and ABI composition](guest-architecture.md) records the accepted ARCH.1/ARCH.2 boundaries and proposed ARCH.3 reconciliation, configuration freeze model and ARCH.4 implementation specification. Its [current inventory](research/guest-composition-inventory.md), [integration handoffs](research/guest-composition-integration.md), [walkthroughs and rejection matrix](research/guest-composition-current-walkthroughs.md) and [decision ledger](research/guest-composition-decisions.md) distinguish maintainer acceptance, pending work and implemented behavior.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.

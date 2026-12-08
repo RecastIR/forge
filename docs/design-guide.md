@@ -37,6 +37,14 @@ The compiler owns PE input and metadata, function and program recovery, and anal
 
 The differential harness runs LLVM’s `opt` on the generated module to test the O2 variant. Future production transformations belong in the compiler. [Differential build rules](../tests/CMakeLists.txt)
 
+For compilation-time guest byte edits, follow the
+[binary transformation contract](binary-transformation.md). PATCH owns exact
+applicability, immutable plans and provenance. PE input owns a separately owned
+derived snapshot and retains original publication protection; analysis, recovery,
+CPU admission, MEM sealing and native publication keep their current authority.
+PATCH.1 supplies research specifications only. Its input-buffer handoff and
+qualified executable-content enforcement are explicit PATCH.2 prerequisites.
+
 For a runtime change, start with the resource owner, its borrowers and the guest-visible result. Compiler proofs and guest call lowering belong in the compiler. Runtime state and service behavior belong behind the versioned C ABI. The runtime architecture defines these contracts for both function entries and managed process artifacts. [Component boundaries](runtime-architecture.md#runtime-component-boundaries) · [Resource ownership](runtime-architecture.md#resource-ownership-and-borrowing)
 
 ### Adding a runtime service

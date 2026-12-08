@@ -1,0 +1,34 @@
+test_capture_bytes_cannot_be_rehashed_locally (__main__.HistoricalCaptureTests.test_capture_bytes_cannot_be_rehashed_locally) ... ok
+test_cli_exit_classifications (__main__.HistoricalCaptureTests.test_cli_exit_classifications) ... ok
+test_command_failure_and_selected_subset_are_rejected (__main__.HistoricalCaptureTests.test_command_failure_and_selected_subset_are_rejected) ... ok
+test_coordinated_case_and_transcript_deletion_rejects (__main__.HistoricalCaptureTests.test_coordinated_case_and_transcript_deletion_rejects) ... ok
+test_corrected_capture_validates_proof_state_work_and_reproductions (__main__.HistoricalCaptureTests.test_corrected_capture_validates_proof_state_work_and_reproductions) ... ok
+test_current_catalog_is_not_historical_authority (__main__.HistoricalCaptureTests.test_current_catalog_is_not_historical_authority) ... ok
+test_current_v2_inventory_does_not_reinterpret_historical_v1 (__main__.HistoricalCaptureTests.test_current_v2_inventory_does_not_reinterpret_historical_v1) ... ok
+test_duplicate_json_members_reject (__main__.HistoricalCaptureTests.test_duplicate_json_members_reject) ... ok
+test_e6_rehashed_capture_must_substantiate_preservation_and_result (__main__.HistoricalCaptureTests.test_e6_rehashed_capture_must_substantiate_preservation_and_result) ... ok
+test_f1_rehashed_capture_cannot_replace_provenance_or_assessment (__main__.HistoricalCaptureTests.test_f1_rehashed_capture_cannot_replace_provenance_or_assessment) ... ok
+test_f2_rehashed_capture_must_substantiate_bounds_and_no_publication (__main__.HistoricalCaptureTests.test_f2_rehashed_capture_must_substantiate_bounds_and_no_publication) ... ok
+test_history_and_format_command_labels_are_not_success_evidence (__main__.HistoricalCaptureTests.test_history_and_format_command_labels_are_not_success_evidence) ... ok
+test_inventory_derives_additional_producer_python_source (__main__.HistoricalCaptureTests.test_inventory_derives_additional_producer_python_source) ... ok
+test_missing_disk_record_is_incomplete (__main__.HistoricalCaptureTests.test_missing_disk_record_is_incomplete) ... ok
+test_missing_entire_focused_test_rejects (__main__.HistoricalCaptureTests.test_missing_entire_focused_test_rejects) ... ok
+test_missing_optional_current_blob_stays_unknown (__main__.HistoricalCaptureTests.test_missing_optional_current_blob_stays_unknown) ... ok
+test_missing_required_reproduction_is_incomplete (__main__.HistoricalCaptureTests.test_missing_required_reproduction_is_incomplete) ... ok
+test_native_lane_cannot_be_promoted (__main__.HistoricalCaptureTests.test_native_lane_cannot_be_promoted) ... ok
+test_paths_symlinks_and_extra_files_reject (__main__.HistoricalCaptureTests.test_paths_symlinks_and_extra_files_reject) ... ok
+test_receipt_cannot_select_alternate_identical_source_producer (__main__.HistoricalCaptureTests.test_receipt_cannot_select_alternate_identical_source_producer) ... ok
+test_rehashed_reproductions_cannot_rewrite_source_or_raw_witness (__main__.HistoricalCaptureTests.test_rehashed_reproductions_cannot_rewrite_source_or_raw_witness) ... ok
+test_report_inventory_must_match_executed_cases (__main__.HistoricalCaptureTests.test_report_inventory_must_match_executed_cases) ... ok
+test_required_missing_git_blob_is_incomplete (__main__.HistoricalCaptureTests.test_required_missing_git_blob_is_incomplete) ... ok
+test_retained_transformation_matches_independent_v1_vectors (__main__.HistoricalCaptureTests.test_retained_transformation_matches_independent_v1_vectors) ... ok
+test_retained_transformation_rejects_substantive_mutations (__main__.HistoricalCaptureTests.test_retained_transformation_rejects_substantive_mutations) ... ok
+test_skipped_and_incomplete_tests_cannot_become_success (__main__.HistoricalCaptureTests.test_skipped_and_incomplete_tests_cannot_become_success) ... ok
+test_source_digest_and_inventory_come_from_selected_producer (__main__.HistoricalCaptureTests.test_source_digest_and_inventory_come_from_selected_producer) ... ok
+test_v2_cannot_downgrade_schema_or_drop_original_objectives (__main__.HistoricalCaptureTests.test_v2_cannot_downgrade_schema_or_drop_original_objectives) ... ok
+test_valid_history_and_current_source_are_separate (__main__.HistoricalCaptureTests.test_valid_history_and_current_source_are_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 25.968s
+
+OK
