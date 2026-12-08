@@ -1148,7 +1148,7 @@ Each outstanding investigation is classified by what actually depends on it. A d
 **Blocking decisions.** The MEM.1b.3 review looked for a semantic or safety decision that a conservative implementation could not proceed without. It found none for [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities). Two decisions are bounded inside later tasks instead of being left open:
 
 - **Alias realization reports (MEM.2a.3).** Keying realization by backing can change what an alias of a written page reports. The task treats any such change as an explicit contract change. **Resolved:** a writable alias of realized bytes now reports `PAGE_READWRITE`. See [the contract change](#alias-realization-contract-change).
-- **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task planned one that admits everything the existing compiler and CRT limits admit. **Resolved with a limitation:** 16 GiB admits every compiler-emitted artifact and every CRT workload, and no finite ceiling admits every hand-made descriptor accepted before. See [the commit ceiling](#commit-ceiling).
+- **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task planned one that admits everything the existing compiler and CRT limits admit. **Resolved with a limitation:** 16 GiB admits every compiler-emitted artifact and every CRT workload, and no finite ceiling admits every hand-made descriptor accepted before. MEM.2a.4a derives the bound from the enforced limits, process parameters included. See [the commit ceiling](#commit-ceiling).
 
 ### Research evidence ledger
 
@@ -1620,7 +1620,7 @@ The [alias regression](../tests/unit/runtime_page_protection.cpp) asserts scenar
 
 ### MEM.2a.4 — Transactional publication and resource accounting
 
-**Status: implemented.** The table records the task as planned, except for the bounded decision, which the implementation amended. [Implemented transactional boundary](#implemented-transactional-boundary) describes what the runtime and its qualification now do.
+**Status: implemented.** The table records the task as planned, except for the bounded decision, which the implementation amended. [Implemented transactional boundary](#implemented-transactional-boundary) describes what the runtime and its qualification now do, including the MEM.2a.4a completion of the qualification.
 
 **Starting point.** The compiler and the CRT each enforce their own limits, and neither is a guest commit budget. The [admission tests](../tests/unit/runtime_process_admission.cpp) reject allocations with a switch, not with a counted sweep. No reference model exists outside the research harness. [Commitment accounting](#commitment-accounting-and-resource-failure)
 
@@ -1636,22 +1636,24 @@ The [alias regression](../tests/unit/runtime_page_protection.cpp) asserts scenar
 
 #### Implemented transactional boundary
 
-**Current (MEM.2a.4).** It started from `main` at [`b2a44e5`](https://github.com/RecastIR/forge/commit/b2a44e51a89b0093dcbe1584e7ca401eb0993846). The address space keeps a commitment account checked against a named ceiling. `VirtualQuery` and `VirtualProtect` decide every result that discards realization before staging it. Each mutation of MEM.2a.1 to MEM.2a.3 is qualified with counted allocation-failure sweeps, an independent reference model, versioned traces and seeded property sequences. The task adds no public ABI, result kind, host VM call or production injection seam. [Account and admission](../runtime/src/core/address_space.cpp) · [Ceiling](../runtime/src/core/process_image.h) · [Pending realization](../runtime/src/core/realization_replay.cpp) · [Commitment tests](../tests/unit/runtime_commitment.cpp) · [Qualification](../tests/unit/runtime_memory_qualification.cpp) · [Reference model](../tests/support/memory_model.h) · [Trace corpus](../tests/unit/memory_traces/)
+**Current (MEM.2a.4).** It started from `main` at [`b2a44e5`](https://github.com/RecastIR/forge/commit/b2a44e51a89b0093dcbe1584e7ca401eb0993846). The address space keeps a commitment account checked against a named ceiling. `VirtualQuery` and `VirtualProtect` decide every result that discards realization before staging it. Each mutation of MEM.2a.1 to MEM.2a.3 is qualified with counted allocation-failure sweeps, an independent reference model, versioned traces and seeded property sequences. The task adds no public ABI, result kind, host VM call or production injection seam.
+
+**Completion (MEM.2a.4a).** It started from [`b25805a`](https://github.com/RecastIR/forge/commit/b25805ada3a2a37be56b3ff0f17fee9c2792659d). The service sweeps now compare the complete observable state of the occurrence, and an independent check establishes each reference success. The trace oracle distinguishes every outcome the memory services report. Standard-handle capture is qualified at every position. The parameter charge is bounded by the enforced input limits, which justifies the ceiling. No production code changed. [Account and admission](../runtime/src/core/address_space.cpp) · [Ceiling](../runtime/src/core/process_image.h) · [Pending realization](../runtime/src/core/realization_replay.cpp) · [Commitment tests](../tests/unit/runtime_commitment.cpp) · [Qualification](../tests/unit/runtime_memory_qualification.cpp) · [Service state](../tests/unit/runtime_service_state.h) · [Reference model](../tests/support/memory_model.h) · [Trace corpus](../tests/unit/memory_traces/)
 
 ##### Transaction inventory
 
-Each row is one transaction that changes authoritative memory state. Validation allocates nothing in every row. *Ordinals* counts the allocation attempts of one uninjected call in the qualification fixture, and *native* counts the attempts whose block holds a runtime-owned backing that the call published. Accounting is described [below](#commitment-account).
+Each row is one transaction that changes authoritative memory state. Validation allocates nothing in every row. *Ordinals* counts the allocation attempts of one uninjected call in the qualification fixture, and *native* counts the attempts whose block holds a runtime-owned backing that the call published. The standard library's small-string capacity changes the counts: they were measured with libc++, and libstdc++ makes 46 attempts for registration with the same 10 native. Each sweep counts its N at run time. Accounting is described [below](#commitment-account).
 
 | Transaction | Validation | Preparation and acquisition | Publication, `noexcept` | Failure result and rollback | Account | Ordinals (native) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Managed registration, `forge_rt_process_register` and `forge_rt_process_register_with_startup` | Descriptor version and tables, layout, rows against sections, slots and imports. The image's charge, then the stack slot's, against the ceiling. | The occurrence block, which holds the primary stack and Windows state. Writable template copies, parameter strings, CRT stream storage, record capacity for each publication. | Image, parameters, CRT streams, imported-function range and data slots, each through the address space into an occurrence that nothing else observes | `FORGE_RT_RESOURCE_EXHAUSTED`. The unpublished occurrence retires whole, releasing every acquisition, and the handle stays retryable. A retry starts a fresh address space whose identities restart at one. | Charges committed image, parameter and stream bytes. Checks the stack's charge. | 44 (10) |
+| Managed registration, `forge_rt_process_register` and `forge_rt_process_register_with_startup` | Descriptor version and tables, layout, rows against sections, slots and imports. The image's charge, then the stack slot's, against the ceiling. | The occurrence block, which holds the primary stack and Windows state. Three standard-handle duplicates when an import uses the standard streams. Writable template copies, parameter strings, CRT stream storage, record capacity for each publication. | Image, parameters, CRT streams, imported-function range and data slots, each through the address space into an occurrence that nothing else observes | `FORGE_RT_RESOURCE_EXHAUSTED`. The unpublished occurrence retires whole, releasing every acquisition and descriptor, and the handle stays retryable. A retry starts a fresh address space whose identities restart at one. | Charges committed image, parameter and stream bytes. Checks the stack's charge. | 44 (10) |
 | Managed entry | None after registration | None. The stack bytes are in the occurrence block, and registration reserved capacity. | Stack allocation, backing, view and run | Infallible after admission | Charges the 4 KiB stack | 0 |
 | Host registration, `forge_rt_register_image` | Rows, layout and occupancy | Record capacity | Claims, then records and runs | `FORGE_RT_RESOURCE_EXHAUSTED`. Nothing is claimed or published, and the retry succeeds. | Charges lent bytes. The ceiling is unenforced. | 4 (0) |
 | Host entry, `forge_rt_enter` | Thread, busy invocation, then an invocation token | Capacity for the image, if not attached, and the stack | Image, stack and invocation | `FORGE_RT_RESOURCE_EXHAUSTED`. Nothing is published, and the issued token is never reused. | Charges the stack and any newly published image bytes | 4 (0) |
 | Host leave and detach, `forge_rt_leave` and `forge_rt_detach_image` | Ownership and busy state | None | Removal of the stack or image | Infallible after admission. A successful writable claim stays consumed. | Returns the removed charge | 0 |
 | Heap allocation: `malloc`, `calloc` and `__getmainargs` argument vectors | CRT budget, VA placement, then the ceiling | Block storage, then record capacity | Allocation, backing, view and run, then the placement hint | NULL with `ENOMEM` for storage, bookkeeping, VA and ceiling refusals. The block is released and the hint kept. An identity space with no identity left reports `FORGE_RT_RESOURCE_EXHAUSTED`. | Charges the block's bytes | 3 (1) |
 | Heap free | A live block start | None | Removal, then release of the storage | Infallible after admission. Another address is an invalid argument and changes nothing. | Returns the block's charge | 0 |
-| Checked copy and multi-output services: `memcpy`, `GetStartupInfoA`, `InitializeCriticalSection`, `__getmainargs` | Preflight of every byte of every output | Each output's realization and its capacity, and service state such as the critical-section record or the argument vector | Realization, then the bytes | `FORGE_RT_RESOURCE_EXHAUSTED` with no byte, realization, last error or Windows state changed. `__getmainargs` maps a failed argument vector to -1 with `ENOMEM` and no output. | None | 3, 4, 3 and 6 (1) |
+| Checked copy and multi-output services: `memcpy`, `GetStartupInfoA`, `GetStartupInfoW`, `InitializeCriticalSection`, `__getmainargs` | Preflight of every byte of every output | Each output's realization and its capacity, and service state such as the critical-section record or the argument vector | Realization, then the bytes | `FORGE_RT_RESOURCE_EXHAUSTED` with no byte, realization, last error or Windows state changed. `__getmainargs` maps a failed argument vector to -1 with `ENOMEM` and no output. | None | 3, 4, 4, 3 and 6 (1) |
 | Checked read and `DeleteCriticalSection` | Access, or a live critical section | None | None, or removal of the critical section | Infallible after admission | None | 0 |
 | Scalar write resolution, `forge_rt_resolve_process_scalar` | Resolution and access | Realization and its capacity | Realization, then the returned pointer | A null pointer with a terminal `FORGE_RT_RESOURCE_EXHAUSTED` diagnostic | None | 2 |
 | `VirtualProtect` | Arguments, output admission, the zero-size and range checks, then `queryProtection` with the output's pending realization: every unsupported result | The output's realization and two run slots | Output realization, the old-protection store, `assignPages` | `FORGE_RT_RESOURCE_EXHAUSTED`, publishing nothing | None. Assignment keeps commitment, which it asserts. | 2, and 1 for run growth |
@@ -1661,7 +1663,7 @@ Each row is one transaction that changes authoritative memory state. Validation 
 
 Failures fall into three classes.
 
-- **Internal failure.** Preparation or acquisition reports `FORGE_RT_RESOURCE_EXHAUSTED`. The records, identities, claims, account, guest bytes, results, last error and CRT `errno` are unchanged, and every native acquisition of the attempt is released before the call returns. A managed service reports it as a run failure.
+- **Internal failure.** Preparation or acquisition reports `FORGE_RT_RESOURCE_EXHAUSTED`. The records, identities, claims, account, guest bytes, results, last error and CRT `errno` are unchanged, and every native acquisition of the attempt, block or descriptor, is released before the call returns. A managed service reports it as a run failure.
 - **Windows failure with intended side effects.** The CRT heap returns NULL with `ENOMEM`, including for a request the ceiling refuses, and `__getmainargs` returns -1 with `ENOMEM`. A `VirtualQuery` whose output probe fails after a successful prefix, or whose target is invalid after a full probe, publishes the probed realization. A zero-size `VirtualProtect` realizes its output, and a range rejection after the output probe stores `PAGE_NOACCESS`. Each prepares that side effect first, so its own preparation fails as an internal failure.
 - **Infallible after admission.** Managed entry, host leave and detach, heap free, `DeleteCriticalSection`, checked reads and retirement. Removal erases from vectors without growing them, retirement clears them, a read stages nothing, and managed entry publishes into capacity and within a charge that registration checked. Their sweeps require zero allocations.
 
@@ -1691,13 +1693,27 @@ A managed occurrence applies `processCommitLimit`, 2^34 bytes (16 GiB), to its f
 | --- | --- |
 | A v6 image with sections, or any v7 or v8 image | Below 2^33 + 4 KiB. Rows lie in the headers or in sections, whose 32-bit RVA and size end below 2^33. |
 | A compiler-emitted image | Below its PE `SizeOfImage`, which is below 2^32. The compiler also limits lent bytes to 288 MiB. |
-| The CRT heap | Below 64 MiB, the CRT budget |
+| The CRT heap, argument vectors included | Below 64 MiB, the CRT budget |
 | The primary stack | 4 KiB |
-| CRT stream storage | Three 48-byte stream records and at most four 4 KiB buffers |
+| CRT stream storage | 4,240 bytes at registration: three 48-byte stream records and the 4 KiB stdin buffer. At most two 4 KiB output buffers follow, for stdout and stderr, because writes to stdin are rejected. 12,432 bytes in all. |
 | The imported-function range | Nothing |
-| Process parameters | The remainder, almost 8 GiB |
+| Process parameters | At most 2,326,633 bytes, derived below |
 
-**Limitation.** No finite ceiling preserves every input accepted before MEM.2a.4. A v6 descriptor may declare no sections, which leaves the image `Unknown`, so every lent row commits. A hand-made v1 to v5 descriptor may alias immutable bytes through any number of rows, each of which is charged. Process parameters have no contract bound. Such an input that commits more than the ceiling now fails registration with `FORGE_RT_RESOURCE_EXHAUSTED`. Every compiler-emitted artifact and every CRT workload stays admitted. This replaces the planned claim that no accepted input newly fails.
+**Process parameters.** Registration lends one row for each Windows-state object and charges those rows. The reserved 64 KiB TEB hole and the alignment between rows lend nothing. Registration enforces a limit on every input that sizes a row. [Command line](../runtime/src/compat/win32/process_parameters.cpp) · [CRT block](../runtime/src/compat/crt/crt_parameters.cpp) · [Startup strings](../runtime/src/compat/win32/startup_info.cpp)
+
+| Rows | Present when an import uses | Largest charge | Enforced limit |
+| --- | --- | --- | --- |
+| TIB stack bounds and self pointer, and the `errno` cell | Always | 16 + 8 + 4 = 28 | Fixed |
+| Narrow and wide command lines | `GetCommandLineA` or `GetCommandLineW` | 32,767 + 65,534 = 98,301 | 32,766 characters |
+| CRT block: four cells, `_acmdln`, then the aligned `__initenv` table and its strings | `__getmainargs`, `_acmdln` or `__initenv` | 24 + 32,767, aligned to 32,792, + 131,073 × 8 + 1,048,576 = 2,129,952 | A 1 MiB environment of at most 131,072 entries |
+| Shell, desktop and title, each in both encodings | `GetStartupInfoA` or `GetStartupInfoW` | 3 + 48 + 3 × 32,767 = 98,352 | A 32,766-character executable path |
+| Total | | 2,326,633 | |
+
+A 32,766-character executable path is also the whole command line, so one registration reaches every row's largest charge. The startup reserved buffer has no ABI input. The [commitment tests](../tests/unit/runtime_commitment.cpp) register that maximal input and require exactly this charge.
+
+**Derivation.** An occurrence of a v6 image with sections, or of any v7 or v8 image, commits less than 2^33 + 4 KiB + 2,326,633 + 12,432 + 64 MiB + 4 KiB = 8,659,390,713 bytes, about 8.07 GiB. Every bound in it is a limit that registration, the CRT or the descriptor format enforces. The 16 GiB ceiling admits it, so the ceiling is unchanged. The margin is not reserved for any consumer. A new consumer of committed bytes extends this derivation.
+
+**Limitation.** No finite ceiling preserves every input accepted before MEM.2a.4. A v6 descriptor may declare no sections, which leaves the image `Unknown`, so every lent row commits. A hand-made v1 to v5 descriptor has no section bound and may alias immutable bytes through any number of rows, each of which is charged. Such an input that commits more than the ceiling now fails registration with `FORGE_RT_RESOURCE_EXHAUSTED`. Every compiler-emitted artifact and every CRT workload stays admitted. This replaces the planned claim that no accepted input newly fails.
 
 **Result mappings.** No result kind or status is new.
 
@@ -1711,7 +1727,9 @@ A managed occurrence applies `processCommitLimit`, 2^34 bytes (16 GiB), to its f
 - the stack-slot refusal, and the account returning to zero when the occurrence retires;
 - an image that lends exactly the admitted bytes, which fills the account to the ceiling. The heap then refuses one byte as NULL with `ENOMEM`, leaving no block, placement or CRT charge. One lent byte more is refused at the stack slot during registration;
 - two v1 rows aliasing one immutable template, each charged, and a sectionless v6 image lending past the ceiling, both refused with nothing published or claimed;
-- a v8 image with two sections of the largest disjoint 32-bit extents, almost 8 GiB committed, beside a full CRT heap. Every NULL comes from the CRT budget, and a write and a protection change charge nothing.
+- a v8 image with two sections of the largest disjoint 32-bit extents, almost 8 GiB committed, beside a full CRT heap. Every NULL comes from the CRT budget, and a write and a protection change charge nothing;
+- the Windows state of an artifact without a consuming import, which charges exactly the 28 bytes of the TIB cells and `errno`;
+- the parameter charge of modest and of maximal inputs. The parameters allocation commits exactly the bytes derived from the inputs, less than its extent. One character or entry beyond a limit is refused.
 
 The `commit-ceiling` trace replays charges, refusals and releases against the reference model.
 
@@ -1721,7 +1739,7 @@ MEM.2a.3 left one [precedence gap](#implemented-page-state-boundary): `VirtualQu
 
 - **One traversal, read twice.** The classifying traversal admits each probe point, or each byte of a write, without allocating. The address space cannot change under the lock, so the realization that staging would produce is a function of the admitted interval. `PendingRealization` replays the interval with the traversal's cursor and step rule and reports each view's placed bytes and each unlent stretch of omitted pages. Staging consumes the replay to build a `StagedRealization`. The readers fold it into the first and last realized byte of a backing range and the first and last omitted page of an allocation range, and allocate nothing. [Cursor](../runtime/src/core/guest_cursor.h) · [Replay](../runtime/src/core/realization_replay.cpp)
 - **Same answers.** The image query, `isPrivatePage` and `queryProtection` read a `PendingRealization` where they read a `StagedRealization`. Staging's skip of published ranges changes no fold, and an omitted stretch that staging no longer splits changes no published record or query result. The mixed omitted query still makes seven allocations.
-- **Still sparse.** Replay takes one step per view or gap crossed and never consults page state. The [page-state tests](../tests/unit/runtime_page_state.cpp) count replays beside privacy steps, and both stay equal at 32 pages and at 3.75 GiB.
+- **Sparse, with a lookup cost.** A replay steps once per view or gap crossed. A probe replay also reads page-state runs through `deniedAccess`, and a stack probe steps once per page. Every pending lookup replays the whole admitted interval. `privateExtent` makes one lookup for the omitted pages and one for each writable view at every privacy step, so a long write across fragmented views costs about views × lookups replays. The [page-state tests](../tests/unit/runtime_page_state.cpp) establish only that replay invocations and privacy steps stay equal over a uniform range, at 32 pages and at 3.75 GiB. Fragmented layouts are not measured. MEM.2a.4a changes no code here: an index or cache needs a workload that shows the cost.
 - **Adapters.** `VirtualQuery` decides an unsupported description, a result-byte fault and every other discarding result first, and stages only where the call publishes. `VirtualProtect` reads the output's pending realization in `queryProtection` and decides every unsupported result first: `PAGE_EXECUTE`, a target without page facts, an ineligible range and a loader-uncertain first page. It stages the output only on the success and error paths that store it.
 
 **Evidence.** A program using only the public process and CRT ABI registered a v8 image with a probed loader page, a read-only page, an unreached loader page, a fixed-protection page and two writable pages. Its `VirtualQuery` output was a heap block ending 32 bytes before the image, with a 64-byte probe that reaches the first loader page. It ran each call normally and with every allocation rejected, against `9f19919`, `b2a44e5` and this change, built on macOS ARM64 with Apple Clang 21. Each cell is the status under rejection. The ordinary call gave the `9f19919` value at all three revisions.
@@ -1748,20 +1766,66 @@ The test-only [allocation injection](../tests/support/allocation_injection.h) re
 - One occurrence block holds the primary stack and the Windows-state objects, so it classifies as native, as does the block holding the CRT stream records and buffer.
 - A string is its own acquisition only beyond its inline small-string capacity. The fixture's parameters exceed it.
 - A block that grows and is freed within the call is bookkeeping.
-- Registration makes 10 native acquisitions: the occurrence block, two writable template copies, six parameter strings and the CRT stream block. The heap makes one per block, the first stream write one, and `__getmainargs` one for its argument vector.
+- Registration makes 10 native acquisitions: the occurrence block, two writable template copies, five parameter strings, the CRT parameter block and the CRT stream block. The heap makes one per block, the first stream write one, and `__getmainargs` one for its argument vector.
 
 The host-backend seam for native acquisition belongs to MEM.2b, when the first `mmap` arrives.
 
-**Sweeps.** Each sweep runs one discarded warm-up, which initializes function-local statics, then an uninjected reference call that counts N ordinals and classifies them. For each k from 1 to N, a fresh equivalent occurrence runs the transaction with ordinal k failing. The sweep requires:
+**Acquisition inventory.** Every acquisition a qualified transaction can make, by class. The qualification adds no production injection hook.
+
+| Class | Acquisitions | Evidence |
+| --- | --- | --- |
+| Memory owners | The occurrence block, writable template copies, parameter strings and the CRT parameter block, stream records and buffers, heap blocks and argument vectors | Counted sweeps |
+| Native descriptors | Three standard-handle duplicates, made at registration with `F_DUPFD_CLOEXEC` from 3 when an import uses the standard streams, and retired by the run | The [descriptor sweep](#service-observation), the registration sweep, and the [console tests](../tests/unit/runtime_console_process.cpp) `checkNoDescriptorBudget`, `checkCaptureExhaustion`, `checkRegistrationRetry` and `checkCaptureCleanup` |
+| Fallible inspection | `fstat` of each duplicate, which fails on Darwin for a semaphore descriptor | `checkNativeCaptureFailure`, at the capture and at registration, on Darwin only |
+| Fallible inspection, not inducible | `F_GETFL` of each duplicate, owned by the same local descriptor as `fstat` | Not exercised. No supported descriptor passes `fstat` and fails it. |
+| Infallible in the admitted domain | Process-token issuance, below 2^63 | None needed |
+| Bookkeeping | Every other ordinal: record capacity, staging, vectors and maps | Counted sweeps |
+| Borrowed | Host descriptors 0 to 2, artifact templates and host-lent rows | The runtime never releases them |
+| At run time | The Darwin `kqueue` that inspects pipe space | `checkPipeInspectionBudget` in the [write tests](../tests/unit/runtime_write.cpp) |
+| Outside MEM.2a | Host VM `mmap` | MEM.2b |
+
+**Sweeps.** Each sweep runs one discarded warm-up, which initializes function-local statics, then an uninjected reference call that counts N ordinals and classifies them. The reference must itself succeed by the transaction's independent check, so a failing reference cannot qualify a retry that fails the same way. For each k from 1 to N, a fresh equivalent occurrence runs the transaction with ordinal k failing. The sweep requires:
 
 - that the failure was reached;
 - the documented failure result. Where the reference call publishes nothing, the failure leaves the reference result itself, which is the [precedence rule](#validation-precedence);
-- the records equal to the state before the call, compared with the reference model where the transaction lies in its domain;
-- no native acquisition of the attempt still live when the call returns;
-- a retry that matches the reference call;
+- the state after the failure equal to the state before the call plus exactly the effects its documented result intends. Model-domain transactions compare every record and tracked byte with the reference model. Registration and service transactions compare the [complete observable state](#service-observation);
+- no native acquisition of the attempt, block or descriptor, still live when the call returns;
+- a retry that reaches the reference call's result and state;
 - no live allocation after the occurrence closes.
 
-Ordinal N + 1 must succeed without being reached. A sweep with N = 0 fails unless the transaction is declared infallible after admission, and an infallible one must have N = 0. Total live blocks are not compared immediately after a failure, because a failed preparation can keep spare capacity. The inventory gives N for each transaction. Registration and the model-domain sweeps compare every record. Service sweeps also compare the Windows state their service owns.
+Ordinal N + 1 must succeed without being reached, and its state must equal the reference's. A sweep with N = 0 fails unless the transaction is declared infallible after admission, and an infallible one must have N = 0. Total live blocks are not compared immediately after a failure, because a failed preparation can keep spare capacity. The inventory gives N for each transaction.
+
+##### Service observation
+
+A service or registration sweep captures the whole state that a managed occurrence exposes to the transaction. Capture reads the runtime's records and predicts nothing. [State capture](../tests/unit/runtime_service_state.h)
+
+- every address-space record: allocations, backings and their claims, views, page-state runs, realized and omitted ranges, and the account;
+- the bytes of every backing. They hold guest outputs and sources, CRT `FILE` records and buffers, the `errno` cell, process parameters and the stack;
+- the stack marks, the CRT heap's usage, placement hint and blocks, the critical-section records, CRT `errno` and the thread's last error;
+- the state no swept service changes: the invocation chain, the exception filter, the math error handler, dynamic TLS, termination handlers, the application type and the stream abort mode;
+- the bytes that the captured standard handles wrote to their sink.
+
+Before each call, outside the counted window, the last error, `errno`, the fault record and each host output hold distinct sentinels. The fixture's data section holds a position-dependent pattern, so an output written early, or a copy from the wrong source, differs from the pristine bytes.
+
+**Independent success.** Each service has a check that builds the expected state from the state before the call and the call's declared effects, then requires the state after the call to equal it. A guest write realizes each page it touches in an image view. A new allocation must have the declared kind, the base that first fit gives from the documented hint, a newer identity, one backing and one view covering it, one committed run, and a charge of its size.
+
+| Service | Declared success effects | Ordinary failure | Internal failure |
+| --- | --- | --- | --- |
+| CRT stream buffer: the first 16-byte `fwrite` to stdout | A 4 KiB unclaimed CRT stream allocation with a read-only view, first fit from 64 KiB. Its first 16 bytes hold the source. The stdout `FILE` record's `_ptr`, `_cnt`, `_base`, `_bufsiz` and the `_IOMYBUF` flag. Nothing reaches the descriptor. | None | The element count keeps its sentinel |
+| `__getmainargs` | A claimed read-write heap block, first fit from the heap hint, holding argv[0], argv[1], a null and both strings. argc 2, argv and the `__initenv` table at the outputs. Heap usage grows by the size and 256, and the hint moves to the block's aligned end. Result 0. | Result -1, with `errno` 12 in the CRT state and its guest cell | The result keeps its sentinel |
+| `GetStartupInfoA` and `GetStartupInfoW` | `cb` 104. Shell, desktop and title pointers that reach "", `winsta0\default` and the executable path in the view's encoding. A zero window and reserved field. Three `INVALID_HANDLE_VALUE` handles for the ANSI view. The holes at offsets 4 and 68, and the wide view's handles, keep their bytes. | None | Nothing changes |
+| `InitializeCriticalSection` | 40 zero bytes and a record with no owner and depth 0 | None | Nothing changes |
+| `DeleteCriticalSection` | The record is removed and no byte changes | None | Infallible |
+| Checked `memcpy` into a pristine page | The destination holds the source pattern, and the result is the destination | None | The result keeps its sentinel |
+| Checked read | The value is the template pattern, and nothing changes | None | Infallible |
+
+**Comparison across occurrences.** A failure is compared with the state before it in the same occurrence, without normalization. Its intended effects then return to their sentinels, the state must equal the state before the call, and the retry runs in the same occurrence. The retry and each unreached ordinal are compared with the reference occurrence after two normalizations. The CRT stream-record lane, which the process token selects, is made relative to its base, together with the `FILE` pointers into it. The thread's invocation tokens are cleared. Nothing else differs between equivalent occurrences.
+
+**Registration.** The reference registration is checked independently: its image allocation's records equal the model's publication of the same descriptor, one parameters, one stream and one import allocation exist, and the account equals the committed run bytes. Each retried or repeated registration reaches the reference state. A reached registration failure publishes nothing at the handle. The handle stays `CREATED`, refuses to run and leaves the result untouched. Every block the attempt recorded is released, and the open descriptors equal those before the attempt, again after the run and after destruction.
+
+**Descriptor sweep.** Registration duplicates stdin, stdout and stderr in that order. The sweep opens `/dev/null` for any closed standard handle, then lowers the descriptor soft limit so that exactly zero, one or two duplicates succeed, and probes that they do. Registration then fails at that position with the earlier duplicates held. It must report `FORGE_RT_RESOURCE_EXHAUSTED` and leave the open descriptors and live blocks as `forge_rt_process_create` left them. The handle stays `CREATED` and refuses to run. The retry captures all three, runs and retires them, and destruction returns the live blocks to the baseline. With three descriptors, registration succeeds. The console tests reach position 1, or position 2 with stdin closed, through the lowest free descriptor. `checkCaptureCleanup` rejects its row while binding regions, before any capture.
+
+**Services without their own sweep.** `calloc` shares `malloc`'s allocation path. `puts` and `vfprintf` share the stream buffer's preparation. `EnterCriticalSection` and `LeaveCriticalSection` share deletion's record update and allocate nothing. Existing tests cover their semantics. `VirtualQuery`, `VirtualProtect`, checked writes, scalar resolution and heap free are swept in the model's domain. The runtime has no `realloc`.
 
 ##### Reference model and traces
 
@@ -1770,6 +1834,7 @@ The [reference model](../tests/support/memory_model.h) is deliberately simple. I
 - Runtime records are read through `AddressSpace` accessors and normalized to semantics: per-allocation runs, per-backing realized ranges, omitted pages, tracked contents and the account. Identities compare exactly. Only native pointers and the token-dependent CRT stream lane are normalized.
 - **Domain.** Each allocation is at most 1 MiB. Parameters, CRT streams and the imported-function range enter the model as observed records after registration, because Win32 and CRT policy place them. The model charges them itself. It models `VirtualQuery` and `VirtualProtect` results only where the Windows rule is unambiguous in its domain: it treats a region that ends at an `Unknown` page as unsupported, and it admits an unlent probe point only beyond the 48 result bytes. A v7 trace whose header padding is reserved declares the section alignment that registration checks.
 - **Precedence rule.** When an injected failure is reached, the expected outcome is the documented failure only if the model's prediction publishes a record or changes tracked contents. Otherwise the prediction stands.
+- **Outcomes.** The replay reads each result in full. A scalar resolution is a pointer only with the execution result still pending, and the pointer must be the canonical byte. Otherwise it is a fault, unsupported or exhausted, by the complete diagnostic. A fault carries its address, the access the operation implies, and its reason. A described `VirtualQuery` returns exactly 48 and writes the model's 48 bytes. `VirtualProtect` is changed only for result 1 and failed only for result 0. Every other combination, and any change to the fault, host outputs, last error or `errno` that the result does not document, is a contract violation, reported with the operation. The [testing guide](testing.md#guest-memory-qualification) states the rules.
 
 **Traces.** The `forge-memory-trace 1` format declares images and their rows, then operations with expected outcomes and symbolic addresses, so a trace means the same at every base. Every trace replays at four bases: the lowest Windows user address, `0x140000000`, a high base that is not 64 KiB aligned, and the window that ends at the highest user address. After every operation the replay compares the outcome and every record with the model. The [testing guide](testing.md#guest-memory-qualification) describes the format and reproduction.
 
@@ -1785,6 +1850,7 @@ The [reference model](../tests/support/memory_model.h) is deliberately simple. I
 | `identity-exhaustion` | Refusal when no allocation or backing identity remains |
 | `commit-ceiling` | Charges, refusals at the ceiling and releases |
 | `precedence` | Exit evidence 9 through the model |
+| `scalar-diagnostics` | Each resolution outcome: unmapped and permission faults for each access, spanning resolutions, exhaustion and its retry, read and write faults on one byte, described queries, and changed, failed and unsupported protection |
 
 **Properties.** A recorded list of 96 seeds drives a splitmix64 generator. Each seed yields an image and a sequence of 20 to 49 operations, which replays at the four bases, so each run makes 384 replays. The generator biases addresses toward page, section and row boundaries, rows and heap blocks, and it mixes valid and invalid operations, injected failures, ceiling changes and identity limits. On a mismatch it shrinks by delta debugging over operations, then over rows, then by halving sizes, and prints the seed and the minimized trace. `FORGE_MEMORY_PROPERTY_SEED` replays one seed. Minimized failures are kept under [`regressions`](../tests/unit/memory_traces/regressions/) and replayed with the corpus. Development found two model-domain errors this way, the probe-point and `Unknown` region rules above, and no runtime defect. Named corpus traces preserve both. Each run prints how many times each operation reached each outcome class, so a generator change that stops reaching a class is visible.
 
@@ -1807,14 +1873,26 @@ Each defect was planted in the runtime, detected, then removed. None is in the p
 | An accounting error: removal skips the account decrement | The heap-free sweep, where the account differs by the freed block's 16 bytes, and the [commitment test](../tests/unit/runtime_commitment.cpp) |
 | A precedence error: `VirtualQuery` stages the probe before deciding the description | The `precedence` trace, where the model reports unsupported and the runtime exhausted, and the admission precedence test |
 
+MEM.2a.4a planted seven more against the strengthened checks, and against the checks at `b25805a`. The earlier checks missed every one, except that the console test `checkCaptureExhaustion` also detects the leaked duplicate.
+
+| Planted defect | Detected by |
+| --- | --- |
+| A premature write: `InitializeCriticalSection` publishes its 40 bytes before preparing them | The `InitializeCriticalSection` sweep at ordinal 1, after the failure: the pattern byte at the section's address reads zero |
+| An incomplete retry: after a failure, `GetStartupInfoA` reports success without publishing its third output range | The `GetStartupInfoA` sweep at ordinal 1, after the retry: offset 72 of the output keeps the data pattern where the reference wrote zero |
+| Scalar exhaustion reported as unsupported | The `failed-publication` and `scalar-diagnostics` traces at their injected resolution: the model expects exhausted and the runtime reports unsupported. Also the scalar write-resolution sweep. |
+| `VirtualQuery` returns length 40 | The `VirtualQuery` sweep's reference call, and each trace with a described query: the contract check reports length 40 |
+| A write fault reports read access | The first write fault of six traces, the first in `aliases`: a fault with access r where the model expects w |
+| An unsupported `VirtualProtect` stores result 0 | The `precedence`, `protection` and `scalar-diagnostics` traces at their first unsupported protection: a host output changed under a non-OK status |
+| A leaked duplicate: capture keeps the stdin duplicate when a later duplicate is exhausted | The descriptor sweep, where the open descriptors differ after the failure, and `checkCaptureExhaustion` |
+
 ##### Exit evidence
 
-1. **Counted sweeps.** Every transaction in the inventory is swept over every ordinal, native acquisitions included, as [above](#failure-injection-and-native-acquisitions). Model-domain transactions compare with the reference model. Registration and service transactions compare with their uninjected reference records and Windows state, because their Windows-policy placement is outside the model's domain. Each retry succeeds, and each occurrence closes with no live allocation. Native acquisitions are owner allocations until MEM.2b introduces the host backend.
+1. **Counted sweeps.** Every transaction in the inventory is swept over every ordinal, native acquisitions included, as [above](#failure-injection-and-native-acquisitions). Model-domain transactions compare with the reference model. Registration and service transactions compare the [complete observable state](#service-observation) with the state before the call plus the failure's intended effects, and each retry with a reference that an independent check establishes, because their Windows-policy placement is outside the model's domain. Each retry succeeds, and each occurrence closes with no live allocation. Standard-handle capture fails at every position and releases every descriptor. Native memory acquisitions are owner allocations until MEM.2b introduces the host backend.
 2. **Vacuous sweeps fail.** N = 0 fails unless the transaction is declared infallible, and N + 1 must succeed unreached.
 3. **Planted defects** are detected: see [negative controls](#negative-controls).
 4. **Independence.** The model shares no index, run, resolution, realization, transaction or accounting code.
-5. **Traces and properties.** Ten versioned traces and 96 seeded sequences replay at four bases, and a failing sequence shrinks to a trace that can be kept.
-6. **Accounting.** The account returns to zero at retirement. A failed transaction charges nothing, which every sweep checks through the account. A test ceiling below the charge refuses in validation with nothing changed.
+5. **Traces and properties.** Eleven versioned traces and 96 seeded sequences replay at four bases, and a failing sequence shrinks to a trace that can be kept. Every outcome is read in full, with the fault's access and the documented last error and `errno`.
+6. **Accounting.** The account returns to zero at retirement. A failed transaction charges nothing, which every sweep checks through the account. A test ceiling below the charge refuses in validation with nothing changed. The enforced input limits bound every charge of a v6 image with sections, or of any v7 or v8 image, below the ceiling.
 7. **Clean reuse.** A reused allocation or page inherits no realization, origin or protected-return state.
 8. **Sanitizers.** The completion report lists the components both instrumented and exercised.
 9. **Validation precedence.** The `9f19919` results hold under allocation failure: see [validation precedence](#validation-precedence).

@@ -274,13 +274,23 @@ build/dev/tests/runtime_memory_qualification tests/unit/memory_traces
 build/dev/tests/runtime_memory_qualification --trace tests/unit/memory_traces/protection.trace
 ```
 
-A run sweeps every allocation ordinal of each transaction, replays every trace
-in [`tests/unit/memory_traces`](../tests/unit/memory_traces/) and its
+A run sweeps every allocation ordinal of each transaction, fails standard-handle
+capture at each of its three positions, replays every trace in
+[`tests/unit/memory_traces`](../tests/unit/memory_traces/) and its
 `regressions` directory at four guest bases, and replays the recorded property
-seeds. It prints the ordinals and native acquisitions of each sweep, the trace
-and sequence counts, and how often each operation reached each outcome. It
-takes about 7 seconds in Debug and 28 seconds with sanitizers on an Apple M2
-Max. The CTest timeout is 120 seconds.
+seeds. Registration and service sweeps compare the complete observable state of
+the occurrence, as the
+[architecture document](guest-memory-architecture.md#service-observation)
+describes. A run prints the ordinals and native acquisitions of each sweep, the
+descriptor positions, the trace and sequence counts, and how often each
+operation reached each outcome with the fault's access. MEM.2a.4 measured about
+7 seconds in Debug and 28 seconds with sanitizers on an Apple M2 Max. At
+MEM.2a.4a a runtime-only Debug build took about 11 seconds on a Linux x86-64
+container. The CTest timeout is 120 seconds.
+
+The descriptor sweep lowers the `RLIMIT_NOFILE` soft limit while it registers
+and restores it before it checks anything. It opens `/dev/null` for any closed
+standard handle and keeps it open for the rest of the run.
 
 ### Trace format
 
@@ -316,6 +326,31 @@ operation may end with `-> <outcome>`: `ok`, `fault <address>
 `failed <Windows error>`. The replay checks it in addition to the model's
 prediction. After every operation the replay compares the outcome and every
 address-space record with the model.
+
+### Outcome rules
+
+The replay reads each result in full. Before every operation, outside the
+counted window, it sets the last error, CRT `errno`, the fault record, every
+host output and the read buffer to sentinels, and leaves the execution result
+pending. A fault's access is implied by its operation, so traces keep version 1:
+read for `read`, write for `write` and for the result bytes of `query`, and the
+declared access for `resolve`.
+
+| Outcome | Requires |
+| --- | --- |
+| `pointer` | A `resolve` pointer equal to the canonical byte its view places, with the execution result still pending |
+| `fault` | `FORGE_RT_GUEST_FAULT` with the address, implied access and reason. For `resolve`, a null pointer and an execution fault with `FORGE_RT_GUEST_FAULT` and that memory fault. |
+| `unsupported` | For `resolve`, a null pointer and an unsupported result with `FORGE_RT_OK`. For `protect` and `query`, their unsupported status. |
+| `exhausted` | `FORGE_RT_RESOURCE_EXHAUSTED`. For `resolve`, a null pointer and a runtime failure with that status. |
+| `null` | A null `resolve` with any of the three diagnostics above, its version 1 meaning |
+| `described` | A `VirtualQuery` result of exactly 48 and the 48 result bytes the model predicts |
+| `changed` and `failed` | A `VirtualProtect` result of 1 with the stored old protection, or of 0 with the last error the call set. `failed` is also a `VirtualQuery` result of 0 with its last error. |
+
+Any other result, such as a `VirtualQuery` length other than 0 or 48, is a
+contract violation reported with the trace and operation. So is a host output
+changed under a status other than `FORGE_RT_OK`, a fault record changed under
+a status other than `FORGE_RT_GUEST_FAULT`, a last error changed by an outcome
+other than `failed`, or an `errno` changed by an outcome other than `enomem`.
 
 ### Reproducing a property failure
 
