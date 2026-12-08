@@ -766,9 +766,9 @@ row 0x1000 0xf000 0 0 rw
             // Sweep the first operation that allocates, rather than the last operation. Record
             // capacity grows geometrically, so only some insertions acquire storage.
             bool firstAllocating = false;
-            const char *image = sweepImage;
             // Also sweep every host mapping acquisition, which must reach at least one.
             bool hostMappings = false;
+            const char *image = sweepImage;
         };
 
         const Transaction transactions[]{
@@ -781,14 +781,14 @@ row 0x1000 0xf000 0 0 rw
              "protect image+0x6000 0x1000 2 h0\nprotect image+0x8000 0x1000 2 h0\n"
              "protect image+0xa000 0x1000 2 h0\nprotect image+0xc000 0x1000 2 h0\n"
              "protect image+0xe000 0x1000 2 h0\n",
-             false, Kind::Changed, true, growthImage},
+             false, Kind::Changed, true, false, growthImage},
             {"VirtualQuery, mixed omitted probe", "query image+0x3000 image+0x3fd0 0x49\n", false,
              Kind::Described},
             {"heap allocation", "malloc h1 24\n", false, Kind::Ok},
             {"heap free", "free h0\n", true, Kind::Ok},
-            {"sparse reservation", "reserve v0 0x5000\n", false, Kind::Ok, false, sweepImage, true},
+            {"sparse reservation", "reserve v0 0x5000\n", false, Kind::Ok, false, true},
             {"placed sparse reservation", "reserve v0 0x3000 at 0x7ff000000000\n", false, Kind::Ok,
-             false, sweepImage, true},
+             false, true},
             {"reservation release", "reserve v0 0x5000\nrelease v0\n", true, Kind::Ok},
             {"checked read", "read image+0x1000 8\n", true, Kind::Ok},
         };
