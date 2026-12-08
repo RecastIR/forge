@@ -676,6 +676,8 @@ jobs:
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_architectural_observations.py
+          python3 -B tests/differential/test_sequence_observations.py
+          python3 -B -m unittest discover -s docs/research/cpu3d-sequences -p test_inspect_ir.py
           python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py
           /usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only
       - name: Verify retained BUILD compilation evidence
@@ -1129,7 +1131,8 @@ jobs:
           JOBS: ${{ toJSON(needs) }}
           FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         # Support-expansion PRs add the exact instruction-form IDs here. These
-        # bounded observations do not qualify their enclosing ADD or SHR forms.
+        # bounded observations and sequence claims do not qualify participating
+        # instruction forms or discharge historical unresolved obligations.
         run: >-
           python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
           --qualification-report build/differential/coverage/qualification.json
@@ -1140,6 +1143,12 @@ jobs:
           --require-qualified x86-64.observation.differential-observe-mov-ax
           --require-qualified x86-64.observation.differential-observe-mov-eax
           --require-qualified x86-64.observation.differential-observe-shr-dword
+          --require-qualified x86-64.sequence.differential-sequence-alias
+          --require-qualified x86-64.sequence.differential-sequence-carry-borrow
+          --require-qualified x86-64.sequence.differential-sequence-flag-preserve
+          --require-qualified x86-64.sequence.differential-sequence-shift
+          --require-qualified x86-64.sequence.differential-sequence-join
+          --require-qualified x86-64.sequence.differential-sequence-stack
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

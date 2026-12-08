@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "d14f7b91fec6bcfbc1bf8a551bf6ab59b607656563c2b3525d938dbed34bc35e"
+      "contract_sha256": "befeb77dc7bb40394b46361d278f64f22cf5f42a324b973a9f2dc132c94bb2f3"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "1968a5ad6d2226fef5aceaad48cc7deaaf7ab3c361a7fc586c0291d084cee57e"
+      "contract_sha256": "4ef37eef98785186ba6410ec5c1fb6f2b9f6db3cad6ff7dd72825af5760c0095"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "39ec7c162883f4df54e6bb93b073f2a28010ccf65145ae523ed79f96ff4f4137"
+      "contract_sha256": "9c3ecfc09a43785f81ecae4458cf2256976b147449666581cbe7b61e4d02a0a4"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "5a2fa2a24794427f37699ec2ae4308a7fe41e183182e1a371f4a6708478ef640"
+      "contract_sha256": "a5c0a6e215021299e07e7638cbc795a9d34a6a658a6f47760b5283d63ef3135c"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "88b9a251d78037eed9579702766fe94162dd3a4c3165cf13ecf1d596de157018"
+      "contract_sha256": "af29626790876ba7ec0b329fed119ff8e4592a783e59c9bbc503ab54a1b04292"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "11f8ccf4c300ae32fa5449835cfa5b5524dd43f72f221a69b57807e236199dd4"
+      "contract_sha256": "3788c2a9220f0c52ab06b76845d4e1c17e58a6178ba25c88f31e5ec382da63f4"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "83c2cd770b4649fcba470395a4a519faca03578b760db11037c1511385b068e8"
+      "contract_sha256": "c746e017cb0c0d85fce656f0aa89d6c6ee7acc4ff4e720c6921b7e6b1b535d7b"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "5fca4d246417feb68d11da6a0af4047137ab837c449b74ea295d1ce209f5ad80"
+      "contract_sha256": "169bdec38892a35c0a5d7ef8e75ce0318a25f886c941cf234bd670f984e52296"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "040306c767deeacc73c90ec63447c56f1a7132760217836632ae5f7b5307d740"
+      "contract_sha256": "95d54d11cf30a312c2b27ec257abdaf25fd2ca9fb8bc2cae6c7192d23e4c58ab"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "24d8a2a5bb5219b9160eb14eb76e383192574f767dadc1f780846f5c01b58c2d"
+      "contract_sha256": "8faa8c7b2d72c084db8d269192d61d1a9e76c9f5fa6fff138e0b35db72789e59"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d93e0f431426319314fe2dc82c6d20e996772007a55bb3342dcdbd0e95ed5e9c"
+      "contract_sha256": "640e4ef33744d17ac6d07224a4181d476de2ef0dd596f5be4475c2d2755b7e2b"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -54,12 +54,36 @@
       "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
     },
     {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "contract_sha256": "4ce05185a1ec76f6f2bea97630dc85ba0f1070dbc116bb153ffb31f1c03cfeb7"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "contract_sha256": "7f1f47cb2b71f1cc2037ba8177fa222cb2116ba1034a11bbd71336df73379f39"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "contract_sha256": "b0f40cb10455d8a2a276ae5d583cabd1989cdb660c7ed6bb421774c0b0148301"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "contract_sha256": "c3d3537442662c546106b0e8c1a0f8d97bf584c5d98fe8a292343c18fdf99ba0"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "contract_sha256": "cb85fedd1f57a72ebff37387b721efaab9ec8fe6b3d8e564f19d7ce9aecfea65"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "contract_sha256": "dd8b2d7c8ad86f70ffaf25a9b0c7d106633b0b9fba9cfe2ce5d3498710d5f72e"
+    },
+    {
       "id": "x86-64.shr.m32-cl.unsupported",
       "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "acb63ef921b07185c10102434f4e687be2909573e68455e18d0254ff718456f0"
+      "contract_sha256": "1addd759d36ee68b68af3f66409f52356666ae3f6c4d7fba3140a7304b76a4a7"
     }
   ],
   "changes": [
@@ -426,74 +450,218 @@
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
       "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
-      "to_sha256": "d14f7b91fec6bcfbc1bf8a551bf6ab59b607656563c2b3525d938dbed34bc35e",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
       "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
-      "to_sha256": "1968a5ad6d2226fef5aceaad48cc7deaaf7ab3c361a7fc586c0291d084cee57e",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
       "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
-      "to_sha256": "39ec7c162883f4df54e6bb93b073f2a28010ccf65145ae523ed79f96ff4f4137",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
       "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
-      "to_sha256": "5a2fa2a24794427f37699ec2ae4308a7fe41e183182e1a371f4a6708478ef640",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-flag-add",
       "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
-      "to_sha256": "88b9a251d78037eed9579702766fe94162dd3a4c3165cf13ecf1d596de157018",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
       "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
-      "to_sha256": "11f8ccf4c300ae32fa5449835cfa5b5524dd43f72f221a69b57807e236199dd4",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
       "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
-      "to_sha256": "83c2cd770b4649fcba470395a4a519faca03578b760db11037c1511385b068e8",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
       "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
-      "to_sha256": "5fca4d246417feb68d11da6a0af4047137ab837c449b74ea295d1ce209f5ad80",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
       "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
-      "to_sha256": "040306c767deeacc73c90ec63447c56f1a7132760217836632ae5f7b5307d740",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
       "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
-      "to_sha256": "24d8a2a5bb5219b9160eb14eb76e383192574f767dadc1f780846f5c01b58c2d",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
       "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
-      "to_sha256": "d93e0f431426319314fe2dc82c6d20e996772007a55bb3342dcdbd0e95ed5e9c",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": null,
+      "to_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": null,
+      "to_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": null,
+      "to_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": null,
+      "to_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": null,
+      "to_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": null,
+      "to_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
       "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
-      "to_sha256": "acb63ef921b07185c10102434f4e687be2909573e68455e18d0254ff718456f0",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+      "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "to_sha256": "befeb77dc7bb40394b46361d278f64f22cf5f42a324b973a9f2dc132c94bb2f3",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "to_sha256": "4ef37eef98785186ba6410ec5c1fb6f2b9f6db3cad6ff7dd72825af5760c0095",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "to_sha256": "9c3ecfc09a43785f81ecae4458cf2256976b147449666581cbe7b61e4d02a0a4",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "to_sha256": "a5c0a6e215021299e07e7638cbc795a9d34a6a658a6f47760b5283d63ef3135c",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "to_sha256": "af29626790876ba7ec0b329fed119ff8e4592a783e59c9bbc503ab54a1b04292",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "to_sha256": "3788c2a9220f0c52ab06b76845d4e1c17e58a6178ba25c88f31e5ec382da63f4",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "to_sha256": "c746e017cb0c0d85fce656f0aa89d6c6ee7acc4ff4e720c6921b7e6b1b535d7b",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "to_sha256": "169bdec38892a35c0a5d7ef8e75ce0318a25f886c941cf234bd670f984e52296",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "to_sha256": "95d54d11cf30a312c2b27ec257abdaf25fd2ca9fb8bc2cae6c7192d23e4c58ab",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "to_sha256": "8faa8c7b2d72c084db8d269192d61d1a9e76c9f5fa6fff138e0b35db72789e59",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "to_sha256": "640e4ef33744d17ac6d07224a4181d476de2ef0dd596f5be4475c2d2755b7e2b",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "to_sha256": "4ce05185a1ec76f6f2bea97630dc85ba0f1070dbc116bb153ffb31f1c03cfeb7",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "to_sha256": "7f1f47cb2b71f1cc2037ba8177fa222cb2116ba1034a11bbd71336df73379f39",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "to_sha256": "b0f40cb10455d8a2a276ae5d583cabd1989cdb660c7ed6bb421774c0b0148301",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "to_sha256": "c3d3537442662c546106b0e8c1a0f8d97bf584c5d98fe8a292343c18fdf99ba0",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "to_sha256": "cb85fedd1f57a72ebff37387b721efaab9ec8fe6b3d8e564f19d7ce9aecfea65",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "to_sha256": "dd8b2d7c8ad86f70ffaf25a9b0c7d106633b0b9fba9cfe2ce5d3498710d5f72e",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "to_sha256": "1addd759d36ee68b68af3f66409f52356666ae3f6c4d7fba3140a7304b76a4a7",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
     }
   ],
   "observation_contracts": [
@@ -530,7 +698,13 @@
     {
       "id": "ordinary.arithmetic.flag_add.v6",
       "case": "differential/arithmetic/flag_add",
-      "contract_sha256": "a87b722ab76988bd4773e277fa09c0e6ecdf977db18edd2dd110ec958e6cfd3a",
+      "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v7",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "525a6152177780dfc4e645cb5300dc1d47637176430b1f00d1fde03521ac164a",
       "active": true
     },
     {
@@ -548,7 +722,13 @@
     {
       "id": "ordinary.arithmetic.observe_add_byte.v3",
       "case": "differential/arithmetic/observe_add_byte",
-      "contract_sha256": "519e5818b0bead5de681c5843b5052c1df63e6bd4e1509e7ccfefe0b1341c9bb",
+      "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v4",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "01c559fb000e1845e49698da5cee9443a3e353ffb527fb059e594388119d5805",
       "active": true
     },
     {
@@ -566,7 +746,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ah.v3",
       "case": "differential/arithmetic/observe_mov_ah",
-      "contract_sha256": "33d8cb8c24f47f92697164c4affabae609a7d7128b63dbee1050e053f980ba9c",
+      "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "5043b663de7e8907def2f749ee257f7f995d22d8e4c6cd16eabe683c11e454bd",
       "active": true
     },
     {
@@ -584,7 +770,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ax.v3",
       "case": "differential/arithmetic/observe_mov_ax",
-      "contract_sha256": "1a076bc8d56c25b5e9160ae67d01363d366dbc0756dad5060ebc67d866213d84",
+      "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "5c7b81760b78310fb140c035fbf150cded2f2f3ba29030def95be13adeba72ad",
       "active": true
     },
     {
@@ -602,7 +794,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_eax.v3",
       "case": "differential/arithmetic/observe_mov_eax",
-      "contract_sha256": "d94eec66970ee2dff5dd9516df3dd86db6bf1114c98c162dfb6a8a6759db5437",
+      "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "00246ceb447603f56dd739569f155ff7aa5dd5d9411e431fe8a3d30d35468255",
       "active": true
     },
     {
@@ -620,7 +818,85 @@
     {
       "id": "ordinary.arithmetic.observe_shr_dword.v3",
       "case": "differential/arithmetic/observe_shr_dword",
-      "contract_sha256": "97f19b31b3b74dbb5fdb6ef252d861cceed9dc76e6085e7b94f5c302e8758f42",
+      "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "209eff8158cb4b47b54f85e25ea212c11d0ef70cb22fc80cfe0afb748563f58e",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "34a8a7767311dd96290b437925fb4b01b862d2c9aa3a1bd7a0b381d0bd5e2f04",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "5e2ae67fab8cf9259d99c885290d3253546f1f2b2875b49c09dd4ab0e9d3e70e",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "11d536a2cb6d3562476facce1dfc117d8358dd4c875bf548bdcfd7740eb08b47",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "24fc3dfb8e458c8b7ef290f369b2e8adfa11521d18be511c17f8f4030f8b4efd",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "205f7cfddb24e82e948d833784640024f379a758b47083e7f03527b60b63c9a9",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "20bd2ec6a41848e64d6061917e96938d3450f9f6097d4d34b25aeb4ed252e26f",
       "active": true
     },
     {
@@ -656,7 +932,13 @@
     {
       "id": "ordinary.arithmetic.shift_dword.v6",
       "case": "differential/arithmetic/shift_dword",
-      "contract_sha256": "95c3be380d94d832224ad2901a2e449211a167a39acb0fd1f3a09f684c02b1e7",
+      "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v7",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "ad6f5c9296dd6b76c38da6afe97d611b1d8a485a029e81b94f683610b778de34",
       "active": true
     }
   ],
@@ -898,56 +1180,208 @@
       "from_id": "ordinary.arithmetic.flag_add.v5",
       "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
       "to_id": "ordinary.arithmetic.flag_add.v6",
-      "to_sha256": "a87b722ab76988bd4773e277fa09c0e6ecdf977db18edd2dd110ec958e6cfd3a",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_add_byte",
       "from_id": "ordinary.arithmetic.observe_add_byte.v2",
       "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
       "to_id": "ordinary.arithmetic.observe_add_byte.v3",
-      "to_sha256": "519e5818b0bead5de681c5843b5052c1df63e6bd4e1509e7ccfefe0b1341c9bb",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ah",
       "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
       "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
       "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
-      "to_sha256": "33d8cb8c24f47f92697164c4affabae609a7d7128b63dbee1050e053f980ba9c",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ax",
       "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
       "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
       "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
-      "to_sha256": "1a076bc8d56c25b5e9160ae67d01363d366dbc0756dad5060ebc67d866213d84",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_eax",
       "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
       "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
       "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
-      "to_sha256": "d94eec66970ee2dff5dd9516df3dd86db6bf1114c98c162dfb6a8a6759db5437",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_shr_dword",
       "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
       "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
       "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
-      "to_sha256": "97f19b31b3b74dbb5fdb6ef252d861cceed9dc76e6085e7b94f5c302e8758f42",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/shift_dword",
       "from_id": "ordinary.arithmetic.shift_dword.v5",
       "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "to_id": "ordinary.arithmetic.shift_dword.v6",
-      "to_sha256": "95c3be380d94d832224ad2901a2e449211a167a39acb0fd1f3a09f684c02b1e7",
-      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+      "to_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_alias.v1",
+      "to_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "to_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "to_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_shift.v1",
+      "to_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_join.v1",
+      "to_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_stack.v1",
+      "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "to_id": "ordinary.arithmetic.flag_add.v7",
+      "to_sha256": "525a6152177780dfc4e645cb5300dc1d47637176430b1f00d1fde03521ac164a",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "to_sha256": "01c559fb000e1845e49698da5cee9443a3e353ffb527fb059e594388119d5805",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "to_sha256": "5043b663de7e8907def2f749ee257f7f995d22d8e4c6cd16eabe683c11e454bd",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "to_sha256": "5c7b81760b78310fb140c035fbf150cded2f2f3ba29030def95be13adeba72ad",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "to_sha256": "00246ceb447603f56dd739569f155ff7aa5dd5d9411e431fe8a3d30d35468255",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "to_sha256": "209eff8158cb4b47b54f85e25ea212c11d0ef70cb22fc80cfe0afb748563f58e",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "to_id": "ordinary.arithmetic.shift_dword.v7",
+      "to_sha256": "ad6f5c9296dd6b76c38da6afe97d611b1d8a485a029e81b94f683610b778de34",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.v2",
+      "to_sha256": "34a8a7767311dd96290b437925fb4b01b862d2c9aa3a1bd7a0b381d0bd5e2f04",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "to_sha256": "5e2ae67fab8cf9259d99c885290d3253546f1f2b2875b49c09dd4ab0e9d3e70e",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "to_sha256": "11d536a2cb6d3562476facce1dfc117d8358dd4c875bf548bdcfd7740eb08b47",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.v2",
+      "to_sha256": "205f7cfddb24e82e948d833784640024f379a758b47083e7f03527b60b63c9a9",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.v2",
+      "to_sha256": "24fc3dfb8e458c8b7ef290f369b2e8adfa11521d18be511c17f8f4030f8b4efd",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.v2",
+      "to_sha256": "20bd2ec6a41848e64d6061917e96938d3450f9f6097d4d34b25aeb4ed252e26f",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
     }
   ]
 }

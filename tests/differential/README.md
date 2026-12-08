@@ -359,7 +359,9 @@ The gate publishes a job summary and `build/differential/coverage/coverage.json`
 
 The same hosted gate enforces the explicitly selected qualification claims in
 its `coverage_report.py` invocation using repeatable `--require-qualified FORM_ID`
-arguments. It currently selects the two bounded ADD/SHR observation claims.
+arguments. It selects seven bounded ADD/MOV/SHR observation claims and six
+CPU.3d sequence claims (aliases, carry/borrow, flag preservation, dynamic shift,
+control-flow join and stack/internal-call dependencies).
 Instruction-support PRs add their actual instruction-form IDs to that visible
 workflow argument list; an observation claim cannot substitute for an instruction
 claim. The owner passes its freshly validated in-memory evidence to qualification,
@@ -375,6 +377,23 @@ and incompatible identities remain distinct at the scope actually established.
 Fixture/helper/manifest/comparison changes require a reviewed observation-contract
 transition even after fresh execution matches updated expectations.
 [Authoritative contract and workflow](../../docs/instruction-qualification.md#existing-hosted-evidence-producer)
+
+The six `arithmetic/sequence_*` fixtures use the existing integer driver and
+200 deterministic scalar projections per configuration. Their entire ordered
+input matrices and exact streams are checked by `test_sequence_observations.py`;
+linked shape checks bind the dependency, projection and call boundaries.
+Their baseline/O2 native comparisons and Debug/Release Wine references remain
+mandatory separate evidence. Supplemental GNU x64 mutation experiments reuse
+the existing scalar harness and do not publish ordinary qualification receipts:
+
+```sh
+python3 -B tests/differential/test_sequence_observations.py
+python3 -B tests/differential/test_sequence_observations.py --native-controls build/tmp/sequence-controls.json
+```
+
+The optional second command requires Linux x64 and installed GNU C++/binutils.
+[CPU.3d scope, LLVM analysis, evidence and limitations](../../docs/research/cpu3d-implementation.md)
+describes the actual projections and reproduction of the separate IR experiment.
 
 | Coverage status | Evidence |
 | --- | --- |
