@@ -1,4 +1,5 @@
 #include "lift/image_memory.h"
+#include "target/native_abi.h"
 
 #include "forge/guest_range.h"
 #include "forge/process.h"
@@ -227,8 +228,9 @@ namespace forge::x86 {
                 ir.CreateLoad(ir.getPtrTy(), ir.CreateStructGEP(backingType, backing, 1));
             auto *initialBytes = ir.CreateGEP(ir.getInt8Ty(), immutable, backingOffset);
 
-            auto *materialized = StructType::get(ir.getInt64Ty(), ir.getInt64Ty(), ir.getPtrTy(),
-                                                 ir.getInt32Ty(), ir.getPtrTy());
+            auto *materialized = nativeStruct(
+                ir.getContext(), "forge_rt_image_region",
+                {ir.getInt64Ty(), ir.getInt64Ty(), ir.getPtrTy(), ir.getInt32Ty(), ir.getPtrTy()});
             auto *liveRow = ir.CreateInBoundsGEP(materialized, regions, regionIndex);
             auto *liveBytes =
                 ir.CreateLoad(ir.getPtrTy(), ir.CreateStructGEP(materialized, liveRow, 2));
@@ -315,8 +317,8 @@ namespace forge::x86 {
             if (!writable) {
                 auto *immutable = artifactConstant(
                     module, immutableBytes(module.getContext(), bytes, size), "image.immutable");
-                return ConstantStruct::getAnon(
-                    {ir.getInt64(size), immutable, null, ir.getInt64(0)});
+                return nativeConstant(ir.getContext(), "forge_rt_backing",
+                                      {ir.getInt64(size), immutable, null, ir.getInt64(0)});
             }
 
             // The runtime zero-fills the virtual extent. Store only the initialized PE
@@ -328,9 +330,10 @@ namespace forge::x86 {
                 }
 
                 auto *data = ConstantDataArray::getString(module.getContext(), source, false);
-                fragments.push_back(ConstantStruct::getAnon(
-                    {ir.getInt64(offset), ir.getInt64(source.size()),
-                     artifactConstant(module, data, "image.fragment.bytes")}));
+                fragments.push_back(
+                    nativeConstant(ir.getContext(), "forge_rt_fragment",
+                                   {ir.getInt64(offset), ir.getInt64(source.size()),
+                                    artifactConstant(module, data, "image.fragment.bytes")}));
             };
             add(0, bytes.prefix);
 
@@ -338,9 +341,10 @@ namespace forge::x86 {
                 add(fragment.offset, fragment.bytes);
             }
 
-            return ConstantStruct::getAnon({ir.getInt64(size), null,
-                                            artifactTable(module, fragments, "image.fragments"),
-                                            ir.getInt64(fragments.size())});
+            return nativeConstant(ir.getContext(), "forge_rt_backing",
+                                  {ir.getInt64(size), null,
+                                   artifactTable(module, fragments, "image.fragments"),
+                                   ir.getInt64(fragments.size())});
         }
 
         struct ProtectionMetadata {
@@ -362,9 +366,10 @@ namespace forge::x86 {
             metadata.refinesSection |= runs.size() > 1 || runs.front().begin > section.begin ||
                                        runs.back().end < section.end;
             for (const auto run : runs) {
-                metadata.loaderPages.push_back(ConstantStruct::getAnon(
-                    {ir.getInt32(static_cast<uint32_t>(run.begin)),
-                     ir.getInt32(static_cast<uint32_t>((run.end - 1) & ~mask))}));
+                metadata.loaderPages.push_back(
+                    nativeConstant(ir.getContext(), "forge_rt_loader_pages",
+                                   {ir.getInt32(static_cast<uint32_t>(run.begin)),
+                                    ir.getInt32(static_cast<uint32_t>((run.end - 1) & ~mask))}));
             }
         }
 
@@ -400,9 +405,10 @@ namespace forge::x86 {
                     section->rva % FORGE_RT_GUEST_PAGE_SIZE == 0) {
                     appendLoaderPages(metadata, extent, affected, ir);
                 }
-                metadata.sections.push_back(ConstantStruct::getAnon(
-                    {ir.getInt32(section->rva), ir.getInt32(section->virtualSize),
-                     ir.getInt32(flags)}));
+                metadata.sections.push_back(
+                    nativeConstant(ir.getContext(), "forge_rt_section_protection",
+                                   {ir.getInt32(section->rva), ir.getInt32(section->virtualSize),
+                                    ir.getInt32(flags)}));
             }
             return metadata;
         }
@@ -414,9 +420,10 @@ namespace forge::x86 {
             SmallVector<Constant *> imports;
 
             for (const auto &[dll, name] : required) {
-                imports.push_back(ConstantStruct::getAnon(
-                    {ir.CreateGlobalString(dll, "service.dll", 0, &module),
-                     ir.CreateGlobalString(name, "service.name", 0, &module)}));
+                imports.push_back(
+                    nativeConstant(ir.getContext(), "forge_rt_import",
+                                   {ir.CreateGlobalString(dll, "service.dll", 0, &module),
+                                    ir.CreateGlobalString(name, "service.name", 0, &module)}));
             }
 
             return imports;
@@ -445,17 +452,19 @@ namespace forge::x86 {
             for (const auto &[rva, kind] : dataImports) {
                 rows.push_back({loadBase + rva, importSlotWidth, index,
                                 slots.data.size() * importSlotWidth, FORGE_RT_READ});
-                slots.data.push_back(
-                    ConstantStruct::getAnon({ir.getInt32(rva), ir.getInt32(kind)}));
+                slots.data.push_back(nativeConstant(ir.getContext(), "forge_rt_data_import",
+                                                    {ir.getInt32(rva), ir.getInt32(kind)}));
             }
 
             for (const auto &[rva, service] : functionImports) {
                 const auto offset = (slots.data.size() + slots.functions.size()) * importSlotWidth;
                 rows.push_back({loadBase + rva, importSlotWidth, index, offset, FORGE_RT_READ});
-                auto *target = ConstantStruct::getAnon(
+                auto *target = nativeConstant(
+                    ir.getContext(), "forge_rt_import",
                     {ir.CreateGlobalString(service->dll, "service.dll", 0, &module),
                      ir.CreateGlobalString(service->name, "service.name", 0, &module)});
-                slots.functions.push_back(ConstantStruct::getAnon({ir.getInt32(rva), target}));
+                slots.functions.push_back(nativeConstant(
+                    ir.getContext(), "forge_rt_function_import", {ir.getInt32(rva), target}));
             }
 
             std::ranges::sort(rows, {}, &forge_rt_region_template::start);
@@ -1229,7 +1238,9 @@ namespace forge::x86 {
                                                ir.getInt64(interval.end - interval.begin), ptr};
 
                 fields.append(attributes);
-                rows.push_back(ConstantStruct::getAnon(fields));
+                rows.push_back(
+                    checked ? nativeConstant(ir.getContext(), "forge_rt_image_region", fields)
+                            : ConstantStruct::getAnon(fields));
             }
         }
 
@@ -1244,9 +1255,10 @@ namespace forge::x86 {
         EmittedImage result{table ? resolver(module, table, checked) : nullptr, nullptr};
 
         if (checked) {
-            auto *descriptor = ConstantStruct::getAnon(
-                {ir.getInt64(loadBase), ir.getInt64(sizeOfImage),
-                 table ? static_cast<Constant *>(table) : null, ir.getInt64(rows.size())});
+            auto *descriptor = nativeConstant(ir.getContext(), "forge_rt_image",
+                                              {ir.getInt64(loadBase), ir.getInt64(sizeOfImage),
+                                               table ? static_cast<Constant *>(table) : null,
+                                               ir.getInt64(rows.size())});
             auto *storage =
                 new GlobalVariable(module, descriptor->getType(), true, GlobalValue::PrivateLinkage,
                                    descriptor, "forge_checked_image");
@@ -1294,9 +1306,10 @@ namespace forge::x86 {
 
         SmallVector<Constant *> intervals;
         for (const auto &row : rows) {
-            intervals.push_back(ConstantStruct::getAnon(
-                {ir.getInt64(row.start), ir.getInt64(row.size), ir.getInt64(row.backing),
-                 ir.getInt64(row.offset), ir.getInt32(row.permissions)}));
+            intervals.push_back(nativeConstant(ir.getContext(), "forge_rt_region_template",
+                                               {ir.getInt64(row.start), ir.getInt64(row.size),
+                                                ir.getInt64(row.backing), ir.getInt64(row.offset),
+                                                ir.getInt32(row.permissions)}));
         }
 
         auto *storageTable = artifactTable(module, storage, "image.backings");
@@ -1317,7 +1330,8 @@ namespace forge::x86 {
             version = FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION;
         }
 
-        auto *descriptor = ConstantStruct::getAnon(
+        auto *descriptor = nativeConstant(
+            ir.getContext(), "forge_rt_artifact",
             {ir.getInt32(version), ir.getInt64(loadBase), ir.getInt64(sizeOfImage),
              ir.getInt64(group.root()), ir.getInt64(group.image().module().entryPoint),
              storageTable, ir.getInt64(storage.size()), regionTable, ir.getInt64(intervals.size()),
@@ -1326,25 +1340,31 @@ namespace forge::x86 {
 
         auto *name = ir.CreateGlobalString(group.image().module().path.filename().string(),
                                            "image.executable.name", 0, &module);
-        auto *named = ConstantStruct::getAnon({descriptor, name});
-        auto *crt =
-            ConstantStruct::getAnon({named, artifactTable(module, slots.data, "image.data.imports"),
-                                     ir.getInt64(slots.data.size())});
-        auto *functions = ConstantStruct::getAnon(
-            {crt, artifactTable(module, slots.functions, "image.function.imports"),
-             ir.getInt64(slots.functions.size())});
-        auto *pe = ConstantStruct::getAnon({functions, ir.getInt16(group.image().subsystem())});
+        auto *named =
+            nativeConstant(ir.getContext(), "forge_rt_named_artifact", {descriptor, name});
+        auto *crt = nativeConstant(ir.getContext(), "forge_rt_crt_artifact",
+                                   {named, artifactTable(module, slots.data, "image.data.imports"),
+                                    ir.getInt64(slots.data.size())});
+        auto *functions =
+            nativeConstant(ir.getContext(), "forge_rt_function_import_artifact",
+                           {crt, artifactTable(module, slots.functions, "image.function.imports"),
+                            ir.getInt64(slots.functions.size())});
+        auto *pe = nativeConstant(ir.getContext(), "forge_rt_pe_artifact",
+                                  {functions, ir.getInt16(group.image().subsystem())});
 
         if (dynamicProtection) {
-            pe = ConstantStruct::getAnon(
+            pe = nativeConstant(
+                ir.getContext(), "forge_rt_protection_artifact",
                 {pe, artifactTable(module, protection.sections, "image.section.protections"),
                  ir.getInt64(protection.sections.size())});
         }
         if (version >= FORGE_RT_QUERY_HEADER_ARTIFACT_VERSION) {
-            pe = ConstantStruct::getAnon({pe, ir.getInt32(queryHeaderSize)});
+            pe = nativeConstant(ir.getContext(), "forge_rt_query_header_artifact",
+                                {pe, ir.getInt32(queryHeaderSize)});
         }
         if (version == FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION) {
-            pe = ConstantStruct::getAnon(
+            pe = nativeConstant(
+                ir.getContext(), "forge_rt_loader_pages_artifact",
                 {pe, artifactTable(module, protection.loaderPages, "image.loader.pages"),
                  ir.getInt64(protection.loaderPages.size())});
         }

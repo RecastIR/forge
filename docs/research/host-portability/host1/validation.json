@@ -1,0 +1,162 @@
+{
+  "schema": "forge.host1.local-validation.v1",
+  "recorded_utc": "2026-12-08T18:25:07.565869+00:00",
+  "status": "local-evidence-complete; required-native-and-full-quality-gates-open",
+  "scope": "Local source-bound implementation validation; no new native host or instruction qualification.",
+  "original_production_baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+  "integrated_review_base": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "implementation_producer": "eb9eea914ecc6380643efdfeb92a4872d1186416",
+  "producer_tree": "08a23de8e8552457c6e5eb6d58c10329bd894999",
+  "source_publication": {
+    "actual_tested_producer": "eb9eea914ecc6380643efdfeb92a4872d1186416",
+    "source_publication_commit": "787c994fb99d9be06ae0b5e059b4cda5675028b7",
+    "base_commit": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "actual_tested_tree": "08a23de8e8552457c6e5eb6d58c10329bd894999",
+    "published_tree": "08a23de8e8552457c6e5eb6d58c10329bd894999",
+    "tree_equality_verified": true,
+    "binary_blob_sha": "0a1d320ce5478ad267bcdb09bd777c097249a00c",
+    "reason": "Local Git HTTPS credentials were unavailable. GitHub Git Data tools published the exact tested source tree with independent commit metadata. Actual test receipts retain the local producer identity; its Git bundle is retained."
+  },
+  "execution_environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "overrides": {
+      "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+      "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+      "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+      "CXXFLAGS": "-fno-rtti",
+      "FORGE_STYLE_BASE": "7cfd438fa77baa7feff14261b03a206b8738ffe5"
+    }
+  },
+  "native_profile": {
+    "schema": 1,
+    "profile": "darwin-arm64-v1",
+    "triple": "arm64-apple-macosx11.0.0",
+    "cpu": "generic",
+    "features": "",
+    "deployment": "11.0.0",
+    "abi": "darwin-arm64",
+    "object_format": "Mach-O",
+    "relocation": "pic",
+    "code_model": "small"
+  },
+  "source_integrity": {
+    "capture_source_counts": {
+      "debug": 670,
+      "runtime": 577,
+      "release": 648
+    },
+    "union_source_files": 670,
+    "all_captures_source_stable": true,
+    "all_source_bytes_match_worktree_and_committed_producer": true
+  },
+  "captures": [
+    {
+      "id": "debug",
+      "receipt": "final/local/receipt.json",
+      "configured_ctests": 43,
+      "ctest_status": "passed",
+      "build_status": "passed",
+      "format_status": "passed",
+      "full_lint_status": "blocked",
+      "full_lint_exit_code": 2,
+      "supplemental_changed_lint_status": "passed",
+      "supplemental_changed_lint_translation_units": 25
+    },
+    {
+      "id": "release-compiler",
+      "receipt": "final/release/provenance.json",
+      "configured_ctests": 6,
+      "ctest_status": "passed",
+      "scope": "Supplemental Linux x86_64 Release compiler and cross-target ABI/object checks; not Darwin native execution"
+    },
+    {
+      "id": "runtime-release-and-sanitizers",
+      "receipt": "final/runtime/commands.json",
+      "release_ctests": 7,
+      "release_status": "passed",
+      "default_sanitizer_tests_attempted": 2,
+      "default_sanitizer_status": "blocked-at-LSan-shutdown",
+      "default_sanitizer_exit_code": 8,
+      "asan_ubsan_supplemental_tests": 7,
+      "asan_ubsan_supplemental_status": "passed",
+      "supplemental_environment": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "instrumentation_scope": "runtime and runtime tests only; forge_core is not instrumented"
+    }
+  ],
+  "baseline_observations": [
+    {
+      "scope": "GCC Debug runtime-only",
+      "passed_ctests": 5,
+      "log": "baseline/runtime-LastTest.log",
+      "provenance_limit": "Retained CTest log and cache only; no outer command receipt or before/after source manifest was captured."
+    },
+    {
+      "scope": "Clang/LLVM compiler core and fixture subset",
+      "passed_ctests": 9,
+      "log": "baseline/host1-baseline-core-ctest.log"
+    },
+    {
+      "scope": "Four historical/diagnostic/qualification consumer suites",
+      "passed_ctests": 4,
+      "log": "baseline/host1-baseline-evidence-ctest.log"
+    }
+  ],
+  "development_observations": {
+    "prefix": "development/",
+    "scope": "Uncommitted/pre-final development and integration observations; not attributed to eb9eea9 execution.",
+    "retained": true
+  },
+  "review_transitions": {
+    "record": "review/transitions.json",
+    "retained_accepted_contracts": 8,
+    "successor_contracts": [
+      "ordinary.arithmetic.flag_add.v5",
+      "ordinary.arithmetic.shift_dword.v5"
+    ]
+  },
+  "retained_archive": {
+    "path": "linux-eb9eea9-local.zip",
+    "bytes": 1310868,
+    "sha256": "280742df9929d57479002bb9e9dfb4283e5b7854e726cbd0afb316049a3d968f"
+  },
+  "retained_inventory": {
+    "path": "retained-files.json",
+    "bytes": 268685,
+    "sha256": "9babbcc30050efa884cad8fc18a0bfea0f22a2bf9c6af49a411d3415d3e0ad3b"
+  },
+  "producer_history": {
+    "path": "producer.bundle",
+    "bytes": 236732,
+    "sha256": "d94ee3040ecadb522ed14da9f552a2a4ca580042955df7e13ff781d2a24fce63",
+    "required_revisions": [
+      "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+      "800a1d745473c676c4ab978b728bf84ac67e60b2"
+    ],
+    "producer_ref": "refs/host1-bundle/producer-eb9eea9"
+  },
+  "retention_boundary": {
+    "generated_guest_inputs": "All 266 files for each final compiler configuration retained as bytes, with SHA-256 and lengths.",
+    "probe_and_profile": "Target-C LLVM IR, canonical profile, generated native header and configuration metadata retained as bytes.",
+    "build_products_and_tools": "Identified by exact paths, SHA-256, byte length and configuration; large binaries are not duplicated in the archive.",
+    "transient_native_test_artifacts": "Archive/object mutation fixtures follow normal test cleanup; no retained binary hash is claimed for those transient files.",
+    "compiler_source": "Exact tested Git commits retained in producer.bundle; source identity maps independently checked against Git and current bytes."
+  },
+  "native_darwin_execution_qualified_by_this_record": false,
+  "windows_native_execution_qualified_by_this_record": false,
+  "instruction_qualification_granted_by_this_record": false,
+  "limitations": [
+    "Linux x86_64 CTests and cross-generated objects do not execute Darwin or Windows native products.",
+    "The full make lint invocation failed its complete compile-inventory requirement; 25-unit supplemental analysis does not replace it.",
+    "The required default sanitizer gate failed at LeakSanitizer shutdown under the environment's ptrace restriction. Disabling leak detection is supplemental only.",
+    "The compiler core was not sanitizer-instrumented in these captures.",
+    "Native Darwin Debug/Release, integration, differential, full sanitizer and required hosted quality gates remain separate required evidence.",
+    "Historical BUILD full-Git replay is an existing hosted gate; hermetic historical-contract controls do not replace it.",
+    "Windows native backend and full R/W/D qualification remain downstream HOST.2/3 obligations.",
+    "Remote source publication has a different commit identity with the same tree; local results remain attributed only to the actual tested producer."
+  ]
+}

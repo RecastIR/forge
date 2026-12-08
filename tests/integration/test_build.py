@@ -251,7 +251,8 @@ class BuildConfig(BuildCase):
         self.invoke(CMAKE, "--build", build, env=env)
         self.assertTrue((build / "libforge_runtime.a").is_file())
         native_tests = {"runtime_contract", "runtime_process_admission", "runtime_memory_qualification",
-                        "runtime_sleep_adapter", "runtime_c_smoke"}
+                        "runtime_sleep_adapter", "runtime_host_output", "runtime_startup_contract",
+                        "runtime_c_smoke"}
         self.assertEqual(self.configured_tests(build, env), native_tests)
         self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
 
@@ -327,13 +328,15 @@ class BuildConfig(BuildCase):
         self.assertNotIn("forge", targets)
         self.assertIn("forge_core", targets)
         self.invoke(CMAKE, "--build", build, "--target", "forge_native_harness", "lift_command",
-                    "executable_contract")
+                    "executable_contract", "target_contract")
         self.assertFalse((build / "libforge_runtime.a").exists())
-        self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "-R", "^(lift_command|executable_contract|executable_object)$",
+        self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "-R",
+                    "^(lift_command|executable_contract|executable_object|target_contract|native_archive_contract)$",
                     "--output-on-failure", "--no-tests=error")
         names = self.configured_tests(build)
         self.assertTrue({"fixtures", "input_lifetime", "recovery_contract", "lift_contract",
-                         "lift_command", "build_config", "executable_contract"} <= names)
+                         "lift_command", "build_config", "executable_contract", "target_contract",
+                         "native_archive_contract", "runtime_host_output", "runtime_startup_contract"} <= names)
         if WITH_CLI == "1":
             self.assertIn("executable_object", names)
         self.assertFalse({"cli", "codegen", "native", "differential", "build_provisioning",
@@ -401,19 +404,79 @@ class BuildConfig(BuildCase):
             (tools / name).symlink_to(LLVM_BIN / name)
         return package, tools
 
+    def test_core_abi_observation_requires_only_selected_clang(self):
+        package, tools = self.llvm_package_with_tools("clang")
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        configured = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", env=env)
+        self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
+        cache = read_cache(self.tmp / "configure")
+        self.assertEqual(Path(cache["clang"]), tools / "clang")
+        observation = self.tmp / "configure/compiler/native-abi.ll"
+        self.assertIn("@forge_native_layout_forge_rt_artifact", observation.read_text())
+        # These consumers are disabled. Their missing selected-package tools
+        # must not turn into new compiler-core requirements or PATH selections.
+        for tool in ("opt", "llc", "llvm-ar", "llvm-mc", "lld-link", "llvm-dlltool"):
+            self.assertFalse((tools / tool).exists())
+            self.assertNotIn(tool, cache)
+
+    def test_missing_abi_clang_ignores_path(self):
+        package, tools = self.llvm_package_with_tools()
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        self.assertEqual(Path(shutil.which("clang", path=env["PATH"])), LLVM_BIN / "clang")
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", env=env)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Missing required LLVM tool 'clang'", " ".join(failed.stderr.split()))
+        self.assertFalse((tools / "clang").exists())
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
+    def test_rejects_unrelated_explicit_abi_clang(self):
+        package, _ = self.llvm_package_with_tools("clang")
+        other = self.tmp / "other clang"
+        other.write_text(f'#!/bin/sh\nexec {shlex.quote(str(LLVM_BIN / "clang"))} "$@"\n')
+        other.chmod(0o755)
+        self.assertIn("clang version", self.invoke(other, "--version"))
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF", f"-Dclang:FILEPATH={other}")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Conflicting clang", " ".join(failed.stderr.split()))
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
+    def test_selected_clang_must_produce_target_abi_observation(self):
+        package, tools = self.llvm_package_with_tools()
+        clang = tools / "clang"
+        # Run the actual selected compiler with an unavailable target. A real
+        # compilation failure must retain the ABI-observation diagnostic.
+        clang.write_text(f'#!/bin/sh\nexec {shlex.quote(str(LLVM_BIN / "clang"))} "$@" '
+                         '--target=unknown-unknown-unknown\n')
+        clang.chmod(0o755)
+        self.assertIn("clang version", self.invoke(clang, "--version"))
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Cannot independently observe the selected target's native ABI", " ".join(failed.stderr.split()))
+        # The native observer supplies its resolved CPU. LLVM 23 rejects that
+        # option for the unavailable target before diagnosing its triple.
+        self.assertIn("unsupported option '-mcpu=' for target 'unknown-unknown-unknown'", failed.stderr)
+        self.assertFalse((self.tmp / "configure/compiler/native-abi.ll").exists())
+
     def test_missing_differential_tool_ignores_path(self):
         if sys.platform != "darwin":
             self.skipTest("the differential harness configures on macOS")
-        package, _ = self.llvm_package_with_tools()
+        package, _ = self.llvm_package_with_tools("clang")
         env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
         failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=OFF",
                                     f"-DFORGE_DIFFERENTIAL_IR={self.tmp / 'lift.ll'}", env=env)
         self.assertNotEqual(failed.returncode, 0)
         self.assertIn("Missing required LLVM tool 'opt'", " ".join(failed.stderr.split()))
 
+    def test_missing_archive_tool_ignores_path(self):
+        package, _ = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang")
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=ON", env=env)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Missing required LLVM tool 'llvm-ar'", " ".join(failed.stderr.split()))
+
     def test_core_runtime_ir_uses_optional_tools_from_selected_package(self):
         self.env = self.build_environment(unmanaged=True)
-        package, tools = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang")
+        package, tools = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang", "llvm-ar")
         build = self.tmp / "core"
         env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
         configure = (CMAKE, "-S", SOURCE, "-B", build, f"-DLLVM_DIR={package}",
@@ -429,7 +492,8 @@ class BuildConfig(BuildCase):
         properties = {item["name"]: item["value"] for item in inventory["build_config"]["properties"]}
         self.assertEqual(properties["ENVIRONMENT"], ["FORGE_TEST_CCACHE="])
         partial = set(inventory)
-        self.assertTrue({"lift_contract", "runtime_contract", "runtime_c_smoke", "executable_contract"} <= partial)
+        self.assertTrue({"lift_contract", "runtime_contract", "runtime_host_output", "runtime_startup_contract",
+                         "runtime_c_smoke", "executable_contract", "target_contract", "native_archive_contract"} <= partial)
         self.assertFalse({"runtime_ir_smoke", "executable_object", "executable_readiness",
                           "native_executable", "native_console"} & partial)
 
