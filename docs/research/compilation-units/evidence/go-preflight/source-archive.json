@@ -1,0 +1,13 @@
+{
+  "reason": "Preserve producer inputs before BUILD.1 review corrections. Original preflight and raw diagnostics are unchanged.",
+  "source_snapshots": {
+    "tools/compilation-units/capture.go": {
+      "path": "capture.go.txt",
+      "sha256": "5853be281b38e1031d0741daaa02c0caf5016214956763222730f1b9f26f31eb"
+    },
+    "tools/compilation-units/capture_test.go": {
+      "path": "capture_test.go.txt",
+      "sha256": "c190161ff60feb09f25d992107c227c0c2a559565621973147bcb72f712ab52b"
+    }
+  }
+}

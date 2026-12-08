@@ -1,0 +1,31 @@
+{
+  "schema": "forge-build1v-hosted-attempt-v1",
+  "observed_at": "2026-12-08 15:45:38 UTC",
+  "producer_revision": "afe666e06457added4eb79a376232891ffb9f9ee",
+  "producer_tree": "0432d144cc4d63de0f8b8a7bd35bff2783c048fe",
+  "workflow_path": ".github/workflows/compilation-units-native.yml",
+  "run_id": 48095521342,
+  "run_attempt": 1,
+  "url": "https://github.com/RecastIR/forge/actions/runs/48095521342",
+  "event": "push",
+  "status": "queued",
+  "conclusion": null,
+  "jobs": [
+    {
+      "id": 147580425201,
+      "name": "qualify",
+      "status": "queued",
+      "conclusion": null,
+      "labels": [
+        "macos-26"
+      ],
+      "runner_name": "",
+      "started_at": "2026-12-08T15:35:55Z",
+      "completed_at": null,
+      "steps": []
+    }
+  ],
+  "native_qualified": false,
+  "qualification": "incomplete: no native observations exist while the selected job is queued",
+  "production_ci_status": "separate; known reference-capture failures remain CI.4"
+}

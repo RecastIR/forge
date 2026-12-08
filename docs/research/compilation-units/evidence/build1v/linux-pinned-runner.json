@@ -1,0 +1,17 @@
+{
+  "schema": "forge-build1v-capture-ledger-v1",
+  "scope": "Portable pinned Go qualification; no native mechanism success",
+  "producer_revision": "afe666e06457added4eb79a376232891ffb9f9ee",
+  "producer_tree": "0432d144cc4d63de0f8b8a7bd35bff2783c048fe",
+  "archive": "linux-pinned-runner.tar.gz",
+  "sha256": "625bdcdb1c0263c4416f02a37b69b9010d90a8284a76ac4c77601c99c5b07c5a",
+  "size": 3624361,
+  "host": "Linux x86_64",
+  "go_version": "go1.27.4",
+  "tests": "passed",
+  "vet": "passed",
+  "source_bound_build": "passed",
+  "execution": "blocked: native macOS ARM64 and selected Apple/LLVM tools required",
+  "offline_replay": "valid blocked capture, exit 2",
+  "native_qualified": false
+}
