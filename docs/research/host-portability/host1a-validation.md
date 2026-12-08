@@ -398,3 +398,106 @@ run and Linux captures cannot fill those requirements. The existing workflow
 and ordinary native allocations are retained; HOST.1a adds no workflow, retry
 budget, timeout change or new guest/host admission. PR #81 remains a draft and
 must remain unmerged until its production qualification requirements are met.
+
+## Merge reconciliation against main `9922c20`
+
+The follow-up conflict resolution integrates accepted main
+`9922c203d352dc5d20288d81103f142a4a7515ce` (BUILD.0c, ARCH.3 and BUILD.1a)
+with prior HOST head `1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4`.
+The exact tested merge producer is
+`668562a195a8fafc7aa23ca24cbf865003cef59a`, with tree
+`50b854764cbe93fc60bbce14ac243cd7f41cf669` and those two parents. It was fetched
+from GitHub and checked against the locally resolved tree before final
+qualification. The earlier captures above retain their original source and
+result identities; this section records a separate integration execution.
+
+### Conflict resolution and preserved contracts
+
+The twelve textual conflicts were resolved by preserving both parents' applicable
+behavior. Native output now uses BUILD.1a's detached `PublicationIdentity` and
+owned `NativeCompilation` handoff. It copies target/tool settings and the original
+artifact role, validates and serializes the source module, then permits the CLI
+to release its image, module and context before backend tools. HOST's optimized
+ABI admission, private archive snapshots, member compatibility, deployment floors
+and final publication checks remain active. Delayed publication rechecks archive
+aliases before acquiring its snapshots.
+
+The incoming input-publication fixture now supplies the legitimate resolved
+native target before its existing alias, rollback and I/O tests. This preserves
+their intended condition and the production admission checks. CMake and analysis
+ownership inventories retain both the backend-lifetime tests and all HOST tests.
+
+The benchmark merge keeps BUILD.0c's bounded validation and profiler cleanup,
+BUILD.1a's immutable observation contracts, and HOST's original BUILD.0 source
+fixture. A new [pinned BUILD.1a source fixture](../../../tests/benchmarks/compilation/fixtures/README.md)
+contains 22 exact files from accepted main for hermetic synthetic-source tests.
+It does not qualify HOST's changed compiler as the historical BUILD.1a producer.
+All eleven reviewed contract/identity maps and the original BUILD.0 fixture remain
+unchanged. The updated canonical host documents retain historical phases and
+record ARCH.1/ARCH.2 acceptance separately from pending ARCH.3 recommendations.
+
+The shared registry preserves all 66 distinct historical observation objects from
+both parents and adds thirteen current successors, for 79 objects. The seven
+ordinary cases select `.host1a.v3`; six sequence cases select `.host1a.v2`.
+All 21 form semantics remain unchanged. Eighteen projected digests change only
+with the selected observation references. Exact transitions are checked against
+both parents, with no historical execution reassigned to the merge.
+
+### Actual merge validation
+
+The execution environment remains Linux x86_64 with LLVM/Clang 23.1.5 and CMake
+4.5.1, compiler-core configuration and disabled RTTI matching the selected LLVM
+package. All 2,155 tracked source files had identical before/after SHA-256 values
+and independently matched the exact tested Git producer.
+
+| Check | Actual result |
+| --- | --- |
+| Debug configure/build and complete configured CTest inventory | **49 passed, 1 skipped**, out of 50. `unicorn_reference_reset` lacks pinned Unicorn. Individual Python suites retain their own environment skips in the full log. |
+| Nested build configuration suite | **20 passed, 5 skipped**, including the still-unexecuted macOS-only missing-`opt` control. |
+| Nested compilation summary and qualification-model suites | **242 passed** and **76 passed**, respectively. |
+| `make format-check` | **Passed**, exit 0. |
+| Required `make lint` | **Blocked**, exit 2, by seven CLI and five native harness compile entries missing from this Linux/core configuration. The complete-inventory guard remains intact. |
+| Supplemental full-file clang-tidy | **Passed** for ten merged translation units, including all four allocation-injection variants. Advisory diagnostics and their review remain retained. |
+| Default ASan/UBSan ownership selection | **Three failures at LeakSanitizer shutdown; fixture setup passed**, exit 8. `input_lifetime`, `lift_command` and `backend_lifetime` report the environment's ptrace restriction. |
+| Explicit `ASAN_OPTIONS=detect_leaks=0` supplement | **7/7 passed**: fixture setup, input/backend lifetime, lift command, native ABI, executable contract and native object checks. Forge compiler core and selected test/CLI executor code were instrumented and exercised; external LLVM/tools were not. |
+| Structural qualification against both merge parents | **Passed**, zero validation failures and matching current source hashes. This does not establish fresh instruction execution qualification. |
+
+### Memory and Resource Safety
+
+The handoff retains owned values and staging, with no original frontend/LLVM
+borrow. Constructor failure unwinds the staging member; successful construction
+always initializes it before exposing the noncopyable, nonmovable object. The
+optional-access analyzer advisory was reviewed against that invariant; no
+suppression was added. The existing lifetime tests exercise constructor failure,
+abandonment, owner destruction, borrowed publication and the single-attempt
+boundary. Optimizer-result validation owns a separate module whose context
+outlives it. Archive inspection and linking use the same private snapshots.
+A separate source review found no blocking integration or ownership issue.
+
+Default leak checking and successful native Darwin linking remain unqualified.
+The native archive-rejection transaction regression still requires macOS. These
+limits are unchanged by the passing local supplement.
+
+### Retained merge evidence
+
+The [machine-readable merge summary](host1a/merge-9922c20-validation.json) and
+[raw merge capture](host1a/merge-9922c20-linux.zip) retain commands, outcomes,
+full CTest logs and JUnit, source hashes, CMake caches/compile databases, generated
+ABI/member metadata, test-product identities, and the development reconciliation
+checks under their separate scope. All 145 ZIP members were checked byte-for-byte
+and passed CRC validation; its embedded inventory gives member lengths and hashes.
+The archive is 704,455 bytes, SHA-256
+`0872504c86cf33e384030133428842fc2f570ba6c934c126c93cc268e9969d63`.
+
+All 307 nonoverlapping incoming files in the preservation check were verified
+byte-identical to main. The two adjacent test adaptations were reviewed separately.
+Seven incoming raw evidence files retain their original whitespace reports;
+their actual bytes were preserved. Earlier HOST ZIPs, bundles and machine receipts
+are unchanged. Workflows match accepted main; no extra workflow or allocation is
+introduced by this resolution. The report and these retention files are added
+after capture and do not claim another execution.
+
+Fresh macOS Debug/Release, native executable/console and archive qualification,
+differential execution, full lint, full applicable sanitizers and regression
+acceptance remain open. Resolving the merge conflicts leaves PR #81 draft and
+unmerged until those production gates are satisfied.
