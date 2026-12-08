@@ -12,5 +12,33 @@
       "00000001"
     ]
   ],
+  "inputs": {
+    "float_word_integers": [
+      1065353216,
+      1065353217
+    ],
+    "gpr_eax": [
+      0,
+      1
+    ],
+    "input_lengths": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "ordinary_scalars": [
+      0,
+      1
+    ],
+    "pointer_shaped_scalars": [
+      4194304,
+      4194305
+    ],
+    "stops": {
+      "reference": "fault",
+      "target": "skip"
+    }
+  },
   "reference_fault_target_skip": []
 }

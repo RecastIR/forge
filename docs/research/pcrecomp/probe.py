@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opt-in COMP.2 capture and integrity check; see README.md for scope.
+"""Opt-in COMP.2 capture and substantive evidence check; see README.md for scope.
 
 Python is used to call the upstream Python APIs and the existing research
 evidence conventions. No upstream implementation is vendored. Capture requires
@@ -8,15 +8,14 @@ Verification needs only the standard library and retained text evidence.
 """
 
 import argparse
-import copy
 import datetime
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
 import platform
 import re
+import tempfile
 import signal
 import struct
 import subprocess
@@ -24,6 +23,16 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True
+
+import build_evidence
+import capture_contract as configuration
+import observer
+import outcome_evidence
+
+# Kept as a public fixture API for the focused research tests.
+raw_case_specs = observer.raw_case_specs
 
 
 def digest(path):
@@ -118,198 +127,113 @@ int main(int argc, char **argv) {
 '''
 
 
-def build_rules(directory, kit):
+def build_rules(directory, kit, contract):
     (directory / "harness.c").write_text(HARNESS)
-    (directory / "Makefile").write_text(
-        f"CC := /usr/bin/gcc\nCFLAGS := -std=gnu11 -O0 -fno-strict-aliasing "
-        f"-I{kit}/runtime/recomp32 -Igen -include gen/recomp_funcs.h\n"
-        "SOURCES := $(wildcard gen/recomp_*.c) harness.c\n"
-        "OBJECTS := $(SOURCES:.c=.o)\n"
-        "all: native-probe\n"
-        "native-probe: $(OBJECTS)\n\t$(CC) $(OBJECTS) -o $@ -lm\n"
-        f"%.o: %.c gen/recomp_funcs.h {kit}/runtime/recomp32/recomp_types.h\n"
-        "\t$(CC) $(CFLAGS) -c $< -o $@\n")
+    (directory / "Makefile").write_text(build_evidence.makefile_text(kit, contract))
 
 
 def file_snapshot(directory):
-    return {str(p.relative_to(directory)): {"bytes": p.stat().st_size,
-                                            "sha256": digest(p),
-                                            "mtime_ns": p.stat().st_mtime_ns}
-            for p in sorted(directory.rglob("*")) if p.is_file()}
+    result = {}
+    for path in sorted(directory.rglob("*")):
+        if path.is_file():
+            result[str(path.relative_to(directory))] = {
+                **configuration.identity(path), "mtime_ns": path.stat().st_mtime_ns}
+    return result
 
 
-def load_module(name, path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
+def synthetic_reference(work):
+    import pefile
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
+    from unicorn import x86_const as regs
 
-
-def raw_case_specs():
-    scratch = 0x410000
-    common = {"eax": 0x10, "ecx": 3, "edx": 0, "ebx": 0x80, "esp": 0x420000,
-              "ebp": 0, "esi": scratch, "edi": scratch + 0x100}
-    definitions = [
-        ("comp2.add-carry", "01c8", {"eax": 0xFFFFFFFF, "ecx": 1}, {}),
-        ("comp2.add-overflow", "01c8", {"eax": 0x7FFFFFFF, "ecx": 1}, {}),
-        ("comp2.partial-al", "00d8", {"eax": 0x89ABCDFF, "ebx": 1}, {}),
-        ("comp2.inc-carry", "f940", {"eax": 0xFFFFFFFF}, {}),
-        ("comp2.zero-shift", "f9c1e000", {}, {}),
-        ("comp2.backward-copy", "fdf3a4", {"ecx": 3, "esi": scratch + 2, "edi": scratch + 0x102},
-         {scratch: b"ABC", scratch + 0x100: b"xyz"}),
-        ("comp2.x87-store", "d906dd1f", {}, {scratch: struct.pack("<f", 3.25)}),
-        ("comp2.sse-store", "f30f1006f30f104e04f30f58c1f30f111f", {}, {scratch: struct.pack("<ff", 1.5, 2.25)}),
-    ]
-    return [{"case": name, "code_hex": code, "initial_regs": common | regs,
-             "initial_memory_hex": {str(k): v.hex() for k, v in memory.items()},
-             "initial_eflags": 0x202, "initial_x87_cw": 0x027F,
-             "initial_mxcsr": 0x1F80, "undefined_flags": []}
-            for name, code, regs, memory in definitions]
+    pe = pefile.PE(str(work / "minimal/input.exe"))
+    machine = Uc(UC_ARCH_X86, UC_MODE_32)
+    machine.mem_map(0x400000, 0x40000)
+    machine.mem_write(0x400000, pe.get_memory_mapped_image())
+    machine.mem_write(0x420000, struct.pack("<I", 0x430000))
+    machine.reg_write(regs.UC_X86_REG_ESP, 0x420000)
+    machine.reg_write(regs.UC_X86_REG_EBP, 0x421000)
+    machine.reg_write(regs.UC_X86_REG_EFLAGS, 0x202)
+    machine.emu_start(0x401000, 0x430000, count=1000)
+    result = {name: machine.reg_read(getattr(regs, "UC_X86_REG_" + name.upper()))
+              for name in ("eax", "esp", "ebp", "eip", "eflags")}
+    result["input_sha256"] = digest(work / "minimal/input.exe")
+    pe.close()
+    print(json.dumps(result, indent=2, sort_keys=True), flush=True)
+    configuration.require((result["eax"], result["esp"], result["ebp"], result["eip"]) == (
+        42, 0x420004, 0x421000, 0x430000), "synthetic reference contradicts fixture")
 
 
 def api_probe(kind, root, work):
-    """Synthetic probes of unchanged upstream APIs, not copied algorithms."""
+    """Invoke unchanged upstream APIs without copying their implementation."""
     kit = root / "pcrecomp"
     sys.path[:0] = [str(kit), str(kit / "tools/lift"), str(kit / "tools/pe")]
-    if kind == "synthetic-reference":
-        import pefile
-        from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
-        from unicorn import x86_const as regs
-        pe = pefile.PE(str(work / "minimal/input.exe"))
-        machine = Uc(UC_ARCH_X86, UC_MODE_32)
-        machine.mem_map(0x400000, 0x40000)
-        machine.mem_write(0x400000, pe.get_memory_mapped_image())
-        machine.mem_write(0x420000, struct.pack("<I", 0x430000))
-        machine.reg_write(regs.UC_X86_REG_ESP, 0x420000)
-        machine.reg_write(regs.UC_X86_REG_EBP, 0x421000)
-        machine.reg_write(regs.UC_X86_REG_EFLAGS, 0x202)
-        machine.emu_start(0x401000, 0x430000, count=1000)
-        result = {name: machine.reg_read(getattr(regs, "UC_X86_REG_" + name.upper()))
-                  for name in ("eax", "esp", "ebp", "eip", "eflags")}
-        result["input_sha256"] = digest(work / "minimal/input.exe")
-        assert (result["eax"], result["esp"], result["ebp"], result["eip"]) == (
-            42, 0x420004, 0x421000, 0x430000)
-        pe.close()
+    if kind == "environment":
+        configuration.capture_environment(configuration.read_json((HERE / "contract.json").read_text()))
+    elif kind == "synthetic-reference":
+        synthetic_reference(work)
     elif kind == "raw-observations":
-        from tools.lift import difftest as dt
-        specs = raw_case_specs()
-        cases = [dt.Case(spec["case"], bytes.fromhex(spec["code_hex"]), regs=spec["initial_regs"],
-                         mem={int(k): bytes.fromhex(v) for k, v in spec["initial_memory_hex"].items()})
-                 for spec in specs]
-        expected = json.loads((HERE / "contract.json").read_text())["raw_cases"]
-        assert [case.name for case in cases] == expected
-        references = []
-        assert (dt.EFLAGS_START, dt.FPU_CONTROL_WORD) == (0x202, 0x027F)
-        for case, spec in zip(cases, specs):
-            observation = dt.run_unicorn(case)
-            references.append(observation)
-            print(json.dumps({"kind": "reference", **spec, "observation": observation}), flush=True)
-        directory = work / "raw-instruction-observations"
-        directory.mkdir()
-        lifted = dt.run_lifted(cases, str(directory), False)
-        assert len(lifted) == len(cases)
-        failures = 0
-        for case, got, want in zip(cases, lifted, references):
-            differences = dt.diff(case, got, want)
-            failures += bool(differences)
-            print(json.dumps({"kind": "target", "case": case.name, "observation": got,
-                              "differences": differences}), flush=True)
-        assert failures == 0, f"{failures} bounded observation mismatches"
-        return
+        observer.capture_raw(work)
+    elif kind == "observer-controls":
+        observer.capture_controls(work)
+    elif kind == "corpus-inventory":
+        outcome_evidence.capture_corpus(root)
+    elif kind == "function-self-check":
+        outcome_evidence.capture_self_check()
     elif kind == "failure-policies":
-        from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-        from tools.lift.lift32 import Lifter
-        from tools.lift import translator
-        from types import SimpleNamespace
-        md = Cs(CS_ARCH_X86, CS_MODE_32)
-        md.detail = True
-        insn = next(md.disasm(bytes.fromhex("0fc7f0"), 0x401000))  # RDRAND EAX
-        output = "\n".join(Lifter().lift_instruction(insn))
-        result = {"instruction_hex": "0fc7f0", "decoded": insn.mnemonic,
-                  "unimplemented_marker": "UNIMPLEMENTED" in output,
-                  "todo_marker": "RECOMP_TODO" in output,
-                  "emitted_sha256": hashlib.sha256(output.encode()).hexdigest()}
-        class InjectedFailure:
-            def __init__(self, **kwargs):
-                pass
-
-            def lift_function(self, function):
-                raise RuntimeError("COMP2 deliberately injected emission failure")
-
-        translator.Lifter = InjectedFailure
-        out = work / "injected-generation"
-        returned = translator.generate_recomp_files(
-            {0x401000: SimpleNamespace(address=0x401000, name="sub_00401000")}, {}, str(out))
-        text = (out / "recomp_0000.c").read_text()
-        result.update({"injected_failure_returned_entries": len(returned),
-                       "empty_failed_body_emitted": "{ /* FAILED */ }" in text,
-                       "generated_sha256": digest(out / "recomp_0000.c")})
-        assert result["unimplemented_marker"] and not result["todo_marker"]
-        assert result["empty_failed_body_emitted"] and len(returned) == 1
+        outcome_evidence.capture_failure_policies(work)
     elif kind == "patch-targets":
-        ra2 = load_module("comp2_ra2", root / "redalert2-recomp/run_lift.py")
-        original = "void fixture(void) {\n    /* 0x00401000: fixture */ value = 1;\n}\n"
-        present = ra2.apply_patches(original, {0x401000: "value = 2;"})
-        absent = ra2.apply_patches(original, {0x401010: "value = 2;"})
-        replaced = ra2.apply_patches(original, {0x401000: "@replace:value = 3;"})
-        result = {"present_target_applied": "value = 2;" in present,
-                  "absent_target_silently_unchanged": absent == original,
-                  "replacement_removed_original": "value = 1;" not in replaced,
-                  "replacement_present": "value = 3;" in replaced}
-        assert all(result.values())
+        outcome_evidence.capture_patch_targets(root)
     elif kind == "comparator-controls":
-        from tools.lift import difftest as dt
-        base = {"stop": dt.FN_RET, "regs": {r: 0 for r in dt.REGS},
-                "eflags": 0x202, "depth": 0, "st": [], "mem": {}}
-        base["regs"]["esp"] = dt.FN_ESP
-        a, b = copy.deepcopy(base), copy.deepcopy(base)
-        for state, value in ((a, 0x3F800000), (b, 0x3F800001)):
-            state["mem"] = {dt.FN_SCRATCH + i: x
-                            for i, x in enumerate(value.to_bytes(4, "little"))}
-        tolerated = dt.fn_diff(a, b)
-        b["regs"]["eax"] = 1
-        register_control = dt.fn_diff(a, b)
-        skip = dt.fn_diff({"stop": "skip"}, {"stop": "fault"})
-        oracle = load_module("comp2_oracle", root / "civ3/tools/oracle.py")
-        scalar_a = (0x400000).to_bytes(4, "little")
-        scalar_b = (0x400001).to_bytes(4, "little")
-        masked = oracle.compare("synthetic", scalar_a, scalar_a, scalar_b, scalar_b)
-        control_a, control_b = bytes(4), b"\x01\0\0\0"
-        detected = oracle.compare("synthetic", control_a, control_a, control_b, control_b)
-        result = {"function_adjacent_float_word_integer_delta": tolerated,
-                  "function_gpr_negative_control": register_control,
-                  "reference_fault_target_skip": skip,
-                  "civ3_pointer_shaped_scalar_delta": masked,
-                  "civ3_small_scalar_negative_control": detected,
-                  "civ3_length_negative_control": oracle.compare("synthetic", b"0", b"00", b"0", b"0")}
-        assert tolerated == [] and register_control and skip == []
-        assert masked == [] and detected and result["civ3_length_negative_control"] is None
+        outcome_evidence.capture_comparator_controls(root)
     elif kind == "artifact":
-        exe = work / "minimal/native-probe"
-        raw = exe.read_bytes()
-        assert raw[:4] == b"\x7fELF" and raw[4:6] == b"\x02\x01"
-        machine = struct.unpack_from("<H", raw, 18)[0]
-        assert machine == 62
-        result = {"format": "ELF64", "machine": machine,
-                  "architecture": "x86_64", "sha256": digest(exe), "bytes": len(raw),
-                  "meaning": "native synthetic translated artifact, not a game host or Windows executable"}
+        outcome_evidence.capture_artifact(work)
     else:
         raise ValueError(kind)
-    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+def expected_commands(paths, contract):
+    root, work, py = Path(paths["upstream"]), Path(paths["work"]), paths["python"]
+    kit, minimal, scale = root / "pcrecomp", work / "minimal", work / "scale"
+    make = contract["profile"]["tools"]["make"]["path"]
+    commands = {}
+    for name, directory, split in (("E1.translate", minimal, contract["fixture"]["minimal_split"]),
+                                   ("E5.translate-cold", scale, contract["fixture"]["scalability_split"]),
+                                   ("E5.translate-identical", scale, contract["fixture"]["scalability_split"]),
+                                   ("E5.translate-edit", scale, contract["fixture"]["scalability_split"])):
+        commands[name] = ([py, "-m", "tools", str(directory / "input.exe"), "--all", "--split", str(split),
+                           "--output", str(directory / "gen"), "--functions-json", str(directory / "functions.json")], kit)
+    for name, directory in (("E1.build", minimal), ("E5.build-cold", scale), ("E5.build-noop", scale),
+                            ("E5.build-identical", scale), ("E5.build-edit", scale)):
+        commands[name] = ([make, "-j1"], directory)
+    flags = f"-std=gnu11 -O0 -fno-strict-aliasing -I{kit}/runtime/recomp32 -Igen"
+    commands["E1.build-original"] = ([make, "-j1", "CFLAGS=" + flags], minimal)
+    commands["E1.execute"] = ([str(minimal / "native-probe"),
+                                str(contract["fixture"]["leaf_value"] + contract["fixture"]["minimal_functions"] - 1)], minimal)
+    commands["E5.execute-edit"] = ([str(scale / "native-probe"),
+                                    str(contract["fixture"]["edited_leaf_value"] + contract["fixture"]["scalability_functions"] - 1)], scale)
+    for name in ("E2.original-differential", "E2.libm-differential"):
+        commands[name] = ([py, "tools/lift/difftest.py", "-v"], kit)
+    for name, kind in (("environment", "environment"), ("E1.reference", "synthetic-reference"),
+                       ("E2.corpus-inventory", "corpus-inventory"), ("E2.raw-observations", "raw-observations"),
+                       ("E2.observer-controls", "observer-controls"), ("E2.failure-policies", "failure-policies"),
+                       ("E3.artifact", "artifact"), ("E4.patch-targets", "patch-targets"),
+                       ("E6.function-self-check", "function-self-check"), ("E6.comparator-controls", "comparator-controls")):
+        commands[name] = ([py, paths["producer"], "_api", kind, str(root), str(work)], work)
+    return commands
 
 
 def capture(args):
     if platform.system() != "Linux" or not hasattr(os, "wait4"):
-        raise SystemExit("capture is qualified only for Linux wait4 observations")
+        raise SystemExit("capture requires Linux wait4; other hosts are outside this profile")
     root, out, work = (Path(p).resolve() for p in (args.upstream, args.out, args.work))
     if out.exists() and any(out.iterdir()):
         raise SystemExit("refusing to overwrite retained evidence; choose a new output directory")
     out.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     if any(work.iterdir()):
-        raise SystemExit("work directory must be empty for a cold capture")
-    contract = json.loads((HERE / "contract.json").read_text())
+        raise SystemExit("work directory must be empty for a clean-object capture")
+    contract = configuration.read_json((HERE / "contract.json").read_text())
     repositories = {}
     for name, expected in contract["repositories"].items():
         path = HERE.parents[2] if name == "forge" else root / name
@@ -321,33 +245,52 @@ def capture(args):
         if name != "forge" and dirty:
             raise SystemExit(f"{name}: tracked upstream changes")
         repositories[name] = {"revision": revision, "git_tree": tree}
-    env = os.environ.copy()
-    env.update(PYTHONPATH=str(Path(args.deps).resolve()), PYTHONDONTWRITEBYTECODE="1",
-               PCRECOMP=str(root / "pcrecomp"), RECOMP_CC="/usr/bin/gcc")
-    py = sys.executable
+    paths = {"upstream": str(root), "work": str(work), "deps": str(Path(args.deps).resolve()),
+             "python": sys.executable, "producer": str(HERE / "probe.py")}
     records = []
-    receipt = {"schema": "forge.comp2.capture.v1", "repositories": repositories,
-               "captured_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-               "producers": {name: digest(HERE / name) for name in ("probe.py", "contract.json")},
-               "host": {"platform": platform.platform(), "machine": platform.machine(),
-                        "python": sys.version, "timezone_for_report": "America/New_York"},
-               "measurement": "wall time per stage; child_maxrss_kib is Linux wait4 ru_maxrss (largest individual child-process high-water mark, not aggregate concurrent RSS); serial warm OS caches, not controlled cold-cache benchmarking",
-               "paths": {"upstream": str(root), "work": str(work), "deps": env["PYTHONPATH"], "python": py,
-                         "producer": str(HERE / "probe.py")},
-               "stages": records, "snapshots": {}}
+    receipt = {
+        "schema": "forge.comp2.capture.v2", "profile": contract["profile"]["id"],
+        "repositories": repositories,
+        "captured_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "producers": {name: digest(HERE / name) for name in contract["producer_files"]},
+        "host": {"platform": platform.platform(), "system": platform.system(),
+                 "machine": platform.machine(), "python_version": platform.python_version(),
+                 "timezone_for_report": "America/New_York"},
+        "measurement": contract["measurement"], "paths": paths,
+        "stages": records, "snapshots": {}, "catalogues": {},
+        "build_recipes": {}, "execution_artifacts": {},
+    }
+    commands = expected_commands(paths, contract)
 
     def save():
         write_json(out / "capture.json", receipt)
 
-    def run(name, command=None, cwd=None, reason=None):
+    def run(name):
         if name != contract["stages"][len(records)]:
             raise RuntimeError("producer/contract stage order differs")
-        if command is None:
-            records.append({"id": name, "status": "blocked", "reason": reason})
+        policy = contract["stage_policy"][name]
+        if "excluded_profile" in policy:
+            records.append({"id": name, "status": "environment_blocked",
+                            "profile": policy["excluded_profile"], "reason": policy["reason"]})
             save()
             return False
+        previous = {stage["id"]: stage for stage in records}
+        blocked = configuration.blocked_dependencies(name, previous, contract)
+        if blocked:
+            records.append({"id": name, "status": "dependency_blocked", "blocked_by": blocked,
+                            "reason": configuration.dependency_reason(blocked)})
+            save()
+            return False
+        command, cwd = commands[name]
+        env = configuration.child_environment(paths, contract, policy.get("adapter", False))
+        if name in ("E1.execute", "E5.execute-edit"):
+            receipt["execution_artifacts"][name] = {
+                "input": configuration.identity(cwd / "input.exe"),
+                "native": configuration.identity(cwd / "native-probe")}
         logname = name + ".log"
         start = time.monotonic()
+        common = {"id": name, "command": command, "cwd": str(cwd),
+                  "environment": env, "log": logname}
         with (out / logname).open("wb") as log:
             try:
                 process = subprocess.Popen(command, cwd=cwd, env=env, stdout=log,
@@ -355,9 +298,8 @@ def capture(args):
             except OSError as error:
                 log.write(str(error).encode())
                 log.flush()
-                records.append({"id": name, "status": "launch_failed",
-                                "command": [str(x) for x in command], "cwd": str(cwd or Path.cwd()),
-                                "reason": str(error), "log": logname,
+                records.append({**common, "status": "launch_failed", "reason": str(error),
+                                "wall_seconds": time.monotonic() - start, "child_maxrss_kib": 0,
                                 "log_sha256": digest(out / logname)})
                 save()
                 return False
@@ -371,232 +313,178 @@ def capture(args):
                     os.killpg(process.pid, signal.SIGKILL)
                     _, status, usage = os.wait4(process.pid, 0)
                     break
-                time.sleep(0.02)
+                time.sleep(contract["measurement"]["poll_seconds"])
             process.returncode = os.waitstatus_to_exitcode(status)
-        records.append({"id": name, "status": "timeout" if timed_out else "observed",
-                        "command": [str(x) for x in command], "cwd": str(cwd or Path.cwd()),
-                        "environment": {k: env[k] for k in ("PYTHONPATH", "PYTHONDONTWRITEBYTECODE", "PCRECOMP", "RECOMP_CC")},
-                        "exit_code": process.returncode, "wall_seconds": time.monotonic() - start,
-                        "child_maxrss_kib": usage.ru_maxrss, "log": logname,
-                        "log_sha256": digest(out / logname)})
+        state = "timeout" if timed_out else ("success" if process.returncode == 0 else "nonzero_exit")
+        records.append({**common, "status": state, "exit_code": process.returncode,
+                        "wall_seconds": time.monotonic() - start,
+                        "child_maxrss_kib": usage.ru_maxrss, "log_sha256": digest(out / logname)})
         save()
-        print(f"{name}: exit={process.returncode}, {records[-1]['wall_seconds']:.3f}s", flush=True)
-        return process.returncode == 0
+        print(f"{name}: {state}, exit={process.returncode}, {records[-1]['wall_seconds']:.3f}s", flush=True)
+        return state == "success"
 
-    run("environment", [py, "-c", environment_code()], root)
-    versions = json.loads((out / "environment.log").read_text())["packages"]
-    if versions != contract["python_dependencies"]:
-        raise SystemExit("Python dependency versions differ from contract")
+    def snapshot(name, directory):
+        receipt["snapshots"][name] = file_snapshot(directory)
+        catalogue = directory / "functions.json"
+        if catalogue.exists():
+            receipt["catalogues"][name] = catalogue.read_text()
+        save()
+
+    run("environment")
     kit = root / "pcrecomp"
     minimal, scale = work / "minimal", work / "scale"
-    for directory, count in ((minimal, 2), (scale, 64)):
+    for directory, count in ((minimal, contract["fixture"]["minimal_functions"]),
+                             (scale, contract["fixture"]["scalability_functions"])):
         directory.mkdir()
-        pe_fixture(directory / "input.exe", count)
-        build_rules(directory, kit)
-
-    def translate(directory, split):
-        return [py, "-m", "tools", str(directory / "input.exe"), "--all", "--split", str(split),
-                "--output", str(directory / "gen"), "--functions-json", str(directory / "functions.json")]
-
-    def api(name, kind):
-        return run(name, [py, str(HERE / "probe.py"), "_api", kind, str(root), str(work)], work)
-
-    generated = run("E1.translate", translate(minimal, 1), kit)
-    api("E1.reference", "synthetic-reference")
-    original_flags = f"-std=gnu11 -O0 -fno-strict-aliasing -I{kit}/runtime/recomp32 -Igen"
-    run("E1.build-original", ["make", "-j1", "CFLAGS=" + original_flags], minimal) if generated else run("E1.build-original", reason="translation failed")
-    built = run("E1.build", ["make", "-j1"], minimal) if generated else run("E1.build", reason="translation failed")
-    run("E1.execute", [str(minimal / "native-probe"), "42"], minimal) if built else run("E1.execute", reason="native build failed")
-    receipt["snapshots"]["minimal"] = file_snapshot(minimal)
-    run("E2.original-differential", [py, "tools/lift/difftest.py", "-v"], kit)
+        pe_fixture(directory / "input.exe", count, contract["fixture"]["leaf_value"])
+        build_rules(directory, kit, contract)
+        receipt["build_recipes"][directory.name] = {
+            "content": (directory / "Makefile").read_text(), "sha256": digest(directory / "Makefile")}
+    run("E1.translate")
+    snapshot("minimal_generated", minimal)
+    run("E1.reference")
+    run("E1.build-original")
+    snapshot("minimal_after_original", minimal)
+    run("E1.build")
+    run("E1.execute")
+    snapshot("minimal", minimal)
+    run("E2.corpus-inventory")
+    run("E2.original-differential")
     wrapper = work / "gcc-with-libm"
-    wrapper.write_text('#!/bin/sh\nexec /usr/bin/gcc "$@" -lm\n')
+    wrapper.write_text(configuration.compiler_adapter(contract))
     wrapper.chmod(0o755)
-    receipt["compiler_adapter"] = {"content": wrapper.read_text(), "sha256": digest(wrapper),
-                                    "purpose": "explicit Linux libm link adaptation; upstream stays unchanged"}
-    env["RECOMP_CC"] = str(wrapper)
-    run("E2.libm-differential", [py, "tools/lift/difftest.py", "-v"], kit)
-    api("E2.raw-observations", "raw-observations")
-    env["RECOMP_CC"] = "/usr/bin/gcc"
-
-    api("E2.failure-policies", "failure-policies")
-    api("E3.artifact", "artifact") if built else run("E3.artifact", reason="native build failed")
-    run("E3.windows", reason="no Windows reference or Windows native SDK/compiler/runtime; no Windows artifact generated")
-    run("E3.arm64-macos", reason="no ARM64 execution host or Apple SDK; Linux x86_64 artifact is not cross-ISA evidence")
-    api("E4.patch-targets", "patch-targets")
-    run("E5.translate-cold", translate(scale, 8), kit)
-    run("E5.build-cold", ["make", "-j1"], scale)
-    receipt["snapshots"]["scale_cold"] = file_snapshot(scale)
-    run("E5.build-noop", ["make", "-j1"], scale)
-    run("E5.translate-identical", translate(scale, 8), kit)
-    receipt["snapshots"]["scale_identical_before_build"] = file_snapshot(scale)
-    run("E5.build-identical", ["make", "-j1"], scale)
-    pe_fixture(scale / "input.exe", 64, leaf=42)
-    run("E5.translate-edit", translate(scale, 8), kit)
-    receipt["snapshots"]["scale_edit_before_build"] = file_snapshot(scale)
-    built_edit = run("E5.build-edit", ["make", "-j1"], scale)
-    run("E5.execute-edit", [str(scale / "native-probe"), "105"], scale) if built_edit else run("E5.execute-edit", reason="edited native build failed")
-    receipt["snapshots"]["scale_final"] = file_snapshot(scale)
-    run("E6.function-self-check", [py, "tools/lift/difftest.py", "--self-check"], kit)
-    api("E6.comparator-controls", "comparator-controls")
-    run("E6.gameplay", reason="no original game executables/assets/saves or Windows game execution environment; reported game scenarios not reproduced")
+    receipt["compiler_adapter"] = {
+        "path": str(wrapper), "content": wrapper.read_text(), "sha256": digest(wrapper),
+        "purpose": contract["compiler_adapter_purpose"]}
+    run("E2.libm-differential")
+    run("E2.raw-observations")
+    run("E2.observer-controls")
+    run("E2.failure-policies")
+    run("E3.artifact")
+    run("E3.windows")
+    run("E3.arm64-macos")
+    run("E4.patch-targets")
+    run("E5.translate-cold")
+    snapshot("scale_generated", scale)
+    run("E5.build-cold")
+    snapshot("scale_cold", scale)
+    run("E5.build-noop")
+    snapshot("scale_noop", scale)
+    run("E5.translate-identical")
+    snapshot("scale_identical_before_build", scale)
+    run("E5.build-identical")
+    snapshot("scale_identical_after_build", scale)
+    pe_fixture(scale / "input.exe", contract["fixture"]["scalability_functions"],
+               contract["fixture"]["edited_leaf_value"])
+    run("E5.translate-edit")
+    snapshot("scale_edit_before_build", scale)
+    run("E5.build-edit")
+    run("E5.execute-edit")
+    snapshot("scale_final", scale)
+    run("E6.function-self-check")
+    run("E6.comparator-controls")
+    run("E6.gameplay")
     save()
     verify(out)
 
 
-def environment_code():
-    return ("import importlib.metadata as m,json,platform,subprocess,hashlib,os; "
-            "print(json.dumps({'packages':{x:m.version(x) for x in ['capstone','pefile','unicorn']},"
-            "'distribution_metadata_sha256':{x:hashlib.sha256(m.distribution(x).read_text('METADATA').encode()).hexdigest() for x in ['capstone','pefile','unicorn']},"
-            "'gcc_sha256':hashlib.sha256(open('/usr/bin/gcc','rb').read()).hexdigest(),"
-            "'python_sha256':hashlib.sha256(open(__import__('sys').executable,'rb').read()).hexdigest(),"
-            "'logical_cpus':os.cpu_count(),'physical_memory_bytes':os.sysconf('SC_PAGE_SIZE')*os.sysconf('SC_PHYS_PAGES'),"
-            "'compiler':subprocess.check_output(['/usr/bin/gcc','--version'],text=True),"
-            "'make':subprocess.check_output(['make','--version'],text=True),"
-            "'cpu':platform.processor()},indent=2))")
-
-
-def expected_commands(paths):
-    root, work, py = Path(paths["upstream"]), Path(paths["work"]), paths["python"]
-    kit, minimal, scale = root / "pcrecomp", work / "minimal", work / "scale"
-    commands = {"environment": ([py, "-c", environment_code()], root)}
-    for name, directory, split in (("E1.translate", minimal, 1),
-                                   ("E5.translate-cold", scale, 8),
-                                   ("E5.translate-identical", scale, 8),
-                                   ("E5.translate-edit", scale, 8)):
-        commands[name] = ([py, "-m", "tools", str(directory / "input.exe"), "--all", "--split", str(split),
-                           "--output", str(directory / "gen"), "--functions-json", str(directory / "functions.json")], kit)
-    for name, directory in (("E1.build", minimal), ("E5.build-cold", scale), ("E5.build-noop", scale),
-                            ("E5.build-identical", scale), ("E5.build-edit", scale)):
-        commands[name] = (["make", "-j1"], directory)
-    flags = f"-std=gnu11 -O0 -fno-strict-aliasing -I{kit}/runtime/recomp32 -Igen"
-    commands["E1.build-original"] = (["make", "-j1", "CFLAGS=" + flags], minimal)
-    commands["E1.execute"] = ([str(minimal / "native-probe"), "42"], minimal)
-    commands["E5.execute-edit"] = ([str(scale / "native-probe"), "105"], scale)
-    for name in ("E2.original-differential", "E2.libm-differential"):
-        commands[name] = ([py, "tools/lift/difftest.py", "-v"], kit)
-    commands["E6.function-self-check"] = ([py, "tools/lift/difftest.py", "--self-check"], kit)
-    for name, kind in (("E1.reference", "synthetic-reference"), ("E2.raw-observations", "raw-observations"),
-                       ("E2.failure-policies", "failure-policies"), ("E3.artifact", "artifact"),
-                       ("E4.patch-targets", "patch-targets"), ("E6.comparator-controls", "comparator-controls")):
-        commands[name] = ([py, paths["producer"], "_api", kind, str(root), str(work)], work)
-    return commands
-
-
 def verify(out):
     out = Path(out)
-    contract = json.loads((HERE / "contract.json").read_text())
-    receipt = json.loads((out / "capture.json").read_text())
-    if receipt["schema"] != "forge.comp2.capture.v1":
-        raise ValueError("unknown capture schema")
-    for name in ("probe.py", "contract.json"):
-        if receipt["producers"].get(name) != digest(HERE / name):
-            raise ValueError(f"producer identity mismatch: {name}")
-    expected_repos = contract["repositories"]
-    if set(receipt["repositories"]) != set(expected_repos):
-        raise ValueError("repository inventory mismatch")
-    for name, sha in expected_repos.items():
-        if receipt["repositories"][name]["revision"] != sha:
-            raise ValueError(f"repository revision mismatch: {name}")
-    if [x["id"] for x in receipt["stages"]] != contract["stages"]:
-        raise ValueError("stage inventory/order mismatch")
-    commands = expected_commands(receipt["paths"])
-    expected_env = {"PYTHONPATH": receipt["paths"]["deps"], "PYTHONDONTWRITEBYTECODE": "1",
-                    "PCRECOMP": str(Path(receipt["paths"]["upstream"]) / "pcrecomp"), "RECOMP_CC": "/usr/bin/gcc"}
-    expected_files = {"capture.json"}
+    contract = configuration.read_json((HERE / "contract.json").read_text())
+    receipt = configuration.read_json((out / "capture.json").read_text())
+    configuration.require(contract["schema"] == "forge.comp2.probe-contract.v2", "unknown contract schema")
+    configuration.require(receipt.get("schema") == "forge.comp2.capture.v2",
+                          "historical capture requires its original producer; use --at-revision")
+    configuration.require(set(receipt.get("producers", {})) == set(contract["producer_files"]),
+                          "producer inventory mismatch")
+    for name in contract["producer_files"]:
+        configuration.require(receipt["producers"][name] == digest(HERE / name), f"producer identity mismatch: {name}")
+    configuration.require(set(receipt.get("repositories", {})) == set(contract["repositories"]),
+                          "repository inventory mismatch")
+    for name, sha in contract["repositories"].items():
+        item = receipt["repositories"][name]
+        configuration.require(item["revision"] == sha, f"repository revision mismatch: {name}")
+        configuration.require(set(item) == {"revision", "git_tree"}
+                              and isinstance(item["git_tree"], str)
+                              and re.fullmatch(r"[0-9a-f]{40}", item["git_tree"]),
+                              f"invalid repository tree identity: {name}")
+    configuration.require([stage.get("id") for stage in receipt.get("stages", [])] == contract["stages"],
+                          "stage inventory/order mismatch")
+    logs, expected_files = {}, {"capture.json"}
     for stage in receipt["stages"]:
-        if stage["status"] == "blocked":
-            if not stage.get("reason") or "exit_code" in stage or "log" in stage:
-                raise ValueError(f"invalid blocked record: {stage['id']}")
-            continue
-        if stage["status"] not in ("observed", "timeout", "launch_failed"):
-            raise ValueError("invalid stage status")
-        command, cwd = commands[stage["id"]]
-        if stage["command"] != command or stage["cwd"] != str(cwd):
-            raise ValueError(f"command/configuration mismatch: {stage['id']}")
-        if stage["status"] != "launch_failed":
-            stage_env = dict(expected_env)
-            if stage["id"] in ("E2.libm-differential", "E2.raw-observations"):
-                stage_env["RECOMP_CC"] = str(Path(receipt["paths"]["work"]) / "gcc-with-libm")
-            if stage["environment"] != stage_env:
-                raise ValueError("environment configuration mismatch")
-        name = stage["id"] + ".log"
-        if stage.get("log") != name or not stage.get("command"):
-            raise ValueError("invalid log/command binding")
-        expected_files.add(name)
-        if digest(out / name) != stage["log_sha256"]:
-            raise ValueError(f"log digest mismatch: {name}")
-        if stage["status"] == "launch_failed":
-            if not stage.get("reason") or "exit_code" in stage:
-                raise ValueError("invalid launch failure")
-            continue
-        if not isinstance(stage["exit_code"], int) or stage["wall_seconds"] < 0 or stage["child_maxrss_kib"] < 0:
-            raise ValueError("invalid observation fields")
-    actual_files = {p.name for p in out.iterdir() if p.is_file()}
-    if actual_files != expected_files:
-        raise ValueError("retained-file inventory mismatch")
-    snapshots = receipt.get("snapshots", {})
-    if set(snapshots) != set(contract["snapshots"]):
-        raise ValueError("snapshot inventory mismatch")
-    for name, files in snapshots.items():
-        count = 2 if name == "minimal" else 64
-        parts = 2 if name == "minimal" else 8
-        required = {"Makefile", "harness.c", "input.exe", "functions.json", "gen/recomp_funcs.h",
-                    "gen/recomp_dispatch.c"} | {f"gen/recomp_{i:04d}.c" for i in range(parts)}
-        if not required <= set(files):
-            raise ValueError(f"missing fixture/generated artifact identities: {name}")
-        for artifact in files.values():
-            if not re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]) or artifact["bytes"] < 0 or artifact["mtime_ns"] < 0:
-                raise ValueError("invalid artifact identity")
-        leaf = 42 if name in ("scale_edit_before_build", "scale_final") else 41
-        if files["input.exe"]["sha256"] != hashlib.sha256(pe_fixture(None, count, leaf)).hexdigest():
-            raise ValueError("fixture bytes differ from producer contract")
-        if files["harness.c"]["sha256"] != hashlib.sha256(HARNESS.encode()).hexdigest():
-            raise ValueError("native observer identity mismatch")
-    stages = {x["id"]: x for x in receipt["stages"]}
-    for snapshot, stage in (("minimal", "E1.build"), ("scale_cold", "E5.build-cold"), ("scale_final", "E5.build-edit")):
-        if stages[stage].get("exit_code") == 0 and "native-probe" not in snapshots[snapshot]:
-            raise ValueError("successful build missing artifact identity")
-    if stages["E3.artifact"].get("exit_code") == 0:
-        artifact = json.loads((out / "E3.artifact.log").read_text())
-        if artifact["sha256"] != snapshots["minimal"]["native-probe"]["sha256"] or artifact["machine"] != 62:
-            raise ValueError("artifact observation mismatch")
-    if stages["E1.reference"].get("exit_code") == 0:
-        ref = json.loads((out / "E1.reference.log").read_text())
-        if ref["input_sha256"] != snapshots["minimal"]["input.exe"]["sha256"]:
-            raise ValueError("reference fixture mismatch")
-        if (ref["eax"], ref["esp"], ref["ebp"], ref["eip"]) != (42, 0x420004, 0x421000, 0x430000):
-            raise ValueError("successful synthetic reference contradicts fixture")
-        if stages["E1.execute"].get("exit_code") == 0:
-            expected = f"eax={ref['eax']} esp={ref['esp']} ebp={ref['ebp']}\n"
-            if (out / "E1.execute.log").read_text() != expected:
-                raise ValueError("reference/target observations disagree")
-    if stages["E2.raw-observations"].get("exit_code") == 0:
-        observations = [json.loads(line) for line in (out / "E2.raw-observations.log").read_text().splitlines()]
-        for kind in ("reference", "target"):
-            selected = [row for row in observations if row["kind"] == kind]
-            if [row["case"] for row in selected] != contract["raw_cases"]:
-                raise ValueError("raw observation inventory mismatch")
-        if any(row.get("differences") for row in observations):
-            raise ValueError("successful bounded observations contain a mismatch")
-        if len(observations) != 2 * len(contract["raw_cases"]):
-            raise ValueError("unexpected raw observation rows")
-        refs = [row for row in observations if row["kind"] == "reference"]
-        targets = [row for row in observations if row["kind"] == "target"]
-        flag_mask = sum(1 << bit for bit in (0, 2, 4, 6, 7, 10, 11))
-        for spec, ref, target in zip(raw_case_specs(), refs, targets):
-            if {key: ref[key] for key in spec} != spec:
-                raise ValueError("raw input/comparison contract mismatch")
-            want, got = ref["observation"], target["observation"]
-            for field in ("regs", "mem", "fp_depth"):
-                if want[field] != got[field]:
-                    raise ValueError(f"raw observation contradiction: {spec['case']} {field}")
-            if (want["eflags"] ^ got["eflags"]) & flag_mask:
-                raise ValueError("raw modeled-flags contradiction")
-    for name, marker in (("E1.build-original", "error:"), ("E2.original-differential", "no compiler could build")):
-        if marker in (out / (name + ".log")).read_text() and stages[name].get("exit_code") == 0:
-            raise ValueError("failed command was relabeled successful")
-    print(f"integrity verified: {len(receipt['stages'])} stages; no semantic qualification claim")
+        if "log" in stage:
+            name = stage["id"] + ".log"
+            configuration.require(stage["log"] == name, "log/command binding mismatch")
+            configuration.require(digest(out / name) == stage.get("log_sha256"), f"log digest mismatch: {name}")
+            logs[stage["id"]] = (out / name).read_text()
+            expected_files.add(name)
+    configuration.require({p.name for p in out.iterdir()} == expected_files, "retained-file inventory mismatch")
+    configuration.require(isinstance(receipt.get("snapshots"), dict)
+                          and set(receipt["snapshots"]) == set(contract["snapshots"]),
+                          "snapshot inventory mismatch")
+    statuses = configuration.verify_configuration(receipt, logs, contract, expected_commands(receipt["paths"], contract))
+    outcomes = outcome_evidence.verify_outcomes(receipt, logs, contract)
+    builds = build_evidence.verify_builds(receipt, logs, contract, pe_fixture, HARNESS)
+    stages = {stage["id"]: stage for stage in receipt["stages"]}
+    raw, controls = None, None
+    for name, validator in (("E2.raw-observations", observer.validate_raw),
+                            ("E2.observer-controls", observer.validate_controls)):
+        if name in logs:
+            result = validator(logs[name], successful=stages[name]["status"] == "success")
+            if name == "E2.raw-observations":
+                raw = result
+            else:
+                controls = result
+    result = {"stages": len(receipt["stages"]), "execution_outcomes": statuses,
+              "outcomes": outcomes, "builds": builds, "raw_observations": raw,
+              "observer_controls": controls}
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return result
+
+
+def verify_historical(revision, history_path):
+    """Use the existing Git-history reader and the exact historical producer.
+
+    This deliberately does not reinterpret old observations with today's rules.
+    No network fetch or working-tree source substitution is performed.
+    """
+    from source_check import SourceHistory
+
+    history = SourceHistory(history_path)
+    revision = history.commit(revision)
+    prefix = "docs/research/pcrecomp/"
+
+    def read(path):
+        # SourceHistory distinguishes absent paths from unavailable Git blobs.
+        history.source(revision, path)
+        return history.read(revision, path)
+
+    raw_receipt = read(prefix + "evidence/capture.json")
+    receipt = configuration.read_json(raw_receipt.decode())
+    with tempfile.TemporaryDirectory(prefix="comp2-historical-") as temporary:
+        # Preserve the repository-relative layout expected by archived CLI
+        # defaults even though verification needs no original execution paths.
+        target = Path(temporary) / prefix
+        target.mkdir(parents=True)
+        evidence = target / "evidence"
+        evidence.mkdir()
+        (evidence / "capture.json").write_bytes(raw_receipt)
+        for name, expected in receipt["producers"].items():
+            configuration.require(re.fullmatch(r"[a-z_][a-z0-9_]*\.(py|json)", name), "unsafe historical producer path")
+            raw = read(prefix + name)
+            configuration.require(hashlib.sha256(raw).hexdigest() == expected,
+                                  f"historical producer identity mismatch: {name}")
+            (target / name).write_bytes(raw)
+        for stage in receipt["stages"]:
+            if "log" in stage:
+                name = stage["log"]
+                configuration.require(name == stage["id"] + ".log" and "/" not in name,
+                                      "unsafe historical log path")
+                (evidence / name).write_bytes(read(prefix + "evidence/" + name))
+        completed = subprocess.run([sys.executable, "-B", str(target / "probe.py"), "verify", str(evidence)],
+                                   check=False)
+    print(f"Historical contract at {revision}; this does not apply later observer corrections retroactively.")
+    return completed.returncode
 
 
 def main():
@@ -606,7 +494,9 @@ def main():
     for name in ("upstream", "deps", "work", "out"):
         cap.add_argument("--" + name, required=True)
     ver = sub.add_parser("verify")
-    ver.add_argument("out")
+    ver.add_argument("out", nargs="?", default=str(HERE / "evidence"))
+    ver.add_argument("--at-revision", help="read evidence and its producer from this full Git revision")
+    ver.add_argument("--history", type=Path, default=HERE.parents[2])
     api = sub.add_parser("_api")
     api.add_argument("kind")
     api.add_argument("root")
@@ -615,10 +505,25 @@ def main():
     if args.mode == "capture":
         capture(args)
     elif args.mode == "verify":
-        verify(args.out)
+        incomplete_errors = (OSError,)
+        if args.at_revision:
+            from source_check import MissingEvidence
+            incomplete_errors += (MissingEvidence,)
+
+        try:
+            if args.at_revision:
+                return verify_historical(args.at_revision, args.history)
+            verify(args.out)
+        except incomplete_errors as error:
+            print(json.dumps({"status": "incomplete", "reason": str(error)}))
+            return 2
+        except (ValueError, KeyError, TypeError) as error:
+            print(json.dumps({"status": "failed", "reason": str(error)}))
+            return 1
     else:
         api_probe(args.kind, Path(args.root), Path(args.work))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

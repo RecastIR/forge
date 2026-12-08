@@ -1,1 +1,81 @@
+{"kind": "function-comparison", "phase": "original", "case": 0, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 1, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 2, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 3, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 4, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 5, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 6, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 7, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 8, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 9, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 10, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 11, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 12, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 13, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 14, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 15, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 16, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 17, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 18, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 19, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 20, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 21, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 22, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 23, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 24, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 25, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 26, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 27, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 28, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 29, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 30, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 31, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 32, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 33, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 34, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 35, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 36, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 37, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 38, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "original", "case": 39, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 0, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "--------", "----803F"], ["[20008010]", "----803F", "--------"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 1, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "--------", "00--803F"], ["[20008010]", "00--803F", "--------"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 2, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 3, "reference_stop": 805310208, "target_stop": 805310208, "differences": []}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 4, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "--------", "----803F"], ["[20008010]", "----803F", "--------"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 5, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "0100--00", "0000803F"], ["[20008010]", "--00803F", "0100--00"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 6, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "044C0010", "0000803F"], ["[20008010]", "0000803F", "044C----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 7, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "B820----", "0000803F"], ["[20008010]", "0000803F", "B820----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 8, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "10BE463F", "7A5C213F"], ["[20008010]", "7A5C213F", "10BE463F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 9, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "8C030010", "0000803F"], ["[20008010]", "0000803F", "8C030010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 10, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "60B00010", "0000803F"], ["[20008010]", "0000803F", "60B0----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 11, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "A7290ABF", "0D84573F"], ["[20008010]", "0D84573F", "A7290ABF"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 12, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "14270010", "0000803F"], ["[20008010]", "----803F", "1427--10"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 13, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "BDB0D4BE", "C4DD68BF"], ["[20008010]", "C4DD68BF", "BDB0D4BE"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 14, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "0826----", "0000803F"], ["[20008010]", "----803F", "0826--10"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 15, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "AC209616", "0000803F"], ["[20008010]", "0000803F", "AC209616"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 16, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "3D6B203F", "FB80473F"], ["[20008010]", "FB80473F", "3D6B203F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 17, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "0000--80", "0000803F"], ["[20008010]", "0000803F", "00000080"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 18, "reference_stop": 4202496, "target_stop": 4202496, "differences": []}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 19, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "744B----", "0000803F"], ["[20008010]", "0000803F", "744B0010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 20, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "E4CC0010", "0000803F"], ["[20008010]", "0000803F", "E4CC----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 21, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "4069----", "0000803F"], ["[20008010]", "0000803F", "40690010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 22, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "7F945E3F", "88EFFC3E"], ["[20008010]", "88EFFC3E", "7F945E3F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 23, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "CBC3D417", "0000803F"], ["[20008010]", "0000803F", "CBC3D417"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 24, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "5F8E7A3F", "630D52BE"], ["[20008010]", "630D52BE", "5F8E7A3F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 25, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "F81A0010", "0000803F"], ["[20008010]", "0000803F", "F81A----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 26, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "ACFE7F--", "8A90D03B"], ["[20008010]", "8A90D03B", "ACFE7F--"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 27, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "9EFD333F", "CC0A363F"], ["[20008010]", "CC0A363F", "9EFD333F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 28, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "41217B3F", "89C9463E"], ["[20008010]", "89C9463E", "41217B3F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 29, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "1CF17A3F", "358D4A3E"], ["[20008010]", "358D4A3E", "1CF17A3F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 30, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "F88C--10", "----803F"], ["[20008010]", "----803F", "F88C--10"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 31, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "D05A----", "0000803F"], ["[20008010]", "0000803F", "D05A0010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 32, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "A46A573F", "40510A3F"], ["[20008010]", "40510A3F", "A46A573F"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 33, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "35A1EC0A", "0000803F"], ["[20008010]", "0000803F", "35A1EC0A"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 34, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "0000--80", "0000803F"], ["[20008010]", "0000803F", "0000--80"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 35, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "F4CC0010", "0000803F"], ["[20008010]", "0000803F", "F4CC0010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 36, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "8CB0----", "0000803F"], ["[20008010]", "0000803F", "8CB00010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 37, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "88610010", "0000803F"], ["[20008010]", "0000803F", "8861----"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 38, "reference_stop": 805310208, "target_stop": 805310208, "differences": [["[2000800C]", "7C700010", "0000803F"], ["[20008010]", "0000803F", "7C700010"]]}
+{"kind": "function-comparison", "phase": "sin_cos_swapped", "case": 39, "reference_stop": 4202496, "target_stop": 4202496, "differences": [["[2000800C]", "B429----", "0000803F"], ["[20008010]", "00--803F", "B429--10"]]}
 self-check ok: the lift matches on 40 cases, the swapped one differs on 37

@@ -93,6 +93,14 @@ class SourceInventoryTests(unittest.TestCase):
         self.assertEqual(result["capture_repository_trees_verified"], 6)
         self.assertEqual(result["external_metadata_records"], len(self.metadata))
 
+    def test_v2_capture_preserves_source_contract(self):
+        self.contract["schema"] = "forge.comp2.probe-contract.v2"
+        self.write_json(self.contract_path, self.contract)
+        self.capture_data["schema"] = "forge.comp2.capture.v2"
+        self.write_json(self.capture, self.capture_data)
+        result = self.invoke(capture=self.capture)
+        self.assertEqual(result["capture_repository_trees_verified"], 6)
+
     def test_deterministic_record(self):
         self.invoke("record")
         self.assertEqual(self.manifest.read_bytes(), self.baseline)

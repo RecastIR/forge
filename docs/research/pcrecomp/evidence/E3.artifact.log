@@ -2,6 +2,7 @@
   "architecture": "x86_64",
   "bytes": 18136,
   "format": "ELF64",
+  "header_hex": "7f454c4602010100000000000000000003003e00",
   "machine": 62,
   "meaning": "native synthetic translated artifact, not a game host or Windows executable",
   "sha256": "49740a7df40902440f82c717c132127e7081c760e8cd3d54fb05028fd8e7eaa2"

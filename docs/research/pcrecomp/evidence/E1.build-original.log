@@ -1,13 +1,13 @@
 /usr/bin/gcc -std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen -c gen/recomp_0000.c -o gen/recomp_0000.o
 In file included from gen/recomp_0000.c:6:
-gen/recomp_0000.c: In function ‘sub_00401000’:
-gen/recomp_0000.c:22:17: error: implicit declaration of function ‘sub_00401020’; did you mean ‘sub_00401000’? [-Wimplicit-function-declaration]
+gen/recomp_0000.c: In function 'sub_00401000':
+gen/recomp_0000.c:22:17: error: implicit declaration of function 'sub_00401020'; did you mean 'sub_00401000'? [-Wimplicit-function-declaration]
    22 |     RECOMP_CALL(sub_00401020); /* 0x00401003: call 0x401020 */
       |                 ^~~~~~~~~~~~
-/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1418:5: note: in definition of macro ‘RECOMP_CALL_P’
+/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1418:5: note: in definition of macro 'RECOMP_CALL_P'
  1418 |     func(); \
       |     ^~~~
-gen/recomp_0000.c:22:5: note: in expansion of macro ‘RECOMP_CALL’
+gen/recomp_0000.c:22:5: note: in expansion of macro 'RECOMP_CALL'
    22 |     RECOMP_CALL(sub_00401020); /* 0x00401003: call 0x401020 */
       |     ^~~~~~~~~~~
 make: *** [Makefile:9: gen/recomp_0000.o] Error 1

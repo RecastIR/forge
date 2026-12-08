@@ -4,7 +4,7 @@
   "documents": [
     {
       "path": "docs/research/pcrecomp/translation-and-certification.md",
-      "sha256": "0815d9dd38945168b989e50e8c919d3e8c99e9bdbc70b840f627dc2026f41687"
+      "sha256": "3e337579742236b629682138daaecd80b7b4e7d1198f5b38d71b7b61b3a4545c"
     },
     {
       "path": "docs/research/pcrecomp/memory-execution-runtime.md",
@@ -12,15 +12,15 @@
     },
     {
       "path": "docs/research/pcrecomp/ecosystem-preservation-build.md",
-      "sha256": "0db4c1ae00cd0489e834ee2e04b8d92ea59f1773a10f5c75b22748a61c10524c"
+      "sha256": "af6797101fcb0b6f583aba58f146f25ad455f3496e2c5f736d80400a0a832322"
     },
     {
       "path": "docs/research/pcrecomp-comparative-investigation.md",
-      "sha256": "92a4ca14af6bf53c31a161d5a195f53bcff3f2e094b5b480b8f4d9fe973ddf22"
+      "sha256": "41534b35bf0ff015873dbcc4b50c025c9989c7fdbaa84f0303c761c39ba5315b"
     },
     {
       "path": "docs/research/pcrecomp/README.md",
-      "sha256": "1fba4839f50f44dff87dfd704e12fc6a299470f14fea11d64396a3b35d5772bb"
+      "sha256": "82ccf51a466d0679d557ec0c0741d838175428394782d4098d874ff107685a5b"
     }
   ],
   "repositories": [

@@ -318,6 +318,18 @@ These restrictions do not erase the value of its regression corpus. They explain
 which observations Forge can adopt as ideas and which additional receipt,
 configuration and negative-control obligations CPU.3 must preserve.
 
+The corrected COMP.2a experiment makes one such obligation concrete. The
+investigation's original SSE fixture added into XMM0 but stored unrelated XMM3,
+so two empty changed-memory maps could agree without exposing the arithmetic.
+The corrected store now writes XMM0; the independent expectation reconstructs
+3.75 (`0x40700000`) at the declared destination. Executed subtraction and
+unrelated-register controls are rejected even though reference and target agree
+with each other. All eight authored cases now require their complete declared
+register/flag/memory projection and independently expected effects. The 419-case
+upstream corpus remains a separately inventoried reproduction of upstream
+verdicts. Neither result qualifies unobserved state or additional instruction
+forms. [Corrected experiments and eight-case review](README.md)
+
 ### Whole-function comparator and sensitivity controls
 
 The same tool can execute original PE function bytes with generated inputs and

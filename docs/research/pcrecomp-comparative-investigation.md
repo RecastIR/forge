@@ -86,6 +86,16 @@ metadata separately from source/execution claims; the
 source trees, producer hashes, artifact digests and observed outcomes. Full
 upstream checkouts, generated C and native binaries remain outside Forge.
 
+**COMP.2a corrects the experimental record reviewed at
+`492f04d37dbafc9198975ed21210ca3a801472be`.** That version's authored SSE case
+stored XMM3 instead of the arithmetic result in XMM0, and its integrity checks
+did not reconstruct every reported outcome. The current v2 capture reruns the
+same pinned upstream implementations with the corrected fixture and stronger
+observation contracts. Historical v1 evidence remains available with its original
+producer and these known limitations; it is not silently requalified. The source
+findings, architectural recommendations and downstream owners remain unchanged.
+[Correction and verification details](pcrecomp/README.md)
+
 ### Forge contracts reviewed
 
 | Existing owner | Baseline relationship to this investigation |
@@ -154,19 +164,21 @@ Sources and detailed limits: [recovery/CPU](pcrecomp/translation-and-certificati
 ## 4. What the independent experiments establish
 
 The [experiment record](pcrecomp/README.md) owns exact commands and measurements.
-There are **25 expected stages**, including explicitly retained failures and
-three blocked environments/scenarios. A passing integrity check does not mean
-every subprocess passed.
+There are **27 expected stages**: **22 successful executions, two observed
+nonzero exits and three excluded environment/scenario profiles**. The verifier
+reconstructs the bounded outcome and build relationships as well as checking
+integrity. Valid failure evidence remains a failed execution.
 
 | Experiment | Reproduced observation | Limit |
 | --- | --- | --- |
 | E1 — minimal translation | Original two-function PE32 fixture recovered/lifted; direct native invocation returns 42 and preserves expected EBP/ESP, agreeing with original bytes in Unicorn | No Windows loader, CRT startup, real application or guest process lifecycle exercised; native return EIP is not observed |
-| E2 — instruction behavior | Original full harness first fails GNU linking without libm; explicit compiler adapter then yields 419/419 upstream comparisons. Eight independently authored cases additionally retain raw reference and target observations | Unicorn reference, global-register x86-32 path, O0, selected observations and FP control; no ISA-wide or cross-host certification |
+| E2 — instruction behavior | Original full harness first fails GNU linking without libm; explicit compiler adapter then yields 419/419 upstream comparisons, checked against a separately reproduced input/configuration inventory. Eight independently authored cases retain complete bounded reference and target observations and independent expected results | The 419 cases retain upstream verdicts, while the eight additional cases retain raw state; Unicorn reference, global-register x86-32 path, O0 and selected observations/control; no ISA-wide or cross-host certification |
+| E2 — SSE observer sensitivity | Corrected XMM0 store reconstructs binary32 3.75 (`00 00 70 40`). Executed subtraction and unrelated-XMM3-store controls produce matching but incorrect reference/target values, both rejected by the original arithmetic objective | Two executed controls are separate from retained-evidence mutation tests; final XMM lanes and MXCSR exceptions are unobserved |
 | E2 — failure policy controls | Recognized RDRAND produces an unimplemented marker without a TODO; deliberately injected emitter exception produces an empty failed function while returning an inventory entry | Emitter behavior, not execution of RDRAND or a claim about every game driver |
 | E3 — host artifact | Synthetic generated artifact is independently inspected as ELF64, EM_X86_64, and executed on Linux x86_64 | Windows, ARM64 and macOS artifacts/runs remain blocked |
 | E4 — substitution | RA2 patch helper applies present targets and replacement directives; absent target leaves synthetic text unchanged without error | API-level synthetic source text, not an end-to-end patched game |
-| E5 — partitioning/invalidation | 64 recovered synthetic functions produce eight body units plus dispatch; unchanged regeneration rewrites sources/header and makes ordinary Make rebuild; one immediate edit changes one body unit's content | Serial synthetic build with an original Makefile, not a game CMake benchmark or a million-instruction forecast |
-| E6 — observer qualification | Upstream function self-check matches 40 cases and detects 37 discrepancies after sin/cos mutation; synthetic controls expose untyped float and pointer-shaped-integer suppression | Mutation sensitivity establishes the tested property only; full game scenarios are upstream-reported and unrun |
+| E5 — partitioning/invalidation | 64 recovered synthetic functions produce eight body units plus dispatch. Ten snapshots plus exact compile/link observations establish the no-op build, full ten-object rebuild after identical regeneration, and full rebuild after the one-immediate edit; only the last body unit changes generated content | Source, declaration, catalogue, object and executable relationships are validated; one serial synthetic Make trial, not a game CMake benchmark or a million-instruction forecast |
+| E6 — observer qualification | Eighty retained function-comparison rows reconstruct 40 original matches and 37 discrepancies after sin/cos mutation, with stop classifications and the upstream summary checked; synthetic controls expose untyped float and pointer-shaped-integer suppression | These rows retain the upstream comparator projection, not complete function architectural state. Mutation sensitivity establishes the tested property only; full game scenarios are upstream-reported and unrun |
 
 The full suite's “match hardware” wording is preserved in its raw log but is
 described as **Unicorn comparison** here. The comparison implementation is
@@ -178,6 +190,22 @@ pointer-like by the Civ3 comparator. The controls also confirm that ordinary
 register/small-scalar differences are detected. These are reproducible bounded
 limitations, not claims that an actual game save contained those exact errors.
 [Raw controls](pcrecomp/evidence/E6.comparator-controls.log)
+
+The SSE correction is itself a concrete observer lesson: reference/target
+agreement can conceal an unobserved intended effect. Each bounded case now
+declares initial state, mandatory observations, defined flag masks, independent
+semantic expectations and unobserved state. The verifier reconstructs memory
+from initial bytes plus retained changes; matching empty register dictionaries
+or missing destination changes cannot establish agreement. The x87 depth
+observation remains a TOP-derived proxy, not proof of final tag-word or live
+register correctness. [Eight-case review and limits](pcrecomp/README.md)
+
+Configuration checks bind the explicit libm adapter, both generated Makefiles,
+the provisioned Linux x86_64 tool/dependency profile and the stage prerequisite
+graph. They distinguish a deliberate profile exclusion from a stage blocked by
+an actual failed prerequisite. These are retained-consistency guarantees, not
+cryptographic execution attestation or complete toolchain provenance.
+[Producer contract](pcrecomp/contract.json)
 
 ## 5. Actionable findings register
 
@@ -219,7 +247,9 @@ the selected tuple, with unavailable tuples explicitly absent.
 
 **CPU.3c and downstream observation work: prove the observer sees errors.**
 Use state sentinels and deliberately corrupted GPR, flag, memory, FP and vector
-observations for the actually admitted forms. Preserve reference execution when
+observations for the actually admitted forms. Require an independently expected
+effect where one is available; agreement alone does not prove it was observed.
+Preserve reference execution when
 target compilation/execution fails; separate reference-invalid, target-skipped,
 timeout and compared populations. Add field-typed normalization controls before
 save/state comparison becomes an application gate. Existing CPU-QI5/QI9 already
@@ -271,9 +301,12 @@ serial and informational; there is no Forge/pcrecomp performance ranking.
 
 ### Review and memory/resource safety
 
-The chapters received independent cross-review; the producer/evidence review
-found and corrected missing command/snapshot binding and insufficient raw-state
-reconstruction. Focused tamper tests retain those regressions. Source checks use
+The chapters received independent cross-review. COMP.2a corrects the review's
+four findings: the SSE fixture, substantive outcome reconstruction, build
+relationships and configuration binding. Independent implementation review also
+caught inconsistent self-check stop records, meaningless discrepancy records,
+an unchecked ELF artifact type and partial-log/status schema gaps; focused
+negative tests cover those defects. Source and historical producer checks use
 the existing `History` mechanism and never substitute a current working tree for
 a recorded revision. [Reproduction and validation](pcrecomp/README.md)
 

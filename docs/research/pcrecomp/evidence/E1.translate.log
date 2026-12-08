@@ -1,4 +1,4 @@
-[*] Analyzing PE: /workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/input.exe
+[*] Analyzing PE: /workspace/scratch/99352da6c123/comp2a-complete-work/minimal/input.exe
 [*] Image base: 0x00400000
 [*] Code: 0x00401000 - 0x00401200
 [*] Data: 0x00402000 - 0x00402200
@@ -11,15 +11,15 @@
 [*] Total unique function candidates: 2
 [*] Disassembling 2 initial candidates...
 [*] Successfully disassembled 2 functions (1 discovery rounds)
-[*] Exported 2 functions to /workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/functions.json
+[*] Exported 2 functions to /workspace/scratch/99352da6c123/comp2a-complete-work/minimal/functions.json
 
 [*] Phase 3: Code generation...
 [*] Generating C code for 2 functions...
-[*] Generated 2 source files in /workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/gen
+[*] Generated 2 source files in /workspace/scratch/99352da6c123/comp2a-complete-work/minimal/gen
 [*] Generated dispatch table with 2 entries
 
 [*] Complete! 2 functions recompiled in 0.0s
-[*] Output: /workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/gen
+[*] Output: /workspace/scratch/99352da6c123/comp2a-complete-work/minimal/gen
 [*] Generated files: 3 source + dispatch + header
 
 [*] Total time: 0.0s

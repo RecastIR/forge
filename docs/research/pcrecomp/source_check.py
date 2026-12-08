@@ -201,7 +201,8 @@ def external_index(data):
 def build_inventory(upstream, metadata):
     documents, citations = collect_citations()
     contract = read_json(HERE / "contract.json")
-    require(isinstance(contract, dict) and contract.get("schema") == "forge.comp2.probe-contract.v1",
+    require(isinstance(contract, dict) and contract.get("schema") in
+            ("forge.comp2.probe-contract.v1", "forge.comp2.probe-contract.v2"),
             "wrong COMP.2 contract schema")
     pins = contract["repositories"]
     require(set(pins) == set(LOCAL.values()), "COMP.2 contract repository inventory differs")
@@ -253,7 +254,8 @@ def check_equal(recorded, expected, label="inventory"):
 
 def check_capture(path, repositories):
     capture = read_json(path)
-    require(isinstance(capture, dict) and capture.get("schema") == "forge.comp2.capture.v1",
+    require(isinstance(capture, dict) and capture.get("schema") in
+            ("forge.comp2.capture.v1", "forge.comp2.capture.v2"),
             "wrong capture schema")
     expected = {LOCAL[row["repository"]]: {"revision": row["revision"], "git_tree": row["git_tree"]}
                 for row in repositories}
