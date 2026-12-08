@@ -97,6 +97,71 @@ native scenario inventory and semantic acceptance rules are described in
 [native-scenarios.md](native-scenarios.md), while the actual retained results
 belong in [validation.md](validation.md).
 
+### Independent hosted provenance
+
+[hosted-provenance.json](hosted-provenance.json) joins every hosted ledger receipt
+to separately collected GitHub run, job and artifact responses and the original
+artifact ZIP. The capture process does not write these provider records. Exactly
+one manifest entry is required per hosted receipt; unused or duplicate capture
+entries are rejected. Local model/Linux captures require no invented hosted
+metadata. Registration also requires this binding before accepting a native
+hosted receipt.
+
+Each entry uses this schema; paths are relative to this package:
+
+```json
+{
+  "capture_id": "the exact receipt capture_id",
+  "receipt_sha256": "SHA-256 of the exact retained receipt bytes",
+  "run_id": 48085463811,
+  "run_attempt": 1,
+  "job_id": 147544625381,
+  "artifact_id": 16177564521,
+  "run_metadata": {"path": "provenance/CAPTURE/run.json", "sha256": "file digest"},
+  "jobs_metadata": {"path": "provenance/CAPTURE/jobs.json", "sha256": "file digest"},
+  "artifacts_metadata": {"path": "provenance/CAPTURE/artifacts.json", "sha256": "file digest"},
+  "archive": {"path": "provenance/CAPTURE/artifact.zip", "sha256": "file digest"},
+  "receipt_member": "receipt.json"
+}
+```
+
+The top-level object is `{"schema":1,"captures":[...]}`. Collect the full
+provider JSON responses from the relevant run/attempt, job list and artifact
+list. Prefer the attempt-specific run and job endpoints when a run has been
+retried; a latest-attempt response must not be relabeled as an older attempt.
+Request enough results to retain the complete list (`total_count` must equal the
+returned inventory). Download the selected artifact's original ZIP unchanged.
+Inspect its member names: the Darwin multi-path artifact may contain
+`net1-darwin-release/receipt.json` rather than a root-level `receipt.json`.
+Copy that member's exact bytes into the registered receipt path, hash all five
+files, and add the manifest entry before running `register`/`validate`.
+
+Validation matches the provider's run ID/attempt, workflow, branch, PR number,
+head and base, repository, job ID/name/profile, and runner label to the capture.
+The capture step must have completed with the recorded outcome, and the
+subsequent NET.1 upload step must have succeeded. The archive hash must equal
+both its manifest digest and the provider artifact digest, and its byte length
+must equal the provider's artifact size; its selected member must match the
+exact registered receipt bytes. An enclosing CI run/job may
+still be running or may fail later for an unrelated stage: neither circumstance
+rewrites the independently completed native capture. Final repository CI remains
+a separate required gate.
+
+Two focused controls coordinate changed receipt run/attempt fields, capture ID
+and enclosing receipt digest, then require rejection against the unchanged
+provider responses at the intended provider-binding layer. Tests also reject
+substituted archive-member bytes, a contradictory archive size and a
+contradictory capture-step outcome,
+while accepting an independently successful capture inside a running or failed
+outer CI job. Synthetic metadata used by those tests is explicitly test data,
+not hosted execution evidence.
+
+The ledger, provenance manifest and provider snapshots are reviewed committed
+trust inputs. This catches missing metadata, accidental substitution and
+coordinated reassociation that leaves the independently collected provider
+records intact. It does not claim cryptographic execution attestation or the
+ability to detect simultaneous malicious replacement of all those authorities.
+
 ### Historical command contracts and failed records
 
 The validator reconstructs exact command inventories from a bounded profile.
@@ -126,6 +191,37 @@ Predicates are local inspected code, never code loaded and executed from an
 arbitrary recorded commit. A materially changed historical predicate requires
 preserving and selecting its original implementation before old semantic
 failure receipts can be credited.
+
+The first producer, `f4cfc249ea77f25c4431c8571d36a0ea489fad23`, has one
+explicitly audited Darwin semantic-failure contract. Its native execution
+completed all ten schema-1 rows, but its original H01 predicate required
+`TCP_NODELAY` to be 0 or 1. The retained Darwin getter returned 4, the native
+enabled-bit representation. Qualification pins the original specimen,
+validator and driver hashes, requires the original failure stage/reason and
+null normalized claim, validates all ten rows using the corrected typed
+characterizations, and independently evaluates the original H01 rejecting
+clause. A changed reason, later malformed row, missing row or replacement
+Boolean value that would have passed the original guard is rejected. This
+keeps the receipt failed; it does not satisfy a successful native-profile gate.
+The same narrowly selected contract applies to the original producer's Darwin
+release and sanitizer captures if both record that exact first failure.
+
+Native row schema is also bound to the committed specimen. The exact first
+specimen hash selects schema 1. The current inspected specimen declares
+`constexpr int observationSchema = 2;`; every row must agree with that
+source version. Schema 2 records the nonlistener connection observation with
+neutral field names and an explicit pending/refused result, and adds the
+separate Darwin H02b retained-port refusal scenario. Its Darwin inventory is
+eleven rows; schema-1 Darwin history remains ten. Unknown source versions and
+cross-producer observation-schema substitution fail closed.
+
+Coordinated raw/normalized/digest controls deliberately exercise the receipt
+and source-semantic layer through `validateBoundReceipt`. They do not claim
+that changed receipt bytes pass the independent original-archive binding.
+Provider run/attempt reassociation and ZIP/member controls test that separate
+layer. The historical Darwin failure controls leave its normalized null claim
+and failed outcome intact while changing raw rows and recomputing the receipt
+envelope digest, so rejection must come from the audited failure contract.
 
 ## Sequential networking ownership model
 
@@ -191,10 +287,10 @@ reassociation, rejection of valid readiness, and reversal of the already
 accepted external effect. The unchanged model
 is a positive control. Native semantic controls and full receipt command/source
 controls are reported separately by `validate --self-check` so their validation
-layer is explicit. Three additional native controls coordinate raw and normalized
+layer is explicit. Four additional native controls coordinate raw and normalized
 changes, recompute the enclosing receipt/ledger digest, and exercise the same
 ledger-bound validation path for stale readiness, UDP truncation and failed
-connection classification.
+connection classification and invented select counts.
 
 This is a small, deterministic sequential model of proposed IO.1a/IO.1b
 composition. It does not run Winsock, Darwin sockets, concurrent schedules or

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "capture_id": "windows-release-f4cfc249ea77-run48085463811-attempt1",
+      "receipt_sha256": "48c23b9dc06e12a57a7212077cdc5c311f503850e2b87c1fb7e848077d2a339c",
+      "run_id": 48085463811,
+      "run_attempt": 1,
+      "job_id": 147544625381,
+      "artifact_id": 16177564521,
+      "run_metadata": {
+        "path": "provenance/windows-f4cfc24-failed/run.json",
+        "sha256": "08ab8b8690763a8e226fdb4bd8d578bf545fca909c68147516e673186c876606"
+      },
+      "jobs_metadata": {
+        "path": "provenance/windows-f4cfc24-failed/jobs.json",
+        "sha256": "859eaf3b2cb0ee6c3b1b920862f938355038ca0443de40c464feb1ccb136c9a5"
+      },
+      "artifacts_metadata": {
+        "path": "provenance/windows-f4cfc24-failed/artifacts.json",
+        "sha256": "9786aefa37254c30d5e9c4034445ed4be36c9e2d5b6f1f28bbab361ed6702937"
+      },
+      "archive": {
+        "path": "provenance/windows-f4cfc24-failed/artifact.zip",
+        "sha256": "29a26cfac5c44eb50f0442cbd28fa9f610954c40061f7036de975f9caeb705b9"
+      },
+      "receipt_member": "receipt.json"
+    },
+    {
+      "capture_id": "darwin-release-f4cfc249ea77-run48085463513-attempt1",
+      "receipt_sha256": "b4df63c6a7d96c702fe5a4cf8baf8068bfb65509c5f84eb6ffa43420e88a475e",
+      "run_id": 48085463513,
+      "run_attempt": 1,
+      "job_id": 147547445896,
+      "artifact_id": 16179027986,
+      "run_metadata": {
+        "path": "provenance/darwin-release-f4cfc24-failed/run.json",
+        "sha256": "b9560a339b645add2979111fe4f6a9e17d26d1598e6cf793978d677eac8d2e37"
+      },
+      "jobs_metadata": {
+        "path": "provenance/darwin-release-f4cfc24-failed/jobs.json",
+        "sha256": "32d85ff6387d5fbbbafb2051a60e4b9b2f86b2d721de941e8fcbb93e16815cd5"
+      },
+      "artifacts_metadata": {
+        "path": "provenance/darwin-release-f4cfc24-failed/artifacts.json",
+        "sha256": "0c5b467f220fe2ae4445f242d2ed64456b5fe3d0f32640fe611e4554ea30d3f7"
+      },
+      "archive": {
+        "path": "provenance/darwin-release-f4cfc24-failed/artifact.zip",
+        "sha256": "37ab5ec0c74f12ed8779f142a76f76ec786a8f5cb91aff32b0f69af27d11527f"
+      },
+      "receipt_member": "net1-darwin-release/receipt.json"
+    },
+    {
+      "capture_id": "darwin-asan-f4cfc249ea77-run48085463513-attempt1",
+      "receipt_sha256": "bb85a2263e536752aa65c1c193c7edd0f22529651a6f2e4ff8f5aaac2940d54c",
+      "run_id": 48085463513,
+      "run_attempt": 1,
+      "job_id": 147547445954,
+      "artifact_id": 16182466184,
+      "run_metadata": {
+        "path": "provenance/darwin-asan-f4cfc24-failed/run.json",
+        "sha256": "16a3cc1987407ed89b5d334bc19f4f4b4a3a2c322733a3814d728ee929c1dd81"
+      },
+      "jobs_metadata": {
+        "path": "provenance/darwin-asan-f4cfc24-failed/jobs.json",
+        "sha256": "94c273b5c33dab3b7a43aabccfbe8fdf5e4220a461c4390f4ac53408ad261270"
+      },
+      "artifacts_metadata": {
+        "path": "provenance/darwin-asan-f4cfc24-failed/artifacts.json",
+        "sha256": "efe0f7b0ff8ff6b0b11c0951cc27cd851cd5aa4427bee3cabee513dc96069425"
+      },
+      "archive": {
+        "path": "provenance/darwin-asan-f4cfc24-failed/artifact.zip",
+        "sha256": "3df0db368812b1e19d017750542bb64fbca84062f1e71116af2fa9a86106ab0b"
+      },
+      "receipt_member": "net1-darwin-asan/receipt.json"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ gate remain four distinct forms of evidence.
 ## Initial local checks
 
 - Go model/validator tests and `go vet` passed with Go 1.26.5, Linux x86_64.
-- The model self-check rejects 17 semantic corruptions and accepts its unchanged
+- The model self-check rejects 21 semantic corruptions and accepts its unchanged
   trace. Native and receipt corruption-control results are recorded with the
   retained validation output after capture.
 - `make format-check` could not select a full LLVM 23 installation in this
@@ -37,6 +37,49 @@ kernel transport activity from Forge-owned borrower drain, bound first TCP
 shutdown to SD_SEND, defer connected UDP, state the documented concurrent-close
 restriction and avoid prohibiting legitimate MEM-authorized synchronous access.
 No source audit or native execution was inferred from those review conclusions.
+
+## First committed producer and retained failures
+
+The first hosted producer is
+`f4cfc249ea77f25c4431c8571d36a0ea489fad23`. Its PR event merge is
+`80e59457e542be6b2f7a288acb42a5525884e9b7`, retained by the evidence branch
+`evidence/net1-initial-event-80e5945`. The producer remains an ancestor of the
+research branch. Original receipts are immutable; corrections create new
+producers and captures.
+
+The first Windows capture built successfully and exited 2 during execution,
+after complete NET-ABI and NET-W01 rows. The diagnostic `integer getsockopt
+(native_error=0)` does not identify which option, native result or returned
+extent violated the helper's assumption. The corrected observer records those
+fields for named Boolean queries. Its original execution failure is retained,
+not promoted to a successful Windows profile.
+
+The first Darwin release and ASan/UBSan captures built and executed successfully,
+emitted all ten rows, and failed semantic validation at NET-H01. Their instrumented
+execution produced no sanitizer diagnostic; that does not turn a semantic
+failure into a successful profile. TCP_NODELAY returned raw 4;
+the original validator incorrectly required zero or one. Pinned XNU source
+returns the TF_NODELAY bit, whose value is four. The same capture's held bound
+nonlistener left the connection pending at the bounded observation: EINPROGRESS,
+empty readiness, zero SO_ERROR and ENOTCONN from getpeername. This is consistent
+with XNU dropping a SYN for an existing CLOSED TCP control block, rather than
+treating it as an absent endpoint. Neither zero SO_ERROR nor elapsed watchdog
+time establishes connection success or failure.
+
+The bounded correction preserves those raw observations, records pending versus
+refused explicitly, and adds a targeted Darwin experiment with an established
+connection retaining the port after its listener closes. Until a new native
+capture validates that experiment, asynchronous refusal remains unqualified.
+Historical failure validation must substantively check the original observation
+inventory and original producer's rejection predicate, not merely its digest
+and explanation. [Native scenarios](native-scenarios.md) and the
+[upstream inventory](upstream-sources.md) retain the exact contract boundaries.
+
+Hosted provenance now independently binds each receipt to retained provider
+run/job/artifact metadata and the original artifact ZIP, including exact member
+bytes. This closes coordinated run/attempt reassociation while preserving the
+reviewed trust boundary: the validator cannot attest execution against someone
+who replaces every trusted ledger, provider snapshot and archive together.
 
 ## Final hosted gate
 

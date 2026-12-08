@@ -39,9 +39,14 @@ requiring a successful startup. CRT errno, native errno, runtime faults and WSA
 status remain distinct **domains**. This is not evidence for independent
 physical WSA and Win32 last-error cells: inspected [Wine U01][U01] delegates
 WSAGetLastError/WSASetLastError directly to GetLastError/SetLastError. Native
-cross-API probes must settle the selected Windows profile before choosing
-storage. Shared underlying storage, if required by that profile, still needs
-different typed error policies and must never alias CRT/native errno by accident.
+NET-W01 in the retained [first Windows receipt][first-windows-receipt] observes
+both setter directions affecting the other API's value while parent/child
+threads preserve independent values. That receipt failed during a later
+scenario: its completed NET-ABI/NET-W01 prefix is the scope of this observation,
+not a successful whole-profile capture. Shared underlying storage in that
+selected Windows profile still needs different typed error policies and must
+never alias CRT/native errno by accident. Broader provider/version applicability
+and translated occurrence/thread behavior remain consumer qualification gates.
 
 **Admission recommendation.** First implement exact MAKEWORD(2,2) startup,
 balanced repeated startup/cleanup, initialized/uninitialized calls and
@@ -77,7 +82,7 @@ tokens, groups and inherited handles. [W05][W05], [W06][W06]
 | getsockname, getpeername | Guest sockaddr output plus signed 32-bit value-result length | Snapshot endpoint data and independently authorize both outputs; unconnected-peer errors need their own predicate. [W40][W40], [W41][W41] |
 | getsockopt, setsockopt | Only the option matrix below, with exact level/size/direction | Reading SO_ERROR changes semantic state; other reads are not interchangeable with it. [W26][W26], [W27][W27] |
 | ioctlsocket | FIONBIO and a 32-bit unsigned value; FIONREAD is a separate optional consumer | Guest mode is not necessarily the native fd's O_NONBLOCK bit. [W25][W25] |
-| select | At most 64 entries per guest set, reviewed duplicate policy, bounded finite or zero wait | An ephemeral readiness observation returns translated guest values, never host fds. [W17][W17] |
+| select | At most 64 entries per guest set, reviewed duplicate policy, zero-time poll first; positive/indefinite waits separately gated | An ephemeral readiness observation returns translated guest values, never host fds. [W17][W17] |
 
 The exact production slice may be smaller. In particular, a TCP client can
 precede server accept, UDP, positive socket timeouts and every notification API.
@@ -188,6 +193,13 @@ reports WSAEALREADY; documented historical variations mean it is a poor
 completion probe. Writability from a native backend must therefore be combined
 with the **same admitted attempt's** state and error. [W10][W10], [W17][W17]
 
+The ordinary nonblocking connect call has returned when it reports
+WSAEWOULDBLOCK. Its continuing transport attempt can be represented by a
+socket-owned attempt incarnation and completion/error state; that fact alone
+does not require a separately allocated overlapped-operation record. Escaping
+native borrowers, metadata, workers or notification obligations still require
+the independently owned state appropriate to IO.1b.
+
 Proposed connection reconciliation:
 
 1. Admission binds socket incarnation, native owner and attempt identity.
@@ -206,6 +218,37 @@ The proposal needs a real completion classifier. It must not turn
 “SO_ERROR was zero before completion” into “connect succeeded,” or lose an error
 because a diagnostic/progress path read SO_ERROR first. Failed-attempt
 reusability and later operation errors are consumer gates.
+
+### A bound nonlistener need not refuse a connection
+
+Pinned [XNU X06][X06] distinguishes an absent protocol control block from an
+existing bound socket whose TCP control block remains `TCPS_CLOSED`. The latter
+is treated as embryonic and incoming traffic takes a plain-drop path; absence
+instead reaches reset handling unless another applicable policy drops it.
+Holding a bound nonlistener therefore reserves the address but does not establish
+a portable prompt-refusal mechanism. This is distinct from the XNU `blackhole`
+sysctl's separate handling, which excludes loopback in the inspected branch.
+
+The [first Darwin release receipt][first-darwin-receipt] retains a raw NET-H02
+observation of EINPROGRESS, an empty readiness result after the bounded wait,
+SO_ERROR zero and getpeername/ENOTCONN. Its process executed all rows and exited
+zero, but the capture failed semantic qualification on an earlier option-value
+predicate. These are preserved raw observations from that failed capture, not
+a claim that its rows or full profile were qualified. The coherent
+interpretation of this tuple is **still pending at observation**, not connection
+success, terminal refusal or proof of eventual timeout. The bounded wait limits
+the experiment; it is not a requirement for native refusal timing.
+
+Darwin asynchronous-refusal observation remains a separate qualification gate.
+Do not close a reserved endpoint and race an unrelated actor to its now-free
+port. A candidate future fixture can keep an established accepted connection
+and its peer alive while removing only its listener: the port remains owned,
+while another client's tuple does not match that established connection.
+[X07][X07] supports this distinction between connection lookup and local bind
+ownership, but this fixture remains unobserved and must verify its own port
+reservation and bounded outcome. Connecting to port zero is not a substitute:
+the inspected native path rejects it as EADDRNOTAVAIL before a deferred
+transport refusal.
 
 ### select layout and result policy
 
@@ -279,8 +322,11 @@ under feature macros, so the selected SDK/API must establish units.
 ## 6. Bounded socket-option assessment
 
 Guest option identifiers below come from [A01][A01] and [A07][A07]. All
-SOL_SOCKET rows use guest level `0xffff`; fixed integers/BOOL/DWORD are four
-bytes even on x64. Buffer lengths are validated before native effects.
+SOL_SOCKET rows use guest level `0xffff`; the guest int/BOOL/DWORD types are
+four bytes even on x64. A type's width and the offered buffer capacity do not
+establish a getsockopt result's returned byte extent. Validate input capacities
+before native effects, then validate returned lengths and decode only the
+published extent under the option's qualified contract.
 “Candidate” is a proposed production slice, not a supported API claim.
 
 | Guest option / command | Payload; get/set | Scope and proposed native mechanism | Candidate boundary / errors to qualify |
@@ -302,6 +348,29 @@ Public option types/access and timeout units come from [W26][W26],
 [W27][W27] and [W34][W34]; WSASocket timeout attribute caveat is [W06][W06].
 Wrong level, size, read/write direction, transport and state need distinct
 reference cases. Unsupported options are not successful no-ops.
+
+In particular, [Wine's pinned option-length tests][U04] expect one-byte
+TCP_NODELAY/SO_KEEPALIVE query results even with a four/eight-byte offered
+buffer. This is a reference-implementation observation, not a native Windows
+receipt. The [native specimen](native-scenarios.md) therefore records offered
+and returned extents, raw storage and the decoded Boolean separately for those
+two options; it admits one or four returned bytes only in that named Windows
+profile. Other integer options retain their own four-byte contract. The first
+failed Windows capture did not record the offending option or returned extent,
+so it cannot independently establish either Boolean width.
+
+Darwin has a different Boolean-representation issue. Pinned [X04][X04] returns
+`t_flags & TF_NODELAY`, and [X05][X05] defines that internal flag as `0x00004`.
+Consequently an enabled native TCP_NODELAY can be the integer 4; a decoder that
+accepts only 0 or 1 confuses semantic truth with raw representation. Preserve
+the raw native integer and separately interpret its nonzero truth value under
+the selected option contract. This does not justify a universal Boolean rule
+for every guest option or copying a Darwin mask into a Windows result.
+The first Darwin receipt's raw NET-H01 and NET-H07 rows contain 4 for inherited
+and explicitly enabled TCP_NODELAY respectively. Its recorded semantic failure
+must remain intact; source explanation is not a retrospective whole-profile
+pass. The inspected XNU release is not asserted to be the exact hosted kernel
+build. [First Darwin receipt][first-darwin-receipt]
 
 Windows address reuse can allow a later socket to bind an already used address;
 delivery can become indeterminate. Exclusive use interacts with wildcard versus
@@ -445,10 +514,15 @@ and whether a socket remains usable after cancellation each require named
 consumer qualification. [W02][W02], [W16][W16], [W23][W23], [W24][W24],
 [W31][W31], [W33][W33]
 
-A representative retained WSARecv/close experiment can settle buffer and
-completion lifetime boundaries. It does not qualify retained sends, scatter
-gather, IOCP/APC, CancelIoEx or arbitrary providers. Reuse IO.1b's lifecycle; add
-socket state and API policy, not a second asynchronous operation engine.
+The representative NET-W09 [specimen](native-scenarios.md) targets one pending
+WSARecv with CancelIoEx, waits for its event, queries the terminal result and
+checks subsequent socket usability. It retains failed-query output storage as
+raw observations, without treating it as a valid transferred-byte count.
+Only a ledger-qualified native receipt establishes that scenario's outcome.
+The scenario does not qualify retained sends, scatter/gather, IOCP/APC,
+close-driven cancellation, cancellation races or arbitrary providers. Reuse
+IO.1b's lifecycle; add socket state and API policy, not a second asynchronous
+operation engine.
 
 ## 10. Resolution, host identity and future boundaries
 
@@ -503,7 +577,7 @@ parse must retain its API-specific return distinction. [W38][W38]
 
 A Linux guest places sockets in its ordinary FD namespace. dup shares open
 state, while per-descriptor flags and close semantics remain Linux policy.
-epoll keys retain file/descriptor identity; io_uring multishot receive and
+epoll keys distinguish file/descriptor identity; io_uring multishot receive and
 suppressed success CQEs reject a universal exactly-one-notification invariant.
 Process clone/inheritance is a guest-platform contract, not a Darwin fd-copy
 shortcut. Reuse native ownership, bounded buffers and IO.1b lifecycle
@@ -518,6 +592,13 @@ change. This supports ordinary static ABI conversion helpers and concrete
 resource-family composition; it does not require speculative guest plugins,
 mandatory virtual dispatch or one universal socket interface.
 
+[first-windows-receipt]: evidence/windows-f4cfc24-failed/receipt.json
+[first-darwin-receipt]: evidence/darwin-release-f4cfc24-failed/receipt.json
+[U04]: https://github.com/wine-mirror/wine/blob/b073859675060c9211fcbccfd90e4e87520dc2c2/dlls/ws2_32/tests/sock.c
+[X04]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_usrreq.c
+[X05]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_var.h
+[X06]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_input.c
+[X07]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/in_pcb.c
 [W01]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsastartup.md
 [W02]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsacleanup.md
 [W03]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsagetlasterror.md

@@ -1,6 +1,8 @@
 package main
 
 import (
+	"archive/zip"
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -171,5 +173,267 @@ func TestHostedProfileAndEventBinding(t *testing.T) {
 	r.Hosted["GITHUB_SHA"] = call("commit-tree", otherTree, "-p", base, "-p", head, "-m", "substituted workflow")
 	if e := validateHosted(root, r, contract); e == nil || !strings.Contains(e.Error(), "executed policy") {
 		t.Fatalf("policy replacement rejection: %v", e)
+	}
+}
+
+// These inputs are synthetic validator cases, not native observations.
+func TestWindowsBooleanOptionReturnedWidth(t *testing.T) {
+	cases := []struct {
+		name     string
+		length   int
+		storage  string
+		decoded  int64
+		accepted bool
+	}{
+		{"one-byte-ignores-unreturned-storage", 1, "01a5ff10", 1, true},
+		{"four-byte-decodes-whole-value", 4, "01000000", 1, true},
+		{"unadmitted-two-byte-width", 2, "01000000", 1, false},
+		{"one-byte-raw-decoded-disagreement", 1, "00a5ff10", 1, false},
+		{"four-byte-high-bits-matter", 4, "01010000", 1, false},
+	}
+	for _, test := range cases {
+		t.Run(test.name, func(t *testing.T) {
+			values := map[string]json.RawMessage{}
+			input := map[string]any{"accepted_nodelay_query_return": 0, "accepted_nodelay_query_error": 0,
+				"accepted_nodelay_query_level": 6, "accepted_nodelay_query_option": 1,
+				"accepted_nodelay_query_requested_length": 4, "accepted_nodelay_query_returned_length": test.length,
+				"accepted_nodelay_query_storage_hex": test.storage}
+			for k, v := range input {
+				b, e := json.Marshal(v)
+				if e != nil {
+					t.Fatal(e)
+				}
+				values[k] = b
+			}
+			facts := nativeFacts{values: values, used: map[string]bool{}}
+			validateBooleanQuery(&facts, "accepted_nodelay", 6, 1, test.decoded)
+			e := facts.finish()
+			if (e == nil) != test.accepted {
+				t.Fatalf("accepted=%t error=%v", test.accepted, e)
+			}
+		})
+	}
+}
+
+// Synthetic provider records exercise the binding contract. They establish no
+// native observation or hosted execution claim.
+func TestIndependentProviderProvenance(t *testing.T) {
+	root := t.TempDir()
+	producer := strings.Repeat("a", 40)
+	r := receipt{CaptureID: "windows-release-aaaaaaaaaaaa-run123-attempt1", Profile: "windows-release", Producer: producer, Outcome: "passed", Hosted: map[string]string{
+		"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1",
+		"GITHUB_HEAD_REF": "research/test", "GITHUB_JOB": "windows", "event_number": "71",
+		"event_base": strings.Repeat("b", 40),
+	}}
+	raw, e := json.Marshal(r)
+	if e != nil {
+		t.Fatal(e)
+	}
+	write := func(name string, data []byte) provenanceFile {
+		t.Helper()
+		relative := "provenance/synthetic/" + name
+		full := filepath.Join(root, filepath.FromSlash(relative))
+		if e := os.MkdirAll(filepath.Dir(full), 0755); e != nil {
+			t.Fatal(e)
+		}
+		if e := os.WriteFile(full, data, 0644); e != nil {
+			t.Fatal(e)
+		}
+		return provenanceFile{Path: relative, SHA256: digest(data)}
+	}
+	writeJSON := func(name string, value any) provenanceFile {
+		t.Helper()
+		b, e := json.Marshal(value)
+		if e != nil {
+			t.Fatal(e)
+		}
+		return write(name, b)
+	}
+	var archive bytes.Buffer
+	writer := zip.NewWriter(&archive)
+	member, e := writer.Create("receipt.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e = member.Write(raw); e != nil {
+		t.Fatal(e)
+	}
+	if e = writer.Close(); e != nil {
+		t.Fatal(e)
+	}
+	binding := hostedCapture{CaptureID: r.CaptureID, ReceiptSHA256: digest(raw), RunID: 123, RunAttempt: 1, JobID: 456, ArtifactID: 789, Archive: write("artifact.zip", archive.Bytes()), ReceiptMember: "receipt.json"}
+	run := map[string]any{
+		"id": 123, "run_attempt": 1, "head_sha": producer, "head_branch": "research/test",
+		"path": ".github/workflows/net1-research.yml", "event": "pull_request",
+		"repository":    map[string]any{"id": 99, "full_name": "RecastIR/forge"},
+		"pull_requests": []any{map[string]any{"number": 71, "head": map[string]any{"sha": producer}, "base": map[string]any{"sha": r.Hosted["event_base"]}}},
+		"status":        "in_progress", "conclusion": nil,
+	}
+	binding.RunMetadata = writeJSON("run.json", run)
+	job := map[string]any{
+		"id": 456, "run_id": 123, "run_attempt": 1, "head_sha": producer, "name": "windows", "labels": []string{"windows-2022"},
+		"status": "in_progress", "conclusion": nil,
+		"steps": []providerStep{
+			{Name: "Capture native Windows x64 Winsock observations", Status: "completed", Conclusion: "success", Number: 6},
+			{Name: "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02", Status: "completed", Conclusion: "success", Number: 7},
+		},
+	}
+	binding.JobsMetadata = writeJSON("jobs.json", map[string]any{"total_count": 1, "jobs": []any{job}})
+	artifact := providerArtifact{ID: 789, Name: "net1-windows-1", Digest: "sha256:" + binding.Archive.SHA256, Size: int64(archive.Len())}
+	artifact.WorkflowRun.ID = 123
+	artifact.WorkflowRun.RepositoryID = 99
+	artifact.WorkflowRun.HeadSHA = producer
+	binding.ArtifactsMetadata = writeJSON("artifacts.json", providerArtifacts{Total: 1, Artifacts: []providerArtifact{artifact}})
+	if e = validateHostedProvenance(root, r, raw, binding); e != nil {
+		t.Fatal(e)
+	}
+	controls, e := hostedProvenanceControls(root, r, raw, binding)
+	if e != nil || len(controls) != 2 {
+		t.Fatalf("controls=%d err=%v", len(controls), e)
+	}
+	// Later unrelated CI failure must not rewrite the successful capture outcome.
+	run["status"] = "completed"
+	run["conclusion"] = "failure"
+	job["status"] = "completed"
+	job["conclusion"] = "failure"
+	binding.RunMetadata = writeJSON("run.json", run)
+	binding.JobsMetadata = writeJSON("jobs.json", map[string]any{"total_count": 1, "jobs": []any{job}})
+	if e = validateHostedProvenance(root, r, raw, binding); e != nil {
+		t.Fatalf("outer CI status contaminated capture: %v", e)
+	}
+	// Even a digest-consistent new envelope cannot replace archived receipt bytes.
+	changed := append(append([]byte(nil), raw...), '\n')
+	replaced := binding
+	replaced.ReceiptSHA256 = digest(changed)
+	if e = validateHostedProvenance(root, r, changed, replaced); e == nil || !strings.Contains(e.Error(), "artifact receipt bytes") {
+		t.Fatalf("archive member mismatch: %v", e)
+	}
+	artifact.Size++
+	binding.ArtifactsMetadata = writeJSON("artifacts.json", providerArtifacts{Total: 1, Artifacts: []providerArtifact{artifact}})
+	if e = validateHostedProvenance(root, r, raw, binding); e == nil || !strings.Contains(e.Error(), "archive size") {
+		t.Fatalf("archive size mismatch: %v", e)
+	}
+	artifact.Size--
+	binding.ArtifactsMetadata = writeJSON("artifacts.json", providerArtifacts{Total: 1, Artifacts: []providerArtifact{artifact}})
+	// A capture-stage failure is different from unrelated enclosing failure.
+	job["steps"].([]providerStep)[0].Conclusion = "failure"
+	binding.JobsMetadata = writeJSON("jobs.json", map[string]any{"total_count": 1, "jobs": []any{job}})
+	if e = validateHostedProvenance(root, r, raw, binding); e == nil || !strings.Contains(e.Error(), "capture-stage outcome") {
+		t.Fatalf("capture outcome mismatch: %v", e)
+	}
+}
+
+func retainedFirstDarwin(t *testing.T) receipt {
+	t.Helper()
+	raw, e := os.ReadFile("../evidence/darwin-release-f4cfc24-failed/receipt.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var r receipt
+	if e = decodeExact(raw, &r); e != nil {
+		t.Fatal(e)
+	}
+	return r
+}
+
+func TestNativeProducerSchemaContract(t *testing.T) {
+	// Synthetic source snippets exercise the explicit current version marker.
+	source := []byte("constexpr int observationSchema = 2;\n")
+	if version, e := nativeSourceSchema(source, digest(source)); e != nil || version != 2 {
+		t.Fatalf("current source contract: version=%d err=%v", version, e)
+	}
+	if _, e := nativeSourceSchema(source, strings.Repeat("0", 64)); e == nil {
+		t.Fatal("accepted substituted source digest")
+	}
+	for _, invalid := range [][]byte{
+		[]byte("constexpr int observationSchema = 3;\n"),
+		[]byte("// no reviewed schema marker\n"),
+		append(append([]byte(nil), source...), source...),
+	} {
+		if _, e := nativeSourceSchema(invalid, digest(invalid)); e == nil {
+			t.Fatal("accepted unregistered source version")
+		}
+	}
+	root, e := repository()
+	if e != nil {
+		t.Fatal(e)
+	}
+	original, e := git(root, "show", firstNetworkingProducer+":"+scopeRoot+"/native.cpp")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if version, e := nativeSourceSchema(original, firstNativeSourceSHA256); e != nil || version != 1 {
+		t.Fatalf("historical source contract: version=%d err=%v", version, e)
+	}
+	r := retainedFirstDarwin(t)
+	raw := []byte(r.Commands[len(r.Commands)-1].Stdout)
+	if e := validateNativeSourceSchema(root, r, raw); e != nil {
+		t.Fatal(e)
+	}
+	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	for i, line := range lines {
+		var row nativeRow
+		if e = decodeExact(line, &row); e != nil {
+			t.Fatal(e)
+		}
+		row.Schema = 2
+		lines[i], e = json.Marshal(row)
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+	changed := append(bytes.Join(lines, []byte{'\n'}), '\n')
+	if e := validateNativeSourceSchema(root, r, changed); e == nil || !strings.Contains(e.Error(), "committed producer") {
+		t.Fatalf("cross-producer observation version: %v", e)
+	}
+}
+
+func TestHistoricalDarwinSemanticFailure(t *testing.T) {
+	r := retainedFirstDarwin(t)
+	raw := []byte(r.Commands[len(r.Commands)-1].Stdout)
+	if count, e := validateFirstDarwinSemanticFailure(r, raw); e != nil || count != 10 {
+		t.Fatalf("historical ten-row failed characterization: n=%d err=%v", count, e)
+	}
+	if r.Outcome != "failed" || string(r.Observations) != "null" {
+		t.Fatal("historical replay promoted original outcome")
+	}
+	for _, field := range []string{"outcome", "reason", "source"} {
+		changed := retainedFirstDarwin(t)
+		switch field {
+		case "outcome":
+			changed.Outcome = "passed"
+		case "reason":
+			changed.Failure = "different original failure"
+		case "source":
+			changed.Sources[scopeRoot+"/tool/native_semantics.go"] = strings.Repeat("0", 64)
+		}
+		if _, e := validateFirstDarwinSemanticFailure(changed, raw); e == nil {
+			t.Errorf("accepted changed historical %s", field)
+		}
+	}
+	for _, scenario := range []string{"NET-H01", "NET-H08"} {
+		changed, e := changeNative(raw, scenario, func(values map[string]json.RawMessage) {
+			if scenario == "NET-H01" {
+				values["accepted_nodelay"] = json.RawMessage("0")
+			} else {
+				values["send_total"] = json.RawMessage("0")
+			}
+		})
+		if e != nil {
+			t.Fatal(e)
+		}
+		_, e = validateFirstDarwinSemanticFailure(r, changed)
+		expected := scenario
+		if scenario == "NET-H01" {
+			expected = "original Boolean rejection"
+		}
+		if e == nil || !strings.Contains(e.Error(), expected) {
+			t.Errorf("historical raw mutation %s: %v", scenario, e)
+		}
+	}
+	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	short := append(bytes.Join(lines[:len(lines)-1], []byte{'\n'}), '\n')
+	if _, e := validateFirstDarwinSemanticFailure(r, short); e == nil || !strings.Contains(e.Error(), "inventory") {
+		t.Fatalf("historical later row omitted: %v", e)
 	}
 }

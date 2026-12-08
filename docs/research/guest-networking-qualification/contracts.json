@@ -1,4 +1,75 @@
 {
   "schema": 1,
-  "producers": []
+  "producers": [
+    {
+      "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+      "profile": "model-go",
+      "sources": {
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+      },
+      "workflow": ""
+    },
+    {
+      "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+      "profile": "linux-portability",
+      "sources": {
+        "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+      },
+      "workflow": ""
+    },
+    {
+      "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+      "profile": "windows-release",
+      "sources": {
+        ".github/workflows/net1-research.yml": "a4bd2de06e6f0e405e3d9705db4a598ab4f91bd29705fcd67e6686c38e36b480",
+        "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+      },
+      "workflow": ".github/workflows/net1-research.yml"
+    },
+    {
+      "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+      "profile": "darwin-release",
+      "sources": {
+        ".github/actions/llvm/action.yml": "68cadff97b06fba2b8ab2ea5a05e5b209a3d1dac7009107a6577c91aeae140d3",
+        ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+        ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
+        ".github/workflows/ci.yml": "7437d84302c0f88fc98f264fd69952b951afbd6736eefd6ce8b6a33e06ebbab2",
+        "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+        "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+      },
+      "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "producer": "f4cfc249ea77f25c4431c8571d36a0ea489fad23",
+      "profile": "darwin-asan",
+      "sources": {
+        ".github/actions/llvm/action.yml": "68cadff97b06fba2b8ab2ea5a05e5b209a3d1dac7009107a6577c91aeae140d3",
+        ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+        ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
+        ".github/workflows/ci.yml": "7437d84302c0f88fc98f264fd69952b951afbd6736eefd6ce8b6a33e06ebbab2",
+        "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+        "docs/research/guest-networking-qualification/native.cpp": "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e",
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5"
+      },
+      "workflow": ".github/workflows/ci.yml"
+    }
+  ]
 }

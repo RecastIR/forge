@@ -48,7 +48,7 @@ implementation or proof of concurrency correctness.
 | --- | --- |
 | Source-observed | Read at the pinned Forge/upstream revision; no claim of execution |
 | Documented | Named Microsoft, Apple or other primary contract, with applicability limits |
-| Native-observed | A successful retained receipt for its exact producer, host, compiler and instrumentation |
+| Native-observed | An observation semantically validated at its recorded stage for the exact producer, host, compiler and instrumentation; a failed capture establishes only its validated completed prefix |
 | Model-qualified | Independent logical transitions accepted by replay and corruption controls |
 | Proposed | Design inference awaiting IO.2a; not adopted support |
 | Gated | Explicit missing qualification or implementation; never filled by a different platform's result |
@@ -86,7 +86,7 @@ composed in one resource while its identities and obligations remain distinct.
 | Transport endpoint | Socket-family state backed by native kernel endpoint; identity is not just address/port tuple. | Local address may be implicit or ephemeral; UDP can change peer association. Retains protocol, family and native owner. Address equality never deduplicates endpoints. |
 | Connection | TCP connected-stream incarnation, independent read and write directions; accepted connections are distinct from the listener. | Shared by admitted aliases when the platform contract requires it. Shutdown and peer EOF/reset can outlive one guest binding and precede resource destruction. No independent second copy of kernel TCP state is maintained. |
 | Provider/runtime identity | RTP-selected Winsock provider identity plus guest process/runtime occurrence, not native host-global startup state. | A bounded built-in TCP/UDP provider needs no catalogue. All bindings in one select call must meet the selected provider contract. Provider cleanup cannot close another occurrence's sockets. |
-| Operation | IO.1b operation identity when an obligation escapes the call; otherwise scoped admitted call state. | Retains original socket/native owner, input staging, MEM bindings and terminal/publication state. Final retirement follows all six IO.1b dimensions, not return or cancellation alone. |
+| Operation | Scoped admitted call identity; IO.1b retained operation identity when independent native, buffer or completion obligations escape. A nonblocking connect attempt may instead have an incarnation in socket-owned connection state. | Retains original socket/native owner and any required staging, MEM bindings and terminal/publication state. Escaping operation retirement follows all six IO.1b dimensions, not return or cancellation alone; a pending connection alone does not mandate a heap operation object. |
 | Notification registration | Windows event/message policy owns the registration incarnation and target; concrete backend owns native subscription context. | Registration replacement, disarming, queued delivery and callback return are distinct. A reused SOCKET cannot inherit an old event merely because its integer matches. |
 | Process and guest thread | Existing core/EXEC authorities. Winsock startup is process-occurrence scoped; error publication follows the admitted guest thread. | Admission and notification stop at their respective cutoffs. Native safety cleanup requires no guest execution. A retained occurrence or thread record cannot authorize execution. |
 | Resolver result | Provider/occurrence allocation owner, represented by MEM-owned guest allocations and explicit free contract. | Native resolver storage is separately freed after conversion. Guest result release and process retirement settle each allocation once. |
@@ -97,7 +97,10 @@ composed in one resource while its identities and obligations remain distinct.
 under IO-I15. Reserve bounded bookkeeping and target admission before external
 work when possible. Bind successful native ownership immediately, then commit
 or abort guest-reference publication under the resource/target retirement
-ordering. A successful accept can establish a remote connection even if guest
+ordering. If an earlier admitted acquisition may still publish, preserve its
+required socket/provider semantic state until commit or abort. If semantic
+retirement wins, reject publication even while resource storage stays retained.
+A successful accept can establish a remote connection even if guest
 publication fails. Closing that unpublished accepted socket settles ownership;
 it does not undo the accepted connection or peer observations.
 
@@ -151,8 +154,19 @@ Do not translate a Forge fault, host-policy rejection or runtime retirement
 into an invented successful socket operation. WSA, Win32, CRT and native error
 **domains** remain distinct. Whether Windows WSA and Win32 APIs alias one
 thread cell is a separate measured policy; separate domains alone do not prove
-separate physical storage. The native startup probe records both APIs.
+separate physical storage. The retained Windows NET-W01 observation shows
+both setter directions affect the other API's returned value in the selected
+Windows profile, while parent and child threads retain independent values.
+That observation is part of the validated prefix of the first capture, which
+later failed before emitting NET-W02; it does not establish the later scenarios.
 [Winsock semantics]
+
+The same [retained NET-W01 prefix](guest-networking-qualification/evidence/windows-f4cfc24-failed/receipt.json)
+records two successful 2.2 startup requests, an intermediate cleanup that leaves
+the socket usable, final cleanup followed by WSANOTINITIALISED on close, and
+WSAENOTSOCK for the retired identifier after reinitialization. No pending
+operation existed during that cleanup; cancellation and notification behavior
+are not inferred from it.
 
 Final WSACleanup and process retirement differ. Cleanup is a guest Winsock
 operation that can leave the process executing and allow later reinitialization;
@@ -181,7 +195,7 @@ explicit design limits for review, not inferred OS limits or performance claims.
 | UDP | Unconnected `bind`, `sendto`/`recvfrom`; flags 0 | Connected UDP `connect`/`send`/`recv`, filtering, destination override, ICMP errors and UDP shutdown require a separately qualified extension |
 | Readiness | Windows fd_set decoding, at most 64 entries per set, null or distinct buffers, poll with zero timeout first | Positive/indefinite waits need EXEC/MEM drain and timeout contracts; custom larger FD_SETSIZE remains a profile extension |
 | Resource budgets | Candidate 1,024 live socket bindings per occurrence; at most 64 KiB stream staging per call and IPv4 UDP payload at most 65,507 bytes | These are configurable profile bounds, not fabricated native errors. Exact exhaustion translation requires qualification |
-| Configuration | Selected type/error queries, TCP_NODELAY and buffer-size/keepalive options after matrix qualification | Positive linger, address reuse/exclusivity, broadcast, timeout policy and provider-specific options gated separately |
+| Configuration | `SOL_SOCKET/SO_TYPE` get; `SO_ERROR` get-and-clear; `SO_RCVBUF` and `SO_SNDBUF` get/set for TCP and UDP; `SO_KEEPALIVE` get/set for TCP; `IPPROTO_TCP/TCP_NODELAY` get/set for TCP. Exact returned widths, defaults and mutation effects require the matrix qualification. | All other options, including positive linger, address reuse/exclusivity, broadcast, timeout policy and advanced keepalive, gated separately |
 | Host namespace | Explicit opt-in direct native networking in the host namespace | No automatic separate network namespace for each occurrence |
 | Imports/duplication | Not admitted | State, alias, notification, ownership and host-policy contract first |
 
@@ -197,7 +211,7 @@ fds. The initial consumer sets FIONBIO before operations that may wait.
 
 | Capability | Admission condition |
 | --- | --- |
-| Blocking TCP/UDP and select waits | Operation-specific deadlines/interruption, MEM A/B contract, no broad lock/lease across native wait, and terminal-drain qualification |
+| Blocking TCP/UDP and select waits | Operation-specific deadlines/interruption, MEM A/B contract, no broad registry/process lock across native wait, and terminal-drain qualification |
 | IPv6/dual stack | Windows ABI conversion, scope IDs and mapped-address rules, qualified V6ONLY default/options, host-policy endpoint representation and native differential cases |
 | DNS | Owned guest result graphs/free contract, resolver errors, deterministic localhost fixtures, blocking/retirement strategy |
 | Raw sockets | Privilege and host policy, packet/ABI semantics and native capability evidence |
@@ -310,6 +324,13 @@ data/capacity; every subsequent transfer reports its actual result. A select
 result must never authorize MEM writes or attach to a replacement socket.
 
 For pending connect, maintain a compatibility completion observation:
+
+The synchronous nonblocking `connect` invocation can return WSAEWOULDBLOCK
+while the socket retains its connecting-attempt incarnation and error state.
+This does not by itself require a separately allocated overlapped operation.
+Independently retained IO.1b state becomes necessary when native borrowers,
+guest metadata, completion delivery or a worker outlive the call. Connection
+state must still remain tied to the original socket and admitted attempt.
 
 1. Retain the admitted connecting socket and native owner.
 2. Observe native readiness/error indications without assuming success from
@@ -471,7 +492,7 @@ architecturally decisive:
 | Readiness/pending | Original resource and observed readiness/connection phase | Pending/connect/error observation contract, not generic failure |
 | Host access policy | Policy actor/rule/endpoint and whether any effect occurred | Separate embedding refusal; qualified API reporting must be selected explicitly |
 | Exhaustion | Which socket/buffer/registration/native quota failed | Preserve acquired ownership; qualified WSAENOBUFS/EMFILE mapping where applicable |
-| Process/thread retirement | EXEC cutoff and outstanding native obligations | No new guest execution/publication; callback-free safety settlement |
+| Process/thread retirement | EXEC cutoff and outstanding native obligations | No new guest execution/publication; safety settlement independent of guest execution |
 
 Successful calls do not universally clear WSA error. Capture errors before any
 logging or destructor changes native errno, retain native diagnostics separately,
@@ -737,7 +758,7 @@ mechanism. These are **candidate slices**, not approved implementation tasks.
 | N3: TCP client with bounded readiness | Nonblocking connect/send/recv, select poll, shutdown(SD_SEND) and endpoint queries; NET-D06/08 | Pending/success/refusal + SO_ERROR consumption, short progress/EOF, MEM original bindings, no replay | Other shutdown directions, indefinite waits, OOB, scatter/gather |
 | N4: TCP loopback server | bind/listen/accept, accepted mode/options and reference publication; NET-D02/09 | Pending accept, endpoint relations, independent accepted connection, unpublished cleanup and retired target | Registration inheritance until event APIs; wildcard/external policy extensions |
 | N5: UDP consumer | Bound/unbound unconnected ordinary datagrams, sendto/recvfrom; NET-I13 | Zero messages, truncation, source publication and atomic submission | Connected filtering/destination override/errors, shutdown, broadcast/multicast, ancillary data |
-| N6: synchronous blocking extension | Selected positive-time waits/timeout options and blocking transfer semantics; NET-V05/06, EXEC/CONC | Deadline/interruption/partial effect, host retirement, no held broad lease, repeated native/translated tests | Universal worker pool or async engine |
+| N6: synchronous blocking extension | Selected positive-time waits/timeout options and blocking transfer semantics; NET-V05/06, EXEC/CONC | Deadline/interruption/partial effect, host retirement, no broad registry/process lock across waits, reviewed MEM/EXEC lifetime capability, repeated native/translated tests | Universal worker pool or async engine |
 | N7: resolver and IPv6 consumers | Owned address graphs/free and explicit host resolver policy; separately qualified IPv6 ABI/options | Controlled localhost, allocation failure/free/retirement, address scope/byte order/dual-stack policy | General DNS service, legacy resolver reuse, public Internet-dependent tests |
 | N8: retained operation consumer | Named WSASend/Recv profile and notification carrier, IO.1b+MEM+EXEC+CONC gates | Immediate vs pending notification, read/write cancellation races, buffer last use, cutoff and native settlement | Full IOCP/APC ecosystem, registered I/O |
 

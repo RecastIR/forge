@@ -11,9 +11,13 @@ model cannot substitute for those native captures.
 
 The executable takes no arguments and emits a fixed inventory of JSONL rows,
 flushing each completed scenario. Each row has exactly `schema`, `scenario`,
-`platform`, and `values`. Schema 1 uses integers, Booleans, strings, and integer
-arrays; the validator rejects numeric/Boolean coercion, unknown fields,
+`platform`, and `values`. Schemas 1 and 2 use integers, Booleans, strings, and
+integer arrays; the validator rejects numeric/Boolean coercion, unknown fields,
 duplicates, omitted fields, reordered scenarios, and incompatible ABI profiles.
+Schema 2 names the retained nonlistener observations without presuming failure
+and adds the Darwin-only retained-port refusal case. The registered producer's
+source binds the permitted schema; changing a historical row's schema cannot
+substitute the new scenario inventory for the original one.
 
 Every `*_return`/`*_error` pair captures the immediate native return and native
 thread error after the producer cleared that error before the API call. The raw
@@ -22,10 +26,25 @@ state. Winsock startup returns its error directly. Socket identifiers are
 canonical decimal strings so pointer-width `SOCKET` values are not truncated to
 signed integers. Native descriptor values are observations, not resource IDs.
 
+Windows TCP_NODELAY and SO_KEEPALIVE queries additionally retain the API
+level/option, four-byte offered extent, actual returned extent, raw four-byte
+storage, native return/error, and separately decoded semantic value. Only these
+named Windows Boolean options admit a one- or four-byte result; ordinary integer
+queries still require four bytes. Decoding reads only the returned extent, with
+`memcpy` for a native integer, and does not assume anything about bytes beyond
+it. Unexpected results report all these fields in the failure diagnostic.
+This corrects the first Windows producer's four-byte-only assumption without
+weakening the Boolean default, inheritance or enabled-value predicates.
+The [pinned Wine test matrix](upstream-sources.md) informed the experiment;
+new native captures determine its actual returned widths.
+
 No public network service or DNS resolver is involved. Every endpoint binds to
 IPv4 loopback with port zero, and `getsockname` supplies the assigned port. A
-bound non-listening socket retains the refusal-test endpoint throughout the
-connection attempt. Single-socket `select` calls provide bounded readiness
+bound non-listening socket retains its endpoint throughout the connection
+attempt; Darwin can leave this attempt pending. The additional Darwin refusal
+case retains an established accepted connection's local port after its listener
+closes and verifies ordinary bind exclusion before probing a new connection.
+Single-socket `select` calls provide bounded readiness
 barriers. A readiness barrier never substitutes for checking the following
 native return or `SO_ERROR`. The producer does not sleep to assert correctness.
 
@@ -41,7 +60,8 @@ bounds are failure limits, not throughput measurements or timing predicates.
 | `NET-W01` | None | Pre-startup socket failure; two successful 2.2 startups; one cleanup leaves a socket usable; final cleanup retires it; after reinitialization the stale socket is invalid. A bounded atomic handshake observes parent/child WSA error isolation without joining between the parent's set/read. Both WSA/Win32 setter directions expose the selected implementation's last-error aliasing. This does not authorize sharing semantic error policy between all service families. |
 | `NET-W02` | `NET-H01` | Distinct listener/client/accepted native identities, loopback address and local/peer port relationships. Listener `TCP_NODELAY=1` and nonblocking mode precede acceptance. Windows probes inherited nonblocking behavior with an empty receive and a separately installed 200 ms receive timeout; `WSAEWOULDBLOCK` is required. Darwin/Linux observe native `F_GETFL`. |
 | `NET-W03` | `NET-H03a` | Send five known bytes, receive with an initial two-byte maximum, retain every receive count and complete payload, submit a zero-length send, perform write shutdown, and observe EOF plus a zero-length receive at EOF. Positive counts must sum to exactly the sent payload; TCP segmentation may vary. No claim is made about every zero-length receive state. |
-| `NET-W04` | `NET-H02` | Empty nonblocking accept fails; nonblocking connect may complete immediately or return the platform's pending error; successful completion requires write readiness, zero `SO_ERROR`, and the original listener's peer port. A separate retained bound nonlistener produces refusal; its pending/immediate-failure result, readiness sets, `SO_ERROR`, and failed `getpeername` remain distinct observations. Writability alone is never accepted as success. |
+| `NET-W04` | `NET-H02` | Empty nonblocking accept fails; nonblocking connect may complete immediately or return the platform's pending error; successful completion requires write readiness, zero `SO_ERROR`, and the original listener's peer port. A separate retained bound nonlistener characterizes refusal or, on Darwin, an attempt still pending at the bounded observation. Initiation, readiness sets, `SO_ERROR`, and failed `getpeername` independently support the schema-2 observation tag. Zero `SO_ERROR` without readiness or a peer does not establish success. |
+| None | `NET-H02b` (Darwin, schema 2) | Keep an established accepted socket and its original control peer; close only the listener. Verify an ordinary competing bind still reports EADDRINUSE, then attempt a fresh nonblocking connection to that retained local port. Require actual native refusal, write readiness, the terminal socket error and no peer. A control transfer proves the established connection remains usable. No unowned-port window or timing retry is used; an unexpected result fails qualification. |
 | `NET-W05` | `NET-H03` | A one-byte send makes the socket readable; an intervening receive consumes that byte; a second receive returns would-block and leaves its destination unchanged; a zero-timeout readiness check is empty. This sequential experiment establishes consumption, not concurrent synchronization. |
 | `NET-W06` | `NET-H04` | A zero-length UDP datagram returns zero and publishes its source address; an eight-byte datagram received into three bytes preserves prefix `ABC`. Windows must report `WSAEMSGSIZE`; the selected POSIX profile reports three. A following empty receive proves the remainder was discarded. Peeking `PQ` and then consuming it proves the next datagram and message boundary remain intact. |
 | `NET-W07` | `NET-H05` | Windows uses same-process `WSADuplicateSocketW`/`WSASocketW`; POSIX uses `dup`. After the original native reference closes, the duplicate still sends one byte. Write shutdown produces peer EOF while reverse traffic remains usable. The duplicate is then explicitly closed. No ordinary `DuplicateHandle` assumption is made. |
@@ -64,8 +84,12 @@ file and sets `SS_NBIO` for `FNONBLOCK`; the selected Darwin predicate requires
 inheritance. Linux `accept` is a separate profile and must not inherit it. The
 source identity and documentation limits are in the [upstream inventory](upstream-sources.md).
 
-Host accepted `TCP_NODELAY` is an explicit characterization value (zero or one),
-not a platform-wide promised inheritance rule. Native SO_REUSEADDR double-bind
+Host accepted `TCP_NODELAY` retains the raw native Boolean representation: zero
+or one on Linux, zero or four on the selected Darwin profile. The inspected XNU
+getter returns `t_flags & TF_NODELAY`, and `TF_NODELAY` is `0x00004`; four means
+enabled. The set/readback probe therefore requires raw four on Darwin, while
+the accepted-option observation remains a characterization of inheritance.
+These raw values are not guest BOOL marshalling rules. Native SO_REUSEADDR double-bind
 success versus address-in-use is also a bounded characterization alternative;
 the actual retained observation is needed before choosing a compatibility policy.
 `linger_value_raw` retains the native `l_linger` payload with linger disabled;
@@ -81,6 +105,12 @@ buffer sizes, positive send totals, and observed partial writes can vary while
 preserving their relationships. The timeout field may decrease on POSIX;
 Winsock must leave its `timeval` unchanged. Numeric identities or measured
 timings from one runner are not acceptance constants.
+
+The retained `select` count cannot exceed the observed ready-set memberships.
+Together with zero/nonzero consistency this requires exactly one for the
+selected one-membership observations and zero for empty sets. The fixture does
+not qualify the separate question of counting the same socket simultaneously
+ready in multiple sets, or repeated socket entries inside a guest `fd_set`.
 
 ## Ownership and failure behavior
 
@@ -121,6 +151,59 @@ exit or timeout, and diagnostics. Compiler failure cannot be relabeled as a
 native semantic observation. A failure after the full inventory (for example,
 cleanup) remains failure.
 
+### Retained first Windows execution failure
+
+The [first Windows receipt](evidence/windows-f4cfc24-failed/receipt.json),
+`windows-release-f4cfc249ea77-run48085463811-attempt1`, records producer
+`f4cfc249ea77f25c4431c8571d36a0ea489fad23`. Its build succeeded, then execution
+exited with code 2 without timing out. The emitted `NET-ABI` and `NET-W01` rows
+are a semantically validated completed prefix, not a successful Windows profile.
+
+That prefix establishes the selected x64 SDK layouts and the specific W01
+startup/error/cleanup observations. Two 2.2 startup requests succeeded, and the
+recorded first-call version fields both contained 2.2. The intermediate cleanup
+left the socket usable. The final cleanup succeeded,
+a close without startup reported WSANOTINITIALISED, and reinitialization did
+not revive the retired socket. The WSA/Win32 setters were visible through the
+other API while the parent and child threads retained independent values.
+This case had no pending socket operation at final cleanup, so it does not
+observe cancellation or notification suppression during cleanup.
+
+The following endpoint scenario failed before emitting `NET-W02`, with only
+`integer getsockopt (native_error=0)` retained as its diagnostic. The original
+helper did not record the option, native return, returned length or raw value.
+Consequently this receipt does not establish which option failed its predicate
+or the actual Boolean result width. The pinned Wine tests identify a concrete
+four-byte-only observer assumption to correct; the revised fixture records
+the missing fields so a new capture can characterize the selected Windows
+provider. That correction does not relabel the original failed outcome or
+qualify any unexecuted scenario.
+
+### Retained first Darwin semantic failure
+
+The [first Darwin release receipt](evidence/darwin-release-f4cfc24-failed/receipt.json),
+`darwin-release-f4cfc249ea77-run48085463513-attempt1`, records the same original
+producer. Compilation and native execution succeeded, and all ten schema-1
+rows were emitted. Qualification failed at `NET-H01` because the original
+predicate admitted only zero or one for accepted TCP_NODELAY; the raw result
+was four. `NET-H07` independently recorded four after enabling TCP_NODELAY.
+The pinned XNU getter establishes why this is a native Boolean representation
+difference, not an invalid socket option value.
+
+`NET-H02` also exposed an invalid refusal assumption: the retained bound
+nonlistener's connect returned EINPROGRESS, select returned no readiness at its
+bounded observation, SO_ERROR was zero, and getpeername reported ENOTCONN.
+This establishes an attempt still pending at that observation, not refusal and
+not successful connection. Pinned XNU source drops input for the existing
+CLOSED TCP control block; holding the bound socket does not force a refusal.
+Schema 2 retains this experiment with neutral field names and separately
+attempts `NET-H02b` for actual asynchronous refusal.
+
+Historical validation preserves the original failed outcome and exact rejection,
+while applying the reviewed characterization predicates to every recorded row.
+Neither the new predicates nor the proposed additional experiment convert the
+original receipt into a successful native profile.
+
 ## Controls and scope limits
 
 Native controls cover live-identity aliasing, reused-descriptor reassociation,
@@ -129,10 +212,16 @@ incorrect stream EOF, failed connect treated as success, missing shutdown EOF,
 zero datagram treated as terminal EOF, Boolean/integer substitution, incompatible
 ABI, payload corruption with preserved counters, premature successful
 overlapped completion, and invalid failed-query outputs promoted into valid
-byte-count/flag observations. Positive controls change ports/identities coherently and
+byte-count/flag observations. Additional controls reject an invented readiness
+count, an unadmitted Windows Boolean result width, and raw/decoded option
+disagreement. Positive controls change ports/identities coherently and
 change valid stream segmentation. Their intended semantic rejection reasons are
 retained by the qualification driver. Receipt/provenance and full-envelope
 controls are separate layers.
+Schema-2 controls also reject a connection-state tag unsupported by its native
+observations. The Darwin retained-port controls reject lost bind exclusion,
+invented connection success, reassociation of the retained anchor, and a cleared
+enabled-option flag.
 
 This is a bounded reference campaign, not exhaustive Winsock conformance. It
 does not qualify IPv6, DNS, raw/multicast/OOB traffic, imported sockets, connected

@@ -24,6 +24,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -40,6 +41,8 @@ namespace {
     using AddressLength = int;
     constexpr NativeSocket invalidSocket = INVALID_SOCKET;
     constexpr int wouldBlockError = WSAEWOULDBLOCK;
+    constexpr int refusedError = WSAECONNREFUSED;
+    constexpr int notConnectedError = WSAENOTCONN;
     constexpr int shutdownWrite = SD_SEND;
     constexpr const char *platform = "windows-x64";
 #else
@@ -47,6 +50,8 @@ namespace {
     using AddressLength = socklen_t;
     constexpr NativeSocket invalidSocket = -1;
     constexpr int wouldBlockError = EWOULDBLOCK;
+    constexpr int refusedError = ECONNREFUSED;
+    constexpr int notConnectedError = ENOTCONN;
     constexpr int shutdownWrite = SHUT_WR;
 #if defined(__APPLE__)
     constexpr const char *platform = "darwin-arm64";
@@ -55,6 +60,7 @@ namespace {
 #endif
 #endif
 
+    constexpr int observationSchema = 2;
     constexpr int watchdogMilliseconds = 5000;
     bool CleanupFailed = false;
 
@@ -159,7 +165,7 @@ namespace {
         }
 
         void emit() const {
-            std::cout << "{\"schema\":1,\"scenario\":" << quote(scenario_)
+            std::cout << "{\"schema\":" << observationSchema << ",\"scenario\":" << quote(scenario_)
                       << ",\"platform\":" << quote(platform) << ",\"values\":{";
 
             for (std::size_t index = 0; index < fields_.size(); ++index) {
@@ -257,12 +263,47 @@ namespace {
             [&] { return getsockopt(value, level, option, static_cast<char *>(data), &size); });
     }
 
-    int integerOption(NativeSocket value, int level, int option) {
-        int result = -1;
-        auto size = static_cast<AddressLength>(sizeof(result));
-        const auto call = getOption(value, level, option, &result, size);
-        require(call.result == 0 && size == static_cast<AddressLength>(sizeof(result)),
-                "integer getsockopt");
+    int integerOption(NativeSocket value, int level, int option, Observation *observation = nullptr,
+                      std::string_view name = {}) {
+        static_assert(sizeof(int) == 4);
+        std::array<unsigned char, sizeof(int)> storage{};
+        storage.fill(0xa5);
+        auto size = static_cast<AddressLength>(storage.size());
+        const auto call = getOption(value, level, option, storage.data(), size);
+        bool shortBooleanOption = false;
+#if defined(_WIN32)
+        shortBooleanOption = (level == IPPROTO_TCP && option == TCP_NODELAY) ||
+                             (level == SOL_SOCKET && option == SO_KEEPALIVE);
+#endif
+        const auto raw = bytesHex(reinterpret_cast<const char *>(storage.data()), storage.size());
+
+        if (shortBooleanOption && observation != nullptr) {
+            const auto prefix = std::string(name) + "_query";
+            observation->call(prefix, call);
+            observation->number(prefix + "_level", level);
+            observation->number(prefix + "_option", option);
+            observation->number(prefix + "_requested_length", storage.size());
+            observation->number(prefix + "_returned_length", size);
+            observation->text(prefix + "_storage_hex", raw);
+        }
+
+        const bool admittedWidth =
+            size == static_cast<AddressLength>(sizeof(int)) || (shortBooleanOption && size == 1);
+
+        if (call.result != 0 || !admittedWidth) {
+            std::cerr << "getsockopt detail: socket=" << static_cast<unsigned long long>(value)
+                      << " level=" << level << " option=" << option << " return=" << call.result
+                      << " error=" << call.error << " requested_length=" << storage.size()
+                      << " returned_length=" << size << " storage_hex=" << raw << '\n';
+            throw std::runtime_error("integer getsockopt result/width contract");
+        }
+
+        if (size == 1) {
+            return storage[0];
+        }
+
+        int result = 0;
+        std::memcpy(&result, storage.data(), sizeof(result));
         return result;
     }
 
@@ -583,7 +624,8 @@ namespace {
         output.number("accepted_peer_port", ntohs(acceptedPeer.sin_port));
         output.number("accepted_family", acceptedLocal.sin_family);
         output.number("accepted_address", ntohl(acceptedLocal.sin_addr.s_addr));
-        output.number("accepted_nodelay", integerOption(accepted.get(), IPPROTO_TCP, TCP_NODELAY));
+        output.number("accepted_nodelay", integerOption(accepted.get(), IPPROTO_TCP, TCP_NODELAY,
+                                                        &output, "accepted_nodelay"));
 #if defined(_WIN32)
         const DWORD timeout = 200;
         require(
@@ -661,26 +703,108 @@ namespace {
         output.number("connected_peer_port", ntohs(peerAddress(client.get()).sin_port));
         output.number("listener_port", ntohs(localAddress(listening.get()).sin_port));
 
-        // A bound non-listening TCP socket reserves the endpoint throughout refusal.
+        // Retain the bound endpoint. Darwin can drop its SYN while the CLOSED
+        // TCP control block awaits listen/connect, leaving the attempt pending.
         auto reserved = createSocket();
-        require(bindLoopback(reserved.get()).result == 0, "reserved refusal endpoint");
-        auto rejected = createSocket();
-        require(nonblocking(rejected.get()).result == 0, "refused client nonblocking");
-        const auto failedStart = beginConnect(rejected.get(), localAddress(reserved.get()));
-        output.call("refused_connect", failedStart);
-        require(failedStart.result != 0, "bound nonlistener cannot establish TCP connection");
-        const auto failedReady = readiness(rejected.get(), false, true, watchdogMilliseconds);
-        recordReady(output, "failure_ready", failedReady);
-        const auto failureError = integerOption(rejected.get(), SOL_SOCKET, SO_ERROR);
-        output.number("failure_so_error", failureError);
+        require(bindLoopback(reserved.get()).result == 0, "reserved nonlistener endpoint");
+        const auto reservedAddress = localAddress(reserved.get());
+        auto probe = createSocket();
+        require(nonblocking(probe.get()).result == 0, "nonlistener client nonblocking");
+        output.identity("nonlistener_endpoint", reserved.get());
+        output.identity("nonlistener_probe", probe.get());
+        output.number("nonlistener_port", ntohs(reservedAddress.sin_port));
+        const auto probeStart = beginConnect(probe.get(), reservedAddress);
+        output.call("nonlistener_connect", probeStart);
+        const auto probeReady = readiness(probe.get(), false, true, watchdogMilliseconds);
+        recordReady(output, "nonlistener_ready", probeReady);
+        int probeError = -1;
+        auto errorLength = static_cast<AddressLength>(sizeof(probeError));
+        const auto queried = getOption(probe.get(), SOL_SOCKET, SO_ERROR, &probeError, errorLength);
+        output.call("nonlistener_so_error_query", queried);
+        output.number("nonlistener_so_error_length", errorLength);
+        output.number("nonlistener_so_error", probeError);
         sockaddr_in notPeer{};
         auto length = static_cast<AddressLength>(sizeof(notPeer));
-        output.call("failed_getpeername", capture([&] {
-                        return getpeername(rejected.get(), reinterpret_cast<sockaddr *>(&notPeer),
-                                           &length);
-                    }));
+        const auto peerQuery = capture([&] {
+            return getpeername(probe.get(), reinterpret_cast<sockaddr *>(&notPeer), &length);
+        });
+        output.call("nonlistener_getpeername", peerQuery);
+        const bool hasError =
+            queried.result == 0 && errorLength == static_cast<AddressLength>(sizeof(probeError));
+        const bool notConnected = peerQuery.result == -1 && peerQuery.error == notConnectedError;
+        const bool pending = connectionPending(probeStart) && probeReady.call.result == 0 &&
+                             !probeReady.read && !probeReady.write && !probeReady.exception &&
+                             hasError && probeError == 0 && notConnected;
+        const bool refused =
+            probeStart.result == -1 &&
+            (connectionPending(probeStart) || probeStart.error == refusedError) &&
+            probeReady.call.result > 0 && hasError &&
+            (probeError == refusedError || (probeStart.error == refusedError && probeError == 0)) &&
+            notConnected;
+        output.text("nonlistener_observation", pending   ? "pending"
+                                               : refused ? "refused"
+                                                         : "unclassified");
         output.emit();
     }
+
+#if defined(__APPLE__)
+    void retainedPortRefusalObservation() {
+        Observation output("NET-H02b");
+        auto listening = listener();
+        const auto listenAddress = localAddress(listening.get());
+        auto control = createSocket();
+        connectBounded(control.get(), listenAddress);
+        auto anchor = acceptReady(listening.get());
+        require(nonblocking(anchor.get()).result == 0, "retained anchor nonblocking");
+        const auto anchorLocal = localAddress(anchor.get());
+        const auto anchorPeer = peerAddress(anchor.get());
+        const auto controlLocal = localAddress(control.get());
+        output.identity("closed_listener", listening.get());
+        output.identity("anchor", anchor.get());
+        output.identity("control_peer", control.get());
+        output.number("listener_port", ntohs(listenAddress.sin_port));
+        output.number("anchor_local_port", ntohs(anchorLocal.sin_port));
+        output.number("anchor_peer_port", ntohs(anchorPeer.sin_port));
+        output.number("control_local_port", ntohs(controlLocal.sin_port));
+        output.number("anchor_family", anchorLocal.sin_family);
+        output.number("anchor_address", ntohl(anchorLocal.sin_addr.s_addr));
+        output.call("close_listener", listening.finish());
+
+        // The established anchor retains its local port without accepting a new
+        // foreign tuple. Observe the ordinary bind exclusion before probing it.
+        auto bindProbe = createSocket();
+        output.identity("bind_probe", bindProbe.get());
+        output.call("competing_bind", bindLoopback(bindProbe.get(), ntohs(anchorLocal.sin_port)));
+        auto probe = createSocket();
+        require(nonblocking(probe.get()).result == 0, "retained-port probe nonblocking");
+        output.identity("probe", probe.get());
+        output.call("refused_connect", beginConnect(probe.get(), anchorLocal));
+        const auto ready = readiness(probe.get(), false, true, watchdogMilliseconds);
+        recordReady(output, "failure_ready", ready);
+        int error = -1;
+        auto errorLength = static_cast<AddressLength>(sizeof(error));
+        output.call("failure_so_error_query",
+                    getOption(probe.get(), SOL_SOCKET, SO_ERROR, &error, errorLength));
+        output.number("failure_so_error_length", errorLength);
+        output.number("failure_so_error", error);
+        sockaddr_in peer{};
+        auto length = static_cast<AddressLength>(sizeof(peer));
+        output.call("failed_getpeername", capture([&] {
+                        return getpeername(probe.get(), reinterpret_cast<sockaddr *>(&peer),
+                                           &length);
+                    }));
+
+        // The pre-existing connection stays usable while the new tuple fails.
+        const auto sent = sendBytes(control.get(), "A", 1);
+        output.call("control_send", sent);
+        require(sent.result == 1, "retained control connection send");
+        requireRead(anchor.get());
+        char byte = '?';
+        output.call("anchor_receive", receiveBytes(anchor.get(), &byte, 1));
+        output.number("anchor_byte", static_cast<unsigned char>(byte));
+        output.emit();
+    }
+#endif
 
     void readinessObservation() {
         Observation output(scenario("NET-W05", "NET-H03"));
@@ -907,13 +1031,16 @@ namespace {
         creationProbe(output, "datagram_udp", SOCK_DGRAM, IPPROTO_UDP);
         auto stream = createSocket();
         output.number("stream_type", integerOption(stream.get(), SOL_SOCKET, SO_TYPE));
-        output.number("nodelay_default", integerOption(stream.get(), IPPROTO_TCP, TCP_NODELAY));
+        output.number("nodelay_default", integerOption(stream.get(), IPPROTO_TCP, TCP_NODELAY,
+                                                       &output, "nodelay_default"));
         const int enabled = 1;
         output.call("set_nodelay",
                     setOption(stream.get(), IPPROTO_TCP, TCP_NODELAY, &enabled, sizeof(enabled)));
-        output.number("nodelay_enabled", integerOption(stream.get(), IPPROTO_TCP, TCP_NODELAY));
+        output.number("nodelay_enabled", integerOption(stream.get(), IPPROTO_TCP, TCP_NODELAY,
+                                                       &output, "nodelay_enabled"));
         output.number("reuse_default", integerOption(stream.get(), SOL_SOCKET, SO_REUSEADDR));
-        output.number("keepalive_default", integerOption(stream.get(), SOL_SOCKET, SO_KEEPALIVE));
+        output.number("keepalive_default", integerOption(stream.get(), SOL_SOCKET, SO_KEEPALIVE,
+                                                         &output, "keepalive_default"));
         const int requestedBuffer = 8192;
         output.call("set_send_buffer", setOption(stream.get(), SOL_SOCKET, SO_SNDBUF,
                                                  &requestedBuffer, sizeof(requestedBuffer)));
@@ -1135,6 +1262,9 @@ int main(int argc, char **) {
             endpointObservation();
             transferObservation();
             connectObservation();
+#if defined(__APPLE__)
+            retainedPortRefusalObservation();
+#endif
             readinessObservation();
             datagramObservation();
             shutdownObservation();

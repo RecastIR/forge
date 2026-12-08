@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"strconv"
@@ -146,7 +148,33 @@ func (f *nativeFacts) ready(name string, milliseconds int64, windows bool) nativ
 	}
 	f.check((count > 0) == (result.read || result.write || result.exception),
 		name+" count contradicts its output readiness sets")
+	memberships := int64(0)
+	for _, present := range []bool{result.read, result.write, result.exception} {
+		if present {
+			memberships++
+		}
+	}
+	f.check(count <= memberships, name+" select count exceeds observed ready-set membership")
 	return result
+}
+
+func validateBooleanQuery(f *nativeFacts, name string, level, option, decoded int64) {
+	prefix := name + "_query"
+	f.callIs(prefix, 0)
+	f.exact(prefix+"_level", level)
+	f.exact(prefix+"_option", option)
+	f.exact(prefix+"_requested_length", 4)
+	length := f.integer(prefix + "_returned_length")
+	f.check(length == 1 || length == 4, "unadmitted Windows Boolean option width")
+	storage, err := hex.DecodeString(f.text(prefix + "_storage_hex"))
+	f.check(err == nil && len(storage) == 4, "invalid Windows option raw storage")
+	if err == nil && len(storage) == 4 {
+		if length == 1 {
+			f.check(int64(storage[0]) == decoded, "short option raw/decoded disagreement")
+		} else if length == 4 {
+			f.check(int64(int32(binary.LittleEndian.Uint32(storage))) == decoded, "DWORD option raw/decoded disagreement")
+		}
+	}
 }
 
 func validateABI(f *nativeFacts, platform string) {
@@ -220,9 +248,16 @@ func validateEndpoints(f *nativeFacts, platform string) {
 	f.exact("accepted_family", 2)
 	f.exact("accepted_address", 0x7f000001)
 	noDelay := f.integer("accepted_nodelay")
-	f.check(noDelay == 0 || noDelay == 1, "invalid accepted TCP_NODELAY observation")
+	enabledValue := int64(1)
+	if platform == "darwin-arm64" {
+		// The pinned XNU getter returns t_flags & TF_NODELAY (0x00004).
+		// Keep its native representation rather than requiring a canonical bool.
+		enabledValue = 4
+	}
+	f.check(noDelay == 0 || noDelay == enabledValue, "invalid accepted TCP_NODELAY observation")
 	if platform == "windows-x64" {
 		f.check(noDelay == 1, "Winsock accepted socket lost listener option")
+		validateBooleanQuery(f, "accepted_nodelay", 6, 1, noDelay)
 		f.errorIs("inherited_empty_receive", 10035)
 	} else {
 		// XNU accept_nocancel copies the listening file flags, unlike Linux accept.
@@ -259,7 +294,7 @@ func validateTransfer(f *nativeFacts) {
 	f.callIs("zero_receive_at_eof", 0)
 }
 
-func validateConnect(f *nativeFacts, platform string) {
+func validateConnect(f *nativeFacts, platform string, schema int) {
 	errors := errorsFor(platform)
 	windows := platform == "windows-x64"
 	f.check(f.boolean("empty_accept_invalid"), "empty nonblocking accept invented a socket")
@@ -273,18 +308,77 @@ func validateConnect(f *nativeFacts, platform string) {
 	f.exact("success_so_error", 0)
 	f.check(f.port("connected_peer_port") == f.port("listener_port"),
 		"successful connection endpoint does not identify the retained listener")
-	failed, failureStartError := f.call("refused_connect")
-	f.check(failed == -1 && (failureStartError == errors.inProgress || failureStartError == errors.refused),
-		"bound nonlistener connection was incorrectly admitted")
-	failureReady := f.ready("failure_ready", 5000, windows)
-	f.check(failureReady.count > 0 && !failureReady.read, "failed connect lacks bounded error readiness")
-	if windows {
-		f.check(failureReady.exception, "Winsock failed connect lost exception readiness")
+	connectName, readyName, errorName, peerName := "refused_connect", "failure_ready", "failure_so_error", "failed_getpeername"
+	if schema == 2 {
+		connectName, readyName, errorName, peerName = "nonlistener_connect", "nonlistener_ready", "nonlistener_so_error", "nonlistener_getpeername"
+		endpoint, probe := f.identity("nonlistener_endpoint"), f.identity("nonlistener_probe")
+		f.check(endpoint != probe, "live nonlistener endpoint and probe identities alias")
+		f.port("nonlistener_port")
+		f.callIs("nonlistener_so_error_query", 0)
+		f.exact("nonlistener_so_error_length", 4)
 	}
-	failureError := f.integer("failure_so_error")
-	f.check(failureError == errors.refused || (failureStartError == errors.refused && failureError == 0),
-		"readiness was mistaken for successful connection or its terminal error was lost")
-	f.errorIs("failed_getpeername", errors.notConnected)
+	probeStart, probeStartError := f.call(connectName)
+	probeReady := f.ready(readyName, 5000, windows)
+	probeError := f.integer(errorName)
+	f.errorIs(peerName, errors.notConnected)
+	pending := platform == "darwin-arm64" && probeStart == -1 && probeStartError == errors.inProgress &&
+		probeReady.count == 0 && !probeReady.read && !probeReady.write && !probeReady.exception && probeError == 0
+	observation := "refused"
+	if pending {
+		// A timeout with no native error and no peer is still pending. It proves
+		// neither successful establishment nor asynchronous refusal.
+		observation = "pending"
+	} else {
+		f.check(probeStart == -1 && (probeStartError == errors.inProgress || probeStartError == errors.refused),
+			"bound nonlistener connection was incorrectly admitted")
+		f.check(probeReady.count > 0 && !probeReady.read, "failed connect lacks bounded error readiness")
+		if windows {
+			f.check(probeReady.exception, "Winsock failed connect lost exception readiness")
+		}
+		f.check(probeError == errors.refused || (probeStartError == errors.refused && probeError == 0),
+			"readiness was mistaken for successful connection or its terminal error was lost")
+	}
+	if schema == 2 {
+		f.check(f.text("nonlistener_observation") == observation,
+			"nonlistener observation contradicts native connection state")
+	}
+}
+
+func validateRetainedPortRefusal(f *nativeFacts) {
+	listener := f.identity("closed_listener")
+	anchor := f.identity("anchor")
+	control := f.identity("control_peer")
+	f.check(listener != anchor && listener != control && anchor != control,
+		"initial listener and established connection identities alias")
+	port := f.port("listener_port")
+	f.check(f.port("anchor_local_port") == port, "retained anchor lost the listener local port")
+	peerPort := f.port("control_local_port")
+	f.check(peerPort != port && f.port("anchor_peer_port") == peerPort,
+		"retained anchor no longer identifies its control peer")
+	f.exact("anchor_family", 2)
+	f.exact("anchor_address", 0x7f000001)
+	f.callIs("close_listener", 0)
+	bindProbe, probe := f.identity("bind_probe"), f.identity("probe")
+	f.check(bindProbe != anchor && bindProbe != control && probe != anchor && probe != control && bindProbe != probe,
+		"live retained-port probe identities alias")
+	// A new descriptor may reuse the now-closed listener number. Only live
+	// identities must differ; the anchor keeps the original connection distinct.
+	f.errorIs("competing_bind", 48)
+	started, startError := f.call("refused_connect")
+	f.check(started == -1 && (startError == 36 || startError == 61),
+		"retained-port connect did not initiate pending or refused state")
+	ready := f.ready("failure_ready", 5000, false)
+	f.check(ready.count == 1 && ready.write && !ready.read && !ready.exception,
+		"retained-port refusal lacks Darwin write readiness")
+	f.callIs("failure_so_error_query", 0)
+	f.exact("failure_so_error_length", 4)
+	connectError := f.integer("failure_so_error")
+	f.check(connectError == 61 || (startError == 61 && connectError == 0),
+		"retained-port refusal lost its terminal connection error")
+	f.errorIs("failed_getpeername", 57)
+	f.callIs("control_send", 1)
+	f.callIs("anchor_receive", 1)
+	f.exact("anchor_byte", 'A')
 }
 
 func validateReadiness(f *nativeFacts, platform string) {
@@ -376,7 +470,11 @@ func validateOptions(f *nativeFacts, platform string) {
 	f.exact("datagram_type", 2)
 	f.exact("nodelay_default", 0)
 	f.callIs("set_nodelay", 0)
-	f.exact("nodelay_enabled", 1)
+	if platform == "darwin-arm64" {
+		f.exact("nodelay_enabled", 4)
+	} else {
+		f.exact("nodelay_enabled", 1)
+	}
 	f.exact("reuse_default", 0)
 	f.exact("keepalive_default", 0)
 	f.exact("broadcast_default", 0)
@@ -417,6 +515,9 @@ func validateOptions(f *nativeFacts, platform string) {
 	f.check(shared == 0 || (shared == -1 && sharedError == errors.addressInUse),
 		"SO_REUSEADDR characterization has an incompatible outcome")
 	if windows {
+		validateBooleanQuery(f, "nodelay_default", 6, 1, 0)
+		validateBooleanQuery(f, "nodelay_enabled", 6, 1, 1)
+		validateBooleanQuery(f, "keepalive_default", 65535, 8, 0)
 		stream := f.identity("wsa_flags_zero_stream")
 		datagram := f.identity("wsa_flags_zero_datagram")
 		f.check(stream != datagram, "live flags-zero WSASocket identities alias")
@@ -521,6 +622,17 @@ func validateNative(raw []byte, profile string, complete bool) (int, error) {
 		return 0, fmt.Errorf("native stdout has an unsupported incomplete JSONL observation")
 	}
 	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	var first nativeRow
+	if err := decodeExact(lines[0], &first); err != nil {
+		return 0, fmt.Errorf("native first row: %w", err)
+	}
+	schema := first.Schema
+	if schema != 1 && schema != 2 {
+		return 0, fmt.Errorf("unsupported native observation schema %d", schema)
+	}
+	if schema == 2 && platform == "darwin-arm64" {
+		inventory = append(append(append([]string{}, inventory[:4]...), "NET-H02b"), inventory[4:]...)
+	}
 	if len(lines) > len(inventory) || (complete && len(lines) != len(inventory)) {
 		return 0, fmt.Errorf("native scenario inventory: got %d, expected %d", len(lines), len(inventory))
 	}
@@ -529,7 +641,7 @@ func validateNative(raw []byte, profile string, complete bool) (int, error) {
 		if err := decodeExact(line, &row); err != nil {
 			return index, fmt.Errorf("native row %d: %w", index, err)
 		}
-		if row.Schema != 1 || row.Scenario != inventory[index] || row.Platform != platform {
+		if row.Schema != schema || row.Scenario != inventory[index] || row.Platform != platform {
 			return index, fmt.Errorf("native row %d: scenario/schema/platform identity mismatch", index)
 		}
 		facts := nativeFacts{values: row.Values, used: map[string]bool{}}
@@ -543,7 +655,9 @@ func validateNative(raw []byte, profile string, complete bool) (int, error) {
 		case "NET-W03", "NET-H03a":
 			validateTransfer(&facts)
 		case "NET-W04", "NET-H02":
-			validateConnect(&facts, platform)
+			validateConnect(&facts, platform, schema)
+		case "NET-H02b":
+			validateRetainedPortRefusal(&facts)
 		case "NET-W05", "NET-H03":
 			validateReadiness(&facts, platform)
 		case "NET-W06", "NET-H04":
@@ -573,6 +687,14 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 	if _, err := validateNative(raw, profile, true); err != nil {
 		return nil, err
 	}
+	var first nativeRow
+	if err := decodeExact(bytes.SplitN(raw, []byte{'\n'}, 2)[0], &first); err != nil {
+		return nil, err
+	}
+	connectField, errorField := "refused_connect_return", "failure_so_error"
+	if first.Schema == 2 {
+		connectField, errorField = "nonlistener_connect_return", "nonlistener_so_error"
+	}
 	windows := profile == "windows-release"
 	choose := func(w, h string) string {
 		if windows {
@@ -591,19 +713,33 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 		{"NET-N04-invented-send-progress", choose("NET-W08b", "NET-H08"), "send_total", int64(0)},
 		{"NET-N05-datagram-truncation", choose("NET-W06", "NET-H04"), "truncated_prefix_hex", "414244"},
 		{"NET-N06-stream-eof-progress", choose("NET-W03", "NET-H03a"), "eof_receive_return", int64(1)},
-		{"NET-N07-failed-connect-as-success", choose("NET-W04", "NET-H02"), "failure_so_error", int64(0)},
+		{"NET-N07-nonlistener-connect-as-success", choose("NET-W04", "NET-H02"), errorField, int64(0)},
 		{"NET-N08-shutdown-without-eof", choose("NET-W07", "NET-H05"), "peer_eof_return", int64(-1)},
 		{"NET-N09-zero-datagram-as-terminal-eof", choose("NET-W06", "NET-H04"), "next_receive_return", int64(0)},
 		{"NET-N10-boolean-numeric-coercion", choose("NET-W05", "NET-H03"), "before_read", int64(1)},
 		{"NET-N11-incompatible-abi", "NET-ABI", "pointer_bytes", int64(4)},
 		{"NET-N12-counter-preserving-payload-corruption", choose("NET-W03", "NET-H03a"), "payload_hex", "6162636466"},
+		{"NET-N16-readiness-count-substitution", choose("NET-W05", "NET-H03"), "before_return", int64(2)},
 	}
 	if windows {
 		changes = append(changes, change{"NET-N13-premature-operation-success", "NET-W09", "terminal_return", true})
 		changes = append(changes, change{"NET-N14-invalid-byte-count-as-observation", "NET-W09", "terminal_bytes_valid", true})
 		changes = append(changes, change{"NET-N15-invalid-flags-as-observation", "NET-W09", "terminal_flags_valid", true})
+		changes = append(changes, change{"NET-N17-invalid-Boolean-option-width", "NET-W02", "accepted_nodelay_query_returned_length", int64(2)})
+		changes = append(changes, change{"NET-N18-Boolean-option-raw-decoded-mismatch", "NET-W02", "accepted_nodelay_query_storage_hex", "00000000"})
 	} else {
 		changes = append(changes, change{"NET-N13-reused-descriptor-reassociation", "NET-H06", "replacement_identity", "99999999"})
+	}
+	if first.Schema == 2 {
+		changes = append(changes, change{"NET-N19-nonlistener-state-substitution", choose("NET-W04", "NET-H02"), "nonlistener_observation", "connected"})
+		if profile == "darwin-release" || profile == "darwin-asan" {
+			changes = append(changes,
+				change{"NET-N20-retained-port-lost-bind-reservation", "NET-H02b", "competing_bind_return", int64(0)},
+				change{"NET-N21-retained-port-failure-as-success", "NET-H02b", "refused_connect_return", int64(0)},
+				change{"NET-N22-retained-anchor-reassociation", "NET-H02b", "anchor", "INVALID"},
+				change{"NET-N23-Darwin-enabled-option-cleared", "NET-H07", "nodelay_enabled", int64(0)},
+				change{"NET-N24-retained-port-reassociation", "NET-H02b", "anchor_local_port", int64(0)})
+		}
 	}
 	var results []controlResult
 	for _, control := range changes {
@@ -615,8 +751,17 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 			}
 			// An immediate refusal may legitimately clear SO_ERROR. Corrupt both
 			// terminal observations to exercise failed-to-success misclassification.
-			if control.name == "NET-N07-failed-connect-as-success" {
-				values["refused_connect_return"] = json.RawMessage("0")
+			if control.name == "NET-N07-nonlistener-connect-as-success" {
+				values[connectField] = json.RawMessage("0")
+			}
+			if control.name == "NET-N21-retained-port-failure-as-success" {
+				values["failure_so_error"] = json.RawMessage("0")
+			}
+			if control.name == "NET-N22-retained-anchor-reassociation" {
+				values["anchor"] = values["probe"]
+			}
+			if control.name == "NET-N24-retained-port-reassociation" {
+				values["anchor_local_port"] = values["control_local_port"]
 			}
 		})
 		if err != nil {

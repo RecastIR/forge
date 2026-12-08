@@ -2,6 +2,7 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
 	"context"
 	"crypto/sha256"
@@ -430,6 +431,112 @@ func executeCommand(r receipt) commandRecord {
 	return planned("execute", r.Workspace, args, 90, env)
 }
 func commandOK(c commandRecord) bool { return c.Exit == 0 && !c.TimedOut }
+
+const firstNetworkingProducer = "f4cfc249ea77f25c4431c8571d36a0ea489fad23"
+const firstNativeSourceSHA256 = "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e"
+
+func nativeSourceSchema(source []byte, recordedHash string) (int, error) {
+	if digest(source) != recordedHash {
+		return 0, errors.New("native schema source digest")
+	}
+	if recordedHash == firstNativeSourceSHA256 {
+		return 1, nil
+	}
+	// This explicit source-version marker is part of the reviewed current
+	// specimen contract. It is not inferred from observations or executed code.
+	marker := regexp.MustCompile(`(?m)^\s*constexpr int observationSchema = 2;\s*$`)
+	if len(marker.FindAll(source, -1)) != 1 {
+		return 0, errors.New("unregistered native producer schema contract")
+	}
+	return 2, nil
+}
+func validateNativeSourceSchema(root string, r receipt, raw []byte) error {
+	if r.Profile == "model-go" {
+		return nil
+	}
+	source, e := git(root, "show", r.Producer+":"+scopeRoot+"/native.cpp")
+	if e != nil {
+		return e
+	}
+	schema, e := nativeSourceSchema(source, r.Sources[scopeRoot+"/native.cpp"])
+	if e != nil {
+		return e
+	}
+	if len(raw) == 0 {
+		return nil
+	}
+	if raw[len(raw)-1] != '\n' {
+		return errors.New("native schema contract has incomplete observation")
+	}
+	for _, line := range bytes.Split(raw[:len(raw)-1], []byte{'\n'}) {
+		var row nativeRow
+		if e = decodeExact(line, &row); e != nil {
+			return e
+		}
+		if row.Schema != schema {
+			return errors.New("native observation schema differs from committed producer")
+		}
+	}
+	return nil
+}
+func isFirstDarwinSemanticFailure(r receipt) bool {
+	return r.Producer == firstNetworkingProducer && (r.Profile == "darwin-release" || r.Profile == "darwin-asan") && r.FailureStage == "semantics"
+}
+func validateFirstDarwinSemanticFailure(r receipt, raw []byte) (int, error) {
+	// Audited original source identities select this one historical rejection.
+	// The corrected characterizations validate every row, while the original
+	// first-failing predicate remains independently evaluated below.
+	hashes := map[string]string{
+		scopeRoot + "/native.cpp":               firstNativeSourceSHA256,
+		scopeRoot + "/tool/native_semantics.go": "a68f92e3cb1b7d7eaff8cca90aaf9f5d399f87ccecb862e8ebc7578e3f1c6c51",
+		scopeRoot + "/tool/qualify.go":          "bdfd26b5bfa40ebf7f5dbfad072c4bbb94dbfdd7000835e5afc8008ae5bfbac5",
+	}
+	for name, hash := range hashes {
+		if r.Sources[name] != hash {
+			return 0, errors.New("unsupported first-Darwin historical producer contract")
+		}
+	}
+	const originalReason = "NET-H01: invalid accepted TCP_NODELAY observation"
+	if !isFirstDarwinSemanticFailure(r) || r.Outcome != "failed" || r.Failure != originalReason || string(r.Observations) != "null" {
+		return 0, errors.New("first-Darwin original semantic-failure outcome/reason")
+	}
+	count, e := validateNative(raw, r.Profile, true)
+	if e != nil {
+		return 0, fmt.Errorf("first-Darwin failed-capture characterization: %w", e)
+	}
+	if count != 10 {
+		return 0, errors.New("first-Darwin original ten-row inventory")
+	}
+	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	var endpoint nativeRow
+	for index, line := range lines {
+		var row nativeRow
+		if e = decodeExact(line, &row); e != nil {
+			return 0, e
+		}
+		if row.Schema != 1 {
+			return 0, errors.New("first-Darwin original observation schema")
+		}
+		if index == 1 {
+			endpoint = row
+		}
+	}
+	if endpoint.Scenario != "NET-H01" {
+		return 0, errors.New("first-Darwin original first-failing scenario")
+	}
+	var value int64
+	if e = decodeExact(endpoint.Values["accepted_nodelay"], &value); e != nil {
+		return 0, e
+	}
+	// Exact original f4 clause: noDelay == 0 || noDelay == 1. The preceding
+	// ABI/endpoint obligations are also checked by the complete typed replay.
+	// Nonzero native Boolean bit representation must not rewrite that failure.
+	if value == 0 || value == 1 {
+		return 0, errors.New("first-Darwin original Boolean rejection no longer reproduced")
+	}
+	return count, nil
+}
+
 func normalized(raw []byte, profile string, complete bool) (json.RawMessage, int, error) {
 	if profile == "model-go" {
 		n, e := validateModel(raw)
@@ -549,6 +656,9 @@ func capture(profile, output string) error {
 			}
 		}
 		return fail("execute", fmt.Errorf("execute exit=%d timeout=%t", execution.Exit, execution.TimedOut))
+	}
+	if e = validateNativeSourceSchema(root, r, []byte(execution.Stdout)); e != nil {
+		return fail("semantics", e)
 	}
 	r.Observations, _, e = normalized([]byte(execution.Stdout), profile, true)
 	if e != nil {
@@ -837,6 +947,9 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	if !sameCommand(execution, executeCommand(r)) {
 		return 0, errors.New("historical execution command contract")
 	}
+	if e = validateNativeSourceSchema(root, r, []byte(execution.Stdout)); e != nil {
+		return 0, e
+	}
 	complete := commandOK(execution)
 	if r.FailureStage == "execute" {
 		if r.Outcome != "failed" || complete || r.Failure != fmt.Sprintf("execute exit=%d timeout=%t", execution.Exit, execution.TimedOut) {
@@ -859,6 +972,9 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	}
 	if !complete {
 		return 0, errors.New("unclassified execute failure")
+	}
+	if isFirstDarwinSemanticFailure(r) {
+		return validateFirstDarwinSemanticFailure(r, []byte(execution.Stdout))
 	}
 	decoded, n, semanticError := normalized([]byte(execution.Stdout), r.Profile, true)
 	if r.FailureStage == "semantics" {
@@ -953,6 +1069,357 @@ func findContract(c contracts, r receipt) (producerContract, error) {
 	}
 	return found[0], nil
 }
+
+// Provider snapshots and the original artifact archive are independent inputs
+// collected after the job, not fields asserted by its own capture receipt.
+// Their committed manifest is a reviewed trust anchor, not a cryptographic
+// defense against replacing all repository authorities simultaneously.
+type provenanceFile struct {
+	Path   string `json:"path"`
+	SHA256 string `json:"sha256"`
+}
+type hostedCapture struct {
+	CaptureID         string         `json:"capture_id"`
+	ReceiptSHA256     string         `json:"receipt_sha256"`
+	RunID             int64          `json:"run_id"`
+	RunAttempt        int            `json:"run_attempt"`
+	JobID             int64          `json:"job_id"`
+	ArtifactID        int64          `json:"artifact_id"`
+	RunMetadata       provenanceFile `json:"run_metadata"`
+	JobsMetadata      provenanceFile `json:"jobs_metadata"`
+	ArtifactsMetadata provenanceFile `json:"artifacts_metadata"`
+	Archive           provenanceFile `json:"archive"`
+	ReceiptMember     string         `json:"receipt_member"`
+}
+type hostedProvenance struct {
+	Schema   int             `json:"schema"`
+	Captures []hostedCapture `json:"captures"`
+}
+type providerRevision struct {
+	SHA string `json:"sha"`
+}
+type providerPR struct {
+	Number uint64           `json:"number"`
+	Head   providerRevision `json:"head"`
+	Base   providerRevision `json:"base"`
+}
+type providerRun struct {
+	ID         int64  `json:"id"`
+	RunAttempt int    `json:"run_attempt"`
+	HeadSHA    string `json:"head_sha"`
+	HeadBranch string `json:"head_branch"`
+	Path       string `json:"path"`
+	Event      string `json:"event"`
+	Repository struct {
+		ID       int64  `json:"id"`
+		FullName string `json:"full_name"`
+	} `json:"repository"`
+	PullRequests []providerPR `json:"pull_requests"`
+}
+type providerStep struct {
+	Name       string `json:"name"`
+	Status     string `json:"status"`
+	Conclusion string `json:"conclusion"`
+	Number     int    `json:"number"`
+}
+type providerJob struct {
+	ID         int64          `json:"id"`
+	RunID      int64          `json:"run_id"`
+	RunAttempt int            `json:"run_attempt"`
+	HeadSHA    string         `json:"head_sha"`
+	Name       string         `json:"name"`
+	Labels     []string       `json:"labels"`
+	Steps      []providerStep `json:"steps"`
+}
+type providerJobs struct {
+	Total int           `json:"total_count"`
+	Jobs  []providerJob `json:"jobs"`
+}
+type providerArtifact struct {
+	ID          int64  `json:"id"`
+	Name        string `json:"name"`
+	Digest      string `json:"digest"`
+	Size        int64  `json:"size_in_bytes"`
+	WorkflowRun struct {
+		ID           int64  `json:"id"`
+		RepositoryID int64  `json:"repository_id"`
+		HeadSHA      string `json:"head_sha"`
+	} `json:"workflow_run"`
+}
+type providerArtifacts struct {
+	Total     int                `json:"total_count"`
+	Artifacts []providerArtifact `json:"artifacts"`
+}
+
+func loadHostedProvenance(root string) (hostedProvenance, error) {
+	result := hostedProvenance{Schema: 1, Captures: []hostedCapture{}}
+	raw, e := safeRead(root, "hosted-provenance.json")
+	if errors.Is(e, os.ErrNotExist) {
+		return result, nil
+	}
+	if e != nil {
+		return result, e
+	}
+	if e = decodeExact(raw, &result); e != nil {
+		return result, e
+	}
+	if result.Schema != 1 {
+		return result, errors.New("hosted provenance schema")
+	}
+	seen := map[string]bool{}
+	for _, c := range result.Captures {
+		if c.CaptureID == "" || seen[c.CaptureID] {
+			return result, errors.New("duplicate/empty hosted provenance capture")
+		}
+		seen[c.CaptureID] = true
+	}
+	return result, nil
+}
+func hostedBinding(p hostedProvenance, r receipt, raw []byte) (hostedCapture, error) {
+	for _, binding := range p.Captures {
+		if binding.CaptureID == r.CaptureID {
+			if binding.ReceiptSHA256 != digest(raw) {
+				return hostedCapture{}, errors.New("hosted provenance receipt digest")
+			}
+			return binding, nil
+		}
+	}
+	return hostedCapture{}, errors.New("missing independent hosted provenance")
+}
+func readProvenanceFile(root string, file provenanceFile) ([]byte, error) {
+	if !strings.HasPrefix(file.Path, "provenance/") || !validSHA(file.SHA256, 64) {
+		return nil, errors.New("provenance file identity")
+	}
+	raw, e := safeRead(root, file.Path)
+	if e != nil {
+		return nil, e
+	}
+	if digest(raw) != file.SHA256 {
+		return nil, fmt.Errorf("provenance file digest: %s", file.Path)
+	}
+	return raw, nil
+}
+func readProvider(root string, file provenanceFile, target any) error {
+	raw, e := readProvenanceFile(root, file)
+	if e != nil {
+		return e
+	}
+	if e = rejectDuplicateKeys(raw); e != nil {
+		return e
+	}
+	// Preserve full provider responses, but interpret only the documented fields
+	// used by this bounded contract. Unknown provider fields are not claims.
+	return json.Unmarshal(raw, target)
+}
+func expectedHostedNames(profile string) (job, runner, step, artifact string) {
+	switch profile {
+	case "windows-release":
+		return "windows", "windows-2022", "Capture native Windows x64 Winsock observations", "net1-windows-"
+	case "darwin-release":
+		return "macos-dev", "macos-26", "Capture NET.1 darwin-release observations at exact producer", "net1-darwin-release-"
+	case "darwin-asan":
+		return "macos-sanitize", "macos-26", "Capture NET.1 darwin-asan observations at exact producer", "net1-darwin-asan-"
+	default:
+		return "", "", "", ""
+	}
+}
+func validateHostedProvenance(root string, r receipt, receiptBytes []byte, binding hostedCapture) error {
+	if r.Hosted["GITHUB_ACTIONS"] != "true" || binding.CaptureID != r.CaptureID || binding.ReceiptSHA256 != digest(receiptBytes) {
+		return errors.New("hosted provenance receipt relationship")
+	}
+	if binding.RunID <= 0 || binding.RunAttempt <= 0 || binding.JobID <= 0 || binding.ArtifactID <= 0 {
+		return errors.New("hosted provenance provider identity")
+	}
+	var run providerRun
+	var jobs providerJobs
+	var artifacts providerArtifacts
+	if e := readProvider(root, binding.RunMetadata, &run); e != nil {
+		return e
+	}
+	if e := readProvider(root, binding.JobsMetadata, &jobs); e != nil {
+		return e
+	}
+	if e := readProvider(root, binding.ArtifactsMetadata, &artifacts); e != nil {
+		return e
+	}
+	if run.ID != binding.RunID || run.RunAttempt != binding.RunAttempt || strconv.FormatInt(run.ID, 10) != r.Hosted["GITHUB_RUN_ID"] || strconv.Itoa(run.RunAttempt) != r.Hosted["GITHUB_RUN_ATTEMPT"] {
+		return errors.New("provider run/attempt differs from capture")
+	}
+	if run.HeadSHA != r.Producer || run.HeadBranch != r.Hosted["GITHUB_HEAD_REF"] || run.Path != workflowFor(r.Profile) || run.Event != "pull_request" || run.Repository.FullName != "RecastIR/forge" || run.Repository.ID <= 0 {
+		return errors.New("provider workflow/head/repository differs from capture")
+	}
+	prNumber, e := strconv.ParseUint(r.Hosted["event_number"], 10, 64)
+	if e != nil {
+		return e
+	}
+	matchingPRs := 0
+	for _, pr := range run.PullRequests {
+		if pr.Number == prNumber {
+			matchingPRs++
+			if pr.Head.SHA != r.Producer || pr.Base.SHA != r.Hosted["event_base"] {
+				return errors.New("provider PR base/head differs from capture")
+			}
+		}
+	}
+	if matchingPRs != 1 {
+		return errors.New("provider PR association missing or duplicated")
+	}
+	if jobs.Total != len(jobs.Jobs) || artifacts.Total != len(artifacts.Artifacts) {
+		return errors.New("incomplete provider metadata inventory")
+	}
+	jobName, runner, stepName, artifactPrefix := expectedHostedNames(r.Profile)
+	if jobName == "" {
+		return errors.New("unsupported hosted provenance profile")
+	}
+	matchingJobs := 0
+	for _, job := range jobs.Jobs {
+		if job.ID == binding.JobID {
+			matchingJobs++
+			if job.RunID != run.ID || job.RunAttempt != run.RunAttempt || job.HeadSHA != r.Producer || job.Name != jobName || job.Name != r.Hosted["GITHUB_JOB"] {
+				return errors.New("provider job/run/profile differs from capture")
+			}
+			matchingLabels := 0
+			for _, label := range job.Labels {
+				if label == runner {
+					matchingLabels++
+				}
+			}
+			if matchingLabels != 1 {
+				return errors.New("provider runner profile")
+			}
+			matchingSteps := 0
+			captureNumber := 0
+			for _, step := range job.Steps {
+				if step.Name == stepName {
+					matchingSteps++
+					captureNumber = step.Number
+					expectedOutcome := "failure"
+					if r.Outcome == "passed" {
+						expectedOutcome = "success"
+					}
+					if step.Status != "completed" || step.Conclusion != expectedOutcome || step.Number <= 0 {
+						return errors.New("provider capture-stage outcome differs from receipt")
+					}
+				}
+			}
+			if matchingSteps != 1 {
+				return errors.New("provider capture stage missing or duplicated")
+			}
+			uploads := 0
+			for _, step := range job.Steps {
+				if step.Name == "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02" {
+					uploads++
+					if step.Number <= captureNumber || step.Status != "completed" || step.Conclusion != "success" {
+						return errors.New("provider NET.1 artifact upload stage")
+					}
+				}
+			}
+			if uploads != 1 {
+				return errors.New("provider NET.1 artifact upload missing or duplicated")
+			}
+		}
+	}
+	if matchingJobs != 1 {
+		return errors.New("provider job identity missing or duplicated")
+	}
+	matchingArtifacts := 0
+	var artifactSize int64
+	for _, artifact := range artifacts.Artifacts {
+		if artifact.ID == binding.ArtifactID {
+			matchingArtifacts++
+			artifactSize = artifact.Size
+			if artifact.Name != artifactPrefix+strconv.Itoa(binding.RunAttempt) || artifact.WorkflowRun.ID != run.ID || artifact.WorkflowRun.HeadSHA != r.Producer || artifact.WorkflowRun.RepositoryID != run.Repository.ID || artifact.Size <= 0 {
+				return errors.New("provider artifact/run/profile relationship")
+			}
+			if artifact.Digest != "sha256:"+binding.Archive.SHA256 {
+				return errors.New("provider artifact archive digest")
+			}
+		}
+	}
+	if matchingArtifacts != 1 {
+		return errors.New("provider artifact identity missing or duplicated")
+	}
+	archive, e := readProvenanceFile(root, binding.Archive)
+	if e != nil {
+		return e
+	}
+	if artifactSize != int64(len(archive)) {
+		return errors.New("provider artifact archive size")
+	}
+	reader, e := zip.NewReader(bytes.NewReader(archive), int64(len(archive)))
+	if e != nil {
+		return e
+	}
+	if binding.ReceiptMember == "" || path.IsAbs(binding.ReceiptMember) || path.Clean(binding.ReceiptMember) != binding.ReceiptMember || strings.Contains(binding.ReceiptMember, "\\") || strings.HasPrefix(binding.ReceiptMember, "../") {
+		return errors.New("unsafe artifact receipt member")
+	}
+	members := map[string]bool{}
+	matchingMembers := 0
+	for _, member := range reader.File {
+		if members[member.Name] {
+			return errors.New("duplicate artifact member")
+		}
+		members[member.Name] = true
+		if member.Name != binding.ReceiptMember {
+			continue
+		}
+		matchingMembers++
+		if !member.Mode().IsRegular() || member.UncompressedSize64 > 32*1024*1024 {
+			return errors.New("artifact receipt member type/size")
+		}
+		stream, e := member.Open()
+		if e != nil {
+			return e
+		}
+		contents, readError := io.ReadAll(io.LimitReader(stream, 32*1024*1024+1))
+		closeError := stream.Close()
+		if readError != nil {
+			return readError
+		}
+		if closeError != nil {
+			return closeError
+		}
+		if !bytes.Equal(contents, receiptBytes) {
+			return errors.New("artifact receipt bytes differ from registered receipt")
+		}
+	}
+	if matchingMembers != 1 {
+		return errors.New("artifact receipt member missing or duplicated")
+	}
+	return nil
+}
+func hostedProvenanceControls(root string, r receipt, raw []byte, binding hostedCapture) ([]controlResult, error) {
+	if e := validateHostedProvenance(root, r, raw, binding); e != nil {
+		return nil, e
+	}
+	var controls []controlResult
+	for _, field := range []string{"run", "attempt"} {
+		var changed receipt
+		encoded, _ := json.Marshal(r)
+		if e := decodeExact(encoded, &changed); e != nil {
+			return nil, e
+		}
+		replaced := binding
+		if field == "run" {
+			replaced.RunID++
+			changed.Hosted["GITHUB_RUN_ID"] = strconv.FormatInt(replaced.RunID, 10)
+		} else {
+			replaced.RunAttempt++
+			changed.Hosted["GITHUB_RUN_ATTEMPT"] = strconv.Itoa(replaced.RunAttempt)
+		}
+		changed.CaptureID = changed.Profile + "-" + changed.Producer[:12] + "-run" + changed.Hosted["GITHUB_RUN_ID"] + "-attempt" + changed.Hosted["GITHUB_RUN_ATTEMPT"]
+		encoded, _ = json.Marshal(changed)
+		replaced.CaptureID = changed.CaptureID
+		replaced.ReceiptSHA256 = digest(encoded)
+		e := validateHostedProvenance(root, changed, encoded, replaced)
+		if e == nil || !strings.Contains(e.Error(), "provider run/attempt") {
+			return nil, fmt.Errorf("provider reassociation control %s did not reject at intended layer: %v", field, e)
+		}
+		controls = append(controls, controlResult{Name: r.CaptureID + "/provider-" + field + "-reassociation", Result: "rejected", Reason: e.Error()})
+	}
+	return controls, nil
+}
+
 func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[string]any, error) {
 	l, contracts, evidenceRoot, e := loadAuthorities(ledgerPath)
 	if e != nil {
@@ -962,6 +1429,11 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 	if e != nil {
 		return nil, e
 	}
+	provenance, e := loadHostedProvenance(evidenceRoot)
+	if e != nil {
+		return nil, e
+	}
+	usedProvenance := map[string]bool{}
 	registered := map[string]bool{}
 	ids := map[string]bool{}
 	profiles := map[string]bool{}
@@ -998,6 +1470,23 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 		if e != nil {
 			return nil, fmt.Errorf("%s: %w", entry.ID, e)
 		}
+		if r.Hosted["GITHUB_ACTIONS"] == "true" {
+			binding, e := hostedBinding(provenance, r, b)
+			if e != nil {
+				return nil, e
+			}
+			if e = validateHostedProvenance(evidenceRoot, r, b, binding); e != nil {
+				return nil, fmt.Errorf("%s: %w", entry.ID, e)
+			}
+			usedProvenance[r.CaptureID] = true
+			if selfCheck {
+				items, e := hostedProvenanceControls(evidenceRoot, r, b, binding)
+				if e != nil {
+					return nil, e
+				}
+				controls = append(controls, items...)
+			}
+		}
 		if r.Outcome == "passed" {
 			profiles[r.Profile] = true
 		}
@@ -1008,6 +1497,11 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 				return nil, e
 			}
 			controls = append(controls, items...)
+		}
+	}
+	for _, binding := range provenance.Captures {
+		if !usedProvenance[binding.CaptureID] {
+			return nil, errors.New("unregistered hosted provenance capture")
 		}
 	}
 	// Inventory is reconstructed, not inferred from listed successes. Failed
@@ -1086,12 +1580,22 @@ func uncheckedNativeNormalized(raw []byte) (json.RawMessage, error) {
 }
 func coordinatedNativeControls(root string, original receipt, contract producerContract) ([]controlResult, error) {
 	windows := original.Profile == "windows-release"
-	scenarios := []string{"NET-H03", "NET-H04", "NET-H02"}
+	scenarios := []string{"NET-H03", "NET-H04", "NET-H02", "NET-H03"}
 	if windows {
-		scenarios = []string{"NET-W05", "NET-W06", "NET-W04"}
+		scenarios = []string{"NET-W05", "NET-W06", "NET-W04", "NET-W05"}
 	}
-	fields := []string{"after_consume_receive_return", "truncated_prefix_hex", "refused_connect_return"}
-	values := []json.RawMessage{json.RawMessage("1"), json.RawMessage(`"414244"`), json.RawMessage("0")}
+	fields := []string{"after_consume_receive_return", "truncated_prefix_hex", "refused_connect_return", "before_return"}
+	connectionErrorField := "failure_so_error"
+	var first nativeRow
+	firstLine := bytes.SplitN([]byte(original.Commands[len(original.Commands)-1].Stdout), []byte{'\n'}, 2)[0]
+	if err := decodeExact(firstLine, &first); err != nil {
+		return nil, err
+	}
+	if first.Schema == 2 {
+		fields[2] = "nonlistener_connect_return"
+		connectionErrorField = "nonlistener_so_error"
+	}
+	values := []json.RawMessage{json.RawMessage("1"), json.RawMessage(`"414244"`), json.RawMessage("0"), json.RawMessage("2")}
 	var controls []controlResult
 	for i, scenario := range scenarios {
 		originalRaw, _ := json.Marshal(original)
@@ -1103,7 +1607,7 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 		raw, err := changeNative([]byte(changed.Commands[index].Stdout), scenario, func(v map[string]json.RawMessage) {
 			v[fields[i]] = values[i]
 			if i == 2 {
-				v["failure_so_error"] = json.RawMessage("0")
+				v[connectionErrorField] = json.RawMessage("0")
 			}
 		})
 		if err != nil {
@@ -1123,10 +1627,54 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 		if !strings.Contains(rejected.Error(), scenario) {
 			return nil, fmt.Errorf("coordinated control did not reach intended semantic layer: %s: %w", scenario, rejected)
 		}
-		controls = append(controls, controlResult{Name: original.CaptureID + "/coordinated-envelope/" + scenario, Result: "rejected", Reason: rejected.Error()})
+		controls = append(controls, controlResult{Name: original.CaptureID + "/coordinated-envelope/" + scenario + "/" + fields[i], Result: "rejected", Reason: rejected.Error()})
 	}
 	return controls, nil
 }
+
+func firstDarwinFailureControls(root string, original receipt, contract producerContract) ([]controlResult, error) {
+	var controls []controlResult
+	for _, scenario := range []string{"NET-H01", "NET-H08", "inventory"} {
+		originalBytes, _ := json.Marshal(original)
+		var changed receipt
+		if e := decodeExact(originalBytes, &changed); e != nil {
+			return nil, e
+		}
+		index := len(changed.Commands) - 1
+		raw := []byte(changed.Commands[index].Stdout)
+		expectedReason := "native scenario inventory"
+		if scenario == "inventory" {
+			lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+			raw = append(bytes.Join(lines[:len(lines)-1], []byte{'\n'}), '\n')
+		} else {
+			var e error
+			raw, e = changeNative(raw, scenario, func(values map[string]json.RawMessage) {
+				if scenario == "NET-H01" {
+					values["accepted_nodelay"] = json.RawMessage("0")
+				} else {
+					values["send_total"] = json.RawMessage("0")
+				}
+			})
+			if e != nil {
+				return nil, e
+			}
+			expectedReason = scenario
+			if scenario == "NET-H01" {
+				expectedReason = "original Boolean rejection"
+			}
+		}
+		changed.Commands[index].Stdout = string(raw)
+		encoded, _ := json.Marshal(changed)
+		entry := ledgerEntry{ID: changed.CaptureID, Path: "evidence/control/receipt.json", SHA256: digest(encoded), Producer: changed.Producer, Profile: changed.Profile, Outcome: changed.Outcome}
+		_, rejected := validateBoundReceipt(root, encoded, entry, contract)
+		if rejected == nil || !strings.Contains(rejected.Error(), expectedReason) {
+			return nil, fmt.Errorf("first-Darwin failed-capture control %s did not reach intended layer: %v", scenario, rejected)
+		}
+		controls = append(controls, controlResult{Name: original.CaptureID + "/historical-failure/" + scenario, Result: "rejected", Reason: rejected.Error()})
+	}
+	return controls, nil
+}
+
 func receiptControls(root string, original receipt, contract producerContract) ([]controlResult, error) {
 	controls := []controlResult{}
 	mutations := []struct {
@@ -1195,6 +1743,13 @@ func receiptControls(root string, original receipt, contract producerContract) (
 		}
 		controls = append(controls, coordinated...)
 	}
+	if isFirstDarwinSemanticFailure(original) {
+		items, e := firstDarwinFailureControls(root, original, contract)
+		if e != nil {
+			return nil, e
+		}
+		controls = append(controls, items...)
+	}
 	return controls, nil
 }
 
@@ -1237,6 +1792,19 @@ func registerReceipt(receiptPath, ledgerPath string) error {
 	contract := producerContract{Producer: r.Producer, Profile: r.Profile, Sources: r.Sources, Workflow: workflow}
 	if _, e = validateReceipt(root, r, contract); e != nil {
 		return e
+	}
+	if r.Hosted["GITHUB_ACTIONS"] == "true" {
+		provenance, e := loadHostedProvenance(directory)
+		if e != nil {
+			return e
+		}
+		binding, e := hostedBinding(provenance, r, b)
+		if e != nil {
+			return e
+		}
+		if e = validateHostedProvenance(directory, r, b, binding); e != nil {
+			return e
+		}
 	}
 	existing := false
 	for _, item := range c.Producers {
