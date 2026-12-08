@@ -123,12 +123,15 @@ git fetch docs/research/compilation-validation/local-implementation.bundle \
 git worktree add --detach build/tmp/build-0c-measured f05ce2b
 ```
 
-Use the profiler from the current checkout with `--repository` pointing at
-that worktree. The initial published implementation matched the recorded corrected source
+For the original paired comparison, use the profiler from that `f05ce2b`
+worktree with `--repository` pointing at the selected baseline or corrected
+checkout. This preserves the frozen profiler identity used for those records.
+The initial published implementation matched the recorded corrected source
 hashes. The later macOS repository-alias correction is documented below; it
-changes the profiler and adds one regression test. The original measurements
-retain their original source identities and are not relabeled as measurements
-of that correction.
+changes the profiler and adds one regression test. Reproduce the later
+185-test observations using implementation `98458fa2` and its profiler.
+The original measurements retain their original source identities and are
+not relabeled as measurements of that correction.
 
 | Measurement | Original 157 cases | Corrected, same 157 cases | Corrected, all 184 cases |
 | --- | ---: | ---: | ---: |
@@ -350,7 +353,11 @@ retains timestamped incomplete observations. Linux quality job `147719828357`
 passed: historical BUILD replay ran two methods in 4.821 s and whole-tree
 formatting completed in 3.07 s. In the latest checkpoint, macOS Debug job
 `147722698944`, sanitizer job `147722698920` and presets job `147720622644`
-had no assigned runners or executed steps. Queued time is not validator time.
+had no assigned runners or executed steps. At 2026-12-08 19:39:42 UTC,
+Debug and sanitizer had waited 46 minutes 42 seconds; presets had waited
+49 minutes 43 seconds. No native timing artifact existed. Queued time is not
+validator time, and the queue alone does not identify the capacity cause.
+This is an environmental qualification block, not a passing native result.
 
 Corrected hosted Debug, sanitizer, macOS quality and the required regression
 gate remain pending until this run supplies valid outcomes. The
