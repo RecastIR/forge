@@ -1,0 +1,40 @@
+[
+  {
+    "name": "bounded-lifecycle-v1",
+    "kind": "model",
+    "fixture_sha256": "75ad9ce5b1a882e403298d80a9d3f9143adf4f69f57fd96eef1a1aa5fc8bc71c",
+    "producer_predicate_sha256": "c6e4be782200acf1b38f902e56cc133c44c1cf003bb36a83bc9527c11cfd54d8",
+    "validator_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
+    "evidence_contract": "bounded-lifecycle-v1"
+  },
+  {
+    "name": "darwin-pipe-dispatch-v1",
+    "kind": "darwin",
+    "fixture_sha256": "f4a03e601b6b77265f36329710e78f5072a563ca83d52a5fdd219ebd25d541b2",
+    "producer_predicate_sha256": "23b4f0706a74bc31ed9bf2177ec49466d24daf6c8c00bb399d8ba7e2b9025b0d",
+    "validator_sha256": "23b4f0706a74bc31ed9bf2177ec49466d24daf6c8c00bb399d8ba7e2b9025b0d"
+  },
+  {
+    "name": "windows-named-pipe-v2-closure109",
+    "kind": "windows",
+    "fixture_sha256": "bd835ba8d613d18e24b1bbb70f3f447ef56bba5a23071111057967273902899f",
+    "producer_predicate_sha256": "fca535fd6a3ac20a54f547afc1f8df45a8c32d826d02f45b31ddd198ee40a0fd",
+    "validator_sha256": "fca535fd6a3ac20a54f547afc1f8df45a8c32d826d02f45b31ddd198ee40a0fd"
+  },
+  {
+    "name": "windows-named-pipe-v1-original-closure995",
+    "kind": "windows",
+    "fixture_sha256": "bd835ba8d613d18e24b1bbb70f3f447ef56bba5a23071111057967273902899f",
+    "producer_predicate_sha256": "4ccf543d0960568f7505b9ad3e33217a33e7b04e336bfb5f6c1fd2c70299e13b",
+    "validator_file": "historical_windows_v1.py",
+    "validator_sha256": "4ccf543d0960568f7505b9ad3e33217a33e7b04e336bfb5f6c1fd2c70299e13b"
+  },
+  {
+    "name": "bounded-lifecycle-traces-v2",
+    "kind": "model",
+    "fixture_sha256": "dafdba8fc558b0ebcb740d7debc3ddde2ba1223ce1411b8b21332344f96b47ee",
+    "producer_predicate_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
+    "validator_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
+    "evidence_contract": "bounded-lifecycle-traces-v2"
+  }
+]

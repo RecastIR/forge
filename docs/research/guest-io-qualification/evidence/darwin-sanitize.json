@@ -1,0 +1,267 @@
+{
+  "schema": "forge.guest-io-qualification.v1",
+  "baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "kind": "darwin",
+  "profile": "sanitize",
+  "scope": "native reference mechanism",
+  "status": "passed",
+  "expected_source_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+  "started_utc": "2026-12-07T23:14:45.693188+00:00",
+  "commands": [
+    {
+      "label": "native-translation",
+      "argv": [
+        "sysctl",
+        "-in",
+        "sysctl.proc_translated"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.032903374999932566
+    },
+    {
+      "label": "darwin-os",
+      "argv": [
+        "sw_vers"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "stderr": "",
+      "elapsed_seconds": 0.02811845800010815
+    },
+    {
+      "label": "darwin-sdk",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "26.5\n",
+      "stderr": "",
+      "elapsed_seconds": 0.018550916999970468
+    },
+    {
+      "label": "darwin-sdk-path",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk\n",
+      "stderr": "",
+      "elapsed_seconds": 0.015204042000050322
+    },
+    {
+      "label": "compiler",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": "",
+      "elapsed_seconds": 0.01220150000006015
+    },
+    {
+      "label": "build",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-pthread",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/Users/runner/work/_temp/io1b-source/docs/research/guest-io-qualification/darwin.cpp",
+        "-o",
+        "/Users/runner/work/_temp/io1b-darwin-sanitize/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 1.5345214999999826
+    },
+    {
+      "label": "execute",
+      "argv": [
+        "/Users/runner/work/_temp/io1b-darwin-sanitize/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+      "timeout_seconds": 60,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:abort_on_error=0:exitcode=86",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1:exitcode=87",
+        "LSAN_OPTIONS": ""
+      },
+      "exit_code": 0,
+      "stdout": "{\"id\":\"IO-H01\",\"empty_return\":-1,\"empty_errno\":35,\"blocking_nonblock_bit\":0,\"write_return\":1,\"read_return\":1,\"read_errno\":0,\"byte\":65}\n{\"id\":\"IO-H02\",\"events\":1,\"event_filter\":-1,\"event_error_eof_bits\":0,\"event_available\":1,\"write_return\":1,\"drain_return\":1,\"drain_byte\":66,\"late_return\":-1,\"late_errno\":35,\"late_byte\":90}\n{\"id\":\"IO-H03\",\"original_fd\":3,\"retained_fd\":5,\"original_close\":0,\"write_return\":1,\"read_return\":1,\"byte\":67,\"worker_close\":0}\n{\"id\":\"IO-H04\",\"write_return\":1,\"cancel_requested\":1,\"finished_at_request\":0,\"cleanup_at_request\":0,\"fd_open_at_request\":1,\"handler_entries\":1,\"handler_finished\":1,\"cleanup_calls\":1,\"read_return\":1,\"byte\":68,\"close_return\":0}\n{\"id\":\"IO-H05\",\"reused_fd\":3,\"retained_fd\":7,\"replacement_fd\":5,\"dup2_return\":3,\"old_write_return\":1,\"new_write_return\":1,\"retained_read_return\":1,\"replacement_read_return\":1,\"retained_byte\":69,\"replacement_byte\":70}\n{\"id\":\"IO-H06\",\"write_return\":3,\"writer_close\":0,\"requested\":8,\"first_read\":3,\"terminal_read\":0,\"byte0\":71,\"byte1\":72,\"byte2\":73,\"committed_write\":1,\"observed_read\":1,\"observed_byte\":74,\"reader_close\":0,\"failed_write\":-1,\"failed_errno\":32}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.18960654199997862
+    }
+  ],
+  "observations": [
+    {
+      "id": "IO-H01",
+      "empty_return": -1,
+      "empty_errno": 35,
+      "blocking_nonblock_bit": 0,
+      "write_return": 1,
+      "read_return": 1,
+      "read_errno": 0,
+      "byte": 65
+    },
+    {
+      "id": "IO-H02",
+      "events": 1,
+      "event_filter": -1,
+      "event_error_eof_bits": 0,
+      "event_available": 1,
+      "write_return": 1,
+      "drain_return": 1,
+      "drain_byte": 66,
+      "late_return": -1,
+      "late_errno": 35,
+      "late_byte": 90
+    },
+    {
+      "id": "IO-H03",
+      "original_fd": 3,
+      "retained_fd": 5,
+      "original_close": 0,
+      "write_return": 1,
+      "read_return": 1,
+      "byte": 67,
+      "worker_close": 0
+    },
+    {
+      "id": "IO-H04",
+      "write_return": 1,
+      "cancel_requested": 1,
+      "finished_at_request": 0,
+      "cleanup_at_request": 0,
+      "fd_open_at_request": 1,
+      "handler_entries": 1,
+      "handler_finished": 1,
+      "cleanup_calls": 1,
+      "read_return": 1,
+      "byte": 68,
+      "close_return": 0
+    },
+    {
+      "id": "IO-H05",
+      "reused_fd": 3,
+      "retained_fd": 7,
+      "replacement_fd": 5,
+      "dup2_return": 3,
+      "old_write_return": 1,
+      "new_write_return": 1,
+      "retained_read_return": 1,
+      "replacement_read_return": 1,
+      "retained_byte": 69,
+      "replacement_byte": 70
+    },
+    {
+      "id": "IO-H06",
+      "write_return": 3,
+      "writer_close": 0,
+      "requested": 8,
+      "first_read": 3,
+      "terminal_read": 0,
+      "byte0": 71,
+      "byte1": 72,
+      "byte2": 73,
+      "committed_write": 1,
+      "observed_read": 1,
+      "observed_byte": 74,
+      "reader_close": 0,
+      "failed_write": -1,
+      "failed_errno": 32
+    }
+  ],
+  "host": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "pointer_bytes": 8,
+    "sdk_path": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "page_size": 16384
+  },
+  "source_root": "/Users/runner/work/_temp/io1b-source",
+  "output_directory": "/Users/runner/work/_temp/io1b-darwin-sanitize",
+  "hosted": {
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_SHA": "22af2bb0030acc1e748a1d2f0c929119096b34d3",
+    "GITHUB_RUN_ID": "47939681832",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "macos-dev",
+    "RUNNER_OS": "macOS",
+    "RUNNER_ARCH": "ARM64",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1"
+  },
+  "source_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+  "source_files": {
+    "docs/research/guest-io-qualification/capture.py": "b7d1023201fa155fa3eb9c38e6d628d505595f14edf4ef7d04683c3026060b6a",
+    "docs/research/guest-io-qualification/darwin.cpp": "f4a03e601b6b77265f36329710e78f5072a563ca83d52a5fdd219ebd25d541b2",
+    "docs/research/guest-io-qualification/darwin_semantics.py": "23b4f0706a74bc31ed9bf2177ec49466d24daf6c8c00bb399d8ba7e2b9025b0d",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+  },
+  "dirty_source_files": [],
+  "committed_source": true,
+  "compiler": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+  "instrumentation": {
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "translation_units": [
+      "docs/research/guest-io-qualification/darwin.cpp"
+    ],
+    "scope": "only the standalone fixture and executed paths; no Forge or system-library instrumentation",
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:abort_on_error=0:exitcode=86",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1:exitcode=87",
+      "LSAN_OPTIONS": ""
+    },
+    "race_detector": false,
+    "leak_detection_claim": false
+  },
+  "binary": {
+    "name": "fixture",
+    "bytes": 82968,
+    "sha256": "8a593434a3428577696ef53366a93b93f9b8e5af8ae8d487b6beb33c48722214"
+  },
+  "stdout_sha256": "8ae70ed0c00daaeb5c733019e514570c4b4ebf7c81ab35aab1e17421bf818080",
+  "finished_utc": "2026-12-07T23:14:47.870895+00:00"
+}

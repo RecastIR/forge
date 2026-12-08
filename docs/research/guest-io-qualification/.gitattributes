@@ -1,0 +1,5 @@
+# Historical receipt hashes include exact producer bytes, including Windows CRLF.
+# Disable checkout conversion for receipts without weakening space/tab checks.
+evidence/*.json -text
+evidence/*.bundle -text
+evidence/windows*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

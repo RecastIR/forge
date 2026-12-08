@@ -1,0 +1,133 @@
+name: IO qualification follow-up
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/research/guest-io-qualification/**'
+      - '.github/workflows/io-qualification-followup.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: io-qualification-followup-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    if: github.event.pull_request.number == 64
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Restore archived producer and exact reviewed checkout
+        run: |
+          git fetch docs/research/guest-io-qualification/evidence/local-producer.bundle refs/heads/research/io1b-local-producer
+          git worktree add --detach build/tmp/io1b-reviewed 157c745e3676e139b99261bb7104b8304ce0cf02
+      - name: Reproduce historical qualification and applicability
+        run: |
+          python3 -B build/tmp/io1b-reviewed/docs/research/guest-io-qualification/validate.py historical --require-profiles --self-check > baseline-historical.json
+          python3 -B build/tmp/io1b-reviewed/docs/research/guest-io-qualification/validate.py applicability --revision 157c745e3676e139b99261bb7104b8304ce0cf02 --require-profiles > baseline-applicability.json
+          cat baseline-historical.json baseline-applicability.json
+      - name: Reproduce contradictory evidence false passes
+        run: python3 -B docs/research/guest-io-qualification/baseline_reproduction.py --baseline-checkout build/tmp/io1b-reviewed --output baseline-false-passes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: io1b1-baseline
+          path: baseline-*.json
+          if-no-files-found: error
+
+  model-capture:
+    if: github.event.pull_request.number == 64
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [release, sanitize]
+    env:
+      IO1B_PROFILE: ${{ matrix.profile }}
+      IO1B_REVISION: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Capture the committed lifecycle trace producer
+        run: python3 -B docs/research/guest-io-qualification/capture.py --kind model --profile "$IO1B_PROFILE" --compiler g++ --expected-revision "$IO1B_REVISION" --output "build/tmp/io1b-capture-$IO1B_PROFILE"
+      - name: Validate actual traces and coordinated corruption controls
+        run: python3 -B docs/research/guest-io-qualification/model_controls.py "build/tmp/io1b-capture-$IO1B_PROFILE/receipt.json" --output "build/tmp/io1b-capture-$IO1B_PROFILE/model-controls.json"
+      - name: Retain exact receipt bytes in the inspectable job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          directory = Path("build/tmp/io1b-capture-" + os.environ["IO1B_PROFILE"])
+          for name in ("receipt.json", "model-controls.json"):
+              path = directory / name
+              if not path.is_file():
+                  continue
+              raw = path.read_text()
+              count = (len(raw) + 7999) // 8000
+              for index in range(count):
+                  print("IO1B_FILE " + json.dumps({"path": str(path), "index": index, "count": count,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                        "text": raw[index * 8000:(index + 1) * 8000]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: io1b1-model-${{ matrix.profile }}
+          path: build/tmp/io1b-capture-${{ matrix.profile }}
+          if-no-files-found: error
+
+  research-format:
+    if: github.event.pull_request.number == 64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: ./.github/actions/llvm
+      - name: Check standalone research specimen formatting
+        run: |
+          "$("$LLVM_CONFIG" --bindir)/clang-format" --dry-run --Werror docs/research/guest-io-qualification/lifecycle.cpp
+      - name: Retain formatter output for exact review
+        if: failure()
+        run: |
+          "$("$LLVM_CONFIG" --bindir)/clang-format" docs/research/guest-io-qualification/lifecycle.cpp > "$RUNNER_TEMP/formatted-lifecycle.cpp"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "formatted-lifecycle.cpp"
+          raw = path.read_text()
+          count = (len(raw) + 7999) // 8000
+          for index in range(count):
+              print("IO1B_FILE " + json.dumps({"path": path.name, "index": index, "count": count,
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "text": raw[index * 8000:(index + 1) * 8000]}))
+          PY
+
+  historical:
+    if: github.event.pull_request.number == 64
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Restore and validate retained evidence
+        run: |
+          git fetch docs/research/guest-io-qualification/evidence/local-producer.bundle refs/heads/research/io1b-local-producer
+          python3 -B docs/research/guest-io-qualification/validate.py historical --require-profiles --self-check > historical-validation.json
+          cat historical-validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: io1b1-historical
+          path: historical-validation.json
+          if-no-files-found: error
