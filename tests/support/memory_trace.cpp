@@ -566,6 +566,19 @@ namespace forge::test {
         return "?";
     }
 
+    std::string describeOutcome(const TraceOutcome &outcome) {
+        const auto text = formatOutcome(outcome);
+
+        if (outcome.kind != TraceOutcome::Kind::Fault) {
+            return text;
+        }
+
+        const auto access = outcome.access;
+        const bool named = access == FORGE_RT_READ || access == FORGE_RT_WRITE ||
+                           access == (FORGE_RT_READ | FORGE_RT_WRITE);
+        return text + " (access " + (named ? permissionText(access) : hex(access)) + ")";
+    }
+
     std::string formatTrace(const Trace &trace) {
         std::string text = "forge-memory-trace " + std::to_string(traceFormatVersion) + "\n";
         text += "name " + trace.name + "\n";

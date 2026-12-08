@@ -24,4 +24,4 @@ read image+0x4000 4 -> ok
 write image+0x4800 00 -> fault image+0x4800 permission
 read image+0x6000 0x800 -> ok
 resolve image+0x2104 4 w -> pointer
-resolve image+0x24fe 4 w -> null
+resolve image+0x24fe 4 w -> fault image+0x2500 unmapped

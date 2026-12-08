@@ -90,11 +90,13 @@ namespace forge::test {
         bool contains(uint64_t address) const { return address >= base && address - base < size; }
     };
 
-    // An access outcome: success, or the first failing byte and its reason.
+    // An access outcome: success, or the first failing byte, its reason and the access that
+    // was checked.
     struct ModelAccess {
         bool admitted = true;
         uint64_t address = 0;
         uint32_t reason = 0;
+        uint32_t access = 0;
 
         bool operator==(const ModelAccess &) const = default;
     };
@@ -144,6 +146,7 @@ namespace forge::test {
         ModelAccess fault;
         uint64_t regionBase = 0, allocationBase = 0;
         uint32_t state = 0, protection = 0;
+        std::vector<uint8_t> bytes; // The 48 bytes a described query stores.
     };
 
     class MemoryModel {

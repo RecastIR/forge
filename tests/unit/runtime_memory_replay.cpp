@@ -23,9 +23,40 @@ namespace forge::test {
 
         constexpr uint64_t highestUser = 0x7ffffffeffff;
 
+        // Values the harness stores before every call. A call may change one only where its
+        // contract says so, which the replay checks after each call.
+        constexpr forge_rt_memory_fault faultSentinel{0xfa017fa017fa017f, 0xa5a5a5a5, 0x5a5a5a5a};
+        constexpr int32_t flagSentinel = -1;
+        constexpr uint64_t valueSentinel = UINT64_MAX;
+        constexpr uint8_t readSentinel = 0xa5;
+        constexpr uint32_t errorSentinel = 0x5e7e1a57;
+        constexpr int32_t errnoSentinel = 0x5e7e;
+        constexpr int32_t crtEnomem = 12;
+        // The execution result kind before any terminal result is recorded.
+        constexpr uint32_t pendingKind = 0;
+
         // The observation of a production outcome: absolute fault address, error or value.
-        TraceOutcome absolute(Kind kind, uint64_t address = 0, uint32_t number = 0) {
-            return {kind, {"", static_cast<int64_t>(address)}, number};
+        TraceOutcome absolute(Kind kind, uint64_t address = 0, uint32_t number = 0,
+                              uint32_t access = 0) {
+            return {kind, {"", static_cast<int64_t>(address)}, number, access};
+        }
+
+        bool sameFault(const forge_rt_memory_fault &left, const forge_rt_memory_fault &right) {
+            return left.address == right.address && left.access == right.access &&
+                   left.reason == right.reason;
+        }
+
+        // The access a fault of the operation reports: a write, a read, the requested scalar
+        // access, or a store of a query or protection output.
+        uint32_t impliedAccess(const TraceOp &op) {
+            switch (op.operation) {
+            case TraceOperation::Read:
+                return FORGE_RT_READ;
+            case TraceOperation::Resolve:
+                return op.value;
+            default:
+                return FORGE_RT_WRITE;
+            }
         }
 
         std::optional<ModelKind> modelKind(AllocationKind kind) {
@@ -140,18 +171,22 @@ namespace forge::test {
             bool ingest();
             bool compare(size_t index, const char *phase);
 
-            // The raw result of one runtime call.
+            // The raw result of one runtime call, holding the sentinels until the call writes.
             struct Raw {
                 forge_rt_status status = FORGE_RT_OK;
-                forge_rt_memory_fault fault{};
-                int32_t flag = -1;
-                uint64_t value = UINT64_MAX;
+                forge_rt_memory_fault fault = faultSentinel;
+                int32_t flag = flagSentinel;
+                uint64_t value = valueSentinel;
                 void *pointer = nullptr;
+                forge_rt_process_result result{}; // The execution result a resolution left.
             };
 
             Raw perform(const TraceOp &op, uint64_t address, uint64_t output, bool &invalid);
             TraceOutcome interpret(const TraceOp &op, const Raw &raw, uint64_t address,
                                    uint64_t output);
+            TraceOutcome interpretScalar(const Raw &raw, uint64_t address);
+            void checkContract(const TraceOp &op, const Raw &raw, const TraceOutcome &outcome);
+            TraceOutcome breach(const std::string &rule);
             TraceOutcome predict(MemoryModel &target, const TraceOp &op, uint64_t address,
                                  uint64_t output);
             TraceOutcome expectedAfterFailure(const TraceOp &op, uint64_t address, uint64_t output);
@@ -179,6 +214,11 @@ namespace forge::test {
             forge_rt_invocation_token invocation = 0;
             std::optional<uint64_t> pendingInjection;
             std::vector<uint8_t> readBuffer;
+            // The first contract rule the last call broke, which fails the replay whatever the
+            // model predicts.
+            std::string violation;
+            // The result bytes of the last described query, as stored and as predicted.
+            std::vector<uint8_t> observedQuery, predictedQuery;
             // FORGE_MEMORY_TRACE_VERBOSE prints each operation's outcome and allocation count.
             bool verbose = std::getenv("FORGE_MEMORY_TRACE_VERBOSE") != nullptr;
         };
@@ -315,14 +355,8 @@ namespace forge::test {
 
         // The documented result of an operation whose injected allocation failure was reached.
         TraceOutcome Replayer::injected(const TraceOp &op) const {
-            switch (op.operation) {
-            case TraceOperation::Malloc:
-                return absolute(Kind::Enomem);
-            case TraceOperation::Resolve:
-                return absolute(Kind::Null);
-            default:
-                return absolute(Kind::Exhausted);
-            }
+            return absolute(op.operation == TraceOperation::Malloc ? Kind::Enomem
+                                                                   : Kind::Exhausted);
         }
 
         // Only the runtime call runs inside the counted window: the harness allocates its
@@ -344,7 +378,9 @@ namespace forge::test {
             case TraceOperation::Resolve:
                 raw.pointer = forge_rt_resolve_process_scalar(
                     execution, address, static_cast<uint32_t>(op.size), op.value);
-                // A boundary report records an execution fault, which would end the occurrence.
+                // A boundary report records an execution result, which would end the
+                // occurrence. The replay keeps it and restores the pending result.
+                raw.result = execution->result;
                 execution->result = {};
                 break;
             case TraceOperation::Protect:
@@ -356,7 +392,6 @@ namespace forge::test {
                                                     &raw.value, &raw.fault);
                 break;
             case TraceOperation::Malloc:
-                instance->windows->crtErrno = 0;
                 raw.status = forge_rt_msvcrt_malloc(instance, thread, op.size, &raw.value);
                 break;
             case TraceOperation::Free:
@@ -375,7 +410,8 @@ namespace forge::test {
             const auto status = raw.status;
             const auto faulted = [&] {
                 if (status == FORGE_RT_GUEST_FAULT) {
-                    return absolute(Kind::Fault, raw.fault.address, raw.fault.reason);
+                    return absolute(Kind::Fault, raw.fault.address, raw.fault.reason,
+                                    raw.fault.access);
                 }
 
                 if (status == FORGE_RT_RESOURCE_EXHAUSTED) {
@@ -400,23 +436,50 @@ namespace forge::test {
                 return absolute(equal ? Kind::Ok : Kind::Invalid);
             }
             case TraceOperation::Resolve:
-                return absolute(raw.pointer ? Kind::Pointer : Kind::Null);
+                return interpretScalar(raw, address);
             case TraceOperation::Protect:
-                if (status == FORGE_RT_OK) {
-                    return raw.flag ? absolute(Kind::Changed, 0, readDword(output))
-                                    : absolute(Kind::Failed, 0, lastError());
+                if (status != FORGE_RT_OK) {
+                    return status == FORGE_RT_UNSUPPORTED_PAGE_PROTECTION
+                               ? absolute(Kind::Unsupported)
+                               : faulted();
                 }
 
-                return status == FORGE_RT_UNSUPPORTED_PAGE_PROTECTION ? absolute(Kind::Unsupported)
-                                                                      : faulted();
-            case TraceOperation::Query:
-                if (status == FORGE_RT_OK) {
-                    return raw.value ? absolute(Kind::Described)
-                                     : absolute(Kind::Failed, 0, lastError());
+                if (raw.flag == 1) {
+                    return absolute(Kind::Changed, 0, readDword(output));
                 }
 
-                return status == FORGE_RT_UNSUPPORTED_MEMORY_QUERY ? absolute(Kind::Unsupported)
-                                                                   : faulted();
+                if (raw.flag == 0) {
+                    return absolute(Kind::Failed, 0, lastError());
+                }
+
+                return breach("VirtualProtect returned " + std::to_string(raw.flag));
+            case TraceOperation::Query: {
+                if (status != FORGE_RT_OK) {
+                    return status == FORGE_RT_UNSUPPORTED_MEMORY_QUERY ? absolute(Kind::Unsupported)
+                                                                       : faulted();
+                }
+
+                constexpr uint64_t described = 48; // sizeof(MEMORY_BASIC_INFORMATION)
+
+                if (raw.value == 0) {
+                    return absolute(Kind::Failed, 0, lastError());
+                }
+
+                if (raw.value != described) {
+                    return breach("VirtualQuery returned length " + std::to_string(raw.value));
+                }
+
+                // The stored description, read back through the runtime's own views.
+                observedQuery.assign(described, 0);
+                forge_rt_memory_fault fault{};
+
+                if (forge_rt_read_guest(instance, thread, invocation, output, described,
+                                        observedQuery.data(), described, &fault) != FORGE_RT_OK) {
+                    return breach("the described query output is unreadable");
+                }
+
+                return absolute(Kind::Described);
+            }
             case TraceOperation::Malloc:
                 // A refused block names address zero, so later operations on it stay defined.
                 symbols[op.name] = status == FORGE_RT_OK ? raw.value : 0;
@@ -438,11 +501,100 @@ namespace forge::test {
             }
         }
 
+        TraceOutcome Replayer::breach(const std::string &rule) {
+            if (violation.empty()) {
+                violation = rule;
+            }
+
+            return absolute(Kind::Invalid);
+        }
+
+        // A resolution returns the canonical byte with the execution result still pending, or
+        // null with exactly one terminal diagnostic in the execution result.
+        TraceOutcome Replayer::interpretScalar(const Raw &raw, uint64_t address) {
+            const auto &result = raw.result;
+            const bool pending = result.kind == pendingKind && result.status == FORGE_RT_OK &&
+                                 result.value == 0 && sameFault(result.memory, {}) &&
+                                 result.fault == 0;
+
+            if (raw.pointer) {
+                if (!pending) {
+                    return breach("a resolved scalar left an execution result");
+                }
+
+                const std::lock_guard lock(instance->mutex);
+
+                for (const auto &view : instance->addressSpace.views()) {
+                    if (address >= view.start && address - view.start < view.size) {
+                        return view.bytes + (address - view.start) == raw.pointer
+                                   ? absolute(Kind::Pointer)
+                                   : breach("the scalar pointer is not the canonical byte");
+                    }
+                }
+
+                return breach("a scalar resolved outside every view");
+            }
+
+            if (result.kind == FORGE_RT_EXECUTION_FAULT && result.status == FORGE_RT_GUEST_FAULT &&
+                result.value == 0 && result.fault == FORGE_RT_FAULT_MEMORY) {
+                return absolute(Kind::Fault, result.memory.address, result.memory.reason,
+                                result.memory.access);
+            }
+
+            const bool bare =
+                result.value == 0 && sameFault(result.memory, {}) && result.fault == 0;
+
+            if (bare && result.kind == FORGE_RT_UNSUPPORTED && result.status == FORGE_RT_OK) {
+                return absolute(Kind::Unsupported);
+            }
+
+            if (bare && result.kind == FORGE_RT_RUNTIME_FAILURE &&
+                result.status == FORGE_RT_RESOURCE_EXHAUSTED) {
+                return absolute(Kind::Exhausted);
+            }
+
+            return breach("an unresolved scalar reported kind " + std::to_string(result.kind) +
+                          ", status " + std::to_string(result.status));
+        }
+
+        // Outputs keep their sentinels unless the call succeeded, the fault record unless the
+        // call faulted, the last error unless the call failed in the Windows way and errno
+        // unless the CRT reported ENOMEM. Only a resolution may set the execution result.
+        void Replayer::checkContract(const TraceOp &op, const Raw &raw,
+                                     const TraceOutcome &outcome) {
+            if (raw.status != FORGE_RT_GUEST_FAULT && !sameFault(raw.fault, faultSentinel)) {
+                breach("the fault record changed without a guest fault");
+            }
+
+            if (raw.status != FORGE_RT_OK &&
+                (raw.flag != flagSentinel || raw.value != valueSentinel ||
+                 std::ranges::any_of(readBuffer,
+                                     [](uint8_t byte) { return byte != readSentinel; }))) {
+                breach("a host output changed although the call returned " +
+                       std::to_string(raw.status));
+            }
+
+            if (op.operation != TraceOperation::Resolve && execution->result.kind != pendingKind) {
+                breach("a memory service set the execution result");
+            }
+
+            if (outcome.kind != Kind::Failed && lastError() != errorSentinel) {
+                breach("the last error changed without a Windows failure");
+            }
+
+            const auto expectedErrno = outcome.kind == Kind::Enomem ? crtEnomem : errnoSentinel;
+
+            if (instance->windows->crtErrno != expectedErrno) {
+                breach("errno is " + std::to_string(instance->windows->crtErrno));
+            }
+        }
+
         TraceOutcome Replayer::predict(MemoryModel &target, const TraceOp &op, uint64_t address,
                                        uint64_t output) {
             const auto access = [&](const ModelAccess &checked) {
-                return checked.admitted ? absolute(Kind::Ok)
-                                        : absolute(Kind::Fault, checked.address, checked.reason);
+                return checked.admitted
+                           ? absolute(Kind::Ok)
+                           : absolute(Kind::Fault, checked.address, checked.reason, checked.access);
             };
 
             switch (op.operation) {
@@ -450,9 +602,16 @@ namespace forge::test {
                 return access(target.write(address, op.bytes));
             case TraceOperation::Read:
                 return access(target.access(address, op.size, FORGE_RT_READ));
-            case TraceOperation::Resolve:
-                return absolute(target.resolve(address, op.size, op.value) ? Kind::Pointer
-                                                                           : Kind::Null);
+            case TraceOperation::Resolve: {
+                if (target.resolve(address, op.size, op.value)) {
+                    return absolute(Kind::Pointer);
+                }
+
+                // A refused scalar reports its first byte the access denies. When every byte
+                // is accessible, the scalar spans rows or lies on the stack: unsupported.
+                const auto boundary = target.access(address, op.size, op.value);
+                return boundary.admitted ? absolute(Kind::Unsupported) : access(boundary);
+            }
             case TraceOperation::Protect: {
                 using Result = ModelProtection::Result;
                 const auto outcome = target.protect(address, op.size, op.value, output);
@@ -473,11 +632,13 @@ namespace forge::test {
 
                 switch (outcome.result) {
                 case Result::Described:
+                    predictedQuery = outcome.bytes;
                     return absolute(Kind::Described);
                 case Result::Failed:
                     return absolute(Kind::Failed, 0, outcome.error);
                 case Result::ResultFault:
-                    return absolute(Kind::Fault, outcome.fault.address, outcome.fault.reason);
+                    return absolute(Kind::Fault, outcome.fault.address, outcome.fault.reason,
+                                    outcome.fault.access);
                 default:
                     return absolute(Kind::Unsupported);
                 }
@@ -563,7 +724,13 @@ namespace forge::test {
         // armed, so the harness's own allocations are never counted or failed.
         Replayer::Raw Replayer::countedCall(const TraceOp &op, uint64_t address, uint64_t output,
                                             ReplayedOp &record, bool recording, bool &invalid) {
-            readBuffer.assign(op.operation == TraceOperation::Read ? op.size : 0, 0);
+            readBuffer.assign(op.operation == TraceOperation::Read ? op.size : 0, readSentinel);
+            forge_rt_set_last_error(instance, thread, errorSentinel);
+            instance->windows->crtErrno = errnoSentinel;
+            execution->result = {};
+            violation.clear();
+            observedQuery.clear();
+            predictedQuery.clear();
 
             if (recording) {
                 startRecording();
@@ -605,8 +772,12 @@ namespace forge::test {
             }
 
             if (actual != expected) {
-                return fail(index, "outcome: model " + formatOutcome(expected) + ", runtime " +
-                                       formatOutcome(actual));
+                return fail(index, "outcome: model " + describeOutcome(expected) + ", runtime " +
+                                       describeOutcome(actual));
+            }
+
+            if (actual.kind == Kind::Described && observedQuery != predictedQuery) {
+                return fail(index, "the stored query result differs from the model's");
             }
 
             return true;
@@ -623,6 +794,18 @@ namespace forge::test {
             if (declared.kind == Kind::Fault) {
                 const auto at = resolve(declared.address);
                 declared.address = {"", at ? static_cast<int64_t>(*at) : -1};
+                declared.access = impliedAccess(op);
+            }
+
+            // In version 1, null declares a resolution that returned no pointer, whatever
+            // terminal diagnostic it left.
+            const bool unresolved = actual.kind == Kind::Fault ||
+                                    actual.kind == Kind::Unsupported ||
+                                    actual.kind == Kind::Exhausted;
+
+            if (op.operation == TraceOperation::Resolve && declared.kind == Kind::Null &&
+                unresolved) {
+                declared = actual;
             }
 
             if (op.operation == TraceOperation::Malloc && declared.kind == Kind::Ok) {
@@ -630,8 +813,8 @@ namespace forge::test {
             }
 
             if (declared != actual) {
-                return fail(index, "outcome: trace expects " + formatOutcome(*op.expected) +
-                                       ", runtime " + formatOutcome(actual));
+                return fail(index, "outcome: trace expects " + describeOutcome(declared) +
+                                       ", runtime " + describeOutcome(actual));
             }
 
             return true;
@@ -657,6 +840,13 @@ namespace forge::test {
             }
 
             auto actual = interpret(op, raw, *address, *output);
+            checkContract(op, raw, actual);
+
+            if (!violation.empty()) {
+                return fail(index,
+                            "contract: " + violation + "; runtime " + describeOutcome(actual));
+            }
+
             const bool matches =
                 checkOutcome(index, op, actual, *address, *output, record.consumed);
             record.outcome = actual;
@@ -664,7 +854,7 @@ namespace forge::test {
             if (verbose) {
                 std::fprintf(stderr, "%s @%s op %zu: %s, %" PRIu64 " allocations%s\n",
                              trace.name.c_str(), hexText(base).c_str(), index,
-                             formatOutcome(actual).c_str(), record.attempts,
+                             describeOutcome(actual).c_str(), record.attempts,
                              record.consumed ? ", injected failure reached" : "");
             }
 

@@ -1,0 +1,39 @@
+forge-memory-trace 1
+name scalar-diagnostics
+# Every terminal result of a scalar resolution: the canonical pointer, unmapped and permission
+# faults for read, write and read-write access, a scalar that spans two rows although every
+# byte is accessible, and an exhausted resolution and its retry. Reads and writes of the same
+# bytes report the access they checked. A described query stores exactly its 48 bytes, and
+# VirtualProtect distinguishes a change, a Windows failure and an unsupported request.
+image 7 0x6000 headers 0x400
+section 0x1000 0x3000 rw
+section 0x4000 0x2000 r
+template 0x3000 writable fill 0x5c
+template 0x1000 immutable fill 0x3e
+row 0x1000 0x1000 0 0 rw
+row 0x2000 0x1000 0 0x2000 rw
+row 0x4000 0x1000 1 0 r
+resolve image+0x1000 8 rw -> pointer
+resolve image+0x4000 8 r -> pointer
+resolve image+0x3000 4 r -> fault image+0x3000 unmapped
+resolve image+0x3000 4 w -> fault image+0x3000 unmapped
+resolve image+0x2ffe 4 rw -> fault image+0x3000 unmapped
+resolve image+0x4000 4 w -> fault image+0x4000 permission
+resolve image+0x4ffc 8 rw -> fault image+0x4ffc permission
+resolve image+0x1ffc 8 r -> unsupported
+resolve image+0x1ffc 8 w -> unsupported
+inject 1
+resolve image+0x2800 8 w -> exhausted
+resolve image+0x2800 8 w -> pointer
+read image+0x3000 1 -> fault image+0x3000 unmapped
+write image+0x3000 00 -> fault image+0x3000 unmapped
+read image+0x4000 1 -> ok
+write image+0x4000 00 -> fault image+0x4000 permission
+malloc out 64
+query image+0x4000 out 0x30 -> described
+query image+0x2000 out 0x40 -> described
+query image+0x1000 out 0x2f -> failed 24
+protect image+0x2000 0x1000 2 out -> changed 4
+protect image+0x2000 0x1000 0x10 out -> unsupported
+protect image+0x2000 0 2 out -> failed 87
+query image+0x2000 out 0x30 -> described

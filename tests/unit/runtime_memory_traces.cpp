@@ -420,6 +420,7 @@ namespace forge::test {
             std::string failure;
             uint64_t points = 0;
             std::vector<uint64_t> native;
+            TraceOutcome reference; // The outcome of the uninjected run.
         };
 
         Sweep sweep(const Trace &trace, size_t index, bool infallible) {
@@ -437,6 +438,7 @@ namespace forge::test {
             const auto &target = reference.ops[index];
             outcome.points = target.attempts;
             outcome.native = target.native;
+            outcome.reference = target.outcome;
 
             if (infallible != (outcome.points == 0)) {
                 outcome.failure = infallible ? "an infallible operation allocated"
@@ -623,10 +625,11 @@ row 0x1000 0xf000 0 0 rw
                             outcome.number = 0;
                         }
 
-                        auto text = formatOutcome(outcome);
+                        auto text = describeOutcome(outcome);
 
                         if (outcome.kind == TraceOutcome::Kind::Fault) {
-                            text = "fault " + text.substr(text.rfind(' ') + 1);
+                            // Keep the reason and the access, not the address.
+                            text = "fault " + text.substr(text.find(' ', 6) + 1);
                         } else if (outcome.kind == TraceOutcome::Kind::Changed) {
                             text = "changed";
                         }
@@ -669,10 +672,15 @@ row 0x1000 0xf000 0 0 rw
     }
 
     void sweepModeledTransactions() {
+        using Kind = TraceOutcome::Kind;
+
         struct Transaction {
             const char *name;
             const char *ops;
             bool infallible;
+            // The successful outcome the uninjected reference must reach, so a reference that
+            // failed cannot qualify retries that fail the same way.
+            Kind reference;
             // Sweep the first operation that allocates, rather than the last operation. Record
             // capacity grows geometrically, so only some insertions acquire storage.
             bool firstAllocating = false;
@@ -680,20 +688,21 @@ row 0x1000 0xf000 0 0 rw
         };
 
         const Transaction transactions[]{
-            {"checked write", "write image+0x1ffe 0102030405\n", false},
-            {"scalar write resolution", "resolve image+0x2000 8 w\n", false},
+            {"checked write", "write image+0x1ffe 0102030405\n", false, Kind::Ok},
+            {"scalar write resolution", "resolve image+0x2000 8 w\n", false, Kind::Pointer},
             {"VirtualProtect, pristine output", "protect image+0x1000 0x1000 2 image+0x2008\n",
-             false},
+             false, Kind::Changed},
             {"VirtualProtect, run growth",
              "protect image+0x2000 0x1000 2 h0\nprotect image+0x4000 0x1000 2 h0\n"
              "protect image+0x6000 0x1000 2 h0\nprotect image+0x8000 0x1000 2 h0\n"
              "protect image+0xa000 0x1000 2 h0\nprotect image+0xc000 0x1000 2 h0\n"
              "protect image+0xe000 0x1000 2 h0\n",
-             false, true, growthImage},
-            {"VirtualQuery, mixed omitted probe", "query image+0x3000 image+0x3fd0 0x49\n", false},
-            {"heap allocation", "malloc h1 24\n", false},
-            {"heap free", "free h0\n", true},
-            {"checked read", "read image+0x1000 8\n", true},
+             false, Kind::Changed, true, growthImage},
+            {"VirtualQuery, mixed omitted probe", "query image+0x3000 image+0x3fd0 0x49\n", false,
+             Kind::Described},
+            {"heap allocation", "malloc h1 24\n", false, Kind::Ok},
+            {"heap free", "free h0\n", true, Kind::Ok},
+            {"checked read", "read image+0x1000 8\n", true, Kind::Ok},
         };
 
         for (const auto &transaction : transactions) {
@@ -720,6 +729,11 @@ row 0x1000 0xf000 0 0 rw
 
             if (!result.failure.empty()) {
                 abortWith(std::string("sweep ") + transaction.name + ": " + result.failure);
+            }
+
+            if (result.reference.kind != transaction.reference) {
+                abortWith(std::string("sweep ") + transaction.name + ": the reference reached " +
+                          describeOutcome(result.reference));
             }
 
             std::printf("sweep %s (op %zu): %" PRIu64 " allocation points, native at",

@@ -38,7 +38,9 @@ namespace forge::test {
             return !single || (modifiers && base == noAccess) || !oneModifier;
         }
 
-        ModelAccess denied(uint64_t address, uint32_t reason) { return {false, address, reason}; }
+        ModelAccess denied(uint64_t address, uint32_t reason, uint32_t access) {
+            return {false, address, reason, access};
+        }
 
         void store(std::vector<uint8_t> &bytes, size_t offset, uint64_t value, size_t size) {
             for (size_t i = 0; i < size; ++i) {
@@ -270,11 +272,11 @@ namespace forge::test {
             const auto *view = viewAt(byte);
 
             if (!view) {
-                return denied(byte, FORGE_RT_FAULT_UNMAPPED);
+                return denied(byte, FORGE_RT_FAULT_UNMAPPED, access);
             }
 
             if ((view->permissions & access) != access || !committedWith(byte, access)) {
-                return denied(byte, FORGE_RT_FAULT_PERMISSION);
+                return denied(byte, FORGE_RT_FAULT_PERMISSION, access);
             }
         }
 
@@ -843,6 +845,7 @@ namespace forge::test {
         store(bytes, 36, first.protection, 4);
         store(bytes, 40, 0x1000000, 4);
         storeQueryResult(output, bytes);
+        outcome.bytes = std::move(bytes);
         return outcome;
     }
 

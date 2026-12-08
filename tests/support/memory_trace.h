@@ -39,6 +39,8 @@ namespace forge::test {
         Kind kind = Kind::Ok;
         TraceAddress address; // The faulting byte.
         uint32_t number = 0;  // The fault reason, the Windows error or the old protection.
+        // The access a fault reports. The text leaves it out: the operation implies it.
+        uint32_t access = 0;
 
         bool operator==(const TraceOutcome &) const = default;
     };
@@ -83,4 +85,6 @@ namespace forge::test {
     std::optional<Trace> parseTrace(const std::string &text, std::string &error);
     std::string formatTrace(const Trace &trace);
     std::string formatOutcome(const TraceOutcome &outcome);
+    // The outcome with the fields its text leaves out, for diagnostics.
+    std::string describeOutcome(const TraceOutcome &outcome);
 } // namespace forge::test

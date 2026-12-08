@@ -17,7 +17,7 @@ inject 1
 write image+0x1ffe 01020304 -> exhausted
 write image+0x1ffe 01020304 -> ok
 inject 1
-resolve image+0x3000 8 w -> null
+resolve image+0x3000 8 w -> exhausted
 resolve image+0x3000 8 w -> pointer
 inject 1
 protect image+0x2000 0x1000 2 image+0x4008 -> exhausted
