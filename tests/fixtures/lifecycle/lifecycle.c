@@ -5,7 +5,7 @@
  * end their initial thread in different ways, so they are never routed through the generator's
  * process-exit entry and never join an ordinary reference list.
  *
- * Records are fixed 16-byte rows {u32 tag, u32 thread, u64 value} written with WriteFile to the
+ * Records are fixed 16-byte rows {u32 tag word, u32 thread, u64 value} written with WriteFile to the
  * standard error handle, which the observer redirects to its record file. Standard output stays
  * free for msvcrt's stream. Threaded variants receive a per-launch event name prefix as their last
  * command-line token. They order their phases only through events, never through sleeps.
@@ -45,18 +45,40 @@ IMPORT DWORD WINAPI GetCurrentThreadId(void);
 #define THREAD_ID() 0u
 #endif
 
+/* The word {tag:8, stream:8, sequence:16}. Each stream numbers its own records from 0, so the
+ * driver can tell a lost record from a complete stream. Every stream has exactly one writer at a
+ * time, so a plain increment suffices and no fixture depends on atomic instruction support:
+ *   0  the executable's initial thread;
+ *   1  the DLL, whose notifications the loader lock serialises;
+ *   2  the executable's other thread (threaded variants start exactly one worker).
+ * A failed write ends the process with RECORD_FAILURE_STATUS, which the driver classifies as a
+ * publication failure, never as a lifecycle result. */
+#define RECORD_FAILURE_STATUS 111u
+
+static DWORD sequences[3];
+#if defined(DLL_IMAGE)
+#define RECORD_STREAM() 1u
+#elif defined(THREADS)
+static DWORD initial_thread_id;
+#define RECORD_STREAM() (GetCurrentThreadId() == initial_thread_id ? 0u : 2u)
+#else
+#define RECORD_STREAM() 0u
+#endif
+
 static void record(DWORD tag, Word value) {
+    DWORD stream = RECORD_STREAM();
+    DWORD number = sequences[stream]++;
     struct {
         DWORD tag;
         DWORD thread;
         Word value;
-    } row = {tag, THREAD_ID(), value};
+    } row = {tag | stream << 8 | (number & 0xFFFFu) << 16, THREAD_ID(), value};
 
     DWORD written = 0;
 
     if (!WriteFile(GetStdHandle((DWORD)-12), &row, sizeof(row), &written, 0) ||
         written != sizeof(row)) {
-        ExitProcess(111);
+        ExitProcess(RECORD_FAILURE_STATUS);
     }
 }
 
@@ -258,6 +280,9 @@ int entry(void) {
     char **argv = 0;
     char **env = 0;
 
+#if defined(THREADS)
+    initial_thread_id = GetCurrentThreadId();
+#endif
     record(TAG_START, 0);
     if (__getmainargs(&argc, &argv, &env, 0, &mode) < 0) {
         ExitProcess(121);
@@ -268,6 +293,9 @@ int entry(void) {
 }
 #else
 Word entry(void) {
+#if defined(THREADS)
+    initial_thread_id = GetCurrentThreadId();
+#endif
     record(TAG_START, 0);
 
 #if defined(DLL_HOST)

@@ -1,4 +1,4 @@
 {
-  "schema": "forge.entry-lifecycle-findings.v1",
-  "fixtures": {}
+  "fixtures": {},
+  "schema": "forge.entry-lifecycle-findings.v2"
 }

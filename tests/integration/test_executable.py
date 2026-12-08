@@ -4688,7 +4688,7 @@ class Native(Workspace):
 
 
 # Forge's current behaviour for the CI.4c lifecycle fixtures that it can translate, labelled by
-# the gap each row characterises (docs/research/entry-lifecycle-semantics.md#gap-inventory).
+# the gap each row characterises (docs/research/entry-lifecycle-semantics.md#6-gap-inventory).
 # These rows describe limitations; they are not claims of Windows-compatible support.
 # (status, stdout, records as (tag, value)).
 LIFECYCLE_TRANSLATED = {
@@ -4726,8 +4726,8 @@ class EntryLifecycle(Workspace):
             with self.subTest(fixture=fixture_id):
                 self.compile(FIXTURES / self.fixtures[fixture_id]["name"])
                 result = self.program()
-                rows, torn = decode_records(result.stderr)
-                self.assertEqual((result.returncode, result.stdout, torn), (status, stdout, 0))
+                rows, problems = decode_records(result.stderr)
+                self.assertEqual((result.returncode, result.stdout, problems), (status, stdout, []))
                 self.assertEqual([(row["tag"], row["value"]) for row in rows], records)
 
     def test_managed_entry_result_keeps_the_full_register(self):

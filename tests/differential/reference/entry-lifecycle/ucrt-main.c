@@ -10,12 +10,19 @@
 
 static wchar_t prefix[200];
 
+static DWORD initial_thread_id;
+static LONG sequences[3];
+
+/* The lifecycle fixtures' tag word {tag:8, stream:8, sequence:16}: stream 0 is the initial thread
+ * and stream 2 the worker. Each stream has one writer, so the counters need no atomics. */
 static void record(DWORD tag, unsigned long long value) {
+    DWORD stream = GetCurrentThreadId() == initial_thread_id ? 0u : 2u;
+    DWORD number = (DWORD)sequences[stream]++;
     struct {
         DWORD tag;
         DWORD thread;
         unsigned long long value;
-    } row = {tag, GetCurrentThreadId(), value};
+    } row = {tag | stream << 8 | (number & 0xFFFFu) << 16, GetCurrentThreadId(), value};
 
     DWORD written = 0;
 
@@ -50,6 +57,7 @@ static DWORD WINAPI worker(void *started) {
 }
 
 int wmain(int argc, wchar_t **argv) {
+    initial_thread_id = GetCurrentThreadId();
     record(1, 0);
     if (argc < 2 || wcslen(argv[argc - 1]) >= 200 || atexit(on_exit)) {
         return 120;

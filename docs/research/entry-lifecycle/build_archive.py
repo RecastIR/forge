@@ -1,12 +1,19 @@
-"""Retain downloaded entry-lifecycle research artifacts as repository evidence.
+"""Import downloaded entry-lifecycle research artifacts into the retained evidence archive.
 
-Copies each driver report into observations/<environment>/<run>-a<attempt>/, records the producer
-fixture digests, recomputes the finding counts (keeping reviewed conclusions) and rewrites
-SHA256SUMS. Ledger rows in runs.json (jobs, minutes, host) are written by the reviewer; this script
-only appends the report names to the matching run.
+Every experiment directory found beneath the given artifact directories (one holding an
+experiment.json) is first re-derived at its recorded research revision, exactly as
+validate_evidence.py does; any problem rejects the whole import before anything is written.
+An experiment already retained with identical bytes is a no-op; one with the same id and other
+content is a conflict and is rejected. Nothing retained is ever overwritten or removed, and
+failed or incomplete experiments are retained like complete ones.
 
-Usage: build_archive.py PRODUCER-SHA256SUMS PRODUCER-JSON ARTIFACT-DIRECTORY...
+The import appends each new experiment to its run attempt in runs.json (creating the row with
+no jobs; the reviewer records jobs and runner minutes), then recomputes producers.json,
+findings.json and SHA256SUMS. It never writes interpretations or corrections.
+
+Usage: build_archive.py [--directory DIR] [--history REPOSITORY] ARTIFACT-DIRECTORY...
 """
+import argparse
 import json
 from pathlib import Path
 import shutil
@@ -14,59 +21,82 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import validate_evidence  # noqa: E402
+import validate_evidence as evidence  # noqa: E402
+from validate_evidence import History, MissingEvidence, require  # noqa: E402
 
 
 def write(path, document):
-    path.write_text(json.dumps(document, indent=2, sort_keys=True) + "\n")
+    path.write_bytes(evidence.canonical(document))
 
 
-def main(argv):
-    sums, producer, artifacts = Path(argv[1]), json.loads(Path(argv[2]).read_text()), [Path(arg) for arg in argv[3:]]
-    fixtures = {"schema": validate_evidence.FIXTURES_SCHEMA, "producer": producer,
-                "sha256sums": validate_evidence.sha256(sums),
-                "sha256": dict(sorted((name, digest) for digest, name in
-                                      (line.split(maxsplit=1) for line in sums.read_text().splitlines())))}
-    write(HERE / "fixtures.json", fixtures)
+def same_tree(left, right):
+    files = evidence.retained_files
+    return files(left) == files(right) and all((left / name).read_bytes() == (right / name).read_bytes()
+                                               for name in files(left))
 
-    runs = json.loads((HERE / "runs.json").read_text())
+
+def incoming(artifacts):
+    found = {}
     for artifact in artifacts:
-        for report_path in sorted(artifact.glob("*.json")):
-            report = json.loads(report_path.read_text())
-            if report.get("schema") != validate_evidence.REPORT_SCHEMA:
-                continue
-            run_id, attempt = report["run"]["GITHUB_RUN_ID"], report["run"]["GITHUB_RUN_ATTEMPT"]
-            relative = Path("observations", report["environment"], f"{run_id}-a{attempt}", report_path.name)
-            (HERE / relative).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(report_path, HERE / relative)
-            run = next(row for row in runs["runs"] if str(row["run_id"]) == str(run_id))
-            if relative.as_posix() not in run["reports"]:
-                run["reports"].append(relative.as_posix())
-    write(HERE / "runs.json", runs)
+        for path in sorted(Path(artifact).rglob("experiment.json")):
+            name = path.parent.name
+            require(name not in found or same_tree(found[name], path.parent),
+                    f"{name} appears twice among the artifacts with different content")
+            found[name] = path.parent
+    return found
 
-    findings = json.loads((HERE / "findings.json").read_text())
-    grouped = {}
-    for run in runs["runs"]:
-        for name in run["reports"]:
-            report = json.loads((HERE / name).read_text())
-            for launch in report["launches"]:
-                key = f"{report['environment']}-{report['arm']}"
-                grouped.setdefault(launch["id"], {}).setdefault(key, []).append(launch)
-    previous = findings["fixtures"]
-    findings["fixtures"] = {
-        fixture: {key: {**validate_evidence.count(launches),
-                        **({"conclusion": previous[fixture][key]["conclusion"]}
-                           if previous.get(fixture, {}).get(key, {}).get("conclusion") else {})}
-                  for key, launches in sorted(arms.items())}
-        for fixture, arms in sorted(grouped.items())}
-    write(HERE / "findings.json", findings)
 
-    retained = sorted(path.relative_to(HERE).as_posix() for path in HERE.rglob("*")
-                      if path.is_file() and path.name != "SHA256SUMS" and path.suffix != ".py"
-                      and "__pycache__" not in path.parts)
-    (HERE / "SHA256SUMS").write_text("".join(f"{validate_evidence.sha256(HERE / name)}  {name}\n" for name in retained))
+def import_artifacts(root, history, artifacts):
+    root = Path(root)
+    archive = evidence.Archive(root, history)
+    retained = archive.experiments()
+    runs = evidence.load(root / "runs.json", evidence.RUNS_SCHEMA)
+    found, new = incoming(artifacts), {}
+    for name, source in found.items():
+        target = root / "experiments" / name
+        if target.exists():
+            require(same_tree(source, target), f"{name} is already retained with other content; nothing imported")
+            continue
+        new[name] = (archive.check_experiment(source), json.loads((source / "report.json").read_text()))
+    # Conflicting producer identities are rejected before anything is written.
+    combined = {**retained, **new}
+    evidence.producers(combined)
+
+    for name, (experiment, _) in sorted(new.items()):
+        shutil.copytree(found[name], root / "experiments" / name)
+        key = (experiment["run"]["run_id"], experiment["run"]["run_attempt"])
+        row = next((run for run in runs["runs"] if (str(run["run_id"]), str(run["attempt"])) == key), None)
+        if row is None:
+            row = {"run_id": key[0], "attempt": key[1], "research_commit": experiment["research"]["commit"],
+                   "producer_run": experiment["producer"]["run_id"], "jobs": [], "experiments": []}
+            runs["runs"].append(row)
+        row["experiments"] = sorted({*row["experiments"], name})
+    runs["runs"].sort(key=lambda run: (int(run["run_id"]), int(run["attempt"])))
+    write(root / "runs.json", runs)
+    write(root / "producers.json", evidence.producers(combined))
+    write(root / "findings.json", evidence.findings(combined, evidence.verdict_function()))
+    (root / "SHA256SUMS").write_text(evidence.sums_text(root))
+    return sorted(new)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("artifacts", type=Path, nargs="+")
+    parser.add_argument("--directory", type=Path, default=HERE)
+    parser.add_argument("--history", type=Path, default=HERE.parents[2])
+    args = parser.parse_args(argv)
+    try:
+        imported = import_artifacts(args.directory, History(args.history), args.artifacts)
+        summary = evidence.validate(args.directory, History(args.history))
+    except MissingEvidence as error:
+        print(f"entry-lifecycle import incomplete: {error}", file=sys.stderr)
+        return 2
+    except (ValueError, KeyError, TypeError) as error:
+        print(f"entry-lifecycle import rejected: {error}", file=sys.stderr)
+        return 1
+    print(f"imported {imported or 'nothing new'}; archive valid: {json.dumps(summary, sort_keys=True)}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

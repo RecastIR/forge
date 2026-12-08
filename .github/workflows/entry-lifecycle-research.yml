@@ -2,19 +2,29 @@ name: Entry-lifecycle research
 
 # CI.4c native and Wine observations of the lifecycle fixtures
 # (docs/research/entry-lifecycle-semantics.md). This workflow measures; it is never a
-# required check and never replaces a CI stage. Job timeouts bound one attempt at
-# 3 + 22 + 12 = 37 runner-minutes. The agreed budget is 60 runner-minutes in total;
+# required check and never replaces a CI stage. The agreed budget is 60 runner-minutes in
+# total. Each job timeout equals its conservative bound from the fixture manifest
+# (entry_lifecycle.py budget, checked by the windows_entry_lifecycle CTest):
+# 3 + 36 + 19 = 58 runner-minutes for one attempt. No step or arm is retried automatically;
 # docs/research/entry-lifecycle/runs.json records the actual use of every attempt.
+#
+# Identity: the source job takes the producer run, its head commit, and the GitHub-computed
+# digest of its entry-lifecycle-inputs artifact from the API. Each observing job downloads
+# that zip itself and admits it only if the digest, the identity.json packaged by the
+# producer, its SHA256SUMS and this checkout's experiment sources agree
+# (entry_lifecycle.py admit). Nothing is launched otherwise.
+#
 # A workflow_dispatch trigger is available only once this file is on the default branch, so
 # until then a push to the dedicated research/ci-4c-dispatch branch starts one attempt. That
-# branch is pushed only to start a run; the PR branch itself never triggers this workflow.
+# branch is pushed, at the producer's head commit, only to start a run; the PR branch itself
+# never triggers this workflow.
 on:
   push:
     branches: [research/ci-4c-dispatch]
   workflow_dispatch:
     inputs:
       source_run:
-        description: CI run whose entry-lifecycle-inputs artifact is observed; empty selects the newest on SOURCE_BRANCH
+        description: CI run whose entry-lifecycle-inputs artifact is observed; empty selects the newest run at this commit
         required: false
         default: ''
       arms:
@@ -47,7 +57,7 @@ jobs:
       artifact_digest: ${{ steps.select.outputs.artifact_digest }}
       arms: ${{ steps.select.outputs.arms }}
     steps:
-      - name: Select a CI run with unexpired lifecycle inputs
+      - name: Select the producer run and its artifact digest
         id: select
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,18 +70,22 @@ jobs:
           }
           run=$REQUESTED
           if [ -z "$run" ]; then
-            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$SOURCE_BRANCH&per_page=30" --jq '.workflow_runs[].id'); do
+            # Only a producer at this commit: admission still compares every experiment source.
+            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$SOURCE_BRANCH&head_sha=$GITHUB_SHA&per_page=30" --jq '.workflow_runs[].id'); do
               if [ -n "$(artifact "$candidate")" ]; then run=$candidate; break; fi
             done
           fi
           test -n "$run"
           found=$(artifact "$run")
           test -n "$found"
+          digest=$(jq -r '.digest // ""' <<< "$found")
+          # Without GitHub's own digest the producer cannot be identified: stop before any job starts.
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           {
             echo "run_id=$run"
             echo "head_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)"
             echo "artifact_id=$(jq -r .id <<< "$found")"
-            echo "artifact_digest=$(jq -r '.digest // ""' <<< "$found")"
+            echo "artifact_digest=$digest"
             echo "arms=$ARMS"
           } >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -80,87 +94,94 @@ jobs:
     if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-')
     needs: source
     runs-on: windows-2022
-    timeout-minutes: 22
+    timeout-minutes: 36
+    env:
+      FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.source.outputs.artifact_id }}
-          run-id: ${{ needs.source.outputs.run_id }}
-          github-token: ${{ github.token }}
-          path: inputs
-      - name: Build the comparative MSVC/UCRT program
+      - name: Admit the producer artifact
+        id: admit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.source.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.source.outputs.artifact_digest }}
+          SOURCE_RUN: ${{ needs.source.outputs.run_id }}
+          SOURCE_SHA: ${{ needs.source.outputs.head_sha }}
+        run: |
+          mkdir -p evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/inputs.zip"
+          python -B tests/differential/reference/entry_lifecycle.py admit "$RUNNER_TEMP/inputs.zip" inputs \
+            --artifact-digest "$ARTIFACT_DIGEST" --run-id "$SOURCE_RUN" --head-sha "$SOURCE_SHA"
+      - name: Build and record the comparative MSVC/UCRT program
+        # A failure leaves L07u unavailable-required: the idle arm is then incomplete, never narrowed.
+        if: steps.admit.outcome == 'success'
+        continue-on-error: true
         shell: cmd
         run: |
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
-          mkdir evidence
-          cl /nologo /W4 /WX /O1 /MD /Brepro tests\differential\reference\entry-lifecycle\ucrt-main.c /Feinputs\lifecycle-ucrt-main.exe /link /Brepro /subsystem:console
+          set ARGS=/nologo /W4 /WX /O1 /MD /Brepro tests\differential\reference\entry-lifecycle\ucrt-main.c /Feinputs\lifecycle-ucrt-main.exe /link /Brepro /subsystem:console
+          cl %ARGS%
           if errorlevel 1 exit /b 1
-          cl 2> evidence\msvc.txt
-          dumpbin /imports inputs\lifecycle-ucrt-main.exe > evidence\ucrt-main-imports.txt
-      - name: Record inputs and Windows host state
+          cl 2> "%RUNNER_TEMP%\cl.txt"
+          link 1> "%RUNNER_TEMP%\link.txt"
+          dumpbin /imports inputs\lifecycle-ucrt-main.exe > "%RUNNER_TEMP%\imports.txt"
+          if errorlevel 1 exit /b 1
+          python -B tests\differential\reference\entry_lifecycle.py job-built inputs\lifecycle-ucrt-main.exe --source tests/differential/reference/entry-lifecycle/ucrt-main.c --arguments "cl %ARGS%" --cl-banner "%RUNNER_TEMP%\cl.txt" --link-banner "%RUNNER_TEMP%\link.txt" --imports "%RUNNER_TEMP%\imports.txt" --output inputs\job-built.json
+      - name: Record Windows host state
+        if: steps.admit.outcome == 'success'
         shell: pwsh
-        env:
-          SOURCE_RUN: ${{ needs.source.outputs.run_id }}
-          SOURCE_SHA: ${{ needs.source.outputs.head_sha }}
-          ARTIFACT_ID: ${{ needs.source.outputs.artifact_id }}
-          ARTIFACT_DIGEST: ${{ needs.source.outputs.artifact_digest }}
         run: |
           [ordered]@{
-            source_run = $env:SOURCE_RUN
-            source_sha = $env:SOURCE_SHA
-            artifact_id = $env:ARTIFACT_ID
-            artifact_digest = $env:ARTIFACT_DIGEST
             image = $env:ImageVersion
             os = (Get-CimInstance Win32_OperatingSystem | Select-Object Version, BuildNumber)
             processors = [Environment]::ProcessorCount
             wer_disabled = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting' -ErrorAction SilentlyContinue).Disabled
             wer_dont_show_ui = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting' -ErrorAction SilentlyContinue).DontShowUI
-          } | ConvertTo-Json -Depth 4 | Set-Content evidence/host.json
-          Get-Content evidence/host.json
+          } | ConvertTo-Json -Depth 4 | Set-Content "$env:RUNNER_TEMP/host.json"
+          Get-Content "$env:RUNNER_TEMP/host.json"
       - name: Observe on an idle host
-        if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-idle ')
+        if: ${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-idle ') }}
         shell: bash
-        env:
-          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
-        run: python -B tests/differential/reference/entry_lifecycle.py inputs evidence --environment windows --arm idle --repeat 3
+        run: python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm idle --host-record "$RUNNER_TEMP/host.json"
       - name: Observe environment-dependent cases under synthetic load
-        if: ${{ !cancelled() && contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ') }}
+        if: ${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ') }}
         shell: bash
-        env:
-          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
-        run: python -B tests/differential/reference/entry_lifecycle.py inputs evidence --environment windows --arm load --repeat 3
+        run: python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm load --host-record "$RUNNER_TEMP/host.json"
       - name: Observe how long a loader worker keeps L10 alive
-        if: ${{ !cancelled() && contains(format(' {0} ', needs.source.outputs.arms), ' windows-long ') }}
+        if: ${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-long ') }}
         shell: bash
-        env:
-          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
-        run: python -B tests/differential/reference/entry_lifecycle.py inputs evidence --environment windows --arm long
+        run: python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm long --host-record "$RUNNER_TEMP/host.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: entry-lifecycle-windows-a${{ github.run_attempt }}
           path: evidence
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
 
   wine:
     if: contains(format(' {0} ', needs.source.outputs.arms), ' wine-idle ')
     needs: source
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 19
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.source.outputs.artifact_id }}
-          run-id: ${{ needs.source.outputs.run_id }}
-          github-token: ${{ github.token }}
-          path: inputs
+      - name: Admit the producer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.source.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.source.outputs.artifact_digest }}
+          SOURCE_RUN: ${{ needs.source.outputs.run_id }}
+          SOURCE_SHA: ${{ needs.source.outputs.head_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/inputs.zip"
+          python3 -B tests/differential/reference/entry_lifecycle.py admit "$RUNNER_TEMP/inputs.zip" inputs \
+            --artifact-digest "$ARTIFACT_DIGEST" --run-id "$SOURCE_RUN" --head-sha "$SOURCE_SHA"
       - run: make provision-fixtures
       - name: Observe under the pinned Wine reference image
         run: |
@@ -168,13 +189,14 @@ jobs:
           install -d -m 1777 "$RUNNER_TEMP/evidence"
           docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
             --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e FORGE_REFERENCE_IMAGE="$image" \
-            -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA -e FORGE_LIFECYCLE_EVIDENCE=/out/lifecycle \
-            -v "$PWD/inputs:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/evidence:/out" \
-            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null 2>&1; python3 -B /suite/entry_lifecycle.py /input /out --environment wine --arm idle --repeat 3'
+            -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA -e GITHUB_WORKFLOW_REF \
+            -e FORGE_LIFECYCLE_EVIDENCE=/out/lifecycle \
+            -v "$PWD:/forge:ro" -v "$PWD/inputs:/input:ro" -v "$RUNNER_TEMP/evidence:/out" \
+            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null 2>&1; python3 -B /forge/tests/differential/reference/entry_lifecycle.py observe /input /out --environment wine --arm idle'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: entry-lifecycle-wine-a${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

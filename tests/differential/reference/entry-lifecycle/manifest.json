@@ -1,10 +1,23 @@
 {
-  "schema": "forge.entry-lifecycle-fixtures.v1",
+  "schema": "forge.entry-lifecycle-fixtures.v2",
   "status": "CI.4c research admission (docs/research/entry-lifecycle-semantics.md). These images deliberately end their initial thread in different ways. tests/fixtures/generate.py links them without the process-exit entry, and reference_process_exit requires each one to match its declared disposition and to stay out of the ordinary reference lists. Hypotheses are derived from Windows documentation and the CI.4 findings; null means recorded but not predicted. Native Windows observations are authoritative; Wine observations are comparative only.",
   "source": "tests/fixtures/lifecycle/lifecycle.c",
   "producers": {
     "generate.py": "Built SDK-free by tests/fixtures/generate.py with the pinned LLVM; bound to the producer's SHA256SUMS. The default.",
     "msvc-in-job": "Built by the research workflow with the hosted runner's MSVC; identity is the digest recorded in that job, not a repository input."
+  },
+  "arms": {
+    "idle": {"environments": ["windows", "wine"], "select": "all", "repeat": {"windows": 3, "wine": 2}, "load_processes": 0,
+             "purpose": "Every fixture on an otherwise idle host."},
+    "load": {"environments": ["windows"], "select": "environment-dependent", "repeat": {"windows": 3}, "load_processes": 4,
+             "purpose": "CI.4's windows-load condition for the cases whose outcome depends on loader workers."},
+    "long": {"environments": ["windows"], "select": ["L10"], "repeat": {"windows": 1}, "load_processes": 4, "horizon_ms": 300000,
+             "purpose": "How long an idle loader worker keeps a returned msvcrt image alive (CI.4 C14)."}
+  },
+  "budget": {
+    "runner_minutes": 60, "source_job_minutes": 3, "launch_overhead_seconds": 3, "cleanup_seconds": 10,
+    "setup_seconds": {"windows": 240, "wine": 300},
+    "rule": "A launch is bounded by its horizon, the observer's confirmed cleanup and launch overhead. Each research job's timeout must cover the sum of its arms' bounds plus setup, and the jobs together must fit runner_minutes. No arm is retried automatically."
   },
   "observer": {
     "name": "lifecycle-observer.exe",
@@ -21,22 +34,22 @@
   },
   "fixtures": [
     {
-      "id": "L01", "name": "lifecycle-return.exe",
+      "id": "L01", "name": "lifecycle-return.exe", "records": ["start", "initial-terminal"],
       "defines": ["INITIAL_STATUS=0x10000002AULL"], "imports": ["kernel32"],
-      "disposition": "returns", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "returns", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does a raw entry return with no other thread end the process, and with which width of RAX?",
       "windows": {"outcome": "exited", "process_exit": 42, "initial_exit": 42}
     },
     {
-      "id": "L02", "name": "lifecycle-return-active.exe",
+      "id": "L02", "name": "lifecycle-return-active.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal", "seen-initial-exit", "seen-process-exit", "heartbeat", "worker-return"],
       "defines": ["THREADS", "WORKER_ACTIVE", "INITIAL_STATUS=2", "WORKER_STATUS=12"], "imports": ["kernel32"],
-      "disposition": "returns", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "returns", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does another thread keep running after the initial thread returns, and which status ends the process?",
       "windows": {"outcome": "exited", "initial_exit": 2, "seen_initial_exit": 2, "seen_process_exit": 259,
                   "heartbeats": 3, "process_exit": 12, "worker_exits": [12]}
     },
     {
-      "id": "L03", "name": "lifecycle-return-blocked.exe",
+      "id": "L03", "name": "lifecycle-return-blocked.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal"],
       "defines": ["THREADS", "INITIAL_STATUS=3"], "imports": ["kernel32"],
       "disposition": "returns", "action": "none", "horizon_ms": 5000, "class": "survives-horizon",
       "question": "Does a blocked thread keep the process alive after the initial thread returns?",
@@ -44,121 +57,121 @@
                   "initial_live_at_horizon": false}
     },
     {
-      "id": "L04", "name": "lifecycle-return-release.exe",
+      "id": "L04", "name": "lifecycle-return-release.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal", "seen-initial-exit", "seen-process-exit", "worker-return"],
       "defines": ["THREADS", "INITIAL_STATUS=7", "WORKER_STATUS=9"], "imports": ["kernel32"],
-      "disposition": "returns", "action": "release-after-initial", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "returns", "action": "release-after-initial", "horizon_ms": 8000, "class": "terminates",
       "question": "When the last thread ends after the initial thread returned, which status does the process report?",
       "windows": {"outcome": "exited", "initial_exit": 7, "process_alive_at_initial_retirement": true,
                   "seen_initial_exit": 7, "seen_process_exit": 259, "process_exit": 9, "worker_exits": [9]}
     },
     {
-      "id": "L05", "name": "lifecycle-exit-thread.exe",
+      "id": "L05", "name": "lifecycle-exit-thread.exe", "records": ["start", "initial-terminal"],
       "defines": ["EXIT_THREAD", "INITIAL_STATUS=5"], "imports": ["kernel32"],
-      "disposition": "exit-thread", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "exit-thread", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does ExitThread on the only thread end the process with the thread status?",
       "windows": {"outcome": "exited", "initial_exit": 5, "process_exit": 5}
     },
     {
-      "id": "L05b", "name": "lifecycle-exit-thread-release.exe",
+      "id": "L05b", "name": "lifecycle-exit-thread-release.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal", "seen-initial-exit", "seen-process-exit", "worker-return"],
       "defines": ["THREADS", "EXIT_THREAD", "INITIAL_STATUS=5", "WORKER_STATUS=11"], "imports": ["kernel32"],
-      "disposition": "exit-thread", "action": "release-after-initial", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "exit-thread", "action": "release-after-initial", "horizon_ms": 8000, "class": "terminates",
       "question": "Is ExitThread of the initial thread observably the same as its raw return?",
       "windows": {"outcome": "exited", "initial_exit": 5, "process_alive_at_initial_retirement": true,
                   "seen_initial_exit": 5, "seen_process_exit": 259, "process_exit": 11, "worker_exits": [11]}
     },
     {
-      "id": "L06", "name": "lifecycle-exit-process.exe",
+      "id": "L06", "name": "lifecycle-exit-process.exe", "records": ["start", "initial-terminal"],
       "defines": ["EXIT_PROCESS", "INITIAL_STATUS=6"], "imports": ["kernel32"],
-      "disposition": "exit-process", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "exit-process", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Control: ExitProcess from the entry with no other thread.",
       "windows": {"outcome": "exited", "initial_exit": 6, "process_exit": 6}
     },
     {
-      "id": "L06b", "name": "lifecycle-exit-process-blocked.exe",
+      "id": "L06b", "name": "lifecycle-exit-process-blocked.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal"],
       "defines": ["THREADS", "EXIT_PROCESS", "INITIAL_STATUS=6"], "imports": ["kernel32"],
-      "disposition": "exit-process", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "exit-process", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does ExitProcess end a blocked thread, and with which thread status?",
       "windows": {"outcome": "exited", "process_exit": 6, "worker_exits": [6]}
     },
     {
-      "id": "L07", "name": "lifecycle-crt-main.exe",
+      "id": "L07", "name": "lifecycle-crt-main.exe", "records": ["start", "main-return"],
       "defines": ["CRT", "INITIAL_STATUS=7"], "imports": ["kernel32", "msvcrt"],
-      "disposition": "crt-exit", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "crt-exit", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does the conventional msvcrt startup end the process through exit(main()), running _onexit handlers and flushing?",
       "windows": {"outcome": "exited", "process_exit": 7, "onexit": true, "stdout_hex": "6d61696e0d0a"}
     },
     {
-      "id": "L07b", "name": "lifecycle-crt-main-blocked.exe",
+      "id": "L07b", "name": "lifecycle-crt-main-blocked.exe", "records": ["start", "thread", "worker", "ready", "main-return"],
       "defines": ["CRT", "THREADS", "INITIAL_STATUS=7"], "imports": ["kernel32", "msvcrt"],
-      "disposition": "crt-exit", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "crt-exit", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does a returning CRT main end the process even while another thread is blocked?",
       "windows": {"outcome": "exited", "process_exit": 7, "onexit": true, "worker_exits": [7]}
     },
     {
-      "id": "L07u", "name": "lifecycle-ucrt-main.exe", "producer": "msvc-in-job",
+      "id": "L07u", "name": "lifecycle-ucrt-main.exe", "records": ["start", "thread", "worker", "ready", "main-return"], "inapplicable": {"wine": "MSVC/UCRT is built only in the Windows research job; Wine has no MSVC toolchain"}, "producer": "msvc-in-job",
       "source": "tests/differential/reference/entry-lifecycle/ucrt-main.c",
-      "disposition": "crt-exit", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "crt-exit", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Comparative: does a conventional MSVC/UCRT main that returns while another thread is blocked end the process like L07b?",
       "windows": {"outcome": "exited", "process_exit": 7, "onexit": true, "stdout_hex": "6d61696e0d0a", "worker_exits": [7]}
     },
     {
-      "id": "L08", "name": "lifecycle-dll-return.exe",
+      "id": "L08", "name": "lifecycle-dll-return.exe", "records": ["start", "initial-terminal"],
       "defines": ["DLL_HOST", "INITIAL_STATUS=8"], "imports": ["kernel32", "lifecycle-dll"],
-      "disposition": "returns", "action": "none", "horizon_ms": 30000, "class": "environment-dependent",
+      "disposition": "returns", "action": "none", "horizon_ms": 20000, "class": "environment-dependent",
       "question": "Which loader notifications follow a raw entry return on the only application thread?",
       "windows": {"outcome": null, "process_exit": 8, "dll": ["process-attach+reserved:initial", "process-detach+reserved:initial"]}
     },
     {
-      "id": "L08b", "name": "lifecycle-dll-exit-thread.exe",
+      "id": "L08b", "name": "lifecycle-dll-exit-thread.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal", "seen-initial-exit", "seen-process-exit", "worker-return"],
       "defines": ["DLL_HOST", "THREADS", "EXIT_THREAD", "INITIAL_STATUS=8", "WORKER_STATUS=10"],
       "imports": ["kernel32", "lifecycle-dll"],
-      "disposition": "exit-thread", "action": "release-after-initial", "horizon_ms": 30000, "class": "terminates",
+      "disposition": "exit-thread", "action": "release-after-initial", "horizon_ms": 8000, "class": "terminates",
       "question": "Does the initial thread receive DLL_THREAD_DETACH, and does the last thread receive one before process detach?",
       "windows": {"outcome": "exited", "process_exit": 10, "worker_exits": [10],
                   "dll": ["process-attach+reserved:initial", "thread-attach:worker", "thread-detach:initial",
                           "process-detach+reserved:worker"]}
     },
     {
-      "id": "L08c", "name": "lifecycle-dll-exit-process.exe",
+      "id": "L08c", "name": "lifecycle-dll-exit-process.exe", "records": ["start", "thread", "worker", "ready", "initial-terminal"],
       "defines": ["DLL_HOST", "THREADS", "EXIT_PROCESS", "INITIAL_STATUS=8"], "imports": ["kernel32", "lifecycle-dll"],
-      "disposition": "exit-process", "action": "none", "horizon_ms": 30000, "class": "terminates",
+      "disposition": "exit-process", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does ExitProcess send process detach without thread detach for the threads it ends?",
       "windows": {"outcome": "exited", "process_exit": 8, "worker_exits": [8],
                   "dll": ["process-attach+reserved:initial", "thread-attach:worker", "process-detach+reserved:initial"]}
     },
     {
-      "id": "L09", "name": "lifecycle-msvcrt-onexit-return.exe",
+      "id": "L09", "name": "lifecycle-msvcrt-onexit-return.exe", "records": ["start", "initial-terminal"],
       "defines": ["ONEXIT", "INITIAL_STATUS=9"], "imports": ["kernel32", "msvcrt"],
-      "disposition": "returns", "action": "none", "horizon_ms": 30000, "class": "environment-dependent",
+      "disposition": "returns", "action": "none", "horizon_ms": 20000, "class": "environment-dependent",
       "question": "When the process ends after a raw entry return, does msvcrt run _onexit handlers and flush stdout at detach?",
       "windows": {"outcome": null, "process_exit": 9, "onexit": null, "stdout_hex": null}
     },
     {
-      "id": "L09b", "name": "lifecycle-msvcrt-onexit-exit-process.exe",
+      "id": "L09b", "name": "lifecycle-msvcrt-onexit-exit-process.exe", "records": ["start", "initial-terminal"],
       "defines": ["ONEXIT", "EXIT_PROCESS", "INITIAL_STATUS=9"], "imports": ["kernel32", "msvcrt"],
-      "disposition": "exit-process", "action": "none", "horizon_ms": 30000, "class": "terminates",
+      "disposition": "exit-process", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does ExitProcess cause msvcrt to run _onexit handlers and flush stdout at detach?",
       "windows": {"outcome": "exited", "process_exit": 9, "onexit": null, "stdout_hex": null}
     },
     {
-      "id": "L10", "name": "lifecycle-msvcrt-return.exe",
+      "id": "L10", "name": "lifecycle-msvcrt-return.exe", "records": ["start", "initial-terminal"],
       "defines": ["MSVCRT_RETURN", "INITIAL_STATUS=42"], "imports": ["kernel32", "msvcrt"],
-      "disposition": "returns", "action": "none", "horizon_ms": 30000, "class": "environment-dependent",
+      "disposition": "returns", "action": "none", "horizon_ms": 20000, "class": "environment-dependent",
       "question": "CI.4 loader-worker scenario with the pinned toolchain: does the process end, and how long does an idle loader worker keep it alive?",
       "windows": {"outcome": null, "process_exit": 42, "stdout_hex": "70726f62650d0a"}
     },
     {
-      "id": "L11", "name": "lifecycle-dll-terminate.exe",
+      "id": "L11", "name": "lifecycle-dll-terminate.exe", "records": ["start", "thread", "worker", "ready"],
       "defines": ["DLL_HOST", "THREADS", "HOLD_INITIAL", "INITIAL_STATUS=11"], "imports": ["kernel32", "lifecycle-dll"],
-      "disposition": "held", "action": "terminate-after-ready", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "held", "action": "terminate-after-ready", "horizon_ms": 8000, "class": "terminates",
       "question": "Does TerminateProcess skip every loader notification and report its own status for the process and its threads?",
       "windows": {"outcome": "terminated-by-request", "process_exit": 225, "initial_final_exit": 225, "worker_exits": [225],
                   "dll": ["process-attach+reserved:initial", "thread-attach:worker"]}
     },
     {
-      "id": "L12", "name": "lifecycle-worker-fault.exe",
+      "id": "L12", "name": "lifecycle-worker-fault.exe", "records": ["start", "thread", "worker", "ready", "faulting"],
       "defines": ["THREADS", "WORKER_FAULT", "INITIAL_STATUS=12"], "imports": ["kernel32"],
-      "disposition": "held", "action": "none", "horizon_ms": 15000, "class": "terminates",
+      "disposition": "held", "action": "none", "horizon_ms": 8000, "class": "terminates",
       "question": "Does an unhandled fault in another thread end the whole process while the initial thread is blocked?",
       "windows": {"outcome": "exited", "process_exit": 3221225477, "initial_final_exit": 3221225477}
     }
@@ -173,6 +186,6 @@
       "WriteFile", "CloseHandle", "CreateEventW", "SetEvent", "CreateProcessW", "ResumeThread",
       "WaitForSingleObject", "WaitForMultipleObjects", "GetExitCodeThread", "GetExitCodeProcess",
       "TerminateProcess", "OpenThread", "CreateToolhelp32Snapshot", "Thread32First", "Thread32Next",
-      "GetTickCount64", "GetLastError", "ExitProcess"]}
+      "GetTickCount64", "GetLastError", "SetLastError", "ExitProcess"]}
   }
 }

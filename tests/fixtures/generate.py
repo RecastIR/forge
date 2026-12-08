@@ -46,7 +46,7 @@ def ordinary_references():
 def lifecycle_admission(manifest=LIFECYCLE_MANIFEST, ordinary=None):
     """Return the validated lifecycle manifest, refusing any overlap with ordinary references."""
     admitted = json.loads(manifest.read_text())
-    if admitted.get("schema") != "forge.entry-lifecycle-fixtures.v1":
+    if admitted.get("schema") != "forge.entry-lifecycle-fixtures.v2":
         raise ValueError(f"{manifest}: unexpected lifecycle manifest schema")
     names = [admitted["observer"]["name"], admitted["dll"]["name"], *(row["name"] for row in admitted["fixtures"])]
     if len(set(names)) != len(names):

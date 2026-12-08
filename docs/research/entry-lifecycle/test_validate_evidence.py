@@ -1,165 +1,317 @@
-"""The retained CI.4c evidence validates, and each kind of contradiction is rejected.
+"""The retained CI.4c evidence validates, imports are immutable, and each contradiction is rejected.
 
-The mutation tests use a small synthetic package so that every rule is exercised even while a
-retained arm is recorded as not run.
+Synthetic experiments are produced by the driver's own test builders against a throwaway Git
+repository whose single commit holds the current experiment sources, so the validator re-derives
+them at a recorded research revision exactly as it does for retained runs. Mutations re-seal every
+aggregate (experiment INVENTORY, report, archive SHA256SUMS) so that only re-derivation from raw
+evidence can detect them.
 """
 import contextlib
-import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
+REPOSITORY = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-import validate_evidence  # noqa: E402
+sys.path.insert(0, str(REPOSITORY / "tests/differential/reference"))
+import build_archive  # noqa: E402
+import entry_lifecycle as driver  # noqa: E402
+import test_entry_lifecycle as synthetic  # noqa: E402
+import validate_evidence as evidence  # noqa: E402
+from evidence_revisions import History, MissingEvidence  # noqa: E402
 
-FIXTURE = "lifecycle-return.exe"
-OBSERVER = "lifecycle-observer.exe"
-
-
-def launch(label, outcome="exited", process_exit=42, mismatches=(), observer_exit=0):
-    return {"label": label, "id": "L01", "name": FIXTURE, "sha256": "a" * 64, "identity": "producer-sha256sums",
-            "observation": {"outcome": outcome, "process_exit": process_exit, "observer_exit": observer_exit},
-            "hypothesis_mismatches": list(mismatches)}
-
-
-def report(environment, launches):
-    return {"schema": validate_evidence.REPORT_SCHEMA, "environment": environment,
-            "authority": validate_evidence.AUTHORITY[environment], "arm": "idle",
-            "run": {"GITHUB_RUN_ID": "100", "GITHUB_RUN_ATTEMPT": "1"},
-            "observer": {"name": OBSERVER, "sha256": "b" * 64, "identity": "producer-sha256sums"},
-            "inputs_sha256sums": "c" * 64, "launches": launches}
+GIT_ENVIRONMENT = {**os.environ, "GIT_AUTHOR_NAME": "forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
+                   "GIT_COMMITTER_NAME": "forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid",
+                   "GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z"}
 
 
-class Synthetic(unittest.TestCase):
+def git(repository, *args):
+    return subprocess.run(["git", "-C", str(repository), *args], check=True, capture_output=True,
+                          env=GIT_ENVIRONMENT).stdout.decode().strip()
+
+
+class RetainedArchive(unittest.TestCase):
+    def test_the_retained_archive_validates(self):
+        summary = evidence.validate(HERE, History(REPOSITORY))
+        self.assertEqual(summary["runner_minutes"], json.loads((HERE / "runs.json").read_text())["used_runner_minutes"])
+        self.assertLessEqual(summary["runner_minutes"], 60)
+
+
+class Archive(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.repository = Path(cls.temporary.name) / "history"
+        for source in driver.EXPERIMENT_SOURCES:
+            (cls.repository / source).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPOSITORY / source, cls.repository / source)
+        git(cls.repository, "init", "-q")
+        git(cls.repository, "add", "-A")
+        git(cls.repository, "commit", "-q", "-m", "research revision")
+        cls.commit = git(cls.repository, "rev-parse", "HEAD")
+        cls.history = History(cls.repository)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
-        documents = {
-            "fixtures.json": {"schema": validate_evidence.FIXTURES_SCHEMA, "producer": {"run_id": 1},
-                              "sha256sums": "c" * 64, "sha256": {FIXTURE: "a" * 64, OBSERVER: "b" * 64}},
-            "runs.json": {"schema": validate_evidence.RUNS_SCHEMA, "budget_runner_minutes": 60,
-                          "used_runner_minutes": 12.5,
-                          "runs": [{"run_id": 100, "jobs": [{"name": "windows", "runner_minutes": 9.5},
-                                                           {"name": "wine", "runner_minutes": 3}],
-                                    "reports": ["observations/windows/100-a1/windows-idle.json",
-                                                "observations/wine/100-a1/wine-idle.json"]}]},
-            "observations/windows/100-a1/windows-idle.json": report("windows", [launch("w0"), launch("w1")]),
-            "observations/wine/100-a1/wine-idle.json": report("wine", [launch("v0", process_exit=7, mismatches=["x"])]),
-            "findings.json": {"schema": validate_evidence.FINDINGS_SCHEMA, "fixtures": {"L01": {
-                "windows-idle": {"launches": 2, "outcomes": {"exited": 2}, "process_exits": [42],
-                                 "hypothesis_mismatches": 0, "observer_failures": 0,
-                                 "conclusion": "Native Windows retires the process with the truncated DWORD."},
-                "wine-idle": {"launches": 1, "outcomes": {"exited": 1}, "process_exits": [7],
-                              "hypothesis_mismatches": 1, "observer_failures": 0,
-                              "conclusion": "Wine differs; comparative only."}}}},
-        }
-        for name, document in documents.items():
-            self.write(name, document)
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = Path(folder.name)
+        self.root = self.dir / "archive"
+        self.root.mkdir()
+        for name in (*evidence.LEDGERS, *evidence.DERIVED, "SHA256SUMS"):
+            shutil.copyfile(HERE / name, self.root / name)
+        self.count = 0
 
-    def write(self, name, document):
-        path = self.root / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(document))
-        self.seal()
+    def experiment(self, run="900", attempt="1", environment="windows", arm="long", producer="4242",
+                   producer_attempt="1"):
+        """One synthetic artifact directory holding one experiment."""
+        self.count += 1
+        work = self.dir / f"work-{self.count}"
+        admission, inputs = synthetic.synthesize_producer(work, run=producer, head=self.commit, root=self.repository,
+                                                          attempt=producer_attempt)
+        artifact = self.dir / f"artifact-{self.count}"
+        synthetic.synthesize_experiment(artifact, admission, inputs, environment, arm, run=run, attempt=attempt,
+                                        research=self.commit, root=self.repository)
+        return artifact
 
-    def seal(self):
-        names = sorted(path.relative_to(self.root).as_posix() for path in self.root.rglob("*")
-                       if path.is_file() and path.name != "SHA256SUMS")
-        (self.root / "SHA256SUMS").write_text("".join(
-            f"{hashlib.sha256((self.root / name).read_bytes()).hexdigest()}  {name}\n" for name in names))
+    def import_(self, *artifacts):
+        return build_archive.import_artifacts(self.root, self.history, artifacts)
 
-    def edit(self, name, change):
-        document = json.loads((self.root / name).read_text())
+    def validate(self):
+        return evidence.validate(self.root, self.history)
+
+    def reseal_archive(self):
+        (self.root / "SHA256SUMS").write_text(evidence.sums_text(self.root))
+
+    def retained(self, name):
+        return self.root / "experiments" / name
+
+    def edit_json(self, path, change):
+        document = json.loads(path.read_text())
         change(document)
-        self.write(name, document)
+        driver.write_json(path, document)
 
-    def rejects(self, message):
-        with self.assertRaises(validate_evidence.EvidenceError) as raised:
-            validate_evidence.validate(self.root)
-        self.assertIn(message, str(raised.exception))
+    def snapshot(self):
+        return {name: (self.root / name).read_bytes() for name in evidence.retained_files(self.root)}
 
-    def test_consistent_package_passes(self):
-        summary = validate_evidence.validate(self.root)
-        self.assertEqual(summary, {"runs": 1, "reports": 2, "runner_minutes": 12.5, "fixtures_observed": 1})
+    # --- Imports ----------------------------------------------------------------------------------
 
-    def test_unsealed_edit_is_rejected(self):
-        path = self.root / "findings.json"
-        path.write_text(path.read_text() + " ")
-        self.rejects("findings.json: digest differs")
+    def test_an_import_retains_raw_evidence_and_derives_the_rest(self):
+        self.assertEqual(self.import_(self.experiment()), ["900-a1-windows-long"])
+        summary = self.validate()
+        self.assertEqual((summary["experiments"], summary["environments"]), (1, ["windows"]))
+        launch = json.loads((self.retained("900-a1-windows-long") / "launches/L10-r1.json").read_text())
+        self.assertIn("observation", launch["raw"])
+        runs = json.loads((self.root / "runs.json").read_text())["runs"]
+        self.assertEqual(runs, [{"run_id": "900", "attempt": "1", "research_commit": self.commit,
+                                 "producer_run": "4242", "jobs": [], "experiments": ["900-a1-windows-long"]}])
+        findings = json.loads((self.root / "findings.json").read_text())["fixtures"]
+        self.assertEqual(findings["L10"]["windows-long"]["experiments"], ["900-a1-windows-long"])
+        self.assertEqual(findings["L10"]["windows-long"]["authority"], "authoritative")
 
-    def test_unlisted_retained_file_is_rejected(self):
-        (self.root / "stray.json").write_text("{}")
-        self.rejects("SHA256SUMS lists")
+    def test_multiple_producers_runs_attempts_and_environments(self):
+        imported = self.import_(self.experiment(), self.experiment(attempt="2", producer="4343"),
+                                self.experiment(run="901", environment="wine", arm="idle"))
+        self.assertEqual(imported, ["900-a1-windows-long", "900-a2-windows-long", "901-a1-wine-idle"])
+        self.validate()
+        producers = json.loads((self.root / "producers.json").read_text())["producers"]
+        self.assertEqual(sorted(producers), ["4242", "4343"])
+        runs = json.loads((self.root / "runs.json").read_text())["runs"]
+        self.assertEqual([(run["run_id"], run["attempt"]) for run in runs], [("900", "1"), ("900", "2"), ("901", "1")])
+        findings = json.loads((self.root / "findings.json").read_text())["fixtures"]
+        self.assertEqual(findings["L07u"]["wine-idle"]["verdict"], "inapplicable")
+        self.assertEqual(findings["L01"]["wine-idle"]["authority"], "comparative")
 
-    def test_counts_must_follow_the_observations(self):
-        self.edit("findings.json", lambda findings: findings["fixtures"]["L01"]["windows-idle"].update(launches=3))
-        self.rejects("differs from the counts recomputed")
+    def test_a_duplicate_import_changes_nothing(self):
+        artifact = self.experiment()
+        self.import_(artifact)
+        before = self.snapshot()
+        self.assertEqual(self.import_(artifact), [])
+        self.assertEqual(self.snapshot(), before)
 
-    def test_unrecorded_launch_is_counted(self):
-        self.edit("observations/windows/100-a1/windows-idle.json",
-                  lambda document: document["launches"].append(launch("w2", outcome="survived-horizon")))
-        self.rejects("differs from the counts recomputed")
+    def test_a_conflicting_import_is_rejected_and_nothing_is_written(self):
+        self.import_(self.experiment())
+        before = self.snapshot()
+        other = self.experiment()
+        directory = other / "900-a1-windows-long"
+        driver.write_json(directory / "host.json", {"driver": {"platform": "another host"}})
+        synthetic.reseal(directory)
+        with self.assertRaisesRegex(evidence.EvidenceError, "already retained with other content"):
+            self.import_(other)
+        self.assertEqual(self.snapshot(), before)
 
-    def test_wine_cannot_claim_native_authority(self):
-        self.edit("observations/wine/100-a1/wine-idle.json", lambda document: document.update(authority="authoritative"))
-        self.rejects("wine must be comparative")
+    def test_a_conflicting_producer_identity_is_rejected(self):
+        self.import_(self.experiment())
+        before = self.snapshot()
+        with self.assertRaisesRegex(evidence.EvidenceError, "admitted with another identity"):
+            self.import_(self.experiment(run="901", producer_attempt="2"))
+        self.assertEqual(self.snapshot(), before)
 
-    def test_report_name_must_match_its_environment(self):
-        def relabel(document):
-            document.update(environment="wine", authority="comparative")
-        self.edit("observations/windows/100-a1/windows-idle.json", relabel)
-        self.rejects("file name differs")
+    def test_an_invalid_experiment_is_never_imported(self):
+        artifact = self.experiment()
+        directory = artifact / "900-a1-windows-long"
+        self.edit_json(directory / "launches/L10-r1.json",
+                       lambda doc: doc["derived"].update(status="observer-failure"))
+        synthetic.reseal(directory)
+        with self.assertRaisesRegex(evidence.EvidenceError, "differs from the raw evidence"):
+            self.import_(artifact)
+        self.assertFalse((self.root / "experiments").exists())
 
-    def test_wine_conclusion_must_name_wine(self):
-        self.edit("findings.json", lambda findings: findings["fixtures"]["L01"]["wine-idle"].update(
-            conclusion="The process exits with 7."))
-        self.rejects("must name Wine")
+    def test_failed_and_incomplete_experiments_are_retained(self):
+        artifact = self.experiment(arm="idle")
+        self.import_(artifact)
+        self.validate()
+        report = json.loads((self.retained("900-a1-windows-idle") / "report.json").read_text())
+        self.assertFalse(report["complete"])
+        self.assertEqual(report["statuses"]["unavailable-required"], 3)
 
-    def test_launch_must_use_the_recorded_fixture(self):
-        self.edit("fixtures.json", lambda fixtures: fixtures["sha256"].update({FIXTURE: "d" * 64}))
-        self.rejects("is not the recorded fixture")
+    # --- Contradictions (exit status 1) ------------------------------------------------------------
 
-    def test_report_must_observe_the_recorded_package(self):
-        self.edit("fixtures.json", lambda fixtures: fixtures.update(sha256sums="e" * 64))
-        self.rejects("other than the recorded producer package")
+    def imported(self, arm="long", environment="windows"):
+        self.import_(self.experiment(arm=arm, environment=environment))
+        return self.retained(f"900-a1-{environment}-{arm}")
 
-    def test_observer_must_be_the_recorded_observer(self):
-        self.edit("observations/wine/100-a1/wine-idle.json",
-                  lambda document: document["observer"].update(sha256="f" * 64))
-        self.rejects("not the recorded observer")
+    def assertContradiction(self, pattern):
+        self.reseal_archive()
+        with self.assertRaisesRegex(evidence.EvidenceError, pattern):
+            self.validate()
 
-    def test_report_must_belong_to_its_run(self):
-        self.edit("observations/wine/100-a1/wine-idle.json",
-                  lambda document: document["run"].update(GITHUB_RUN_ID="101"))
-        self.rejects("belongs to another run")
+    def test_missing_raw_evidence(self):
+        directory = self.imported()
+        (directory / "launches/L10-r1.json").unlink()
+        synthetic.reseal(directory)
+        self.assertContradiction("launch files")
 
-    def test_minutes_must_sum(self):
-        self.edit("runs.json", lambda runs: runs.update(used_runner_minutes=10))
-        self.rejects("jobs sum 12.5")
+    def test_modified_raw_evidence(self):
+        directory = self.imported()
+        self.edit_json(directory / "launches/L10-r1.json", lambda doc: doc["raw"].update(
+            records_hex=synthetic.records((1, 0)).hex()))
+        synthetic.reseal(directory)
+        self.assertContradiction("differs from the raw evidence")
 
-    def test_budget_is_enforced(self):
-        def overrun(runs):
-            runs["runs"][0]["jobs"][0]["runner_minutes"] = 58
-            runs["used_runner_minutes"] = 61
-        self.edit("runs.json", overrun)
-        self.rejects("exceeds the 60-minute budget")
+    def test_modified_derived_results(self):
+        directory = self.imported()
+        self.edit_json(directory / "report.json", lambda doc: doc.update(complete=False))
+        (directory / "INVENTORY").write_text(driver.inventory(directory))
+        self.assertContradiction("report.json differs")
 
-    def test_unlisted_observation_is_rejected(self):
-        self.write("observations/windows/100-a1/windows-load.json", report("windows", []))
-        self.rejects("unlisted observation files")
+    def test_regenerated_findings_and_producers_are_recomputed(self):
+        self.imported()
+        self.edit_json(self.root / "findings.json",
+                       lambda doc: doc["fixtures"]["L10"]["windows-long"].update(verdict="consistent"))
+        self.assertContradiction("findings.json differs")
+        self.import_()  # an empty import recomputes the derived files
+        self.validate()
+        self.edit_json(self.root / "producers.json", lambda doc: doc["producers"]["4242"].update(head_commit="0" * 40))
+        self.assertContradiction("producers.json differs")
 
+    def test_regenerated_but_invalid_metadata(self):
+        directory = self.imported()
+        self.edit_json(directory / "experiment.json", lambda doc: doc["research"]["sources"].update(
+            {driver.DRIVER_PATH: "0" * 64}))
+        synthetic.reseal(directory)
+        self.assertContradiction("research sources differ")
 
-class Retained(unittest.TestCase):
-    def test_retained_evidence_passes(self):
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
-            status = validate_evidence.main(["validate_evidence.py", str(HERE)])
-        self.assertEqual(status, 0, errors.getvalue())
+    def test_wrong_attribution(self):
+        directory = self.imported(arm="idle", environment="wine")
+        self.edit_json(directory / "experiment.json", lambda doc: doc.update(authority="authoritative"))
+        synthetic.reseal(directory)
+        self.assertContradiction("attributed as authoritative")
+
+    def test_interpretations_and_corrections(self):
+        self.imported(arm="idle", environment="wine")
+        name = "900-a1-wine-idle"
+
+        def interpret(statement, authority="comparative", experiments=(name,)):
+            driver.write_json(self.root / "interpretations.json", {
+                "schema": evidence.INTERPRETATIONS_SCHEMA,
+                "interpretations": [{"id": "I1", "fixture": "L01", "experiments": list(experiments),
+                                     "authority": authority, "statement": statement}]})
+
+        interpret("Under Wine the raw return exits with 42.")
+        self.reseal_archive()
+        self.validate()
+        interpret("The raw return exits with 42.")
+        self.assertContradiction("must name Wine")
+        interpret("Under Wine the raw return exits with 42.", authority="authoritative")
+        self.assertContradiction("authoritative but cites Wine")
+        interpret("Under Wine the raw return exits with 42.", experiments=("999-a1-wine-idle",))
+        self.assertContradiction("cites missing experiment")
+        interpret("Under Wine the raw return exits with 42.")
+        driver.write_json(self.root / "corrections.json", {
+            "schema": evidence.CORRECTIONS_SCHEMA,
+            "corrections": [{"id": "C1", "corrects": "I2", "reason": "typo", "statement": "Under Wine ..."}]})
+        self.assertContradiction("corrects missing interpretation")
+
+    def test_run_ledger_and_budget(self):
+        self.imported()
+
+        def ledger(change):
+            self.edit_json(self.root / "runs.json", change)
+
+        ledger(lambda doc: doc["runs"][0]["jobs"].append({"name": "windows", "runner_minutes": 30.5,
+                                                          "conclusion": "success"}))
+        self.assertContradiction("records 0 minutes")
+        ledger(lambda doc: doc.update(used_runner_minutes=30.5))
+        self.reseal_archive()
+        self.validate()
+        ledger(lambda doc: (doc["runs"][0]["jobs"].append({"name": "wine", "runner_minutes": 40,
+                                                           "conclusion": "success"}),
+                            doc.update(used_runner_minutes=70.5)))
+        self.assertContradiction("exceeds the 60-minute budget")
+        ledger(lambda doc: (doc["runs"][0]["jobs"].pop(), doc.update(used_runner_minutes=30.5),
+                            doc["runs"][0].update(experiments=[])))
+        self.assertContradiction("runs.json and experiments/ differ")
+
+    def test_unlisted_files_are_rejected(self):
+        self.imported()
+        (self.root / "experiments" / "900-a1-windows-long" / "notes.txt").write_text("edited")
+        with self.assertRaisesRegex(evidence.EvidenceError, "SHA256SUMS differs"):
+            self.validate()
+        self.assertContradiction("INVENTORY differs")
+
+    # --- Missing evidence (exit status 2) -----------------------------------------------------------
+
+    def test_missing_host_or_producer_records(self):
+        for path in ("host.json", "producer/identity.json", "producer/admission.json"):
+            with self.subTest(path=path):
+                self.setUp()
+                directory = self.imported()
+                (directory / path).unlink()
+                self.reseal_archive()
+                with self.assertRaisesRegex(MissingEvidence, path):
+                    self.validate()
+
+    def test_a_missing_research_revision_is_missing_history(self):
+        self.imported()
+        empty = self.dir / "empty"
+        empty.mkdir()
+        git(empty, "init", "-q")
+        with self.assertRaises(MissingEvidence):
+            evidence.validate(self.root, History(empty))
+
+    def test_command_line_exit_statuses(self):
+        self.imported()
+        arguments = ["--directory", str(self.root), "--history", str(self.repository)]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(evidence.main(arguments), 0)
+            (self.retained("900-a1-windows-long") / "host.json").unlink()
+            self.reseal_archive()
+            self.assertEqual(evidence.main(arguments), 2)
+            (self.root / "runs.json").write_text("{}")
+            self.reseal_archive()
+            self.assertEqual(evidence.main(arguments), 1)
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)

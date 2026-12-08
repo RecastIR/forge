@@ -397,5 +397,9 @@ stage. The fixture guide describes the evidence each stage publishes.
 Every ordinary Windows reference ends through process exit, and
 `reference_process_exit` checks it. Fixtures that return from their entry point
 on purpose are admitted only through the entry-lifecycle manifest and run only in
-the manual research workflow, never as a required check.
+the manual research workflow, never as a required check. The CTests
+`windows_entry_lifecycle`, `entry_lifecycle_observer` and `entry_lifecycle_evidence`
+check that workflow's plan, identity binding, observer classification and retained
+archive locally; they are not native observations.
 [Entry-lifecycle admission](research/entry-lifecycle-semantics.md#3-fixture-admission)
+[Experiment integrity](research/entry-lifecycle-semantics.md#12-experiment-integrity-ci4c1)

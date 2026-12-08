@@ -424,14 +424,21 @@ jobs:
           overwrite: true
 
       # CI.4c research inputs: produced here, consumed only by the manual
-      # entry-lifecycle-research workflow. No ordinary job reads them.
+      # entry-lifecycle-research workflow. No ordinary job reads them. identity.json
+      # records this producer (run, commits, toolchain, experiment sources and
+      # SHA256SUMS); the artifact's GitHub digest then authenticates it.
       - name: Package entry-lifecycle research inputs
         id: lifecycle
         if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        env:
+          FORGE_PRODUCER_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          FORGE_PRODUCER_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           list="$RUNNER_TEMP/entry-lifecycle-inputs.txt"
-          python3 -B tests/differential/reference/entry_lifecycle.py --list-inputs > "$list"
+          python3 -B tests/differential/reference/entry_lifecycle.py list-inputs > "$list"
           bash .github/actions/package-reference-inputs.sh "$list" "$RUNNER_TEMP/entry-lifecycle-inputs"
+          python3 -B tests/differential/reference/entry_lifecycle.py producer-identity \
+            "$RUNNER_TEMP/entry-lifecycle-inputs" --cmake-cache build/dev/CMakeCache.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && steps.lifecycle.outputs.sha256 != '' }}
         with:
