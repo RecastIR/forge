@@ -403,7 +403,12 @@ add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
 add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py")
-set_tests_properties(compilation_scalability_harness compilation_scalability_summary PROPERTIES TIMEOUT 30)
+add_test(NAME compilation_lifetime_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/compilation-backend-lifetimes/test_replay.py")
+add_test(NAME compilation_ir_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py")
+set_tests_properties(compilation_scalability_harness compilation_scalability_summary
+  compilation_lifetime_evidence compilation_ir_evidence PROPERTIES TIMEOUT 30)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
 add_test(NAME windows_fixture_manifest_validation COMMAND "${Python3_EXECUTABLE}" -B

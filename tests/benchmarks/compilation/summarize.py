@@ -492,7 +492,7 @@ def summarize(root, *, contract=None, **scenario_options):
     completion = json.loads(completion_path.read_text()) if completion_path.is_file() else None
     inputs = {path.name.removesuffix("-input.json"): json.loads(path.read_text())
               for path in sorted(root.glob("*-input.json"))}
-    errors, checks, retained, limitations = [], [], [], []
+    errors, checks, retained, limitations, lifetime_observations = [], [], [], [], []
     try:
         # This selects an explicitly reviewed producer contract. verify.py also
         # checks those identities against the measurement commit before calling
@@ -530,7 +530,7 @@ def summarize(root, *, contract=None, **scenario_options):
             problems, verified = validate_row(root, row, inputs)
         except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError) as error:
             problems, verified = ["malformed measurement evidence: " + str(error)], []
-        normalized = None
+        normalized, lifetime = None, None
         if "receipt" in row:
             if contract is None:
                 problems.append("raw observations have no applicable producer contract")
@@ -539,6 +539,7 @@ def summarize(root, *, contract=None, **scenario_options):
                 problems.extend(raw["errors"])
                 limitations.extend(raw["limitations"])
                 normalized = raw["normalized_profile"]
+                lifetime = raw["lifetime_observation"]
         if row["id"] in duplicate_ids:
             problems.append("duplicate run identity")
         problems = list(dict.fromkeys(problems))
@@ -551,6 +552,8 @@ def summarize(root, *, contract=None, **scenario_options):
                                  validation_errors=problems))
         elif "receipt" in row:
             retained.append(dict(row, profile=normalized))
+            if lifetime is not None and lifetime["record"] is not None:
+                lifetime_observations.append({"run": row["id"], **lifetime})
         else:
             retained.append(row)
     grouped = defaultdict(list)
@@ -590,7 +593,9 @@ def summarize(root, *, contract=None, **scenario_options):
             "summarizer_sha256": digest(Path(__file__)),
             "validation_producer_sha256": {name: digest(Path(__file__).with_name(name)) for name in
                                            ("contracts.py", "inventory.py", "validate_observations.py",
-                                            "validate_calibration.py", "summarize.py")},
+                                            "validate_lifetimes.py", "validate_calibration.py", "summarize.py")},
+            "profile_contract": contract.get("profile_contract") if contract else None,
+            "lifetime_observations": lifetime_observations,
             "native_darwin_arm64": manifest.get("native_darwin_arm64", False),
             "experiment_completion": completion,
             "experiment_inventory": experiment,

@@ -1,151 +1,418 @@
-"""Negative controls for supplemental lifetime evidence; no native qualification."""
+"""Lightweight negative controls for the retained paired-capture contract.
+
+Fixtures are retained bytes. No historical checkout, compiler executable,
+external backend, native runner or new resource measurement is needed.
+"""
 import copy
 import hashlib
 import json
+from pathlib import Path
+import tarfile
+import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
+import capture_contract as capture
 import replay
 
 
-def fixture():
-    profile = {"pid": 42, "success": True, "stages": [
-        {"stage": "ir_verification", "end_unix_ns": 10},
-        {"stage": "ir_serialization", "start_unix_ns": 20, "end_unix_ns": 30},
-        {"stage": "optimization", "start_unix_ns": 50},
-        {"stage": "code_generation", "start_unix_ns": 60}]}
-    lifetime = {"schema": "forge.compilation-lifetimes.v1", "pid": 42, "success": True,
-                "releases": [{"owner": owner, "released_unix_ns": timestamp,
-                              "parent_rss_bytes": 4096, "parent_lifetime_peak_rss_bytes": 8192}
-                             for owner, timestamp in (("analyzed_image", 15), ("llvm_module", 35),
-                                                       ("llvm_context", 40))]}
-    return lifetime, profile, {"role": "candidate", "optimization": "O2"}
+def changed_cache(source, old, new):
+    assert old in source["cmake_cache"]
+    source["cmake_cache"] = source["cmake_cache"].replace(old, new)
+    source["cmake_cache_sha256"] = capture.sha256(source["cmake_cache"].encode())
 
 
-class LifetimeEvidence(unittest.TestCase):
-    def test_selection_cannot_be_reassigned(self):
-        selection = replay.expected_cells(1)["baseline-large-body-1000-O0-r1"]
-        replay.validate_selection(dict(selection), selection)
-        for field, value in (("role", "candidate"), ("optimization", "O2"),
-                             ("workload", "dense-1000"), ("family", "wide"),
-                             ("target", 3000), ("repetition", 2), ("repetition", True)):
-            row = dict(selection)
-            row[field] = value
+class PairedEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        archive = Path(__file__).parent / "linux-object-22702b8.tar.xz"
+        with tarfile.open(archive) as source:
+            def raw(name):
+                return source.extractfile("linux-object-22702b8/" + name).read()
+            cls.manifest = json.loads(raw("manifest.json"))
+            cls.plan = json.loads(raw("plan.json"))["cells"]
+            cls.results = json.loads(raw("results.json"))
+            cls.streams = {row["role"]: raw("runs/" + row["id"] + "/stderr.txt").decode()
+                           for row in cls.results[:2]}
+            cls.object_bytes = raw(cls.results[0]["retained_output"])
+
+    def test_inventory_comes_from_pinned_git_scopes(self):
+        history = Mock()
+        with patch.object(capture, "git", return_value=b"compiler/a.cpp\0cli/b.h\0") as git:
+            self.assertEqual(capture.source_inventory(history, capture.REVISIONS["baseline"]),
+                             {"compiler/a.cpp", "cli/b.h"})
+            git.assert_called_once_with(history, "ls-tree", "-r", "-z", "--name-only",
+                                        capture.REVISIONS["baseline"], "--", *capture.SOURCE_SCOPE)
+
+    def test_missing_and_unexpected_sources_rejected(self):
+        expected = {"compiler/a.cpp", "cli/b.h", "tests/CMakeLists.txt"}
+        actual = {name: "a" * 64 for name in expected}
+        capture.validate_inventory(actual, expected, "source")
+        for name in expected:
+            missing = dict(actual)
+            del missing[name]
+            with self.assertRaisesRegex(ValueError, "inventory differs"):
+                capture.validate_inventory(missing, expected, "source")
+        substituted = dict(actual)
+        del substituted["compiler/a.cpp"]
+        substituted["runtime/src/startup.cpp"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "inventory differs"):
+            capture.validate_inventory(substituted, expected, "source")
+
+    def test_source_paths_reject_aliases_before_git(self):
+        for path in ("/compiler/a.cpp", "../compiler/a.cpp", "compiler/../a.cpp", "compiler//a.cpp",
+                     "compiler/./a.cpp", "compiler\\a.cpp", "compiler/a.cpp/", "", "compiler/\0a.cpp"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                capture.validate_inventory({path: "a" * 64}, {"compiler/a.cpp"}, "source")
+
+    def test_absolute_paths_reject_unresolved_aliases(self):
+        self.assertEqual(str(capture.absolute_path("/source/build", "source")), "/source/build")
+        for path in ("//source/build", "///source/build", "/source//build", "/source/./build",
+                     "/source/../build", "/source/build/", "source/build"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                capture.absolute_path(path, "source")
+
+    def test_validator_identity_tracks_committed_dependency_bytes_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            committed = {}
+            for name in replay.VALIDATOR_DEPENDENCIES:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                committed[name] = ("validator " + name).encode()
+                path.write_bytes(committed[name])
+            history = Mock()
+            history.commit.return_value = "a" * 40
+            history.object_id.side_effect = lambda revision, name: "blob" if name in committed else None
+            history.read.side_effect = lambda revision, name: committed[name]
+            with patch.object(replay, "ROOT", root), patch.object(capture, "History", return_value=history):
+                result = replay.validation_identity()
+                self.assertEqual(result["revision"], "a" * 40)
+                self.assertEqual(set(result["dependency_sha256"]), set(replay.VALIDATOR_DEPENDENCIES))
+                self.assertTrue(result["dependencies_match_revision"])
+                (root / "new-derived-report.json").write_text("{}")
+                self.assertEqual(replay.validation_identity(), result)
+
+                changed = "tests/benchmarks/compilation/contracts.py"
+                (root / changed).write_text("uncommitted validator changes")
+                result = replay.validation_identity()
+                self.assertFalse(result["dependencies_match_revision"])
+                self.assertEqual(result["uncommitted_dependencies"], [changed])
+                self.assertEqual(result["committed_dependency_sha256"][changed], capture.sha256(committed[changed]))
+
+                (root / changed).write_bytes(committed[changed])
+                extra = "docs/research/compilation-backend-lifetimes/verify_ir.py"
+                (root / extra).write_text("uncommitted supplemental validator")
+                result = replay.validation_identity(extra_dependencies=(extra,))
+                self.assertIn(extra, result["dependency_sha256"])
+                self.assertIsNone(result["committed_dependency_sha256"][extra])
+                self.assertEqual(result["uncommitted_dependencies"], [extra])
+                self.assertFalse(result["dependencies_match_revision"])
+
+    def test_source_hash_is_checked_against_recorded_revision(self):
+        revision, name = capture.REVISIONS["candidate"], "compiler/a.cpp"
+        history = Mock()
+        history.read.return_value = b"committed source"
+        identity = {name: capture.sha256(b"committed source")}
+        capture.verify_inventory(identity, {name}, history, revision, "source")
+        history.read.assert_called_once_with(revision, name)
+        identity[name] = capture.sha256(b"other valid bytes")
+        with self.assertRaisesRegex(ValueError, "recorded revision"):
+            capture.verify_inventory(identity, {name}, history, revision, "source")
+
+    def test_required_producer_cannot_be_omitted_or_substituted(self):
+        for name in capture.PRODUCERS:
+            manifest = copy.deepcopy(self.manifest)
+            del manifest["producer_sha256"][name]
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "inventory differs"):
+                capture.verify_sources(manifest, Mock())
+        actual = dict(capture.PRODUCERS)
+        actual["tests/benchmarks/compilation/verify.py"] = actual.pop(capture.DIRECTORY + "/capture.py")
+        with self.assertRaisesRegex(ValueError, "inventory differs"):
+            capture.validate_inventory(actual, capture.PRODUCERS, "producer")
+
+    def test_revision_and_role_bindings_rejected_before_source_reads(self):
+        for role in ("baseline", "candidate"):
+            manifest = copy.deepcopy(self.manifest)
+            manifest["sources"][role]["revision"] = capture.REVISIONS["candidate" if role == "baseline" else "baseline"]
+            history = Mock()
+            with self.assertRaisesRegex(ValueError, "wrong comparison role"):
+                capture.verify_sources(manifest, history)
+            history.read.assert_not_called()
+
+    def test_complete_source_checks_reject_valid_but_inapplicable_declarations(self):
+        manifest = copy.deepcopy(self.manifest)
+        producer_name = capture.DIRECTORY + "/capture.py"
+        producer = {producer_name: capture.sha256(b"pinned producer")}
+        manifest["producer_sha256"] = producer
+        committed = {}
+        expected = {"compiler/a.cpp", "compiler/src/diagnostics.def"}
+        for role, source in manifest["sources"].items():
+            files = {"compiler/a.cpp": (role + " source").encode(),
+                     "compiler/src/diagnostics.def": source["diagnostic_contract"].encode()}
+            source["source_sha256"] = {name: capture.sha256(raw) for name, raw in files.items()}
+            committed[source["revision"]] = files
+        committed[capture.REVISIONS["candidate"]][producer_name] = b"pinned producer"
+        history = Mock()
+        history.read.side_effect = lambda revision, name: committed[revision][name]
+        with patch.object(capture, "PRODUCERS", producer), patch.object(capture, "source_inventory", return_value=expected):
+            capture.verify_sources(manifest, history)
+            mutations = (
+                lambda m: m["sources"]["baseline"]["source_sha256"].pop("compiler/a.cpp"),
+                lambda m: m["sources"]["baseline"]["source_sha256"].update({"compiler/unexpected.cpp": "a" * 64}),
+                lambda m: m["sources"]["candidate"].update(source_sha256=m["sources"]["baseline"]["source_sha256"]),
+                lambda m: m.update(identity_rechecked_after_capture=False),
+            )
+            for mutate in mutations:
+                changed = copy.deepcopy(manifest)
+                mutate(changed)
+                with self.assertRaises(ValueError):
+                    capture.verify_sources(changed, history)
+
+    def test_duplicate_json_inventory_fields_rejected_at_load(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "manifest.json"
+            for contents in ('{"source_sha256":{"compiler/a.cpp":"a","compiler/a.cpp":"b"}}',
+                             '{"producer_sha256":{},"producer_sha256":{}}'):
+                path.write_text(contents)
+                with self.assertRaisesRegex(ValueError, "duplicate"):
+                    replay.read(path)
+
+    def test_complete_retained_build_records(self):
+        for source in self.manifest["sources"].values():
+            capture.validate_build(source)
+        capture.validate_pair_builds(self.manifest["sources"],
+            {role: capture.validate_build(source) for role, source in self.manifest["sources"].items()})
+
+    def test_driver_identity_is_required_and_valid(self):
+        for value in (None, "", "a" * 63, "g" * 64, 42):
+            source = copy.deepcopy(self.manifest["sources"]["baseline"])
+            if value is None:
+                source.pop("driver_sha256")
+            else:
+                source["driver_sha256"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "SHA-256"):
+                capture.validate_build(source)
+
+    def test_recomputed_cache_cannot_contradict_build(self):
+        original = self.manifest["sources"]["baseline"]
+        for old, new in (("CMAKE_BUILD_TYPE:STRING=Release", "CMAKE_BUILD_TYPE:STRING=Debug"),
+                         ("FORGE_ENABLE_SANITIZERS:BOOL=OFF", "FORGE_ENABLE_SANITIZERS:BOOL=ON"),
+                         ("CMAKE_HOME_DIRECTORY:INTERNAL=" + original["root"], "CMAKE_HOME_DIRECTORY:INTERNAL=/wrong"),
+                         ("CMAKE_CACHEFILE_DIR:INTERNAL=", "CMAKE_CACHEFILE_DIR:INTERNAL=/wrong")):
+            source = copy.deepcopy(original)
+            changed_cache(source, old, new)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                capture.validate_build(source)
+
+    def test_duplicate_cache_assignment_is_not_hidden_by_rehash(self):
+        source = copy.deepcopy(self.manifest["sources"]["baseline"])
+        source["cmake_cache"] += "\nCMAKE_BUILD_TYPE:STRING=Debug\n"
+        source["cmake_cache_sha256"] = capture.sha256(source["cmake_cache"].encode())
+        with self.assertRaisesRegex(ValueError, "duplicate CMake"):
+            capture.validate_build(source)
+
+    def test_stale_or_other_role_driver_cannot_select_build(self):
+        for driver in ("/build/tests/stale_copy", self.manifest["sources"]["candidate"]["driver"]):
+            source = copy.deepcopy(self.manifest["sources"]["baseline"])
+            source["driver"] = driver
+            source["clean_build"]["argv"][2] = str(Path(driver).parent.parent)
             with self.assertRaises(ValueError):
-                replay.validate_selection(row, selection)
+                capture.validate_build(source)
 
-    def test_command_cannot_be_reattributed(self):
-        row = replay.expected_cells(1)["baseline-large-body-1000-O0-r1"]
-        row["receipt"] = {"argv": ["/baseline/driver", "/capture/inputs/large-body-1000/input.exe",
-            "/capture/runs/baseline-large-body-1000-O0-r1/work/program", "/llvm/opt", "/llvm/llc",
-            "/archives/startup.a", "/archives/runtime.a", "O0", "object"]}
-        manifest = {"capture_root": "/capture", "llvm_bin": "/llvm",
-            "tools": [{"path": "/llvm/opt"}, {"path": "/llvm/llc"}],
-            "sources": {"baseline": {"driver": "/baseline/driver"},
-                        "candidate": {"driver": "/candidate/driver"}},
-            "archive_paths": {"startup": "/archives/startup.a", "runtime": "/archives/runtime.a"},
-            "unused_object_mode_archives": {"/archives/startup.a": "hash", "/archives/runtime.a": "hash"}}
-        replay.validate_command(row, manifest)
-        for index, value in ((0, "/candidate/driver"), (1, "/other/input.exe"),
-                             (2, "/other/program"), (3, "/llvm/other-opt"),
-                             (5, "/archives/other.a"), (7, "O2"), (8, "native")):
-            changed = copy.deepcopy(row)
-            changed["receipt"]["argv"][index] = value
-            with self.assertRaises(ValueError):
-                replay.validate_command(changed, manifest)
-
-    def test_build_and_source_binding(self):
-        config = {"CMAKE_C_COMPILER": "/llvm/clang", "CMAKE_CXX_COMPILER": "/llvm/clang++",
-                  "CMAKE_CXX_FLAGS": "", "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
-                  "FORGE_ENABLE_SANITIZERS": "OFF", "LLVM_DIR": "/llvm/lib/cmake/llvm",
-                  "CMAKE_COMMAND": "/cmake", "CMAKE_BUILD_TYPE": "Release"}
-        cache = "".join(key + ":STRING=" + value + "\n" for key, value in config.items())
-        cache += "CMAKE_HOME_DIRECTORY:INTERNAL=/source\n"
-        source = {"root": "/source", "driver": "/build/tests/compilation_scalability_driver",
-                  "compiler_configuration": config, "cmake_cache": cache,
-                  "cmake_cache_sha256": hashlib.sha256(cache.encode()).hexdigest(),
-                  "clean_build": {"returncode": 0, "argv": ["/cmake", "--build", "/build", "--target",
-                      "compilation_scalability_driver", "forge_startup", "--clean-first", "--parallel", "2"]}}
-        replay.validate_build(source)
+    def test_clean_status_and_successful_exact_build_are_required(self):
         mutations = (
-            lambda changed: changed.update(driver="/build/tests/stale_copy"),
-            lambda changed: changed.update(root="/wrong-source"),
-            lambda changed: changed.update(cmake_cache=cache + "changed\n"),
-            lambda changed: changed["compiler_configuration"].update(CMAKE_CXX_FLAGS_RELEASE="-O0"),
-            lambda changed: changed["clean_build"].update(returncode=1),
-            lambda changed: changed["clean_build"]["argv"].__setitem__(2, "/stale-build"),
+            lambda s: s["git_status"].update(stdout=" M compiler/a.cpp\n"),
+            lambda s: s["git_status"]["argv"].__setitem__(2, "/other/source"),
+            lambda s: s["clean_build"].update(returncode=1),
+            lambda s: s["clean_build"].update(returncode=False),
+            lambda s: s["clean_build"]["argv"].remove("--clean-first"),
+            lambda s: s["clean_build"]["argv"].__setitem__(4, "different_target"),
         )
         for mutate in mutations:
-            changed = copy.deepcopy(source)
-            mutate(changed)
+            source = copy.deepcopy(self.manifest["sources"]["baseline"])
+            mutate(source)
             with self.assertRaises(ValueError):
-                replay.validate_build(changed)
+                capture.validate_build(source)
+
+    def test_role_configuration_mismatch_even_outside_original_subset(self):
+        sources = copy.deepcopy(self.manifest["sources"])
+        changed_cache(sources["candidate"], "CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG",
+                      "CMAKE_C_FLAGS_RELEASE:STRING=-O0")
+        caches = {role: capture.validate_build(source) for role, source in sources.items()}
+        with self.assertRaisesRegex(ValueError, "mixed compiler"):
+            capture.validate_pair_builds(sources, caches)
+
+    def test_cmake_declaration_and_version_are_bound(self):
+        for mutate in (lambda s: s.update(cmake_sha256="bad"),
+                       lambda s: s["cmake_version"]["argv"].__setitem__(0, "/other/cmake"),
+                       lambda s: s["cmake_version"].update(stdout="cmake version 3.0.0\n"),
+                       lambda s: s["cmake_version"].update(returncode=1)):
+            source = copy.deepcopy(self.manifest["sources"]["baseline"])
+            mutate(source)
+            with self.assertRaises(ValueError):
+                capture.validate_build(source)
+
+    def test_complete_llvm_and_archive_inventory(self):
+        capture.validate_tools(self.manifest)
+        for name in capture.TOOLS:
+            manifest = copy.deepcopy(self.manifest)
+            manifest["tools"] = [tool for tool in manifest["tools"] if Path(tool["path"]).name != name]
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "LLVM tool identity"):
+                capture.validate_tools(manifest)
+        manifest = copy.deepcopy(self.manifest)
+        manifest["unused_object_mode_archives"].pop(manifest["archive_paths"]["runtime"])
+        with self.assertRaisesRegex(ValueError, "archive identity"):
+            capture.validate_tools(manifest)
+        manifest = copy.deepcopy(self.manifest)
+        manifest["unused_object_mode_archives"][manifest["archive_paths"]["runtime"]] = "bad"
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            capture.validate_tools(manifest)
+
+    def test_duplicate_contradictory_and_malformed_tools(self):
+        mutations = (
+            lambda m: m["tools"].append(m["tools"][-1]),
+            lambda m: m["tools"].__setitem__(-1, m["tools"][-2]),
+            lambda m: m["tools"][-1].update(sha256="bad"),
+            lambda m: m["tools"][-1].update(returncode=1),
+            lambda m: m["tools"][-1]["argv"].__setitem__(0, "/other/llc"),
+            lambda m: m["tools"][-1].update(stdout="LLVM version 22.0.0\n"),
+            lambda m: m["tools"][-1].update(stdout="LLVM version 23.1.5\nLLVM version 22.0.0\n"),
+        )
+        for mutate in mutations:
+            manifest = copy.deepcopy(self.manifest)
+            mutate(manifest)
+            with self.assertRaises(ValueError):
+                capture.validate_tools(manifest)
+
+    def test_selected_compilers_and_llvm_package_are_bound_to_tools(self):
+        for key, path in (("CMAKE_C_COMPILER", "/other/clang"),
+                          ("CMAKE_CXX_COMPILER", "/other/clang++"), ("LLVM_DIR", "/other/lib/cmake/llvm")):
+            manifest = copy.deepcopy(self.manifest)
+            source = manifest["sources"]["candidate"]
+            old = source["compiler_configuration"][key]
+            source["compiler_configuration"][key] = path
+            changed_cache(source, old + "\n", path + "\n")
+            capture.validate_build(source)
+            with self.assertRaisesRegex(ValueError, "selected tool identities"):
+                capture.validate_tools(manifest)
+
+    def test_selection_and_commands_cannot_be_reassigned(self):
+        row = copy.deepcopy(self.results[0])
+        expected = replay.expected_cells(3)[row["id"]]
+        replay.validate_selection(row, expected)
+        replay.validate_command(row, self.manifest)
+        for field, value in (("role", "candidate"), ("workload", "dense-1000"), ("family", "wide"),
+                             ("target", 3000), ("optimization", "O2"), ("repetition", 2), ("repetition", True)):
+            changed = copy.deepcopy(row)
+            changed[field] = value
+            with self.assertRaises(ValueError):
+                replay.validate_selection(changed, expected)
+        for index in range(len(row["receipt"]["argv"])):
+            changed = copy.deepcopy(row)
+            changed["receipt"]["argv"][index] = "/other/argument"
+            with self.subTest(index=index), self.assertRaisesRegex(ValueError, "process command"):
+                replay.validate_command(changed, self.manifest)
+
+    def test_capture_invocation_binds_declarations(self):
+        replay.validate_invocation(self.manifest)
+        for field in ("root", "driver"):
+            manifest = copy.deepcopy(self.manifest)
+            manifest["sources"]["baseline"][field] = manifest["sources"]["candidate"][field]
+            with self.assertRaises(ValueError):
+                replay.validate_invocation(manifest)
+        manifest = copy.deepcopy(self.manifest)
+        manifest["invocation"] += ["--out", manifest["capture_root"]]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            replay.validate_invocation(manifest)
+
+    def test_complete_planned_and_observed_order(self):
+        expected = replay.expected_cells(3)
+        replay.validate_order(self.plan, self.results, expected)
+        for target in ("plan", "results", "both"):
+            plan, results = copy.deepcopy(self.plan), copy.deepcopy(self.results)
+            if target in {"plan", "both"}:
+                plan[0], plan[1] = plan[1], plan[0]
+            if target in {"results", "both"}:
+                results[0], results[1] = results[1], results[0]
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "reordered"):
+                replay.validate_order(plan, results, expected)
+        for rows in (self.results[:-1], self.results[:-1] + self.results[:1]):
+            with self.assertRaises(ValueError):
+                replay.validate_order(self.plan, rows, expected)
+        results = copy.deepcopy(self.results)
+        results[1]["receipt"]["started_unix_ns"] = results[0]["receipt"]["started_unix_ns"]
+        with self.assertRaisesRegex(ValueError, "observed experiment order"):
+            replay.validate_order(self.plan, results, expected)
+
+    def test_retained_object_bytes_are_independently_checked(self):
+        row = copy.deepcopy(self.results[0])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / row["retained_output"]
+            path.parent.mkdir()
+            path.write_bytes(self.object_bytes)
+            replay.validate_output(root, row)
+            path.write_bytes(b"!" + self.object_bytes[1:])
+            with self.assertRaisesRegex(ValueError, "object identity"):
+                replay.validate_output(root, row)
+            row["output_sha256"] = capture.sha256(path.read_bytes())
+            with self.assertRaisesRegex(ValueError, "object identity"):
+                replay.validate_output(root, row)
+
+    def test_measured_source_history_and_published_tree_are_distinct(self):
+        history = Mock()
+        history.commit.side_effect = lambda revision: revision
+        def git(_history, *args):
+            if args[:2] == ("bundle", "verify"):
+                return b""
+            if args[:2] == ("bundle", "list-heads"):
+                return (capture.REVISIONS["candidate"] + " refs/qualifications/build-1a-measured-source\n").encode()
+            if args[0] == "rev-parse":
+                return capture.IMPLEMENTATION_TREE.encode()
+            return capture.REVISIONS["baseline"].encode()
+        with patch.object(capture, "git", side_effect=git):
+            result = capture.verify_history(history)
+            self.assertTrue(result["complete_trees_equal"])
+            self.assertNotEqual(result["measured_revision"], result["published_revision"])
+        def wrong_tree(_history, *args):
+            if args[0] == "rev-parse" and args[1].startswith(capture.PUBLISHED_REVISION):
+                return b"0" * 40
+            return git(_history, *args)
+        with patch.object(capture, "git", side_effect=wrong_tree):
+            with self.assertRaisesRegex(ValueError, "published implementation tree"):
+                capture.verify_history(history)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "changed.bundle"
+            path.write_bytes(capture.BUNDLE.read_bytes() + b"!")
+            with self.assertRaisesRegex(ValueError, "bundle identity"):
+                capture.verify_history(history, path)
+        history.commit.side_effect = capture.MissingEvidence("missing measured revision")
+        with self.assertRaises(capture.MissingEvidence):
+            capture.verify_history(history)
+
+    def test_shared_lifetime_validator_used_with_role_applicability(self):
+        for row in self.results[:2]:
+            role = row["role"]
+            source = self.manifest["sources"][role]
+            contract = replay.contracts.resolve_observation_contract(
+                source["revision"], source_sha256=source["source_sha256"])
+            stream = replay.records(self.streams[role], contract)
+            profile = next(value for value in stream if value["schema"] == replay.observation.PROFILE_SCHEMA)
+            releases = replay.validate_releases(stream, profile, row, contract, row["receipt"])
+            self.assertEqual(len(releases), 3 if role == "candidate" else 0)
+            if role == "candidate":
+                with self.assertRaises(ValueError):
+                    replay.validate_releases([profile], profile, row, contract, row["receipt"])
+                lifetime = next(value for value in stream if value["schema"] == "forge.compilation-lifetimes.v1")
+                with self.assertRaises(ValueError):
+                    replay.validate_releases([lifetime, lifetime, profile], profile, row, contract, row["receipt"])
 
     def test_missing_measurement_remains_unavailable(self):
         value = replay.statistics_of([None, None])
         self.assertIsNone(value["median"])
         self.assertEqual(value["available"], 0)
         self.assertEqual(replay.statistics_of([None, 5])["median"], 5)
-
-    def test_complete_ordered_release(self):
-        lifetime, profile, row = fixture()
-        self.assertEqual(len(replay.validate_releases([lifetime], profile, row)), 3)
-
-    def test_missing_duplicate_or_extra_release_rejected(self):
-        for mutate in (lambda value: value["releases"].pop(),
-                       lambda value: value["releases"].append(value["releases"][-1]),
-                       lambda value: value["releases"].reverse()):
-            lifetime, profile, row = fixture()
-            mutate(lifetime)
-            with self.assertRaises(ValueError):
-                replay.validate_releases([lifetime], profile, row)
-
-    def test_unknown_ownership_or_rss_rejected(self):
-        for field, value in (("owner", "all_frontend"), ("parent_rss_bytes", -1),
-                             ("parent_lifetime_peak_rss_bytes", "8192")):
-            lifetime, profile, row = fixture()
-            lifetime["releases"][0][field] = value
-            with self.assertRaises(ValueError):
-                replay.validate_releases([lifetime], profile, row)
-
-    def test_serialization_and_backend_boundaries(self):
-        for index, timestamp in ((0, 25), (1, 25), (2, 34), (2, 51)):
-            lifetime, profile, row = fixture()
-            lifetime["releases"][index]["released_unix_ns"] = timestamp
-            with self.assertRaises(ValueError):
-                replay.validate_releases([lifetime], profile, row)
-
-    def test_o0_does_not_invent_optimizer_boundary(self):
-        lifetime, profile, row = fixture()
-        row["optimization"] = "O0"
-        profile["stages"] = [value for value in profile["stages"] if value["stage"] != "optimization"]
-        self.assertEqual(len(replay.validate_releases([lifetime], profile, row)), 3)
-        lifetime["releases"][-1]["released_unix_ns"] = 61
-        with self.assertRaises(ValueError):
-            replay.validate_releases([lifetime], profile, row)
-
-    def test_reassigned_process_or_outcome_rejected(self):
-        for field, value in (("pid", 43), ("success", False)):
-            lifetime, profile, row = fixture()
-            lifetime[field] = value
-            with self.assertRaises(ValueError):
-                replay.validate_releases([lifetime], profile, row)
-
-    def test_baseline_cannot_claim_new_events(self):
-        lifetime, profile, row = fixture()
-        row["role"] = "baseline"
-        self.assertEqual(replay.validate_releases([], profile, row), [])
-        with self.assertRaises(ValueError):
-            replay.validate_releases([lifetime], profile, row)
-
-    def test_record_inventory_is_explicit(self):
-        lifetime, _, _ = fixture()
-        self.assertEqual(replay.records(json.dumps(lifetime)), [lifetime])
-        unknown = copy.deepcopy(lifetime)
-        unknown["schema"] = "forge.compilation-lifetimes.v2"
-        for text in (json.dumps(unknown), '{"schema":"forge.compilation-profile.v1",',
-                     '{"schema":"forge.compilation-lifetimes.v1","pid":42,"pid":43}'):
-            with self.assertRaises(ValueError):
-                replay.records(text)
 
 
 if __name__ == "__main__":

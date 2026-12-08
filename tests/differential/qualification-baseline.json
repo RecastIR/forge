@@ -3,7 +3,7 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e"
+      "contract_sha256": "c6dbc13485c388511851d23a54581caace182332eba06e7594c0aa6f452727b2"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
@@ -19,11 +19,11 @@
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d"
+      "contract_sha256": "f49b86bcac9ee62390a583d9d02b8fb9f7d405776b627f9940007b01a12f3e6d"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79"
+      "contract_sha256": "6afe61a3bb0e738ffdb23964675138c3673832147b384fa011c6ded61d047164"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +39,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b"
+      "contract_sha256": "6382589e87fcd77bdcd57375c570fe60024f4ac7d5ab770634e4f8938232b088"
     }
   ],
   "changes": [
@@ -186,6 +186,30 @@
       "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "to_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
       "reason": "Net change from the main-branch contract: rebinds the existing ordinary observation association to its current successor contract; no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e",
+      "to_sha256": "c6dbc13485c388511851d23a54581caace182332eba06e7594c0aa6f452727b2",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d",
+      "to_sha256": "f49b86bcac9ee62390a583d9d02b8fb9f7d405776b627f9940007b01a12f3e6d",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79",
+      "to_sha256": "6afe61a3bb0e738ffdb23964675138c3673832147b384fa011c6ded61d047164",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
+      "to_sha256": "6382589e87fcd77bdcd57375c570fe60024f4ac7d5ab770634e4f8938232b088",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
     }
   ],
   "observation_contracts": [
@@ -211,6 +235,12 @@
       "id": "ordinary.arithmetic.flag_add.v4",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v5",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "eeb39228df414e3431584210d2a76a5c1675d785379b6eb9d860ae28856bb384",
       "active": true
     },
     {
@@ -235,6 +265,12 @@
       "id": "ordinary.arithmetic.shift_dword.v4",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v5",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "f5247a3b03661a0633191c49f1b36d81f543cd6667b8b57082cc1d65d84e4f28",
       "active": true
     }
   ],
@@ -334,6 +370,22 @@
       "to_id": "ordinary.arithmetic.shift_dword.v4",
       "to_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
       "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the ordinary observation association, and the reference-process exit fix then registers the reference_process_exit guard test in tests/CMakeLists.txt and adds the process-exit entry decoder to tests/integration/pe_layout.py. The arithmetic fixtures, manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v4",
+      "from_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "to_id": "ordinary.arithmetic.flag_add.v5",
+      "to_sha256": "eeb39228df414e3431584210d2a76a5c1675d785379b6eb9d860ae28856bb384",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v4",
+      "from_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "to_id": "ordinary.arithmetic.shift_dword.v5",
+      "to_sha256": "f5247a3b03661a0633191c49f1b36d81f543cd6667b8b57082cc1d65d84e4f28",
+      "reason": "BUILD.1a/BUILD.1a.1 proposed source-scope reassessment: tests/CMakeLists.txt registers the backend_lifetime target, its LLVM-compatible RTTI option, fixture and timeout, and the portable lifetime/IR evidence regression tests. The ordinary arithmetic fixtures, inputs, manifests, case definitions, harness configuration, observer, comparison policy and semantic scope are unchanged. Retain the v4 observation contracts; fresh Debug and Release ordinary evidence remains required for the v5 successors. This record requests maintainer review and does not certify native qualification."
     }
   ]
 }

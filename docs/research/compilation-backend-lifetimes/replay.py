@@ -1,25 +1,39 @@
 """Independently check BUILD.1a paired receipts and report observed differences.
 
-Reuses the historical observer/profile validators without changing their stream
-or source contracts. The separate lifetime record has its own explicit checks.
+Uses the ordinary producer-specific observation contracts and lifetime validator.
+The pinned historical capture contract independently establishes inventories; no
+raw observation or measured-source identity is rewritten.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 import statistics
-import subprocess
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tests/benchmarks/compilation"))
 import validate_observations as observation
-from workloads import pe_inventory
+import contracts
+import validate_lifetimes
+from workloads import Workload, generate, pe_inventory
+import capture_contract as capture
 
 
-WORKLOADS = ("large-body-1000", "wide-3000", "dense-1000", "deep-3000", "large-body-10000")
+WORKLOADS = capture.WORKLOADS
+# All repository-local code used by this verifier, including transitive imports.
+# This is the later validator inventory, independent of the immutable capture
+# producer inventory. Standard-library/runtime identities are outside its scope.
+VALIDATOR_DEPENDENCIES = (
+    "docs/research/compilation-backend-lifetimes/replay.py",
+    "docs/research/compilation-backend-lifetimes/capture_contract.py",
+    "docs/research/evidence_revisions.py",
+    "tests/benchmarks/compilation/contracts.py",
+    "tests/benchmarks/compilation/validate_observations.py",
+    "tests/benchmarks/compilation/validate_lifetimes.py",
+    "tests/benchmarks/compilation/workloads.py",
+)
 
 
 def digest(path):
@@ -34,109 +48,139 @@ def require(condition, message):
     observation.require(condition, message)
 
 
-def records(text):
-    result = []
-    allowed = {observation.PROFILE_SCHEMA, observation.DIAGNOSTIC_SCHEMA,
-               "forge.compilation-lifetimes.v1"}
-    for line in text.splitlines():
-        try:
-            value = json.loads(line, object_pairs_hook=observation.unique_object)
-        except json.JSONDecodeError:
-            require("forge.compilation-" not in line, "malformed raw compiler record")
-            continue
-        if isinstance(value, dict) and str(value.get("schema", "")).startswith("forge.compilation-"):
-            require(value["schema"] in allowed, "unknown raw compiler schema")
-            result.append(value)
-    return result
+def validation_identity(extra_dependencies=()):
+    """Record the executing checkout's validator bytes and their Git binding.
+
+    Reports may be written into a dirty worktree. Only these dependency bytes
+    determine whether this invocation used a committed validation implementation.
+    A supplemental consumer can extend the same inventory with its own module.
+    """
+    dependencies = sorted(set(VALIDATOR_DEPENDENCIES) | set(extra_dependencies))
+    history = capture.History(ROOT)
+    revision = history.commit("HEAD")
+    actual, committed = {}, {}
+    for name in dependencies:
+        capture.source_path(name)
+        actual[name] = digest(ROOT / name)
+        committed[name] = (capture.sha256(history.read(revision, name))
+                           if history.object_id(revision, name) is not None else None)
+    changed = [name for name in dependencies if actual[name] != committed[name]]
+    return {"revision": revision, "dependency_sha256": actual,
+            "committed_dependency_sha256": committed,
+            "dependencies_match_revision": not changed, "uncommitted_dependencies": changed}
 
 
-def validate_releases(stream, profile, row):
-    values = [value for value in stream if value["schema"] == "forge.compilation-lifetimes.v1"]
-    if row["role"] == "baseline":
-        require(not values, "baseline unexpectedly emits candidate lifetime events")
-        return []
-    require(len(values) == 1, "candidate has no unique lifetime record")
-    value = values[0]
-    require(set(value) == {"schema", "pid", "success", "releases"}
-            and value["pid"] == profile["pid"] and value["success"] is profile["success"],
-            "lifetime record differs from compiler invocation")
-    releases = value["releases"]
-    require([item.get("owner") for item in releases]
-            == ["analyzed_image", "llvm_module", "llvm_context"], "missing or reordered release observations")
-    stages = {stage["stage"]: stage for stage in profile["stages"]}
-    begin = stages["ir_verification"]["end_unix_ns"]
-    backend = stages["optimization" if row["optimization"] == "O2" else "code_generation"]["start_unix_ns"]
-    for event in releases:
-        require(set(event) == {"owner", "released_unix_ns", "parent_rss_bytes",
-                               "parent_lifetime_peak_rss_bytes"}, "invalid release observation fields")
-        timestamp = event["released_unix_ns"]
-        require(type(timestamp) is int and begin <= timestamp <= backend,
-                "release observation outside frontend/backend boundary")
-        begin = timestamp
-        for field in ("parent_rss_bytes", "parent_lifetime_peak_rss_bytes"):
-            require(event[field] is None or observation.integer(event[field]), "invalid release RSS reading")
-    require(releases[0]["released_unix_ns"] <= stages["ir_serialization"]["start_unix_ns"],
-            "analysis retained into serialization")
-    require(stages["ir_serialization"]["end_unix_ns"] <= releases[1]["released_unix_ns"],
-            "module release precedes completed serialization")
-    return releases
+def records(text, contract=None):
+    return observation.compiler_records(text, contract)
 
 
-def validate_build(source):
-    driver = Path(source["driver"])
-    require(driver == driver.parent.parent / "tests/compilation_scalability_driver",
-            "recorded driver is not the rebuilt target path")
-    text = source["cmake_cache"]
-    require(hashlib.sha256(text.encode()).hexdigest() == source["cmake_cache_sha256"],
-            "retained CMake cache identity mismatch")
-    fields = {key: re.search(r"^" + key + r":[^=\n]+=(.*)$", text, re.MULTILINE)
-              for key in ("CMAKE_C_COMPILER", "CMAKE_CXX_COMPILER", "CMAKE_CXX_FLAGS",
-                          "CMAKE_CXX_FLAGS_RELEASE", "FORGE_ENABLE_SANITIZERS", "LLVM_DIR",
-                          "CMAKE_HOME_DIRECTORY", "CMAKE_COMMAND", "CMAKE_BUILD_TYPE")}
-    require(all(fields.values()), "incomplete recorded CMake configuration")
-    config = {key: value.group(1) for key, value in fields.items()}
-    require(config.pop("CMAKE_HOME_DIRECTORY") == source["root"], "CMake source root mismatch")
-    require(config == source["compiler_configuration"] and config["CMAKE_BUILD_TYPE"] == "Release"
-            and config["FORGE_ENABLE_SANITIZERS"] == "OFF", "recorded build configuration mismatch")
-    build = source["clean_build"]
-    require(build["returncode"] == 0 and build["argv"] == [config["CMAKE_COMMAND"], "--build",
-            str(driver.parent.parent), "--target", "compilation_scalability_driver",
-            "forge_startup", "--clean-first", "--parallel", "2"], "missing matching successful clean build")
+def validate_releases(stream, profile, row, contract, receipt):
+    result = validate_lifetimes.validate_lifetimes(
+        [value for value in stream if value["schema"] == "forge.compilation-lifetimes.v1"],
+        profile, receipt, contract=contract, execution="driver", mode=row["mode"],
+        optimization=row["optimization"])
+    return result["record"]["releases"] if result["record"] is not None else []
 
 
-def verify_sources(manifest, history):
-    for role, source in manifest["sources"].items():
-        validate_build(source)
-        for name, expected in source["source_sha256"].items():
-            result = subprocess.run(["git", "-C", str(history), "show", source["revision"] + ":" + name],
-                                    capture_output=True, check=False)
-            require(result.returncode == 0 and hashlib.sha256(result.stdout).hexdigest() == expected,
-                    role + " source does not match its recorded revision: " + name)
-        diagnostics = source["diagnostic_contract"].encode()
-        require(hashlib.sha256(diagnostics).hexdigest()
-                == source["source_sha256"]["compiler/src/diagnostics.def"], "diagnostic source mismatch")
-    for name, expected in manifest["producer_sha256"].items():
-        result = subprocess.run(["git", "-C", str(history), "show",
-                                 manifest["sources"]["candidate"]["revision"] + ":" + name],
-                                capture_output=True, check=False)
-        require(result.returncode == 0 and hashlib.sha256(result.stdout).hexdigest() == expected,
-                "capture producer does not match its recorded revision: " + name)
-    require(manifest["sources"]["baseline"]["compiler_configuration"]
-            == manifest["sources"]["candidate"]["compiler_configuration"], "mixed compiler configurations")
+# Also used by the retained IR check. These check declarations and committed
+# sources, not unretained compiler/tool executable bytes.
+validate_build = capture.validate_build
+verify_sources = capture.verify_sources
+validate_tools = capture.validate_tools
 
 
 def expected_cells(repetitions):
     expected = {}
-    for role in ("baseline", "candidate"):
-        for workload in WORKLOADS:
-            family, target = workload.rsplit("-", 1)
-            for optimization in ("O0", "O2"):
-                for repetition in range(1, repetitions + 1):
+    for workload in WORKLOADS:
+        family, target = workload.rsplit("-", 1)
+        for repetition in range(1, repetitions + 1):
+            optimizations = ("O0", "O2") if repetition % 2 else ("O2", "O0")
+            roles = ("baseline", "candidate") if repetition % 2 else ("candidate", "baseline")
+            for optimization in optimizations:
+                for role in roles:
                     name = f"{role}-{workload}-{optimization}-r{repetition}"
                     expected[name] = {"id": name, "role": role, "workload": workload,
                                       "family": family, "target": int(target),
                                       "optimization": optimization, "repetition": repetition}
     return expected
+
+
+def validate_order(plan, results, expected):
+    require(isinstance(plan, list) and isinstance(results, list)
+            and [cell["id"] for cell in plan] == list(expected)
+            and [cell["id"] for cell in results] == list(expected),
+            "missing, duplicate or reordered comparison cell")
+    for cell in plan:
+        validate_selection(cell, expected[cell["id"]])
+        require(set(cell) == set(expected[cell["id"]]) | {"status"} and cell["status"] == "not-run",
+                "planned cell differs from original capture contract")
+    previous_end = 0
+    for row in results:
+        validate_selection(row, expected[row["id"]])
+        receipt = row["receipt"]
+        start, end = receipt["started_unix_ns"], receipt["completion_detected_unix_ns"]
+        require(observation.integer(start, positive=True) and observation.integer(end, positive=True)
+                and previous_end <= start <= end, "observed experiment order differs from serial plan")
+        previous_end = end
+
+
+def validate_invocation(manifest):
+    invocation = manifest["invocation"]
+    require(isinstance(invocation, list) and all(isinstance(arg, str) for arg in invocation)
+            and len(invocation) >= 2, "invalid capture invocation")
+    capture.absolute_path(invocation[0], "capture Python executable")
+    producer = capture.DIRECTORY + "/capture.py"
+    require(invocation[1] in {producer, str(Path(manifest["sources"]["candidate"]["root"]) / producer)},
+            "capture invocation selects a different producer")
+    expected = {"--" + role + "-" + suffix: source[field]
+                for role, source in manifest["sources"].items()
+                for suffix, field in (("source", "root"), ("driver", "driver"))}
+    expected.update({"--llvm-bin": manifest["llvm_bin"], "--startup": manifest["archive_paths"]["startup"],
+                     "--runtime": manifest["archive_paths"]["runtime"], "--out": manifest["capture_root"]})
+    pairs = invocation[2:]
+    require(len(pairs) % 2 == 0 and len(set(pairs[::2])) == len(pairs[::2]),
+            "duplicate or invalid capture argument")
+    actual = dict(zip(pairs[::2], pairs[1::2]))
+    repetitions = manifest["configuration"]["repetitions"]
+    if "--repetitions" in actual or repetitions != 3:
+        expected["--repetitions"] = str(repetitions)
+    require(actual == expected, "capture invocation differs from source/tool/comparison declarations")
+
+
+def validate_workloads(root, manifest):
+    # The unchanged historical generator supplies the assembly/count oracle;
+    # process commands and PE identities are reconstructed here independently.
+    require(digest(ROOT / "tests/benchmarks/compilation/workloads.py")
+            == capture.PRODUCERS["tests/benchmarks/compilation/workloads.py"],
+            "historical workload generator unavailable")
+    llvm = Path(manifest["llvm_bin"])
+    workloads = {}
+    for name in WORKLOADS:
+        family, target = name.rsplit("-", 1)
+        assembly, facts = generate(Workload(family, int(target)))
+        directory = root / "inputs" / name
+        original = Path(manifest["capture_root"]) / "inputs" / name
+        require((directory / "input.s").read_bytes() == assembly.encode(),
+                "retained assembly differs from selected workload")
+        commands = [[str(llvm / "llvm-mc"), "-triple=x86_64-pc-windows-msvc", "-filetype=obj",
+                     str(original / "input.s"), "-o", str(original / "input.obj")],
+                    [str(llvm / "lld-link"), "/threads:1", "/nodefaultlib", "/timestamp:0", "/opt:noref",
+                     "/opt:noicf", "/entry:entry", "/subsystem:console", "/out:" + str(original / "input.exe"),
+                     str(original / "input.obj")]]
+        facts.update(assembly_sha256=hashlib.sha256(assembly.encode()).hexdigest(), commands=commands,
+                     pe=pe_inventory(directory / "input.exe"))
+        require(read(directory / "workload.json") == facts, "workload identity or tool command differs")
+        workloads[name] = facts
+    return workloads
+
+
+def validate_output(root, row):
+    capture.valid_digest(row["output_sha256"], "retained object")
+    output = root / "objects" / (row["output_sha256"] + ".o")
+    require(row["retained_output"] == str(output.relative_to(root))
+            and observation.integer(row["output_bytes"], positive=True)
+            and output.stat().st_size == row["output_bytes"] and digest(output) == row["output_sha256"],
+            "retained native object identity mismatch")
 
 
 def validate_selection(row, expected):
@@ -146,7 +190,7 @@ def validate_selection(row, expected):
 
 def validate_command(row, manifest):
     root = Path(manifest["capture_root"])
-    require(root.is_absolute(), "capture root is not absolute")
+    capture.absolute_path(manifest["capture_root"], "capture root")
     llvm = Path(manifest["llvm_bin"])
     selected = {tool["path"] for tool in manifest["tools"]}
     require(str(llvm / "opt") in selected and str(llvm / "llc") in selected,
@@ -174,36 +218,38 @@ def replay(directory, history):
     completion, results = read(root / "completion.json"), read(root / "results.json")
     require(manifest["schema"] == "forge.backend-lifetimes-capture.v1"
             and plan["schema"] == "forge.backend-lifetimes-plan.v1", "invalid capture schema")
-    require(manifest["identity_rechecked_after_capture"] is True, "missing post-capture identity checks")
     require(manifest["native_guest_qualification"] is False and manifest["mode"] == "object",
             "object experiment claims native guest qualification")
     config = plan["configuration"]
-    require(config == manifest["configuration"] and config["mode"] == "object"
-            and config["build_configuration"] == "Release" and config["repetitions"] in (1, 2, 3),
+    require(config == manifest["configuration"] and type(config.get("repetitions")) is int
+            and config["repetitions"] in (1, 2, 3)
+            and {key: value for key, value in config.items() if key != "repetitions"} == capture.CONFIGURATION,
             "invalid comparison configuration")
-    require(type(config["repetitions"]) is int, "repetition count must be an integer")
     expected = expected_cells(config["repetitions"])
-    require(len(plan["cells"]) == len(expected) == len(results)
-            and {cell["id"] for cell in plan["cells"]} == set(expected)
-            and {cell["id"] for cell in results} == set(expected), "missing or duplicate comparison cell")
-    for cell in plan["cells"]:
-        validate_selection(cell, expected[cell["id"]])
+    validate_order(plan["cells"], results, expected)
     require(completion["status"] == "passed" and completion["observed_cells"] == len(expected)
-            and completion["expected_cells"] == len(expected) and not completion["failed_cells"],
+            and completion["expected_cells"] == len(expected) and not completion["failed_cells"]
+            and completion["native_guest_qualification"] is False,
             "capture did not finish all planned cells")
-    verify_sources(manifest, history)
+    history = capture.History(history)
+    source_history = capture.verify_history(history)
+    sources = verify_sources(manifest, history)
+    toolchain = validate_tools(manifest)
+    validate_invocation(manifest)
+    workloads = validate_workloads(root, manifest)
+    observation_contracts = {role: contracts.resolve_observation_contract(
+        source["revision"], history=history, source_sha256=source["source_sha256"])
+        for role, source in manifest["sources"].items()}
     validated = {}
     for row in results:
         validate_selection(row, expected[row["id"]])
+        require(row["mode"] == manifest["mode"], "run mode differs from capture contract")
         validate_command(row, manifest)
         run = root / "runs" / row["id"]
         require(row == read(run / "receipt.json"), "aggregate differs from raw per-run receipt")
-        require(not records((run / "stdout.txt").read_text()), "compiler records on stdout")
-        stream = records((run / "stderr.txt").read_text())
-        profiles = [value for value in stream if value["schema"] == observation.PROFILE_SCHEMA]
-        diagnostics = [value for value in stream if value["schema"] == observation.DIAGNOSTIC_SCHEMA]
-        require(len(profiles) == 1 and stream[-1] is profiles[0], "missing final compiler profile")
-        profile = profiles[0]
+        contract = observation_contracts[row["role"]]
+        profile, diagnostics, lifetimes = observation.read_streams(root, row, contract)
+        require(profile is not None, "missing final compiler profile")
         receipt = row["receipt"]
         observation.validate_samples(receipt, config)
         observation.validate_cleanup(receipt, True, [])
@@ -212,19 +258,14 @@ def replay(directory, history):
             manifest["sources"][row["role"]]["diagnostic_contract"])})
         observation.validate_outcome(row, profile, diagnostics, config, root)
         require(row["profile"] == observation.normalize(profile, receipt), "profile attribution differs from raw stream")
-        fixture = root / "inputs" / row["workload"]
-        workload = read(fixture / "workload.json")
-        require(pe_inventory(fixture / "input.exe") == workload["pe"]
-                and row["input_sha256"] == workload["pe"]["sha256"], "changed workload input")
+        workload = workloads[row["workload"]]
+        require(row["input_sha256"] == workload["pe"]["sha256"], "changed workload input")
         for actual, predicted in (("recovered_functions", "expected_reachable_functions"),
                                   ("recovered_instructions", "expected_reachable_instructions"),
                                   ("call_graph_edges", "expected_call_edges")):
             require(profile["counts"][actual] == workload[predicted], "recovered graph differs from input declaration")
-        output = root / "objects" / (row["output_sha256"] + ".o")
-        require(row["retained_output"] == str(output.relative_to(root))
-                and output.stat().st_size == row["output_bytes"] and digest(output) == row["output_sha256"],
-                "retained native object identity mismatch")
-        releases = validate_releases(stream, profile, row)
+        validate_output(root, row)
+        releases = validate_releases(lifetimes, profile, row, contract, receipt)
         stages = {stage["stage"]: stage for stage in profile["stages"]}
         backend = stages["optimization" if row["optimization"] == "O2" else "code_generation"]
         metrics = {"wall_seconds": receipt["wall_seconds"],
@@ -260,14 +301,22 @@ def replay(directory, history):
                                 "identical_objects_and_counts": True})
     return {"schema": "forge.backend-lifetimes-comparison.v1", "status": "passed",
             "native_guest_qualification": False, "validated_cells": len(validated),
+            "validation": validation_identity(),
+            "validated_object_pairs": len(validated) // 2,
+            "matching_count_vectors": len(validated) // 2,
+            "candidate_release_sequences": sum(bool(value["releases"]) for value in validated.values()),
+            "capture_contract": capture.CONTRACT_ID, "source_history": source_history,
+            "producer_verification": sources, "toolchain_verification": toolchain,
+            "planned_and_observed_order_verified": True,
             "replay_sha256": digest(Path(__file__)),
+            "capture_contract_sha256": digest(Path(capture.__file__)),
+            "lifetime_validator_sha256": digest(Path(validate_lifetimes.__file__)),
             "observation_validator_sha256": digest(ROOT / "tests/benchmarks/compilation/validate_observations.py"),
             "source_revisions": {role: source["revision"] for role, source in manifest["sources"].items()},
             "comparisons": comparisons,
-            "limitations": list(observation.LIMITATIONS) + [
+            "limitations": list(observation.LIMITATIONS) + list(capture.LIMITATIONS) + [
                 "Linux x86_64 compiler processes generated ARM64 Mach-O objects; no translated guest was executed.",
                 "Release events report completed destructors; they are not allocator-reclamation or unique-residency measurements.",
-                "Per-role compiler binaries and host tool binaries are hashed but are not retained in this capture.",
                 f"{config['repetitions']} repeated pairs do not establish a precise small timing effect. No profile-off overhead estimate is subtracted."]}
 
 
@@ -279,7 +328,7 @@ def main():
     args = parser.parse_args()
     try:
         result = replay(args.capture, args.history)
-    except (KeyError, OSError, TypeError, ValueError) as error:
+    except (KeyError, OSError, TypeError, ValueError, capture.MissingEvidence) as error:
         result = {"schema": "forge.backend-lifetimes-comparison.v1", "status": "failed",
                   "native_guest_qualification": False, "error": str(error)}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n")

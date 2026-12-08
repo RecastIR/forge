@@ -597,7 +597,23 @@ jobs:
             177c453b4dca0a7f27564e66b593a573ac11a276 \
             673631e7b10f39d49969e6c7e7625307581adc48 \
             a36f45fc547cafec611944129648a08d11ed9e95
+          git bundle verify docs/research/compilation-backend-lifetimes/measured-source-22702b8.bundle
+          git fetch --no-tags docs/research/compilation-backend-lifetimes/measured-source-22702b8.bundle \
+            refs/qualifications/build-1a-measured-source:refs/qualifications/build-1a-measured-source
           python3 -B tests/benchmarks/compilation/test_historical_evidence.py
+          python3 -B tests/benchmarks/compilation/test_profile_compatibility.py
+          python3 -B docs/research/compilation-backend-lifetimes/test_replay.py
+          python3 -B docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py
+          python3 -B docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py
+          mkdir -p build/tmp/build-lifetimes-replay "$RUNNER_TEMP/quality"
+          tar -xJf docs/research/compilation-backend-lifetimes/linux-object-22702b8.tar.xz \
+            -C build/tmp/build-lifetimes-replay
+          tar -xJf docs/research/compilation-backend-lifetimes/ir-equivalence-22702b8.tar.xz \
+            -C build/tmp/build-lifetimes-replay
+          python3 -B docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py \
+            --capture build/tmp/build-lifetimes-replay/linux-object-22702b8 \
+            --ir build/tmp/build-lifetimes-replay/ir-equivalence-22702b8 --history . \
+            --output "$RUNNER_TEMP/quality/build1a-replay.json"
       - uses: ./.github/actions/llvm
       - name: Check whole-tree formatting
         id: formatting

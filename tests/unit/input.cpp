@@ -158,6 +158,9 @@ namespace {
         llvm::scope_exit restore([&] { fs::current_path(previous); });
         fs::current_path(directory);
         const fs::path spelling("other/link/../app.exe");
+        // The temporary root may itself be a symlink, as with /var on Darwin.
+        // Preserve the input components while using the actual working directory.
+        const auto openedPath = fs::current_path() / spelling;
         const int descriptor = nextDescriptor();
         const auto identity = [&] {
             InputFile file(spelling);
@@ -169,8 +172,7 @@ namespace {
         // Both the reader and the image/snapshot above have left their lexical scope.
         check(::fcntl(descriptor, F_GETFD) == -1 && errno == EBADF,
               "detached identity retained the input descriptor");
-        check(identity.originalPath() == spelling &&
-                  identity.absolutePath() == directory / spelling,
+        check(identity.originalPath() == spelling && identity.absolutePath() == openedPath,
               "detached identity lost the captured input spelling");
         const auto replacement = source / "app.exe";
         fs::create_hard_link(replacement, "hard");

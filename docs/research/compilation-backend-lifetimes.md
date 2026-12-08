@@ -30,6 +30,9 @@ Unavailable native and reference checks remain open qualification obligations.
 The [implementation validation record](compilation-backend-lifetimes/validation.md)
 retains the exact portable test/quality scope, successful outcomes and blocked
 LeakSanitizer/full-lint/native checks.
+The [BUILD.1a.1 validation follow-up](compilation-backend-lifetimes/followup-validation.md)
+records later consumer compatibility, stronger independent replay and current
+qualification attempts separately from those original observations.
 
 The bounded comparison completed all 60 planned object compilations and passed
 independent replay. Every paired native object and complete compiler count
@@ -161,11 +164,27 @@ RSS when available and cumulative parent high-water RSS. The original profile
 remains the final JSON record. A historical replay of an immutable historical
 producer is not broadened to accept a new stream contract.
 
-The [bounded experiment replay](compilation-backend-lifetimes/replay.py)
-recognizes the new record explicitly. It checks analysis release before
+The [ordinary producer contracts](../../tests/benchmarks/compilation/contracts.py)
+select distinct historical BUILD.0 and current BUILD.1a interpretations. The
+historical source/helper identities remain unchanged. Current applicability
+requires the reviewed compiler, CLI and driver sources and measurement helpers;
+unknown changes remain unqualified. The original profile remains separate from
+the new record and remains the final compiler profile in the stream.
+
+Both the [bounded experiment replay](compilation-backend-lifetimes/replay.py)
+and ordinary harness, parser, calibration, summary and verifier use one
+[lifetime validator](../../tests/benchmarks/compilation/validate_lifetimes.py).
+It checks analysis release after generation/verification and before
 serialization, module release after completed serialization, context release
-after module release, and all three before the first external optimizer or
-codegen interval. These observations complement structural ownership tests;
+after module release, and all three before the first external backend interval.
+Successful owning IR paths require the three releases at their own completion
+boundary, with no backend; O0 does not require or admit an optimizer interval.
+Borrowed APIs must not claim destruction of caller-owned resources, and disabled
+profiling must not emit either profile or lifetime records. A frontend failure
+can have no release record or an observed prefix; missing unwind instrumentation
+does not prove a lifetime violation. A failed backend must follow the required
+releases but cannot be reported as a successful completed compilation.
+These observations complement structural ownership tests;
 the logging API cannot by itself prove the truth of an arbitrary caller's
 destructor claim.
 
@@ -180,7 +199,8 @@ The experiment reuses BUILD.0's deterministic generator, process-group
 observer, outcome classification and raw measurement validators. The small
 [capture wrapper](compilation-backend-lifetimes/capture.py) adds pairing and
 retained-object/source identities; it does not implement a second RSS observer.
-It lives beside this investigation and is outside ordinary CTest and CI.
+Live capture remains opt-in research. Deterministic replay controls and offline
+revalidation of retained evidence run in ordinary CTest and the Linux quality job.
 
 | Workload | Generator request | Purpose |
 | --- | --- | --- |
@@ -224,6 +244,24 @@ target with two workers, retains the command/result/output, and then hashes the
 binary. Source, producer, driver and tool identities are checked again after
 the run. Replay checks the retained cache hash/configuration, build command,
 source revision, exact per-trial selection and exact observed process argv.
+
+The BUILD.1a.1 [capture contract](compilation-backend-lifetimes/capture_contract.py)
+independently derives the complete source inventory from each exact committed
+Git tree under the original producer's scopes. It requires the complete pinned
+capture/helper inventory, six LLVM tool declarations, matching clean Release
+build configuration, role-specific driver identities and the exact planned
+command/order for every observation. Missing entries are errors even when all
+remaining hashes are valid. It also verifies the measured-source bundle and
+the measured/published complete-tree relationship below. The later validator's
+own revision and dependency hashes are reported separately.
+
+This validates retained declarations and cross-record consistency. The original
+capture did not retain compiler/tool executable bytes, a separate `clang++`
+hash, runtime implementation/build files in its measured source inventory, or
+individual post-capture rehash receipts. Those limits remain explicit. Startup
+and runtime archives were unused object-mode arguments; their declarations do
+not establish native linkage. A future capture requires its own reviewed
+capture contract instead of silently inheriting the historical one.
 
 The comparison reports end-to-end wall time, parent RSS at first backend
 launch, parent lifetime high-water RSS, sampled process-group RSS, logical and
@@ -270,11 +308,13 @@ git rev-parse refs/qualifications/build-1a-measured-source^{tree}
 ```
 
 The last two commands must report the original measured commit and tree above.
-This was checked in a fresh repository populated only with baseline history:
+The original publication checked this in a fresh repository populated only with baseline history:
 the measured commit was absent before import, the bundle restored exactly one
 commit above baseline, and replay against that restored history passed all 60
 cells and reproduced the retained comparison JSON byte for byte. Rebuilding
 the measured source can use a separate worktree at the restored commit.
+The later BUILD.1a.1 replay adds validation provenance and stricter checks while
+preserving the original numerical comparison values and raw archives.
 
 #### Rebuilding and capturing
 
@@ -283,6 +323,10 @@ revision. A standalone portable core build may use `FORGE_BUILD_CLI=OFF` and
 build `compilation_scalability_driver` explicitly. Keep baseline and candidate
 builds separate and select matching Release configuration, compiler and LLVM.
 Use disposable directories beneath `build/tmp`; do not copy an old CMake cache.
+The original capture command below must use the exact historical producer and
+source revisions. Current ordinary experiments use the updated scalability
+harness and explicit current producer contract; they cannot replace a historical
+measurement identity.
 
 ```sh
 python3 -B docs/research/compilation-backend-lifetimes/capture.py \

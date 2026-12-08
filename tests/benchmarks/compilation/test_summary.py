@@ -402,8 +402,8 @@ class CaptureVerifierTests(unittest.TestCase):
         self.fixture_configuration = copy.deepcopy(self.manifest["configuration"])
         production_matrix_contract = contracts.hosted_matrix_contract
 
-        def fixture_matrix_contract(workflow_hash, committed):
-            contract = production_matrix_contract(workflow_hash, committed)
+        def fixture_matrix_contract(workflow_hash, committed, producers=contracts.PRODUCERS):
+            contract = production_matrix_contract(workflow_hash, committed, producers)
             for origin in ("workflow_values", "producer_defaults"):
                 contract[origin] = {key: self.fixture_configuration[key] for key in contract[origin]}
             contract["external_workloads"] = []
@@ -412,11 +412,12 @@ class CaptureVerifierTests(unittest.TestCase):
         patch = mock.patch.object(contracts, "hosted_matrix_contract", side_effect=fixture_matrix_contract)
         patch.start()
         self.addCleanup(patch.stop)
-        producer_names = self.manifest["producer_sha256"]
+        producer_names = set(self.manifest["producer_sha256"]) | set(contracts.BUILD1A_PRODUCERS)
         paths = {f"{verify.PRODUCER_DIRECTORY}/{name}" for name in producer_names}
-        paths.update(contracts.SOURCE_CONTRACT)
-        # The fixture is a new capture with real, unchanged current producers.
-        # Fake sources cannot authorize a historical schema exemption.
+        paths.update(contracts.BUILD1A_SOURCE_CONTRACT)
+        # A synthetic current capture binds real current sources and adds
+        # explicitly synthetic release records to the copied native streams.
+        # It cannot opt into a historical schema by copying historical hashes.
         sources = {name: (verify.ROOT / name).read_text() for name in paths}
         sources.update({"compiler/probe.cpp": "baseline compiler\n",
                         "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
@@ -427,9 +428,18 @@ class CaptureVerifierTests(unittest.TestCase):
             "schema": "forge.compilation-experiment.v1", "measurement_revision": self.revision,
             "audited_baseline": self.baseline, "native_darwin_arm64": True,
             "run_id": "123", "run_attempt": "2", "git_status": {"returncode": 0, "stdout": ""},
+            "source_sha256": dict(contracts.BUILD1A_SOURCE_CONTRACT),
             "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"].encode()).hexdigest()
                                 for name in producer_names}})
         (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        from test_profile_compatibility import release_record
+        for row in rows:
+            stream = self.directory / "runs" / row["id"] / "stderr.txt"
+            profile = next(value for value in map(json.loads, stream.read_text().splitlines())
+                           if value.get("schema") == "forge.compilation-profile.v1")
+            row["lifetimes"] = release_record(profile)
+            stream.write_text(json.dumps(row["lifetimes"]) + "\n" + stream.read_text())
+        write_rows(self.directory, rows)
         self.capture = {
             "schema": "forge.compilation-capture.v1", "audited_baseline": self.baseline,
             "measurement_revision": self.revision,
@@ -634,4 +644,5 @@ if __name__ == "__main__":
     # consumers. No native scale matrix or compiler process is launched here.
     unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
                                      "test_verification", "test_ledger_evidence", "test_calibration_evidence",
+                                     "test_profile_compatibility",
                                      *sys.argv[1:]])
