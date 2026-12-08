@@ -9,7 +9,7 @@ from unittest import mock
 
 import calibrate
 import contracts
-from evidence_fixtures import native_records
+from evidence_fixtures import native_records, synthetic_build1a_history_sources
 import run
 from test_calibration_evidence import FINAL, extract_calibration, write_json
 import validate_calibration
@@ -258,13 +258,24 @@ class ProducerCompatibilityTests(unittest.TestCase):
     def manifest(self):
         return {"measurement_revision": "f" * 40,
                 "producer_sha256": {**contracts.BUILD1A_PRODUCERS, "measure.py": contracts.CURRENT_OBSERVER},
-                "source_sha256": dict(contracts.CURRENT_SOURCE_CONTRACT)}
+                "source_sha256": dict(contracts.BUILD1A_SOURCE_CONTRACT)}
 
     def test_current_contract_has_explicit_immutable_source_identity(self):
         contract = contracts.resolve_contract(self.manifest())
         self.assertEqual(contract["profile_contract"], BUILD1A)
-        self.assertEqual(contract["source_sha256"], contracts.CURRENT_SOURCE_CONTRACT)
+        self.assertEqual(contract["source_sha256"], contracts.BUILD1A_SOURCE_CONTRACT)
         self.assertFalse(contract["committed_source_contract_verified"])
+
+    def test_missing_or_altered_reviewed_source_fixture_fails(self):
+        raw = contracts.BUILD1A_SOURCE_FIXTURE.read_bytes()
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "source-fixture.zip"
+            with mock.patch.object(contracts, "BUILD1A_SOURCE_FIXTURE", path):
+                with self.assertRaisesRegex(ValueError, "source fixture unavailable"):
+                    contracts.read_build1a_source_fixture()
+                path.write_bytes(raw[:-1])
+                with self.assertRaisesRegex(ValueError, "source fixture digest mismatch"):
+                    contracts.read_build1a_source_fixture()
 
     def test_new_sources_cannot_select_reviewed_current_contract(self):
         for path in ("tests/benchmarks/compilation/driver.cpp", "cli/src/commands/lift_execution.cpp",
@@ -283,10 +294,7 @@ class ProducerCompatibilityTests(unittest.TestCase):
 
     def test_source_declarations_do_not_override_committed_bytes(self):
         manifest = self.manifest()
-        paths = {f'{contracts.PRODUCER_DIRECTORY}/{name}' for name in manifest["producer_sha256"]}
-        paths.update(contracts.CURRENT_SOURCE_CONTRACT)
-        paths.add(contracts.CALIBRATION_WORKFLOW)
-        source = {path: (contracts.ROOT / path).read_bytes() for path in paths}
+        source = synthetic_build1a_history_sources(manifest["producer_sha256"])
         history = mock.Mock(spec=["read_many"])
         history.read_many.side_effect = lambda revision, paths: {path: source[path] for path in paths}
         self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
@@ -301,10 +309,7 @@ class ProducerCompatibilityTests(unittest.TestCase):
 
     def test_portable_matrix_does_not_inherit_native_calibration_obligation(self):
         manifest = self.manifest()
-        paths = {f'{contracts.PRODUCER_DIRECTORY}/{name}' for name in manifest["producer_sha256"]}
-        paths.update(contracts.CURRENT_SOURCE_CONTRACT)
-        paths.add(contracts.CALIBRATION_WORKFLOW)
-        source = {path: (contracts.ROOT / path).read_bytes() for path in paths}
+        source = synthetic_build1a_history_sources(manifest["producer_sha256"])
         history = mock.Mock(spec=["read_many"])
         history.read_many.side_effect = lambda revision, paths: {path: source[path] for path in paths}
         for mode in ("object", "ir"):
@@ -348,7 +353,7 @@ class ProducerCompatibilityTests(unittest.TestCase):
             contract = contracts.resolve_contract(manifest)
             # This copied-record control exercises consumer semantics only. It
             # is not a producer-identity fixture or a new native measurement.
-            contract.update(CURRENT, source_sha256=dict(contracts.CURRENT_SOURCE_CONTRACT))
+            contract.update(CURRENT, source_sha256=dict(contracts.BUILD1A_SOURCE_CONTRACT))
             report_path = root / "calibration-1000/calibration.json"
             report = json.loads(report_path.read_text())
             report["source"]["source_sha256"] = contract["source_sha256"]

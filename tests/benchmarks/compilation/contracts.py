@@ -6,8 +6,10 @@ ledger. A later capture cannot opt into legacy omissions by copying an old hash.
 """
 
 import hashlib
+import io
 from pathlib import Path
 import re
+from zipfile import BadZipFile, ZipFile
 
 from validate_lifetimes import BUILD0, BUILD1A
 
@@ -62,32 +64,44 @@ SOURCE_CONTRACT = {
     "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
     "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
 }
-# Hermetic checks run without Git history but still need the captures' diagnostic
-# vocabulary. They read this retained copy, never today's source, which may add codes.
-RETAINED_SOURCES = {
-    "compiler/src/diagnostics.def":
-        ROOT / "docs/research/compilation-scalability/retained-sources/compiler/src/diagnostics.def",
-}
+SOURCE_FIXTURE = Path(__file__).with_name("fixtures") / "build0-observation-v1.zip"
+SOURCE_FIXTURE_REVISION = "a36f45fc547cafec611944129648a08d11ed9e95"
+SOURCE_FIXTURE_SHA256 = "eefb449a357599c31c474b5de77164557df2eb4caab92ba993a3ef64b5e3ef8d"
 
 
-def contract_source(path):
-    """Bytes of a SOURCE_CONTRACT file for hermetic fixtures: the retained copy, if any.
+def read_source_fixture():
+    """Read the immutable BUILD.0 vocabulary and hermetic historical sources.
 
-    Other files are read from the checkout and must still match their pins."""
-    return RETAINED_SOURCES.get(path, ROOT / path).read_bytes()
+    This fixture selects the existing v1 semantics. It never proves that a
+    capture used these sources; only the historical Git verifier does that.
+    A later compiler/producer needs a separately reviewed source contract.
+    """
+    expected = {**SOURCE_CONTRACT,
+                **{f"{PRODUCER_DIRECTORY}/{name}": digest for name, digest in PRODUCERS.items()},
+                f"{PRODUCER_DIRECTORY}/measure.py": CURRENT_OBSERVER,
+                CALIBRATION_WORKFLOW: HISTORICAL_WORKFLOWS[SOURCE_FIXTURE_REVISION]}
+    return _read_source_fixture(SOURCE_FIXTURE, SOURCE_FIXTURE_SHA256, expected, "BUILD.0")
 
 
-def diagnostic_vocabulary(digest):
-    """The diagnostics.def bytes with this pinned identity, without Git history.
+def _read_source_fixture(path, digest, expected, contract):
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        raise ValueError(f"pinned {contract} source fixture unavailable") from error
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f"pinned {contract} source fixture digest mismatch")
+    try:
+        with ZipFile(io.BytesIO(raw)) as archive:
+            if len(archive.namelist()) != len(expected) or set(archive.namelist()) != set(expected):
+                raise ValueError(f"pinned {contract} source fixture inventory mismatch")
+            sources = {name: archive.read(name) for name in expected}
+    except (BadZipFile, KeyError) as error:
+        raise ValueError(f"invalid pinned {contract} source fixture") from error
+    for name, digest in expected.items():
+        if hashlib.sha256(sources[name]).hexdigest() != digest:
+            raise ValueError(f"pinned {contract} source fixture member mismatch: " + name)
+    return sources
 
-    BUILD.0 and BUILD.1a captures use the retained copy; later captures use the
-    reviewed current source. Neither substitutes for the other."""
-    path = "compiler/src/diagnostics.def"
-    for candidate in (RETAINED_SOURCES[path], ROOT / path):
-        source = candidate.read_bytes()
-        if hashlib.sha256(source).hexdigest() == digest:
-            return source
-    raise ValueError("pinned diagnostic vocabulary unavailable; supply historical source verification")
 
 # BUILD.0's retained hashes above remain immutable. The paired experiment used
 # a later baseline with the same observation semantics and an already separated
@@ -121,14 +135,22 @@ BUILD1A_PRODUCERS = {
     "validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
     "validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
 }
+BUILD1A_SOURCE_FIXTURE = Path(__file__).with_name("fixtures") / "build1a-observation-v1.zip"
+BUILD1A_SOURCE_FIXTURE_REVISION = "9922c203d352dc5d20288d81103f142a4a7515ce"
+BUILD1A_SOURCE_FIXTURE_SHA256 = "4c78ce0d8eb823031ed359d71de85edc9d7de36c71e3b367dbbffa74b6d6be4d"
 
-# MEM.G10 adds the ENTRY_WRITABLE_CODE wire code. Profile fields, stage order and
-# every existing code are unchanged, so later revisions keep BUILD.1a semantics with
-# this vocabulary. Captures recorded under BUILD1A_SOURCE_CONTRACT keep its identities.
-CURRENT_SOURCE_CONTRACT = {
-    **BUILD1A_SOURCE_CONTRACT,
-    "compiler/src/diagnostics.def": "0810e39d66b1939a040fa7c00708ccd99a7b80919631f28eb1b1ada4b98e5c73",
-}
+
+def read_build1a_source_fixture():
+    """Read reviewed BUILD.1a bytes for hermetic synthetic-source tests.
+
+    Later compiler sources cannot replace this contract. Actual capture
+    verification still binds the recorded revision through its Git objects.
+    """
+    expected = {**BUILD1A_SOURCE_CONTRACT,
+                **{f"{PRODUCER_DIRECTORY}/{name}": digest for name, digest in BUILD1A_PRODUCERS.items()},
+                f"{PRODUCER_DIRECTORY}/measure.py": CURRENT_OBSERVER,
+                CALIBRATION_WORKFLOW: HISTORICAL_WORKFLOWS[SOURCE_FIXTURE_REVISION]}
+    return _read_source_fixture(BUILD1A_SOURCE_FIXTURE, BUILD1A_SOURCE_FIXTURE_SHA256, expected, "BUILD.1a")
 
 
 def _observation_sources(revision):
@@ -138,26 +160,7 @@ def _observation_sources(revision):
         return SOURCE_CONTRACT, BUILD0
     if revision == PAIRED_BASELINE:
         return BASELINE_SOURCE_CONTRACT, BUILD0
-    return CURRENT_SOURCE_CONTRACT, BUILD1A
-
-
-def _reviewed_sources(expected, declared, committed):
-    """The reviewed source contract that the declared and committed identities match.
-
-    Later revisions may match BUILD.1a's original sources or their reviewed successor."""
-    def mismatch(candidate):
-        for path, digest in candidate.items():
-            if declared is not None and declared.get(path) != digest:
-                return path
-            if committed is not None and hashlib.sha256(committed[path]).hexdigest() != digest:
-                return path
-        return None
-
-    candidates = (BUILD1A_SOURCE_CONTRACT, expected) if expected is CURRENT_SOURCE_CONTRACT else (expected,)
-    for candidate in candidates:
-        if mismatch(candidate) is None:
-            return candidate
-    raise ValueError("unqualified compiler observation contract: " + mismatch(expected))
+    return BUILD1A_SOURCE_CONTRACT, BUILD1A
 
 
 def resolve_observation_contract(revision, history=None, source_sha256=None, *, committed_sources=None):
@@ -171,14 +174,20 @@ def resolve_observation_contract(revision, history=None, source_sha256=None, *, 
     compiler and helper validation share one bounded source read.
     """
     expected, selected = _observation_sources(revision)
-    if source_sha256 is not None and not isinstance(source_sha256, dict):
-        raise ValueError("compiler source_sha256 must be an identity mapping")
-    if source_sha256 is None and history is None and selected == BUILD1A:
+    if source_sha256 is not None:
+        if not isinstance(source_sha256, dict):
+            raise ValueError("compiler source_sha256 must be an identity mapping")
+        for path, digest in expected.items():
+            if source_sha256.get(path) != digest:
+                raise ValueError("unqualified compiler observation contract: " + path)
+    elif history is None and selected == BUILD1A:
         raise ValueError("unqualified compiler observation contract: current source identities are required")
-    if history is not None and committed_sources is None:
-        committed_sources = history.read_many(revision, expected)
-    if source_sha256 is not None or history is not None:
-        expected = _reviewed_sources(expected, source_sha256, committed_sources if history is not None else None)
+    if history is not None:
+        if committed_sources is None:
+            committed_sources = history.read_many(revision, expected)
+        for path, digest in expected.items():
+            if hashlib.sha256(committed_sources[path]).hexdigest() != digest:
+                raise ValueError("unqualified compiler observation contract: " + path)
     return {"profile_contract": selected, "source_sha256": dict(expected),
             "committed_source_contract_verified": history is not None}
 
@@ -263,7 +272,7 @@ matrix; producer/source identity alone does not select hosted configuration.
     if history is None:
         limitations.append("Producer behavior is selected by recorded digests; run verify.py with Git history to "
                            "bind declarations to their committed measurement revision.")
-        diagnostic_source = diagnostic_vocabulary(observations["source_sha256"]["compiler/src/diagnostics.def"])
+        diagnostic_source = read_source_fixture()["compiler/src/diagnostics.def"]
     else:
         diagnostic_source = sources["compiler/src/diagnostics.def"]
     if hashlib.sha256(diagnostic_source).hexdigest() != observations["source_sha256"]["compiler/src/diagnostics.def"]:

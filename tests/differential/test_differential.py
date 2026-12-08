@@ -155,7 +155,9 @@ class ArtifactTests(ArtifactSetup):
 
     def test_startup_classifies_compiler_outcomes(self):
         cases = ((("lifting", "unsupported", "LIFT_IMAGE_MEMORY"), 1, "translation", "failed"),
+                 (("target", "unsupported", "NATIVE_TARGET_UNSUPPORTED"), 1, "translation", "failed"),
                  (("linking", "tool", "NATIVE_LINK_FAILED"), 1, "native_build", "passed"),
+                 (("linking", "invalid_input", "NATIVE_ARTIFACT_INCOMPATIBLE"), 1, "native_build", "passed"),
                  (("publication", "invalid_input", "OUTPUT_ALIAS"), 1, "publication", "unknown"),
                  (("publication", "success", "EXECUTABLE_READY"), 0, "artifact", "passed"),
                  (b"", 1, "compiler", "unknown"), (b"not JSON\n", 1, "compiler", "unknown"),
@@ -543,6 +545,21 @@ class LiftDiagnosticTests(unittest.TestCase):
                 self.assertIs(type(error.exception), kind)
                 self.assertIn(code, str(error.exception))
                 self.assertEqual((self.work / "lifting.log").read_bytes(), raw)
+
+    def test_target_failure_is_not_guest_capability_evidence(self):
+        for category, codes in (("invalid_input", ("GUEST_CONFIGURATION_INVALID", "NATIVE_TARGET_INVALID")),
+                                ("unsupported", ("NATIVE_TARGET_UNSUPPORTED", "NATIVE_ABI_INCOMPATIBLE"))):
+            for code in codes:
+                with self.subTest(code=code):
+                    context = dict(input=str(self.image), entry_rva=self.rva, architecture="AMD64")
+                    record = dict(self.diagnostic, stage="target", category=category, code=code, context=context)
+                    with self.assertRaises(ValueError) as error:
+                        self.lift(1, self.encode(record))
+                    self.assertIs(type(error.exception), ValueError)
+                    self.assertIn(code, str(error.exception))
+                    context["architecture"] = "ARM64"
+                    with self.assertRaisesRegex(ValueError, "guest architecture"):
+                        lift_diagnostics.parse_diagnostic(self.encode(record), self.image, self.selected, self.ir)
 
     def test_invalid_diagnostic(self):
         def changed(**values):

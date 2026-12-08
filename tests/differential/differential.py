@@ -249,7 +249,7 @@ def lift(forge, image, case, selected, ir):
     except ValueError as error:
         raise ValueError(f"invalid forge lift diagnostic ({log.name}): {error}") from error
     detail = f"{diagnostic['stage']}/{diagnostic['code']}: {diagnostic['message']} ({log.name})"
-    if diagnostic["category"] == "unsupported":
+    if diagnostic["category"] == "unsupported" and diagnostic["stage"] != "target":
         raise Unsupported(detail)
     raise ValueError(detail)
 

@@ -13,7 +13,6 @@ import tempfile
 import unittest
 import zipfile
 
-import contracts
 import validate_observations as observations
 
 
@@ -35,8 +34,7 @@ class RawObservationTests(unittest.TestCase):
                     row = next(row for row in rows if row["status"] == value or row["id"] == value)
                     streams = {name: source.read(f"runs/{row['id']}/{name}") for name in ("stdout.txt", "stderr.txt")}
                     cls.fixtures[label] = (manifest, row, streams)
-        cls.diagnostics = observations.parse_diagnostic_contract(
-            contracts.contract_source("compiler/src/diagnostics.def"))
+        cls.diagnostics = observations.parse_diagnostic_contract((ROOT / "compiler/src/diagnostics.def").read_text())
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

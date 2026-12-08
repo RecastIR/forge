@@ -101,11 +101,14 @@ including native compilation.
 | `entry` | `unsupported` | `ENTRY_DLL`, `ENTRY_UNWIND_VERSION`, `ENTRY_CHAINED_FRAGMENT`, `ENTRY_RELOCATION_OVERLAP`, `ENTRY_WRITABLE_CODE` for a selected function in a writable executable section, `EXECUTABLE_UNSUPPORTED_STARTUP` |
 | `lifting` | `invalid_input` | `LIFT_INVALID_ENCODING` for undecodable or truncated instructions, `LIFT_INVALID_BRANCH_TARGET` for an invalid recovered table destination, `LIFT_INVALID_CALL_TARGET` for a call into a decoded instruction, outside file-backed executable bytes, to a start with malformed or conflicting function metadata, or to a candidate with conflicting instruction boundaries |
 | `lifting` | `unsupported` | `LIFT_FUNCTION_SIZE`, `LIFT_IMAGE_MEMORY` (fixed access, collision, or mapping budget), `LIFT_UNSUPPORTED_INSTRUCTION` (including operand forms), `LIFT_UNSUPPORTED_REGISTER`, `LIFT_UNSUPPORTED_PREFIX`, `LIFT_UNSUPPORTED_CONTROL_FLOW`, `LIFT_UNDEFINED_REGISTER`, `LIFT_UNDEFINED_FLAG` |
-| `lifting` | `internal` | `LIFT_BACKEND_SETUP` for LLVM decoder setup |
-| `verification` | `internal` | `IR_VERIFICATION_FAILED` for LLVM's rejection of generated IR |
+| `lifting` | `internal` | `LIFT_BACKEND_SETUP` for LLVM decoder or native target-machine setup |
+| `target` | `invalid_input` | `GUEST_CONFIGURATION_INVALID` for requested guest interpretation that contradicts the admitted PE/profile; `NATIVE_TARGET_INVALID` for incompatible native settings or module triple/layout/identity |
+| `target` | `unsupported` | `NATIVE_TARGET_UNSUPPORTED` for an unavailable native host; `NATIVE_ABI_INCOMPATIBLE` for an incompatible requested native ABI |
+| `verification` | `internal` | `IR_VERIFICATION_FAILED` for LLVM's rejection of generated IR or disagreement between emitted native types/helpers and the independent target-compiled ABI observation |
 | `optimization` | `tool` | `NATIVE_OPTIMIZATION_FAILED` |
 | `codegen` | `tool` | `NATIVE_CODEGEN_FAILED` |
 | `linking` | `unsupported`, `io`, or `tool` | `NATIVE_HOST_UNSUPPORTED`, `NATIVE_TOOL_UNAVAILABLE`, or `NATIVE_LINK_FAILED`, respectively |
+| `linking` | `invalid_input` | `NATIVE_ARTIFACT_INCOMPATIBLE` for a runtime/startup archive whose native product, role or compatibility record disagrees with the resolved target |
 | `publication` | `invalid_input` | `OUTPUT_ALIAS` for an executable output that aliases the input or a required archive |
 | `publication` | `io` | `OUTPUT_CREATE`, `OUTPUT_DESCRIPTOR`, `OUTPUT_WRITE`, `OUTPUT_CLOSE`, `OUTPUT_REPLACE` identify the failed operation |
 | Respective stage | `internal` | `INPUT_INTERNAL`, `PE_INTERNAL`, `ANALYSIS_INTERNAL`, `ENTRY_INTERNAL`, `LIFTING_INTERNAL`, `VERIFICATION_INTERNAL`, `PUBLICATION_INTERNAL` cover unexpected handled exceptions |

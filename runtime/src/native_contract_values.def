@@ -1,0 +1,27 @@
+// This expression inventory is expanded both in the independent target-C probe
+// and in the actual implementation translation unit, under each compiler's flags.
+#ifdef __cplusplus
+#define FORGE_NATIVE_ALIGNOF(type) alignof(type)
+#else
+#define FORGE_NATIVE_ALIGNOF(type) _Alignof(type)
+#endif
+#define FORGE_NATIVE_FIELD(type, field)                                                            \
+    offsetof(type, field), sizeof(((type *)0)->field),                                             \
+        FORGE_NATIVE_ALIGNOF(__typeof__(((type *)0)->field))
+#define FORGE_NATIVE_LAYOUT(type, ...) sizeof(type), FORGE_NATIVE_ALIGNOF(type), __VA_ARGS__,
+UINT64_C(0x464f524745414249),
+    UINT64_C(3), FORGE_NATIVE_ABI_DIGEST_WORD0, FORGE_NATIVE_ABI_DIGEST_WORD1,
+    FORGE_NATIVE_ABI_DIGEST_WORD2, FORGE_NATIVE_ABI_DIGEST_WORD3, FORGE_NATIVE_TARGET_OBSERVATIONS,
+    sizeof(void *), FORGE_NATIVE_ALIGNOF(void *), sizeof(size_t), FORGE_NATIVE_ALIGNOF(size_t),
+    sizeof(forge_rt_status), FORGE_NATIVE_ALIGNOF(forge_rt_status), sizeof(forge_rt_thread_token),
+    FORGE_NATIVE_ALIGNOF(forge_rt_thread_token), sizeof(forge_rt_invocation_token),
+    FORGE_NATIVE_ALIGNOF(forge_rt_invocation_token), sizeof(forge_rt_process_state),
+    FORGE_NATIVE_ALIGNOF(forge_rt_process_state), FORGE_RT_ABI_VERSION, FORGE_RT_ARTIFACT_VERSION,
+    FORGE_RT_NAMED_ARTIFACT_VERSION, FORGE_RT_CRT_ARTIFACT_VERSION,
+    FORGE_RT_FUNCTION_IMPORT_ARTIFACT_VERSION, FORGE_RT_PE_ARTIFACT_VERSION,
+    FORGE_RT_PROTECTION_ARTIFACT_VERSION, FORGE_RT_QUERY_HEADER_ARTIFACT_VERSION,
+    FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION,
+#include "native_abi_fields.def"
+#undef FORGE_NATIVE_ALIGNOF
+#undef FORGE_NATIVE_FIELD
+#undef FORGE_NATIVE_LAYOUT

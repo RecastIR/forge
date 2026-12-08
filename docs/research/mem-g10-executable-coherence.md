@@ -127,10 +127,9 @@ rules are rejected for every version.
   contracts and the thirteen observation contracts each have one recorded transition in
   `qualification-baseline.json`. The transitions record review, not fresh execution. They need
   code-owner review, and the hosted gate must still supply fresh evidence.
-- **BUILD.0b evidence.** Hermetic checks used today's `compiler/src/diagnostics.def` as the captures'
-  vocabulary, accepted only while it matched the pinned digest, so any new wire code failed them.
-  They now read a [retained copy](compilation-scalability/retained-sources/compiler/src/diagnostics.def)
-  with the same pinned digest. Full historical verification still reads the measurement revisions.
+- **BUILD evidence.** No change. The hermetic BUILD checks read frozen source fixtures, not the
+  current `diagnostics.def`. A future BUILD capture of a compiler with this change needs its own
+  reviewed source contract, as for any compiler change after BUILD.1a.
 
 ## 7. Validation
 

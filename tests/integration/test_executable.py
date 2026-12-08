@@ -4809,6 +4809,51 @@ class Native(Workspace):
                 result = run(self.output)
                 self.assertEqual((result.returncode, result.stdout, result.stderr), (dword & 255, "", ""))
 
+    def test_archive_admission_failure_preserves_destination(self):
+        pe = image("return")
+        args = [OPT, LLC, "/usr/bin/xcrun", *LINK]
+        run(CONTRACT, pe, self.output, *args, check=True)
+        result = run(self.output)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, "", ""))
+        original = self.output.read_bytes()
+        original_mode = self.output.stat().st_mode
+
+        inputs = self.dir / "archive inputs"
+        inputs.mkdir()
+        source = inputs / "unexpected.c"
+        source.write_text("int forge_unexpected_archive_member(void) { return 7; }\n")
+        extra = inputs / "unexpected.o"
+        sdk = LINK[2]
+        run("/usr/bin/xcrun", "--sdk", sdk, "clang", "-arch", "arm64", "-mcpu=generic",
+            "-mmacosx-version-min=11.0", "-c", source, "-o", extra, check=True)
+        headers = run(READOBJ, "--file-headers", extra, check=True).stdout
+        self.assertIn("Format: Mach-O arm64", headers)
+        self.assertIn("FileType: Relocatable", headers)
+
+        for index, role in ((3, "startup"), (4, "runtime")):
+            with self.subTest(role=role):
+                selected = Path(args[index])
+                selected_bytes = selected.read_bytes()
+                incompatible = inputs / f"{role}.a"
+                shutil.copyfile(selected, incompatible)
+                # Preserve every actual implementation member and its correct
+                # archive-level observation. The additional same-target object
+                # has no BUILD-owned membership record and must be rejected.
+                run("/usr/bin/xcrun", "--sdk", sdk, "ar", "-q", incompatible, extra, check=True)
+                broken = args.copy()
+                broken[index] = incompatible
+                inventory = {path.relative_to(self.dir) for path in self.dir.rglob("*")}
+                rejected = run(CONTRACT, pe, self.output, *broken)
+                self.assertEqual(rejected.returncode, 1, rejected.stderr)
+                self.assertIn("NATIVE_ARTIFACT_INCOMPATIBLE", rejected.stderr)
+                self.assertIn("missing native implementation-member observation", rejected.stderr)
+                self.assertEqual(self.output.read_bytes(), original)
+                self.assertEqual(self.output.stat().st_mode, original_mode)
+                self.assertEqual(selected.read_bytes(), selected_bytes)
+                # Archive admission occurs after both private snapshots exist.
+                # Check the complete destination tree for staging/snapshot leaks.
+                self.assertEqual({path.relative_to(self.dir) for path in self.dir.rglob("*")}, inventory)
+
     def test_publication_failures(self):
         pe = image("return")
         args = [OPT, LLC, "/usr/bin/xcrun", *LINK]
