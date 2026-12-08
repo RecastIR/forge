@@ -50,7 +50,20 @@ jobs:
           print("Python and JSON structure passed")
           PY
           git diff --check b2a44e51a89b0093dcbe1584e7ca401eb0993846 HEAD
-          python3 -B docs/research/test_evidence_revisions.py
+          git fetch --no-tags origin fe170b53061a9e11847d7a3ac0a47d42e629b26b 01621140a4d6a30aeb546656389457ddf51ca5d1 4f9a4838dce24fb40eddad5dd710de7f9a42a9dc 3208f7dc577832e926859eddbbc4d194c8906471 f7ec58865cad3f25041d1421a034e3ed77d4c001 201b06c1ec80319f66cbe53f87746c676b4471e2
+          python3 -B - <<'PY'
+          import json, sys, unittest
+          from pathlib import Path
+          sys.path.insert(0, str(Path("docs/research").resolve()))
+          import test_evidence_revisions
+          suite = unittest.defaultTestLoader.loadTestsFromModule(test_evidence_revisions)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          report = {"tests": result.testsRun, "failures": len(result.failures),
+                    "errors": len(result.errors), "skipped": len(result.skipped)}
+          Path("build/tmp/io1b1-validation/shared-tests.json").write_text(json.dumps(report, indent=2) + "\n")
+          if not result.wasSuccessful() or result.skipped:
+              raise SystemExit("shared evidence checks must run without skips")
+          PY
       - name: Build and test the runtime-only configuration
         run: |
           cmake -S . -B build/tmp/io1b1-runtime -DFORGE_RUNTIME_ONLY=ON -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug

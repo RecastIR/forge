@@ -39,6 +39,11 @@ into this audit. IO.1b.1 starts from research revision
 requirements without moving that production baseline. The separately inspected
 FS.1 proposal and its exact revision are recorded in the
 [handoff reconciliation](#fs1-synchronous-handoff-reconciliation).
+The follow-up integrates main at `b2a44e51a89b0093dcbe1584e7ca401eb0993846`
+(MEM.2a.3) while preserving that audit baseline. Its revised page-state and
+realization contracts were checked for consistency with §5.4; staged realization
+identities grant no retained I/O access. The [validation record](guest-io-qualification/validation.md)
+separates this reconciliation from production execution qualification.
 
 | Evidence class | Meaning and authority |
 | --- | --- |
@@ -849,7 +854,10 @@ is deliberate and defined; no test dereferences freed storage.
 
 The independent model has 21 scenarios, including 20 bounded orderings of
 cancellation, terminal outcome, publication, delivery and process cutoff. It
-checks each schedule separately as well as totals. Safe negative controls
+checks each schedule separately as well as totals. The versioned
+`bounded-lifecycle-traces-v2` evidence retains each world's actual action and
+ownership transitions; older `bounded-lifecycle-v1` receipts contain only the
+previous outcome summaries and are validated at that narrower scope. Safe negative controls
 demonstrate wrong-incarnation publication and retention-only admission using
 live objects; they deliberately violate proposed invariants without undefined
 memory access. Duplicate/delayed completion and deferred cleanup are model
@@ -858,7 +866,11 @@ events, not fabricated native observations. [Model predicates and scope](guest-i
 Validators check semantic values and relationships after binding historical
 source identity. Their controls corrupt both raw and normalized observations and
 recompute the digest, including a model control that swaps two schedule outcomes
-while preserving aggregate totals. Legitimate cancellation/descriptor/diagnostic
+while preserving aggregate totals. New controls also exchange actual traces,
+move decisions across terminal/cutoff boundaries and challenge premature
+destruction without changing outcome counters. The failed Windows discovery is
+checked against every reached stage and its audited original predicate, without
+being reclassified as success. Legitimate cancellation/descriptor/diagnostic
 variations remain valid. Sanitizer results apply only to the named standalone
 translation unit and exercised paths; no Forge, system-library, kernel, leak or
 race qualification follows from ASan/UBSan fixture success.

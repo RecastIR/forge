@@ -4,6 +4,60 @@ This directory contains isolated native reference specimens and an independent
 operation-lifecycle model for the [architecture report](../guest-io-execution-architecture.md).
 No fixture links Forge or admits a new production API.
 
+## IO.1b.1 follow-up
+
+The four review findings are addressed in the [validation and disposition record](validation.md).
+The production audit remains `2f27727a35f56a1d9977e38c3af7a4a58bffe594`.
+The follow-up starts at `157c745e3676e139b99261bb7104b8304ce0cf02`; integration of
+MEM.2a.3 main at `b2a44e51a89b0093dcbe1584e7ca401eb0993846` is separate from that audit.
+
+The [minimum synchronous memory contract](../guest-io-execution-architecture.md#54-minimum-synchronous-deferred-memory-contract)
+now requires verified whole-call stability or identity-bound MEM access for every
+deferred data, count, status and metadata operand. Numeric-address validation,
+RUNNING state and retained storage do not establish the original binding.
+The separately pinned [FS.1 reconciliation](../guest-io-execution-architecture.md#fs1-synchronous-handoff-reconciliation)
+records remaining IO.2a choices and first-consumer gates.
+
+[Historical producer contracts](historical-contracts.md) bind the audited driver,
+command inventory, exact timeouts, compiler/host probes, environment overrides
+and instrumentation scope. The original Windows semantic failure now undergoes
+all reached-stage checks and rejection by its exact audited original predicate;
+it remains failed and cannot satisfy successful-profile requirements. Unknown
+failure contracts are explicitly rejected for review.
+
+The model's `bounded-lifecycle-traces-v2` contract adds actual, identity-bound
+events for all 20 IO-M21 schedules. Historical `bounded-lifecycle-v1` receipts
+retain their summary-only scope. See [the model contract](lifecycle-model.md)
+for the 33 model semantic corruption controls and selected `T < P < D` policy.
+
+The current ledger retains **12 receipts: eleven passed captures and one valid
+record of a failed experiment**. All eight original receipts and ledger entries
+remain unchanged. The four new captures are two normal/sanitizer pairs: an
+initial successful trace producer, and the final formatter-corrected producer.
+Both pairs are preserved; current applicability is supplied by the final pair.
+
+| New evidence | Exact producer | Historical result / current source scope |
+| --- | --- | --- |
+| Initial v2 [release](evidence/model-traces-v2-initial-release.json) / [sanitize](evidence/model-traces-v2-initial-sanitize.json) | `2c4bdda56f08627b77ef40ca98346abdb5b84e4b` | Passed; lifecycle.cpp source changed only by subsequent formatter output |
+| Final v2 [release](evidence/model-traces-v2-release.json) / [sanitize](evidence/model-traces-v2-sanitize.json) | `ced36e5e2c058d83439199dcc8b3ac57db0a4698` | Passed; final model producer scope unchanged |
+
+The final pair ran on Linux x86_64 with GCC 13.3.0. Each contains all 21 scenario
+families and 20 actual schedule traces and rejects all 33 model controls.
+The [capture recipe](model-ci.yml) and [validation recipe](validation-ci.yml)
+are retained under this research directory. The temporary active workflow is
+removed from the final research diff. Native Windows and Darwin recapture was
+unnecessary because their producer scopes and fixtures are unchanged.
+
+Full historical checking rejects **566 corruption-control instances** and
+accepts **35 positive variations** across the twelve receipts. These include
+43 controls against the failed Windows record. Counts include repeated controls
+across profiles, not new native experiments. Exact per-control rejection layers
+and reasons are in [the retained validation output](validation/historical.json).
+The [source applicability report](validation/applicability.json) keeps historical
+v1, initial v2 and current v2 applicability separate. The
+[preservation report](validation/preservation.json) verifies all original bytes,
+36 audit identities and fresh restoration of the archived local producer.
+
 ## Capture and validation boundary
 
 The audited baseline is `2f27727a35f56a1d9977e38c3af7a4a58bffe594`.
@@ -15,8 +69,8 @@ fails. Output directories must be fresh. `--allow-dirty` is development-only
 and cannot enter historical qualification.
 
 `validate.py` verifies immutable receipt hashes and committed producer files,
-then validates scenario-specific fields, exact JSON types and semantic
-relationships. Current predicates are explicitly bound to audited historical
+then validates reached-stage producer contracts, scenario-specific fields,
+exact JSON types and semantic relationships. Current predicates are explicitly bound to audited historical
 fixture/predicate hashes in `semantic-profiles.json`. Raw/normalized equality
 alone is insufficient. Corruption controls rewrite both observations and raw
 output and recompute their digest; valid nondeterministic characterizations
@@ -53,9 +107,19 @@ python3 -B docs/research/guest-io-qualification/capture.py --kind model \
   --expected-revision "$IO1B_REVISION" --output build/tmp/io1b-model-release
 python3 -B docs/research/guest-io-qualification/capture.py --kind model --profile sanitize \
   --expected-revision "$IO1B_REVISION" --output build/tmp/io1b-model-sanitize
-python3 -B docs/research/guest-io-qualification/validate.py historical --require-profiles --self-check
-python3 -B docs/research/guest-io-qualification/validate.py applicability --revision HEAD --require-profiles
+python3 -B docs/research/guest-io-qualification/validate.py historical \
+  --require-profiles --require-model-traces --self-check
+python3 -B docs/research/guest-io-qualification/validate.py applicability \
+  --revision HEAD --require-profiles --require-model-traces
+python3 -B docs/research/guest-io-qualification/preserve_history.py \
+  --output build/tmp/io1b-preservation.json
 ```
+
+The capture commands create new observations; they do not register or replace
+ledger evidence automatically. A new compiler/host/producer contract needs the
+explicit audit described in [historical-contracts.md](historical-contracts.md).
+Use `--require-model-traces` for current strengthened qualification; omit it
+when intentionally replaying only a historical v1 ledger.
 
 The initial fetch restores the archived local producer object for historical
 validation; it updates `FETCH_HEAD` and does not move the current branch. The
@@ -97,15 +161,18 @@ executed through Forge.
 | Initial Windows closure hypothesis | same `cd499a625...` producer | Nine native rows; O06 expectation mismatch | [Preserved failure](evidence/windows-closure-predicate-failed.json) |
 | Earlier local model release / ASan/UBSan | `24d45a344e4a854b9370bf47aac42720afa3ce8e` | IO-M01–IO-M21 in each capture | [Release](evidence/model-local-release.json) / [sanitize](evidence/model-local-sanitize.json), preserved unchanged |
 
-`historical --require-profiles --self-check` validates all five required passing
-profiles across seven passing captures and preserves the failed capture's status.
-It rejects **184 control instances** (39 Windows, 25/26 Darwin, and 23/24 model
+At the original reviewed revision `157c745e...`,
+`historical --require-profiles --self-check` validated all five required passing
+profiles across seven passing captures and preserved the failed capture's status.
+That historical baseline rejected **184 control instances** (39 Windows, 25/26 Darwin, and 23/24 model
 at each of two producer revisions), including coordinated semantic corruptions.
-It accepts seven
+It accepted seven
 legitimate characterization instances (three Windows and two per Darwin
 profile). These are repeated validator checks across profiles, not 184 distinct
-native experiments. `applicability --require-profiles --revision HEAD` separately
-requires unchanged producer-source scope for every required profile.
+native experiments. [Baseline results](validation/baseline-historical.json) and
+[baseline source applicability](validation/baseline-applicability.json) were
+reproduced before the follow-up. Current expanded results and explicit v2
+requirements are reported above.
 
 The earlier local model receipts were produced before the GitHub-published
 producer. Their local commit has the same tree as `cd499a625...` but a different
@@ -126,8 +193,9 @@ receipts passed with the same semantic/control results.
 The first published producer,
 `cd499a625a7c893a57c5d2d51e3e5991765d8aba`, produced the Linux model release
 and ASan/UBSan receipts. Both contain all 21 scenarios, including 20 individually
-checked interleavings in IO-M21. The 17 model-specific corruption controls reject
-coordinated semantic changes; the common driver adds provenance/instrumentation
+checked outcome summaries in IO-M21; these historical receipts contain no
+actual per-schedule transitions. The original 17 model-specific corruption
+controls rejected coordinated semantic changes; the common driver adds provenance/instrumentation
 controls. The sanitizer environment disables leak detection. These results
 challenge the proposed protocol on Linux x86_64 and are not native Windows or
 Darwin qualification.
@@ -191,7 +259,7 @@ receipt is never reclassified by the later correction.
 
 ### Repository checks and reproduction boundary
 
-Local verification used Linux x86_64, GCC 14.2.0, CMake 3.31.6 and standalone
+The original IO.1b local verification used Linux x86_64, GCC 14.2.0, CMake 3.31.6 and standalone
 clang-format 23.1.5. The following runtime-only configuration passed all four
 CTests (`runtime_contract`, `runtime_process_admission`, `runtime_sleep_adapter`,
 `runtime_c_smoke`):
@@ -209,7 +277,7 @@ The runtime-only quality entry point
 passed. Python syntax inspection, `git diff --check`, and all 36 pinned
 source-audit file/blob identities passed local checks.
 
-The required ordinary local `make format-check` and `make lint` were attempted
+During the original IO.1b investigation, ordinary local `make format-check` and `make lint` were attempted
 and could not run in this x86_64 container: the former requires a complete LLVM
 23 installation and the latter requires the provisioned lint preset. Their
 failures are environment limitations, not claimed successes. Final hosted CI
@@ -225,3 +293,9 @@ remains unmerged. Its publication record identifies the exact final head and
 matching CI run; the earlier native capture runs are not substituted for that
 final gate. No permanent root build configuration or extra macOS allocation is
 introduced.
+
+IO.1b.1 used hosted execution because its attached workspace executor was
+unavailable. The exact committed model producers, archive restoration, runtime-only
+build/tests, syntax/whitespace checks and pinned fixture formatting are recorded
+in [validation.md](validation.md). Final ordinary Forge CI and regression-gate
+status belongs to the exact final PR head, not a superseded capture run.
