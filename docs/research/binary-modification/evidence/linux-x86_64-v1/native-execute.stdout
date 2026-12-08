@@ -1,0 +1,4 @@
+{"case":"original","status":"returned","guest_entry":5368713216,"argument_count":1,"invoked":1,"argument":7,"result":9,"rbx":1234605616436508552,"flags":514,"rsp":32768,"memory":[9,3735928559]}
+{"case":"replacement","status":"returned","guest_entry":5368713216,"argument_count":1,"invoked":1,"argument":7,"result":12,"rbx":1234605616436508552,"flags":514,"rsp":32768,"memory":[12,3735928559]}
+{"case":"bad-preserved-state","status":"returned","guest_entry":5368713216,"argument_count":1,"invoked":1,"argument":7,"result":12,"rbx":1234605616436508553,"flags":514,"rsp":32768,"memory":[12,3735928559]}
+{"case":"bad-signature","status":"rejected-signature","guest_entry":5368713216,"argument_count":2,"invoked":0,"argument":7,"result":0,"rbx":1234605616436508552,"flags":514,"rsp":32768,"memory":[0,3735928559]}
