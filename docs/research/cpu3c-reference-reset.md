@@ -144,13 +144,15 @@ have not been rewritten.
 
 ## Incremental costs
 
-The [retained measurement record](cpu3c-reference-reset-measurements.json)
+The [initial measurement record](cpu3c-reference-reset-measurements.json)
 contains the exact original specimen, all 96 input pairs, three samples per
 strategy, source-file SHA256 identities, baseline revision, host, Python and
 Unicorn versions. This retained rerun was captured at published producer
 `a50fdd0cd27a535d0ed8086f389e288dcdb3dda8`; all 15 reset controls passed in
-0.297 seconds before measurement. Each row below is a median of three serial runs on the same
-local host. Times are seconds per 96-input batch. Setup includes creating and
+0.297 seconds before measurement. This record describes the initial implementation
+with a temporary completion hook and remains unchanged. Each row below is a median
+of three serial runs on the same local host. Times are seconds per 96-input batch.
+Setup includes creating and
 mapping engines; reset includes input/register/memory writes; observation is the
 fixed copied record. Medians of components need not sum to the median total.
 
@@ -169,11 +171,28 @@ took **0.102166 s** per 96-input batch. Its final exact comparison took
 the one-second execution-deadline mechanism and the unchanged 100-instruction
 budget; they do not imply a throughput estimate for the ISA or larger programs.
 
-The subsequent hook removal described below was measured locally with the same
-96-input procedure: the helper median was **0.082101 s**. A separate 9,520-input
-ADD repetition with cyclic collection disabled completed in **6.327 s** and
-retained zero engines. These are diagnostic local measurements, not a replacement
-for the retained published-producer record or evidence of a hosted timeout fix.
+The [follow-up measurement record](cpu3c-reference-reset-followup-measurements.json)
+captures the current hook-free implementation at published producer
+`0e090d51f4f337fb4c48fb757d76d7e89a2225ac` on the same Linux/Python/Unicorn
+configuration. All **16 controls passed in 0.110 s** immediately before capture.
+Both measured source-file hashes match that committed revision. The procedure,
+96 input pairs and three samples per strategy are unchanged; these are separate
+measurements, not a controlled estimate of the hook's individual cost.
+
+| Strategy | Setup | Reset | Execution | Observation | Total | Mismatches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh per input, independent control | 0.046914 | 0.001206 | 0.017871 | 0.002083 | 0.068378 | 0 |
+| Batch with old four-register reset | 0.000611 | 0.000657 | 0.014282 | 0.001927 | 0.018536 | 95 |
+| Context plus stack reset | 0.000871 | 0.000983 | 0.016237 | 0.002204 | 0.020641 | 0 |
+| Explicit GPR, flags and stack reset | 0.000598 | 0.004262 | 0.014889 | 0.001987 | 0.022265 | 0 |
+
+The current selected helper, including input validation, unmapped completion
+guard, observation copies and comparison, took a median **0.060607 s** per
+96-input batch. The final comparison took **0.000037 s**; creating 96 empty
+engines took **0.000590 s**. The follow-up JSON occupies **9,339 bytes**. A
+separate diagnostic 9,520-input ADD repetition with cyclic collection disabled
+completed in **6.327 s** and retained zero engines. These local results do not
+establish the cause or resolution of the hosted timeout.
 
 No target translation, baseline/O2 compilation or native execution cost was
 measured in this local reset experiment. Those stages require the native
@@ -202,9 +221,17 @@ position and instruction/time budgets remain enforced. All original controls
 still pass, and the new lifetime control proves immediate destruction after
 successful calls under the selected CPython binding. No private close API or
 forced garbage collection is used. The deferred callback lifetime is a concrete
-finding; it has not been established as the cause of the hosted timeouts. The
-next hosted run retains batch progress and a bounded diagnostic traceback to
-distinguish that remaining question.
+finding; it has not been established as the cause of the hosted timeouts.
+
+The follow-up hosted run 410 completed the full 35-case, 9,520-input
+`differential` test under both Dev (16.3858 seconds) and Sanitize (30.7319
+seconds). Every fresh-reference, baseline and O2 comparison passed. The
+separately retained reference-batch logs total 3.507432 seconds for Dev and
+4.156568 seconds for Sanitize. Its 96-input reset measurement records
+0.037963 seconds for the selected helper. Thus the timeout did not recur in
+this run; this is not an isolated experiment proving a causal speedup.
+Both required native suites still failed their unchanged BUILD summary test,
+which remains visible in the [implementation report](cpu3c-implementation.md).
 
 Local validation additionally checked Python 3.9 syntax for the changed Python
 files and `git diff --check`. Production C++, runtime state and native resource

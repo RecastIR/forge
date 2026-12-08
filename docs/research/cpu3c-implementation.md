@@ -8,8 +8,8 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**Hosted acceptance is not met: the first run failed; follow-up validation is
-pending.** PR #68's merge does not discharge its
+**Hosted acceptance is not met: both retained runs failed; final-head validation
+is pending.** PR #68's merge does not discharge its
 outstanding successful hosted named-claim acceptance. The two original names
 remain mandatory, with five new bounded observation names added. A failed
 Windows reference producer or any missing required configuration still fails
@@ -160,7 +160,7 @@ passing Windows reference.
 | Native x64 original architectural projections | 168 observations, all exact |
 | Actual assembled observer mutation controls | Seven detected, each affecting only its intended projection |
 | Independent arithmetic/manifest/comparator controls | Five tests, including 13 specific scalar mutations |
-| Independent provenance/orchestration/execution controls | 49 passed |
+| Independent provenance/orchestration/execution controls | 50 passed |
 | Qualification/contract and baseline-transition controls | 74 passed |
 | Evidence adapter and independent failure-accounting controls | 52 passed |
 | Coverage and named hosted-acceptance controls | 47 passed |
@@ -168,9 +168,11 @@ passing Windows reference.
 | Differential infrastructure | 50 passed; one existing filesystem-specific control skipped |
 | Provider-pair / fatal reference controls | 22 / 15 passed |
 | CTest qualification tooling controls | Four passed |
+| Existing BUILD summary/evidence controls with timeout diagnostics | 157 passed |
 | Original CPU.3a.1 historical evidence validator | 27 passed, zero skipped |
 | Historical evidence revision / multi-image retained evidence controls | 21 / 12 passed |
-| Native macOS ARM64 baseline/O2, sanitizer and final hosted named acceptance | Pending hosted execution; not available on the local Linux x64 host |
+| Hosted native macOS ARM64 baseline/O2 function comparisons | Passed in Dev and Sanitize in run 410; unavailable on the local Linux x64 host |
+| Required native suites and hosted named acceptance | Run 410: 58/59 CTests passed in each producer; BUILD timeout prevents suite and named-claim acceptance; final-head validation pending |
 
 Local `make format-check` stopped because CMake is absent. `make lint`,
 `make test CONFIG=Debug` and `make sanitize` stopped at their explicit
@@ -187,8 +189,10 @@ The [native-x64 receipt](cpu3c-architectural-observations-linux.json) binds the
 original and mutated sources, every observed output, compiler/assembler/harness
 identity, commands and complete disassemblies. It is supplementary observation
 validation, not the macOS target or Windows/Wine qualification result. The
-[reset measurement receipt](cpu3c-reference-reset-measurements.json) binds the
-reset strategies, exact original input order, tools and source identities.
+[initial reset measurement receipt](cpu3c-reference-reset-measurements.json) and
+[hook-free follow-up](cpu3c-reference-reset-followup-measurements.json) bind the
+reset strategies, exact original input order, tools and their distinct published
+source identities.
 
 No production semantic defect was discovered in these local observations.
 Any hosted semantic mismatch must remain a failed case and receive a separate
@@ -207,7 +211,7 @@ complete PE bodies and identities are reviewed in the observation report.
 The [Dev job](https://github.com/RecastIR/forge/actions/runs/48086312518/job/147550495773)
 passed 57 of 59 CTests. `compilation_scalability_summary` timed out at
 30.0181 seconds and the strengthened `differential` timed out at 180.485
-seconds. Both timed-out processes had buffered, empty diagnostic output; neither
+seconds. Both timed-out processes had empty diagnostic output; neither
 reported a semantic mismatch. The separate `native` baseline/O2 test passed in
 12.5445 seconds. Reset, architectural-observer and independent-reference CTests
 passed in 0.272707, 0.112383 and 1.67568 seconds respectively. These successes
@@ -302,17 +306,156 @@ to the hosted timeout remains unproven until the next run. The initial committed
 measurement receipt is retained unchanged and labelled with its original hook
 implementation; fresh hosted measurements will describe the updated helper.
 
+A final comparator-path review found that the independent Unicorn wrapper kept
+a failed status but discarded an already captured mismatching observation. The
+wrapper now retains its raw output, exit status, observation count and boundary
+metadata, and labels the actual difference `semantic-mismatch`. A direct
+wrapper control uses the real comparator and verifies that both the reference
+mismatch and an earlier target failure survive; complete qualification remains
+rejected. This is a diagnostic-retention correction, not an instruction-semantic
+failure or a change to the comparison policy.
+
+### Follow-up hosted attempt
+
+[Run 410, attempt 1](https://github.com/RecastIR/forge/actions/runs/48095251672)
+tests PR head `0e090d51f4f337fb4c48fb757d76d7e89a2225ac` at actual merge
+checkout `739317360b467ab867bfc66e6315d80637b33b00`. The source predates
+the final comparator-retention correction described above. Its
+[Sanitize job](https://github.com/RecastIR/forge/actions/runs/48095251672/job/147582022021)
+passed 58 of 59 CTests with zero skips. The only failure was the unchanged
+`compilation_scalability_summary` timeout at 30.0192 seconds, again with empty
+test output. `runtime_contract` passed in 5.09148 seconds.
+
+The strengthened `differential` passed in 30.7319 seconds, retaining all 35
+cases and 272 inputs per case. Its deterministic output separately records
+9,520 fresh-reference observations, 9,520 baseline comparisons and 9,520 O2
+comparisons. All 35 reference batches have paired start/completion records;
+their elapsed times sum to 4.156568 seconds, with a median of 0.114518 seconds
+per 272-input batch. The separate formula-backed `native` passed in 27.5988 seconds;
+`codegen` passed in 16.7119 seconds. Reset/lifetime controls, architectural
+controls and the 49 independence controls present at that source passed in
+0.369608, 0.111649 and 1.41594 seconds respectively. The reference timeout did
+not recur after the hook-lifetime correction; this run is not an isolated
+performance experiment establishing the cause of the earlier timeout.
+
+The full Sanitize CTest invocation took 1,061.56 seconds. Its suite failure
+still prevents a tested Sanitize product and the downstream ordinary comparison
+from being issued. Passing individual CPU tests does not turn that producer
+or the overall qualification gate into a pass. The
+[preset job](https://github.com/RecastIR/forge/actions/runs/48095251672/job/147580485320)
+passed the Release/Xcode configurations, their fixture/CLI checks, layout checks
+and macOS static-analysis gate. Its exact producer and analysis records are
+retained separately; it is not a substitute for the failed Sanitize producer.
+
+The [Dev job](https://github.com/RecastIR/forge/actions/runs/48095251672/job/147582021938)
+also passed 58 of 59 CTests, with the same sole BUILD timeout at 30.0133
+seconds and empty output. Its complete suite took 501.10 seconds. The
+`differential` passed in 16.3858 seconds, including all 9,520 fresh-reference,
+baseline and O2 observations; reference batch durations sum to 3.507432 seconds.
+The separate `native` and `codegen` tests passed in 13.5919 and 6.77285 seconds.
+No semantic mismatch was reported by either native producer.
+
+Both target pilot captures correctly retain `target_setup.status=unavailable`
+for the missing tested Dev producer. Each preserves 464 completed Unicorn
+observations, all 14 native case/configuration rows as `not-run`, and zero
+native commands or artifacts. Full owner validation now accepts these as
+valid incomplete captures, while `--require-complete` rejects them. The
+requested code-generation failure injection was again not reached, and
+`--require-control` rejects it rather than counting a setup failure as the
+deliberate experiment. The separately completed Windows capture contains all
+464 observations and passes full payload/context and complete-reference
+validation.
+
+The existing evaluator and hosted regression gate preserve these distinctions.
+The ordinary reference successes do not replace missing native Debug/Release
+evidence, and all seven required named ordinary claims remain failed/incomplete.
+The original two CPU.3b.1 hosted acceptance checks are still outstanding. The
+Windows executable-reference job was skipped without a tested native product;
+its absence is not hidden by the successful independent CPU reference job.
+
+The BUILD summary still selects the same 157 tests from six unchanged test
+modules at the run's source. Its first test creates a small synthetic Git
+repository from unchanged BUILD producer/profile files; no CPU.3c fixture or
+retained archive is consumed. A local instrumented first-test execution took
+0.205 seconds and issued 78 Git subprocesses. The empty hosted output cannot
+identify an import, a specific subprocess or another blocked operation. The
+follow-up adds verbose test names and a one-shot traceback at 25 seconds to
+the existing invocation, with all assertions, subprocess behavior and the
+30-second CTest limit unchanged. All 157 tests pass locally with these
+diagnostics. Its shared CMake identity is included in the pending observation
+contract transition; the change does not repair or waive the BUILD failure.
+
+The following original artifacts were digest-verified before retention. The
+diagnostic ZIP includes the complete JUnit output and per-reference-batch
+timings; the timing ZIP retains the producer's stage outcomes. Both retain
+their original bytes under `guest-instruction-qualification/evidence/`.
+
+| Artifact | ID | ZIP bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `native-diagnostics-sanitize-a1` | 16187561687 | 59,912 | `65d997b037d09e86521282b7d068cca5348e927cb9e5292bcd6c85cfecc30393` |
+| `native-timings-sanitize-a1` | 16187237287 | 19,144 | `ac107996f8ed85763228dc45ffaf6d6ae3c76ae51318b7f67483b481b1e4dfd3` |
+| `quality-presets-a1` | 16188820750 | 4,480 | `4e759f77d57bc9f8d12413dadfb388ccf297bba42a4f1cd09cbfe9f6dd83de14` |
+| `native-diagnostics-dev-a1` | 16189660863 | 58,971 | `edfec097332c76a91b89437cbb3fd7bea7067e63f578c1f4b7f3cd0cd08f5b8e` |
+| `native-timings-dev-a1` | 16188636582 | 19,117 | `c21f54e6e256e5ea63d0a795cf409f2b514514727913993b6806fb3c3faaef7c` |
+| `cpu3c-reference-inputs-a1` | 16188737725 | 12,611 | `75b8ff474d2d386a3da14aad24e2851d0a215873016e0a0b2aeb5de299f5d08e` |
+| `cpu3c-target-outcomes-a1` | 16188428251 | 9,076 | `a2e4c6c427462158690f163dc15ac29c975bc0d10be9958e89fa305d4249c1a7` |
+| `cpu3c-windows-reference-a1` | 16188546808 | 3,492 | `6512d1d216f31626041da2449d0e5a575f6d047189aff5f647f11c10372bc185` |
+| `regression-coverage` | 16187828341 | 258,444 | `b95589d442dc9f5670f9417802d9d387f038dbadd838a441362d82341a1e27dd` |
+
 ## Measured costs and limits
 
 | Operation | Observed local cost |
 | --- | ---: |
-| Initial fresh helper with completion hook, 96-input batch, median of three | 0.102166 s |
-| Independent fresh reset baseline, same 96 inputs | 0.081972 s |
-| Context plus stack reset, same bounded control | 0.018466 s |
-| Explicit GPR/flags/stack reset, same bounded control | 0.022699 s |
+| Current hook-free helper, 96-input batch, median of three | 0.060607 s |
+| Independent fresh reset baseline, same follow-up batch | 0.068378 s |
+| Context plus stack reset, same follow-up batch | 0.020641 s |
+| Explicit GPR/flags/stack reset, same follow-up batch | 0.022265 s |
+| Current reset comparison overhead, 96 observations | 0.000037 s |
+| Current retained reset measurement record | 9,339 bytes |
+| Initial helper with completion hook, original captured batch | 0.102166 s |
 | Original x64 observer and seven compiled mutant controls, including harness compilation | 1.669892 s |
 | Retained x64 observation/control receipt | 46,604 bytes |
 
+The run 410 Dev host measured the same 96-input reset comparison with three
+samples per strategy. The selected hook-free helper took 0.037963 seconds;
+its final comparison took 0.000018917 seconds. The independent strategy
+measurements separate the following components (independent medians need not
+sum exactly):
+
+| Strategy | Setup | Reset | Execution | Observation | Total | Mismatches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh per input | 0.037931 s | 0.001291 s | 0.015102 s | 0.003508 s | 0.059215 s | 0 |
+| Legacy batch reset | 0.000198 s | 0.000613 s | 0.005653 s | 0.001204 s | 0.007775 s | 95 |
+| Context plus stack reset | 0.000245 s | 0.000802 s | 0.006561 s | 0.001297 s | 0.009011 s | 0 |
+| Explicit GPR, flags and stack reset | 0.000245 s | 0.003263 s | 0.006623 s | 0.001228 s | 0.011595 s | 0 |
+
+The independent pilot's run 410 capture costs are separately recorded:
+
+| Capture | Elapsed capture time | Recorded commands or reference batches |
+| --- | ---: | ---: |
+| Validated input preparation | 5.407612 s | 0.441989 s |
+| Ordinary Darwin, target setup unavailable | 3.067982 s | 0.234528 s for 464 Unicorn observations |
+| Requested control, target setup unavailable | 1.473536 s | 0.167647 s for 464 Unicorn observations |
+| Native Windows reference | 3.047000 s | 0.625000 s for 464 observations |
+
+Preparation commands separately measured LLVM identification (0.030893 s),
+shared-object assembly (0.112121 s), EXE linking (0.278185 s) and DLL linking
+(0.020790 s). Capture elapsed time also includes provenance validation and
+wrapper work that these command timers do not separately attribute. The four
+capture durations sum to 12.996130 seconds of work across producers, not
+end-to-end CI wall time. Target translation, baseline/O2 compilation and native
+pilot execution were **not attempted** and have no measured costs in these
+receipts. The successful function-level CTest durations above cannot substitute
+for those missing per-stage measurements.
+
+The three original CPU capture ZIPs total 25,179 bytes and retain all 11 input,
+reference and outcome files (136,010 uncompressed bytes). Including the
+diagnostic, timing, preset and regression archives, the nine retained run 410
+ZIPs occupy 445,247 bytes. Six readable record copies add 125,442 bytes.
+
+The current local reset capture uses published producer
+`0e090d51f4f337fb4c48fb757d76d7e89a2225ac`. These are separate bounded samples;
+the before/after timing difference is not a controlled causal speedup estimate.
 Rejected reuse alternatives are measurements, not qualified general reset
 implementations. Hosted pilot receipts separately record assembly/linking,
 translation, baseline verification, O2 optimization, native code generation,

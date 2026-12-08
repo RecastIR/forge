@@ -207,7 +207,7 @@ native binary or a Windows environment. No native Darwin or Windows result is
 claimed from this host.
 
 - `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py`:
-  **49 passed**. These are explicitly test-only synthetic provenance and
+  **50 passed**. These are explicitly test-only synthetic provenance and
   orchestrator controls, not additional successful instruction observations.
 - `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py`:
   **27 passed**, including unchanged original receipts, producer replay,
@@ -221,9 +221,32 @@ missing configurations/references, fabricated failures, wrong failing-stage
 commands, mislabeled injection, incorrect raw failure streams, source-scope
 removal, changed native architecture, and contradictory emulator profiles.
 
-Hosted captured receipts supply the actual original failure experiment,
-platform observations and measured preparation/compilation/execution durations.
-Until they are available and validated, those acceptance items remain pending.
+The retained hosted run 410 uses producer merge
+`739317360b467ab867bfc66e6315d80637b33b00`. Both Darwin captures pass full
+input/payload/source and actual-outcome validation as **incomplete** evidence:
+the tested Dev product is unavailable after a required BUILD timeout, all 14
+native case/configuration rows remain `not-run`, and all 464 Unicorn
+observations completed. The separately completed Windows receipt passes
+`--require-complete` with 464 observations. It is usable independently of the
+failed native producer.
+
+The requested control's code-generation injection was not reached.
+`--require-control` therefore rejects it, and the required original injected
+target-stage-failure experiment remains pending. Neither receipt contains a
+native command or target artifact. The existing qualification evaluator exits
+2 for ordinary plus Windows and control plus Windows, with no validation
+failures and explicit incomplete accounting. At the captured source, ordinary
+reference observations pass while both native configurations remain missing;
+the control retains successful reference execution without adding positive
+qualification. The seven historical selected forms remain partial.
+
+Prepared inputs, both target receipts, the Windows receipt, reset timings and
+the original hosted qualification reports are retained byte-for-byte in the
+`cpu3c-run410-*` archives and readable records under the existing evidence
+directory. The [implementation report](cpu3c-implementation.md) lists original
+artifact IDs, digests, measured costs and all hosted outcomes. Fresh evaluation
+against subsequently changed sources requires reassessment; the retained
+run's source validity is not rewritten to imply a current-source pass.
 
 ## Ownership and limits
 

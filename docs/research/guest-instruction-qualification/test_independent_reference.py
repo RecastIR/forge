@@ -350,6 +350,42 @@ class FailureIndependence(unittest.TestCase):
         self.assertFalse(pilot.validate_independent_receipt(receipt, self.provenance))
         self.assertEqual(receipt["runs"]["forge-baseline"]["cpuq_alias8"]["stage"], "codegen")
 
+    def test_reference_wrapper_preserves_completed_mismatching_observation(self):
+        receipt = self.capture("forge-baseline/cpuq_alias8/codegen")
+        targets = {backend: copy.deepcopy(receipt["runs"][backend]) for backend in ("forge-baseline", "forge-o2")}
+        observations = copy.deepcopy(receipt["runs"]["unicorn"])
+        identity = copy.deepcopy(receipt["reference_identity"])
+        receipt["runs"]["unicorn"] = {name: {"status": "not-run", "reason": "execution stage not reached",
+                "case_sha256": row["case_sha256"]} for name, row in observations.items()}
+        captured = {}
+
+        def reference(scratch, image):
+            case = scratch["catalog"][0]
+            name = case["name"]
+            row = copy.deepcopy(observations[name])
+            if name == "cpuq_add8":
+                first, rest = row["stdout"].split("\n", 1)
+                row["stdout"] = f"{int(first, 16) ^ 1:x}\n" + rest
+                captured.update(row)
+            scratch["reference_identity"] = identity
+            scratch["runs"]["unicorn"] = {name: row}
+            # The real comparator raises after the raw row has been captured,
+            # which is the boundary formerly discarded by the wrapper.
+            pilot.validate_run(case, row)
+
+        with patch.object(pilot, "run_unicorn", side_effect=reference):
+            pilot.independent_unicorn(receipt, self.provenance, self.inputs)
+        row = receipt["runs"]["unicorn"]["cpuq_add8"]
+        self.assertEqual(row["status"], "semantic-mismatch")
+        self.assertEqual(row["stage"], "reference")
+        self.assertNotIn("reason", row)
+        for field in ("stdout", "stderr", "exit_code", "observations", "case_sha256", "instruction_limit", "boundary_checks"):
+            self.assertEqual(row[field], captured[field])
+        self.assertEqual({backend: receipt["runs"][backend] for backend in targets}, targets)
+        self.assertFalse(pilot.validate_independent_receipt(receipt, self.provenance))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            pilot.validate_independent_receipt(receipt, self.provenance, require_complete=True)
+
     def test_failed_row_without_failed_command_rejected(self):
         receipt = self.capture()
         receipt["runs"]["forge-baseline"]["cpuq_alias8"].update(status="failed", stage="codegen", failure="fabricated")

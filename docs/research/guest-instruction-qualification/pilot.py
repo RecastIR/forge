@@ -817,7 +817,16 @@ def independent_unicorn(receipt, provenance, directory):
         except Exception as error:
             # UcError is an optional dependency type. A failed reference is an
             # independent outcome and must not prevent the target attempts.
-            receipt["runs"]["unicorn"][case["name"]].update(status="failed", stage="reference", failure=str(error))
+            captured = scratch["runs"].get("unicorn", {}).get(case["name"])
+            row = dict(captured) if captured is not None else receipt["runs"]["unicorn"][case["name"]]
+            row.pop("reason", None)
+            row.update(status="failed", stage="reference", failure=str(error))
+            if captured is not None:
+                observed = Observation(row["exit_code"], row["stdout"].encode(), row["stderr"].encode())
+                wanted = Observation(0, raw_expected(case).encode(), b"")
+                if differences(wanted, observed):
+                    row["status"] = "semantic-mismatch"
+            receipt["runs"]["unicorn"][case["name"]] = row
         finally:
             receipt["reference_identity"] = {"backend": "unicorn-and-independent-formulas",
                                               "version": None, **scratch["reference_identity"]}
