@@ -71,9 +71,26 @@ allocation. The source scope contains the binding, capture, validation,
 configuration, fixture and shared historical-identity helper.
 
 The recorded producer is immutable. Review subsequently strengthened the replay
-validator and the current inspector's symbol-name handling. The successful
-emissions and their original source identities were retained unchanged; a
-stronger replay does not pretend that new validator bytes produced old objects.
+validator and the current inspector's symbol-name handling. HOST.0a adds fixture
+relationship checks without changing that producer, configuration, receipt or
+generated artifact. The successful emissions and their original source
+identities remain unchanged; a stronger replay does not imply new execution.
+
+| Identity | Authority and scope |
+| --- | --- |
+| Original producer | The exact commit and source bytes in `historical/producer.bundle`; authority for what executed |
+| Original observation schema | `forge.host0.mechanism-capture.v1`; section names/sizes, symbol names and relocation offsets/types only |
+| Retained generated artifacts | Original IR, assembly and object bytes under the receipt's digests |
+| Current historical replay | `validate.py`, `object_relationships.py` and `emitted_artifacts.py`; reconstruct additional facts from those bytes |
+| Current regression tests | `test_evidence.py`; coordinated mutations of copied captures, never edits to attempt1 |
+| Future producers | Require a separately reviewed fixture/configuration/source contract; the historical replay accepts only the original producer |
+
+New fields appear under the replay report's separately versioned
+`forge.host0.historical-replay.v1` result. They are not added to the historical
+receipt or represented as observations captured by the original producer. A
+future producer that changes its observation schema must version that schema
+and include all of its source dependencies; the original configuration's source
+inventory remains immutable.
 
 ## Static observations and implications
 
@@ -204,8 +221,8 @@ contradictory evidence returns invalid (exit 1), and a structurally valid record
 returns its separate cross-compiled, failed and not-run lists. The two explicit
 qualification booleans remain false, including when record integrity is valid.
 
-[Retained validation output](validation.json) records successful historical
-validation and **43 passing controls**. Controls reject missing/duplicate/unknown
+[Prior replay output](validation.json) records the earlier historical
+validation and **43 passing controls**. Those controls reject missing/duplicate/unknown
 experiments, coordinated configuration/result deletion, producer/source changes,
 missing/corrupt artifacts, a wrong object machine with a recomputed digest,
 unrecorded artifacts, path traversal, duplicate JSON keys, native/integration
@@ -217,6 +234,14 @@ auxiliary counts, command bounds and string tables, then recompute the outer
 artifact digest; the independent decoder still rejects them. Genuine synthetic
 failures are retained as failures and never counted as successful objects.
 
+The [HOST.0a validation record](validation-host0a.json) adds current verifier and
+regression-test source identities, the unchanged capture identity, exact
+commands and outcomes, and the richer reconstructed relationship report. It
+also records replay through a separate history store populated from the baseline
+and unchanged producer bundle, with no object alternates. Original source/output
+paths are recorded identities only; the replay reads artifacts from the selected
+capture directory and does not load LLVM.
+
 The [initial 26-control transcript](validation-initial.json) remains available.
 Its [exact test source](historical/test_evidence_initial.py) is archived with a
 SHA-256 matching that transcript, although that test file was not part of the
@@ -224,26 +249,116 @@ producer commit. The original producer's validator is available from Git at the
 recorded SHA. The initial transcript is historical evidence, not the current
 test suite or a claim that it used the later independent table decoder.
 
-### Limits of this validation
+### HOST.0a object relationships
 
-The original validator checked headers and trusted LLVM's object-table summary.
-Review demonstrated that changing the COFF `.text` section name and updating the
-artifact digest could evade that check. The current replay independently decodes
-the retained COFF/Mach-O section names/sizes, symbol names and ordered relocation
-offsets/types, and requires exact agreement with the recorded LLVM observations.
-It checks COFF auxiliary-symbol and string-table bounds, Mach-O load commands and
-string-table bounds, section contents, relocation ranges and symbol references.
-The regression controls include that renamed-section case.
+The original producer checked object headers and trusted LLVM's table summary.
+The first review replay independently decoded the summary's fields, but still
+discarded relocation targets and symbol definitions. A valid symbol index could
+therefore redirect a call without changing any compared observation. HOST.0a
+replaces that incomplete reconstruction with the bounded decoder in
+[object_relationships.py](object_relationships.py).
 
-This is a bounded decoder for the declared small objects: it is not a universal
-object parser. COFF relocation-overflow encoding, scattered Mach-O relocations,
-non-ASCII names and section types outside the fixture's regular/coalesced
-storage are outside its scope. The verifier also checks artifact digests,
-target/layout text, fixture/configuration identities, command outcomes and
-required symbols/sections. **It does not disassemble or prove that the native
-instructions implement the IR, cryptographically attest the executing host, or
-execute an ABI witness.** Coordinated controls establish the explicit predicates
-tested. Native qualification remains separate.
+The decoder retains primary symbol-table indices, section ownership and values,
+definition/linkage properties, relocation targets and reference classifications.
+It preserves COFF and Mach-O distinctions. The original receipt is compared with
+an explicit projection containing only the fields that its producer emitted;
+the richer reconstruction is separately checked against the historical fixture.
+The expected relationships are authored fixture rules, not a reconstruction of
+expectations from a mutable object digest or receipt summary.
+
+| Object and section | Historical relocation offsets | Required relationship |
+| --- | --- | --- |
+| COFF `.text` | 30, 45 | AMD64 REL32 references to defined writable `host0_state` |
+| COFF `.text` | 35 | AMD64 REL32 reference to unresolved `host0_external` |
+| COFF `.data` | 8 | ADDR64 initialization of `host0_slot` to `host0_state` |
+| COFF `.pdata` | 0, 4, 8 | ADDR32NB references to `.text`, `.text`, `.xdata`, with addends 0, 55, 0 |
+| Mach-O `__text` | 16; 28, 48 | PAGE21 and PAGEOFF12 references to `_host0_state` |
+| Mach-O `__text` | 36 | BRANCH26 reference to unresolved `_host0_external` |
+| Mach-O `__data` | 8 | UNSIGNED initialization of `_host0_slot` to `_host0_state` |
+| Mach-O `__compact_unwind` | 0 | Local section reference to `__text` |
+| Mach-O `__eh_frame` | 28, 28 | Ordered SUBTRACTOR/UNSIGNED pair naming `ltmp3` and `_host0_sum6` |
+
+These offsets, widths and addends describe **the retained LLVM 19.1.7 objects**.
+They are not future code-generation requirements. PAGE21/PAGEOFF12 address
+materialization is distinct from the mandatory adjacent SUBTRACTOR/UNSIGNED
+pair. Both relationships are checked according to their own semantics.
+
+The function must be defined at the expected executable-section location; the
+state and slot must be defined in writable data at their expected offsets, and
+the external dependency must remain undefined. The initialized state and pointer
+storage are checked in the object as well as the textual artifacts. A symbol
+name by itself proves none of these relationships.
+
+The bounded structural checks cover auxiliary-symbol exclusion, symbol and
+section indices, symbol extents, string tables, load commands, section storage
+and alignment,
+supported relocation types and field extents, Mach-O external/local references,
+PC-relative behavior, encoded width and paired references. Unsupported
+structures fail explicitly. This remains a decoder for these small specimens,
+not a general COFF/Mach-O library.
+
+Mach-O addend reconstruction inspects only the relocation-bearing instruction
+fields needed by this fixture's branch and page-address references. The CIE's
+historical pointer encoding is checked before interpreting the FDE subtraction
+relationship. This is not a complete native instruction or unwind interpreter.
+
+### HOST.0a emitted IR and assembly
+
+`validate.py` supplies [emitted_artifacts.py](emitted_artifacts.py) with fixture
+text read through historical `History`, rather than the working tree or capture
+receipt. The text validator checks source identity, target/layout, global definitions
+and initializers, declaration and function signatures, arguments, attributes,
+arithmetic, load/call/store sequence and returned value. Attribute-group
+representation, comments and whitespace are normalized; substantive operations
+and relationships are retained. Only string-only `llvm.ident` module metadata
+is admitted as nonsemantic identification; other metadata and unsupported
+constructs are rejected instead of silently omitted.
+
+The target layouts above are exact historical LLVM 19.1.7 observations bound to
+the two historical target triples. Coordinately editing the layout in both IR
+and receipt cannot substitute a different layout. This is not a universal LLVM
+layout authority, does not change Forge's LLVM 23.1.5 pin, and does not qualify
+future native Windows ABI behavior.
+
+Assembly checks tokenize executable instructions, labels, sections and directives
+and match the complete ordered historical statement contract. They bind the
+ordered body and unwind directives to the actual function, and
+bind each initializer to its data label. Required names in comments or unrelated
+declarations cannot satisfy those checks. The Windows checks cover RCX/RDX/R8/R9,
+stack arguments at adjusted RSP+80/+88, RSI save/restore, the 32-byte outgoing
+call area, external call, global read/write, restoration/return and SEH
+directives. Darwin checks cover x0–x5, the 32-byte frame, x19/x20 and x29/x30
+save/restore, PAGE/PAGEOFF materialization, external call, global read/write,
+restoration/return and CFI directives.
+
+Both assembly recognizers are deliberately limited to the retained historical
+emissions. A future LLVM instruction selection requires its own reviewed
+observations; it is not rejected as an ABI defect merely for differing here.
+
+### Cross-artifact consistency and verification boundaries
+
+The fixture, emitted IR, assembly, symbol definitions, section storage and
+relocation relationships must agree on the function/external identities, global
+definitions, initializers and references, and requested unwind representation.
+Object relationship checks independently establish more than the original name
+and relocation-type summaries. Argument handling, instruction ordering and
+register/stack preservation remain **assembly observations**. The report labels
+those evidence levels separately.
+
+Negative controls redirect relocations to other valid symbols/sections, change
+definitions and relocation attributes, break unwind relationships, and alter
+IR or assembly behavior. They recompute affected artifact digests and reconcile
+exposed receipt summaries/raw stdout where appropriate. Positive controls retain
+legitimate textual normalization. Existing inventory, historical source,
+artifact, failed-capture and qualification-promotion controls remain in place.
+
+**Replay does not establish native machine-code equivalence with the IR or
+assembly, cryptographically attest the capture host, link or execute a target,
+or run an ABI witness.** Checking the recorded relocation sites does not prove
+that the machine instructions at those sites implement the textual operations.
+Static inspection, cross-compilation, native linking, native execution, ABI
+qualification, integrated Forge execution and guest instruction correctness
+remain distinct obligations. No new code-generation experiment was needed.
 
 The local validation receipt is a test transcript, not a second authoritative
 CPU evidence ledger. No existing CPU association, coverage baseline, admission

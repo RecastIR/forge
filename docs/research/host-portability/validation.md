@@ -21,7 +21,100 @@ README before replay in a fresh checkout. The published review commit has its
 own identity; publishing the review must not retag an earlier capture with new
 commit metadata. The archive preserves the actual producer and observations.
 
-## Checks run
+## HOST.0a replay correction
+
+HOST.0a starts from reviewed PR head
+`362e7c090755fbf9d77b0ee37c19d17bd94326e2` and closes the relocation-target and
+emitted-artifact binding gaps. It changes only research replay code, its
+regression controls and documentation. The original producer, configuration,
+receipt, generated IR/assembly/objects, producer bundle, original validation
+transcripts and archived initial test source remain byte-for-byte unchanged.
+
+The [new validation transcript](experiments/validation-host0a.json) uses the
+existing local-validation record mechanism. It names the original producer and
+capture digest separately from current verifier/test source identities and
+records the commands, outcomes, reconstructed relationships and limitations.
+The verifier/test source revision is
+`578fe39` (the transcript records its full commit ID and all five source hashes).
+The earlier [43-control record](experiments/validation.json) and
+[26-control record](experiments/validation-initial.json) remain historical
+records with their original source identities.
+
+| Finding | Correction | Regression evidence | Boundary |
+| --- | --- | --- | --- |
+| F1: relocation targets and definition relationships lost | `object_relationships.py` independently reconstructs symbol indices, definitions, owning sections and values; relocation targets, addends, widths, reference classes and PC-relative behavior; native unwind references and the Mach-O SUBTRACTOR/UNSIGNED pair. `validate.py` compares the original observation projection, then checks the richer fixture contract. | Coordinated mutations substitute valid symbol/section targets, change symbol definitions/values/ownership/linkage, break relocation extents/attributes/pairs and alter initializers/unwind references. Artifact digests and exposed legacy summaries are reconciled where applicable. | Bounded decoder and exact historical fixture relationships; no disassembly or native machine-code equivalence claim. |
+| F2: emitted IR and assembly insufficiently tied to the fixture | `emitted_artifacts.py` compares normalized emitted IR structure with the fixture read from original Git history, binds the exact historical layouts, and matches ordered native instructions/directives/labels/sections. | Both-target mutations change arithmetic, signatures, initializers, load/call/store/return relationships, coordinated layouts, stack/arguments/preservation/restoration/unwind and comment/declaration-only substitutions. Positive controls cover legitimate text/attribute normalization. | Static historical observations; no native link/execution, ABI, production LLVM, Forge integration or guest instruction qualification. |
+
+The richer replay has its own versioned `forge.host0.historical-replay.v1`
+result. The original `forge.host0.mechanism-capture.v1` schema is unchanged; its
+receipt is never required to contain fields its producer did not emit. Only
+successful cross-compilation rows receive richer replay observations. Failed
+captures stay failures, and E2–E5 remain not run. Future producers cannot inherit
+these exact offsets/instruction selections through the old producer contract.
+
+The experiment guide contains the
+[complete relationship scope](experiments/README.md#host0a-object-relationships),
+[IR/assembly scope](experiments/README.md#host0a-emitted-ir-and-assembly) and
+[cross-artifact verification boundaries](experiments/README.md#cross-artifact-consistency-and-verification-boundaries).
+Independent reconstruction binds the common identities/initializers/references;
+register/stack behavior remains evidence from textual assembly. Matching those
+facts does not establish equivalence between machine code and IR.
+
+### HOST.0a checks and hosted status
+
+The exact local commands and results are retained in the new transcript. The
+historical replay uses a separate bare history store populated with the audited
+baseline and unchanged producer bundle, with no object alternates. The producer
+is shown absent before bundle import and available afterward. It uses Python
+and Git only; no LLVM library or original capture path is needed.
+
+The source checks reconfirm all **92** source-audit blob/SHA-256/length identities
+and all **16** protected producer/configuration/capture/artifact/transcript files.
+The final HOST.0 evidence suite passes **125 tests** with no skips, failures or
+errors, preserving all 43 earlier controls and adding 82 tests. Independent
+review also found and corrected two additional prerequisites: the Mach-O data
+alignment and the CIE's PC-relative pointer encoding. Each now has a rehashed
+mutation control. The COFF unwind-removal control keeps auxiliary relocation
+counts consistent so it reaches the missing-relationship check.
+The unchanged shared historical-evidence tests pass **21 tests**, and the
+unchanged CPU qualification tests pass **70 tests**. The first shared-history
+attempt timed out while a partial clone retrieved old source blobs; after an
+unfiltered fetch of history, the same command passed without changing tests or
+their budget. That attempt and retry are both retained.
+
+Final document/syntax checks pass **221** relative links and heading anchors
+across **9** HOST.0 documents and **7** Python source files. All 43 original
+test-method bodies are unchanged. The authored correction passes
+`git diff 362e7c090755fbf9d77b0ee37c19d17bd94326e2 --check` without excluding
+any file; the earlier raw-assembly EOF observation belongs to the original PR
+diff and is preserved below.
+
+The direct repository formatter/style command passes using clang-format
+**23.1.5**. `make format-check` remains blocked by the absent full stable LLVM 23
+installation; `make lint` and `make test CONFIG=Debug` remain blocked by missing
+provisioned presets. Those failed local wrapper commands are recorded explicitly.
+No native build, CTest, clang-tidy or sanitizer result is claimed for HOST.0a.
+
+The pre-correction PR head's
+[Forge CI run 412](https://github.com/RecastIR/forge/actions/runs/48096125679)
+failed because `compilation_scalability_summary` exceeded its 30-second CTest
+timeout in `macos-dev` (55 of 56 tests passed). The downstream regression gate
+lacked the skipped release/reference evidence. `quality-linux`, `macos-presets`
+and `macos-sanitize` succeeded. These are observed results for the original PR
+head, not results for the correction. The timeout involves untouched BUILD
+tests; HOST.0a does not alter their source, timeout or workflow. Publication CI
+for the corrected head is reported separately in the PR.
+
+### Memory and resource safety
+
+The new replay uses owned Python bytes and bounded table/string/field reads. It
+does not allocate guest/native resources or load LLVM. Symbol ownership,
+section-relative ranges, auxiliary entries and relocation widths are validated
+before use; unsupported encodings fail explicitly. Regression mutations exercise
+those bounds and relationship checks. The native producer's original cleanup
+review remains historical; this correction adds no native sanitizer evidence.
+
+## Original HOST.0 checks
 
 Commands below are relative to the repository root unless an absolute tool path
 is shown. No provisioning or implicit dependency download was performed.
