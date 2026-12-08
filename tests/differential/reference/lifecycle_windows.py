@@ -16,6 +16,8 @@ PROCESS_INFORMATION_CLASS = 5  # SystemProcessInformation
 STATUS_INFO_LENGTH_MISMATCH = 0xC0000004
 THREAD_ACCESS = 0x0002 | 0x0008 | 0x0040  # SUSPEND_RESUME | GET_CONTEXT | QUERY_INFORMATION
 PROCESS_INSPECT = 0x0400 | 0x0010  # QUERY_INFORMATION | VM_READ
+PROCESS_AWAIT = 0x00100000 | 0x1000  # SYNCHRONIZE | QUERY_LIMITED_INFORMATION
+WAIT_OBJECT_0 = 0
 CONTEXT_CONTROL = 0x00100001
 CONTEXT_SIZE = 0x4D0
 CONTEXT_FLAGS_OFFSET = 0x30
@@ -71,6 +73,9 @@ class Win32:
         k.QueryInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
                                                 ctypes.POINTER(wintypes.DWORD))
         k.CloseHandle.argtypes = (wintypes.HANDLE,)
+        k.IsProcessInJob.argtypes = (wintypes.HANDLE, wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL))
+        k.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        k.WaitForSingleObject.restype = wintypes.DWORD
         k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
         k.OpenThread.restype = wintypes.HANDLE
         k.OpenProcess.restype = wintypes.HANDLE
@@ -128,6 +133,37 @@ class Win32:
             return {"error": ctypes.get_last_error()}
         assigned, listed = struct.unpack_from("<II", bytes(buffer)[:8])
         return sorted(buffer[1:1 + min(listed, capacity)]) if assigned else []
+
+    def open_members(self, job):
+        """Open a waitable handle to every process the job lists.
+
+        The job stops listing a terminating process before that process's handle is
+        signalled, so only these handles can confirm termination. Membership is
+        checked through the handle, which excludes a reused process ID.
+        """
+        listed = self.job_processes(job)
+        handles = {}
+        for pid in listed if isinstance(listed, list) else []:
+            handle = self.kernel32.OpenProcess(PROCESS_AWAIT, False, pid)
+            if not handle:
+                continue  # Already gone: no object remains to wait for.
+            member = wintypes.BOOL()
+            if self.kernel32.IsProcessInJob(handle, job, ctypes.byref(member)) and member.value:
+                handles[pid] = handle
+            else:
+                self.kernel32.CloseHandle(handle)
+        return handles
+
+    def await_handles(self, handles, seconds):
+        """Return the process IDs whose handles were not signalled within the bound."""
+        import time
+        deadline = time.monotonic() + seconds
+        pending = []
+        for pid, handle in sorted(handles.items()):
+            remaining = max(0, int((deadline - time.monotonic()) * 1000))
+            if self.kernel32.WaitForSingleObject(handle, remaining) != WAIT_OBJECT_0:
+                pending.append(pid)
+        return pending
 
     def close(self, handle):
         self.kernel32.CloseHandle(handle)
@@ -295,6 +331,10 @@ class Win32:
         path = directory / f"guest-{pid}.dmp"
         with path.open("wb") as file:
             handle = msvcrt.get_osfhandle(file.fileno())
-            if not dbghelp.MiniDumpWriteDump(process, pid, handle, 0, None, None, None):
-                return {"error": ctypes.get_last_error()}
+            written = dbghelp.MiniDumpWriteDump(process, pid, handle, 0, None, None, None)
+            error = None if written else ctypes.get_last_error()
+        if error is not None:
+            # A failed write leaves an empty or partial file that is not a dump.
+            path.unlink()
+            return {"error": error}
         return {"path": path.name, "size": path.stat().st_size}

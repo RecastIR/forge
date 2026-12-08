@@ -209,6 +209,55 @@ class CaptureParentAttribution(unittest.TestCase):
         self.assertEqual((record["parent_exit"], record["ready"], record["exit_record"]), (0, False, True))
 
 
+class FakeJob:
+    """Win32 job mechanisms for JobOwner.terminate, with a member whose exit lags its job listing."""
+
+    def __init__(self, unsignalled):
+        self.unsignalled = unsignalled
+        self.closed = []
+
+    def open_members(self, job):
+        return {101: "member-101"}
+
+    def terminate_job(self, job, status):
+        return None
+
+    def await_handles(self, handles, seconds):
+        return [pid for pid in handles if pid in self.unsignalled]
+
+    def job_processes(self, job):
+        return []  # The job no longer lists the member.
+
+    def close(self, handle):
+        self.closed.append(handle)
+
+
+class FakeGuest:
+    def wait(self, timeout):
+        return 0
+
+
+class JobCleanup(unittest.TestCase):
+    def terminate(self, win32):
+        owner = lifecycle.JobOwner.__new__(lifecycle.JobOwner)
+        owner.win32, owner.job = win32, "job"
+        record = {"errors": []}
+        owner.terminate(FakeGuest(), record)
+        return record
+
+    def test_an_emptied_job_list_does_not_confirm_termination(self):
+        win32 = FakeJob(unsignalled={101})
+        record = self.terminate(win32)
+        self.assertEqual(record["cleanup"]["surviving"], [101])
+        self.assertEqual(win32.closed, ["member-101"])
+
+    def test_signalled_members_are_confirmed_terminated(self):
+        win32 = FakeJob(unsignalled=set())
+        record = self.terminate(win32)
+        self.assertEqual((record["cleanup"]["surviving"], record["errors"]), ([], []))
+        self.assertEqual(win32.closed, ["member-101"])
+
+
 @unittest.skipUnless(sys.platform == "win32", "Windows snapshot mechanism")
 class WindowsSnapshot(unittest.TestCase):
     def test_stalled_guest_threads_are_located(self):
@@ -240,6 +289,13 @@ class WindowsSnapshot(unittest.TestCase):
             error, record = Deadlines.expire(self, child("import time; time.sleep(60)"))
             guest = record["snapshot"]["processes"][str(error.lifecycle["pid"])]
             self.assertGreater(guest["minidump"]["size"], 0)
+
+    def test_failed_dump_leaves_no_file(self):
+        import lifecycle_windows
+        with tempfile.TemporaryDirectory() as directory:
+            result = lifecycle_windows.Win32().minidump(None, 0, Path(directory))
+            self.assertIn("error", result)
+            self.assertEqual(list(Path(directory).iterdir()), [])
 
     def test_failed_job_assignment_kills_the_suspended_guest(self):
         import lifecycle_windows

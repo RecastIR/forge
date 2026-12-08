@@ -358,18 +358,31 @@ class JobOwner:
         if self.job is None:
             process.kill()
             cleanup["method"] = "TerminateProcess"
-        else:
-            cleanup["method"] = "TerminateJobObject"
+            self.await_guest(process, record)
+            return
+        cleanup["method"] = "TerminateJobObject"
+        # Opened before termination: an emptied job list does not mean its members have exited.
+        members = self.win32.open_members(self.job)
+        try:
             cleanup["error"] = self.win32.terminate_job(self.job, TERMINATION_STATUS)
+            self.await_guest(process, record)
+            surviving = set(self.win32.await_handles(members, CLEANUP_SECONDS))
+        finally:
+            for handle in members.values():
+                self.win32.close(handle)
+        listed = self.win32.job_processes(self.job)
+        if isinstance(listed, list):
+            surviving.update(listed)
+        else:
+            record["errors"].append(f"job query after termination: {listed}")
+        cleanup["surviving"] = sorted(surviving)
+
+    @staticmethod
+    def await_guest(process, record):
         try:
             process.wait(CLEANUP_SECONDS)
         except subprocess.TimeoutExpired:
             record["errors"].append("guest did not terminate after job termination")
-        if self.job is not None:
-            deadline = time.monotonic() + CLEANUP_SECONDS
-            while time.monotonic() < deadline and self.win32.job_processes(self.job):
-                time.sleep(0.05)
-            cleanup["surviving"] = self.win32.job_processes(self.job)
 
     def close(self):
         if self.job is not None:
