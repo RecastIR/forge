@@ -49,7 +49,7 @@ jobs:
               json.loads(path.read_text())
           print("Python and JSON structure passed")
           PY
-          git diff --check b2a44e51a89b0093dcbe1584e7ca401eb0993846 HEAD
+          git diff --check ba7b67f806896349065ead040185287b59294144 HEAD
           git fetch --no-tags origin fe170b53061a9e11847d7a3ac0a47d42e629b26b 01621140a4d6a30aeb546656389457ddf51ca5d1 4f9a4838dce24fb40eddad5dd710de7f9a42a9dc 3208f7dc577832e926859eddbbc4d194c8906471 f7ec58865cad3f25041d1421a034e3ed77d4c001 201b06c1ec80319f66cbe53f87746c676b4471e2
           python3 -B - <<'PY'
           import json, sys, unittest
