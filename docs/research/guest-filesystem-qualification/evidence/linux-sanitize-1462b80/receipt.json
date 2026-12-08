@@ -1,0 +1,443 @@
+{
+  "schema": "forge-fs-capture-v1",
+  "kind": "native",
+  "platform": "linux",
+  "profile": "linux-portability-sanitize",
+  "status": "passed",
+  "started_utc": "2026-12-08T00:13:10Z",
+  "expected_source_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+  "identity": {
+    "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+    "committed_source": true,
+    "source_files": {
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "docs/research/guest-filesystem-qualification/capture/main.go": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+      "docs/research/guest-filesystem-qualification/posix.cpp": "f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0",
+      "docs/research/guest-filesystem-qualification/revision.py": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+      "docs/research/guest-filesystem-qualification/validate.py": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69"
+    },
+    "source_revision": "1462b8028bf65d3974fb23c1f60a63d743751041"
+  },
+  "host": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "architecture": "amd64",
+    "go": "go1.26.5",
+    "os": "linux"
+  },
+  "hosted": {
+    "GITHUB_JOB": "",
+    "GITHUB_REPOSITORY": "",
+    "GITHUB_RUN_ATTEMPT": "",
+    "GITHUB_RUN_ID": "",
+    "GITHUB_SHA": "",
+    "ImageOS": "",
+    "ImageVersion": "",
+    "RUNNER_ARCH": "",
+    "RUNNER_OS": ""
+  },
+  "commands": [
+    {
+      "stage": "source-identity",
+      "argv": [
+        "python3",
+        "/workspace/scratch/781765ee52e4/forge/docs/research/guest-filesystem-qualification/revision.py",
+        "--expected-revision",
+        "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "--kind",
+        "native",
+        "--platform",
+        "linux"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91\", \"docs/research/guest-filesystem-qualification/posix.cpp\": \"f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69\"}, \"source_revision\": \"1462b8028bf65d3974fb23c1f60a63d743751041\"}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "toolchain",
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wconversion",
+        "-O2",
+        "/workspace/scratch/781765ee52e4/forge/docs/research/guest-filesystem-qualification/posix.cpp",
+        "-o",
+        "/workspace/scratch/781765ee52e4/forge/build/tmp/fs1-captures/linux-sanitize-1462b80/fs-probe",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "execute",
+      "argv": [
+        "/workspace/scratch/781765ee52e4/forge/build/tmp/fs1-captures/linux-sanitize-1462b80/fs-probe"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 60,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"schema\":\"forge-fs-native-v1\",\"platform\":\"linux\",\"environment\":{\"os\":\"Linux\",\"release\":\"6.18.64\",\"version\":\"#1 SMP Fri Nov 20 00:21:14 UTC 2026\",\"architecture\":\"x86_64\",\"compiler\":\"14.2.0\",\"sizeof_off_t\":8,\"filesystem\":\"tmpfs\",\"filesystem_type_hex\":\"0x1021994\",\"filesystem_flags\":4134,\"errno_constants\":{\"EEXIST\":17,\"ENOENT\":2,\"ELOOP\":40,\"EWOULDBLOCK\":11,\"EFBIG\":27}},\"scenarios\":[{\"id\":\"FS-Q01\",\"observations\":{\"exclusive_existing\":{\"return\":-1,\"error\":17},\"missing_existing\":{\"return\":-1,\"error\":2},\"size_before\":6,\"nondestructive_open\":{\"return\":5,\"error\":null},\"size_after_open\":6,\"truncate\":{\"return\":0,\"error\":null},\"size_after_truncate\":0,\"created\":{\"return\":6,\"error\":null},\"unpublished_close\":{\"return\":0,\"error\":null},\"created_name_survives\":true}},{\"id\":\"FS-Q02\",\"observations\":{\"original_read\":{\"return\":1,\"error\":null},\"duplicate_read\":{\"return\":1,\"error\":null},\"independent_read\":{\"return\":1,\"error\":null},\"original_hex\":\"61\",\"duplicate_hex\":\"62\",\"independent_hex\":\"61\",\"original_position\":2,\"duplicate_position\":2,\"independent_position\":1,\"original_append\":true,\"duplicate_append\":true,\"independent_append\":false,\"original_close\":{\"return\":0,\"error\":null},\"duplicate_after_close\":{\"return\":1,\"error\":null},\"duplicate_after_close_hex\":\"63\"}},{\"id\":\"FS-Q04\",\"observations\":{\"original_identity\":{\"device\":\"39\",\"inode\":\"66529\",\"links\":1},\"hardlink_identity\":{\"device\":\"39\",\"inode\":\"66529\",\"links\":2},\"renamed_identity\":{\"device\":\"39\",\"inode\":\"66529\",\"links\":2},\"replacement_identity\":{\"device\":\"39\",\"inode\":\"66530\",\"links\":1},\"old_after_replace_hex\":\"6f6c64\",\"replacement_hex\":\"6e6577\",\"unlinked_identity\":{\"device\":\"39\",\"inode\":\"66529\",\"links\":0},\"old_after_unlink_hex\":\"6f6c64\",\"recreated_identity\":{\"device\":\"39\",\"inode\":\"66531\",\"links\":1},\"recreated_hex\":\"7265626f726e\"}},{\"id\":\"FS-Q05\",\"observations\":{\"case_original_identity\":{\"device\":\"39\",\"inode\":\"66532\",\"links\":1},\"case_lookup\":{\"return\":-1,\"error\":2},\"case_lookup_identity\":null,\"case_create\":{\"return\":5,\"error\":null},\"case_second_identity\":{\"device\":\"39\",\"inode\":\"66533\",\"links\":1},\"unicode_original_identity\":{\"device\":\"39\",\"inode\":\"66534\",\"links\":1},\"unicode_lookup\":{\"return\":-1,\"error\":2},\"unicode_lookup_identity\":null,\"unicode_create\":{\"return\":5,\"error\":null},\"unicode_second_identity\":{\"device\":\"39\",\"inode\":\"66535\",\"links\":1},\"invalid_utf8_create\":{\"return\":4,\"error\":null},\"symlink_nofollow\":{\"return\":-1,\"error\":40},\"directory_is_regular\":false,\"held_directory_after_rename_hex\":\"68656c64\",\"names_hex\":[\"4361736550726f6265\",\"6361736570726f6265\",\"696e76616c69642dff\",\"71312d6578697374696e67\",\"71312d756e7075626c6973686564\",\"71322d66696c65\",\"71342d6c696e6b\",\"71342d72656e616d6564\",\"71352d6469726563746f7279\",\"71352d6c696e6b\",\"71352d6d6f766564\",\"71352d746172676574\",\"756e69636f64652d65cc81\",\"756e69636f64652dc3a9\"]}},{\"id\":\"FS-Q06\",\"observations\":{\"zero_read\":{\"return\":0,\"error\":null},\"short_read\":{\"return\":3,\"error\":null},\"short_hex\":\"616263\",\"eof_read\":{\"return\":0,\"error\":null},\"zero_write\":{\"return\":0,\"error\":null},\"large_seek\":{\"return\":4294967313,\"error\":null},\"large_write\":{\"return\":1,\"error\":null},\"large_size\":4294967314,\"large_pread\":{\"return\":1,\"error\":null},\"large_hex\":\"5a\",\"truncate\":{\"return\":0,\"error\":null},\"position_after_truncate\":4294967314,\"size_after_truncate\":2,\"after_truncate_hex\":\"6162\",\"append_first\":{\"return\":1,\"error\":null},\"append_second\":{\"return\":1,\"error\":null},\"append_hex\":\"784142\",\"fsync\":{\"return\":0,\"error\":null},\"fullfsync\":null,\"partial_first\":{\"return\":4,\"error\":null},\"partial_second\":{\"return\":-1,\"error\":27},\"partial_child_exit\":0,\"partial_size\":4,\"partial_hex\":\"41424344\"}},{\"id\":\"FS-Q08\",\"observations\":{\"parent_lock\":{\"return\":0,\"error\":null},\"child_open\":{\"return\":4,\"error\":null},\"child_write\":{\"return\":1,\"error\":null},\"child_lock\":{\"return\":-1,\"error\":11},\"child_exit\":0,\"content_hex\":\"4e6f6c64\"}}]}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "semantic-validation",
+      "argv": [
+        "python3",
+        "/workspace/scratch/781765ee52e4/forge/docs/research/guest-filesystem-qualification/validate.py",
+        "raw",
+        "--file",
+        "/workspace/scratch/781765ee52e4/forge/build/tmp/fs1-captures/linux-sanitize-1462b80/raw.json",
+        "--platform",
+        "linux"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"platform\": \"linux\",\n  \"negative_controls\": [],\n  \"positive_controls\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "source-identity-after",
+      "argv": [
+        "python3",
+        "/workspace/scratch/781765ee52e4/forge/docs/research/guest-filesystem-qualification/revision.py",
+        "--expected-revision",
+        "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "--kind",
+        "native",
+        "--platform",
+        "linux"
+      ],
+      "directory": "/workspace/scratch/781765ee52e4/forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91\", \"docs/research/guest-filesystem-qualification/posix.cpp\": \"f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69\"}, \"source_revision\": \"1462b8028bf65d3974fb23c1f60a63d743751041\"}\n",
+      "stderr": ""
+    }
+  ],
+  "binary_sha256": "4954a51783a360017dd41ea1018ad30b40273eaaf05ae90b38968c74274f16a8",
+  "raw_sha256": "f8e313216fea1baf4f9ebbcb7f7862fec8d775d31d8e714ef048ff4b58a51355",
+  "observations": {
+    "schema": "forge-fs-native-v1",
+    "platform": "linux",
+    "environment": {
+      "os": "Linux",
+      "release": "6.18.64",
+      "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "architecture": "x86_64",
+      "compiler": "14.2.0",
+      "sizeof_off_t": 8,
+      "filesystem": "tmpfs",
+      "filesystem_type_hex": "0x1021994",
+      "filesystem_flags": 4134,
+      "errno_constants": {
+        "EEXIST": 17,
+        "ENOENT": 2,
+        "ELOOP": 40,
+        "EWOULDBLOCK": 11,
+        "EFBIG": 27
+      }
+    },
+    "scenarios": [
+      {
+        "id": "FS-Q01",
+        "observations": {
+          "exclusive_existing": {
+            "return": -1,
+            "error": 17
+          },
+          "missing_existing": {
+            "return": -1,
+            "error": 2
+          },
+          "size_before": 6,
+          "nondestructive_open": {
+            "return": 5,
+            "error": null
+          },
+          "size_after_open": 6,
+          "truncate": {
+            "return": 0,
+            "error": null
+          },
+          "size_after_truncate": 0,
+          "created": {
+            "return": 6,
+            "error": null
+          },
+          "unpublished_close": {
+            "return": 0,
+            "error": null
+          },
+          "created_name_survives": true
+        }
+      },
+      {
+        "id": "FS-Q02",
+        "observations": {
+          "original_read": {
+            "return": 1,
+            "error": null
+          },
+          "duplicate_read": {
+            "return": 1,
+            "error": null
+          },
+          "independent_read": {
+            "return": 1,
+            "error": null
+          },
+          "original_hex": "61",
+          "duplicate_hex": "62",
+          "independent_hex": "61",
+          "original_position": 2,
+          "duplicate_position": 2,
+          "independent_position": 1,
+          "original_append": true,
+          "duplicate_append": true,
+          "independent_append": false,
+          "original_close": {
+            "return": 0,
+            "error": null
+          },
+          "duplicate_after_close": {
+            "return": 1,
+            "error": null
+          },
+          "duplicate_after_close_hex": "63"
+        }
+      },
+      {
+        "id": "FS-Q04",
+        "observations": {
+          "original_identity": {
+            "device": "39",
+            "inode": "66529",
+            "links": 1
+          },
+          "hardlink_identity": {
+            "device": "39",
+            "inode": "66529",
+            "links": 2
+          },
+          "renamed_identity": {
+            "device": "39",
+            "inode": "66529",
+            "links": 2
+          },
+          "replacement_identity": {
+            "device": "39",
+            "inode": "66530",
+            "links": 1
+          },
+          "old_after_replace_hex": "6f6c64",
+          "replacement_hex": "6e6577",
+          "unlinked_identity": {
+            "device": "39",
+            "inode": "66529",
+            "links": 0
+          },
+          "old_after_unlink_hex": "6f6c64",
+          "recreated_identity": {
+            "device": "39",
+            "inode": "66531",
+            "links": 1
+          },
+          "recreated_hex": "7265626f726e"
+        }
+      },
+      {
+        "id": "FS-Q05",
+        "observations": {
+          "case_original_identity": {
+            "device": "39",
+            "inode": "66532",
+            "links": 1
+          },
+          "case_lookup": {
+            "return": -1,
+            "error": 2
+          },
+          "case_lookup_identity": null,
+          "case_create": {
+            "return": 5,
+            "error": null
+          },
+          "case_second_identity": {
+            "device": "39",
+            "inode": "66533",
+            "links": 1
+          },
+          "unicode_original_identity": {
+            "device": "39",
+            "inode": "66534",
+            "links": 1
+          },
+          "unicode_lookup": {
+            "return": -1,
+            "error": 2
+          },
+          "unicode_lookup_identity": null,
+          "unicode_create": {
+            "return": 5,
+            "error": null
+          },
+          "unicode_second_identity": {
+            "device": "39",
+            "inode": "66535",
+            "links": 1
+          },
+          "invalid_utf8_create": {
+            "return": 4,
+            "error": null
+          },
+          "symlink_nofollow": {
+            "return": -1,
+            "error": 40
+          },
+          "directory_is_regular": false,
+          "held_directory_after_rename_hex": "68656c64",
+          "names_hex": [
+            "4361736550726f6265",
+            "6361736570726f6265",
+            "696e76616c69642dff",
+            "71312d6578697374696e67",
+            "71312d756e7075626c6973686564",
+            "71322d66696c65",
+            "71342d6c696e6b",
+            "71342d72656e616d6564",
+            "71352d6469726563746f7279",
+            "71352d6c696e6b",
+            "71352d6d6f766564",
+            "71352d746172676574",
+            "756e69636f64652d65cc81",
+            "756e69636f64652dc3a9"
+          ]
+        }
+      },
+      {
+        "id": "FS-Q06",
+        "observations": {
+          "zero_read": {
+            "return": 0,
+            "error": null
+          },
+          "short_read": {
+            "return": 3,
+            "error": null
+          },
+          "short_hex": "616263",
+          "eof_read": {
+            "return": 0,
+            "error": null
+          },
+          "zero_write": {
+            "return": 0,
+            "error": null
+          },
+          "large_seek": {
+            "return": 4294967313,
+            "error": null
+          },
+          "large_write": {
+            "return": 1,
+            "error": null
+          },
+          "large_size": 4294967314,
+          "large_pread": {
+            "return": 1,
+            "error": null
+          },
+          "large_hex": "5a",
+          "truncate": {
+            "return": 0,
+            "error": null
+          },
+          "position_after_truncate": 4294967314,
+          "size_after_truncate": 2,
+          "after_truncate_hex": "6162",
+          "append_first": {
+            "return": 1,
+            "error": null
+          },
+          "append_second": {
+            "return": 1,
+            "error": null
+          },
+          "append_hex": "784142",
+          "fsync": {
+            "return": 0,
+            "error": null
+          },
+          "fullfsync": null,
+          "partial_first": {
+            "return": 4,
+            "error": null
+          },
+          "partial_second": {
+            "return": -1,
+            "error": 27
+          },
+          "partial_child_exit": 0,
+          "partial_size": 4,
+          "partial_hex": "41424344"
+        }
+      },
+      {
+        "id": "FS-Q08",
+        "observations": {
+          "parent_lock": {
+            "return": 0,
+            "error": null
+          },
+          "child_open": {
+            "return": 4,
+            "error": null
+          },
+          "child_write": {
+            "return": 1,
+            "error": null
+          },
+          "child_lock": {
+            "return": -1,
+            "error": 11
+          },
+          "child_exit": 0,
+          "content_hex": "4e6f6c64"
+        }
+      }
+    ]
+  },
+  "sanitized": true,
+  "sanitizer_scope": "only the standalone POSIX probe and paths it executes; no Forge/system-library instrumentation"
+}
