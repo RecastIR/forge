@@ -125,6 +125,11 @@ def check_windows_reference(observed, expected):
         raise ValueError("Windows _amsg_exit sweep differs from reference")
 
 
+# Operational records only: the observed status, the launcher's own diagnostics and
+# the observer's wait/termination/drain results. They never contain guest output.
+RETAINED_OPERATIONAL_FILES = frozenset({"observation.txt", "launcher-stderr.bin", "lifecycle.txt"})
+
+
 def retain_windows_failure(work, destination, error, inputs, observer_sha256):
     """Keep operational diagnostics and identities, never captured CRT prose."""
     destination.mkdir(parents=True, exist_ok=False)
@@ -140,7 +145,7 @@ def retain_windows_failure(work, destination, error, inputs, observer_sha256):
               "observer_sha256": observer_sha256,
               "producer_manifest_sha256": byte_identity((inputs / "SHA256SUMS").read_bytes())["sha256"],
               "raw_aggregate": "not-retained-or-incomplete",
-              "retention": "Only observation.txt and launcher-stderr.bin are copied. Original stream, screen and "
+              "retention": "Only observation.txt, launcher-stderr.bin and lifecycle.txt are copied. Original stream, screen and "
                            "aggregate bytes are represented by lengths/digests; diagnostic prose and executable "
                            "products are omitted."}
     raw = work / "raw"
@@ -148,7 +153,7 @@ def retain_windows_failure(work, destination, error, inputs, observer_sha256):
         if not path.is_file() or path.is_symlink() or path.suffix.lower() == ".exe":
             continue
         relative = path.relative_to(work)
-        copied = path.name in {"observation.txt", "launcher-stderr.bin"}
+        copied = path.name in RETAINED_OPERATIONAL_FILES
         report["records"].append({"path": relative.as_posix(), **byte_identity(path.read_bytes()),
                                   "retained": copied})
         if copied:

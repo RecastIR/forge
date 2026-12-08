@@ -18,6 +18,7 @@ from pe_layout import Layout
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
 from amsg_exit import byte_identity, forge_stderr, windows_evidence
+import lifecycle
 
 MODE, fixture_dir, *tools = sys.argv[1:]
 NATIVE_SUITES = {"native": ("Native", "Console"), "native_executable": ("Native",), "native_console": ("Console",)}
@@ -120,8 +121,24 @@ def legacy_observations(backend, prefix, mode="captured"):
 
 
 def entry(data):
+    """Return the program's own entry RVA.
+
+    Windows reference fixtures start behind the generator's process-exit entry
+    (Layout.process_exit_entry). Tests that edit or lift program code start from the program.
+    """
     layout = Layout(data)
-    return layout.u32(layout.opt + 16)
+    return layout.process_exit_entry() or layout.u32(layout.opt + 16)
+
+
+def program_image(data):
+    """Start the image at its program entry, bypassing the process-exit entry.
+
+    For negative cases that break an import the process-exit entry shares with the program.
+    """
+    data = bytearray(data)
+    layout = Layout(data)
+    struct.pack_into("<I", data, layout.opt + 16, entry(data))
+    return data
 
 
 def header_result(data):
@@ -549,7 +566,8 @@ class Readiness(Workspace):
         ctx = failure["context"]
         self.assertTrue(ctx["recovery_complete"])
         self.assertTrue(ctx["branch_proofs"][0]["taken"])
-        self.assertEqual(ctx["execution_imports"], [])
+        # Only the process-exit entry's ExitProcess is reachable; GetLostError is pruned.
+        self.assertEqual(ctx["execution_imports"], [{"dll": "kernel32.dll", "name": "ExitProcess"}])
         self.assertIn("unsupported eager import KERNEL32.dll!GetLostError", failure["message"])
 
     def test_impossible_branch_dependency_becomes_reachable(self):
@@ -1838,7 +1856,7 @@ class Readiness(Workspace):
                       context["unresolved_calls"])
 
     def test_initializer_nested_import_failure(self):
-        data = bytearray((FIXTURES / "crt-initterm-terminal.exe").read_bytes())
+        data = program_image((FIXTURES / "crt-initterm-terminal.exe").read_bytes())
         name = data.index(b"ExitProcess\0")
         data[name:name + 11] = b"MissingCall"
         ctx = self.reject(data)["context"]
@@ -1903,7 +1921,7 @@ class Readiness(Workspace):
         self.assertEqual(context["unresolved_calls"], [dict(call, target_rva=hex(invalid))])
 
     def test_invalid_callee_keeps_caller_import_evidence(self):
-        original = bytearray(console_image("nested_exit").read_bytes())
+        original = program_image(console_image("nested_exit").read_bytes())
         layout = Layout(original)
         root = entry(original)
         start = layout.file_offset(root)
@@ -2237,12 +2255,21 @@ class Reference(Workspace):
                          (42, b"", b""))
 
 
+def observe_windows(argv, timeout):
+    """Run one Windows reference PE; a missed deadline keeps its lifecycle record."""
+    try:
+        return lifecycle.run(argv, timeout, capture_output=True)
+    except (lifecycle.LifecycleTimeout, lifecycle.ObserverFailure) as error:
+        lifecycle.retain(error.lifecycle, Path(argv[0]).stem)
+        raise
+
+
 class WindowsComparison(unittest.TestCase):
     def test_cmp16mi(self):
         pe = image("cmp16mi").resolve()
         digest = hashlib.sha256(pe.read_bytes()).hexdigest()
-        self.assertEqual(digest, "19b6cdda1cf0f07807fdec86cb31247511628b7913406331de987291de553829")
-        result = subprocess.run([pe], capture_output=True, timeout=10)
+        self.assertEqual(digest, "832a82b66f1a30e94db0033a35b96de4fb26d11d52298c58dc3fcf18682577fe")
+        result = observe_windows([pe], 10)
         print(f"{platform.platform()} {digest} exit={result.returncode} "
               f"stdout={result.stdout.hex()} stderr={result.stderr.hex()}", flush=True)
         self.assertEqual((result.returncode, result.stdout, result.stderr), CMP16MI)
@@ -2255,7 +2282,7 @@ class WindowsExecutable(unittest.TestCase):
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), os.environ["PE_MANIFEST_SHA256"])
         digest = hashlib.sha256(pe.read_bytes()).hexdigest()
         self.assertIn(f"{digest}  {pe.name}", manifest.read_text().splitlines())
-        result = subprocess.run([pe, *args], capture_output=True, timeout=10)
+        result = observe_windows([pe, *args], 10)
         print(f"{pe.name} sha256={digest} args={args!r} exit={result.returncode} stdout={result.stdout.hex()} stderr={result.stderr.hex()}")
         self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
@@ -2335,7 +2362,7 @@ class WindowsStartup(unittest.TestCase):
                     pe = (directory / case["binary"]).resolve()
                     digest = hashlib.sha256(pe.read_bytes()).hexdigest()
                     self.assertIn(f"{digest}  {pe.name}", checksums)
-                    result = subprocess.run([pe, *case["args"]], capture_output=True, timeout=10)
+                    result = observe_windows([pe, *case["args"]], 10)
                     print(f"{config}/{case['id']} sha256={digest} exit={result.returncode} "
                           f"stdout={result.stdout.hex()} stderr={result.stderr.hex()}", flush=True)
                     self.assertEqual(Observation(result.returncode, result.stdout, result.stderr),
@@ -2366,7 +2393,7 @@ class WindowsAppType(unittest.TestCase):
                 digest = hashlib.sha256(pe.read_bytes()).hexdigest()
                 self.assertEqual(digest, hashes[pe.name])
                 # GUI children exercise returning setters and fatal IDs that skip the dialog.
-                result = subprocess.run([pe], capture_output=True, timeout=8)
+                result = observe_windows([pe], 8)
                 out, err = byte_identity(result.stdout), byte_identity(result.stderr)
                 print(f"{name} {digest} exit={result.returncode} stdout={out} stderr={err}", flush=True)
                 self.assertEqual((result.returncode, out, err), (expected[0], byte_identity(expected[1]), expected[2]))
@@ -2625,9 +2652,10 @@ class Console(Workspace):
         data, symbols = bounded_fixture(pe)
         layout = Layout(data)
         ctx = self.compile(pe)["context"]
-        self.assertEqual(ctx["execution_imports"], [])
-        self.assertEqual([s["name"] for d in ctx["load_imports"] for s in d["symbols"]], ["GetLastError"])
-        self.assertEqual(len(ctx["calls"]), 1)
+        # ExitProcess belongs to the process-exit entry; the program's dead call keeps GetLastError unexecuted.
+        self.assertEqual(ctx["execution_imports"], [{"dll": "kernel32.dll", "name": "ExitProcess"}])
+        self.assertEqual([s["name"] for d in ctx["load_imports"] for s in d["symbols"]], ["ExitProcess", "GetLastError"])
+        self.assertEqual(len([row for row in ctx["calls"] if int(row["caller_rva"], 16) == entry(data)]), 1)
         proof, = ctx["branch_proofs"]
         self.assertEqual((proof["instruction_rva"], proof["taken"], proof["fallthrough_rva"]),
                          (hex(symbols["guard"]), True, hex(symbols["dead_call"])))
@@ -2886,7 +2914,8 @@ class Console(Workspace):
 
     def test_bounded_zero_filled_terminator(self):
         original, symbols = bounded_fixture()
-        data = bytearray(original)
+        # Truncating the table's section also drops the process-exit entry linked after it.
+        data = program_image(original)
         layout = Layout(data)
         end = symbols["one_table"] + 16
         section = layout.section_header(end)
@@ -3159,8 +3188,9 @@ class Console(Workspace):
                         result = self.program()
                         stdout = result.stdout
                     if variant == "fault":
+                        # The process-exit entry's frame and return address sit above the program's.
                         self.assertEqual((result.returncode, stdout, result.stderr),
-                                         (125, b"", b"forge: guest memory fault address=0xb0000f90 access=1 reason=2\n"))
+                                         (125, b"", b"forge: guest memory fault address=0xb0000f60 access=1 reason=2\n"))
                     else:
                         check_observation("windows", variant, "file" if base else "pipe", result.returncode, stdout, result.stderr)
 
@@ -3348,8 +3378,11 @@ class Console(Workspace):
                        "--diagnostics-format", "json", "--output", self.dir / "observer")
         self.assertEqual(observer.returncode, 1)
         observation = json.loads(observer.stderr)
+        # The process-exit entry is valid; the clang-built program it calls has no unwind record.
+        observer_entry = Layout((FIXTURES / "virtual-protect-reference.exe").read_bytes())
         self.assertEqual((observation["stage"], observation["code"], observation["context"]["entry_rva"]),
-                         ("entry", "ENTRY_INVALID_START", "0x1000"))
+                         ("lifting", "LIFT_UNSUPPORTED_CONTROL_FLOW", hex(observer_entry.u32(observer_entry.opt + 16))))
+        self.assertIn("cannot recover leaf at 0x1000", observation["message"])
         imports = observation["context"]["load_imports"][0]["symbols"]
         self.assertEqual({sym["name"] for sym in imports if not sym["catalogued_service"]},
                          {"GetSystemInfo", "VirtualAlloc", "VirtualFree"})
@@ -3452,7 +3485,8 @@ class Console(Workspace):
                     if arg == "newmode":
                         expected = (125, b"", b"forge: unsupported MSVCRT __getmainargs new-handler mode\n")
                     elif arg == "uninitialized":
-                        expected = (125, b"", b"forge: guest memory fault address=0x70000fb4 access=1 reason=4\n")
+                        # The process-exit entry's frame and return address sit above the program's.
+                        expected = (125, b"", b"forge: guest memory fault address=0x70000f84 access=1 reason=4\n")
                     elif arg == "partial":
                         # All eight bytes were initialized. This store replaces their high half.
                         address = (0xffffffff << 32) | (mode_va & 0xffffffff)
@@ -3511,7 +3545,7 @@ class Console(Workspace):
                     self.assertEqual(tagged.stderr, b"")
                     output.seek(0)
                     self.assertEqual(output.read().splitlines()[-1],
-                                     b"return 42" if name == "import-tail" else b"exit 57")
+                                     b"exit 42" if name == "import-tail" else b"exit 57")
 
         data, symbols = bounded_fixture(image("import-tail"))
         layout = Layout(data)
@@ -3618,7 +3652,7 @@ class Console(Workspace):
                         PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
                     result = run(self.output, "run", "0", "0", "0", "0", check=True)
                     values = [hex(base + symbols[handler]) if handler else "0" for handler in calls]
-                    occurrence = [*(f"matherr {value}" for value in values), "return 42",
+                    occurrence = [*(f"matherr {value}" for value in values), "exit 42",
                                   f"retained {values[-1]}"]
                     self.assertEqual(result.stderr, "")
                     self.assertEqual(result.stdout.splitlines()[-2 * len(occurrence):], occurrence * 2)
@@ -3677,10 +3711,11 @@ class Console(Workspace):
                 with self.subTest(pe=filename, base=hex(base)):
                     if base == preferred:
                         diagnostic = self.compile(pe)
-                        directory, = diagnostic["context"]["load_imports"]
-                        slot, = directory["symbols"]
-                        self.assertEqual((directory["dll"].lower(), slot["name"], slot["catalogued_service"]),
-                                         ("msvcrt.dll", "_amsg_exit", True))
+                        # The process-exit entry ends the program's statically reachable return.
+                        self.assertEqual([(directory["dll"].lower(), slot["name"], slot["catalogued_service"])
+                                          for directory in diagnostic["context"]["load_imports"]
+                                          for slot in directory["symbols"]],
+                                         [("msvcrt.dll", "_amsg_exit", True), ("kernel32.dll", "ExitProcess", True)])
                     else:
                         run(CONTRACT, "--guest-base", hex(base), pe, self.output, OPT, LLC,
                             "/usr/bin/xcrun", *LINK, check=True)
@@ -3838,8 +3873,9 @@ class Console(Workspace):
 
         # Clang emits INT3 in the caller after CALL rel32. Even an incomplete instruction
         # here must be irrelevant to recovery when no other edge reaches this byte.
-        call, = diagnostic["context"]["calls"]
         data = bytearray(pe.read_bytes())
+        # The program's own call; the process-exit entry's call to the program is the other.
+        call, = [row for row in diagnostic["context"]["calls"] if int(row["caller_rva"], 16) == entry(data)]
         offset = Layout(data).file_offset(int(call["instruction_rva"], 16))
         self.assertEqual((data[offset], data[offset + 5]), (0xe8, 0xcc))
         data[offset + 5] = 0x0f
@@ -3912,7 +3948,7 @@ class Native(Workspace):
                         lines = result.stdout.splitlines()
                         self.assertTrue(lines, result)
                         self.assertEqual(lines[0].split()[:2], ["entry", str(base)])
-                        self.assertEqual(lines[-1], "return 42")
+                        self.assertEqual(lines[-1], "exit 42")
 
                 if name == "dynamic-tls-abi":
                     _, symbols = bounded_fixture(pe)
@@ -3975,7 +4011,7 @@ class Native(Workspace):
             PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
         result = run(self.output, "run", "0", "0", "0", "0", check=True)
         self.assertEqual(result.stderr, "")
-        self.assertEqual(result.stdout.splitlines()[-2:], ["return 42"] * 2)
+        self.assertEqual(result.stdout.splitlines()[-2:], ["exit 42"] * 2)
 
     def test_initializer_outcomes(self):
         opaque = "forge: unsupported guest access to a native callback return slot\n"
@@ -4197,7 +4233,7 @@ class Native(Workspace):
             PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
         result = run(self.output, "run", "0", "0", "0", "0", check=True)
         self.assertEqual(result.stderr, "")
-        self.assertEqual(result.stdout.splitlines()[-2:], ["return 42"] * 2)
+        self.assertEqual(result.stdout.splitlines()[-2:], ["exit 42"] * 2)
 
     def test_installed_filter_preserves_terminal_fault(self):
         self.compile(image("top-level-filter-fault"))
@@ -4209,7 +4245,7 @@ class Native(Workspace):
         pe = image("import-register")
         diagnostic = self.compile(pe)
         self.assertEqual({row["name"] for row in diagnostic["context"]["imports"]},
-                         {"Sleep", "GetLastError", "SetLastError"})
+                         {"Sleep", "GetLastError", "SetLastError", "ExitProcess"})
         result = run(self.output)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (42, "", ""))
 
@@ -4335,7 +4371,7 @@ class Native(Workspace):
         run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
             PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
         result = run(self.output, "argv", "two words", "", "four", "", check=True)
-        self.assertEqual(result.stdout.splitlines()[-2:], ["return 9", "return 4"])
+        self.assertEqual(result.stdout.splitlines()[-2:], ["exit 9", "exit 4"])
         self.assertEqual(result.stderr, "")
 
     def test_service_buffer_image_selection(self):
@@ -4439,8 +4475,8 @@ class Native(Workspace):
         run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
             PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
         result = run(self.output, "run", "0", "0", "0", "0", check=True)
-        self.assertEqual([row for row in result.stdout.splitlines() if row.startswith("return ")],
-                         ["return 41", "return 41"])
+        self.assertEqual([row for row in result.stdout.splitlines() if row.startswith("exit ")],
+                         ["exit 41", "exit 41"])
 
     def test_linker_import_thunks(self):
         result = self.compile(image("import-thunk"))
@@ -4498,7 +4534,7 @@ class Native(Workspace):
                 run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
                     PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
                 process = run(self.output, "run", "0", "0", check=True)
-                self.assertEqual(process.stdout.splitlines()[-1], f"return {expected}")
+                self.assertEqual(process.stdout.splitlines()[-1], f"exit {expected}")
                 self.assertEqual(process.stderr, "")
                 run(*args, self.output, OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
                 program = run(self.output)

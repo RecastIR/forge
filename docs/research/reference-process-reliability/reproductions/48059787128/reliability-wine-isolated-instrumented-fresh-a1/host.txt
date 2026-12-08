@@ -1,0 +1,7 @@
+source_run=48057348286
+executables_sha256=6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed
+kernel=7.0.0-1020-azure
+mmap_rnd_bits=
+image=20261129.29.1
+processors=2
+reference_image=sha256:35527898dcd60c43dc28dab6d85700421fd3de4188bfcf8543e85b42f817730d

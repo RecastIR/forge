@@ -1,0 +1,125 @@
+{
+ "completed": [
+  {
+   "label": "amsg-marker-control",
+   "launches": 14515,
+   "status": 42,
+   "streams": "3339afabeed73a0cfa4640d9ae773b90199abb6383047c970486b2e4c6434f9f"
+  },
+  {
+   "label": "amsg-unused",
+   "launches": 14513,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  },
+  {
+   "label": "dynamic-tls",
+   "launches": 14517,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  },
+  {
+   "label": "matherr-direct",
+   "launches": 14517,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  },
+  {
+   "label": "stream-11-file",
+   "launches": 14517,
+   "status": 42,
+   "streams": "6621f9edb0cd025f1f673449cf0ec963858ea4be038ca93f4fac7cd5cd1bde3a"
+  },
+  {
+   "label": "stream-11-pipe",
+   "launches": 14517,
+   "status": 42,
+   "streams": "6621f9edb0cd025f1f673449cf0ec963858ea4be038ca93f4fac7cd5cd1bde3a"
+  },
+  {
+   "label": "stream-47-file",
+   "launches": 14516,
+   "status": 42,
+   "streams": "416ced27c64a80195e950cf1323530ac07ab8289965c45d988cdc192752edf1f"
+  },
+  {
+   "label": "stream-47-pipe",
+   "launches": 14517,
+   "status": 42,
+   "streams": "416ced27c64a80195e950cf1323530ac07ab8289965c45d988cdc192752edf1f"
+  }
+ ],
+ "not_completed": [
+  {
+   "line": 13264,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.015
+   }
+  },
+  {
+   "line": 13819,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.016
+   }
+  },
+  {
+   "line": 85175,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.015
+   }
+  },
+  {
+   "line": 92735,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.0
+   }
+  },
+  {
+   "line": 92856,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.015
+   }
+  },
+  {
+   "line": 110799,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.0
+   }
+  },
+  {
+   "line": 113351,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": null,
+    "seconds": 20.016
+   }
+  }
+ ],
+ "note": "Launches that did not complete are kept verbatim with their line number. Completed launches are counted by label, status and stream digest; their durations are omitted.",
+ "schema": "forge.reference-process-launch-reduction.v1",
+ "source": {
+  "lines": 116136,
+  "path": "isolated/launches.jsonl",
+  "sha256": "1bead69806acf30341e7183f2843c09968354fa70f9d15058d52897c4c6ec101",
+  "size": 18856505
+ }
+}

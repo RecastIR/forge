@@ -1,0 +1,248 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\crt-amsg-marker-control.exe"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "eof-after-cleanup",
+  "late_snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 4062.5,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 724
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4820
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5552
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 1760
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      1348
+    ],
+    "processes": {
+      "1348": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-amsg-marker-control.exe",
+        "minidump": {
+          "path": "guest-1348.dmp",
+          "size": 18270
+        },
+        "modules": [
+          "crt-amsg-marker-control.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 1876,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.015
+    },
+    {
+      "event": "running",
+      "seconds": 0.015
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit-and-eof",
+      "seconds": 20.0
+    },
+    {
+      "event": "snapshot",
+      "seconds": 21.015
+    },
+    {
+      "event": "diagnostic-window-expired",
+      "seconds": 51.031,
+      "seconds_waited": 30.0
+    },
+    {
+      "event": "terminated",
+      "seconds": 52.047
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.047,
+      "stream": "stdout"
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.047,
+      "stream": "stderr"
+    }
+  ],
+  "open_streams": [
+    "stdout",
+    "stderr"
+  ],
+  "phase": "awaiting-exit-and-eof",
+  "pid": 1348,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "pipe",
+    "stdout": "pipe"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 4062.5,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 724
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4820
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5552
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 1760
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      1348
+    ],
+    "processes": {
+      "1348": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-amsg-marker-control.exe",
+        "minidump": {
+          "path": "guest-1348.dmp",
+          "size": 18270
+        },
+        "modules": [
+          "crt-amsg-marker-control.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 1876,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {
+    "stderr": {
+      "eof_seconds": 52.047000000000025,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "eof_seconds": 52.047000000000025,
+      "error": null,
+      "sha256": "08f271887ce94707da822d5263bae19d5519cb3614e0daedc4c7ce5dab7473f1",
+      "size": 1
+    }
+  },
+  "timeout_seconds": 20
+}

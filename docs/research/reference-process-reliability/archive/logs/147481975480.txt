@@ -1,0 +1,42 @@
+﻿2026-12-08T13:12:55.3473569Z Current runner version: '2.338.2'
+2026-12-08T13:12:55.3494371Z ##[group]Runner Image Provisioner
+2026-12-08T13:12:55.3495073Z Hosted Compute Agent
+2026-12-08T13:12:55.3495526Z Version: 20261111.635
+2026-12-08T13:12:55.3496025Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:12:55.3496594Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:12:55.3497126Z Worker ID: {7c1438f4-cd5a-40d6-a675-4ff5c9964885}
+2026-12-08T13:12:55.3497695Z Region: centralus
+2026-12-08T13:12:55.3498099Z Cloud: Azure
+2026-12-08T13:12:55.3498506Z ##[endgroup]
+2026-12-08T13:12:55.3499530Z ##[group]Operating System
+2026-12-08T13:12:55.3500027Z Microsoft Windows Server 2022
+2026-12-08T13:12:55.3500493Z 10.0.20348
+2026-12-08T13:12:55.3500877Z Datacenter
+2026-12-08T13:12:55.3501284Z ##[endgroup]
+2026-12-08T13:12:55.3501686Z ##[group]Runner Image
+2026-12-08T13:12:55.3502120Z Image: windows-2022
+2026-12-08T13:12:55.3502583Z Version: 20261129.381.1
+2026-12-08T13:12:55.3504348Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T13:12:55.3505586Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T13:12:55.3506345Z ##[endgroup]
+[forge-excerpt: 300 lines omitted]
+2026-12-08T13:13:18.9155161Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T13:13:18.9155491Z   ISOLATED_SECONDS: 600
+2026-12-08T13:13:18.9155750Z   PUSH_ARMS: windows-isolated
+2026-12-08T13:13:18.9156167Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T13:13:18.9156558Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T13:13:18.9156891Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 30
+2026-12-08T13:13:18.9157167Z ##[endgroup]
+2026-12-08T13:14:33.1199022Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.015}
+2026-12-08T13:14:58.5716588Z {"label": "stream-47-file", "outcome": "timeout", "phase": null, "seconds": 20.016}
+2026-12-08T13:19:59.5182024Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.015}
+2026-12-08T13:20:48.9765634Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.0}
+2026-12-08T13:21:09.5201644Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.015}
+2026-12-08T13:22:39.5483515Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.0}
+2026-12-08T13:23:09.5403784Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.016}
+2026-12-08T13:23:20.6006467Z {"arm": "windows-isolated", "variant": "baseline-vm3", "launches": 116136, "failures": 7, "unstable_labels": []}
+2026-12-08T13:23:20.6273879Z ##[error]Process completed with exit code 1.
+2026-12-08T13:23:20.6425561Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T13:23:20.6426495Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T13:23:20.6427300Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

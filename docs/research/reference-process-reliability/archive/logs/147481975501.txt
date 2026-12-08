@@ -1,0 +1,67 @@
+﻿2026-12-08T13:12:56.0590572Z Current runner version: '2.338.2'
+2026-12-08T13:12:56.0615506Z ##[group]Runner Image Provisioner
+2026-12-08T13:12:56.0616255Z Hosted Compute Agent
+2026-12-08T13:12:56.0616759Z Version: 20261111.635
+2026-12-08T13:12:56.0617306Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:12:56.0617930Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:12:56.0618495Z Worker ID: {9b6478e8-db0e-4318-af6b-88df3a13f35f}
+2026-12-08T13:12:56.0619079Z Region: westus3
+2026-12-08T13:12:56.0619535Z Cloud: Azure
+2026-12-08T13:12:56.0620000Z ##[endgroup]
+2026-12-08T13:12:56.0621184Z ##[group]Operating System
+2026-12-08T13:12:56.0621737Z Microsoft Windows Server 2022
+2026-12-08T13:12:56.0622237Z 10.0.20348
+2026-12-08T13:12:56.0622658Z Datacenter
+2026-12-08T13:12:56.0623107Z ##[endgroup]
+2026-12-08T13:12:56.0623533Z ##[group]Runner Image
+2026-12-08T13:12:56.0624020Z Image: windows-2022
+2026-12-08T13:12:56.0624474Z Version: 20261129.381.1
+2026-12-08T13:12:56.0626406Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T13:12:56.0627749Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T13:12:56.0628556Z ##[endgroup]
+[forge-excerpt: 300 lines omitted]
+2026-12-08T13:13:22.0668319Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T13:13:22.0668639Z   ISOLATED_SECONDS: 600
+2026-12-08T13:13:22.0668865Z   PUSH_ARMS: windows-isolated
+2026-12-08T13:13:22.0669232Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T13:13:22.0669605Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T13:13:22.0669917Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 30
+2026-12-08T13:13:22.0670162Z ##[endgroup]
+2026-12-08T13:14:16.3395343Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit, process_terminated=True, last_observation=terminated
+2026-12-08T13:14:16.3396936Z {"label": "stream-11-file", "outcome": "timeout", "phase": "awaiting-exit", "seconds": 52.797}
+2026-12-08T13:15:08.9027115Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:15:08.9028843Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.563}
+2026-12-08T13:16:01.3939685Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit, process_terminated=True, last_observation=terminated
+2026-12-08T13:16:01.3941342Z {"label": "stream-47-file", "outcome": "timeout", "phase": "awaiting-exit", "seconds": 52.5}
+2026-12-08T13:16:53.7522810Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:16:53.7524591Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.328}
+2026-12-08T13:17:46.2928501Z retained forge.reference-lifecycle.v1 for crt-matherr-direct: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:17:46.2930280Z {"label": "matherr-direct", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.484}
+2026-12-08T13:18:38.8793166Z retained forge.reference-lifecycle.v1 for executable-dynamic-tls: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:18:38.8794983Z {"label": "dynamic-tls", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.672}
+2026-12-08T13:19:31.5804795Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:19:31.5806554Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.656}
+2026-12-08T13:20:24.0765590Z retained forge.reference-lifecycle.v1 for crt-amsg-marker-control: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:20:24.0767564Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.422}
+2026-12-08T13:21:21.0487990Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit, process_terminated=True, last_observation=terminated
+2026-12-08T13:21:21.0489627Z {"label": "stream-11-file", "outcome": "timeout", "phase": "awaiting-exit", "seconds": 57.094}
+2026-12-08T13:22:13.9309871Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:22:13.9311772Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.75}
+2026-12-08T13:23:06.4448047Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit, process_terminated=True, last_observation=terminated
+2026-12-08T13:23:06.4449358Z {"label": "stream-47-file", "outcome": "timeout", "phase": "awaiting-exit", "seconds": 52.516}
+2026-12-08T13:23:59.1685547Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:23:59.1687380Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.843}
+2026-12-08T13:24:51.7367145Z retained forge.reference-lifecycle.v1 for crt-matherr-direct: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:24:51.7368839Z {"label": "matherr-direct", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.578}
+2026-12-08T13:25:44.5045595Z retained forge.reference-lifecycle.v1 for executable-dynamic-tls: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:25:44.5047414Z {"label": "dynamic-tls", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.75}
+2026-12-08T13:26:37.1389818Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:26:37.1391588Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.657}
+2026-12-08T13:27:29.5650882Z retained forge.reference-lifecycle.v1 for crt-amsg-marker-control: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:27:29.5652775Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.422}
+2026-12-08T13:27:29.6670460Z {"arm": "windows-isolated", "variant": "instrumented-vmload", "launches": 16, "failures": 16, "unstable_labels": []}
+2026-12-08T13:27:29.6957727Z ##[error]Process completed with exit code 1.
+2026-12-08T13:27:29.7144407Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T13:27:29.7145873Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T13:27:29.7146473Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

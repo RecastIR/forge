@@ -3,10 +3,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
 import tempfile
+
+import lifecycle
 
 
 def stream_digest(data):
@@ -49,33 +52,113 @@ class CaptureParentFailure(RuntimeError):
     The message is the established one. The parent's own exit status, whether it
     wrote its readiness record, and its complete captured streams (None when not
     captured) are kept so that a caller can interpret the parent's protocol itself.
+    `record` is the forge.wine-capture-failure.v2 record. Its `failure_record`
+    classifies the parent's own report, and `attribution` is `capture-parent` only
+    when the parent demonstrably reported; otherwise it is `unresolved`. A missing
+    record never attributes the failure to Wine: the parent may not have run, may
+    have been killed, or may have lost its record and stderr together.
     """
 
-    def __init__(self, message, returncode, ready, stdout, stderr):
+    def __init__(self, message, returncode, ready, stdout, stderr, record=None):
         super().__init__(message)
         self.returncode = returncode
         self.ready = ready
         self.stdout = stdout
         self.stderr = stderr
+        self.record = record
 
 
-def launch(pe, args, wine, **streams):
-    if not wine:
-        with open(os.devnull, "rb") as stdin:
-            return subprocess.run([pe, *args], stdin=stdin, timeout=20, **streams)
+def stream_identity(data):
+    return None if data is None else {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
+
+# capture.c's report_failure() format and each category's exit status.
+FAILURE_RECORD = re.compile(r"category=(usage|operation|capture|loader) code=0x([0-9a-f]{8})(?: detail=([^\n]*))?\n")
+CATEGORY_STATUS = {"loader": 1, "operation": 2, "capture": 3, "usage": 64}
+PUBLICATION_FAILURE = re.compile(rb"failure record not published: (create|write|flush|close|rename|format) "
+                                 rb"\(Win32 (\d+)\)")
+
+
+def classify_failure_record(status, text, temporary_left, stderr):
+    """Classify the capture parent's failure report and attribute the failure.
+
+    States: `valid` (complete, well-formed and consistent with the exit status),
+    `inconsistent` (well-formed but for another status), `malformed` (present but
+    not one complete record), `publication-failed` (the parent reported on stderr
+    that it could not publish), `incomplete-publication` (only its temporary file
+    remains) and `missing`. Only `valid`, or `publication-failed` with one of the
+    parent's category statuses, shows that the parent itself reported; every other
+    state leaves the failure unresolved.
+    """
+    published = PUBLICATION_FAILURE.search(stderr or b"")
+    if text is not None:
+        match = FAILURE_RECORD.fullmatch(text)
+        if match is None:
+            state = {"state": "malformed"}
+        else:
+            category, code, detail = match.groups()
+            state = {"state": "valid" if CATEGORY_STATUS[category] == status else "inconsistent",
+                     "category": category, "code": int(code, 16), "detail": detail}
+    elif published:
+        state = {"state": "publication-failed", "step": published.group(1).decode(),
+                 "win32_error": int(published.group(2))}
+    elif temporary_left:
+        state = {"state": "incomplete-publication"}
+    else:
+        state = {"state": "missing"}
+    reported_by_parent = state["state"] == "valid" or (state["state"] == "publication-failed"
+                                                       and status in CATEGORY_STATUS.values())
+    attribution = "capture-parent" if reported_by_parent else "unresolved"
+    return state, attribution
+
+
+def capture_failure_record(pe, args, run, work):
+    """Describe a failed capture parent from its work directory and exit status."""
+    reported = work / "failure"
+    text = reported.read_text("utf-8", "replace") if reported.is_file() else None
+    state, attribution = classify_failure_record(run.returncode, text, (work / "failure.tmp").is_file(), run.stderr)
+    return {"schema": "forge.wine-capture-failure.v2", "pe": pe.name, "args": list(args),
+            "parent_exit": run.returncode, "ready": (work / "ready").is_file(),
+            "exit_record": (work / "exit.bin").is_file(),
+            "parent_failure": text, "failure_record": state, "attribution": attribution,
+            "stdout": stream_identity(run.stdout), "stderr": stream_identity(run.stderr),
+            "lifecycle": getattr(run, "lifecycle", None)}
+
+
+def launch(pe, args, wine, private=False, **streams):
+    """Run one guest PE natively or under Wine's capture parent.
+
+    A missed deadline raises lifecycle.LifecycleTimeout (a TimeoutExpired) whose
+    lifecycle record is retained before the exception propagates.
+    """
+    try:
+        if not wine:
+            with open(os.devnull, "rb") as stdin:
+                return lifecycle.run([pe, *args], 20, stdin=stdin, private=private, **streams)
+        return launch_wine(pe, args, wine, private, **streams)
+    except (lifecycle.LifecycleTimeout, lifecycle.ObserverFailure) as error:
+        lifecycle.retain(error.lifecycle, Path(pe).stem)
+        raise
+
+
+def launch_wine(pe, args, wine, private, **streams):
     app = "Z:" + str(pe).replace("/", "\\")
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
         (work / "command.bin").write_bytes(subprocess.list2cmdline([app, *args]).encode("utf-16-le"))
-        run = subprocess.run([wine, r"Z:\opt\forge\capture.exe", app, "65536", "inherit"],
-                             cwd=work, timeout=30, **streams)
+        run = lifecycle.run([wine, r"Z:\opt\forge\capture.exe", app, "65536", "inherit"], 30,
+                            cwd=work, private=private, **streams)
         ready = (work / "ready").is_file()
         if run.returncode or not ready:
+            record = capture_failure_record(pe, args, run, work)
             detail = (run.stderr or b"")[-512:]
-            raise CaptureParentFailure(f"Wine capture parent failed before reporting {pe.name} {args}: "
-                                       f"exit {run.returncode}, stderr {detail!r}",
-                                       run.returncode, ready, run.stdout, run.stderr)
+            failure = CaptureParentFailure(f"Wine capture parent failed before reporting {pe.name} {args}: "
+                                           f"exit {run.returncode}, stderr {detail!r}",
+                                           run.returncode, ready, run.stdout, run.stderr, record)
+            retained = lifecycle.retain(record, f"{Path(pe).stem}-capture-parent")
+            if retained is None:
+                print(json.dumps(record, sort_keys=True), file=sys.stderr, flush=True)
+            raise failure
         status, = struct.unpack("<I", (work / "exit.bin").read_bytes())
         return subprocess.CompletedProcess([pe, *args], status, run.stdout, run.stderr)
 
@@ -142,6 +225,8 @@ def retain_stream_timeout(prefix, case, redirect, wine, error):
                                            "sha256": hashlib.sha256(raw).hexdigest()}
         else:
             detail["streams"][stream] = {"retained": False, "reason": "partial stream unavailable"}
+    if getattr(error, "lifecycle", None) is not None:
+        detail["lifecycle"] = error.lifecycle
     prefix.with_suffix(".timeout.json").write_text(json.dumps(detail, indent=2) + "\n", encoding="utf-8")
 
 
@@ -152,14 +237,14 @@ def observe_stream_case(pe, case, redirect, destination, expected, wine):
     private = not wine and case in (36, 37)
     try:
         if redirect == "pipe":
-            run = launch(pe, args, wine, capture_output=True)
+            run = launch(pe, args, wine, private=private, capture_output=True)
             stdout, stderr = run.stdout, run.stderr
             if not private:
                 out.write_bytes(stdout)
                 err.write_bytes(stderr)
         elif private:
             with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
-                run = launch(pe, args, wine, stdout=output, stderr=errors)
+                run = launch(pe, args, wine, private=True, stdout=output, stderr=errors)
                 output.seek(0)
                 errors.seek(0)
                 stdout, stderr = output.read(), errors.read()

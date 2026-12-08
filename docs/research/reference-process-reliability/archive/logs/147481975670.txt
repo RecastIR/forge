@@ -1,0 +1,43 @@
+﻿2026-12-08T13:12:56.2914709Z Current runner version: '2.338.2'
+2026-12-08T13:12:56.2941459Z ##[group]Runner Image Provisioner
+2026-12-08T13:12:56.2942313Z Hosted Compute Agent
+2026-12-08T13:12:56.2942861Z Version: 20261111.635
+2026-12-08T13:12:56.2943476Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:12:56.2944158Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:12:56.2944786Z Worker ID: {8121f0cf-8405-4de2-abbe-0fed698c0b93}
+2026-12-08T13:12:56.2945460Z Region: westus2
+2026-12-08T13:12:56.2945951Z Cloud: Azure
+2026-12-08T13:12:56.2946414Z ##[endgroup]
+2026-12-08T13:12:56.2947756Z ##[group]Operating System
+2026-12-08T13:12:56.2948379Z Microsoft Windows Server 2022
+2026-12-08T13:12:56.2948952Z 10.0.20348
+2026-12-08T13:12:56.2949435Z Datacenter
+2026-12-08T13:12:56.2949981Z ##[endgroup]
+2026-12-08T13:12:56.2950511Z ##[group]Runner Image
+2026-12-08T13:12:56.2951039Z Image: windows-2022
+2026-12-08T13:12:56.2951546Z Version: 20261129.381.1
+2026-12-08T13:12:56.2952977Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T13:12:56.2954486Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T13:12:56.2955373Z ##[endgroup]
+[forge-excerpt: 210 lines omitted]
+2026-12-08T13:13:12.8576879Z [36;1m  directory=evidence/suite-$repetition[0m
+2026-12-08T13:13:12.8577159Z [36;1m  mkdir -p "$directory"[0m
+2026-12-08T13:13:12.8577386Z [36;1m  started=$(date +%s)[0m
+2026-12-08T13:13:12.8577815Z [36;1m  if FORGE_LIFECYCLE_EVIDENCE="$PWD/$directory/lifecycle" GITHUB_OUTPUT="$directory/stages.txt" \[0m
+2026-12-08T13:13:12.8578590Z [36;1m      ./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe "$directory" \[0m
+2026-12-08T13:13:12.8579372Z [36;1m      > "$directory/log.txt" 2>&1; then outcome=success; else outcome=failure; failures=$((failures + 1)); fi[0m
+2026-12-08T13:13:12.8580083Z [36;1m  echo "repetition=$repetition outcome=$outcome seconds=$(( $(date +%s) - started ))" | tee -a evidence/suite.txt[0m
+2026-12-08T13:13:12.8580564Z [36;1mdone[0m
+2026-12-08T13:13:12.8580748Z [36;1mtest "$failures" = 0[0m
+2026-12-08T13:13:12.8597689Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+[forge-excerpt: 4 lines omitted]
+2026-12-08T13:13:12.8599111Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 30
+2026-12-08T13:13:12.8599415Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T13:13:12.8599705Z ##[endgroup]
+2026-12-08T13:13:28.1070491Z repetition=1 outcome=success seconds=15
+2026-12-08T13:13:37.3276060Z repetition=2 outcome=success seconds=9
+2026-12-08T13:13:46.5610554Z repetition=3 outcome=success seconds=9
+2026-12-08T13:13:46.5771147Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T13:13:46.5771786Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T13:13:46.5772389Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 65 lines omitted]

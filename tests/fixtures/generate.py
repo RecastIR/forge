@@ -8,8 +8,33 @@ import tempfile
 import provider_pair
 
 
+# The lists of executables that the Windows reference environment runs.
+REFERENCE_LISTS = Path(__file__).resolve().parents[1] / "differential/reference"
+WINDOWS_REFERENCES = (REFERENCE_LISTS / "executable-inputs.txt", REFERENCE_LISTS / "virtual-query-inputs.txt",
+                      REFERENCE_LISTS / "termination/inputs.txt")
+EXIT_ENTRY_SYMBOL = "forge_process_entry"
+# Returning from a raw /entry point exits only the main thread. The process ends when its last
+# thread does, and a loader worker can keep it alive indefinitely
+# (docs/research/reference-process-reliability.md#findings). This process entry calls the
+# program's own entry and passes its result to ExitProcess: the deterministic form of the outcome
+# that a returning entry produces when the main thread is the last thread.
+EXIT_ENTRY = """.text
+.globl {symbol}
+.seh_proc {symbol}
+{symbol}:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    callq {entry}
+    movl %eax, %ecx
+    callq *__imp_ExitProcess(%rip)
+.seh_endproc
+"""
+
+
 def generate(output, mc, link, dlltool, clang, readobj):
     output.mkdir(parents=True, exist_ok=True)
+    windows_references = {name for listed in WINDOWS_REFERENCES for name in listed.read_text().split()}
     metadata = Path(__file__).with_name("metadata.s").read_text()
     stub = ".text\n.globl entry\nentry:\n  retq\n"
     helper = ".text\n.globl __delayLoadHelper2\n__delayLoadHelper2:\n  retq\n"
@@ -38,8 +63,22 @@ def generate(output, mc, link, dlltool, clang, readobj):
         def run(*args):
             subprocess.run(args, cwd=work, check=True)
 
+        def process_exit(args):
+            """Route a Windows reference executable's process entry through ExitProcess."""
+            args = [str(arg) for arg in args]
+            output = next((arg[len("/out:"):] for arg in args if arg.startswith("/out:")), None)
+            if output is None or Path(output).name not in windows_references or "/dll" in args:
+                return args
+            [flag] = [arg for arg in args if arg.startswith("/entry:")]
+            entry = flag[len("/entry:"):]
+            wrapper = work / f"process-exit-{entry}.s"
+            wrapper.write_text(EXIT_ENTRY.format(symbol=EXIT_ENTRY_SYMBOL, entry=entry))
+            run(mc, "-triple=x86_64-pc-windows-msvc", "-filetype=obj", wrapper, "-o", wrapper.with_suffix(".obj"))
+            linked = ["/entry:" + EXIT_ENTRY_SYMBOL if arg == flag else arg for arg in args]
+            return [*linked, wrapper.with_suffix(".obj").name, "KERNEL32.dll.lib"]
+
         def link_image(*args):
-            run(link, "/threads:1", *args)
+            run(link, "/threads:1", *process_exit(args))
 
         for dll, exports in definitions.items():
             # Import libraries use the public spelling, including NONAME ordinals.

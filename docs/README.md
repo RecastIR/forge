@@ -63,5 +63,6 @@ the user guides above for current support.
 - [Resolver and region-cache measurements (MEM.1b.1)](research/region-cache-measurements.md)
 - [Backing storage and sparse commitment measurements (MEM.1b.2)](research/backing-storage-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
+- [Windows and Wine reference-process reliability (CI.4)](research/reference-process-reliability.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
 

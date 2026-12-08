@@ -1,0 +1,67 @@
+﻿2026-12-08T13:34:34.5335805Z Current runner version: '2.338.2'
+2026-12-08T13:34:34.5361917Z ##[group]Runner Image Provisioner
+2026-12-08T13:34:34.5362738Z Hosted Compute Agent
+2026-12-08T13:34:34.5363275Z Version: 20261111.635
+2026-12-08T13:34:34.5363876Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:34:34.5364552Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:34:34.5365210Z Worker ID: {ea665541-c0ae-4644-8ccc-6c4f63bc1554}
+2026-12-08T13:34:34.5365885Z Region: westcentralus
+2026-12-08T13:34:34.5366392Z Cloud: Azure
+2026-12-08T13:34:34.5366880Z ##[endgroup]
+2026-12-08T13:34:34.5368191Z ##[group]Operating System
+2026-12-08T13:34:34.5368812Z Microsoft Windows Server 2022
+2026-12-08T13:34:34.5369440Z 10.0.20348
+2026-12-08T13:34:34.5369914Z Datacenter
+2026-12-08T13:34:34.5370381Z ##[endgroup]
+2026-12-08T13:34:34.5370881Z ##[group]Runner Image
+2026-12-08T13:34:34.5371428Z Image: windows-2022
+2026-12-08T13:34:34.5371955Z Version: 20261129.381.1
+2026-12-08T13:34:34.5373376Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T13:34:34.5374838Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T13:34:34.5375713Z ##[endgroup]
+[forge-excerpt: 320 lines omitted]
+2026-12-08T13:35:05.0358211Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T13:35:05.0358529Z   ISOLATED_SECONDS: 600
+2026-12-08T13:35:05.0358731Z   PUSH_ARMS: windows-load
+2026-12-08T13:35:05.0359068Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T13:35:05.0359467Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T13:35:05.0359781Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 0
+2026-12-08T13:35:05.0360030Z ##[endgroup]
+2026-12-08T13:35:27.2859264Z {"label": "stream-11-file", "outcome": "timeout", "phase": null, "seconds": 20.063}
+2026-12-08T13:35:47.4687070Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": null, "seconds": 20.094}
+2026-12-08T13:36:07.5482834Z {"label": "stream-47-file", "outcome": "timeout", "phase": null, "seconds": 20.093}
+2026-12-08T13:36:27.7039637Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": null, "seconds": 20.157}
+2026-12-08T13:36:47.7628311Z {"label": "matherr-direct", "outcome": "timeout", "phase": null, "seconds": 20.14}
+2026-12-08T13:37:07.8388859Z {"label": "dynamic-tls", "outcome": "timeout", "phase": null, "seconds": 20.047}
+2026-12-08T13:37:27.9283890Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.078}
+2026-12-08T13:37:48.0761742Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.063}
+2026-12-08T13:38:08.9225902Z {"label": "stream-11-file", "outcome": "timeout", "phase": null, "seconds": 20.094}
+2026-12-08T13:38:28.9621177Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": null, "seconds": 20.171}
+2026-12-08T13:38:49.2322065Z {"label": "stream-47-file", "outcome": "timeout", "phase": null, "seconds": 20.094}
+2026-12-08T13:39:09.1347335Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": null, "seconds": 20.078}
+2026-12-08T13:39:29.2944221Z {"label": "matherr-direct", "outcome": "timeout", "phase": null, "seconds": 20.157}
+2026-12-08T13:39:49.5634565Z {"label": "dynamic-tls", "outcome": "timeout", "phase": null, "seconds": 20.093}
+2026-12-08T13:40:09.4731749Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.047}
+2026-12-08T13:40:29.5444195Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.047}
+2026-12-08T13:40:50.2651507Z {"label": "stream-11-file", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T13:41:10.4004504Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": null, "seconds": 20.172}
+2026-12-08T13:41:30.7616812Z {"label": "stream-47-file", "outcome": "timeout", "phase": null, "seconds": 20.297}
+2026-12-08T13:41:50.8284561Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T13:42:10.9847532Z {"label": "matherr-direct", "outcome": "timeout", "phase": null, "seconds": 20.031}
+2026-12-08T13:42:31.0280606Z {"label": "dynamic-tls", "outcome": "timeout", "phase": null, "seconds": 20.172}
+2026-12-08T13:42:51.2141695Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T13:43:11.2811105Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.141}
+2026-12-08T13:43:32.1689413Z {"label": "stream-11-file", "outcome": "timeout", "phase": null, "seconds": 20.188}
+2026-12-08T13:43:52.3680972Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": null, "seconds": 20.203}
+2026-12-08T13:44:12.5192552Z {"label": "stream-47-file", "outcome": "timeout", "phase": null, "seconds": 20.14}
+2026-12-08T13:44:32.6851509Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": null, "seconds": 20.032}
+2026-12-08T13:44:52.7720558Z {"label": "matherr-direct", "outcome": "timeout", "phase": null, "seconds": 20.156}
+2026-12-08T13:45:12.8937205Z {"label": "dynamic-tls", "outcome": "timeout", "phase": null, "seconds": 20.156}
+2026-12-08T13:45:32.9940919Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.078}
+2026-12-08T13:45:53.0510589Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T13:45:53.1551660Z {"arm": "windows-load", "variant": "baseline-load", "launches": 40, "failures": 32, "unstable_labels": []}
+2026-12-08T13:45:53.1788440Z ##[error]Process completed with exit code 1.
+2026-12-08T13:45:53.1951178Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T13:45:53.1951948Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T13:45:53.1952602Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

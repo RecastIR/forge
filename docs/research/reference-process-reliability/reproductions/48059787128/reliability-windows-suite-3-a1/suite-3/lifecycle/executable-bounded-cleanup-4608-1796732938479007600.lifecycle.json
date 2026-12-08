@@ -1,0 +1,240 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\executable-bounded-cleanup.exe"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "eof-after-cleanup",
+  "late_snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 1984.4,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "hosted-compute-agent",
+          "pid": 6072
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 5140
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 648
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1628
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4236
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vds.exe",
+          "pid": 5872
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 6720
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6784
+    ],
+    "processes": {
+      "6784": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "executable-bounded-cleanup.exe",
+        "modules": [
+          "executable-bounded-cleanup.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 5456,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.016
+    },
+    {
+      "event": "running",
+      "seconds": 0.016
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit-and-eof",
+      "seconds": 10.016
+    },
+    {
+      "event": "snapshot",
+      "seconds": 11.016
+    },
+    {
+      "event": "diagnostic-window-expired",
+      "seconds": 41.016,
+      "seconds_waited": 30.0
+    },
+    {
+      "event": "terminated",
+      "seconds": 42.016
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 42.016,
+      "stream": "stdout"
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 42.016,
+      "stream": "stderr"
+    }
+  ],
+  "open_streams": [
+    "stdout",
+    "stderr"
+  ],
+  "phase": "awaiting-exit-and-eof",
+  "pid": 6784,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "pipe",
+    "stdout": "pipe"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 1968.8,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "WaAppAgent.exe",
+          "pid": 3164
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "Runner.Worker.exe",
+          "pid": 6800
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 5140
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 648
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1628
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4236
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vds.exe",
+          "pid": 5872
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6784
+    ],
+    "processes": {
+      "6784": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "executable-bounded-cleanup.exe",
+        "modules": [
+          "executable-bounded-cleanup.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 5456,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {
+    "stderr": {
+      "eof_seconds": 42.01599999999996,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "eof_seconds": 42.01599999999996,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "timeout_seconds": 10
+}

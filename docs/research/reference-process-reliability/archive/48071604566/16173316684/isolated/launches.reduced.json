@@ -1,0 +1,314 @@
+{
+ "completed": [
+  {
+   "label": "probe-crt",
+   "launches": 4,
+   "status": 42,
+   "streams": "f8225832546b7b52a2451fcb04f63a19a1a1ae11270db4cbe8c5c90e5db4ba07"
+  },
+  {
+   "label": "probe-nocrt",
+   "launches": 4,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  }
+ ],
+ "not_completed": [
+  {
+   "line": 3,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.547
+   }
+  },
+  {
+   "line": 4,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.422
+   }
+  },
+  {
+   "line": 5,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 6,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.266
+   }
+  },
+  {
+   "line": 7,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.406
+   }
+  },
+  {
+   "line": 8,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.328
+   }
+  },
+  {
+   "line": 9,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.234
+   }
+  },
+  {
+   "line": 10,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.219
+   }
+  },
+  {
+   "line": 13,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.203
+   }
+  },
+  {
+   "line": 14,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 15,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.234
+   }
+  },
+  {
+   "line": 16,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.235
+   }
+  },
+  {
+   "line": 17,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.281
+   }
+  },
+  {
+   "line": 18,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.375
+   }
+  },
+  {
+   "line": 19,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.625
+   }
+  },
+  {
+   "line": 20,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.437
+   }
+  },
+  {
+   "line": 23,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.312
+   }
+  },
+  {
+   "line": 24,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.641
+   }
+  },
+  {
+   "line": 25,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.187
+   }
+  },
+  {
+   "line": 26,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.297
+   }
+  },
+  {
+   "line": 27,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.203
+   }
+  },
+  {
+   "line": 28,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.438
+   }
+  },
+  {
+   "line": 29,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.281
+   }
+  },
+  {
+   "line": 30,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.328
+   }
+  },
+  {
+   "line": 33,
+   "record": {
+    "label": "stream-11-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.391
+   }
+  },
+  {
+   "line": 34,
+   "record": {
+    "label": "stream-11-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.312
+   }
+  },
+  {
+   "line": 35,
+   "record": {
+    "label": "stream-47-file",
+    "outcome": "timeout",
+    "phase": "awaiting-exit",
+    "seconds": 21.313
+   }
+  },
+  {
+   "line": 36,
+   "record": {
+    "label": "stream-47-pipe",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.391
+   }
+  },
+  {
+   "line": 37,
+   "record": {
+    "label": "matherr-direct",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.578
+   }
+  },
+  {
+   "line": 38,
+   "record": {
+    "label": "dynamic-tls",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.281
+   }
+  },
+  {
+   "line": 39,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.328
+   }
+  },
+  {
+   "line": 40,
+   "record": {
+    "label": "amsg-marker-control",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.313
+   }
+  }
+ ],
+ "note": "Launches that did not complete are kept verbatim with their line number. Completed launches are counted by label, status and stream digest; their durations are omitted.",
+ "schema": "forge.reference-process-launch-reduction.v1",
+ "source": {
+  "lines": 40,
+  "path": "isolated/launches.jsonl",
+  "sha256": "1e0fa61f1e4a2b4f0c94c6bcfe51b36b77493b2dff98e78f3e2224e662d12e98",
+  "size": 4538
+ }
+}

@@ -10,6 +10,9 @@ import subprocess
 import sys
 
 
+SLOW_CHILD_MS = 2000
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -41,6 +44,7 @@ def main():
             import ctypes
             env["user_ui_language"] = ctypes.windll.kernel32.GetUserDefaultUILanguage()
     errors = []
+    lifecycles = {}
 
     def observe(label, program, mode, arguments=()):
         directory = root / f"{label}-{mode}"
@@ -60,6 +64,13 @@ def main():
         except subprocess.TimeoutExpired:
             errors.append(f"{directory}: launcher timeout")
             return {"error": "launcher timeout"}
+        record = directory / "lifecycle.txt"
+        if record.is_file():
+            # Kept apart from the compared observations: slow children are reported, not judged.
+            lifecycles[str(directory)] = record.read_text(errors="replace")
+            elapsed = re.search(r"elapsed_ms=(\d+)", lifecycles[str(directory)])
+            if elapsed and int(elapsed[1]) >= SLOW_CHILD_MS:
+                print(f"{directory}: child wait took {elapsed[1]} ms", file=sys.stderr, flush=True)
         if result.returncode:
             errors.append(f"{directory}: launcher exit {result.returncode}")
             directory.mkdir(exist_ok=True)
@@ -104,6 +115,7 @@ def main():
                                                               "pipe", ["--error", str(number)])
     result = root / "results.json"
     result.write_text(json.dumps(aggregate, indent=2, sort_keys=True) + "\n")
+    (root / "lifecycle.json").write_text(json.dumps(lifecycles, indent=2, sort_keys=True) + "\n")
     if errors:
         print("\n".join(errors), file=sys.stderr)
     return 1 if errors else 0

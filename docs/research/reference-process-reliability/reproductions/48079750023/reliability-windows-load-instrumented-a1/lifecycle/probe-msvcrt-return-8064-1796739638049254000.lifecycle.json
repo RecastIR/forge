@@ -1,0 +1,155 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\probe-msvcrt-return.exe"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "eof-after-cleanup",
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.0
+    },
+    {
+      "event": "running",
+      "seconds": 0.0
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit-and-eof",
+      "seconds": 20.016
+    },
+    {
+      "event": "snapshot",
+      "seconds": 21.219
+    },
+    {
+      "event": "terminated",
+      "seconds": 21.312
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 21.312,
+      "stream": "stdout"
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 21.312,
+      "stream": "stderr"
+    }
+  ],
+  "open_streams": [
+    "stdout",
+    "stderr"
+  ],
+  "phase": "awaiting-exit-and-eof",
+  "pid": 2828,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "pipe",
+    "stdout": "pipe"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 1203.1,
+          "image": "python.exe",
+          "pid": 5952
+        },
+        {
+          "cpu_ms": 1203.1,
+          "image": "python.exe",
+          "pid": 5188
+        },
+        {
+          "cpu_ms": 1203.1,
+          "image": "python.exe",
+          "pid": 4464
+        },
+        {
+          "cpu_ms": 1203.1,
+          "image": "python.exe",
+          "pid": 4000
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 3284
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 732
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1812
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4880
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      2828
+    ],
+    "processes": {
+      "2828": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "probe-msvcrt-return.exe",
+        "minidump": {
+          "path": "guest-2828.dmp",
+          "size": 9750
+        },
+        "modules": [
+          "probe-msvcrt-return.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 7000,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {
+    "stderr": {
+      "eof_seconds": 21.234000000000037,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "eof_seconds": 21.234000000000037,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "timeout_seconds": 20
+}

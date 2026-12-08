@@ -1,0 +1,516 @@
+{
+  "schema": "forge.reference-process-incidents.v1",
+  "baseline": {
+    "revision": "4726d08f9c27431ac1067423f9a8346ac30bc6c6",
+    "note": "main at the BUILD.0 merge; launch code before CI.4."
+  },
+  "inputs": {
+    "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+    "note": "SHA-256 of SHA256SUMS in executable-reference-inputs. Every 2026-12-08 incident run, the passing run 47963705436 and reproduction source run 48057348286 measured this manifest; crt-stream-reference.exe is byte-identical in the 2026-12-04 manifest."
+  },
+  "incidents": [
+    {
+      "id": "I1",
+      "title": "amsg observer: unused-console-pipe reported launcher exit 2",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 47975676438,
+          "attempt": 1,
+          "job_id": 147178373026,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "2c204728a61429692bf734215840b3a24723da15",
+          "created": "2026-12-08T03:02:53Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47999156113,
+          "attempt": 2,
+          "job_id": 147258011631,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "7384ee357852bc9e26c7333c9bd853caa6789429",
+          "created": "2026-12-08T06:04:03Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "executable": "crt-amsg-exit-unused.exe under amsg-exit/capture.exe",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "console-pipe (first occurrence), console (recurrence)",
+      "expected_completion": "The child exits within about 0.15 s, like every other label in the sweep.",
+      "observed": "The unused label took 12.15 s, matching the observer's 12 s WaitForSingleObject; the observer exited 2 ('child did not terminate').",
+      "missing": "launcher-stderr.bin was not retained (before BUILD.0 retention); no thread or wait-state evidence.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM",
+        "Observer waited for exit before draining pipes (latent; output here is small)"
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "amsg-unused",
+        "job_ids": [
+          147481975988,
+          147481975480,
+          147481975474,
+          147481975477
+        ],
+        "note": "Same executable under the Python launcher rather than the C observer; idle-host isolated arm."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-amsg-exit.s: entry returns 42 (retq); imports msvcrt.dll."
+      }
+    },
+    {
+      "id": "I2",
+      "title": "CRT stream case 47 (pipe) exceeded its 20 s deadline",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 47963032129,
+          "attempt": 1,
+          "job_id": 147140933785,
+          "job": "windows-integer-reference",
+          "event": "push",
+          "head_sha": "ba7b67f806896349065ead040185287b59294144",
+          "created": "2026-12-08T01:29:53Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47975676438,
+          "attempt": 2,
+          "job_id": 147180417658,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "2c204728a61429692bf734215840b3a24723da15",
+          "created": "2026-12-08T03:02:53Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47931847651,
+          "attempt": 1,
+          "job_id": 147032271664,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "c841b94a97d25602d4576468b40c963e9577167b",
+          "created": "2026-12-07T22:14:17Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47995804738,
+          "attempt": 1,
+          "job_id": 147244583478,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "8b8952c08be66a5a6dffa04511354c8f274365b9",
+          "created": "2026-12-08T05:38:10Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "executable": "crt-stream-reference.exe 47",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "pipe",
+      "expected_completion": "Exit and EOF on both pipes in well under 1 s.",
+      "observed": "subprocess.run raised TimeoutExpired from _communicate after 20 s: neither pipe reached EOF.",
+      "missing": "No partial stream bytes, exit state, thread state or descendant list was retained.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM"
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "stream-47-pipe",
+        "job_ids": [
+          147481975708,
+          147481975988,
+          147481975477
+        ],
+        "note": "Idle-host isolated arm, both launchers."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-stream-reference.c: entry returns 42 after _cexit(); imports msvcrt.dll."
+      }
+    },
+    {
+      "id": "I3",
+      "title": "CRT stream case 11 (file) exceeded its 20 s deadline",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 47980369285,
+          "attempt": 2,
+          "job_id": 147194437328,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+          "created": "2026-12-08T03:38:16Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "executable": "crt-stream-reference.exe 11",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "file",
+      "expected_completion": "Five 96-byte records on stdout, the final snapshot, then the 4097 bytes msvcrt flushes at DLL_PROCESS_DETACH, and exit 42.",
+      "observed": "file-11.stdout held all five records (480 B) and file-11.stderr held '#|'; the DLL_PROCESS_DETACH flush is absent.",
+      "missing": "Output tail written during process detach; any exit status; thread state.",
+      "correction": "Earlier notes described this output as complete. It is not: the detach-time tail is missing, which places the stall inside process termination before msvcrt's detach flush.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM"
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "stream-11-file",
+        "job_ids": [
+          147495704291,
+          147495704422
+        ],
+        "note": "Stalled only under synthetic load in this arm; stream-11-pipe also stalled on an idle host (147481975503, 147481975477)."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-stream-reference.c: entry returns 42 after _cexit(); imports msvcrt.dll."
+      }
+    },
+    {
+      "id": "I4",
+      "title": "Wine capture parent exited 1 with empty stderr before readiness",
+      "backend": "wine",
+      "occurrences": [
+        {
+          "run_id": 47980369285,
+          "attempt": 2,
+          "job_id": 147194611127,
+          "job": "windows-executable-reference",
+          "event": "pull_request",
+          "head_sha": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+          "created": "2026-12-08T03:38:16Z",
+          "runner_image": "20261129.29.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47396039419,
+          "attempt": 1,
+          "job_id": 145272681767,
+          "job": "windows-executable-reference",
+          "event": "pull_request",
+          "head_sha": "cfb7ffa35e1ea0b2bc0d9718e48880bb185ad48c",
+          "created": "2026-12-04T18:16:58Z",
+          "runner_image": "20261129.29.1",
+          "executable_manifest_sha256": "ddeb143b0d8edcec490655f2a8a0e775c3403cc6b7c446d331589db059017368"
+        },
+        {
+          "run_id": 47446212580,
+          "attempt": 1,
+          "job_id": 145443511437,
+          "job": "windows-executable-reference",
+          "event": "pull_request",
+          "head_sha": "dd8af67d2655c13a10fe5fc0ba1ca1ddff3ebc97",
+          "created": "2026-12-04T23:22:29Z",
+          "runner_image": "20261129.29.1",
+          "executable_manifest_sha256": "ddeb143b0d8edcec490655f2a8a0e775c3403cc6b7c446d331589db059017368"
+        }
+      ],
+      "executable": "crt-stream-reference.exe 24 (also 04 and 19 in earlier runs)",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "pipe, through Z:\\opt\\forge\\capture.exe",
+      "expected_completion": "The capture parent writes ready and exit.bin and exits 0.",
+      "observed": "Exit 1 about 70 ms after the previous case, with empty stderr; every capture.c exit-1 path writes to stderr.",
+      "missing": "Which component produced the status; readiness and exit records were not retained.",
+      "candidate_mechanisms": [
+        "Wine loader or launcher failure below capture.c (status 1 without a capture.c report)",
+        "A capture.c report whose stderr write was lost",
+        "Related family: 'Windows loader startup failure (0x0000054f)' (ERROR_INTERNAL_ERROR) reported by capture.c itself"
+      ],
+      "related": [
+        {
+          "run_id": 47961851754,
+          "attempt": 1,
+          "job_id": 147131162468,
+          "job": "windows-executable-reference",
+          "event": "pull_request",
+          "head_sha": "71fa3ac0694c0d2ecc54efdaeffe43dc25eb42d6",
+          "created": "2026-12-08T01:21:24Z",
+          "runner_image": "20261129.29.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 47995804738,
+          "attempt": 1,
+          "job_id": 147244583512,
+          "job": "windows-executable-reference",
+          "event": "pull_request",
+          "head_sha": "8b8952c08be66a5a6dffa04511354c8f274365b9",
+          "created": "2026-12-08T05:38:10Z",
+          "runner_image": "20261129.29.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "unresolved",
+      "reproduction_evidence": {
+        "run_id": 48059787128,
+        "job_ids": [
+          147454673697
+        ],
+        "note": "1 of 1,908 baseline-harness launches in fresh containers (round 28 of 318): crt-stream-reference.exe 19 (file) failed with capture-parent exit 1 after 8 ms, before readiness. 0 failures in 12,426 other Wine launches (reused containers, and the instrumented harness in both modes). The baseline harness discarded the redirected stderr, so the source of the status is still unattributed."
+      }
+    },
+    {
+      "id": "I5",
+      "title": "MSVC math oracle exceeded its 20 s deadline",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 47980369285,
+          "attempt": 1,
+          "job_id": 147187936811,
+          "job": "matherr-windows",
+          "event": "pull_request",
+          "head_sha": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+          "created": "2026-12-08T03:38:16Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": null
+        }
+      ],
+      "executable": "matherr/oracle.exe",
+      "producer": "MSVC (matherr-windows job, /Brepro)",
+      "redirection": "pipe",
+      "expected_completion": "Exit with the recorded matherr observation in well under 1 s.",
+      "observed": "TimeoutExpired from _communicate after 20 s; the same revision passed on retry.",
+      "missing": "matherr.py retained nothing on timeout.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM"
+      ],
+      "reproduction": "class-reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "matherr-direct",
+        "job_ids": [
+          147481975708,
+          147481975988,
+          147481975503,
+          147481975474
+        ],
+        "note": "The MSVC oracle itself was not repeated. The Forge fixture crt-matherr-direct.exe, which ends the same way, stalled on an idle host under both launchers."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "matherr.c (MSVC, /nodefaultlib /entry:entry): loads msvcrt.dll with LoadLibraryExW, entry returns 42."
+      }
+    },
+    {
+      "id": "I6",
+      "title": "amsg observer: marker-control child did not terminate",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 47980369285,
+          "attempt": 1,
+          "job_id": 147192505782,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "989b6358a4555c20e0dd68fa6a2d288e56bb3a6b",
+          "created": "2026-12-08T03:38:16Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        },
+        {
+          "run_id": 48050032027,
+          "attempt": 1,
+          "job_id": 147430155857,
+          "job": "windows-integer-reference",
+          "event": "pull_request",
+          "head_sha": "b9b3afd91607ce2b1d7a911dd2823c32d5a0cb8f",
+          "created": "2026-12-08T11:28:06Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "executable": "crt-amsg-marker-control.exe under amsg-exit/capture.exe",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "pipe",
+      "expected_completion": "The child exits within about 0.15 s.",
+      "observed": "launcher-stderr.bin: 'child did not terminate failed 0' after the 12 s wait. The 0 was GetLastError() read after WAIT_TIMEOUT and carries no information.",
+      "missing": "Thread state; whether the child ever exited; termination result.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM"
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "amsg-marker-control",
+        "job_ids": [
+          147481975708,
+          147481975988,
+          147481975480,
+          147481975474,
+          147481975477
+        ],
+        "note": "Same executable under the Python launcher rather than the C observer; idle-host isolated arm."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-amsg-exit.s: entry returns 42 (retq); imports msvcrt.dll."
+      }
+    },
+    {
+      "id": "I7",
+      "title": "executable-dynamic-tls.exe exceeded its 10 s deadline on main",
+      "backend": "windows-native",
+      "occurrences": [
+        {
+          "run_id": 48049064852,
+          "attempt": 1,
+          "job_id": 147424939603,
+          "job": "windows-integer-reference",
+          "event": "push",
+          "head_sha": "4726d08f9c27431ac1067423f9a8346ac30bc6c6",
+          "created": "2026-12-08T11:22:08Z",
+          "runner_image": "20261129.381.1",
+          "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+        }
+      ],
+      "executable": "executable-dynamic-tls.exe",
+      "producer": "pinned MinGW toolchain image",
+      "redirection": "pipe",
+      "expected_completion": "Exit 42 with empty streams in well under 1 s.",
+      "observed": "subprocess.run(timeout=10) raised TimeoutExpired on unchanged main.",
+      "missing": "test_executable.py retained nothing on timeout.",
+      "candidate_mechanisms": [
+        "Host-side delay inside guest process termination (ExitProcess) on the hosted windows-2022 image",
+        "Host security or indexing filter holding the exiting image or its handles",
+        "CPU or I/O contention on the runner VM"
+      ],
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
+      "reproduction_evidence": {
+        "label": "dynamic-tls",
+        "job_ids": [
+          147481975474,
+          147481975477
+        ],
+        "note": "Idle-host isolated arm, instrumented launcher."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "executable-dynamic-tls.s: entry returns 42 (retq); imports msvcrt.dll."
+      }
+    }
+  ]
+}

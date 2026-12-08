@@ -1,0 +1,248 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\executable-dynamic-tls.exe"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "eof-after-cleanup",
+  "late_snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 4062.5,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 724
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4820
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5552
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 1760
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6704
+    ],
+    "processes": {
+      "6704": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "executable-dynamic-tls.exe",
+        "minidump": {
+          "path": "guest-6704.dmp",
+          "size": 18540
+        },
+        "modules": [
+          "executable-dynamic-tls.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 4868,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.0
+    },
+    {
+      "event": "running",
+      "seconds": 0.0
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit-and-eof",
+      "seconds": 20.015
+    },
+    {
+      "event": "snapshot",
+      "seconds": 21.031
+    },
+    {
+      "event": "diagnostic-window-expired",
+      "seconds": 51.031,
+      "seconds_waited": 30.0
+    },
+    {
+      "event": "terminated",
+      "seconds": 52.046
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.046,
+      "stream": "stdout"
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.046,
+      "stream": "stderr"
+    }
+  ],
+  "open_streams": [
+    "stdout",
+    "stderr"
+  ],
+  "phase": "awaiting-exit-and-eof",
+  "pid": 6704,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "pipe",
+    "stdout": "pipe"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 4031.2,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 31.2,
+          "image": "dockerd.exe",
+          "pid": 3816
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 724
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1804
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4820
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 5552
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6704
+    ],
+    "processes": {
+      "6704": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "executable-dynamic-tls.exe",
+        "minidump": {
+          "path": "guest-6704.dmp",
+          "size": 18540
+        },
+        "modules": [
+          "executable-dynamic-tls.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 4868,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {
+    "stderr": {
+      "eof_seconds": 52.04599999999982,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "eof_seconds": 52.04599999999982,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "timeout_seconds": 20
+}

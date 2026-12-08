@@ -66,6 +66,183 @@
       "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
     },
     {
+      "id": "ordinary.arithmetic.flag_add.v2",
+      "case": "differential/arithmetic/flag_add",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "ac9381d5e319f817bd74648aa3a3a4bc3dd1e48a44ad89519e8494930de00492",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "c8bc8804acabb8e14c0bd884c57f2df4b3cdf86ba28144efdc731b44acfcaf1f",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_flag_add.json",
+        "sha256": "7ef6eca491028c9183a4c6f3b239cbdf9b361da36388e1a91d68300e00cea749"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2",
+          "release": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2"
+        }
+      },
+      "inputs_sha256": "6896c3a39e65aa33346a1f3befbb277dd107c0ee1feff8e9ad4183d4a9a2eb51",
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "Six ADD CL,DL arithmetic flags (CF/PF/AF/ZF/SF/OF) projected by SETO and LAHF into the scalar return, including the projection fixed bits. The ADD destination byte is not returned.",
+      "limitations": [
+        "No ADD destination-byte observation.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v3",
+      "case": "differential/arithmetic/flag_add",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "4fe654c0c8094c4cb816315daf11cd37446829e3f268869d7240a8b934a0d87a",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_flag_add.json",
+        "sha256": "7ef6eca491028c9183a4c6f3b239cbdf9b361da36388e1a91d68300e00cea749"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2",
+          "release": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2"
+        }
+      },
+      "inputs_sha256": "6896c3a39e65aa33346a1f3befbb277dd107c0ee1feff8e9ad4183d4a9a2eb51",
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "Six ADD CL,DL arithmetic flags (CF/PF/AF/ZF/SF/OF) projected by SETO and LAHF into the scalar return, including the projection fixed bits. The ADD destination byte is not returned.",
+      "limitations": [
+        "No ADD destination-byte observation.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v4",
+      "case": "differential/arithmetic/flag_add",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "8736b5106992acfd7775979125f63578f8f23edeaf136ffe323b881f7c679fff",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_flag_add.json",
+        "sha256": "7ef6eca491028c9183a4c6f3b239cbdf9b361da36388e1a91d68300e00cea749"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2",
+          "release": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2"
+        }
+      },
+      "inputs_sha256": "6896c3a39e65aa33346a1f3befbb277dd107c0ee1feff8e9ad4183d4a9a2eb51",
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "Six ADD CL,DL arithmetic flags (CF/PF/AF/ZF/SF/OF) projected by SETO and LAHF into the scalar return, including the projection fixed bits. The ADD destination byte is not returned.",
+      "limitations": [
+        "No ADD destination-byte observation.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
       "id": "ordinary.arithmetic.shift_dword.v1",
       "case": "differential/arithmetic/shift_dword",
       "sources": {
@@ -98,6 +275,186 @@
         "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
         "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
         "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_shift_dword.json",
+        "sha256": "182e7883bd96404e583f27e075c2bb0237ecc8971f8b98a59304f159bb84b4f8"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7",
+          "release": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7"
+        }
+      },
+      "inputs_sha256": "d5fda3b223b10fb836083b78e2c40d4745f2efa97dffe198fa0d03dbe8b3b436",
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "SHR EDX,CL dword result and projected CF/PF/ZF/SF in return bits 32/40/48/56. Masked-zero counts preserve the flags initialized by CMP RCX,RDX in this ordinary fixture.",
+      "limitations": [
+        "No AF/OF observation, including count-one OF.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "ac9381d5e319f817bd74648aa3a3a4bc3dd1e48a44ad89519e8494930de00492",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "c8bc8804acabb8e14c0bd884c57f2df4b3cdf86ba28144efdc731b44acfcaf1f",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_shift_dword.json",
+        "sha256": "182e7883bd96404e583f27e075c2bb0237ecc8971f8b98a59304f159bb84b4f8"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7",
+          "release": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7"
+        }
+      },
+      "inputs_sha256": "d5fda3b223b10fb836083b78e2c40d4745f2efa97dffe198fa0d03dbe8b3b436",
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "SHR EDX,CL dword result and projected CF/PF/ZF/SF in return bits 32/40/48/56. Masked-zero counts preserve the flags initialized by CMP RCX,RDX in this ordinary fixture.",
+      "limitations": [
+        "No AF/OF observation, including count-one OF.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v3",
+      "case": "differential/arithmetic/shift_dword",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "4fe654c0c8094c4cb816315daf11cd37446829e3f268869d7240a8b934a0d87a",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_shift_dword.json",
+        "sha256": "182e7883bd96404e583f27e075c2bb0237ecc8971f8b98a59304f159bb84b4f8"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7",
+          "release": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7"
+        }
+      },
+      "inputs_sha256": "d5fda3b223b10fb836083b78e2c40d4745f2efa97dffe198fa0d03dbe8b3b436",
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "SHR EDX,CL dword result and projected CF/PF/ZF/SF in return bits 32/40/48/56. Masked-zero counts preserve the flags initialized by CMP RCX,RDX in this ordinary fixture.",
+      "limitations": [
+        "No AF/OF observation, including count-one OF.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v4",
+      "case": "differential/arithmetic/shift_dword",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "8736b5106992acfd7775979125f63578f8f23edeaf136ffe323b881f7c679fff",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
         "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
       },
       "manifest": {
@@ -303,7 +660,7 @@
             "No retained ordinary result is inferred from an enabled case definition."
           ],
           "required": false,
-          "observation_contract": "ordinary.arithmetic.flag_add.v1"
+          "observation_contract": "ordinary.arithmetic.flag_add.v4"
         }
       ]
     },
@@ -892,7 +1249,7 @@
             "Ordinary configurations are optional corroboration here and required by the separate ordinary observation claim."
           ],
           "required": false,
-          "observation_contract": "ordinary.arithmetic.shift_dword.v1"
+          "observation_contract": "ordinary.arithmetic.shift_dword.v4"
         }
       ]
     },
@@ -1233,7 +1590,7 @@
             "Passing these bounded observations would not discharge the separate full-form preservation gaps."
           ],
           "required": true,
-          "observation_contract": "ordinary.arithmetic.flag_add.v1"
+          "observation_contract": "ordinary.arithmetic.flag_add.v4"
         }
       ]
     },
@@ -1332,7 +1689,7 @@
             "Passing these bounded observations would not discharge the separate full-form preservation gaps."
           ],
           "required": true,
-          "observation_contract": "ordinary.arithmetic.shift_dword.v1"
+          "observation_contract": "ordinary.arithmetic.shift_dword.v4"
         }
       ]
     },

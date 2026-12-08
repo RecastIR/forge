@@ -1,0 +1,123 @@
+{
+  "arm": "wine-isolated",
+  "container_failures": [],
+  "failures": 0,
+  "host": {
+    "image": "20261129.29.1",
+    "machine": "x86_64",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026"
+  },
+  "labels": {
+    "stream-04-file": {
+      "distinct_observations": 1,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.122158,
+        "median": 0.069414,
+        "p99": 0.119678
+      }
+    },
+    "stream-04-pipe": {
+      "distinct_observations": 1,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.123365,
+        "median": 0.069674,
+        "p99": 0.12019
+      }
+    },
+    "stream-19-file": {
+      "distinct_observations": 1,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.088442,
+        "median": 0.069329,
+        "p99": 0.073511
+      }
+    },
+    "stream-19-pipe": {
+      "distinct_observations": 1,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.120591,
+        "median": 0.069588,
+        "p99": 0.073826
+      }
+    },
+    "stream-24-file": {
+      "distinct_observations": 385,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.371608,
+        "median": 0.281775,
+        "p99": 0.331099
+      }
+    },
+    "stream-24-pipe": {
+      "distinct_observations": 385,
+      "launches": 385,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 385
+      },
+      "seconds": {
+        "max": 0.542161,
+        "median": 0.275056,
+        "p99": 0.328568
+      }
+    }
+  },
+  "launches": 2310,
+  "rounds": 385,
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48059787128",
+    "GITHUB_SHA": "eb987a5bb2475f5a8f10d3bd3553374485c31310"
+  },
+  "schema": "forge.reference-reliability-run.v1",
+  "unstable_labels": [
+    "stream-24-file",
+    "stream-24-pipe"
+  ],
+  "variant": "instrumented-fresh"
+}

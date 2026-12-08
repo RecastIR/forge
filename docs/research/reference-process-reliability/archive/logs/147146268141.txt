@@ -1,0 +1,93 @@
+﻿2026-12-08T02:05:10.7719981Z Current runner version: '2.338.2'
+2026-12-08T02:05:10.7741487Z ##[group]Runner Image Provisioner
+2026-12-08T02:05:10.7742201Z Hosted Compute Agent
+2026-12-08T02:05:10.7742632Z Version: 20261111.635
+2026-12-08T02:05:10.7743098Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T02:05:10.7743616Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T02:05:10.7744094Z Worker ID: {872925d5-9722-4cd4-8603-a21dcba5e977}
+2026-12-08T02:05:10.7744625Z Region: westus2
+2026-12-08T02:05:10.7745030Z Cloud: Azure
+2026-12-08T02:05:10.7745437Z ##[endgroup]
+2026-12-08T02:05:10.7746409Z ##[group]Operating System
+2026-12-08T02:05:10.7746912Z Microsoft Windows Server 2022
+2026-12-08T02:05:10.7747347Z 10.0.20348
+2026-12-08T02:05:10.7747708Z Datacenter
+2026-12-08T02:05:10.7748099Z ##[endgroup]
+2026-12-08T02:05:10.7748488Z ##[group]Runner Image
+2026-12-08T02:05:10.7748892Z Image: windows-2022
+2026-12-08T02:05:10.7749354Z Version: 20261129.381.1
+2026-12-08T02:05:10.7750426Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T02:05:10.7751560Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T02:05:10.7752257Z ##[endgroup]
+[forge-excerpt: 300 lines omitted]
+2026-12-08T02:05:30.3597289Z executable-import-tail.exe sha256=ef51d3ef913e1089f30a216c27fc4d4e54706d5de507f9a2784e244d049d2b73 args=() exit=42 stdout=5743 stderr=
+2026-12-08T02:05:30.3598031Z executable-import-tail-terminal.exe sha256=42e8512671013e9d24cb2735f8a415466d24385e1c5a835a5948bdb526062bf9 args=() exit=57 stdout=57 stderr=
+2026-12-08T02:05:30.3598801Z executable-import-tail-callback-exit.exe sha256=3d3df3cd7c57b37a4fbb3e0d5094cd74a0b6bdfca2e5718b466406db40da92b1 args=() exit=57 stdout=57 stderr=
+2026-12-08T02:05:30.5370941Z test_lifecycle (__main__.WindowsCriticalSection.test_lifecycle) ... ok
+2026-12-08T02:05:30.5371241Z 
+2026-12-08T02:05:30.5371370Z ----------------------------------------------------------------------
+2026-12-08T02:05:30.5371642Z Ran 1 test in 0.006s
+2026-12-08T02:05:30.5371754Z 
+2026-12-08T02:05:30.5371817Z OK
+2026-12-08T02:05:30.5390260Z critical-section.exe sha256=a8ed1b0b2053dc81850df81dd1633069f3af6e5bd15c3bcd90fac565a4636f65 args=() exit=42 stdout= stderr=
+2026-12-08T02:05:30.7191101Z test_lifecycle_and_abi (__main__.WindowsDynamicTLS.test_lifecycle_and_abi) ... ok
+2026-12-08T02:05:30.7191453Z 
+2026-12-08T02:05:30.7191583Z ----------------------------------------------------------------------
+2026-12-08T02:05:30.7191852Z Ran 1 test in 0.012s
+[forge-excerpt: 465 lines omitted]
+2026-12-08T02:05:38.3483804Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3483995Z           }
+2026-12-08T02:05:38.3484124Z         ],
+2026-12-08T02:05:38.3484262Z         "exceptions": [
+2026-12-08T02:05:38.3484417Z           {
+2026-12-08T02:05:38.3484564Z             "event": "exception",
+2026-12-08T02:05:38.3484742Z             "code": "0x80000003",
+2026-12-08T02:05:38.3484920Z             "first_chance": true
+2026-12-08T02:05:38.3485088Z           }
+[forge-excerpt: 116 lines omitted]
+2026-12-08T02:05:38.3507742Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3507934Z           }
+2026-12-08T02:05:38.3508063Z         ],
+2026-12-08T02:05:38.3508214Z         "exceptions": [
+2026-12-08T02:05:38.3508372Z           {
+2026-12-08T02:05:38.3508520Z             "event": "exception",
+2026-12-08T02:05:38.3508702Z             "code": "0x80000003",
+2026-12-08T02:05:38.3508884Z             "first_chance": true
+2026-12-08T02:05:38.3509052Z           }
+[forge-excerpt: 116 lines omitted]
+2026-12-08T02:05:38.3535249Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3535635Z           }
+2026-12-08T02:05:38.3535820Z         ],
+2026-12-08T02:05:38.3536030Z         "exceptions": [
+2026-12-08T02:05:38.3536278Z           {
+2026-12-08T02:05:38.3536511Z             "event": "exception",
+2026-12-08T02:05:38.3536800Z             "code": "0x80000003",
+2026-12-08T02:05:38.3537062Z             "first_chance": true
+2026-12-08T02:05:38.3537299Z           }
+[forge-excerpt: 97 lines omitted]
+2026-12-08T02:05:38.3621428Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3621611Z           }
+2026-12-08T02:05:38.3621754Z         ],
+2026-12-08T02:05:38.3621893Z         "exceptions": [
+2026-12-08T02:05:38.3622054Z           {
+2026-12-08T02:05:38.3622192Z             "event": "exception",
+2026-12-08T02:05:38.3622385Z             "code": "0xc0000139",
+2026-12-08T02:05:38.3622566Z             "first_chance": true
+2026-12-08T02:05:38.3622742Z           }
+[forge-excerpt: 80 lines omitted]
+2026-12-08T02:05:38.3637182Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3637435Z           }
+2026-12-08T02:05:38.3637557Z         ],
+2026-12-08T02:05:38.3637698Z         "exceptions": [],
+2026-12-08T02:05:38.3637863Z         "relations": null,
+2026-12-08T02:05:38.3638027Z         "agreement": {
+2026-12-08T02:05:38.3638187Z           "application": "0x140000000",
+[forge-excerpt: 76 lines omitted]
+2026-12-08T02:05:38.3652764Z             "file": "ForgeProvider.dll"
+2026-12-08T02:05:38.3652939Z           }
+2026-12-08T02:05:38.3653137Z         ],
+2026-12-08T02:05:38.3653280Z         "exceptions": [],
+2026-12-08T02:05:38.3653456Z         "relations": null,
+2026-12-08T02:05:38.3653622Z         "agreement": {
+2026-12-08T02:05:38.3653798Z           "application": "0x140000000",
+[forge-excerpt: 442 lines omitted]
