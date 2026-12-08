@@ -3711,10 +3711,11 @@ class Console(Workspace):
                 with self.subTest(pe=filename, base=hex(base)):
                     if base == preferred:
                         diagnostic = self.compile(pe)
-                        directory, = diagnostic["context"]["load_imports"]
-                        slot, = directory["symbols"]
-                        self.assertEqual((directory["dll"].lower(), slot["name"], slot["catalogued_service"]),
-                                         ("msvcrt.dll", "_amsg_exit", True))
+                        # The process-exit entry ends the program's statically reachable return.
+                        self.assertEqual([(directory["dll"].lower(), slot["name"], slot["catalogued_service"])
+                                          for directory in diagnostic["context"]["load_imports"]
+                                          for slot in directory["symbols"]],
+                                         [("msvcrt.dll", "_amsg_exit", True), ("kernel32.dll", "ExitProcess", True)])
                     else:
                         run(CONTRACT, "--guest-base", hex(base), pe, self.output, OPT, LLC,
                             "/usr/bin/xcrun", *LINK, check=True)
