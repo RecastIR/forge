@@ -5,12 +5,19 @@ is each of its threads? It records thread state, wait reason, CPU time and the
 instruction pointer as module+offset, plus return-address candidates found on the
 stack. It records no memory contents. A minidump is written only when the caller
 supplies a directory, and the caller never does so for private cases.
+
+Each module is recorded with the identity of its mapped image (see
+module_identity.py), read from the module's own headers, so that a location can
+later be resolved only against the same build.
 """
 import ctypes
 from ctypes import wintypes
+import os
+import platform
 import struct
 
 from lifecycle import Membership
+import module_identity
 
 
 STILL_ACTIVE = 259
@@ -244,6 +251,31 @@ class Win32:
                 result.append((info.lpBaseOfDll, info.SizeOfImage, name.value))
         return result, None
 
+    def read_memory(self, process, address, size):
+        """Read exactly size bytes of another process, or raise OSError."""
+        buffer = ctypes.create_string_buffer(size)
+        read = ctypes.c_size_t()
+        if not self.kernel32.ReadProcessMemory(process, address, buffer, size, ctypes.byref(read)) or \
+                read.value != size:
+            raise OSError(f"ReadProcessMemory {size} bytes at {address:#x} (Win32 {ctypes.get_last_error()})")
+        return buffer.raw
+
+    def module_identity(self, process, base, size, name):
+        """Identify a mapped module from its own headers; an unreadable identity is recorded, not guessed."""
+        def read(rva, length):
+            if rva < 0 or rva + length > size:
+                raise module_identity.Malformed(f"RVA {rva:#x}+{length:#x} outside the {size:#x}-byte image")
+            return self.read_memory(process, base + rva, length)
+
+        try:
+            identity = module_identity.from_memory(name, read)
+        except (OSError, module_identity.Malformed) as error:
+            return {"name": name, "identity_error": f"{type(error).__name__}: {error}"}
+        if identity["size_of_image"] != size:
+            return {"name": name, "identity_error": f"header SizeOfImage {identity['size_of_image']:#x} "
+                                                    f"differs from the mapped size {size:#x}"}
+        return {"name": name, "identity": identity}
+
     @staticmethod
     def locate(address, modules):
         for base, size, name in modules:
@@ -284,7 +316,9 @@ class Win32:
 
     def snapshot(self, process, pid, job, dump_directory=None):
         """Locate the threads of the guest and of every other process in its job."""
-        snapshot = {"exit_code": self.exit_code(process)}
+        snapshot = {"exit_code": self.exit_code(process),
+                    "host": {"system": platform.system(), "release": platform.release(),
+                             "version": platform.version(), "runner_image": os.environ.get("ImageVersion")}}
         members = [pid]
         if job is not None:
             listed = self.job_processes(job)
@@ -326,7 +360,8 @@ class Win32:
             thread["start"] = self.locate(thread["start"], modules) or f"{thread['start']:#x}"
             thread.update(self.thread_context(process, thread["tid"], modules))
         result = {"image": name, "exit_code": self.exit_code(process), "cpu_100ns": cpu,
-                  "modules": [module for _, _, module in modules], "threads": threads}
+                  "modules": [self.module_identity(process, base, size, module) for base, size, module in modules],
+                  "threads": threads}
         if module_error is not None:
             result["module_error"] = module_error
         return result

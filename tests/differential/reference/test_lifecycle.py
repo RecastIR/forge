@@ -500,7 +500,11 @@ class WindowsSnapshot(unittest.TestCase):
         self.assertTrue(guest["threads"])
         self.assertTrue(any(thread.get("rip", "").lower().startswith("ntdll.dll+") for thread in guest["threads"]),
                         guest["threads"])
-        self.assertIn("ntdll.dll", [name.lower() for name in guest["modules"]])
+        modules = {module["name"].lower(): module for module in guest["modules"]}
+        ntdll = modules["ntdll.dll"]["identity"]
+        self.assertEqual((ntdll["name"], ntdll["machine"]), ("ntdll.dll", "x64"))
+        self.assertRegex(ntdll["codeview"]["guid"], r"^[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}$")
+        self.assertTrue(snapshot["host"]["version"])
         self.assertTrue(snapshot["host_cpu"]["busiest"])
         self.assertEqual(record["cleanup"]["method"], "TerminateJobObject")
 

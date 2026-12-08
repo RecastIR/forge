@@ -15,6 +15,7 @@ on:
       - tests/differential/reference/lifecycle_windows.py
       - tests/differential/reference/crt_streams.py
       - tests/differential/reference/symbolize.py
+      - tests/differential/reference/module_identity.py
       - tests/differential/reference/load-probes/**
       - tools/verify-windows-references.sh
   workflow_dispatch:
