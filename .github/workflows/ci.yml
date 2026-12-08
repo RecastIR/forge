@@ -254,6 +254,10 @@ jobs:
       query_artifact_id: ${{ steps.query_upload.outputs.artifact-id }}
       abort_sha256: ${{ steps.abort.outputs.sha256 }}
       abort_artifact_id: ${{ steps.abort_upload.outputs.artifact-id }}
+      cpu3c_inputs_artifact_id: ${{ steps.cpu3c_inputs_upload.outputs.artifact-id }}
+      cpu3c_target_artifact_id: ${{ steps.cpu3c_target_upload.outputs.artifact-id }}
+      cpu3c_target_outcome: ${{ steps.cpu3c_target.outcome }}
+      cpu3c_control_outcome: ${{ steps.cpu3c_control.outcome }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -298,6 +302,65 @@ jobs:
         uses: ./.github/actions/native-test
         with:
           preset: dev
+      - name: Prepare independently validated CPU reference inputs
+        id: cpu3c_prepare
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 -B docs/research/guest-instruction-qualification/pilot.py independent
+          --mode prepare --expected-revision "$GITHUB_SHA"
+          --llvm-bin "$("$LLVM_CONFIG" --bindir)" --output "$RUNNER_TEMP/cpu3c-inputs"
+      - name: Preserve failed CPU input preparation diagnostics
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu3c-preparation-diagnostics-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpu3c-inputs/receipt.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        id: cpu3c_inputs_upload
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+        with:
+          name: cpu3c-reference-inputs-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpu3c-inputs
+          if-no-files-found: error
+          retention-days: 7
+      - name: Observe independent CPU baseline, O2 and Unicorn outcomes
+        id: cpu3c_target
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+        run: >-
+          python3 -B docs/research/guest-instruction-qualification/pilot.py independent
+          --mode darwin --expected-revision "$GITHUB_SHA"
+          --input-directory "$RUNNER_TEMP/cpu3c-inputs" --forge build/dev/forge
+          --llvm-bin "$("$LLVM_CONFIG" --bindir)" --output "$RUNNER_TEMP/cpu3c-target/ordinary"
+      - name: Retain deliberate target failure with independent CPU reference
+        id: cpu3c_control
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+        shell: bash
+        run: |
+          status=0
+          python3 -B docs/research/guest-instruction-qualification/pilot.py independent \
+            --mode darwin --expected-revision "$GITHUB_SHA" \
+            --input-directory "$RUNNER_TEMP/cpu3c-inputs" --forge build/dev/forge \
+            --llvm-bin "$("$LLVM_CONFIG" --bindir)" --output "$RUNNER_TEMP/cpu3c-target/control" \
+            --inject-failure forge-baseline/cpuq_alias8/codegen || status=$?
+          test "$status" -eq 1
+          python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
+            --input-directory "$RUNNER_TEMP/cpu3c-inputs" \
+            --receipt "$RUNNER_TEMP/cpu3c-target/control/receipt.json" --require-control --require-contract v3
+      - name: Measure the bounded CPU reference reset strategies
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+        run: >-
+          python3 -B tests/integration/test_unicorn_reference.py
+          --measure-output "$RUNNER_TEMP/cpu3c-target/reset-measurements.json"
+      - uses: actions/upload-artifact@v4
+        id: cpu3c_target_upload
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+        with:
+          name: cpu3c-target-outcomes-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpu3c-target
+          if-no-files-found: error
+          retention-days: 7
       - name: Package native executable reference inputs
         if: ${{ !cancelled() }}
         id: executables
@@ -587,6 +650,8 @@ jobs:
         run: |
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
+          python3 -B tests/differential/test_architectural_observations.py
+          python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py
           /usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only
       - name: Verify retained BUILD compilation evidence
         # Squash merges do not retain the capture producers in main's ancestry.
@@ -725,34 +790,70 @@ jobs:
 
   windows-integer-reference:
     needs: [macos-dev, windows-fixtures]
-    if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+    if: ${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || (needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '')) }}
     runs-on: windows-2022
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
+      cpu3c_reference_outcome: ${{ steps.cpu3c_reference.outcome }}
+      cpu3c_reference_artifact_id: ${{ steps.cpu3c_reference_upload.outputs.artifact-id }}
     steps:
+      - name: Preserve committed producer bytes in Windows checkout
+        shell: bash
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Download CPU inputs independently of target outcome
+        if: ${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}
+        id: cpu3c_inputs
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-dev.outputs.cpu3c_inputs_artifact_id }}
+          merge-multiple: true
+          path: cpu3c-inputs
+      - name: Observe native Windows CPU reference independently
+        id: cpu3c_reference
+        if: ${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}
+        shell: bash
+        run: >-
+          python -B docs/research/guest-instruction-qualification/pilot.py independent
+          --mode windows-reference --expected-revision "$GITHUB_SHA"
+          --input-directory cpu3c-inputs --output cpu3c-windows
+      - uses: actions/upload-artifact@v4
+        id: cpu3c_reference_upload
+        if: ${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}
+        with:
+          name: cpu3c-windows-reference-a${{ github.run_attempt }}
+          path: cpu3c-windows
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
         with:
           artifact-ids: ${{ needs.macos-dev.outputs.executable_inputs_artifact_id }}
           merge-multiple: true
           path: executables
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
         with:
           artifact-ids: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
           merge-multiple: true
           path: build
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
         with:
           name: amsg-observer
           path: amsg-observer
       - name: Create a fresh Windows evidence directory
         id: evidence
+        if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
         shell: bash
         run: mkdir windows-crt-evidence
       - name: Verify the lifecycle observer with real Windows processes
         run: python -B tests/differential/reference/test_lifecycle.py
       - name: Observe integer, CRT, page protection and startup behavior on Windows x64
         id: verify
+        if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' }}
         shell: bash
         run: ./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe windows-crt-evidence
         env:
@@ -937,6 +1038,66 @@ jobs:
           artifact-ids: ${{ needs.macos-dev.outputs.negative_artifact_id }}
           merge-multiple: true
           path: build/differential/negative-tests
+      - name: Download independently prepared CPU inputs
+        if: ${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-dev.outputs.cpu3c_inputs_artifact_id }}
+          merge-multiple: true
+          path: build/cpu3c/inputs
+      - name: Download actual CPU target outcomes including failure control
+        if: ${{ !cancelled() && needs.macos-dev.outputs.cpu3c_target_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-dev.outputs.cpu3c_target_artifact_id }}
+          merge-multiple: true
+          path: build/cpu3c/target
+      - name: Download independent Windows CPU reference outcomes
+        if: ${{ !cancelled() && needs.windows-integer-reference.outputs.cpu3c_reference_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-integer-reference.outputs.cpu3c_reference_artifact_id }}
+          merge-multiple: true
+          path: build/cpu3c/windows
+      - name: Qualify independent CPU execution and original failure control
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          mkdir -p build/differential/coverage
+          ordinary=0
+          python3 -B tests/differential/qualification.py --format json \
+            --require-independent-contract v3 \
+            --independent-inputs build/cpu3c/inputs \
+            --independent-receipt build/cpu3c/target/ordinary/receipt.json \
+            --independent-receipt build/cpu3c/windows/receipt.json \
+            > build/differential/coverage/cpu3c-independent.json || ordinary=$?
+          control=0
+          python3 -B tests/differential/qualification.py --format json \
+            --require-independent-contract v3 \
+            --independent-inputs build/cpu3c/inputs \
+            --independent-receipt build/cpu3c/target/control/receipt.json \
+            --independent-receipt build/cpu3c/windows/receipt.json \
+            > build/differential/coverage/cpu3c-failure-control.json || control=$?
+          python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
+            --input-directory build/cpu3c/inputs \
+            --receipt build/cpu3c/target/control/receipt.json --require-control --require-contract v3
+          test "$ordinary" -eq 0
+          test "$control" -eq 2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('build/differential/coverage')
+          report = json.loads((root / 'cpu3c-failure-control.json').read_bytes())
+          form = next(row for row in report['forms'] if row['id'] == 'x86-64.mov.ah-dl.leaf')
+          observed = next(row for row in form['associations'] if row['case'] == 'cpu3a/cpuq_alias8')['outcomes']
+          assert form['status'] == 'failed', 'passing reference hid the target failure'
+          assert observed['forge-baseline']['status'] == 'failed'
+          assert observed['forge-o2']['execution_status'] == 'passed', 'O2 did not actually execute'
+          assert observed['forge-o2']['status'] == 'missing', 'control became positive instruction evidence'
+          assert observed['native-windows-x64']['status'] == 'passed', 'independent Windows reference is incomplete'
+          assert report['evidence']['incomplete'] is True
+          print('Independent reference completed; original target failure remains failed qualification.')
+          PY
       - name: Reconcile required executions with observed behavior
         if: ${{ always() }}
         env:
@@ -949,6 +1110,11 @@ jobs:
           --qualification-report build/differential/coverage/qualification.json
           --require-qualified x86-64.observation.differential-flag-add
           --require-qualified x86-64.observation.differential-shift-dword
+          --require-qualified x86-64.observation.differential-observe-add-byte
+          --require-qualified x86-64.observation.differential-observe-mov-ah
+          --require-qualified x86-64.observation.differential-observe-mov-ax
+          --require-qualified x86-64.observation.differential-observe-mov-eax
+          --require-qualified x86-64.observation.differential-observe-shr-dword
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

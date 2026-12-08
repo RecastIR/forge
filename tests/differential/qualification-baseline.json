@@ -3,27 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e"
+      "contract_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2"
+      "contract_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf"
+      "contract_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83"
+      "contract_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d"
+      "contract_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "contract_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "contract_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "contract_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "contract_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "contract_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79"
+      "contract_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +59,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b"
+      "contract_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d"
     }
   ],
   "changes": [
@@ -186,6 +206,222 @@
       "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "to_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
       "reason": "Net change from the main-branch contract: rebinds the existing ordinary observation association to its current successor contract; no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c",
+      "to_sha256": "2ba4f7ec24366d00d9f25b3f057045a756c753a0714dd6cef9a8e4bb29293ca8",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2",
+      "to_sha256": "0ba9833b5bf4ff5b74a9d6f9614489725a7b959df671e6ceb998203f27e8a1f8",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf",
+      "to_sha256": "9f9f444becc7c8db0c8b3451402f188f991333d3f5b5885c03f714467f0692c6",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83",
+      "to_sha256": "f552d404fde319831672f834e076cdd30606dba70adf62c6b29f64c8ce029f7c",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b",
+      "to_sha256": "7f7237e960e8e05e7a5cb302981000faefdcbef3189de29b51f8f1c148741c37",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": null,
+      "to_sha256": "0b80f75e77d16c11a1007e9719fc5fb707346e0407ea11b79b3dc311e3c97374",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": null,
+      "to_sha256": "1d8b68b25e3893031d64b3834db2bdc005f62570a67d92be5a24278adc3adfa8",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": null,
+      "to_sha256": "fcf5e6cc2ce560df39f272410ca59a34155fc717fc51c2ef0d9afbca707b1cfc",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": null,
+      "to_sha256": "aa0cd4abf86e5c2789ee5f690f69d020d34c5513e92f0e23e8255a8406b1f433",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": null,
+      "to_sha256": "843c4b5e32a287ab773b08c8325fe101dc7eae89cda857710eae78fec0356dbc",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59",
+      "to_sha256": "c7d89d362b09ee38119e1ae0c2322e9c8510d5fc8d3dd52613af7a86b0497a23",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
+      "to_sha256": "9ec4623a1e95fae65d74247d98c4846665d77120ec3d10d9d153c921c185cad9",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e",
+      "to_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2",
+      "to_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf",
+      "to_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83",
+      "to_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d",
+      "to_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": null,
+      "to_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": null,
+      "to_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": null,
+      "to_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": null,
+      "to_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": null,
+      "to_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79",
+      "to_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
+      "to_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
+      "reason": "CPU.3c.1 merged review transition from main 7cfd438fa77baa7feff14261b03a206b8738ffe5: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2ba4f7ec24366d00d9f25b3f057045a756c753a0714dd6cef9a8e4bb29293ca8",
+      "to_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "0ba9833b5bf4ff5b74a9d6f9614489725a7b959df671e6ceb998203f27e8a1f8",
+      "to_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "9f9f444becc7c8db0c8b3451402f188f991333d3f5b5885c03f714467f0692c6",
+      "to_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "f552d404fde319831672f834e076cdd30606dba70adf62c6b29f64c8ce029f7c",
+      "to_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "7f7237e960e8e05e7a5cb302981000faefdcbef3189de29b51f8f1c148741c37",
+      "to_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "0b80f75e77d16c11a1007e9719fc5fb707346e0407ea11b79b3dc311e3c97374",
+      "to_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "1d8b68b25e3893031d64b3834db2bdc005f62570a67d92be5a24278adc3adfa8",
+      "to_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "fcf5e6cc2ce560df39f272410ca59a34155fc717fc51c2ef0d9afbca707b1cfc",
+      "to_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "aa0cd4abf86e5c2789ee5f690f69d020d34c5513e92f0e23e8255a8406b1f433",
+      "to_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "843c4b5e32a287ab773b08c8325fe101dc7eae89cda857710eae78fec0356dbc",
+      "to_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "c7d89d362b09ee38119e1ae0c2322e9c8510d5fc8d3dd52613af7a86b0497a23",
+      "to_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "9ec4623a1e95fae65d74247d98c4846665d77120ec3d10d9d153c921c185cad9",
+      "to_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
+      "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
     }
   ],
   "observation_contracts": [
@@ -211,6 +447,72 @@
       "id": "ordinary.arithmetic.flag_add.v4",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v5",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "0f605d5c1a8c033052cddd260c011e36c3f4b36d3c74bf4c3fed7f3506b417f3",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "6154b125eb46701613a25fa092c7bf28516ecb23adf677a21f5b044a751e44e3",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "daf804730ee1dd5ad2d63b46fe1d75c345710fec91eb357614f5e370dac5f595",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "ba7a747c92f512fa7cd5634196671b983b4a810ed00a07e39be21a4415dcbd8c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "2a2a52c01ceb9fcec67ac9d01f3dc4ff9fa303e0dc1c332148164f530c6935e8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
       "active": true
     },
     {
@@ -235,6 +537,12 @@
       "id": "ordinary.arithmetic.shift_dword.v4",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v5",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "active": true
     }
   ],
@@ -334,6 +642,142 @@
       "to_id": "ordinary.arithmetic.shift_dword.v4",
       "to_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
       "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the ordinary observation association, and the reference-process exit fix then registers the reference_process_exit guard test in tests/CMakeLists.txt and adds the process-exit entry decoder to tests/integration/pe_layout.py. The arithmetic fixtures, manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_add_byte.v1",
+      "to_sha256": "0f605d5c1a8c033052cddd260c011e36c3f4b36d3c74bf4c3fed7f3506b417f3",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "to_sha256": "6154b125eb46701613a25fa092c7bf28516ecb23adf677a21f5b044a751e44e3",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "to_sha256": "daf804730ee1dd5ad2d63b46fe1d75c345710fec91eb357614f5e370dac5f595",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "to_sha256": "ba7a747c92f512fa7cd5634196671b983b4a810ed00a07e39be21a4415dcbd8c",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "to_sha256": "2a2a52c01ceb9fcec67ac9d01f3dc4ff9fa303e0dc1c332148164f530c6935e8",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v4",
+      "from_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "to_id": "ordinary.arithmetic.flag_add.v5",
+      "to_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required. CPU.3c independently used ordinary.arithmetic.flag_add.v2 with SHA256 97e3b8af30a279232f234d341a76286e94030b18294b961b55cd973f0483692f at c972ba3dcb74f35a3fcce82c573ff9d62c903637; that original definition and its receipts remain historical at the recorded source revision and are not replaced by main's differently hashed v2. This successor follows main v4 without relabeling either historical object."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v1",
+      "from_sha256": "0f605d5c1a8c033052cddd260c011e36c3f4b36d3c74bf4c3fed7f3506b417f3",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v2",
+      "to_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/reference/capture.c, tests/integration/pe_layout.py. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_add_byte.v2",
+      "to_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "reason": "Net review transition against main 7cfd438fa77baa7feff14261b03a206b8738ffe5: introduces the existing CPU.3c bounded observation while retaining its original ordinary.arithmetic.observe_add_byte.v1 contract and initial transition from c972ba3dcb74f35a3fcce82c573ff9d62c903637, then applies the explicit v1-to-v2 merged-owner reassessment above. No observation, input, required configuration or semantic qualification is added by this integration."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "from_sha256": "6154b125eb46701613a25fa092c7bf28516ecb23adf677a21f5b044a751e44e3",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "to_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/reference/capture.c, tests/integration/pe_layout.py. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "to_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "reason": "Net review transition against main 7cfd438fa77baa7feff14261b03a206b8738ffe5: introduces the existing CPU.3c bounded observation while retaining its original ordinary.arithmetic.observe_mov_ah.v1 contract and initial transition from c972ba3dcb74f35a3fcce82c573ff9d62c903637, then applies the explicit v1-to-v2 merged-owner reassessment above. No observation, input, required configuration or semantic qualification is added by this integration."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "from_sha256": "daf804730ee1dd5ad2d63b46fe1d75c345710fec91eb357614f5e370dac5f595",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "to_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/reference/capture.c, tests/integration/pe_layout.py. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "to_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "reason": "Net review transition against main 7cfd438fa77baa7feff14261b03a206b8738ffe5: introduces the existing CPU.3c bounded observation while retaining its original ordinary.arithmetic.observe_mov_ax.v1 contract and initial transition from c972ba3dcb74f35a3fcce82c573ff9d62c903637, then applies the explicit v1-to-v2 merged-owner reassessment above. No observation, input, required configuration or semantic qualification is added by this integration."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "from_sha256": "ba7a747c92f512fa7cd5634196671b983b4a810ed00a07e39be21a4415dcbd8c",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "to_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/reference/capture.c, tests/integration/pe_layout.py. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "to_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "reason": "Net review transition against main 7cfd438fa77baa7feff14261b03a206b8738ffe5: introduces the existing CPU.3c bounded observation while retaining its original ordinary.arithmetic.observe_mov_eax.v1 contract and initial transition from c972ba3dcb74f35a3fcce82c573ff9d62c903637, then applies the explicit v1-to-v2 merged-owner reassessment above. No observation, input, required configuration or semantic qualification is added by this integration."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "from_sha256": "2a2a52c01ceb9fcec67ac9d01f3dc4ff9fa303e0dc1c332148164f530c6935e8",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "to_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/reference/capture.c, tests/integration/pe_layout.py. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "to_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "reason": "Net review transition against main 7cfd438fa77baa7feff14261b03a206b8738ffe5: introduces the existing CPU.3c bounded observation while retaining its original ordinary.arithmetic.observe_shr_dword.v1 contract and initial transition from c972ba3dcb74f35a3fcce82c573ff9d62c903637, then applies the explicit v1-to-v2 merged-owner reassessment above. No observation, input, required configuration or semantic qualification is added by this integration."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v4",
+      "from_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "to_id": "ordinary.arithmetic.shift_dword.v5",
+      "to_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required. CPU.3c independently used ordinary.arithmetic.shift_dword.v2 with SHA256 4d3d58f3a68aece9286db95cbbe57db31e492bcf4f3265be5abafa58f6e5dd89 at c972ba3dcb74f35a3fcce82c573ff9d62c903637; that original definition and its receipts remain historical at the recorded source revision and are not replaced by main's differently hashed v2. This successor follows main v4 without relabeling either historical object."
     }
   ]
 }
