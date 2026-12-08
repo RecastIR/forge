@@ -37,6 +37,13 @@ changed. CPU.3b.1 preserves the audit and does not refresh or promote it. The
 CPU and BUILD Linux validation steps both remain after resolving their insertion
 conflict; current main's other changes are preserved.
 
+The first hosted correction run exposed a checkout prerequisite in that merged
+BUILD check: a full main checkout does not contain the four original producer
+revisions after a squash merge. The existing Linux historical-validation step
+now fetches those exact ledger SHAs before replay. Its validation and required
+outcomes are unchanged; missing history still fails. The separate native CTest
+suite remains hermetic and needs no additional fetch or allocation.
+
 ## Implementation decisions
 
 ### One companion to the existing case owners
@@ -290,6 +297,7 @@ report validates retained observations; it is not a new native capture.
 | Manifest validation and tests | Passed; six tests |
 | Differential infrastructure | 50 passed; one existing case-insensitive-filesystem control skipped on this case-sensitive host |
 | Fixture shape, reference runner, provider-pair reference and fatal-reference tests | 25, 17, 22 and eight passed respectively |
+| Inherited BUILD historical test after restoring exact producer revisions | One test passed, all four retained capture categories validated; no skips |
 | Changed Python syntax at the Python 3.9 grammar, workflow YAML, relative documentation paths, all CPU-QD/CPU-QI IDs, `git diff --check` | Passed |
 | Production sources, original CPU.3a artifacts, ordinary inputs/expectations and coverage baseline relative to integrated main | Unchanged |
 
