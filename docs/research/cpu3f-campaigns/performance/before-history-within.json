@@ -1,0 +1,1901 @@
+{
+  "host": {
+    "git": "git version 2.56.1",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "limits": [
+    "File opens count Python audit events, not kernel reads made by Git or shared libraries.",
+    "Maximum RSS is process-lifetime high water, not per-operation allocation or aggregate process-tree RSS.",
+    "Independent commands include cold Python imports, not a flushed OS filesystem cache.",
+    "cProfile and audit hooks add overhead; compare like instrumentation only."
+  ],
+  "measurement_script_sha256": "9fd39f339722b423629e837ee0d19c01da2aa5b60a9a95fd706d0435c5df07a3",
+  "profiled": true,
+  "repeat_in_one_process": 4,
+  "samples": [
+    {
+      "distinct_python_opened_paths": 275,
+      "duration_seconds": 6.543094149999888,
+      "git_operations": {
+        "cat-file": 249,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 717
+      },
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.910669367,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.021634362
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.467965014,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.001765721
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.229201164,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0028474470000000003
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.018699672,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.006108121
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.936901069,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001425959
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.000115353,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.000115353
+        },
+        {
+          "calls": 4235,
+          "cumulative_seconds": 0.030284648,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.006163335000000001
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.08650265800000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 0.000103002
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.591816257,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0015500090000000002
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.014554165,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.00044744600000000005
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0025196510000000004,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 4.463e-06
+        }
+      ],
+      "index": 0,
+      "peak_process_rss_kib": 28624,
+      "peak_reaped_child_rss_kib": 20116,
+      "profile": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 6.541879226000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:92:workload",
+          "self_seconds": 0.000178072
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 5.279444398000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1258:load_cases",
+          "self_seconds": 0.000268623
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.87986574,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:229:load_pilot",
+          "self_seconds": 0.0013845930000000002
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 3.57351447,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:506:run",
+          "self_seconds": 0.014232205000000001
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.201858558,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:213:validate",
+          "self_seconds": 0.000845969
+        },
+        {
+          "calls": 982,
+          "cumulative_seconds": 3.136145674,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:60:_git",
+          "self_seconds": 0.008809438000000001
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 2.914635618,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1165:communicate",
+          "self_seconds": 0.005536714000000001
+        },
+        {
+          "calls": 986,
+          "cumulative_seconds": 2.862357791,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:2062:_communicate",
+          "self_seconds": 0.044086011
+        },
+        {
+          "calls": 2113,
+          "cumulative_seconds": 2.6963524690000003,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py:402:select",
+          "self_seconds": 0.017683384
+        },
+        {
+          "calls": 2113,
+          "cumulative_seconds": 2.6752441240000002,
+          "function": "<method 'poll' of 'select.poll' objects>",
+          "self_seconds": 2.6752441240000002
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.591816257,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0015500090000000002
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 1.511248822,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:85:run_controls",
+          "self_seconds": 0.0036516150000000004
+        },
+        {
+          "calls": 131,
+          "cumulative_seconds": 1.4798702330000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:99:exercise",
+          "self_seconds": 0.002197143
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.467965014,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.001765721
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.305983946,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:177:audit_support",
+          "self_seconds": 0.00046707000000000004
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.229201164,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0028474470000000003
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.2114533520000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:534:evaluate",
+          "self_seconds": 0.00033147300000000004
+        },
+        {
+          "calls": 318,
+          "cumulative_seconds": 1.0003592620000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:71:commit",
+          "self_seconds": 0.001458745
+        },
+        {
+          "calls": 441599,
+          "cumulative_seconds": 0.981855248,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:118:deepcopy",
+          "self_seconds": 0.402383162
+        },
+        {
+          "calls": 12651,
+          "cumulative_seconds": 0.981071915,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:217:_deepcopy_dict",
+          "self_seconds": 0.051700054
+        },
+        {
+          "calls": 139,
+          "cumulative_seconds": 0.9619163420000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:39:validate_completed_receipt",
+          "self_seconds": 0.001468343
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.93974005,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:70:assess",
+          "self_seconds": 0.0017052760000000001
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.936901069,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001425959
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.910669367,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.021634362
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.8803190080000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/inventory.py:29:validate",
+          "self_seconds": 0.0014152440000000002
+        },
+        {
+          "calls": 68385,
+          "cumulative_seconds": 0.837535542,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:191:_deepcopy_list",
+          "self_seconds": 0.125787841
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.7857048360000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:142:validate_receipt",
+          "self_seconds": 0.018041542
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 0.7191282280000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:66:validate_historical_contract",
+          "self_seconds": 0.00102283
+        },
+        {
+          "calls": 3,
+          "cumulative_seconds": 0.661587233,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:156:source_applicability",
+          "self_seconds": 0.000187206
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.637560091,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:807:__init__",
+          "self_seconds": 0.012373041000000001
+        },
+        {
+          "calls": 4221,
+          "cumulative_seconds": 0.6371469200000001,
+          "function": "<built-in method builtins.all>",
+          "self_seconds": 0.012009480000000001
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.569312315,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1791:_execute_child",
+          "self_seconds": 0.025952203
+        },
+        {
+          "calls": 135,
+          "cumulative_seconds": 0.519719052,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:250:<lambda>",
+          "self_seconds": 0.000348001
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.333101975,
+          "function": "<built-in method _posixsubprocess.fork_exec>",
+          "self_seconds": 0.333035768
+        },
+        {
+          "calls": 1302,
+          "cumulative_seconds": 0.298311335,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:29:validate",
+          "self_seconds": 0.027808289000000003
+        },
+        {
+          "calls": 1897,
+          "cumulative_seconds": 0.266637409,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:663:relative_to",
+          "self_seconds": 0.016446074
+        },
+        {
+          "calls": 37728,
+          "cumulative_seconds": 0.258904788,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:437:__str__",
+          "self_seconds": 0.039026841
+        },
+        {
+          "calls": 4507,
+          "cumulative_seconds": 0.25288438,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:690:is_relative_to",
+          "self_seconds": 0.010955943000000001
+        },
+        {
+          "calls": 31562,
+          "cumulative_seconds": 0.251025119,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:551:drive",
+          "self_seconds": 0.0281852
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.23839431800000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:114:validate_contract",
+          "self_seconds": 0.003272496
+        },
+        {
+          "calls": 23660,
+          "cumulative_seconds": 0.22573800600000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:407:_load_parts",
+          "self_seconds": 0.033887904
+        },
+        {
+          "calls": 40,
+          "cumulative_seconds": 0.224612113,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:167:<genexpr>",
+          "self_seconds": 0.001419408
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.223450416,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:228:validate_observation_contracts",
+          "self_seconds": 0.007307025000000001
+        },
+        {
+          "calls": 252,
+          "cumulative_seconds": 0.22026836500000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:107:catalog",
+          "self_seconds": 0.10543709400000001
+        },
+        {
+          "calls": 2653,
+          "cumulative_seconds": 0.210766478,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1228:resolve",
+          "self_seconds": 0.002941368
+        },
+        {
+          "calls": 4450,
+          "cumulative_seconds": 0.195402512,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:218:contract_path",
+          "self_seconds": 0.026259695000000003
+        },
+        {
+          "calls": 2653,
+          "cumulative_seconds": 0.19484035900000002,
+          "function": "<frozen posixpath>:420:realpath",
+          "self_seconds": 0.003993085
+        },
+        {
+          "calls": 26401,
+          "cumulative_seconds": 0.187938867,
+          "function": "<frozen _collections_abc>:1022:__iter__",
+          "self_seconds": 0.015663099
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.177750752,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:123:failed_binding",
+          "self_seconds": 6.462400000000001e-05
+        },
+        {
+          "calls": 604282,
+          "cumulative_seconds": 0.17538551700000002,
+          "function": "<built-in method builtins.id>",
+          "self_seconds": 0.17538551700000002
+        },
+        {
+          "calls": 40188,
+          "cumulative_seconds": 0.173585714,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:380:with_segments",
+          "self_seconds": 0.037803821
+        },
+        {
+          "calls": 21956,
+          "cumulative_seconds": 0.17302448,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:277:__getitem__",
+          "self_seconds": 0.028273135
+        },
+        {
+          "calls": 23688,
+          "cumulative_seconds": 0.157501426,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:387:_parse_path",
+          "self_seconds": 0.08045851000000001
+        },
+        {
+          "calls": 2653,
+          "cumulative_seconds": 0.153090626,
+          "function": "<frozen posixpath>:429:_joinrealpath",
+          "self_seconds": 0.037423065000000005
+        },
+        {
+          "calls": 52216,
+          "cumulative_seconds": 0.148790481,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1157:__init__",
+          "self_seconds": 0.040462968
+        },
+        {
+          "calls": 1003931,
+          "cumulative_seconds": 0.14011926400000002,
+          "function": "<method 'get' of 'dict' objects>",
+          "self_seconds": 0.14011926400000002
+        },
+        {
+          "calls": 67,
+          "cumulative_seconds": 0.130772152,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/execution_evidence.py:331:validate_execution",
+          "self_seconds": 0.000581212
+        },
+        {
+          "calls": 43559,
+          "cumulative_seconds": 0.130195732,
+          "function": "<frozen posixpath>:71:join",
+          "self_seconds": 0.07722799300000001
+        },
+        {
+          "calls": 13230,
+          "cumulative_seconds": 0.123195359,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:519:__eq__",
+          "self_seconds": 0.012295858000000002
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.11971208600000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:334:<genexpr>",
+          "self_seconds": 7.4242e-05
+        }
+      ],
+      "python_file_opens": 2094,
+      "result": {
+        "claims": 26,
+        "incomplete_evidence": false,
+        "obligations": 139,
+        "report_bytes": 2882844,
+        "report_sha256": "7f8b3b7f4391c7ab0e7e25470185c44dd51b03ca5d67f585e4e37d996a698231",
+        "retained_contracts": 138,
+        "statuses": {
+          "stale": 7,
+          "unknown": 1,
+          "unqualified": 18
+        }
+      },
+      "subprocesses": 995
+    },
+    {
+      "distinct_python_opened_paths": 229,
+      "duration_seconds": 6.217902668999159,
+      "git_operations": {
+        "cat-file": 249,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 717
+      },
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8583722570000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.023220371
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.292034291,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.0010552180000000001
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.174989297,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0028832330000000002
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.016585243,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.0054287960000000005
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8483196590000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001424083
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.000125997,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.000125997
+        },
+        {
+          "calls": 4235,
+          "cumulative_seconds": 0.025839502,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.003871343
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.06847796,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 8.296200000000001e-05
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.4401622470000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0008969910000000001
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.008400271,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.00049073
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0023376010000000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 4.0030000000000005e-06
+        }
+      ],
+      "index": 1,
+      "peak_process_rss_kib": 28624,
+      "peak_reaped_child_rss_kib": 28624,
+      "profile": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 6.215985959,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:92:workload",
+          "self_seconds": 5.1744000000000005e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 5.138157410000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1258:load_cases",
+          "self_seconds": 0.00032300000000000004
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.971634775,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:229:load_pilot",
+          "self_seconds": 0.001314931
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 3.37071261,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:506:run",
+          "self_seconds": 0.008981892
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.3270872010000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:213:validate",
+          "self_seconds": 0.0013469550000000002
+        },
+        {
+          "calls": 982,
+          "cumulative_seconds": 2.920567242,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:60:_git",
+          "self_seconds": 0.00702874
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 2.788018059,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1165:communicate",
+          "self_seconds": 0.004611133
+        },
+        {
+          "calls": 986,
+          "cumulative_seconds": 2.73881598,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:2062:_communicate",
+          "self_seconds": 0.026097404
+        },
+        {
+          "calls": 2111,
+          "cumulative_seconds": 2.6241535710000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py:402:select",
+          "self_seconds": 0.009818939
+        },
+        {
+          "calls": 2111,
+          "cumulative_seconds": 2.6117135510000002,
+          "function": "<method 'poll' of 'select.poll' objects>",
+          "self_seconds": 2.6117135510000002
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 1.601825311,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:85:run_controls",
+          "self_seconds": 0.0036454050000000004
+        },
+        {
+          "calls": 131,
+          "cumulative_seconds": 1.56769273,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:99:exercise",
+          "self_seconds": 0.0028979730000000003
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.4401622470000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0008969910000000001
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.292034291,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.0010552180000000001
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.174989297,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0028832330000000002
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.0929594930000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:177:audit_support",
+          "self_seconds": 0.00015387700000000002
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.054232349,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:534:evaluate",
+          "self_seconds": 0.000137868
+        },
+        {
+          "calls": 441599,
+          "cumulative_seconds": 1.038970646,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:118:deepcopy",
+          "self_seconds": 0.430577568
+        },
+        {
+          "calls": 12651,
+          "cumulative_seconds": 1.038223574,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:217:_deepcopy_dict",
+          "self_seconds": 0.051907918000000004
+        },
+        {
+          "calls": 139,
+          "cumulative_seconds": 0.9772314240000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:39:validate_completed_receipt",
+          "self_seconds": 0.0011278990000000001
+        },
+        {
+          "calls": 318,
+          "cumulative_seconds": 0.924779503,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:71:commit",
+          "self_seconds": 0.0014723940000000001
+        },
+        {
+          "calls": 68385,
+          "cumulative_seconds": 0.895691616,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:191:_deepcopy_list",
+          "self_seconds": 0.137029532
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8583722570000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.023220371
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.851461617,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:70:assess",
+          "self_seconds": 0.00151702
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8483196590000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001424083
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.7874223800000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:142:validate_receipt",
+          "self_seconds": 0.018562869000000003
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 0.7361431860000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:66:validate_historical_contract",
+          "self_seconds": 0.0008721670000000001
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.7297519370000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/inventory.py:29:validate",
+          "self_seconds": 0.0008860960000000001
+        },
+        {
+          "calls": 3,
+          "cumulative_seconds": 0.632422555,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:156:source_applicability",
+          "self_seconds": 0.00010744400000000001
+        },
+        {
+          "calls": 4221,
+          "cumulative_seconds": 0.621383223,
+          "function": "<built-in method builtins.all>",
+          "self_seconds": 0.012127743000000002
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.568643305,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:807:__init__",
+          "self_seconds": 0.008664946
+        },
+        {
+          "calls": 135,
+          "cumulative_seconds": 0.552513833,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:250:<lambda>",
+          "self_seconds": 0.00033163400000000003
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.5163502280000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1791:_execute_child",
+          "self_seconds": 0.020879378
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.32812097100000004,
+          "function": "<built-in method _posixsubprocess.fork_exec>",
+          "self_seconds": 0.32805282700000005
+        },
+        {
+          "calls": 1302,
+          "cumulative_seconds": 0.28449187200000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:29:validate",
+          "self_seconds": 0.029736026000000002
+        },
+        {
+          "calls": 1897,
+          "cumulative_seconds": 0.245643611,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:663:relative_to",
+          "self_seconds": 0.015100796000000001
+        },
+        {
+          "calls": 37689,
+          "cumulative_seconds": 0.234033129,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:437:__str__",
+          "self_seconds": 0.03516077
+        },
+        {
+          "calls": 4507,
+          "cumulative_seconds": 0.23268867000000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:690:is_relative_to",
+          "self_seconds": 0.010382559000000001
+        },
+        {
+          "calls": 252,
+          "cumulative_seconds": 0.224885777,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:107:catalog",
+          "self_seconds": 0.107740742
+        },
+        {
+          "calls": 31506,
+          "cumulative_seconds": 0.22455898000000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:551:drive",
+          "self_seconds": 0.026205317000000002
+        },
+        {
+          "calls": 23622,
+          "cumulative_seconds": 0.201338012,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:407:_load_parts",
+          "self_seconds": 0.032452447
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.20005952100000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1228:resolve",
+          "self_seconds": 0.003023317
+        },
+        {
+          "calls": 40,
+          "cumulative_seconds": 0.19816683300000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:167:<genexpr>",
+          "self_seconds": 0.000135828
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.18528086500000002,
+          "function": "<frozen posixpath>:420:realpath",
+          "self_seconds": 0.004006062
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.184057464,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:123:failed_binding",
+          "self_seconds": 5.5355e-05
+        },
+        {
+          "calls": 604273,
+          "cumulative_seconds": 0.179758736,
+          "function": "<built-in method builtins.id>",
+          "self_seconds": 0.179758736
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.17684907400000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:114:validate_contract",
+          "self_seconds": 0.001558988
+        },
+        {
+          "calls": 26401,
+          "cumulative_seconds": 0.17583120700000002,
+          "function": "<frozen _collections_abc>:1022:__iter__",
+          "self_seconds": 0.013431768
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.168015089,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:228:validate_observation_contracts",
+          "self_seconds": 0.006020158
+        },
+        {
+          "calls": 21946,
+          "cumulative_seconds": 0.163028271,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:277:__getitem__",
+          "self_seconds": 0.026302977
+        },
+        {
+          "calls": 40140,
+          "cumulative_seconds": 0.160737293,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:380:with_segments",
+          "self_seconds": 0.035322217
+        },
+        {
+          "calls": 4450,
+          "cumulative_seconds": 0.147404272,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:218:contract_path",
+          "self_seconds": 0.018033622000000003
+        },
+        {
+          "calls": 1003642,
+          "cumulative_seconds": 0.144731081,
+          "function": "<method 'get' of 'dict' objects>",
+          "self_seconds": 0.144731081
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.14393180900000002,
+          "function": "<frozen posixpath>:429:_joinrealpath",
+          "self_seconds": 0.037443963000000004
+        },
+        {
+          "calls": 67,
+          "cumulative_seconds": 0.137111259,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/execution_evidence.py:331:validate_execution",
+          "self_seconds": 0.000415834
+        },
+        {
+          "calls": 23650,
+          "cumulative_seconds": 0.13678911100000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:387:_parse_path",
+          "self_seconds": 0.069326225
+        },
+        {
+          "calls": 52154,
+          "cumulative_seconds": 0.131638364,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1157:__init__",
+          "self_seconds": 0.035832082
+        },
+        {
+          "calls": 10,
+          "cumulative_seconds": 0.125001687,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:158:is_ancestor",
+          "self_seconds": 0.00013195400000000002
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.122019895,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:334:<genexpr>",
+          "self_seconds": 8.050800000000001e-05
+        },
+        {
+          "calls": 2090,
+          "cumulative_seconds": 0.11082337,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py:183:dumps",
+          "self_seconds": 0.004916782000000001
+        }
+      ],
+      "python_file_opens": 2048,
+      "result": {
+        "claims": 26,
+        "incomplete_evidence": false,
+        "obligations": 139,
+        "report_bytes": 2882844,
+        "report_sha256": "7f8b3b7f4391c7ab0e7e25470185c44dd51b03ca5d67f585e4e37d996a698231",
+        "retained_contracts": 138,
+        "statuses": {
+          "stale": 7,
+          "unknown": 1,
+          "unqualified": 18
+        }
+      },
+      "subprocesses": 995
+    },
+    {
+      "distinct_python_opened_paths": 229,
+      "duration_seconds": 5.941062071000488,
+      "git_operations": {
+        "cat-file": 249,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 717
+      },
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8846672640000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.018437854
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.218657241,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.0011173770000000001
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.086526173,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.002101281
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.019423126000000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.008083407
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8818877650000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.0014170620000000002
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.000106353,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.000106353
+        },
+        {
+          "calls": 4235,
+          "cumulative_seconds": 0.023466457000000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.003110883
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.06268277800000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 8.1795e-05
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.400064575,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0014339180000000002
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.007723561,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.00033342800000000003
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.002056104,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 3.5390000000000003e-06
+        }
+      ],
+      "index": 2,
+      "peak_process_rss_kib": 28624,
+      "peak_reaped_child_rss_kib": 28624,
+      "profile": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 5.939509426000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:92:workload",
+          "self_seconds": 9.8218e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 4.8398517100000005,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1258:load_cases",
+          "self_seconds": 0.000319982
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.690377203,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:229:load_pilot",
+          "self_seconds": 0.0012489010000000002
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 3.164052705,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:506:run",
+          "self_seconds": 0.009399911
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.100663642,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:213:validate",
+          "self_seconds": 0.0006954330000000001
+        },
+        {
+          "calls": 982,
+          "cumulative_seconds": 2.7655750390000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:60:_git",
+          "self_seconds": 0.006447777
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 2.6536134330000003,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1165:communicate",
+          "self_seconds": 0.004305008
+        },
+        {
+          "calls": 986,
+          "cumulative_seconds": 2.6044677440000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:2062:_communicate",
+          "self_seconds": 0.024193734
+        },
+        {
+          "calls": 2111,
+          "cumulative_seconds": 2.49761897,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py:402:select",
+          "self_seconds": 0.008651835
+        },
+        {
+          "calls": 2111,
+          "cumulative_seconds": 2.4867658180000003,
+          "function": "<method 'poll' of 'select.poll' objects>",
+          "self_seconds": 2.4867658180000003
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 1.5230150660000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:85:run_controls",
+          "self_seconds": 0.003918849
+        },
+        {
+          "calls": 131,
+          "cumulative_seconds": 1.492497014,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:99:exercise",
+          "self_seconds": 0.0023342190000000002
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.400064575,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0014339180000000002
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.218657241,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.0011173770000000001
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.086526173,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.002101281
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.0814865340000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:177:audit_support",
+          "self_seconds": 0.000156849
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.0760111110000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:534:evaluate",
+          "self_seconds": 0.000324998
+        },
+        {
+          "calls": 441599,
+          "cumulative_seconds": 0.9911646550000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:118:deepcopy",
+          "self_seconds": 0.406176655
+        },
+        {
+          "calls": 12651,
+          "cumulative_seconds": 0.9902831590000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:217:_deepcopy_dict",
+          "self_seconds": 0.050139821
+        },
+        {
+          "calls": 139,
+          "cumulative_seconds": 0.910477941,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:39:validate_completed_receipt",
+          "self_seconds": 0.001034192
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8846672640000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.018437854
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.884526978,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:70:assess",
+          "self_seconds": 0.001589301
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8818877650000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.0014170620000000002
+        },
+        {
+          "calls": 318,
+          "cumulative_seconds": 0.8748350420000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:71:commit",
+          "self_seconds": 0.001058838
+        },
+        {
+          "calls": 68385,
+          "cumulative_seconds": 0.849689687,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:191:_deepcopy_list",
+          "self_seconds": 0.122932651
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.728133416,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:142:validate_receipt",
+          "self_seconds": 0.014737808000000002
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.716926138,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/inventory.py:29:validate",
+          "self_seconds": 0.0009935550000000001
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 0.6757158040000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:66:validate_historical_contract",
+          "self_seconds": 0.0007874640000000001
+        },
+        {
+          "calls": 4221,
+          "cumulative_seconds": 0.582733562,
+          "function": "<built-in method builtins.all>",
+          "self_seconds": 0.011838617000000001
+        },
+        {
+          "calls": 3,
+          "cumulative_seconds": 0.576732056,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:156:source_applicability",
+          "self_seconds": 9.186100000000001e-05
+        },
+        {
+          "calls": 135,
+          "cumulative_seconds": 0.520929128,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:250:<lambda>",
+          "self_seconds": 0.000172036
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.49652152600000005,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:807:__init__",
+          "self_seconds": 0.008264782
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.451944626,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1791:_execute_child",
+          "self_seconds": 0.020982221000000002
+        },
+        {
+          "calls": 1302,
+          "cumulative_seconds": 0.285819327,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:29:validate",
+          "self_seconds": 0.025047882
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.281634832,
+          "function": "<built-in method _posixsubprocess.fork_exec>",
+          "self_seconds": 0.281567761
+        },
+        {
+          "calls": 1897,
+          "cumulative_seconds": 0.25617341600000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:663:relative_to",
+          "self_seconds": 0.015510701000000002
+        },
+        {
+          "calls": 4507,
+          "cumulative_seconds": 0.244929623,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:690:is_relative_to",
+          "self_seconds": 0.011344002
+        },
+        {
+          "calls": 37689,
+          "cumulative_seconds": 0.233978773,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:437:__str__",
+          "self_seconds": 0.03425094
+        },
+        {
+          "calls": 31506,
+          "cumulative_seconds": 0.223706486,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:551:drive",
+          "self_seconds": 0.026179391000000003
+        },
+        {
+          "calls": 252,
+          "cumulative_seconds": 0.21191209100000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:107:catalog",
+          "self_seconds": 0.10141348600000001
+        },
+        {
+          "calls": 23622,
+          "cumulative_seconds": 0.20041634200000003,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:407:_load_parts",
+          "self_seconds": 0.030163995000000002
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.197421027,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1228:resolve",
+          "self_seconds": 0.003717927
+        },
+        {
+          "calls": 40,
+          "cumulative_seconds": 0.189907236,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:167:<genexpr>",
+          "self_seconds": 0.000124731
+        },
+        {
+          "calls": 26401,
+          "cumulative_seconds": 0.187891094,
+          "function": "<frozen _collections_abc>:1022:__iter__",
+          "self_seconds": 0.016762636
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.182332869,
+          "function": "<frozen posixpath>:420:realpath",
+          "self_seconds": 0.004414498
+        },
+        {
+          "calls": 604273,
+          "cumulative_seconds": 0.18007399300000002,
+          "function": "<built-in method builtins.id>",
+          "self_seconds": 0.18007399300000002
+        },
+        {
+          "calls": 21946,
+          "cumulative_seconds": 0.172086139,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:277:__getitem__",
+          "self_seconds": 0.025903379
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.169351782,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:123:failed_binding",
+          "self_seconds": 5.165e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.166344918,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:114:validate_contract",
+          "self_seconds": 0.001631346
+        },
+        {
+          "calls": 40140,
+          "cumulative_seconds": 0.16468373800000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:380:with_segments",
+          "self_seconds": 0.037718653000000005
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.157845131,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:228:validate_observation_contracts",
+          "self_seconds": 0.005341529
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.142367918,
+          "function": "<frozen posixpath>:429:_joinrealpath",
+          "self_seconds": 0.036451883000000004
+        },
+        {
+          "calls": 23650,
+          "cumulative_seconds": 0.140450437,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:387:_parse_path",
+          "self_seconds": 0.070663126
+        },
+        {
+          "calls": 1003642,
+          "cumulative_seconds": 0.13902477800000002,
+          "function": "<method 'get' of 'dict' objects>",
+          "self_seconds": 0.13902477800000002
+        },
+        {
+          "calls": 67,
+          "cumulative_seconds": 0.138829959,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/execution_evidence.py:331:validate_execution",
+          "self_seconds": 0.00048055200000000003
+        },
+        {
+          "calls": 4450,
+          "cumulative_seconds": 0.136918735,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:218:contract_path",
+          "self_seconds": 0.017716051
+        },
+        {
+          "calls": 52154,
+          "cumulative_seconds": 0.126382543,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1157:__init__",
+          "self_seconds": 0.034800547
+        },
+        {
+          "calls": 13230,
+          "cumulative_seconds": 0.117986663,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:519:__eq__",
+          "self_seconds": 0.011462842
+        },
+        {
+          "calls": 4507,
+          "cumulative_seconds": 0.115889717,
+          "function": "<frozen _collections_abc>:1032:__contains__",
+          "self_seconds": 0.009238657
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.112354005,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:334:<genexpr>",
+          "self_seconds": 7.063100000000001e-05
+        }
+      ],
+      "python_file_opens": 2048,
+      "result": {
+        "claims": 26,
+        "incomplete_evidence": false,
+        "obligations": 139,
+        "report_bytes": 2882844,
+        "report_sha256": "7f8b3b7f4391c7ab0e7e25470185c44dd51b03ca5d67f585e4e37d996a698231",
+        "retained_contracts": 138,
+        "statuses": {
+          "stale": 7,
+          "unknown": 1,
+          "unqualified": 18
+        }
+      },
+      "subprocesses": 995
+    },
+    {
+      "distinct_python_opened_paths": 229,
+      "duration_seconds": 6.42294143899926,
+      "git_operations": {
+        "cat-file": 249,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 717
+      },
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.884505909,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.018340853
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.5929574530000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.00089386
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.331121398,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.001948595
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.016758948000000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.005193581
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.885770742,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001547645
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.000110611,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.000110611
+        },
+        {
+          "calls": 4235,
+          "cumulative_seconds": 0.025620508,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.00490288
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.056509135,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 8.4293e-05
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.6255926790000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0008470130000000001
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.011015505,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.000503656
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.002047161,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 2.6990000000000003e-06
+        }
+      ],
+      "index": 3,
+      "peak_process_rss_kib": 28624,
+      "peak_reaped_child_rss_kib": 28624,
+      "profile": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 6.4213960430000006,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:92:workload",
+          "self_seconds": 3.9534000000000005e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 5.302054835000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1258:load_cases",
+          "self_seconds": 0.000301428
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.834213859,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:229:load_pilot",
+          "self_seconds": 0.0012994270000000001
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 3.661686924,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:506:run",
+          "self_seconds": 0.008866322000000001
+        },
+        {
+          "calls": 982,
+          "cumulative_seconds": 3.2518389610000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:60:_git",
+          "self_seconds": 0.007250139
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 3.197847721,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:213:validate",
+          "self_seconds": 0.000955889
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 3.0701434790000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1165:communicate",
+          "self_seconds": 0.0042706390000000006
+        },
+        {
+          "calls": 986,
+          "cumulative_seconds": 3.0263998140000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:2062:_communicate",
+          "self_seconds": 0.027654593
+        },
+        {
+          "calls": 2116,
+          "cumulative_seconds": 2.9091367540000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py:402:select",
+          "self_seconds": 0.009344421
+        },
+        {
+          "calls": 2116,
+          "cumulative_seconds": 2.897372181,
+          "function": "<method 'poll' of 'select.poll' objects>",
+          "self_seconds": 2.897372181
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.6255926790000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0008470130000000001
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.5929574530000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.00089386
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 1.498772111,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:85:run_controls",
+          "self_seconds": 0.0038158270000000004
+        },
+        {
+          "calls": 131,
+          "cumulative_seconds": 1.4688144250000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/supplemental_controls.py:99:exercise",
+          "self_seconds": 0.002364499
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.4056025840000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:177:audit_support",
+          "self_seconds": 0.00018579700000000002
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.331121398,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.001948595
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.096267203,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:534:evaluate",
+          "self_seconds": 0.000192429
+        },
+        {
+          "calls": 318,
+          "cumulative_seconds": 1.015173181,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:71:commit",
+          "self_seconds": 0.00100216
+        },
+        {
+          "calls": 139,
+          "cumulative_seconds": 0.992146591,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:39:validate_completed_receipt",
+          "self_seconds": 0.001013762
+        },
+        {
+          "calls": 441599,
+          "cumulative_seconds": 0.9741738660000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:118:deepcopy",
+          "self_seconds": 0.396078131
+        },
+        {
+          "calls": 12651,
+          "cumulative_seconds": 0.97344043,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:217:_deepcopy_dict",
+          "self_seconds": 0.051129166000000004
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.888246265,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:70:assess",
+          "self_seconds": 0.0015054180000000001
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.885770742,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001547645
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.884505909,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.018340853
+        },
+        {
+          "calls": 68385,
+          "cumulative_seconds": 0.8370069120000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py:191:_deepcopy_list",
+          "self_seconds": 0.12381394100000001
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.8205024000000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:142:validate_receipt",
+          "self_seconds": 0.01461484
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.796277487,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/inventory.py:29:validate",
+          "self_seconds": 0.000980549
+        },
+        {
+          "calls": 4,
+          "cumulative_seconds": 0.698217159,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:66:validate_historical_contract",
+          "self_seconds": 0.0006809320000000001
+        },
+        {
+          "calls": 4221,
+          "cumulative_seconds": 0.6715642940000001,
+          "function": "<built-in method builtins.all>",
+          "self_seconds": 0.011492418
+        },
+        {
+          "calls": 3,
+          "cumulative_seconds": 0.625000868,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:156:source_applicability",
+          "self_seconds": 8.920500000000001e-05
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.577712507,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:807:__init__",
+          "self_seconds": 0.008790386
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.524336594,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1791:_execute_child",
+          "self_seconds": 0.020955111000000002
+        },
+        {
+          "calls": 135,
+          "cumulative_seconds": 0.514681496,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:250:<lambda>",
+          "self_seconds": 0.000204161
+        },
+        {
+          "calls": 995,
+          "cumulative_seconds": 0.34551043600000003,
+          "function": "<built-in method _posixsubprocess.fork_exec>",
+          "self_seconds": 0.34544067
+        },
+        {
+          "calls": 1302,
+          "cumulative_seconds": 0.29758041,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:29:validate",
+          "self_seconds": 0.028684767000000003
+        },
+        {
+          "calls": 40,
+          "cumulative_seconds": 0.26336109700000004,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:167:<genexpr>",
+          "self_seconds": 0.000170063
+        },
+        {
+          "calls": 1897,
+          "cumulative_seconds": 0.26235382700000004,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:663:relative_to",
+          "self_seconds": 0.015113599
+        },
+        {
+          "calls": 4507,
+          "cumulative_seconds": 0.24839379600000003,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:690:is_relative_to",
+          "self_seconds": 0.014974838
+        },
+        {
+          "calls": 37689,
+          "cumulative_seconds": 0.240760939,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:437:__str__",
+          "self_seconds": 0.038306730000000004
+        },
+        {
+          "calls": 31506,
+          "cumulative_seconds": 0.234743255,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:551:drive",
+          "self_seconds": 0.027639947
+        },
+        {
+          "calls": 252,
+          "cumulative_seconds": 0.22030806500000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/pilot.py:107:catalog",
+          "self_seconds": 0.10611609000000001
+        },
+        {
+          "calls": 23622,
+          "cumulative_seconds": 0.20973871200000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:407:_load_parts",
+          "self_seconds": 0.033192892
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.19834103900000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1228:resolve",
+          "self_seconds": 0.0030485350000000002
+        },
+        {
+          "calls": 26401,
+          "cumulative_seconds": 0.191650866,
+          "function": "<frozen _collections_abc>:1022:__iter__",
+          "self_seconds": 0.016104784
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.183649745,
+          "function": "<frozen posixpath>:420:realpath",
+          "self_seconds": 0.0038250700000000003
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.17693915500000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:114:validate_contract",
+          "self_seconds": 0.001466883
+        },
+        {
+          "calls": 21946,
+          "cumulative_seconds": 0.17601254500000002,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:277:__getitem__",
+          "self_seconds": 0.031175211
+        },
+        {
+          "calls": 604273,
+          "cumulative_seconds": 0.173007942,
+          "function": "<built-in method builtins.id>",
+          "self_seconds": 0.173007942
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.172489902,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/validate_evidence.py:123:failed_binding",
+          "self_seconds": 5.2356000000000005e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.16948280300000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:228:validate_observation_contracts",
+          "self_seconds": 0.005727636
+        },
+        {
+          "calls": 40140,
+          "cumulative_seconds": 0.16272357,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:380:with_segments",
+          "self_seconds": 0.034556441
+        },
+        {
+          "calls": 4450,
+          "cumulative_seconds": 0.148545215,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:218:contract_path",
+          "self_seconds": 0.018742439
+        },
+        {
+          "calls": 2640,
+          "cumulative_seconds": 0.143783813,
+          "function": "<frozen posixpath>:429:_joinrealpath",
+          "self_seconds": 0.035485667000000005
+        },
+        {
+          "calls": 23650,
+          "cumulative_seconds": 0.143275243,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:387:_parse_path",
+          "self_seconds": 0.074954724
+        },
+        {
+          "calls": 1003642,
+          "cumulative_seconds": 0.13956380300000001,
+          "function": "<method 'get' of 'dict' objects>",
+          "self_seconds": 0.13956380300000001
+        },
+        {
+          "calls": 52154,
+          "cumulative_seconds": 0.130961543,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1157:__init__",
+          "self_seconds": 0.034463008
+        },
+        {
+          "calls": 67,
+          "cumulative_seconds": 0.125563909,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/guest-instruction-qualification/execution_evidence.py:331:validate_execution",
+          "self_seconds": 0.000402788
+        },
+        {
+          "calls": 43453,
+          "cumulative_seconds": 0.11949931400000001,
+          "function": "<frozen posixpath>:71:join",
+          "self_seconds": 0.07165674100000001
+        },
+        {
+          "calls": 13230,
+          "cumulative_seconds": 0.11864018200000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:519:__eq__",
+          "self_seconds": 0.010569587
+        },
+        {
+          "calls": 20210,
+          "cumulative_seconds": 0.11392124000000001,
+          "function": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:420:_from_parsed_parts",
+          "self_seconds": 0.018354469
+        }
+      ],
+      "python_file_opens": 2048,
+      "result": {
+        "claims": 26,
+        "incomplete_evidence": false,
+        "obligations": 139,
+        "report_bytes": 2882844,
+        "report_sha256": "7f8b3b7f4391c7ab0e7e25470185c44dd51b03ca5d67f585e4e37d996a698231",
+        "retained_contracts": 138,
+        "statuses": {
+          "stale": 7,
+          "unknown": 1,
+          "unqualified": 18
+        }
+      },
+      "subprocesses": 995
+    }
+  ],
+  "scale": 1,
+  "scale_dimension": null,
+  "schema": "forge.cpu3f-accounting-measurement.v1",
+  "scope": "Validation cost only; no semantic qualification or CI performance gate.",
+  "source_after": {
+    "active_contracts": 18,
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+    "sources": {
+      "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34",
+      "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+      "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+      "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+      "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+      "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e"
+    },
+    "working_tree": "?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py"
+  },
+  "source_before": {
+    "active_contracts": 18,
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+    "sources": {
+      "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34",
+      "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+      "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+      "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+      "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+      "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e"
+    },
+    "working_tree": "?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py"
+  },
+  "sources_unchanged_during_run": true,
+  "synthetic_only": false,
+  "workload": "history"
+}

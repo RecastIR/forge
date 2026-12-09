@@ -161,6 +161,30 @@ class MechanismTests(unittest.TestCase):
         report = compare(self.history, recorded, edited)
         self.assertEqual((report["status"], report["changed_paths"]), (CHANGED, ["compiler/x.cpp"]))
 
+    def test_compare_batches_present_files_without_caching_the_result(self):
+        observation = Observation("batch comparison", self.capture,
+                                  files={"runtime/a.c": digest(b"a1"), "runtime/b.c": digest(b"b1")})
+        with mock.patch.object(self.history, "_git", wraps=self.history._git) as calls:
+            self.assertEqual(compare(self.history, observation, "HEAD")["status"], UNCHANGED)
+        arguments = [call.args for call in calls.call_args_list]
+        self.assertEqual(arguments.count(("cat-file", "--batch")), 1)
+        self.assertFalse(any(args[:2] == ("cat-file", "blob") for args in arguments))
+        changed = self.repo.commit({"runtime/a.c": "different"}, "advance comparison target")
+        self.assertEqual(compare(self.history, observation, "HEAD")["changed_paths"], ["runtime/a.c"])
+        self.assertEqual(compare(self.history, observation, changed)["status"], CHANGED)
+        self.assertEqual(compare(self.history, observation, self.capture)["status"], UNCHANGED)
+
+    def test_compare_rechecks_removed_git_objects_after_success(self):
+        observation = Observation("missing object", self.capture, files={"runtime/a.c": digest(b"a1")})
+        self.assertEqual(compare(self.history, observation, self.capture)["status"], UNCHANGED)
+        identity = self.history.object_id(self.capture, "runtime/a.c")
+        object_path = self.repo.path / ".git/objects" / identity[:2] / identity[2:]
+        raw = object_path.read_bytes()
+        object_path.unlink()
+        self.assertEqual(compare(self.history, observation, self.capture)["status"], UNKNOWN)
+        object_path.write_bytes(raw)
+        self.assertEqual(compare(self.history, observation, self.capture)["status"], UNCHANGED)
+
     def test_requalification_requires_an_unchanged_later_observation(self):
         historical = Observation("historical rejection", self.capture, trees=("compiler",))
         fixed = self.repo.commit({"compiler/x.cpp": "x2"}, "fix")

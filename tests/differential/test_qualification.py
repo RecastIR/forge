@@ -474,15 +474,21 @@ class ObservationContractTests(unittest.TestCase):
                 if not target.exists():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(q.ROOT / path, target)
-            self.refresh(contract)
+        # This isolated synthetic fixture binds all retained versions to one
+        # current snapshot. Mutations and subsequent evaluations still read
+        # afresh; the authoritative historical registry is never rewritten.
+        identities = observations.owner_identities_many(self.document["observation_contracts"], self.root)
+        for contract, current in zip(self.document["observation_contracts"], identities):
+            self.refresh(contract, current)
         self.reviewed = baseline(self.document)
         for patch in (mock.patch.object(observations, "ROOT", self.root),
                       mock.patch.object(differential, "SUITE", self.root / "tests/differential")):
             patch.start()
             self.addCleanup(patch.stop)
 
-    def refresh(self, contract):
-        current = self.observations.owner_identities(contract, self.root)
+    def refresh(self, contract, current=None):
+        if current is None:
+            current = self.observations.owner_identities(contract, self.root)
         contract["sources"] = current["sources"]
         contract["manifest"] = current["manifest"]
         contract["definition"]["configurations"] = current["definitions"]

@@ -212,10 +212,18 @@ def compare(history, observation, target):
         target = history.commit(target)
         history.commit(observation.revision)
         changed = []
-        for path, digest in sorted(observation.files.items()):
+        present = []
+        for path in sorted(observation.files):
             current = history.object_id(target, path)
-            if current is None or sha256(history.read(target, path)) != digest:
+            if current is None:
                 changed.append(path)
+            else:
+                present.append(path)
+        # Keep absence distinct from unavailable history, then read this one
+        # comparison's immutable source bytes through the existing batch owner.
+        # No bytes or successful validation survive into another invocation.
+        sources = history.read_many(target, present) if present else {}
+        changed.extend(path for path in present if sha256(sources[path]) != observation.files[path])
         if observation.trees:
             moved = [path for path in observation.trees
                      if history.object_id(observation.revision, path) != history.object_id(target, path)]

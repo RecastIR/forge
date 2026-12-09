@@ -1,5 +1,10 @@
 # CPU.3b and CPU.3b.1 implementation and validation
 
+The later [CPU.3f scalability pilot](research/cpu3f-implementation.md) measures and
+reduces repeated owner/source reads within one validation operation. Its generated
+campaigns remain supplemental execution diagnostics; the existing evaluator,
+reviewed input domains and named acceptance requirements retain their authority.
+
 For the later managed memory-event consumer, see the
 [CPU.3e implementation report](research/cpu3e-implementation.md). It extends this
 same association/evaluator system with existing `guest_process` owner receipts,

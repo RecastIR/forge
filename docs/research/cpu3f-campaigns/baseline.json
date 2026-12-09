@@ -1,0 +1,121 @@
+{
+  "implementation_baseline": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "merged_cpu3e1_pr": 91,
+  "reviewed_cpu3e1_head": "946c9825d41c0d006d8107d61d5e5cc9cad40342",
+  "contracts": {
+    "docs/instruction-qualification.md": {
+      "git_blob": "ba2dced047d0ca22df22411027dedb839737c9bb",
+      "sha256": "7b0aa09eaf6108debae78528226c8218f2b869d43861866b8faaf47f3eca8746"
+    },
+    "docs/instruction-qualification-implementation.md": {
+      "git_blob": "4f5c3486beac44c8e79de02f39da98a63c7c8968",
+      "sha256": "f36399bb9618753a9c11543f1a20f05ca46855e869e18083f1154915dff5e089"
+    },
+    "docs/research/guest-instruction-qualification.md": {
+      "git_blob": "1d5543e88c6b9d78aaef1a9d651b424a4c9813cb",
+      "sha256": "a9f4afc2bad832ce5b5c5c329c3caa9721df5f0fad4880fb082439c0bbe5c071"
+    },
+    "docs/research/cpu3c-implementation.md": {
+      "git_blob": "6e98ac52eb91dbff962dab84ff56548b4e269257",
+      "sha256": "7e3e19c87ab885fef2691fce746f5c4ce824fa69318456ddad26c136f88d0202"
+    },
+    "docs/research/cpu3d-implementation.md": {
+      "git_blob": "66e54c26e51b8ab57c014c75a8a704acf55149ce",
+      "sha256": "949baf0d0da78374b5dd38090c5afab48a95440b7d31e62fcceb7b80e425150e"
+    },
+    "docs/research/cpu3e-implementation.md": {
+      "git_blob": "c298f6221fb1d5c681ac194502f584b68f331099",
+      "sha256": "659b51586e59171802f248af110ef235c021534c55282ed901b2dee22f3a533d"
+    },
+    "docs/research/cpu3e1-evidence-integrity.md": {
+      "git_blob": "25f2444bbdc396f7528305a8653c6e02d24e02b7",
+      "sha256": "f50c340d15882247c013bfa15624b56302222debb8c40f02b1e8d843901bf0d4"
+    },
+    "docs/research/guest-cpu-architecture.md": {
+      "git_blob": "80422f6beb932f5e00d3bcab2cc15a25c69af202",
+      "sha256": "ce127361e17497b1c311c62c6ad319706091aa8c3e6c4eaa529731fcf4890e38"
+    },
+    "docs/guest-memory-architecture.md": {
+      "git_blob": "8500c1bf9e4f9aa45649d5ee526df1024172db13",
+      "sha256": "87c24a36ba079844e1f41af5e7a5808ea84e4481c176df75e7d58aee99d8e48b"
+    },
+    "docs/research/guest-execution-state-research.md": {
+      "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+      "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467"
+    },
+    "docs/runtime-architecture.md": {
+      "git_blob": "d385ec5d44e9d40cccbb62ccc6f0204d67d56179",
+      "sha256": "a17229032928b46a81a525285e1b4c77f3f4eda7313552fab9c94d7da1e38ca7"
+    },
+    "docs/program-architecture.md": {
+      "git_blob": "d049f375cfeb2e9453977b2604420bca0e790e8a",
+      "sha256": "a9f3f15d1f8ff9da6a571ac892520abcfcca9e4823743d832937fce81166d018"
+    },
+    "docs/research/compilation-scalability.md": {
+      "git_blob": "1423a800bbfbf30962c694f8aafbdeffbc1fafb6",
+      "sha256": "2369858250c95c78aaf80f909eec28e05578875920d7d1006cde0f29422ff08d"
+    },
+    "docs/testing.md": {
+      "git_blob": "0ade48f74a555d8ab1cc084d1c457a1c2e7b9b1d",
+      "sha256": "7b88a0d809312a104d1ac3bde93f7b96f5fa28eaaf134beb18b7b00981a80b6b"
+    },
+    "tests/differential/qualification-associations.json": {
+      "git_blob": "1a68a7c5df734efbb53821f08d10da040a63990f",
+      "sha256": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02"
+    },
+    "tests/differential/qualification-baseline.json": {
+      "git_blob": "442c7865e769ef9481799d0946210af666e0cba5",
+      "sha256": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb"
+    },
+    ".github/workflows/ci.yml": {
+      "git_blob": "e803a9f633370c3afc4959d8cd625af9671a50f3",
+      "sha256": "78c016c66dc9e65cbc7ed970ade3cbdc2eb3eb54c0f79a8fcb34238ca95db8c0"
+    }
+  },
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18
+  },
+  "active_contract_ids": [
+    "managed.crossing-rejection.v4",
+    "managed.exact-width.v4",
+    "managed.prior-store.v4",
+    "managed.rep-progress.v4",
+    "managed.scalar-faults.v4",
+    "ordinary.arithmetic.flag_add.exec2b2.v1",
+    "ordinary.arithmetic.observe_add_byte.exec2b2.v1",
+    "ordinary.arithmetic.observe_mov_ah.exec2b2.v1",
+    "ordinary.arithmetic.observe_mov_ax.exec2b2.v1",
+    "ordinary.arithmetic.observe_mov_eax.exec2b2.v1",
+    "ordinary.arithmetic.observe_shr_dword.exec2b2.v1",
+    "ordinary.arithmetic.sequence_alias.exec2b2.v1",
+    "ordinary.arithmetic.sequence_carry_borrow.exec2b2.v1",
+    "ordinary.arithmetic.sequence_flag_preserve.exec2b2.v1",
+    "ordinary.arithmetic.sequence_join.exec2b2.v1",
+    "ordinary.arithmetic.sequence_shift.exec2b2.v1",
+    "ordinary.arithmetic.sequence_stack.exec2b2.v1",
+    "ordinary.arithmetic.shift_dword.exec2b2.v1"
+  ],
+  "named_hosted_requirements": [
+    "x86-64.observation.differential-flag-add",
+    "x86-64.observation.differential-shift-dword",
+    "x86-64.observation.differential-observe-add-byte",
+    "x86-64.observation.differential-observe-mov-ah",
+    "x86-64.observation.differential-observe-mov-ax",
+    "x86-64.observation.differential-observe-mov-eax",
+    "x86-64.observation.differential-observe-shr-dword",
+    "x86-64.sequence.differential-sequence-alias",
+    "x86-64.sequence.differential-sequence-carry-borrow",
+    "x86-64.sequence.differential-sequence-flag-preserve",
+    "x86-64.sequence.differential-sequence-shift",
+    "x86-64.sequence.differential-sequence-join",
+    "x86-64.sequence.differential-sequence-stack",
+    "x86-64.observation.managed-scalar-faults",
+    "x86-64.observation.managed-exact-width",
+    "x86-64.sequence.managed-prior-store",
+    "x86-64.observation.managed-rep-progress",
+    "x86-64.observation.managed-crossing-rejection"
+  ]
+}

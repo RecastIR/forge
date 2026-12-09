@@ -1,0 +1,903 @@
+{
+  "baseline": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "accounting": {
+    "before": {
+      "seconds": [
+        82.80869982299919,
+        85.00133168600041,
+        81.5723921079989
+      ],
+      "median_seconds": 82.80869982299919,
+      "tests_each": [
+        76,
+        76,
+        76
+      ],
+      "peak_rss_kib": [
+        32044,
+        27140,
+        27016
+      ]
+    },
+    "after": {
+      "seconds": [
+        9.64138076600102,
+        9.884960983999918,
+        9.941004950000206
+      ],
+      "median_seconds": 9.884960983999918,
+      "tests_each": [
+        76,
+        76,
+        76
+      ],
+      "peak_rss_kib": [
+        27412,
+        26428,
+        26400
+      ]
+    }
+  },
+  "structural": {
+    "before": {
+      "seconds": [
+        0.45506550000027346,
+        0.5164891719996376,
+        0.38268296500064025
+      ],
+      "median_seconds": 0.45506550000027346,
+      "peak_rss_kib": [
+        25152,
+        25148,
+        25152
+      ],
+      "python_file_opens": 1964,
+      "subprocesses": 0
+    },
+    "after": {
+      "seconds": [
+        0.16344208599912236,
+        0.18073538400130928,
+        0.18623376000141434
+      ],
+      "median_seconds": 0.18073538400130928,
+      "peak_rss_kib": [
+        23696,
+        23680,
+        23800
+      ],
+      "python_file_opens": 305,
+      "subprocesses": 0
+    }
+  },
+  "history": {
+    "before": {
+      "seconds": [
+        4.348062796001614,
+        3.9956235569989076,
+        4.580348416000561
+      ],
+      "median_seconds": 4.348062796001614,
+      "peak_rss_kib": [
+        28356,
+        28084,
+        28044
+      ],
+      "python_file_opens": 2094,
+      "subprocesses": 995
+    },
+    "after": {
+      "seconds": [
+        3.3568554899993615,
+        3.4539492650001193,
+        3.4207633049991273
+      ],
+      "median_seconds": 3.4207633049991273,
+      "peak_rss_kib": [
+        28276,
+        28412,
+        28292
+      ],
+      "python_file_opens": 433,
+      "subprocesses": 777
+    }
+  },
+  "synthetic_scaling": {
+    "before-claims": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.4271332230000553,
+          0.39144873500117683,
+          0.4090474439999525
+        ],
+        "median_seconds": 0.4090474439999525,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "bfeca44b935e7867695aa675e77099f4dbafccaacba2e4164e6cb6e54f4fd1f7",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24760
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.5035149169998476,
+          0.5202111400012654,
+          0.45621976899928995
+        ],
+        "median_seconds": 0.5035149169998476,
+        "result": {
+          "claims": 104,
+          "incomplete_evidence": false,
+          "obligations": 556,
+          "report_bytes": 6423551,
+          "report_sha256": "7734480c977739d438960dcf312252bf452c830578a5b63cf2eac98941806a76",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 4,
+            "unqualified": 100
+          }
+        },
+        "peak_rss_kib": 36556
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          1.0676338939993002,
+          0.693797354999333,
+          0.7672200980014168
+        ],
+        "median_seconds": 0.7672200980014168,
+        "result": {
+          "claims": 416,
+          "incomplete_evidence": false,
+          "obligations": 2224,
+          "report_bytes": 25635827,
+          "report_sha256": "207060041834fe3ec69a9f44fae5c6a57a4a629d47a3ce92f7d93dedbb36dd1a",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 16,
+            "unqualified": 400
+          }
+        },
+        "peak_rss_kib": 81664
+      }
+    ],
+    "before-contracts": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.4926948510001239,
+          0.4049722269992344,
+          0.37249905099997704
+        ],
+        "median_seconds": 0.4049722269992344,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "bfeca44b935e7867695aa675e77099f4dbafccaacba2e4164e6cb6e54f4fd1f7",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24612
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.6264506419993268,
+          0.5931967750002514,
+          0.566102882999985
+        ],
+        "median_seconds": 0.5931967750002514,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "bfeca44b935e7867695aa675e77099f4dbafccaacba2e4164e6cb6e54f4fd1f7",
+          "retained_contracts": 552,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24992
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          1.2955122769999434,
+          1.1487372589999723,
+          1.3364572170012252
+        ],
+        "median_seconds": 1.2955122769999434,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "bfeca44b935e7867695aa675e77099f4dbafccaacba2e4164e6cb6e54f4fd1f7",
+          "retained_contracts": 2208,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 30500
+      }
+    ],
+    "before-observations": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.49362384600135556,
+          0.5172224660000211,
+          0.4285273599998618
+        ],
+        "median_seconds": 0.49362384600135556,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "bfeca44b935e7867695aa675e77099f4dbafccaacba2e4164e6cb6e54f4fd1f7",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24532
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.4228553760003706,
+          0.39095168199855834,
+          0.3835190320005495
+        ],
+        "median_seconds": 0.39095168199855834,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 556,
+          "report_bytes": 5272655,
+          "report_sha256": "d593ed7042e767fcc037fcc3df928993c44479068818d06d0307a014b592ec0b",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 33444
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          0.6398670959988522,
+          0.5773269609999261,
+          0.5412747330010461
+        ],
+        "median_seconds": 0.5773269609999261,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 2224,
+          "report_bytes": 19881035,
+          "report_sha256": "fd022a37c94ffea92b1cd181999c7cb9bc05aa4c27bf3f1bfb4f30a75337604c",
+          "retained_contracts": 138,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 67352
+      }
+    ],
+    "after-claims": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.17312893300004362,
+          0.13108073200055514,
+          0.13296174199967936
+        ],
+        "median_seconds": 0.13296174199967936,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "1a7d9d88ab3709f7f5ad6375cf25deb9def5be4e09af7b2f2b6ac0dfbc0e02e0",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 25092
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.3265903930005152,
+          0.21766912800012506,
+          0.21763237499908428
+        ],
+        "median_seconds": 0.21766912800012506,
+        "result": {
+          "claims": 104,
+          "incomplete_evidence": false,
+          "obligations": 556,
+          "report_bytes": 6423551,
+          "report_sha256": "6e165d0d3266a4d92aa715d300c86e26d8094afcb6b77b5e685d819401a4a8ea",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 4,
+            "unqualified": 100
+          }
+        },
+        "peak_rss_kib": 35972
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          0.6307075989989244,
+          0.48342766299901996,
+          0.4922768760006875
+        ],
+        "median_seconds": 0.4922768760006875,
+        "result": {
+          "claims": 416,
+          "incomplete_evidence": false,
+          "obligations": 2224,
+          "report_bytes": 25635827,
+          "report_sha256": "ed44874c0ceefee260c27c16d0f0f0cda9403c3ccf5ec2dba740690eab1fdb0e",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 16,
+            "unqualified": 400
+          }
+        },
+        "peak_rss_kib": 81280
+      }
+    ],
+    "after-contracts": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.1605766830016364,
+          0.13321308000013232,
+          0.14091440199990757
+        ],
+        "median_seconds": 0.14091440199990757,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "1a7d9d88ab3709f7f5ad6375cf25deb9def5be4e09af7b2f2b6ac0dfbc0e02e0",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24904
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.38622156199926394,
+          0.3081753280002886,
+          0.32249902300100075
+        ],
+        "median_seconds": 0.32249902300100075,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "1a7d9d88ab3709f7f5ad6375cf25deb9def5be4e09af7b2f2b6ac0dfbc0e02e0",
+          "retained_contracts": 572,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 26616
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          1.0638118290007696,
+          1.0560171479992277,
+          1.047585149999577
+        ],
+        "median_seconds": 1.0560171479992277,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "1a7d9d88ab3709f7f5ad6375cf25deb9def5be4e09af7b2f2b6ac0dfbc0e02e0",
+          "retained_contracts": 2288,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 30840
+      }
+    ],
+    "after-observations": [
+      {
+        "factor": 1,
+        "seconds": [
+          0.17367542300053174,
+          0.12928546400144114,
+          0.13787786800094182
+        ],
+        "median_seconds": 0.13787786800094182,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 139,
+          "report_bytes": 1620926,
+          "report_sha256": "1a7d9d88ab3709f7f5ad6375cf25deb9def5be4e09af7b2f2b6ac0dfbc0e02e0",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 24708
+      },
+      {
+        "factor": 4,
+        "seconds": [
+          0.19604395199894498,
+          0.165234280999357,
+          0.15763776600033452
+        ],
+        "median_seconds": 0.165234280999357,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 556,
+          "report_bytes": 5272655,
+          "report_sha256": "a406a74f405c926c316fd2cb6c80e38f1f74387651ce6e3cb992ed893c73102d",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 33548
+      },
+      {
+        "factor": 16,
+        "seconds": [
+          0.42911733100118,
+          0.5651340180011175,
+          0.34440742200058594
+        ],
+        "median_seconds": 0.42911733100118,
+        "result": {
+          "claims": 26,
+          "incomplete_evidence": false,
+          "obligations": 2224,
+          "report_bytes": 19881035,
+          "report_sha256": "3c796d6e96c2d6c0a88d0aa38ce223d5be0dcc7574d4c2dc5d4b57762ed65dd5",
+          "retained_contracts": 143,
+          "statuses": {
+            "unknown": 1,
+            "unqualified": 25
+          }
+        },
+        "peak_rss_kib": 67572
+      }
+    ]
+  },
+  "instrumentation": {
+    "before-structural": {
+      "warm_profiled_seconds": [
+        1.0941309650006588,
+        1.1044687600006,
+        1.1351649170010205
+      ],
+      "median_seconds": 1.1044687600006,
+      "python_file_opens": 1919,
+      "subprocesses": 0,
+      "git_operations": {},
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8335996750000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.018568093
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.016879266,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.005623752
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8242556440000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.0012733900000000001
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.00013544000000000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.00013544000000000002
+        },
+        {
+          "calls": 756,
+          "cumulative_seconds": 0.007640965,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.000535008
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.062447531,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 6.6233e-05
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.006646385,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.000226598
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0012970820000000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 2.582e-06
+        }
+      ]
+    },
+    "before-history": {
+      "warm_profiled_seconds": [
+        6.217902668999159,
+        5.941062071000488,
+        6.42294143899926
+      ],
+      "median_seconds": 6.217902668999159,
+      "python_file_opens": 2048,
+      "subprocesses": 995,
+      "git_operations": {
+        "cat-file": 249,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 717
+      },
+      "identity_operations": [
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.8583722570000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.023220371
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 1.292034291,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.0010552180000000001
+        },
+        {
+          "calls": 379,
+          "cumulative_seconds": 1.174989297,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0028832330000000002
+        },
+        {
+          "calls": 14,
+          "cumulative_seconds": 0.016585243,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.0054287960000000005
+        },
+        {
+          "calls": 18,
+          "cumulative_seconds": 0.8483196590000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:23:owner_identities",
+          "self_seconds": 0.001424083
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 0.000125997,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:75:compare",
+          "self_seconds": 0.000125997
+        },
+        {
+          "calls": 4235,
+          "cumulative_seconds": 0.025839502,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.003871343
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.06847796,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 8.296200000000001e-05
+        },
+        {
+          "calls": 249,
+          "cumulative_seconds": 1.4401622470000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.0008969910000000001
+        },
+        {
+          "calls": 190,
+          "cumulative_seconds": 0.008400271,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.00049073
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0023376010000000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 4.0030000000000005e-06
+        }
+      ]
+    },
+    "after-structural": {
+      "warm_profiled_seconds": [
+        0.34002380600031756,
+        0.33744527399903745,
+        0.35835177000080876
+      ],
+      "median_seconds": 0.34002380600031756,
+      "python_file_opens": 258,
+      "subprocesses": 0,
+      "git_operations": {},
+      "identity_operations": [
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.11907798900000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.002620944
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.00222639,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.0007269230000000001
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.064999205,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:28:owner_identities_many",
+          "self_seconds": 0.000316752
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 6.131000000000001e-05,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:113:compare",
+          "self_seconds": 6.131000000000001e-05
+        },
+        {
+          "calls": 223,
+          "cumulative_seconds": 0.001252331,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.00012979700000000002
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.061797235000000006,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 6.732500000000001e-05
+        },
+        {
+          "calls": 195,
+          "cumulative_seconds": 0.0068301460000000005,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.000234245
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0012466040000000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 3.5210000000000003e-06
+        }
+      ]
+    },
+    "after-history": {
+      "warm_profiled_seconds": [
+        4.990366318999804,
+        4.7832517480001115,
+        5.154770168999676
+      ],
+      "median_seconds": 4.990366318999804,
+      "python_file_opens": 387,
+      "subprocesses": 777,
+      "git_operations": {
+        "cat-file": 143,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 605
+      },
+      "identity_operations": [
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.157001414,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64:load_catalog",
+          "self_seconds": 0.004048596000000001
+        },
+        {
+          "calls": 5,
+          "cumulative_seconds": 0.060921374,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:109:read_many",
+          "self_seconds": 0.0017826440000000001
+        },
+        {
+          "calls": 8,
+          "cumulative_seconds": 0.754983386,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:208:compare",
+          "self_seconds": 0.000629195
+        },
+        {
+          "calls": 373,
+          "cumulative_seconds": 1.179447565,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:84:object_id",
+          "self_seconds": 0.0019406830000000001
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 0.0034711670000000003,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/differential.py:62:case_definitions",
+          "self_seconds": 0.001546791
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.064640946,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:28:owner_identities_many",
+          "self_seconds": 0.00039676
+        },
+        {
+          "calls": 709,
+          "cumulative_seconds": 6.8655e-05,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:113:compare",
+          "self_seconds": 6.8655e-05
+        },
+        {
+          "calls": 3696,
+          "cumulative_seconds": 0.017505128000000002,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:185:sha256",
+          "self_seconds": 0.0029159660000000003
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.10236745000000001,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244:load_catalog",
+          "self_seconds": 9.698700000000001e-05
+        },
+        {
+          "calls": 138,
+          "cumulative_seconds": 0.883993844,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/evidence_revisions.py:101:read",
+          "self_seconds": 0.00056676
+        },
+        {
+          "calls": 195,
+          "cumulative_seconds": 0.008448139,
+          "function": "/workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:40:digest",
+          "self_seconds": 0.00035658900000000004
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.002060407,
+          "function": "/workspace/scratch/05662f16ab40/forge/docs/research/cpu3f-campaigns/profile_accounting.py:28:digest",
+          "self_seconds": 3.1270000000000003e-06
+        }
+      ]
+    }
+  },
+  "source_contracts": {
+    "before": {
+      "active_contracts": 18,
+      "claims": 26,
+      "obligations": 139,
+      "retained_contracts": 138,
+      "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+      "sources": {
+        "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34",
+        "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+        "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e"
+      },
+      "working_tree": "?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py"
+    },
+    "after": {
+      "active_contracts": 18,
+      "claims": 26,
+      "obligations": 139,
+      "retained_contracts": 143,
+      "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+      "sources": {
+        "docs/research/evidence_revisions.py": "9e2dbd0e5f440ea36585bf0afccb399a1317339b10601311a971e51c1d28f0d6",
+        "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/qualification-associations.json": "81ee8bf86cba4e7c379a069a5d7bee42c35dee0dd20bc6c780ac2e492540873d",
+        "tests/differential/qualification-baseline.json": "474b1a352d7db546994857ed1ad0b5cdfb99388a6d04ffd7644d7f0ec08127ad",
+        "tests/differential/qualification.py": "3862cf10b2617b47a1f3a12294af92e1b42385a54d40df34b6a7173c377496da",
+        "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+        "tests/differential/qualification_observations.py": "aeb37cf65a5a7863c6cd45c982e7c5a5cbf51919857bbfc1eff338c72a2cee3e",
+        "tests/differential/test_qualification.py": "8b3cd9a403e7bc3d23fea83c47b45023e8a9c9e727b8c79ea1e53745616035be"
+      },
+      "working_tree": "M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification-associations.json\n M tests/differential/qualification-baseline.json\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_memory_dependencies.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py\n?? tests/differential/test_campaigns.py\n?? tests/differential/test_qualification_scaling.py"
+    }
+  },
+  "measurements_sha256": {
+    "accounting-after-1.json": "fd5e7813c2b6770055320adafbb7e35b0d4f611cb3a9703474edcbdda45026e5",
+    "accounting-after-2.json": "0333b80ccecc27a75afb481cbc47faffde56c896e1dfb01b7e327913cf6b4410",
+    "accounting-after-3.json": "7a7896430914f27ce94f8782f48fac2f2381f8dfb7be714e0663efd9e649401d",
+    "accounting-before-1.json": "a3392d7f4f0a64d851bf6375bc387ebdf7a47cf8d6868c7f01b0f706f2a06966",
+    "accounting-before-2.json": "dcc1f7f1e7052242dde41031f765d47bf0bf0663ff6cbf243472bf751ce80051",
+    "accounting-before-3.json": "649ea6917a2ef7d2f13d4264380da12c89d8e7971e1cf134e4f86c97f3dd26cd",
+    "accounting-single-after-1.json": "d44747cac3478871caaee7449c74cc27ca41056ae88d04bce069942518f480f6",
+    "accounting-single-after-1.json.profile.txt": "8929f598fd3084f9873ab0a44171e7e3f7a0082ed83ba984cbfaafca141a8ac1",
+    "accounting-single-before-1.json": "16f573eb89d2485850414c4206b95804636ac61f150815f2d5d07d76eeabef58",
+    "accounting-single-before-1.json.profile.txt": "416a1c75d2556a7947b9834f1325ea60f0e0aeee6a7faebd35164bb213dab89e",
+    "after-history-cold-0.json": "2dafc63671cf58060d6c62936cc711a48a0bd52bdefebef69fbcd80bb8d57b96",
+    "after-history-cold-1.json": "84fe6f5a29fe5645292831e15eb967048413ee866c9e79033a623893b63c3b47",
+    "after-history-cold-2.json": "75303a4980de482d4de75c1ce9fa937fbf4247f2064b696f28949148d4b232e1",
+    "after-history-within.json": "102532d4b2101747a0bac8021356c6a1c39775b030b1587d3ed6923994848ea8",
+    "after-scale-claims-1.json": "221f8df3b036cb3f9243c404b011d370c0d5732363806789e572a1c4145feadc",
+    "after-scale-claims-16.json": "b2857ad2b52cd3c64bda990624fe6bd71d5cbdc78ca6ca39ba8284e8b132ad3d",
+    "after-scale-claims-4.json": "574fc8a9e9de517cd615b51edda561b7b049a4f1ee900c6417671e1537d03a45",
+    "after-scale-contracts-1.json": "37bac670fc44ed809bea04dd54c3fe104ecc601e2a0806b3df06e41565e51e39",
+    "after-scale-contracts-16.json": "72e384644a9ebd42b7739ebb2b6451a2ae2f6f659120ce680389ccee9650009b",
+    "after-scale-contracts-4.json": "99d55560d7d31bc43108b95e313332e24781b4f96f4457b7742c9b1a2cf7192c",
+    "after-scale-observations-1.json": "db93e665b444955b82e28f43cc881c415b11b0fb88a2e3e537bb4fbd756b542f",
+    "after-scale-observations-16.json": "ed6b30f0112e9dcb446948801a80ccba2ca2081ff3a7d4810d5ac0687c101004",
+    "after-scale-observations-4.json": "555b9ba20b572e14bb74a781e980c9607afcc54eafc2260666da6c40ebcac850",
+    "after-structural-cold-0.json": "5418386441816036138135f947270b272f73e4cce3e434b48f312084219256fd",
+    "after-structural-cold-1.json": "5074f5d516f641b5bb3438d92ddc4af5e74efbd2b02efa058c09669471aca69f",
+    "after-structural-cold-2.json": "622f279c3d717bc2f81197a3517563d882ff79c4a48a7eb5d354407437f0a8f0",
+    "after-structural-within.json": "61a82eb4ba19174ec9b6dee30d6c9ee46d237d1a63d2cf9164af504f90df472c",
+    "before-history-cold-0.json": "9bf9c2b61fcf599e8df08e1f8ad9ef7ada7d9be093fc1d4d107f1aa7a5762b0c",
+    "before-history-cold-1.json": "2060eac32ac7c3edfbe31fcdabbe34ed81aba5661ce809609e3f32df6ef39bd3",
+    "before-history-cold-2.json": "7ff41ee5ce2bf2ef79bdaf963e496bb47357cc58529a3ab2f560a807dc4da77c",
+    "before-history-within.json": "1071a26dbc3c054cc1a999b8e6095316d32278412798cf83d032844ee266894f",
+    "before-scale-claims-1.json": "5369ed409945be7fe7e406700330ec0365b0ce0b2e83f2690ab94564906db956",
+    "before-scale-claims-16.json": "4cf453c83aa5b76ee9384f5c27a3f3cbe6291802928b821a0db5e9006d36a322",
+    "before-scale-claims-4.json": "0258e586aac7f4179994559dc38aeadc9e1a5fab3b9a839f1bbc0777591fc4ce",
+    "before-scale-contracts-1.json": "74bf01f9024ee60f690f29d9464e52ee0e249ec5d19485f15bb37d99baf769dd",
+    "before-scale-contracts-16.json": "15e83f20c84b16474b89182de9ffc6198d16ecc8003793abecad47bf1e9035ff",
+    "before-scale-contracts-4.json": "b67a603df591353bac7870eb876919f4d726763784a2ffe6044c754bee0b1973",
+    "before-scale-observations-1.json": "e5a348213bce8252e674092e1333906985a09d0855329f336b5b899a9341f202",
+    "before-scale-observations-16.json": "1eda32642bf0e19eb87dea2496bdec29674ddbdcd00798b62b59a66c999aeb4a",
+    "before-scale-observations-4.json": "c31d0abc4ed3480c3ce71ee6ca930ad68002fefd48b8aeeaeb02bd13f4da119d",
+    "before-structural-cold-0.json": "7a83b18295779919d7642e64153f9802e6e1307d98440b9995f1120d2d8443fd",
+    "before-structural-cold-1.json": "6e9cb87d9e94b104ef1349ee93a20344b846ea9b431d1c98e0679473842058d3",
+    "before-structural-cold-2.json": "2a2b6e5651423e6a2856de97b75bd3062cc7e115abff5748eedc6665beb3c9a7",
+    "before-structural-within.json": "f1e8d334b67d84c75172ecbfd61711dc1247343ee0a6cc44ee33b92a937cc154",
+    "contract-transitions.json": "38ddd7ce7bbcbee0244957e6d1fa6cb3706e62b28e93680243e9e9f80a05331e",
+    "initial_probe.py": "ff33123938e6d1809427378999d3fa0210b285c91a53e82c528b8e1a17da7031"
+  }
+}

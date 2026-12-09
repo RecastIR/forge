@@ -1,0 +1,25 @@
+{
+  "workload": "accounting",
+  "instrumentation": "plain",
+  "duration_seconds": 9.64138076600102,
+  "peak_rss_kib": 27412,
+  "child_peak_rss_kib": 27412,
+  "counts": {
+    "subprocesses": 0,
+    "opens": 0,
+    "git": {},
+    "files": {},
+    "source_operations": {}
+  },
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "cpu_count": 9
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_changes": " M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification-associations.json\n M tests/differential/qualification-baseline.json\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_memory_dependencies.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py\n?? tests/differential/test_campaigns.py\n?? tests/differential/test_qualification_scaling.py\n",
+  "tests": 76,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

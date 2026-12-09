@@ -1,0 +1,94 @@
+{
+  "host": {
+    "git": "git version 2.56.1",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "limits": [
+    "File opens count Python audit events, not kernel reads made by Git or shared libraries.",
+    "Maximum RSS is process-lifetime high water, not per-operation allocation or aggregate process-tree RSS.",
+    "Independent commands include cold Python imports, not a flushed OS filesystem cache.",
+    "cProfile and audit hooks add overhead; compare like instrumentation only."
+  ],
+  "measurement_script_sha256": "9fd39f339722b423629e837ee0d19c01da2aa5b60a9a95fd706d0435c5df07a3",
+  "profiled": false,
+  "repeat_in_one_process": 1,
+  "samples": [
+    {
+      "distinct_python_opened_paths": 275,
+      "duration_seconds": 3.4207633049991273,
+      "git_operations": {
+        "cat-file": 143,
+        "diff": 11,
+        "ls-files": 4,
+        "merge-base": 10,
+        "rev-parse": 605
+      },
+      "index": 0,
+      "peak_process_rss_kib": 28292,
+      "peak_reaped_child_rss_kib": 21316,
+      "python_file_opens": 433,
+      "result": {
+        "claims": 26,
+        "incomplete_evidence": false,
+        "obligations": 139,
+        "report_bytes": 2921889,
+        "report_sha256": "f5036c81c22d622cb0e9bcb4d14437bde60a2efe01080fc05079b7be8e3fb14c",
+        "retained_contracts": 143,
+        "statuses": {
+          "stale": 7,
+          "unknown": 1,
+          "unqualified": 18
+        }
+      },
+      "subprocesses": 777
+    }
+  ],
+  "scale": 1,
+  "scale_dimension": null,
+  "schema": "forge.cpu3f-accounting-measurement.v1",
+  "scope": "Validation cost only; no semantic qualification or CI performance gate.",
+  "source_after": {
+    "active_contracts": 18,
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 143,
+    "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+    "sources": {
+      "docs/research/evidence_revisions.py": "9e2dbd0e5f440ea36585bf0afccb399a1317339b10601311a971e51c1d28f0d6",
+      "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+      "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "tests/differential/qualification-associations.json": "81ee8bf86cba4e7c379a069a5d7bee42c35dee0dd20bc6c780ac2e492540873d",
+      "tests/differential/qualification-baseline.json": "474b1a352d7db546994857ed1ad0b5cdfb99388a6d04ffd7644d7f0ec08127ad",
+      "tests/differential/qualification.py": "3862cf10b2617b47a1f3a12294af92e1b42385a54d40df34b6a7173c377496da",
+      "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+      "tests/differential/qualification_observations.py": "aeb37cf65a5a7863c6cd45c982e7c5a5cbf51919857bbfc1eff338c72a2cee3e",
+      "tests/differential/test_qualification.py": "8b3cd9a403e7bc3d23fea83c47b45023e8a9c9e727b8c79ea1e53745616035be"
+    },
+    "working_tree": "M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification-associations.json\n M tests/differential/qualification-baseline.json\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_memory_dependencies.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py\n?? tests/differential/test_campaigns.py\n?? tests/differential/test_qualification_scaling.py"
+  },
+  "source_before": {
+    "active_contracts": 18,
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 143,
+    "revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+    "sources": {
+      "docs/research/evidence_revisions.py": "9e2dbd0e5f440ea36585bf0afccb399a1317339b10601311a971e51c1d28f0d6",
+      "tests/differential/differential.py": "1cf75d9e8152f5205c34489cc55026a0992c2d55bb902fb4ce1bcb185399e194",
+      "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "tests/differential/qualification-associations.json": "81ee8bf86cba4e7c379a069a5d7bee42c35dee0dd20bc6c780ac2e492540873d",
+      "tests/differential/qualification-baseline.json": "474b1a352d7db546994857ed1ad0b5cdfb99388a6d04ffd7644d7f0ec08127ad",
+      "tests/differential/qualification.py": "3862cf10b2617b47a1f3a12294af92e1b42385a54d40df34b6a7173c377496da",
+      "tests/differential/qualification_evidence.py": "d73eed35f7f2710fc29942c7a34e85a7fe486bdd4401a8ea2665d90d087fc7ec",
+      "tests/differential/qualification_observations.py": "aeb37cf65a5a7863c6cd45c982e7c5a5cbf51919857bbfc1eff338c72a2cee3e",
+      "tests/differential/test_qualification.py": "8b3cd9a403e7bc3d23fea83c47b45023e8a9c9e727b8c79ea1e53745616035be"
+    },
+    "working_tree": "M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification-associations.json\n M tests/differential/qualification-baseline.json\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_memory_dependencies.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-campaigns/\n?? tests/differential/campaign_execution.py\n?? tests/differential/campaign_templates.s\n?? tests/differential/campaigns.py\n?? tests/differential/test_campaigns.py\n?? tests/differential/test_qualification_scaling.py"
+  },
+  "sources_unchanged_during_run": true,
+  "synthetic_only": false,
+  "workload": "history"
+}

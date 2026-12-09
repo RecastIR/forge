@@ -47,19 +47,19 @@
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "4eb00f2e8e313e316aa6f64a932dc5611c875738894a550cb8100e8f2ae9b152"
+      "contract_sha256": "b97ef8355da24cfdd6a6e0dd6c93f78b382ec87247be1bf925e2235ace6164b6"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "2e746cc847451e3fa1efa7ce45f88a6475d0813b94a9a137068e72496e58958d"
+      "contract_sha256": "e54f0e75b17aa0dac2db282a89263efaa76f1eac9f9e10a5c3bc9b7acdb43167"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "768e1c174abdbc95908a386154eb2a11722f52d88bffa15bb236e1e6f924cf0d"
+      "contract_sha256": "056148e6f71e8913ad8950f16c634b25785d7a853bb5efc64db9082361599f2c"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "7caaa2e2654d7f411fc3f0dcf55fcb7383ce6ee8ddcce91c8f4ca1b46fb1111d"
+      "contract_sha256": "6ca9757f082a05d218f71b1f77d2117ba48f57ecd8fc0b01fbe0be705fc6f3b9"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -95,7 +95,7 @@
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "d8e8c89aa55d031e4fbe5844395d3c671177ae2d015ff721a63d7acb9c9a8c3a"
+      "contract_sha256": "f6cc47806504acf21853c2233a7b08e54bfbfd8b1e4f50305eb69284559a0800"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -2074,6 +2074,36 @@
       "from_sha256": null,
       "to_sha256": "d8e8c89aa55d031e4fbe5844395d3c671177ae2d015ff721a63d7acb9c9a8c3a",
       "reason": "CPU.3e.1 conflict reconciliation integrates accepted EXEC.2b.2 main c6990416c64e3591a4068f0062ee7252fd0ab092 into published CPU producer e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b. The merged process test and existing native-test artifact retention preserve both managed-memory and EXEC retirement behavior. The unconditional execution_observation.py import is a capture-startup applicability dependency only; it adds no retirement observations to the five memory families. Current source scope and historical v2 producer recognition retain the distinct pre-HOST and pre-EXEC receipt inventories. Every historical observer and review transition from both parents remains unchanged. All forms, obligations, matrices, expected observations, configurations, comparison policies, admission restrictions and limitations remain; explicit v4 managed successors change only identity, applicable source hashes, manifest identity and the documented startup-source scope. These transitions request reassessment and do not transfer historical execution evidence or establish native qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "4eb00f2e8e313e316aa6f64a932dc5611c875738894a550cb8100e8f2ae9b152",
+      "to_sha256": "b97ef8355da24cfdd6a6e0dd6c93f78b382ec87247be1bf925e2235ace6164b6",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "2e746cc847451e3fa1efa7ce45f88a6475d0813b94a9a137068e72496e58958d",
+      "to_sha256": "e54f0e75b17aa0dac2db282a89263efaa76f1eac9f9e10a5c3bc9b7acdb43167",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "768e1c174abdbc95908a386154eb2a11722f52d88bffa15bb236e1e6f924cf0d",
+      "to_sha256": "056148e6f71e8913ad8950f16c634b25785d7a853bb5efc64db9082361599f2c",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "7caaa2e2654d7f411fc3f0dcf55fcb7383ce6ee8ddcce91c8f4ca1b46fb1111d",
+      "to_sha256": "6ca9757f082a05d218f71b1f77d2117ba48f57ecd8fc0b01fbe0be705fc6f3b9",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "d8e8c89aa55d031e4fbe5844395d3c671177ae2d015ff721a63d7acb9c9a8c3a",
+      "to_sha256": "f6cc47806504acf21853c2233a7b08e54bfbfd8b1e4f50305eb69284559a0800",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
     }
   ],
   "observation_contracts": [
@@ -2099,6 +2129,12 @@
       "id": "managed.crossing-rejection.v4",
       "case": "managed/crossing-rejection",
       "contract_sha256": "dd285cabacdd623dcafc88428e007196595bea409c478bbdc1eafaacc6e03cc1",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.v5",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "7911dede36a96ddcb70a7342f65723c89b23285d1227c58f69c8c3f9a9ed1553",
       "active": true
     },
     {
@@ -2123,6 +2159,12 @@
       "id": "managed.exact-width.v4",
       "case": "managed/exact-width",
       "contract_sha256": "2d1b1e266ecde16a44c75a81badb2879caaed04578608db337a0b76a6a471feb",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.v5",
+      "case": "managed/exact-width",
+      "contract_sha256": "650c934c99d4caceb4e1bbde121a8da8b24a091baa66512f061c1018d3360007",
       "active": true
     },
     {
@@ -2147,6 +2189,12 @@
       "id": "managed.prior-store.v4",
       "case": "managed/prior-store",
       "contract_sha256": "1b8c90e950e28319b32690f54f4817624c4d75c585df5ec4e85f25674905380a",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.v5",
+      "case": "managed/prior-store",
+      "contract_sha256": "51cd11324185b76eeee5c6e12aaac8a2e006314e822b396e1446eff2fbe24f0f",
       "active": true
     },
     {
@@ -2171,6 +2219,12 @@
       "id": "managed.rep-progress.v4",
       "case": "managed/rep-progress",
       "contract_sha256": "083aa014606cf08d8ff3148eab0fea50e762074b950be04962f784b6bc721d8f",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.v5",
+      "case": "managed/rep-progress",
+      "contract_sha256": "c8deb928608bc29e5d0034c7caebad5394ae5198cde6e0857ec6c8f0e4d9972f",
       "active": true
     },
     {
@@ -2195,6 +2249,12 @@
       "id": "managed.scalar-faults.v4",
       "case": "managed/scalar-faults",
       "contract_sha256": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.v5",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "952d915d5f9e4de5ba5f2ae4c93009cc144c23cc4069602f815dae3f32b1e6be",
       "active": true
     },
     {
@@ -4818,6 +4878,46 @@
       "to_id": "managed.scalar-faults.v4",
       "to_sha256": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495",
       "reason": "CPU.3e.1 conflict reconciliation integrates accepted EXEC.2b.2 main c6990416c64e3591a4068f0062ee7252fd0ab092 into published CPU producer e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b. The merged process test and existing native-test artifact retention preserve both managed-memory and EXEC retirement behavior. The unconditional execution_observation.py import is a capture-startup applicability dependency only; it adds no retirement observations to the five memory families. Current source scope and historical v2 producer recognition retain the distinct pre-HOST and pre-EXEC receipt inventories. Every historical observer and review transition from both parents remains unchanged. All forms, obligations, matrices, expected observations, configurations, comparison policies, admission restrictions and limitations remain; explicit v4 managed successors change only identity, applicable source hashes, manifest identity and the documented startup-source scope. These transitions request reassessment and do not transfer historical execution evidence or establish native qualification."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.v4",
+      "from_sha256": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495",
+      "to_id": "managed.scalar-faults.v5",
+      "to_sha256": "952d915d5f9e4de5ba5f2ae4c93009cc144c23cc4069602f815dae3f32b1e6be",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.v4",
+      "from_sha256": "2d1b1e266ecde16a44c75a81badb2879caaed04578608db337a0b76a6a471feb",
+      "to_id": "managed.exact-width.v5",
+      "to_sha256": "650c934c99d4caceb4e1bbde121a8da8b24a091baa66512f061c1018d3360007",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.v4",
+      "from_sha256": "1b8c90e950e28319b32690f54f4817624c4d75c585df5ec4e85f25674905380a",
+      "to_id": "managed.prior-store.v5",
+      "to_sha256": "51cd11324185b76eeee5c6e12aaac8a2e006314e822b396e1446eff2fbe24f0f",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.v4",
+      "from_sha256": "083aa014606cf08d8ff3148eab0fea50e762074b950be04962f784b6bc721d8f",
+      "to_id": "managed.rep-progress.v5",
+      "to_sha256": "c8deb928608bc29e5d0034c7caebad5394ae5198cde6e0857ec6c8f0e4d9972f",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.v4",
+      "from_sha256": "dd285cabacdd623dcafc88428e007196595bea409c478bbdc1eafaacc6e03cc1",
+      "to_id": "managed.crossing-rejection.v5",
+      "to_sha256": "7911dede36a96ddcb70a7342f65723c89b23285d1227c58f69c8c3f9a9ed1553",
+      "reason": "CPU.3f: preserve the complete reviewed managed domain while replacing redundant source/catalog reads with one operation-scoped snapshot. No validation result is cached; later invocations reread changed, missing or restored sources. The evaluator and observer source identities and historical-preservation controls changed; actual observations, definitions, comparison policy, required configurations and producer responsibilities are unchanged. Previous immutable contracts remain retained and fresh native/hosted requirements remain outstanding."
     }
   ]
 }

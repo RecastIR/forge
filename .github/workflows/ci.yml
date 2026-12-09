@@ -654,6 +654,9 @@ jobs:
             ef713e1cfbe7e7e7955c39bf49c854380b83bac1 \
             d7a3210111ad47937a67504e2ee68472e9f31f3b
           python3 -B tests/differential/test_qualification.py
+          # Bounded CPU.3f controls; larger campaigns remain explicit local work.
+          python3 -B tests/differential/test_qualification_scaling.py
+          python3 -B tests/differential/test_campaigns.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_memory_qualification.py
           python3 -B tests/differential/test_memory_dependencies.py

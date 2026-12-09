@@ -1,0 +1,33 @@
+{
+  "scope": "Inventory of retained CPU research directories; not a measured read-set or new qualification evidence.",
+  "directories": [
+    {
+      "directory": "docs/research/guest-instruction-qualification",
+      "files": 72,
+      "retained_bytes": 6227512,
+      "zip_archives": 24,
+      "zip_uncompressed_member_bytes": 38485272
+    },
+    {
+      "directory": "docs/research/cpu3d-sequences",
+      "files": 10,
+      "retained_bytes": 1163275,
+      "zip_archives": 2,
+      "zip_uncompressed_member_bytes": 2142837
+    },
+    {
+      "directory": "docs/research/cpu3e-memory-events",
+      "files": 9,
+      "retained_bytes": 8674784,
+      "zip_archives": 2,
+      "zip_uncompressed_member_bytes": 12246667
+    },
+    {
+      "directory": "docs/research/cpu3e1-memory-events",
+      "files": 11,
+      "retained_bytes": 1331939,
+      "zip_archives": 2,
+      "zip_uncompressed_member_bytes": 25123155
+    }
+  ]
+}

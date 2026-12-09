@@ -63,6 +63,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Instruction-sequence semantics and LLVM optimization qualification (CPU.3d)](research/cpu3d-implementation.md)
 - [Architectural faults, memory events and partial effects (CPU.3e)](research/cpu3e-implementation.md), with the [capability readiness matrix](research/cpu3e-memory-fault-readiness.md) and [LLVM memory audit](research/cpu3e-llvm-memory-semantics.md)
 - [Managed memory evidence integrity and independent failure accounting (CPU.3e.1)](research/cpu3e1-evidence-integrity.md)
+- [Scalable deterministic and randomized instruction qualification (CPU.3f)](research/cpu3f-implementation.md), with [campaign usage and scope](research/cpu3f-campaigns/README.md) and [measured accounting costs](research/cpu3f-campaigns/performance.md)
 - [Opaque incoming RDI preservation investigation](research/cpu-opaque-rdi-investigation.md) records the separate supplemental discrepancy and the evidence needed to determine its production significance.
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)

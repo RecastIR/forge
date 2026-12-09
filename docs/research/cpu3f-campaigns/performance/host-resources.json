@@ -1,0 +1,20 @@
+{
+  "schema": "forge.cpu3f-host-resource-description.v1",
+  "scope": "Read after the measured samples in the same container; not an additional performance sample.",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpus": 9,
+  "process_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "resource_limits": {}
+}

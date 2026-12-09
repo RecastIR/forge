@@ -1,0 +1,53 @@
+         960215 function calls (951061 primitive calls) in 0.690 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1225 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.614    0.614 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/runner.py:224(run)
+        1    0.000    0.000    0.614    0.614 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py:83(__call__)
+        1    0.000    0.000    0.613    0.613 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py:102(run)
+        1    0.000    0.000    0.613    0.613 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py:689(__call__)
+        1    0.000    0.000    0.613    0.613 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py:599(run)
+        1    0.000    0.000    0.315    0.315 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py:588(_callTestMethod)
+        1    0.000    0.000    0.315    0.315 /workspace/scratch/05662f16ab40/forge/tests/differential/test_qualification.py:563(test_unchanged_contract_accepts_applicable_fresh_evidence)
+        1    0.000    0.000    0.315    0.315 /workspace/scratch/05662f16ab40/forge/tests/differential/test_qualification.py:511(evaluate)
+        1    0.000    0.000    0.293    0.293 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py:585(_callSetUp)
+        1    0.004    0.004    0.293    0.293 /workspace/scratch/05662f16ab40/forge/tests/differential/test_qualification.py:461(setUp)
+        1    0.000    0.000    0.257    0.257 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:534(evaluate)
+        1    0.001    0.001    0.176    0.176 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:114(validate_contract)
+        1    0.006    0.006    0.169    0.169 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:228(validate_observation_contracts)
+        3    0.004    0.001    0.167    0.056 /workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:64(load_catalog)
+     4650    0.018    0.000    0.146    0.000 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification.py:218(contract_path)
+        2    0.002    0.001    0.146    0.073 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:28(owner_identities_many)
+    15926    0.021    0.000    0.133    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:437(__str__)
+    18254    0.016    0.000    0.130    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:551(drive)
+    16622    0.018    0.000    0.114    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:407(_load_parts)
+    106/6    0.001    0.000    0.109    0.018 <frozen importlib._bootstrap>:1349(_find_and_load)
+    106/6    0.001    0.000    0.108    0.018 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+    103/5    0.000    0.000    0.108    0.022 <frozen importlib._bootstrap>:911(_load_unlocked)
+     83/5    0.000    0.000    0.107    0.021 <frozen importlib._bootstrap_external>:993(exec_module)
+    231/9    0.000    0.000    0.103    0.011 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+    120/5    0.005    0.000    0.102    0.020 {built-in method builtins.exec}
+     6398    0.018    0.000    0.082    0.000 {built-in method posix.stat}
+     5086    0.002    0.000    0.077    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:835(stat)
+    16628    0.039    0.000    0.076    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:387(_parse_path)
+        1    0.000    0.000    0.076    0.076 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py:121(loadTestsFromName)
+     24/3    0.000    0.000    0.075    0.025 {built-in method builtins.__import__}
+        1    0.000    0.000    0.073    0.073 /workspace/scratch/05662f16ab40/forge/tests/differential/test_qualification.py:1(<module>)
+     4507    0.003    0.000    0.071    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:852(exists)
+     6502    0.003    0.000    0.070    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:447(__fspath__)
+     93/5    0.000    0.000    0.066    0.013 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+    25930    0.016    0.000    0.063    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1157(__init__)
+        1    0.000    0.000    0.062    0.062 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification_observations.py:103(assess_many)
+     23/1    0.002    0.000    0.059    0.059 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py:557(copytree)
+     23/1    0.001    0.000    0.059    0.059 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py:491(_copytree)
+        1    0.000    0.000    0.058    0.058 /workspace/scratch/05662f16ab40/forge/tests/differential/test_qualification.py:497(fresh_cases)
+        1    0.000    0.000    0.057    0.057 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:1244(load_catalog)
+        1    0.000    0.000    0.057    0.057 /workspace/scratch/05662f16ab40/forge/tests/differential/qualification_evidence.py:302(ordinary_cases)
+      279    0.005    0.000    0.055    0.000 /workspace/scratch/05662f16ab40/forge/tests/differential/manifests.py:29(validate)
+     5049    0.004    0.000    0.054    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:450(as_posix)
+      267    0.001    0.000    0.051    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py:439(copy2)
+    11965    0.009    0.000    0.049    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:380(with_segments)
+
+

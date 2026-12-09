@@ -62,6 +62,13 @@ PUBLISHED_V3_CONTRACTS = {
     "managed.rep-progress.v3": "45fbdee792e3801e693471ab18b7794337757c0b9a45eed33cadfe0b7a1f58f8",
     "managed.crossing-rejection.v3": "2feef567e79e3a58d01015fd9cf462f6cdadbbeb6363cfa758669c40ace1d75a",
 }
+PUBLISHED_V4_CONTRACTS = {
+    "managed.scalar-faults.v4": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495",
+    "managed.exact-width.v4": "2d1b1e266ecde16a44c75a81badb2879caaed04578608db337a0b76a6a471feb",
+    "managed.prior-store.v4": "1b8c90e950e28319b32690f54f4817624c4d75c585df5ec4e85f25674905380a",
+    "managed.rep-progress.v4": "083aa014606cf08d8ff3148eab0fea50e762074b950be04962f784b6bc721d8f",
+    "managed.crossing-rejection.v4": "dd285cabacdd623dcafc88428e007196595bea409c478bbdc1eafaacc6e03cc1",
+}
 READOBJ = os.environ.get("FORGE_MEMORY_REFERENCE_READOBJ") or shutil.which("llvm-readobj")
 EXECUTED_REFERENCE = bool(READOBJ and importlib.util.find_spec("unicorn"))
 
@@ -89,11 +96,12 @@ class ReviewedManagedScope(unittest.TestCase):
                   for row in form["associations"] if row.get("case", "").startswith("managed/")}
         required = set(owner.SOURCE_PATHS) | set(reference.SOURCE_PATHS)
         self.assertEqual(len(active), 5)
-        historical = {**ORIGINAL_CONTRACTS, **PUBLISHED_V2_CONTRACTS, **PUBLISHED_V3_CONTRACTS}
+        historical = {**ORIGINAL_CONTRACTS, **PUBLISHED_V2_CONTRACTS, **PUBLISHED_V3_CONTRACTS,
+                      **PUBLISHED_V4_CONTRACTS}
         for identifier, expected in historical.items():
             with self.subTest(contract=identifier):
                 original = records[identifier]
-                successor = records[identifier.rsplit(".v", 1)[0] + ".v4"]
+                successor = records[identifier.rsplit(".v", 1)[0] + ".v5"]
                 self.assertEqual(qualification.digest(original), expected)
                 self.assertIn(successor["id"], active)
                 self.assertNotIn(identifier, active)
