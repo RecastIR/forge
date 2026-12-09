@@ -11,7 +11,8 @@ import (
 	"time"
 )
 
-const schema = "forge.shared-scalar.v1"
+// V1 did not establish competing-write coverage and cannot satisfy this contract.
+const schema = "forge.shared-scalar.v2"
 const llvmVersion = "23.1.5"
 const fixtureDir = "docs/research/shared-scalar-memory/fixtures"
 const armTarget = "arm64-apple-macosx11.0.0"

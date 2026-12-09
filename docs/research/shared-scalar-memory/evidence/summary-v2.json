@@ -1,0 +1,816 @@
+{
+  "summary_schema": "forge.shared-scalar.summary.v2",
+  "schema": "forge.shared-scalar.v2",
+  "observation_schema": "forge.shared-scalar.observation.v2",
+  "created_utc": "2026-12-08T23:58:48Z",
+  "revision": "f9365422a9ec7928b4512a47f2813fc935a15072",
+  "tree_status": "M docs/research/shared-scalar-memory/README.md\n M docs/research/shared-scalar-memory/fixtures/native.cpp\n M docs/research/shared-scalar-memory/semantics.md\n M tools/shared-scalar/README.md\n M tools/shared-scalar/main.go\n M tools/shared-scalar/protocol.go\n M tools/shared-scalar/protocol_test.go\n?? tools/shared-scalar/coverage_test.go",
+  "goos": "linux",
+  "goarch": "amd64",
+  "go_version": "go1.27.4",
+  "native_target": "x86_64-unknown-linux-gnu",
+  "iterations": 2000,
+  "timeout_seconds": 60,
+  "result": "CAPTURED",
+  "bundle": {
+    "file": "linux-v2-llvm23.1.5.tar.gz",
+    "sha256": "3833ee364d011badef96ee21653110b4fc0d22471df6b63a6716876f05e6f5fa",
+    "bytes": 1094508
+  },
+  "evidence_json_sha256": "1f1b224b5eae0e6814a2ec93098813542f0fe94cdc92263bc107990264173719",
+  "commands": 53,
+  "sources": 21,
+  "artifacts": 153,
+  "native_fixture_source": {
+    "path": "docs/research/shared-scalar-memory/fixtures/native.cpp",
+    "sha256": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+    "bytes": 33916
+  },
+  "validation": {
+    "evidence": "ACCEPTED",
+    "native": "BLOCKED",
+    "architecture": "CONDITIONAL",
+    "records": 500,
+    "reason": "Supplemental Linux execution and ARM64 cross-target lowering; native macOS ARM64 capture is still pending.",
+    "extracted_bundle_revalidated": true,
+    "require_native_exit_code": 1,
+    "v1_files_preserved_byte_identical": 9,
+    "asan_ubsan": {
+      "result": "PASSED",
+      "records": 250,
+      "forbidden": 0,
+      "stderr_empty": true,
+      "instrumented": [
+        "native.cpp",
+        "helpers.cpp"
+      ],
+      "uninstrumented": [
+        "O2/native/atomic-access.o"
+      ],
+      "leak_detection": false,
+      "reason": "ASAN_OPTIONS=detect_leaks=0 due to host ptrace restriction; no leak or fully instrumented direct-IR claim."
+    }
+  },
+  "configurations": {
+    "O0": {
+      "records": 250,
+      "all_passed": true,
+      "observations": 397430,
+      "forbidden": 0,
+      "statuses": {
+        "passed": 250
+      },
+      "case_records": {
+        "atomicity": 48,
+        "authority-load-extent": 4,
+        "authority-load-identity": 4,
+        "authority-load-misaligned": 3,
+        "authority-load-null": 4,
+        "authority-load-order": 4,
+        "authority-load-permission": 4,
+        "authority-load-width": 4,
+        "authority-store-extent": 4,
+        "authority-store-identity": 4,
+        "authority-store-misaligned": 3,
+        "authority-store-null": 4,
+        "authority-store-order": 4,
+        "authority-store-permission": 4,
+        "authority-store-width": 4,
+        "lb": 12,
+        "mp": 12,
+        "polling": 32,
+        "publication": 32,
+        "sb": 12,
+        "sequential": 48
+      },
+      "atomicity": {
+        "records": 48,
+        "reader_operations": 101376,
+        "writer_operations": 176256,
+        "reader_batches": 99,
+        "qualified_batches": 96,
+        "qualified_observations": 98304,
+        "qualified_a": 58747,
+        "qualified_b": 39557,
+        "qualified_invalid": 0,
+        "all_cases_observe_both_qualified_patterns": true,
+        "minimum_qualifying_observations_per_case": 2048,
+        "maximum_reader_batches_per_case": 4,
+        "timed_out_cases": 0,
+        "work_budget_exhausted_cases": 0,
+        "construction_failed_cases": 0
+      },
+      "admission": {
+        "records": 54,
+        "all_rejected_without_state_change": true
+      },
+      "store_buffering_00": {
+        "relaxed": 14,
+        "acqrel": 41,
+        "seq_cst": 0
+      }
+    },
+    "O2": {
+      "records": 250,
+      "all_passed": true,
+      "observations": 483446,
+      "forbidden": 0,
+      "statuses": {
+        "passed": 250
+      },
+      "case_records": {
+        "atomicity": 48,
+        "authority-load-extent": 4,
+        "authority-load-identity": 4,
+        "authority-load-misaligned": 3,
+        "authority-load-null": 4,
+        "authority-load-order": 4,
+        "authority-load-permission": 4,
+        "authority-load-width": 4,
+        "authority-store-extent": 4,
+        "authority-store-identity": 4,
+        "authority-store-misaligned": 3,
+        "authority-store-null": 4,
+        "authority-store-order": 4,
+        "authority-store-permission": 4,
+        "authority-store-width": 4,
+        "lb": 12,
+        "mp": 12,
+        "polling": 32,
+        "publication": 32,
+        "sb": 12,
+        "sequential": 48
+      },
+      "atomicity": {
+        "records": 48,
+        "reader_operations": 187392,
+        "writer_operations": 318592,
+        "reader_batches": 183,
+        "qualified_batches": 96,
+        "qualified_observations": 98304,
+        "qualified_a": 58110,
+        "qualified_b": 40194,
+        "qualified_invalid": 0,
+        "all_cases_observe_both_qualified_patterns": true,
+        "minimum_qualifying_observations_per_case": 2048,
+        "maximum_reader_batches_per_case": 89,
+        "timed_out_cases": 0,
+        "work_budget_exhausted_cases": 0,
+        "construction_failed_cases": 0
+      },
+      "admission": {
+        "records": 54,
+        "all_rejected_without_state_change": true
+      },
+      "store_buffering_00": {
+        "relaxed": 15,
+        "acqrel": 8,
+        "seq_cst": 0
+      }
+    }
+  },
+  "review_copies": {
+    "linux-v2-O0-observations.jsonl": {
+      "bundle_member": "logs/O0-execute.stdout",
+      "sha256": "9e6c2081d929491a661755c74d2ae76d8889bcc82ce9aa3fb7b545846336ee54",
+      "bytes": 90739
+    },
+    "linux-v2-O2-observations.jsonl": {
+      "bundle_member": "logs/O2-execute.stdout",
+      "sha256": "28f7abff597b2a1d5950f6be54e0c36c3474fd99a4e593eb82713d323041aece",
+      "bytes": 96154
+    },
+    "optimized-probes-arm64-O2-v2.ll": {
+      "bundle_member": "O2/arm64/optimization.ll",
+      "sha256": "ec9e8a859c7a1e94e8b15796dd1e3e244e39875f39c86280f393a6b5b6bbcd4d",
+      "bytes": 29960
+    },
+    "scalar-arm64-O2-v2-disassembly.txt": {
+      "bundle_member": "logs/O2-arm64-atomic-access-disassembly.stdout",
+      "sha256": "e91dc2adae0c8208f2d345d2eb5159e409ae50c4132ca97a02ffa26b96a3940a",
+      "bytes": 2816
+    }
+  },
+  "earlier_failed_v2": {
+    "bundle": {
+      "file": "linux-v2-incomplete-llvm23.1.5.tar.gz",
+      "sha256": "cc55cc4f9780d1daca2bfa3585c4a1062fcc54416f972280b180b5e0b08ef018",
+      "bytes": 1212730
+    },
+    "schema": "forge.shared-scalar.v2",
+    "created_utc": "2026-12-08T23:55:09Z",
+    "revision": "f9365422a9ec7928b4512a47f2813fc935a15072",
+    "result": "FAILED",
+    "failure": "O2-execute: FAILED: exit status 1 (retained logs/O2-execute.stderr)",
+    "evidence_json_sha256": "259aa26eb403b267b1c1e750bd7c278e84b72046c27d85900db344b01c07b10f",
+    "commands": 52,
+    "sources": 21,
+    "artifacts": 151,
+    "native_fixture_source": {
+      "path": "docs/research/shared-scalar-memory/fixtures/native.cpp",
+      "sha256": "f7d75b11f69f2be8a1975c313a5b270c560ce5412eba0e012e26cb7c730a2411",
+      "bytes": 33041
+    },
+    "configurations": {
+      "O0": {
+        "records": 250,
+        "all_passed": true,
+        "observations": 2364534,
+        "forbidden": 0,
+        "statuses": {
+          "passed": 250
+        },
+        "case_records": {
+          "atomicity": 48,
+          "authority-load-extent": 4,
+          "authority-load-identity": 4,
+          "authority-load-misaligned": 3,
+          "authority-load-null": 4,
+          "authority-load-order": 4,
+          "authority-load-permission": 4,
+          "authority-load-width": 4,
+          "authority-store-extent": 4,
+          "authority-store-identity": 4,
+          "authority-store-misaligned": 3,
+          "authority-store-null": 4,
+          "authority-store-order": 4,
+          "authority-store-permission": 4,
+          "authority-store-width": 4,
+          "lb": 12,
+          "mp": 12,
+          "polling": 32,
+          "publication": 32,
+          "sb": 12,
+          "sequential": 48
+        },
+        "atomicity": {
+          "records": 48,
+          "reader_operations": 2068480,
+          "writer_operations": 243648,
+          "reader_batches": 2020,
+          "qualified_batches": 96,
+          "qualified_observations": 98304,
+          "qualified_a": 64888,
+          "qualified_b": 33416,
+          "qualified_invalid": 0,
+          "all_cases_observe_both_qualified_patterns": true,
+          "minimum_qualifying_observations_per_case": 2048,
+          "maximum_reader_batches_per_case": 698,
+          "timed_out_cases": 0,
+          "work_budget_exhausted_cases": 0,
+          "construction_failed_cases": 0
+        },
+        "admission": {
+          "records": 54,
+          "all_rejected_without_state_change": true
+        },
+        "store_buffering_00": {
+          "relaxed": 1,
+          "acqrel": 1,
+          "seq_cst": 0
+        }
+      },
+      "O2": {
+        "records": 250,
+        "all_passed": false,
+        "observations": 11872374,
+        "forbidden": 0,
+        "statuses": {
+          "incomplete": 1,
+          "passed": 249
+        },
+        "case_records": {
+          "atomicity": 48,
+          "authority-load-extent": 4,
+          "authority-load-identity": 4,
+          "authority-load-misaligned": 3,
+          "authority-load-null": 4,
+          "authority-load-order": 4,
+          "authority-load-permission": 4,
+          "authority-load-width": 4,
+          "authority-store-extent": 4,
+          "authority-store-identity": 4,
+          "authority-store-misaligned": 3,
+          "authority-store-null": 4,
+          "authority-store-order": 4,
+          "authority-store-permission": 4,
+          "authority-store-width": 4,
+          "lb": 12,
+          "mp": 12,
+          "polling": 32,
+          "publication": 32,
+          "sb": 12,
+          "sequential": 48
+        },
+        "atomicity": {
+          "records": 48,
+          "reader_operations": 11576320,
+          "writer_operations": 45970304,
+          "reader_batches": 11305,
+          "qualified_batches": 94,
+          "qualified_observations": 96256,
+          "qualified_a": 64249,
+          "qualified_b": 32007,
+          "qualified_invalid": 0,
+          "all_cases_observe_both_qualified_patterns": false,
+          "minimum_qualifying_observations_per_case": 0,
+          "maximum_reader_batches_per_case": 4096,
+          "timed_out_cases": 0,
+          "work_budget_exhausted_cases": 1,
+          "construction_failed_cases": 0
+        },
+        "admission": {
+          "records": 54,
+          "all_rejected_without_state_change": true
+        },
+        "store_buffering_00": {
+          "relaxed": 25,
+          "acqrel": 13,
+          "seq_cst": 0
+        }
+      }
+    },
+    "incomplete_case": {
+      "schema": "forge.shared-scalar.observation.v2",
+      "case": "atomicity",
+      "width": 16,
+      "mode": "relaxed",
+      "writer": "optimized",
+      "reader": "checked",
+      "iterations": 2000,
+      "observations": 4194304,
+      "forbidden": 0,
+      "outcomes": {
+        "a": 4194304,
+        "b": 0,
+        "invalid": 0
+      },
+      "status": "incomplete",
+      "coverage": {
+        "writer_entered": true,
+        "reader_entered": true,
+        "active_phase": true,
+        "writer_batches": 262144,
+        "writer_operations": 16777216,
+        "reader_batches": 4096,
+        "reader_operations": 4194304,
+        "qualified_batches": 0,
+        "qualified_observations": 0,
+        "qualified_a": 0,
+        "qualified_b": 0,
+        "qualified_invalid": 0,
+        "timed_out": false,
+        "operation_budget_exhausted": true,
+        "construction_failed": false
+      },
+      "maximum_batch_writer_progress_delta": 0,
+      "trace": {
+        "file": "linux-v2-incomplete-atomicity.jsonl",
+        "sha256": "c0a5d1cae42a999c9618df079c064d158e03240e8c790a1e52b7fa93ccce613c",
+        "bytes": 300258,
+        "bundle_member": "logs/O2-execute.stdout",
+        "description": "Exact complete JSONL record, including all 4096 reader batches, selected from the failed O2 stream."
+      }
+    },
+    "supersession_reason": "The corrected source supplies coarse reader scheduling opportunities inside each progress bracket and alternates writer pair order across yield groups. This is a new source-bound capture, not an unrecorded retry; the failed original remains FAILED."
+  },
+  "historical_v1": {
+    "bundle": {
+      "file": "linux-x86_64-llvm23.1.5.tar.gz",
+      "sha256": "c91f138a14446ca084c008111ce218d6def8efbe063fbbcaa2c133f854e1e425",
+      "bytes": 919464
+    },
+    "summary_file": "summary.json",
+    "status": "SUPERSEDED; incompatible with v2 coverage contract",
+    "atomicity_cases_per_configuration": 48,
+    "cases_observing_only_a": {
+      "O0": 7,
+      "O2": 28
+    },
+    "historical_validator_result": {
+      "evidence": "ACCEPTED",
+      "records": 400,
+      "meaning": "Integrity and completeness under the old source contract only; not v2 applicability."
+    },
+    "current_validator_result": {
+      "result": "REJECTED",
+      "exit_code": 1,
+      "reason": "incompatible capture schema"
+    }
+  },
+  "diagnostics": {
+    "evidence_class": "diagnostic controls and scheduling test; not an authoritative capture or native qualification",
+    "bundle": {
+      "file": "linux-v2-diagnostics.tar.gz",
+      "sha256": "377c2b85b81844c1436600e3eee56d8e1a66c3dfc02d6a2507e78bf025ac34b9",
+      "bytes": 150386
+    },
+    "source_native_sha256": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+    "final_failure_controls": {
+      "construction-first": {
+        "status": "incomplete",
+        "observations": 0,
+        "forbidden": 0,
+        "reason": "construction_failed"
+      },
+      "construction-second": {
+        "status": "incomplete",
+        "observations": 0,
+        "forbidden": 0,
+        "reason": "construction_failed"
+      },
+      "timeout": {
+        "status": "incomplete",
+        "observations": 0,
+        "forbidden": 0,
+        "reason": "timed_out"
+      },
+      "budget": {
+        "status": "incomplete",
+        "observations": 4194304,
+        "forbidden": 0,
+        "reason": "operation_budget_exhausted"
+      },
+      "invalid-unqualified": {
+        "status": "failed",
+        "observations": 1024,
+        "forbidden": 1024,
+        "reason": null
+      }
+    },
+    "single_cpu": {
+      "records": 250,
+      "atomicity": 48,
+      "failures": [],
+      "forbidden": 0,
+      "qualifying_observations": 2067456,
+      "reader_batches": 2019,
+      "qualified_batches": 2019
+    },
+    "single_cpu_protocol_validation": {
+      "result": "ACCEPTED",
+      "records": 250,
+      "iterations": 2000,
+      "implementation": "Unchanged tools/shared-scalar/protocol.go, invoked by a temporary standalone driver."
+    },
+    "limitations": [
+      "Linux-only fault injection; wrapper exits zero when the expected native incomplete/failed result is observed.",
+      "Scripts, source snapshots, binaries, raw streams and verification summaries are retained. Per-command exit receipts and independent tool identity capture were not produced by the authoritative capture tool.",
+      "The failed-link-wrap subdirectory retains an earlier unsuccessful diagnostic interception attempt."
+    ],
+    "artifacts": [
+      {
+        "path": "pre-scheduling/atomic-access.ll",
+        "sha256": "4179582411731e530e8a0c97dc3f743a49084f16b64016acf569bce676c06342",
+        "bytes": 7175
+      },
+      {
+        "path": "pre-scheduling/atomic-access.o",
+        "sha256": "cb1b748dcc1db46259fa6e68d5eadb41c55bd3de81cbe1b1c1f3ddaf58c127c7",
+        "bytes": 1760
+      },
+      {
+        "path": "pre-scheduling/budget.jsonl",
+        "sha256": "bc940df00e563afdda26595b31b602596f43308259cb5c0cf0ace5a7280a82a6",
+        "bytes": 262763
+      },
+      {
+        "path": "pre-scheduling/budget.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/construction-first.jsonl",
+        "sha256": "f05547467df417af2ef0fc8fa21c92c2fcbd4f837a9a58febcea3b9366fd3a60",
+        "bytes": 601
+      },
+      {
+        "path": "pre-scheduling/construction-first.stderr",
+        "sha256": "cb646aac433f444bd4664db3f69394e2292f1c30505184358807a0b1a44c1b0b",
+        "bytes": 64
+      },
+      {
+        "path": "pre-scheduling/construction-second.jsonl",
+        "sha256": "f05547467df417af2ef0fc8fa21c92c2fcbd4f837a9a58febcea3b9366fd3a60",
+        "bytes": 601
+      },
+      {
+        "path": "pre-scheduling/construction-second.stderr",
+        "sha256": "cb646aac433f444bd4664db3f69394e2292f1c30505184358807a0b1a44c1b0b",
+        "bytes": 64
+      },
+      {
+        "path": "pre-scheduling/diagnostics",
+        "sha256": "0fc44f0f278e7bbc21c405dc6162df21d69fea1e58442d9d682d424c056b9676",
+        "bytes": 128240
+      },
+      {
+        "path": "pre-scheduling/diagnostics.cpp",
+        "sha256": "1cf54125ea11868030a4d3b6cd858b35f3c9cd129d4dd210a595a0e94bd2c02c",
+        "bytes": 2485
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/construction-first.jsonl",
+        "sha256": "92e8154103aebb907c1eddde455a9dbe91403a22c44ad72365e94b0634135ebe",
+        "bytes": 745
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/construction-first.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/diagnostics.cpp",
+        "sha256": "18cb7ea6dfa515def69bb645406f577d1f4d88e4cba99e5f7a68ecb69b8d7431",
+        "bytes": 2393
+      },
+      {
+        "path": "pre-scheduling/failed-link-wrap/run.sh",
+        "sha256": "61d45b5c693c70fca050c7f58ca0d09e4f66e1ef304bd655ae708f74a976a377",
+        "bytes": 833
+      },
+      {
+        "path": "pre-scheduling/invalid-unqualified.jsonl",
+        "sha256": "6663c2570490c4a20556dce19d0919a7453f8f3db17dd6eb11d425d7a2d212e6",
+        "bytes": 671
+      },
+      {
+        "path": "pre-scheduling/invalid-unqualified.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/llc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/llc.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/opt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/opt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/run.sh",
+        "sha256": "95efbcd43718d536fe2d7c31aec962db324e4f096a1780fe7c18841fd4b339a6",
+        "bytes": 855
+      },
+      {
+        "path": "pre-scheduling/sources/atomic-access.ll",
+        "sha256": "678b52c2c9410254c5cb8d6106bf4d291fb8b2e83408fc94eda02cd1e54cde56",
+        "bytes": 4518
+      },
+      {
+        "path": "pre-scheduling/sources/helpers.cpp",
+        "sha256": "698e493609ed7edb9400f2f68493c4c6f02bd415b8bc369ec110b0a8c623b57d",
+        "bytes": 7249
+      },
+      {
+        "path": "pre-scheduling/sources/helpers.h",
+        "sha256": "56d610542f1ce3ce576ef2ef202a0a1d5f810bb4c32138357c08a2a1bc45dd65",
+        "bytes": 1151
+      },
+      {
+        "path": "pre-scheduling/sources/native.cpp",
+        "sha256": "f7d75b11f69f2be8a1975c313a5b270c560ce5412eba0e012e26cb7c730a2411",
+        "bytes": 33041
+      },
+      {
+        "path": "pre-scheduling/timeout.jsonl",
+        "sha256": "86f8a9c8918dae91427dc97ec8215dcc3ffbc69857284a652995b8b7b9ca6f3e",
+        "bytes": 600
+      },
+      {
+        "path": "pre-scheduling/timeout.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "pre-scheduling/verification.json",
+        "sha256": "2bd72b91c46157c10ed18b46c2af81260afd5dcd161eada5af1d1b95e414512d",
+        "bytes": 660
+      },
+      {
+        "path": "pre-scheduling/verify.py",
+        "sha256": "e6f564840015795ebbe22b22549e831d82c95a3ed81d966d4158df9529af5969",
+        "bytes": 1302
+      },
+      {
+        "path": "final-scheduling/atomic-access.ll",
+        "sha256": "4179582411731e530e8a0c97dc3f743a49084f16b64016acf569bce676c06342",
+        "bytes": 7175
+      },
+      {
+        "path": "final-scheduling/atomic-access.o",
+        "sha256": "cb1b748dcc1db46259fa6e68d5eadb41c55bd3de81cbe1b1c1f3ddaf58c127c7",
+        "bytes": 1760
+      },
+      {
+        "path": "final-scheduling/budget.jsonl",
+        "sha256": "bc940df00e563afdda26595b31b602596f43308259cb5c0cf0ace5a7280a82a6",
+        "bytes": 262763
+      },
+      {
+        "path": "final-scheduling/budget.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/construction-first.jsonl",
+        "sha256": "f05547467df417af2ef0fc8fa21c92c2fcbd4f837a9a58febcea3b9366fd3a60",
+        "bytes": 601
+      },
+      {
+        "path": "final-scheduling/construction-first.stderr",
+        "sha256": "cb646aac433f444bd4664db3f69394e2292f1c30505184358807a0b1a44c1b0b",
+        "bytes": 64
+      },
+      {
+        "path": "final-scheduling/construction-second.jsonl",
+        "sha256": "f05547467df417af2ef0fc8fa21c92c2fcbd4f837a9a58febcea3b9366fd3a60",
+        "bytes": 601
+      },
+      {
+        "path": "final-scheduling/construction-second.stderr",
+        "sha256": "cb646aac433f444bd4664db3f69394e2292f1c30505184358807a0b1a44c1b0b",
+        "bytes": 64
+      },
+      {
+        "path": "final-scheduling/diagnostics",
+        "sha256": "b095c1dfeafeec88d16ee4514db60903cc481809c12f1763310884731fcffa2d",
+        "bytes": 132336
+      },
+      {
+        "path": "final-scheduling/diagnostics.cpp",
+        "sha256": "1cf54125ea11868030a4d3b6cd858b35f3c9cd129d4dd210a595a0e94bd2c02c",
+        "bytes": 2485
+      },
+      {
+        "path": "final-scheduling/invalid-unqualified.jsonl",
+        "sha256": "6663c2570490c4a20556dce19d0919a7453f8f3db17dd6eb11d425d7a2d212e6",
+        "bytes": 671
+      },
+      {
+        "path": "final-scheduling/invalid-unqualified.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/llc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/llc.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/opt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/opt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/run.sh",
+        "sha256": "fcfd9b5eac56703ecd357e5cc6e9b5a9921c627f3087446655a3922b2b302663",
+        "bytes": 872
+      },
+      {
+        "path": "final-scheduling/single-cpu",
+        "sha256": "d7fee80fe81f566e1d6b750daa3e07a60bf6e2631ac7f31329b27b3372656bc4",
+        "bytes": 127400
+      },
+      {
+        "path": "final-scheduling/single-cpu-compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/single-cpu-compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/single-cpu-summary.json",
+        "sha256": "f6de84222fc48948ac9c9f55bd91830eff0d8b916a3e4c3e347b4bd7df6e23c5",
+        "bytes": 169
+      },
+      {
+        "path": "final-scheduling/single-cpu.jsonl",
+        "sha256": "42265878f3356ca8c3d340bf57f5b64a3a6112a76af9d9f48f5168f5dc413ddc",
+        "bytes": 228301
+      },
+      {
+        "path": "final-scheduling/single-cpu.sh",
+        "sha256": "f1528e9965e50b37baca37e221f5b6ea0dae4f529f152a6e166fa38eb95c70de",
+        "bytes": 472
+      },
+      {
+        "path": "final-scheduling/single-cpu.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/sources/atomic-access.ll",
+        "sha256": "678b52c2c9410254c5cb8d6106bf4d291fb8b2e83408fc94eda02cd1e54cde56",
+        "bytes": 4518
+      },
+      {
+        "path": "final-scheduling/sources/helpers.cpp",
+        "sha256": "698e493609ed7edb9400f2f68493c4c6f02bd415b8bc369ec110b0a8c623b57d",
+        "bytes": 7249
+      },
+      {
+        "path": "final-scheduling/sources/helpers.h",
+        "sha256": "56d610542f1ce3ce576ef2ef202a0a1d5f810bb4c32138357c08a2a1bc45dd65",
+        "bytes": 1151
+      },
+      {
+        "path": "final-scheduling/sources/native.cpp",
+        "sha256": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+        "bytes": 33916
+      },
+      {
+        "path": "final-scheduling/timeout.jsonl",
+        "sha256": "86f8a9c8918dae91427dc97ec8215dcc3ffbc69857284a652995b8b7b9ca6f3e",
+        "bytes": 600
+      },
+      {
+        "path": "final-scheduling/timeout.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "final-scheduling/verification.json",
+        "sha256": "2bd72b91c46157c10ed18b46c2af81260afd5dcd161eada5af1d1b95e414512d",
+        "bytes": 660
+      },
+      {
+        "path": "final-scheduling/verify.py",
+        "sha256": "e6f564840015795ebbe22b22549e831d82c95a3ed81d966d4158df9529af5969",
+        "bytes": 1302
+      }
+    ]
+  },
+  "supplemental_validation_logs": {
+    "file": "validation-v2.tar.gz",
+    "sha256": "22a102c70d0f5655160d275481502f00f3d0f2b3fb19605e8d577f95967dd282",
+    "bytes": 23779,
+    "kind": "Supplemental checks and log index; authoritative experiment receipts remain in the full capture."
+  },
+  "capture_baseline_bundle": {
+    "file": "capture-baseline-v2.bundle",
+    "sha256": "8fd4d63582ee1193b5ec0a4478df35b06c60c6dac331a011128bfa45ec41eb35",
+    "bytes": 1162,
+    "ref": "refs/qualifications/conc2a1-capture-baseline",
+    "commit": "f9365422a9ec7928b4512a47f2813fc935a15072",
+    "prerequisites": [
+      "e23a4022a970f33e6359f0d4269a5929565a9be5",
+      "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061"
+    ]
+  }
+}

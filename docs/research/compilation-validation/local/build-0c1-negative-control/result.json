@@ -1,0 +1,38 @@
+{
+  "additional_owned_children_reaped": [],
+  "fixture_cleanup": "exact owned PIDs; disposable Linux subreaper; bounded waits; no process listing",
+  "fixture_cleanup_confirmed": true,
+  "nested_alive_after_outer_return": true,
+  "nested_fixture_exit_code": 0,
+  "nested_owned_boundary_assertion": "failed-as-expected",
+  "nested_worker": {
+    "pgid": 6,
+    "pid": 6,
+    "sid": 6
+  },
+  "outer_fixture_reaped": true,
+  "outer_result": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/tmp/forge-old-owner-op2ogaok/outer.py"
+    ],
+    "logs_sha256": {
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process_wall_seconds": 0.1845239770009357,
+    "returncode": -9,
+    "started_unix_ns": 1796762023924823474,
+    "status": "timeout",
+    "watchdog_seconds": 0.05
+  },
+  "outer_worker": {
+    "pgid": 5,
+    "pid": 5,
+    "sid": 5
+  },
+  "scenario": "outer-timeout-with-active-nested-run-attempt",
+  "source_revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+  "source_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90"
+}

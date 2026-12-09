@@ -1,0 +1,1091 @@
+{
+  "primitive_calls": 24281359,
+  "ranked_by_cumulative": [
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.641773118,
+      "file": "<frozen runpy>",
+      "function": "run_path",
+      "line": 262,
+      "own_seconds": 2.565e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 53,
+      "cumulative_seconds": 17.633402327000002,
+      "file": "~",
+      "function": "<built-in method builtins.exec>",
+      "line": 0,
+      "own_seconds": 0.000284973,
+      "primitive_calls": 2
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.629375993,
+      "file": "<frozen runpy>",
+      "function": "_run_module_code",
+      "line": 91,
+      "own_seconds": 2.0631000000000003e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.629304958000002,
+      "file": "<frozen runpy>",
+      "function": "_run_code",
+      "line": 65,
+      "own_seconds": 4.658e-06,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.629288173000003,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "<module>",
+      "line": 1,
+      "own_seconds": 0.00019179400000000001,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.582110689,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py",
+      "function": "__init__",
+      "line": 67,
+      "own_seconds": 1.7354e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.553532785,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py",
+      "function": "runTests",
+      "line": 255,
+      "own_seconds": 2.1483e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.553501078,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+      "function": "run",
+      "line": 161,
+      "own_seconds": 0.00014331400000000002,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 17.553281482000003,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/runner.py",
+      "function": "run",
+      "line": 224,
+      "own_seconds": 9.8454e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 20,
+      "cumulative_seconds": 17.552934078,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py",
+      "function": "__call__",
+      "line": 83,
+      "own_seconds": 0.000593124,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 20,
+      "cumulative_seconds": 17.552930302,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py",
+      "function": "run",
+      "line": 102,
+      "own_seconds": 0.011045280000000001,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 184,
+      "cumulative_seconds": 10.485207792,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py",
+      "function": "__call__",
+      "line": 689,
+      "own_seconds": 0.000989013,
+      "primitive_calls": 184
+    },
+    {
+      "calls": 184,
+      "cumulative_seconds": 10.484218779,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py",
+      "function": "run",
+      "line": 599,
+      "own_seconds": 0.009613195000000001,
+      "primitive_calls": 184
+    },
+    {
+      "calls": 6271,
+      "cumulative_seconds": 9.571642486,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+      "function": "counted",
+      "line": 148,
+      "own_seconds": 0.084029478,
+      "primitive_calls": 641
+    },
+    {
+      "calls": 184,
+      "cumulative_seconds": 8.321825717000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py",
+      "function": "_callTestMethod",
+      "line": 588,
+      "own_seconds": 0.023349497,
+      "primitive_calls": 184
+    },
+    {
+      "calls": 184,
+      "cumulative_seconds": 7.051074789,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py",
+      "function": "_handleClassSetUp",
+      "line": 142,
+      "own_seconds": 0.030457867000000003,
+      "primitive_calls": 184
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 6.691775112,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_ledger_evidence.py",
+      "function": "setUpClass",
+      "line": 19,
+      "own_seconds": 0.030307084,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 27,
+      "cumulative_seconds": 6.383802381000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "summarize",
+      "line": 487,
+      "own_seconds": 0.111700822,
+      "primitive_calls": 27
+    },
+    {
+      "calls": 1756455,
+      "cumulative_seconds": 3.070868865,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "deepcopy",
+      "line": 118,
+      "own_seconds": 1.2271667780000002,
+      "primitive_calls": 938
+    },
+    {
+      "calls": 103439,
+      "cumulative_seconds": 3.0458820390000003,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "_deepcopy_dict",
+      "line": 217,
+      "own_seconds": 0.549544818,
+      "primitive_calls": 4158
+    },
+    {
+      "calls": 12641,
+      "cumulative_seconds": 2.901456875,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "_deepcopy_list",
+      "line": 191,
+      "own_seconds": 0.078383876,
+      "primitive_calls": 1921
+    },
+    {
+      "calls": 691,
+      "cumulative_seconds": 2.671043119,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "run",
+      "line": 506,
+      "own_seconds": 0.014447819,
+      "primitive_calls": 691
+    },
+    {
+      "calls": 5947,
+      "cumulative_seconds": 2.2924901710000003,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "check_artifact",
+      "line": 79,
+      "own_seconds": 0.045091028000000005,
+      "primitive_calls": 5947
+    },
+    {
+      "calls": 184,
+      "cumulative_seconds": 2.039203622,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py",
+      "function": "_callSetUp",
+      "line": 585,
+      "own_seconds": 0.0019241240000000001,
+      "primitive_calls": 184
+    },
+    {
+      "calls": 26,
+      "cumulative_seconds": 2.024460328,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/verify.py",
+      "function": "verify_capture",
+      "line": 565,
+      "own_seconds": 0.001498905,
+      "primitive_calls": 26
+    },
+    {
+      "calls": 838,
+      "cumulative_seconds": 1.9725366700000002,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "validate_run",
+      "line": 452,
+      "own_seconds": 0.031697259000000005,
+      "primitive_calls": 838
+    },
+    {
+      "calls": 691,
+      "cumulative_seconds": 1.953816368,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "communicate",
+      "line": 1165,
+      "own_seconds": 0.004326547,
+      "primitive_calls": 691
+    },
+    {
+      "calls": 691,
+      "cumulative_seconds": 1.9477857440000002,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "_communicate",
+      "line": 2062,
+      "own_seconds": 0.035265153,
+      "primitive_calls": 691
+    },
+    {
+      "calls": 21,
+      "cumulative_seconds": 1.921105349,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "inspect",
+      "line": 475,
+      "own_seconds": 0.000130776,
+      "primitive_calls": 21
+    },
+    {
+      "calls": 815,
+      "cumulative_seconds": 1.7158058930000002,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "validate_row",
+      "line": 155,
+      "own_seconds": 0.265562745,
+      "primitive_calls": 815
+    },
+    {
+      "calls": 2237,
+      "cumulative_seconds": 1.7017140320000002,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py",
+      "function": "select",
+      "line": 402,
+      "own_seconds": 0.014457285,
+      "primitive_calls": 2237
+    },
+    {
+      "calls": 2237,
+      "cumulative_seconds": 1.6838460480000002,
+      "file": "~",
+      "function": "<method 'poll' of 'select.poll' objects>",
+      "line": 0,
+      "own_seconds": 1.6838460480000002,
+      "primitive_calls": 2237
+    },
+    {
+      "calls": 499,
+      "cumulative_seconds": 1.680981064,
+      "file": "/workspace/scratch/e2c35d460145/forge/docs/research/evidence_revisions.py",
+      "function": "_git",
+      "line": 60,
+      "own_seconds": 0.019413297,
+      "primitive_calls": 499
+    },
+    {
+      "calls": 2079,
+      "cumulative_seconds": 1.373094687,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "wait",
+      "line": 1259,
+      "own_seconds": 0.0031366880000000003,
+      "primitive_calls": 2079
+    },
+    {
+      "calls": 2079,
+      "cumulative_seconds": 1.369674877,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "_wait",
+      "line": 2021,
+      "own_seconds": 0.028343667000000003,
+      "primitive_calls": 2079
+    },
+    {
+      "calls": 23729,
+      "cumulative_seconds": 1.3299157640000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "resolve",
+      "line": 1228,
+      "own_seconds": 0.047170722000000005,
+      "primitive_calls": 23729
+    },
+    {
+      "calls": 150,
+      "cumulative_seconds": 1.303856547,
+      "file": "~",
+      "function": "<built-in method time.sleep>",
+      "line": 0,
+      "own_seconds": 1.303856547,
+      "primitive_calls": 150
+    },
+    {
+      "calls": 6,
+      "cumulative_seconds": 1.3024525500000002,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+      "function": "run_attempt",
+      "line": 240,
+      "own_seconds": 0.011689179000000001,
+      "primitive_calls": 6
+    },
+    {
+      "calls": 6989,
+      "cumulative_seconds": 1.278060538,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "local_path",
+      "line": 71,
+      "own_seconds": 0.025654611,
+      "primitive_calls": 6989
+    },
+    {
+      "calls": 5,
+      "cumulative_seconds": 1.2733357920000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_profile_validation.py",
+      "function": "run_script",
+      "line": 56,
+      "own_seconds": 0.000744017,
+      "primitive_calls": 5
+    },
+    {
+      "calls": 17,
+      "cumulative_seconds": 1.140814896,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "setUp",
+      "line": 389,
+      "own_seconds": 0.003012387,
+      "primitive_calls": 17
+    },
+    {
+      "calls": 176389,
+      "cumulative_seconds": 1.0859910320000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__str__",
+      "line": 437,
+      "own_seconds": 0.186932862,
+      "primitive_calls": 176389
+    },
+    {
+      "calls": 4,
+      "cumulative_seconds": 1.053377135,
+      "file": "/workspace/scratch/e2c35d460145/forge/docs/research/evidence_revisions.py",
+      "function": "compare",
+      "line": 208,
+      "own_seconds": 0.0062238910000000005,
+      "primitive_calls": 4
+    },
+    {
+      "calls": 180,
+      "cumulative_seconds": 1.020037475,
+      "file": "/workspace/scratch/e2c35d460145/forge/docs/research/evidence_revisions.py",
+      "function": "object_id",
+      "line": 84,
+      "own_seconds": 0.00459736,
+      "primitive_calls": 180
+    },
+    {
+      "calls": 3963,
+      "cumulative_seconds": 0.9764903410000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py",
+      "function": "loads",
+      "line": 299,
+      "own_seconds": 0.02184579,
+      "primitive_calls": 3963
+    },
+    {
+      "calls": 113486,
+      "cumulative_seconds": 0.928772523,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "drive",
+      "line": 551,
+      "own_seconds": 0.11215569,
+      "primitive_calls": 113486
+    },
+    {
+      "calls": 3963,
+      "cumulative_seconds": 0.902489089,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+      "function": "decode",
+      "line": 333,
+      "own_seconds": 0.017074902,
+      "primitive_calls": 3963
+    },
+    {
+      "calls": 53,
+      "cumulative_seconds": 0.8910724680000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_calibration.py",
+      "function": "validate_calibrations",
+      "line": 239,
+      "own_seconds": 0.017466168,
+      "primitive_calls": 53
+    },
+    {
+      "calls": 23729,
+      "cumulative_seconds": 0.88030459,
+      "file": "<frozen posixpath>",
+      "function": "realpath",
+      "line": 420,
+      "own_seconds": 0.030750646000000003,
+      "primitive_calls": 23729
+    },
+    {
+      "calls": 3963,
+      "cumulative_seconds": 0.871612377,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+      "function": "raw_decode",
+      "line": 344,
+      "own_seconds": 0.763278573,
+      "primitive_calls": 3963
+    },
+    {
+      "calls": 25,
+      "cumulative_seconds": 0.861116367,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/verify.py",
+      "function": "historical",
+      "line": 427,
+      "own_seconds": 0.0053978360000000005,
+      "primitive_calls": 25
+    },
+    {
+      "calls": 93351,
+      "cumulative_seconds": 0.842597672,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "_load_parts",
+      "line": 407,
+      "own_seconds": 0.126141059,
+      "primitive_calls": 93351
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.8406566480000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_verification.py",
+      "function": "test_delayed_cleanup_sequence_cannot_be_changed",
+      "line": 140,
+      "own_seconds": 0.00838564,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 134,
+      "cumulative_seconds": 0.83963261,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "git",
+      "line": 452,
+      "own_seconds": 0.009370036,
+      "primitive_calls": 134
+    },
+    {
+      "calls": 39,
+      "cumulative_seconds": 0.8152238580000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "commit",
+      "line": 460,
+      "own_seconds": 0.003285179,
+      "primitive_calls": 39
+    },
+    {
+      "calls": 15899,
+      "cumulative_seconds": 0.8073629440000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "is_relative_to",
+      "line": 690,
+      "own_seconds": 0.046052601000000006,
+      "primitive_calls": 15899
+    },
+    {
+      "calls": 5594841,
+      "cumulative_seconds": 0.8024566110000001,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "own_seconds": 0.8024566110000001,
+      "primitive_calls": 5594841
+    },
+    {
+      "calls": 348,
+      "cumulative_seconds": 0.7757546280000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_calibration.py",
+      "function": "validate_cell",
+      "line": 126,
+      "own_seconds": 0.050893643,
+      "primitive_calls": 348
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.775125656,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_calibration_evidence.py",
+      "function": "test_all_four_capture_calibrations_are_independently_valid",
+      "line": 59,
+      "own_seconds": 0.006005839000000001,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.7580496050000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "test_recorded_workflow_is_in_source_applicability_scope",
+      "line": 543,
+      "own_seconds": 2.4054e-05,
+      "primitive_calls": 1
+    },
+    {
+      "calls": 1008,
+      "cumulative_seconds": 0.734597064,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "validate_samples",
+      "line": 108,
+      "own_seconds": 0.399104393,
+      "primitive_calls": 1008
+    },
+    {
+      "calls": 201,
+      "cumulative_seconds": 0.717397919,
+      "file": "/workspace/scratch/e2c35d460145/forge/docs/research/evidence_revisions.py",
+      "function": "commit",
+      "line": 71,
+      "own_seconds": 0.002514138,
+      "primitive_calls": 201
+    },
+    {
+      "calls": 77849,
+      "cumulative_seconds": 0.710334479,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__fspath__",
+      "line": 447,
+      "own_seconds": 0.061145346,
+      "primitive_calls": 77849
+    },
+    {
+      "calls": 836,
+      "cumulative_seconds": 0.7079675860000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "<lambda>",
+      "line": 470,
+      "own_seconds": 0.003204824,
+      "primitive_calls": 836
+    },
+    {
+      "calls": 697,
+      "cumulative_seconds": 0.705466298,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "__init__",
+      "line": 807,
+      "own_seconds": 0.016333914,
+      "primitive_calls": 697
+    },
+    {
+      "calls": 170796,
+      "cumulative_seconds": 0.703464818,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "with_segments",
+      "line": 380,
+      "own_seconds": 0.158808751,
+      "primitive_calls": 170796
+    },
+    {
+      "calls": 697,
+      "cumulative_seconds": 0.6490860070000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py",
+      "function": "_execute_child",
+      "line": 1791,
+      "own_seconds": 0.061909734,
+      "primitive_calls": 697
+    },
+    {
+      "calls": 108,
+      "cumulative_seconds": 0.6410156260000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/inventory.py",
+      "function": "inspect_inventory",
+      "line": 228,
+      "own_seconds": 0.026837383000000003,
+      "primitive_calls": 108
+    },
+    {
+      "calls": 6693,
+      "cumulative_seconds": 0.6094194070000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "relative_to",
+      "line": 663,
+      "own_seconds": 0.050981459,
+      "primitive_calls": 6693
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.60330976,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+      "function": "test_summary_only_source_change_does_not_requalify_or_invalidate",
+      "line": 528,
+      "own_seconds": 5.6993e-05,
+      "primitive_calls": 1
+    }
+  ],
+  "ranked_by_self": [
+    {
+      "calls": 2237,
+      "cumulative_seconds": 1.6838460480000002,
+      "file": "~",
+      "function": "<method 'poll' of 'select.poll' objects>",
+      "line": 0,
+      "own_seconds": 1.6838460480000002,
+      "primitive_calls": 2237
+    },
+    {
+      "calls": 150,
+      "cumulative_seconds": 1.303856547,
+      "file": "~",
+      "function": "<built-in method time.sleep>",
+      "line": 0,
+      "own_seconds": 1.303856547,
+      "primitive_calls": 150
+    },
+    {
+      "calls": 1756455,
+      "cumulative_seconds": 3.070868865,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "deepcopy",
+      "line": 118,
+      "own_seconds": 1.2271667780000002,
+      "primitive_calls": 938
+    },
+    {
+      "calls": 5594841,
+      "cumulative_seconds": 0.8024566110000001,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "own_seconds": 0.8024566110000001,
+      "primitive_calls": 5594841
+    },
+    {
+      "calls": 3963,
+      "cumulative_seconds": 0.871612377,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py",
+      "function": "raw_decode",
+      "line": 344,
+      "own_seconds": 0.763278573,
+      "primitive_calls": 3963
+    },
+    {
+      "calls": 103439,
+      "cumulative_seconds": 3.0458820390000003,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "_deepcopy_dict",
+      "line": 217,
+      "own_seconds": 0.549544818,
+      "primitive_calls": 4158
+    },
+    {
+      "calls": 2000172,
+      "cumulative_seconds": 0.5398332210000001,
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "line": 0,
+      "own_seconds": 0.5398332210000001,
+      "primitive_calls": 2000172
+    },
+    {
+      "calls": 1008,
+      "cumulative_seconds": 0.734597064,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "validate_samples",
+      "line": 108,
+      "own_seconds": 0.399104393,
+      "primitive_calls": 1008
+    },
+    {
+      "calls": 697,
+      "cumulative_seconds": 0.371227152,
+      "file": "~",
+      "function": "<built-in method _posixsubprocess.fork_exec>",
+      "line": 0,
+      "own_seconds": 0.371107354,
+      "primitive_calls": 697
+    },
+    {
+      "calls": 17464,
+      "cumulative_seconds": 0.534705563,
+      "file": "~",
+      "function": "<built-in method _io.open>",
+      "line": 0,
+      "own_seconds": 0.327312637,
+      "primitive_calls": 17464
+    },
+    {
+      "calls": 815,
+      "cumulative_seconds": 1.7158058930000002,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "validate_row",
+      "line": 155,
+      "own_seconds": 0.265562745,
+      "primitive_calls": 815
+    },
+    {
+      "calls": 93717,
+      "cumulative_seconds": 0.557975631,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "_parse_path",
+      "line": 387,
+      "own_seconds": 0.243892618,
+      "primitive_calls": 93717
+    },
+    {
+      "calls": 1859692,
+      "cumulative_seconds": 0.23726096500000002,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "own_seconds": 0.231646968,
+      "primitive_calls": 1859692
+    },
+    {
+      "calls": 904338,
+      "cumulative_seconds": 0.35162207900000003,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "function": "_iterencode_dict",
+      "line": 334,
+      "own_seconds": 0.228754969,
+      "primitive_calls": 325225
+    },
+    {
+      "calls": 190136,
+      "cumulative_seconds": 0.352786331,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__init__",
+      "line": 358,
+      "own_seconds": 0.227301358,
+      "primitive_calls": 190136
+    },
+    {
+      "calls": 135839,
+      "cumulative_seconds": 0.340974748,
+      "file": "<frozen posixpath>",
+      "function": "join",
+      "line": 71,
+      "own_seconds": 0.203126628,
+      "primitive_calls": 135839
+    },
+    {
+      "calls": 5415,
+      "cumulative_seconds": 0.198176031,
+      "file": "~",
+      "function": "<method 'decompress' of 'zlib.Decompress' objects>",
+      "line": 0,
+      "own_seconds": 0.198176031,
+      "primitive_calls": 5415
+    },
+    {
+      "calls": 176389,
+      "cumulative_seconds": 1.0859910320000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__str__",
+      "line": 437,
+      "own_seconds": 0.186932862,
+      "primitive_calls": 176389
+    },
+    {
+      "calls": 391489,
+      "cumulative_seconds": 0.184211593,
+      "file": "~",
+      "function": "<built-in method sys.intern>",
+      "line": 0,
+      "own_seconds": 0.184211593,
+      "primitive_calls": 391489
+    },
+    {
+      "calls": 74410,
+      "cumulative_seconds": 0.17702102900000002,
+      "file": "~",
+      "function": "<built-in method posix.lstat>",
+      "line": 0,
+      "own_seconds": 0.17700148000000002,
+      "primitive_calls": 74410
+    },
+    {
+      "calls": 170796,
+      "cumulative_seconds": 0.703464818,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "with_segments",
+      "line": 380,
+      "own_seconds": 0.158808751,
+      "primitive_calls": 170796
+    },
+    {
+      "calls": 22015,
+      "cumulative_seconds": 0.144916562,
+      "file": "~",
+      "function": "<method 'read' of '_io.BufferedReader' objects>",
+      "line": 0,
+      "own_seconds": 0.144916562,
+      "primitive_calls": 22015
+    },
+    {
+      "calls": 23729,
+      "cumulative_seconds": 0.5449513100000001,
+      "file": "<frozen posixpath>",
+      "function": "_joinrealpath",
+      "line": 429,
+      "own_seconds": 0.14414195900000001,
+      "primitive_calls": 23729
+    },
+    {
+      "calls": 914,
+      "cumulative_seconds": 0.29112100900000004,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "validate_profile",
+      "line": 194,
+      "own_seconds": 0.138897247,
+      "primitive_calls": 914
+    },
+    {
+      "calls": 156095,
+      "cumulative_seconds": 0.415741593,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__init__",
+      "line": 1157,
+      "own_seconds": 0.128131614,
+      "primitive_calls": 156095
+    },
+    {
+      "calls": 40642,
+      "cumulative_seconds": 0.41777269300000003,
+      "file": "~",
+      "function": "<built-in method posix.stat>",
+      "line": 0,
+      "own_seconds": 0.127481794,
+      "primitive_calls": 40642
+    },
+    {
+      "calls": 93351,
+      "cumulative_seconds": 0.842597672,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "_load_parts",
+      "line": 407,
+      "own_seconds": 0.126141059,
+      "primitive_calls": 93351
+    },
+    {
+      "calls": 698473,
+      "cumulative_seconds": 0.11471223100000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "integer",
+      "line": 52,
+      "own_seconds": 0.11471223100000001,
+      "primitive_calls": 698473
+    },
+    {
+      "calls": 113486,
+      "cumulative_seconds": 0.928772523,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "drive",
+      "line": 551,
+      "own_seconds": 0.11215569,
+      "primitive_calls": 113486
+    },
+    {
+      "calls": 27,
+      "cumulative_seconds": 6.383802381000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "summarize",
+      "line": 487,
+      "own_seconds": 0.111700822,
+      "primitive_calls": 27
+    },
+    {
+      "calls": 222912,
+      "cumulative_seconds": 0.17712686400000002,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "numeric",
+      "line": 36,
+      "own_seconds": 0.11148158500000001,
+      "primitive_calls": 222912
+    },
+    {
+      "calls": 1640286,
+      "cumulative_seconds": 0.109307548,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "_deepcopy_atomic",
+      "line": 172,
+      "own_seconds": 0.109307548,
+      "primitive_calls": 1640286
+    },
+    {
+      "calls": 796104,
+      "cumulative_seconds": 0.131828243,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "own_seconds": 0.10677726400000001,
+      "primitive_calls": 670324
+    },
+    {
+      "calls": 36,
+      "cumulative_seconds": 0.245319574,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py",
+      "function": "_RealGetContents",
+      "line": 1455,
+      "own_seconds": 0.10241607300000001,
+      "primitive_calls": 36
+    },
+    {
+      "calls": 125463,
+      "cumulative_seconds": 0.235027538,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "_str_normcase",
+      "line": 484,
+      "own_seconds": 0.09750794900000001,
+      "primitive_calls": 125463
+    },
+    {
+      "calls": 535251,
+      "cumulative_seconds": 0.093796743,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "own_seconds": 0.093796743,
+      "primitive_calls": 535251
+    },
+    {
+      "calls": 41171,
+      "cumulative_seconds": 0.37841575200000005,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/summarize.py",
+      "function": "distribution",
+      "line": 49,
+      "own_seconds": 0.08912502900000001,
+      "primitive_calls": 41171
+    },
+    {
+      "calls": 1118672,
+      "cumulative_seconds": 0.08793099600000001,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "require",
+      "line": 42,
+      "own_seconds": 0.08793099600000001,
+      "primitive_calls": 1118672
+    },
+    {
+      "calls": 409673,
+      "cumulative_seconds": 0.287439747,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py",
+      "function": "_iterencode_list",
+      "line": 278,
+      "own_seconds": 0.087341131,
+      "primitive_calls": 284940
+    },
+    {
+      "calls": 6271,
+      "cumulative_seconds": 9.571642486,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+      "function": "counted",
+      "line": 148,
+      "own_seconds": 0.084029478,
+      "primitive_calls": 641
+    },
+    {
+      "calls": 85088,
+      "cumulative_seconds": 0.13208704500000001,
+      "file": "~",
+      "function": "<built-in method builtins.max>",
+      "line": 0,
+      "own_seconds": 0.08106431600000001,
+      "primitive_calls": 85088
+    },
+    {
+      "calls": 3158,
+      "cumulative_seconds": 0.08042505600000001,
+      "file": "~",
+      "function": "<method 'update' of '_hashlib.HASH' objects>",
+      "line": 0,
+      "own_seconds": 0.08042505600000001,
+      "primitive_calls": 3158
+    },
+    {
+      "calls": 12641,
+      "cumulative_seconds": 2.901456875,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/copy.py",
+      "function": "_deepcopy_list",
+      "line": 191,
+      "own_seconds": 0.078383876,
+      "primitive_calls": 1921
+    },
+    {
+      "calls": 25511,
+      "cumulative_seconds": 0.10831134,
+      "file": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/validate_observations.py",
+      "function": "unique_object",
+      "line": 66,
+      "own_seconds": 0.078014807,
+      "primitive_calls": 25511
+    },
+    {
+      "calls": 567183,
+      "cumulative_seconds": 0.30525738,
+      "file": "~",
+      "function": "<built-in method posix.fspath>",
+      "line": 0,
+      "own_seconds": 0.076393457,
+      "primitive_calls": 547390
+    },
+    {
+      "calls": 20574,
+      "cumulative_seconds": 0.085010841,
+      "file": "~",
+      "function": "<method '__exit__' of '_io._IOBase' objects>",
+      "line": 0,
+      "own_seconds": 0.07551062800000001,
+      "primitive_calls": 20574
+    },
+    {
+      "calls": 66125,
+      "cumulative_seconds": 0.429143174,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__getitem__",
+      "line": 277,
+      "own_seconds": 0.07221151,
+      "primitive_calls": 66125
+    },
+    {
+      "calls": 4792,
+      "cumulative_seconds": 0.1088149,
+      "file": "~",
+      "function": "<method 'read' of '_io.TextIOWrapper' objects>",
+      "line": 0,
+      "own_seconds": 0.071222848,
+      "primitive_calls": 4792
+    },
+    {
+      "calls": 96804,
+      "cumulative_seconds": 0.091395869,
+      "file": "<frozen posixpath>",
+      "function": "splitroot",
+      "line": 138,
+      "own_seconds": 0.068218737,
+      "primitive_calls": 96804
+    },
+    {
+      "calls": 156095,
+      "cumulative_seconds": 0.10186376400000001,
+      "file": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py",
+      "function": "__new__",
+      "line": 1164,
+      "own_seconds": 0.066061993,
+      "primitive_calls": 156095
+    }
+  ],
+  "raw_pstats_sha256": "7a71f2d3bc422beb4d6f8ebe71659b4bbbe4714cd6387637722b50197145691f",
+  "scope": "Diagnostic cProfile; cumulative functions overlap and are not additive; timing includes profiling overhead.",
+  "total_calls": 27005583,
+  "total_seconds": 17.64154595600003
+}

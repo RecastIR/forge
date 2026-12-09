@@ -1,0 +1,44 @@
+[  0%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/compilation_profile.cpp.o
+[  5%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/diagnostic.cpp.o
+[ 10%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/input.cpp.o
+[ 10%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/pe.cpp.o
+[ 15%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/dependencies.cpp.o
+[ 21%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/analysis/exception_scope.cpp.o
+[ 21%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/analysis/analysis.cpp.o
+[ 26%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/branch_proof.cpp.o
+[ 26%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/call_inputs.cpp.o
+[ 31%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/address_fact.cpp.o
+[ 36%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/cfg.cpp.o
+[ 36%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/jump_table.cpp.o
+[ 42%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/guarded_call.cpp.o
+[ 47%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/initializer_table.cpp.o
+[ 47%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/bounded_table.cpp.o
+[ 52%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/recovery.cpp.o
+[ 52%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/leaf_recovery.cpp.o
+[ 57%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/call_flow.cpp.o
+[ 63%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/operands.cpp.o
+[ 63%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/group_analysis.cpp.o
+[ 68%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/execution_context.cpp.o
+[ 68%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/execution_checks.cpp.o
+[ 73%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/integer.cpp.o
+[ 78%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/memory.cpp.o
+[ 78%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/image_memory.cpp.o
+[ 84%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/lift.cpp.o
+[ 84%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/executable.cpp.o
+[ 89%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/publication.cpp.o
+[ 94%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/executable.cpp.o
+[ 94%] Linking CXX static library ../libforge_core.a
+[ 94%] Built target forge_core
+[ 94%] Building CXX object tests/CMakeFiles/input_lifetime.dir/unit/input.cpp.o
+[100%] Linking CXX executable input_lifetime
+[100%] Built target input_lifetime
+[ 90%] Built target forge_core
+[ 95%] Building CXX object tests/CMakeFiles/backend_lifetime.dir/support/allocation_injection.cpp.o
+[ 95%] Building CXX object tests/CMakeFiles/backend_lifetime.dir/unit/backend_lifetime.cpp.o
+[100%] Linking CXX executable backend_lifetime
+/usr/bin/ld: ../libforge_core.a(analysis.cpp.o):(.data.rel.ro._ZTIN4llvm9ErrorInfoINS_9ErrorListENS_13ErrorInfoBaseEEE[_ZTIN4llvm9ErrorInfoINS_9ErrorListENS_13ErrorInfoBaseEEE]+0x10): undefined reference to `typeinfo for llvm::ErrorInfoBase'
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[3]: *** [tests/CMakeFiles/backend_lifetime.dir/build.make:151: tests/backend_lifetime] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:2166: tests/CMakeFiles/backend_lifetime.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:2173: tests/CMakeFiles/backend_lifetime.dir/rule] Error 2
+gmake: *** [Makefile:914: backend_lifetime] Error 2

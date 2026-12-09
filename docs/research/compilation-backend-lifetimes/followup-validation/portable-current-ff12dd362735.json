@@ -1,0 +1,408 @@
+{
+  "cells": 3,
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/d0f276373f4b/forge/tests/benchmarks/compilation/run.py",
+        "--driver",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/tests/compilation_scalability_driver",
+        "--llvm-bin",
+        "/workspace/scratch/bd13824c319e/llvm23/bin",
+        "--startup",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_startup.a",
+        "--runtime",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_runtime.a",
+        "--out",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/object",
+        "--mode",
+        "object",
+        "--families",
+        "large-body",
+        "--sizes",
+        "1000",
+        "--repetitions",
+        "1",
+        "--timeout",
+        "30",
+        "--interval",
+        "0.02",
+        "--memory-limit-mib",
+        "4096",
+        "--total-seconds",
+        "120"
+      ],
+      "completed_unix_ns": 1796757720650314173,
+      "cwd": "/workspace/scratch/d0f276373f4b/forge",
+      "label": "object-run",
+      "returncode": 0,
+      "started_unix_ns": 1796757719868065852,
+      "stderr": "commands/object-run.stderr.txt",
+      "stdout": "commands/object-run.stdout.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/d0f276373f4b/forge/tests/benchmarks/compilation/run.py",
+        "--driver",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/tests/compilation_scalability_driver",
+        "--llvm-bin",
+        "/workspace/scratch/bd13824c319e/llvm23/bin",
+        "--startup",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_startup.a",
+        "--runtime",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_runtime.a",
+        "--out",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/ir",
+        "--mode",
+        "ir",
+        "--families",
+        "large-body",
+        "--sizes",
+        "1000",
+        "--repetitions",
+        "1",
+        "--timeout",
+        "30",
+        "--interval",
+        "0.02",
+        "--memory-limit-mib",
+        "4096",
+        "--total-seconds",
+        "120"
+      ],
+      "completed_unix_ns": 1796757720825451406,
+      "cwd": "/workspace/scratch/d0f276373f4b/forge",
+      "label": "ir-run",
+      "returncode": 0,
+      "started_unix_ns": 1796757720650627307,
+      "stderr": "commands/ir-run.stderr.txt",
+      "stdout": "commands/ir-run.stdout.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/d0f276373f4b/forge/tests/benchmarks/compilation/summarize.py",
+        "--experiment",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/object",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/object-summary.json"
+      ],
+      "completed_unix_ns": 1796757721056089932,
+      "cwd": "/workspace/scratch/d0f276373f4b/forge",
+      "label": "object-summarize",
+      "returncode": 0,
+      "started_unix_ns": 1796757720825593526,
+      "stderr": "commands/object-summarize.stderr.txt",
+      "stdout": "commands/object-summarize.stdout.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/d0f276373f4b/forge/tests/benchmarks/compilation/summarize.py",
+        "--experiment",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/ir",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/portable-current-ff12dd362735/ir-summary.json"
+      ],
+      "completed_unix_ns": 1796757721265672551,
+      "cwd": "/workspace/scratch/d0f276373f4b/forge",
+      "label": "ir-summarize",
+      "returncode": 0,
+      "started_unix_ns": 1796757721056227066,
+      "stderr": "commands/ir-summarize.stderr.txt",
+      "stdout": "commands/ir-summarize.stdout.txt"
+    }
+  ],
+  "completed_lifetime_sequences": 3,
+  "errors": [],
+  "experiments": [
+    {
+      "calibration_contract": null,
+      "cells": [
+        {
+          "diagnostics": [],
+          "first_external_backend_unix_ns": 1796757720288858901,
+          "id": "large-body-1000-O0-r1",
+          "ir_serialization_end_unix_ns": 1796757720288222378,
+          "ir_serialization_start_unix_ns": 1796757720281820123,
+          "ir_verification_end_unix_ns": 1796757720280090650,
+          "lifetime_complete": true,
+          "mode": "object",
+          "optimization": "O0",
+          "output_bytes": 22944,
+          "output_sha256": "79f14c96f55062b138b1e3031b7ae9b330c96e3fa39cf636d6d0080993650e1e",
+          "owners_complete": true,
+          "pid": 28,
+          "raw_validation_errors": [],
+          "releases": [
+            {
+              "owner": "analyzed_image",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 11382784,
+              "released_unix_ns": 1796757720280131190
+            },
+            {
+              "owner": "llvm_module",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 12132352,
+              "released_unix_ns": 1796757720288817871
+            },
+            {
+              "owner": "llvm_context",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 12197888,
+              "released_unix_ns": 1796757720288840544
+            }
+          ],
+          "returncode": 0,
+          "status": "passed",
+          "wall_seconds": 0.16197238200038555
+        },
+        {
+          "diagnostics": [],
+          "first_external_backend_unix_ns": 1796757720458964655,
+          "id": "large-body-1000-O2-r1",
+          "ir_serialization_end_unix_ns": 1796757720458281593,
+          "ir_serialization_start_unix_ns": 1796757720451020564,
+          "ir_verification_end_unix_ns": 1796757720449058407,
+          "lifetime_complete": true,
+          "mode": "object",
+          "optimization": "O2",
+          "output_bytes": 7160,
+          "output_sha256": "d2ae69e428a6e11260c4239f4c923075c0ac2f7d07fa45098a9be46e10014eb5",
+          "owners_complete": true,
+          "pid": 30,
+          "raw_validation_errors": [],
+          "releases": [
+            {
+              "owner": "analyzed_image",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 11268096,
+              "released_unix_ns": 1796757720449107219
+            },
+            {
+              "owner": "llvm_module",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 12017664,
+              "released_unix_ns": 1796757720458918256
+            },
+            {
+              "owner": "llvm_context",
+              "parent_lifetime_peak_rss_bytes": 17563648,
+              "parent_rss_bytes": 12083200,
+              "released_unix_ns": 1796757720458943243
+            }
+          ],
+          "returncode": 0,
+          "status": "passed",
+          "wall_seconds": 0.20258690400078194
+        }
+      ],
+      "committed_source_contract_verified": true,
+      "manifest_binary_sha256": {
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_runtime.a": "2c31a0ad4b725bcf4057031c3b75b8c95a2f89264bf631567a097f65e0807e9f",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_startup.a": "e679adec6c640d4f5b84c149ce949fa6091e251364d78703c1e2181bcb035f9e",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/tests/compilation_scalability_driver": "47a22cf631e608e68ace009fed90dd96e7f399c6af5280cfd6c9e12920977135"
+      },
+      "manifest_producer_sha256": {
+        "calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+        "evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+        "inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+        "measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+        "summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+        "test_calibration_evidence.py": "a5819089ce30895342ec449f55f05c5e35ea1f4b4c78f789cdcf7d505c005ca8",
+        "test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+        "test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+        "test_inventory.py": "30b5d3ecf1081f6668d054ce772602f05a3daf431a3267aedceab0113828cebc",
+        "test_ledger_evidence.py": "172c67853af1e740dc6438df43352e4ae4d439bd7799c041143f23992299e021",
+        "test_observations.py": "c6ad5deacac0eaf0994ce2fd81fad61b0e9181c72a085ae6b76a3568e8878490",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_profile_compatibility.py": "5f2ac4695b6c610fcdd79c42323143e925032c0babe44e908bb793bafe29b3c5",
+        "test_summary.py": "7ce64f71198e400b74c5abcc0cdaf21bc7dc8e3d4cfe30f95c57f79c88a762ac",
+        "test_verification.py": "a8f98b59b8aa0a13a8b07885cbc53d60b26e6ff156b5a15ee1b1359f72663d08",
+        "validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+        "validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+        "validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+        "verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "manifest_sha256": "8120951ba7c6f7b274c8192d77e98dbe6c340cbf47487a6d1f25ffbfc93e0473",
+      "manifest_source_sha256": {
+        "cli/src/analysis_input.cpp": "b7d644d1a5b8c4e6c37d070b8d9c01c30a7e4d1f44f882830fc9ba19af74f7c1",
+        "cli/src/analysis_input.h": "74ebeeceb02d602b9ff0ccae3c79392675ad48bc31c28dfc77d6b2fbccf8b3ae",
+        "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
+        "cli/src/commands/lift_execution.cpp": "9aa9a2b529fca0bf9f91bcade7559bd635760d88e621a78f03c61afc3e9c9a43",
+        "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
+        "compiler/src/compilation_profile.cpp": "cfcff8c8dc762c3a03068fbcedebb52b3cc8a8e9473283426a1e5e243fcfffb9",
+        "compiler/src/compilation_profile.h": "80b0bfc8645bd6e811e5398a7ce424b4bf7b4545cb717028b6d53ccf39959592",
+        "compiler/src/diagnostics.def": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+        "compiler/src/lift/lift.cpp": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+        "compiler/src/output/executable.cpp": "514c0afef29a29a72b22f23cf292c17c01e62e20eed713fedf9f6392104c020d",
+        "compiler/src/output/executable.h": "ea6db0b48a1560cf45824fba16fcafc2244f1cf5f6418748bf8ea183e78cc864",
+        "compiler/src/output/publication.cpp": "42c113814070db7c9a80a920aaa810b262ca63a267cbf7b9bd03a7489c7e714c",
+        "compiler/src/output/publication.h": "44e8b6cf3efaeef7a7589c0a3f10114245eb92fe4a54d79565eb0111c1e8176b",
+        "tests/benchmarks/compilation/driver.cpp": "71f8485309b6d60cbdddf9a6dff71389be8c0903ed3aa90a19b96e6797c26ffe"
+      },
+      "measurement_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+      "mode": "object",
+      "profile_contract": "forge.compilation-observations.build1a",
+      "results_sha256": "01b50eb17d4a154a9cadab653d33d4dd59efe0ec61566c72f9cc16fe26631690",
+      "summary_qualification": {
+        "calibration_integrity": "passed",
+        "compilation_successes": 2,
+        "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance.",
+        "inventory_complete": true,
+        "matrix_complete": true,
+        "measurement_integrity": "passed",
+        "native_environment": "not_qualified",
+        "performance_model_applicability": "partial_scenario_components_only_not_feasibility_or_memory_bounds"
+      },
+      "summary_sha256": "bda50450ca6869ad6e3f10f13b2cf64dba411ecc7244317236bbd4e4269eb376"
+    },
+    {
+      "calibration_contract": null,
+      "cells": [
+        {
+          "diagnostics": [],
+          "first_external_backend_unix_ns": null,
+          "id": "large-body-1000-O0-r1",
+          "ir_serialization_end_unix_ns": 1796757720806447629,
+          "ir_serialization_start_unix_ns": 1796757720801401663,
+          "ir_verification_end_unix_ns": 1796757720801354273,
+          "lifetime_complete": true,
+          "mode": "ir",
+          "optimization": "O0",
+          "output_bytes": 727586,
+          "output_sha256": "892c07a4a4c9c02a44c605c425441b8a133bfe7348c657b61b514573dca1a6d4",
+          "owners_complete": true,
+          "pid": 51,
+          "raw_validation_errors": [],
+          "releases": [
+            {
+              "owner": "analyzed_image",
+              "parent_lifetime_peak_rss_bytes": 17432576,
+              "parent_rss_bytes": 10956800,
+              "released_unix_ns": 1796757720801395684
+            },
+            {
+              "owner": "llvm_module",
+              "parent_lifetime_peak_rss_bytes": 17432576,
+              "parent_rss_bytes": 11636736,
+              "released_unix_ns": 1796757720807232332
+            },
+            {
+              "owner": "llvm_context",
+              "parent_lifetime_peak_rss_bytes": 17432576,
+              "parent_rss_bytes": 11767808,
+              "released_unix_ns": 1796757720807261465
+            }
+          ],
+          "returncode": 0,
+          "status": "passed",
+          "wall_seconds": 0.02121903900115285
+        }
+      ],
+      "committed_source_contract_verified": true,
+      "manifest_binary_sha256": {
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_runtime.a": "2c31a0ad4b725bcf4057031c3b75b8c95a2f89264bf631567a097f65e0807e9f",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/libforge_startup.a": "e679adec6c640d4f5b84c149ce949fa6091e251364d78703c1e2181bcb035f9e",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-release/tests/compilation_scalability_driver": "47a22cf631e608e68ace009fed90dd96e7f399c6af5280cfd6c9e12920977135"
+      },
+      "manifest_producer_sha256": {
+        "calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+        "evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+        "inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+        "measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+        "summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+        "test_calibration_evidence.py": "a5819089ce30895342ec449f55f05c5e35ea1f4b4c78f789cdcf7d505c005ca8",
+        "test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+        "test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+        "test_inventory.py": "30b5d3ecf1081f6668d054ce772602f05a3daf431a3267aedceab0113828cebc",
+        "test_ledger_evidence.py": "172c67853af1e740dc6438df43352e4ae4d439bd7799c041143f23992299e021",
+        "test_observations.py": "c6ad5deacac0eaf0994ce2fd81fad61b0e9181c72a085ae6b76a3568e8878490",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_profile_compatibility.py": "5f2ac4695b6c610fcdd79c42323143e925032c0babe44e908bb793bafe29b3c5",
+        "test_summary.py": "7ce64f71198e400b74c5abcc0cdaf21bc7dc8e3d4cfe30f95c57f79c88a762ac",
+        "test_verification.py": "a8f98b59b8aa0a13a8b07885cbc53d60b26e6ff156b5a15ee1b1359f72663d08",
+        "validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+        "validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+        "validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+        "verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "manifest_sha256": "391608ca1581e596bf50ca026c1f6295e6533c3e34dff963e6af6fe45b6b3ebf",
+      "manifest_source_sha256": {
+        "cli/src/analysis_input.cpp": "b7d644d1a5b8c4e6c37d070b8d9c01c30a7e4d1f44f882830fc9ba19af74f7c1",
+        "cli/src/analysis_input.h": "74ebeeceb02d602b9ff0ccae3c79392675ad48bc31c28dfc77d6b2fbccf8b3ae",
+        "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
+        "cli/src/commands/lift_execution.cpp": "9aa9a2b529fca0bf9f91bcade7559bd635760d88e621a78f03c61afc3e9c9a43",
+        "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
+        "compiler/src/compilation_profile.cpp": "cfcff8c8dc762c3a03068fbcedebb52b3cc8a8e9473283426a1e5e243fcfffb9",
+        "compiler/src/compilation_profile.h": "80b0bfc8645bd6e811e5398a7ce424b4bf7b4545cb717028b6d53ccf39959592",
+        "compiler/src/diagnostics.def": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+        "compiler/src/lift/lift.cpp": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+        "compiler/src/output/executable.cpp": "514c0afef29a29a72b22f23cf292c17c01e62e20eed713fedf9f6392104c020d",
+        "compiler/src/output/executable.h": "ea6db0b48a1560cf45824fba16fcafc2244f1cf5f6418748bf8ea183e78cc864",
+        "compiler/src/output/publication.cpp": "42c113814070db7c9a80a920aaa810b262ca63a267cbf7b9bd03a7489c7e714c",
+        "compiler/src/output/publication.h": "44e8b6cf3efaeef7a7589c0a3f10114245eb92fe4a54d79565eb0111c1e8176b",
+        "tests/benchmarks/compilation/driver.cpp": "71f8485309b6d60cbdddf9a6dff71389be8c0903ed3aa90a19b96e6797c26ffe"
+      },
+      "measurement_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+      "mode": "ir",
+      "profile_contract": "forge.compilation-observations.build1a",
+      "results_sha256": "e0f8b9500e27484557ad0b12f9b2913421be39cc892951b51201dae4dff0ccf3",
+      "summary_qualification": {
+        "calibration_integrity": "passed",
+        "compilation_successes": 1,
+        "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance.",
+        "inventory_complete": true,
+        "matrix_complete": true,
+        "measurement_integrity": "passed",
+        "native_environment": "not_qualified",
+        "performance_model_applicability": "partial_scenario_components_only_not_feasibility_or_memory_bounds"
+      },
+      "summary_sha256": "3cb9c362b39d803a50c508e9d742394888589c5f7fb63a1b7c39354ed4192add"
+    }
+  ],
+  "host": {
+    "machine": "x86_64",
+    "native_darwin_arm64": false,
+    "system": "Linux"
+  },
+  "launcher_sha256": "91184a2a46bd18038c49a58fc57f76c432eacbdb7123ee0036655eb0b3a7e334",
+  "limitations": [
+    "Linux object/IR compilation does not qualify native executable generation, native CLI calibration or guest execution.",
+    "The ordinary harness removes compiled products after recording their sizes and hashes. Their reported identities are retained, but output bytes are not independently rehashed by this replay.",
+    "Existing Release driver binary is identified by its actual digest and reviewed compiler observation source contract; this smoke is not a clean-build provenance experiment.",
+    "Startup/runtime archives are interface inputs recorded by the ordinary manifest; object and IR cells do not execute native linkage.",
+    "No hosted capture metadata is synthesized, no historical raw stream is changed, and no memory improvement is inferred."
+  ],
+  "measurement_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+  "path_prefix": [
+    "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin",
+    "/workspace/scratch/bd13824c319e/llvm23/bin"
+  ],
+  "raw_archive": {
+    "bytes": 26524,
+    "path": "portable-current-ff12dd362735.tar.xz",
+    "retained_files": 36,
+    "sha256": "41cd3e6a337638a82222456ed5cd04dd72b206ee7ee2c9910cfa2509d438dd30"
+  },
+  "schema": "forge.compilation-current-compatibility.v1",
+  "scope": "Ordinary portable compilation harness, raw observation parser, committed producer resolver and summary compatibility; three cells only.",
+  "source_root": "/workspace/scratch/d0f276373f4b/forge",
+  "status": "passed",
+  "successful_cells": 3,
+  "validation_revision": "ff12dd362735be6103924b4bde3432d5317d94a3"
+}

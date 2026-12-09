@@ -4,7 +4,6 @@
 
 #include <algorithm>
 #include <array>
-#include <cerrno>
 
 using namespace forge::runtime;
 using namespace forge::win64;
@@ -19,22 +18,17 @@ namespace {
     constexpr uint32_t errorDiskFull = 112;
     constexpr uint32_t errorRetry = 1237;
 
-    uint32_t windowsWriteError(int error) {
-        switch (error) {
-        case EBADF:
+    uint32_t windowsWriteError(host::Error error) {
+        switch (error.category) {
+        case host::ErrorCategory::InvalidResource:
             return errorInvalidHandle;
-        case EACCES:
-        case EPERM:
-        case EROFS:
+        case host::ErrorCategory::AccessDenied:
             return errorAccessDenied;
-        case ENOSPC:
-        case EDQUOT:
-        case EFBIG:
+        case host::ErrorCategory::CapacityExhausted:
             return errorDiskFull;
-        case EPIPE:
-        case ECONNRESET:
+        case host::ErrorCategory::Disconnected:
             return errorBrokenPipe;
-        case EAGAIN:
+        case host::ErrorCategory::WouldBlock:
             return errorRetry;
         default:
             return errorWriteFault;
@@ -59,7 +53,7 @@ namespace {
         uint32_t error = 0;
     };
 
-    Transfer transferOutput(const darwin::Descriptor &output, bool hostHandlesOutputSignals,
+    Transfer transferOutput(const host::OutputResource &output, bool hostHandlesOutputSignals,
                             const GuestBuffer<writeFile.arguments[1]> &input, uint32_t length) {
         if (!length) {
             return {FORGE_RT_OK};
@@ -185,12 +179,12 @@ extern "C" forge_rt_status forge_rt_write_file(forge_rt_instance *instance,
         return fail(errorInvalidHandle);
     }
 
-    if (output == streams.begin() || !output->descriptor->writable()) {
+    if (output == streams.begin() || !output->resource->writable()) {
         return fail(errorAccessDenied);
     }
 
     const auto transfer =
-        transferOutput(*output->descriptor, handles.hostHandlesOutputSignals, input, length);
+        transferOutput(*output->resource, handles.hostHandlesOutputSignals, input, length);
 
     if (transfer.status != FORGE_RT_OK) {
         return transfer.status;

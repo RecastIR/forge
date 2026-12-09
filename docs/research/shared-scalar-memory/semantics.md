@@ -219,6 +219,46 @@ The fixture uses bounded work and an external timeout so a stalled process is
 reported as a failed or incomplete experiment. It must not turn a timeout or
 zero completed observations into a passing polling claim.
 
+### Coverage is an independent obligation
+
+CONC.2a.1 corrects a limitation in the first atomicity experiment: a common start
+barrier plus successful thread completion could accept repeated reads of the
+initial value without evidence of competing-write participation. The retained
+v1 Linux records include such cases and are superseded for this obligation.
+This does not contradict the accepted single-backing, coordinated-access,
+volatile-SC recommendation; it narrows what the old experiment demonstrated.
+
+The [revised active observation contract](README.md#conc2a1-active-observation-contract)
+uses independently synchronized control epochs around batches of unsynchronized
+conflicting atomic accesses. The validator derives qualifying batches from
+recorded writer progress, checks completed-operation accounting, and requires
+both complementary patterns inside those batches. It retains all invalid
+observations, including those outside qualifying batches. The control mechanism
+does not serialize each tested load against each store, and it is not a
+replacement for the separate weak-order litmus fixtures.
+
+Three conclusions remain distinct. Completed operations establish that code
+executed. Qualifying observations establish the declared finite coverage.
+A forbidden value falsifies the sampled semantic expectation. Missing coverage,
+starvation, a deadline or construction failure makes an experiment incomplete;
+it does not by itself demonstrate a memory-model violation. Conversely, positive
+coverage cannot cancel a forbidden value. The v2 schema and validator enforce
+these distinctions independently of the producer's status string.
+
+Seeing both patterns and observing writer progress is necessary evidence of this
+experiment's participation contract, not proof that each read overlapped a
+write at the hardware level. Finite runs cannot prove indivisibility or exclude
+every forbidden execution. Their role is to find counterexamples and establish
+that the bounded scenarios were actually exercised under the recorded compiler,
+host and scheduling conditions.
+
+The negative scalar admission inventory independently checks guard behavior for
+invalid widths, alignment and null addresses, as well as authority and ordering.
+Rejected loads preserve output and rejected stores preserve storage. Safe byte
+address formation does not begin a scalar lifetime or authorize dereferencing
+misaligned storage. These tests concern the research shim; general guest-byte
+lifetime, overlapping widths and population transitions remain CONC.2b work.
+
 ## 7. Ordering litmus contract
 
 All locations begin at zero before the tested threads start. `W` is a scalar

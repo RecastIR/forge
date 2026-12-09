@@ -11,10 +11,20 @@ import (
 	"strings"
 )
 
+const observationSchema = "forge.shared-scalar.observation.v2"
+
+// These are experiment contract bounds, not statistical confidence thresholds.
+// Keep them equal to the source-bound native fixture's burst and work limits.
+const atomicWriterBurst = 64
+const atomicReaderBurst = 1024
+const atomicWriterBatchLimit = 1000000
+const atomicReaderBatchLimit = 4096
+
 // Pointer counters distinguish an absent field from an observed zero.
 type observation struct {
+	Schema       string            `json:"schema"`
 	Case         string            `json:"case"`
-	Width        int               `json:"width"`
+	Width        *int              `json:"width"`
 	Mode         string            `json:"mode"`
 	Writer       string            `json:"writer"`
 	Reader       string            `json:"reader"`
@@ -23,10 +33,45 @@ type observation struct {
 	Forbidden    *uint64           `json:"forbidden"`
 	Outcomes     map[string]uint64 `json:"outcomes"`
 	Status       string            `json:"status"`
+	Coverage     *atomicCoverage   `json:"coverage,omitempty"`
+	Admission    *admissionResult  `json:"admission,omitempty"`
+}
+
+type admissionResult struct {
+	Accepted         *bool `json:"accepted"`
+	OutputUnchanged  *bool `json:"output_unchanged"`
+	StorageUnchanged *bool `json:"storage_unchanged"`
+}
+
+type atomicCoverage struct {
+	WriterEntered            *bool         `json:"writer_entered"`
+	ReaderEntered            *bool         `json:"reader_entered"`
+	ActivePhase              *bool         `json:"active_phase"`
+	WriterBatches            *uint64       `json:"writer_batches"`
+	WriterOperations         *uint64       `json:"writer_operations"`
+	ReaderBatches            *uint64       `json:"reader_batches"`
+	ReaderOperations         *uint64       `json:"reader_operations"`
+	QualifiedBatches         *uint64       `json:"qualified_batches"`
+	QualifiedObservations    *uint64       `json:"qualified_observations"`
+	QualifiedA               *uint64       `json:"qualified_a"`
+	QualifiedB               *uint64       `json:"qualified_b"`
+	QualifiedInvalid         *uint64       `json:"qualified_invalid"`
+	TimedOut                 *bool         `json:"timed_out"`
+	OperationBudgetExhausted *bool         `json:"operation_budget_exhausted"`
+	ConstructionFailed       *bool         `json:"construction_failed"`
+	Batches                  []atomicBatch `json:"batches"`
+}
+
+type atomicBatch struct {
+	WriterBefore *uint64 `json:"writer_before"`
+	WriterAfter  *uint64 `json:"writer_after"`
+	A            *uint64 `json:"a"`
+	B            *uint64 `json:"b"`
+	Invalid      *uint64 `json:"invalid"`
 }
 
 func observationKey(o observation) string {
-	return strings.Join([]string{o.Case, strconv.Itoa(o.Width), o.Mode, o.Writer, o.Reader}, "/")
+	return strings.Join([]string{o.Case, strconv.Itoa(*o.Width), o.Mode, o.Writer, o.Reader}, "/")
 }
 
 func expectedObservations(iterations int) map[string]uint64 {
@@ -43,19 +88,37 @@ func expectedObservations(iterations int) map[string]uint64 {
 						cases = append(cases, "mp", "sb", "lb")
 					}
 					for _, name := range cases {
-						o := observation{Case: name, Width: width, Mode: mode, Writer: writer, Reader: reader}
+						o := observation{Case: name, Width: &width, Mode: mode, Writer: writer, Reader: reader}
 						expected[observationKey(o)] = uint64(iterations)
 					}
 				}
 			}
 		}
-		o := observation{Case: "authority", Width: width, Mode: "seq_cst", Writer: "checked", Reader: "checked"}
-		expected[observationKey(o)] = 6
+		for _, reason := range []string{"permission", "extent", "identity", "order", "null"} {
+			addAdmissionCases(expected, width, reason)
+		}
+		if width != 8 {
+			addAdmissionCases(expected, width, "misaligned")
+		}
+	}
+	for _, width := range []int{0, 1, 24, 128} {
+		addAdmissionCases(expected, width, "width")
 	}
 	return expected
 }
 
+func addAdmissionCases(expected map[string]uint64, width int, reason string) {
+	for _, operation := range []string{"load", "store"} {
+		o := observation{Case: "authority-" + operation + "-" + reason, Width: &width,
+			Mode: "seq_cst", Writer: "checked", Reader: "checked"}
+		expected[observationKey(o)] = 1
+	}
+}
+
 func validateObservations(data []byte, iterations int) (int, error) {
+	if iterations < 1 || iterations > 100000 {
+		return 0, fmt.Errorf("iterations outside the observation contract")
+	}
 	expected := expectedObservations(iterations)
 	seen := map[string]bool{}
 	scanner := bufio.NewScanner(bytes.NewReader(data))
@@ -68,6 +131,12 @@ func validateObservations(data []byte, iterations int) (int, error) {
 		if err := strictJSON(scanner.Bytes(), &o); err != nil {
 			return 0, fmt.Errorf("malformed native observation: %w", err)
 		}
+		if o.Schema != observationSchema {
+			return 0, fmt.Errorf("incompatible native observation schema %q; require %s", o.Schema, observationSchema)
+		}
+		if o.Width == nil {
+			return 0, fmt.Errorf("missing native scalar width")
+		}
 		key := observationKey(o)
 		trials, known := expected[key]
 		if !known || seen[key] {
@@ -75,10 +144,24 @@ func validateObservations(data []byte, iterations int) (int, error) {
 		}
 		seen[key] = true
 		if o.Iterations == nil || o.Observations == nil || o.Forbidden == nil || o.Outcomes == nil ||
-			*o.Iterations != trials || *o.Observations != trials || *o.Forbidden != 0 || o.Status != "passed" {
+			*o.Iterations != trials || *o.Forbidden != 0 || o.Status != "passed" {
 			return 0, fmt.Errorf("missing, failed or incomplete observations for %s", key)
 		}
-		if err := validateOutcomes(o, trials); err != nil {
+		if o.Case == "atomicity" {
+			if err := validateAtomicCoverage(o); err != nil {
+				return 0, fmt.Errorf("%s: %w", key, err)
+			}
+		} else if *o.Observations != trials || o.Coverage != nil {
+			return 0, fmt.Errorf("incomplete observations or unexpected concurrent coverage for %s", key)
+		}
+		if strings.HasPrefix(o.Case, "authority-") {
+			if err := validateAdmission(o); err != nil {
+				return 0, fmt.Errorf("%s: %w", key, err)
+			}
+		} else if o.Admission != nil {
+			return 0, fmt.Errorf("unexpected admission result for %s", key)
+		}
+		if err := validateOutcomes(o, *o.Observations); err != nil {
 			return 0, fmt.Errorf("%s: %w", key, err)
 		}
 	}
@@ -89,6 +172,92 @@ func validateObservations(data []byte, iterations int) (int, error) {
 		return 0, fmt.Errorf("incomplete native matrix: got %d, require %d", len(seen), len(expected))
 	}
 	return len(seen), nil
+}
+
+func validateAdmission(o observation) error {
+	a := o.Admission
+	if a == nil || a.Accepted == nil || a.OutputUnchanged == nil || a.StorageUnchanged == nil {
+		return fmt.Errorf("missing scalar admission result or unchanged-state evidence")
+	}
+	if *a.Accepted || !*a.OutputUnchanged || !*a.StorageUnchanged ||
+		o.Outcomes["accepted"] != 0 || o.Outcomes["rejected"] != 1 {
+		return fmt.Errorf("invalid scalar access accepted or rejected operation changed output/storage")
+	}
+	return nil
+}
+
+func validateAtomicCoverage(o observation) error {
+	c := o.Coverage
+	if c == nil {
+		return fmt.Errorf("missing active-phase coverage")
+	}
+	for _, flag := range []*bool{c.WriterEntered, c.ReaderEntered, c.ActivePhase,
+		c.TimedOut, c.OperationBudgetExhausted, c.ConstructionFailed} {
+		if flag == nil {
+			return fmt.Errorf("missing required participation or completion field")
+		}
+	}
+	for _, count := range []*uint64{c.WriterBatches, c.WriterOperations, c.ReaderBatches,
+		c.ReaderOperations, c.QualifiedBatches, c.QualifiedObservations, c.QualifiedA,
+		c.QualifiedB, c.QualifiedInvalid} {
+		if count == nil {
+			return fmt.Errorf("missing required operation or coverage counter")
+		}
+	}
+	if !*c.WriterEntered || !*c.ReaderEntered || !*c.ActivePhase {
+		return fmt.Errorf("incomplete writer/reader participation in the active phase")
+	}
+	if *c.TimedOut || *c.OperationBudgetExhausted || *c.ConstructionFailed {
+		return fmt.Errorf("incomplete atomicity experiment: deadline, work budget or worker construction failure")
+	}
+	if *c.WriterBatches == 0 || *c.WriterBatches > atomicWriterBatchLimit ||
+		*c.WriterOperations != *c.WriterBatches*atomicWriterBurst ||
+		len(c.Batches) == 0 || len(c.Batches) > atomicReaderBatchLimit ||
+		*c.ReaderBatches != uint64(len(c.Batches)) ||
+		*c.ReaderOperations != *c.ReaderBatches*atomicReaderBurst ||
+		*c.ReaderOperations != *o.Observations {
+		return fmt.Errorf("inconsistent or out-of-bound completed operation counts")
+	}
+	var a, b, invalid, qualifiedA, qualifiedB, qualifiedInvalid, qualifiedBatches, previousAfter uint64
+	for i, batch := range c.Batches {
+		if batch.WriterBefore == nil || batch.WriterAfter == nil || batch.A == nil || batch.B == nil || batch.Invalid == nil {
+			return fmt.Errorf("batch %d omits required progress or observation counters", i)
+		}
+		before, after := *batch.WriterBefore, *batch.WriterAfter
+		if before == 0 || before < previousAfter || before > after || after > *c.WriterBatches {
+			return fmt.Errorf("batch %d has invalid or nonmonotone active writer progress", i)
+		}
+		// Check each addend before summing so hostile counters cannot wrap.
+		if *batch.A > atomicReaderBurst || *batch.B > atomicReaderBurst || *batch.Invalid > atomicReaderBurst ||
+			*batch.A+*batch.B+*batch.Invalid != atomicReaderBurst {
+			return fmt.Errorf("batch %d observations do not match the completed reader burst", i)
+		}
+		a += *batch.A
+		b += *batch.B
+		invalid += *batch.Invalid
+		if after-before >= 2 {
+			// One publication could describe writes completed before the first
+			// snapshot. Two advances establish an entire intervening write burst.
+			qualifiedBatches++
+			qualifiedA += *batch.A
+			qualifiedB += *batch.B
+			qualifiedInvalid += *batch.Invalid
+		}
+		previousAfter = after
+	}
+	qualified := qualifiedA + qualifiedB + qualifiedInvalid
+	if o.Outcomes["a"] != a || o.Outcomes["b"] != b || o.Outcomes["invalid"] != invalid ||
+		*c.QualifiedBatches != qualifiedBatches || *c.QualifiedObservations != qualified ||
+		*c.QualifiedA != qualifiedA || *c.QualifiedB != qualifiedB || *c.QualifiedInvalid != qualifiedInvalid {
+		return fmt.Errorf("coverage counters differ from the retained batch observations")
+	}
+	if invalid != 0 {
+		return fmt.Errorf("forbidden scalar observation, including unqualified batches")
+	}
+	if qualifiedBatches == 0 || qualified < *o.Iterations || qualifiedA == 0 || qualifiedB == 0 {
+		return fmt.Errorf("incomplete competing-write coverage or missing active-phase pattern")
+	}
+	return nil
 }
 
 func validateOutcomes(o observation, trials uint64) error {
@@ -102,8 +271,6 @@ func validateOutcomes(o observation, trials uint64) error {
 		keys, forbidden = []string{"okay", "stale", "timeout"}, []string{"stale", "timeout"}
 	case "polling":
 		keys, forbidden = []string{"observed", "timeout"}, []string{"timeout"}
-	case "authority":
-		keys, forbidden = []string{"rejected", "accepted"}, []string{"accepted"}
 	case "mp", "sb", "lb":
 		keys, forbidden = []string{"00", "01", "10", "11", "invalid"}, []string{"invalid"}
 		if o.Case == "mp" && o.Mode != "relaxed" {
@@ -116,7 +283,11 @@ func validateOutcomes(o observation, trials uint64) error {
 			forbidden = append(forbidden, "11")
 		}
 	default:
-		return fmt.Errorf("unknown experiment family")
+		if strings.HasPrefix(o.Case, "authority-") {
+			keys, forbidden = []string{"rejected", "accepted"}, []string{"accepted"}
+		} else {
+			return fmt.Errorf("unknown experiment family")
+		}
 	}
 	if len(o.Outcomes) != len(keys) {
 		return fmt.Errorf("wrong outcome inventory")

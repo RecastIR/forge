@@ -10,7 +10,26 @@ import (
 	"testing"
 )
 
-func counter(n uint64) *uint64 { return &n }
+func counter(n uint64) *uint64   { return &n }
+func flagValue(value bool) *bool { return &value }
+
+func goodAtomicCoverage(iterations uint64) *atomicCoverage {
+	count := (iterations + atomicReaderBurst - 1) / atomicReaderBurst
+	c := &atomicCoverage{
+		WriterEntered: flagValue(true), ReaderEntered: flagValue(true), ActivePhase: flagValue(true),
+		WriterBatches: counter(1 + 2*count), WriterOperations: counter((1 + 2*count) * atomicWriterBurst),
+		ReaderBatches: counter(count), ReaderOperations: counter(count * atomicReaderBurst),
+		QualifiedBatches: counter(count), QualifiedObservations: counter(count * atomicReaderBurst),
+		QualifiedA: counter(count * atomicReaderBurst / 2), QualifiedB: counter(count * atomicReaderBurst / 2),
+		QualifiedInvalid: counter(0), TimedOut: flagValue(false), OperationBudgetExhausted: flagValue(false),
+		ConstructionFailed: flagValue(false),
+	}
+	for i := uint64(0); i < count; i++ {
+		c.Batches = append(c.Batches, atomicBatch{WriterBefore: counter(1 + 2*i), WriterAfter: counter(3 + 2*i),
+			A: counter(atomicReaderBurst / 2), B: counter(atomicReaderBurst / 2), Invalid: counter(0)})
+	}
+	return c
+}
 
 func goodObservations(iterations int) []observation {
 	var records []observation
@@ -19,21 +38,26 @@ func goodObservations(iterations int) []observation {
 		var width int
 		fmt.Sscan(parts[1], &width)
 		n := expectedObservations(iterations)[key]
-		o := observation{Case: parts[0], Width: width, Mode: parts[2], Writer: parts[3], Reader: parts[4],
+		o := observation{Schema: observationSchema, Case: parts[0], Width: &width, Mode: parts[2], Writer: parts[3], Reader: parts[4],
 			Iterations: counter(n), Observations: counter(n), Forbidden: counter(0), Status: "passed"}
 		switch o.Case {
 		case "atomicity":
-			o.Outcomes = map[string]uint64{"a": n, "b": 0, "invalid": 0}
+			o.Coverage = goodAtomicCoverage(n)
+			o.Observations = counter(*o.Coverage.ReaderOperations)
+			o.Outcomes = map[string]uint64{"a": *o.Coverage.QualifiedA, "b": *o.Coverage.QualifiedB, "invalid": 0}
 		case "sequential":
 			o.Outcomes = map[string]uint64{"okay": n, "mismatch": 0}
 		case "publication":
 			o.Outcomes = map[string]uint64{"okay": n, "stale": 0, "timeout": 0}
 		case "polling":
 			o.Outcomes = map[string]uint64{"observed": n, "timeout": 0}
-		case "authority":
-			o.Outcomes = map[string]uint64{"rejected": n, "accepted": 0}
 		default:
-			o.Outcomes = map[string]uint64{"00": 0, "01": n, "10": 0, "11": 0, "invalid": 0}
+			if strings.HasPrefix(o.Case, "authority-") {
+				o.Outcomes = map[string]uint64{"rejected": n, "accepted": 0}
+				o.Admission = &admissionResult{Accepted: flagValue(false), OutputUnchanged: flagValue(true), StorageUnchanged: flagValue(true)}
+			} else {
+				o.Outcomes = map[string]uint64{"00": 0, "01": n, "10": 0, "11": 0, "invalid": 0}
+			}
 		}
 		records = append(records, o)
 	}
@@ -54,11 +78,13 @@ func encodeObservations(t *testing.T, records []observation) []byte {
 func TestNativeObservationInventory(t *testing.T) {
 	data := encodeObservations(t, goodObservations(10))
 	n, err := validateObservations(data, 10)
-	if err != nil || n != 200 {
+	if err != nil || n != 250 {
 		t.Fatalf("complete matrix: n=%d error=%v", n, err)
 	}
 	for _, key := range []string{"atomicity/8/relaxed/checked/optimized", "publication/16/acqrel/optimized/checked",
-		"polling/32/seq_cst/optimized/optimized", "lb/64/relaxed/checked/checked", "authority/64/seq_cst/checked/checked"} {
+		"polling/32/seq_cst/optimized/optimized", "lb/64/relaxed/checked/checked",
+		"authority-load-null/64/seq_cst/checked/checked", "authority-store-misaligned/16/seq_cst/checked/checked",
+		"authority-load-width/0/seq_cst/checked/checked", "authority-store-width/128/seq_cst/checked/checked"} {
 		if _, ok := expectedObservations(10)[key]; !ok {
 			t.Fatalf("required coverage missing: %s", key)
 		}
@@ -77,7 +103,7 @@ func TestNativeReceiptRejectsIncompleteAndFailedEvidence(t *testing.T) {
 		"missing-observation":   func(r []observation) []observation { r[0].Observations = counter(9); return r },
 		"negative-control-accepted": func(r []observation) []observation {
 			for i := range r {
-				if r[i].Case == "authority" {
+				if strings.HasPrefix(r[i].Case, "authority-") {
 					r[i].Outcomes["accepted"] = 1
 					r[i].Outcomes["rejected"]--
 					break

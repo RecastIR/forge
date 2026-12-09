@@ -42,26 +42,43 @@ namespace {
             tools.linkFlags.assign(argv + 9, argv + argc);
         }
 
-        const auto analysis =
-            forge::cli::analyzeInput(argv[1], forge::DebugInfo::Omit, stage, &profile);
-        profile.recordAnalysis(analysis);
-        stage = forge::FailureCode::PublicationInternal;
-        (void)forge::checkedOutputDestination(analysis.image(), argv[2]);
-        stage = forge::FailureCode::LiftingInternal;
-        llvm::LLVMContext context;
+        std::optional<forge::PublicationIdentity> input;
+        std::optional<llvm::LLVMContext> context;
+        std::unique_ptr<llvm::Module> module;
         forge::ExecutableReadiness readiness;
-        const auto module =
-            forge::generateExecutableIR(analysis, std::nullopt, context, readiness, &profile);
+        {
+            const auto analysis =
+                forge::cli::analyzeInput(argv[1], forge::DebugInfo::Omit, stage, &profile);
+            profile.recordAnalysis(analysis);
+            stage = forge::FailureCode::PublicationInternal;
+            input.emplace(analysis.image());
+            (void)forge::checkedOutputDestination(*input, argv[2]);
+            stage = forge::FailureCode::LiftingInternal;
+            context.emplace();
+            module =
+                forge::generateExecutableIR(analysis, std::nullopt, *context, readiness, &profile);
+        }
+
+        profile.recordRelease(forge::CompilationOwner::AnalyzedImage);
         stage = forge::FailureCode::PublicationInternal;
+        std::optional<forge::NativeCompilation> native;
 
         if (mode == "ir") {
-            forge::publishIR(*module, analysis.image(), argv[2], &profile);
-        } else if (mode == "object") {
-            forge::publishNativeObject(*module, analysis.image(), argv[2], tools,
-                                       optimization == "O2", &profile);
+            forge::publishIR(*module, *input, argv[2], &profile);
         } else {
-            forge::publishExecutable(*module, analysis.image(), argv[2], tools,
-                                     optimization == "O2", &profile);
+            const auto product =
+                mode == "object" ? forge::NativeOutput::Object : forge::NativeOutput::Executable;
+            native.emplace(*module, *input, argv[2], tools, optimization == "O2", product,
+                           &profile);
+        }
+
+        module.reset();
+        profile.recordRelease(forge::CompilationOwner::LLVMModule);
+        context.reset();
+        profile.recordRelease(forge::CompilationOwner::LLVMContext);
+
+        if (native) {
+            native->publish(&profile);
         }
     }
 

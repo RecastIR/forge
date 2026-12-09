@@ -2,6 +2,12 @@
 
 **CONC.2a — experimental architectural qualification, December 8, 2026.**
 
+**CONC.2a.1 correction:** the original start-barrier experiment did not establish
+adequate competing-write coverage. The revised observation contract below
+requires recorded writer progress during reader batches and both complementary
+patterns in qualifying batches. Historical v1 observations remain preserved;
+they do not satisfy the v2 contract.
+
 **Recommendation: retain one authoritative MEM backing and investigate a
 coordinated, event-preserving atomic access discipline.** The conservative
 direct candidate is `load/store atomic volatile ... seq_cst` for naturally aligned,
@@ -27,6 +33,13 @@ after IO.2a. Its conceptual inputs are
 [the current MEM contract](../../guest-memory-architecture.md).
 CONC.1's detailed concurrency protocols remain proposals; this work does not
 convert them into accepted production behavior.
+
+The correction starts from reviewed PR #87 head
+`e23a4022a970f33e6359f0d4269a5929565a9be5`, integrated with main at
+`bcf919aa1ada8b0bf2d7a351b4733ba2110ad061`. The current-source audit in this section
+is
+historical to the original baseline; integrating other tracks does not expand
+the scalar experiment's admission or production execution scope.
 
 The repository provisions LLVM **23.1.5**. The exact upstream documentation and
 Clang atomic lowering were inspected at commit
@@ -137,6 +150,87 @@ whole executable. A finite successful observation does not establish scheduler
 fairness, a latency guarantee or complete x64 memory-order correctness.
 Nonappearance of a permitted weak outcome is recorded without promoting it to
 an architectural prohibition.
+
+### CONC.2a.1 active observation contract
+
+The original atomicity case initialized the scalar to A, released two workers
+from a barrier, and accepted A or B for every reader load. It could pass with
+only the initial value: **7 of 48 O0 cases and 28 of 48 O2 cases** in the retained
+Linux v1 capture observed only A. These records do not prove a lack of overlap,
+but do not establish adequate competing-write coverage either. The source,
+bundle and readable observations remain unchanged as superseded evidence.
+
+The replacement uses a separate control plane of standard C++ atomics. After
+both workers enter the active phase, the writer repeatedly performs **32
+complementary pairs** without a rendezvous between tested scalar accesses. It
+publishes one
+monotonically increasing progress epoch after each completed burst. The reader
+brackets **1,024 tested loads** with progress snapshots and retains the two
+snapshots and all A/B/invalid counts for every batch, including unqualified
+batches. The writer yields after each group of 64 bursts and alternates B/A and
+A/B pair order between those groups. The reader yields after 256, 512 and 768
+loads inside its batch. These coarse scheduler hints allow progress inside a
+reader interval on a host with one execution slot and avoid always presenting A
+at writer yield boundaries. Neither worker waits for a pattern or acknowledges
+the other's tested access. A scheduler hint adds no peer synchronization or
+guarantee of fairness. Control operations are sequentially consistent; tested
+accesses retain
+the selected width, ordering and checked/direct path.
+
+A reader batch qualifies only when its ending epoch is at least two beyond its
+starting epoch. One advance could merely publish a burst whose writes preceded
+the opening snapshot. Two advances establish an entire intervening writer burst
+inside the reader's observation interval. The validator derives this condition
+from the retained snapshots, verifies their monotonicity and operation totals,
+and independently sums qualifying observations. It requires both A and B in
+qualifying batches and at least the requested observation count. It never
+counts initialization, final inspection or a synchronized demonstration as
+concurrent coverage.
+
+The burst and batch sizes amortize control overhead; they are not statistical
+confidence thresholds. The two-epoch rule has a structural ordering reason.
+Both patterns are a necessary coverage condition, not an indivisibility proof.
+This establishes interleaved participation during a bounded active interval;
+it cannot establish simultaneous execution of particular native instructions,
+continuous contention for every load, scheduler fairness or atomicity of every
+possible execution. The separate control plane adds ordering around batches,
+so this atomicity fixture makes no weak-order litmus claim. The MP/SB/LB fixtures
+retain their own operation-pair contracts.
+
+The writer continues until the reader requests termination or a bound is
+reached. Each case has a two-second monotonic deadline, a maximum of 1,000,000
+writer bursts and 4,096 reader batches, plus the capture's external process
+timeout. Slower O0 execution, unequal speeds and temporary starvation can
+produce incomplete evidence. There is one attempt, with no automatic retry or
+reset that could discard earlier observations. An initial v2 capture exposed
+the need for these scheduling opportunities: one O2 case exhausted its reader
+budget with unchanged progress inside every batch and only A observed. That
+complete failed capture is retained separately. The subsequent capture uses the
+corrected source; it is not an automatic retry of the failed experiment.
+Partial worker construction is
+cancelled behind the construction gate and joined before borrowed owners unwind.
+
+| Recorded evidence | Independent acceptance requirement |
+| --- | --- |
+| Operation completion | Complete writer bursts and reader batches; scalar counts agree with their recorded sizes. |
+| Concurrent participation | Both workers entered the active phase and qualifying reader batches contain the required writer progress. |
+| Observation coverage | At least the requested qualifying loads, with both A and B observed in qualifying batches. |
+| Semantic violation | No invalid scalar value anywhere, including an unqualified batch; helper failures cannot be hidden by coverage success. |
+| Incomplete experiment | Deadline, work-budget or construction failure, missing participation, or insufficient coverage prevents acceptance. |
+
+Observation records and capture metadata both have explicit **v2** schemas.
+The v2 validator rejects v1 data, even if an old producer reported `passed`.
+Empirical acceptance remains separate from native applicability and the
+conditional architectural recommendation.
+
+Admission controls also become individual load/store records. They exercise
+unsupported widths, misaligned addresses for widths above one byte, null
+addresses, permissions, extent, identity and unsupported ordering. Rejected
+loads must preserve their output sentinel; rejected stores must preserve the
+complete inspected storage. Misaligned test addresses are formed as byte
+pointers and passed only to the guard: the fixture performs no misaligned
+typed dereference. These are checks of the research shim, not production MEM
+authority or general guest-byte lifetime qualification.
 
 ## 4. Observations and their limits
 

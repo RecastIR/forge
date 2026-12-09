@@ -22,12 +22,17 @@ go run ./shared-scalar validate --root .. \
 
 The output directory must be new. Retain a failed capture; use a new directory
 for the next attempt. `--iterations` accepts 1–100000; changing it changes the
-recorded experiment. Each external process is bounded by `--timeout-seconds`
+recorded experiment. For atomicity it is the minimum number of qualifying
+reader observations; full 1,024-load batches can exceed it. Each external process
+is bounded by `--timeout-seconds`
 (default 60, maximum 60); the capture has a five-minute subprocess budget.
 A timeout kills the process group, waits for the direct child, retains stdout and
 stderr, and fails the capture. The fixtures themselves use finite trials and
 bounded polling. A polling timeout reports an unobserved result, not a proof that
-the memory model or scheduler is incorrect.
+the memory model or scheduler is incorrect. Atomicity separately records its
+two-second case deadline, finite work-budget exhaustion and construction failure
+as incomplete coverage. It makes one attempt and retains every reader batch;
+there is no retry that discards an earlier failure.
 
 On native macOS ARM64, add `--require-native` to capture or validation. It fails
 for Linux evidence even when every supplemental test passes. Linux x86-64 and
@@ -45,7 +50,8 @@ dirty research changes that were present during capture.
 
 ## What is captured
 
-`evidence.json` records the schema, revision, dirty state, capture time, host,
+`evidence.json` uses **`forge.shared-scalar.v2`** and records the revision, dirty
+state, capture time, host,
 Go identity, iterations, subprocess bound, source snapshots, tools, exact command
 arguments and working directories, exit states, and complete artifact hashes.
 Each command's raw streams live in `logs/`. Both fixtures and the producer/checker
@@ -61,7 +67,7 @@ the native threaded fixture never executes racy plain accesses.
 
 The pinned Clang compiler builds `native.cpp` and `helpers.cpp` as C++20 at each
 level, retaining compiler-generated IR as well as objects. The native binary,
-its disassembly, and the complete 200-case JSONL record stream per configuration
+its disassembly, and the complete **250-case** JSONL record stream per configuration
 are retained. The C++ preprocessor inventory records compiler and standard
 library version macros. This characterizes the helper extension under pinned
 Clang; it is not evidence for an arbitrary C++ compiler.
@@ -96,7 +102,67 @@ Each native configuration requires these records:
 | Sequential and concurrent scalar observations | Four widths × three orderings × four checked/optimized path pairs × two families | 96 |
 | Publication and polling | Four widths × acquire/release or SC × four path pairs × two families | 64 |
 | MP, SB and LB litmus | 64 bits × three orderings × four path pairs × three families | 36 |
-| Denied authority controls | Four widths, six denied operations each | 4 |
+| Authority/admission controls | Load and store × four supported widths × permission, extent, identity, ordering and null address | 40 |
+| Misalignment controls | Load and store × 16/32/64 bits | 6 |
+| Unsupported-width controls | Load and store × widths 0, 1, 24 and 128 | 8 |
+
+Each JSONL record uses **`forge.shared-scalar.observation.v2`**. V1 captures and
+observations are explicitly incompatible; their successful status strings do
+not satisfy the revised coverage obligation. The original v1 Linux bundle and
+readable copies remain preserved in the [evidence ledger](../../docs/research/shared-scalar-memory/evidence/README.md)
+as superseded evidence.
+
+### Atomicity coverage records
+
+An atomicity record's `observations` and A/B/invalid outcomes account for **all**
+reader loads, including unqualified batches. Its required `coverage` object
+records worker entry and active-phase participation, completed writer and reader
+operations, raw batches, derived qualifying counts and failure flags.
+The writer operation total includes the first setup burst; qualifying reader
+batches start after its publication and must demonstrate additional progress.
+
+Each raw batch contains `writer_before`, `writer_after`, `a`, `b` and `invalid`.
+The writer publishes one monotonically increasing epoch after a burst of 32
+complementary pairs (64 scalar stores). Pair order alternates between B/A and
+A/B for each 64-burst group, with a scheduler yield at each group boundary.
+The reader brackets 1,024 scalar loads with epoch snapshots and yields after
+256, 512 and 768 loads. These coarse scheduling opportunities introduce no
+peer acknowledgement or per-access synchronization. The validator derives a
+qualifying batch from an epoch increase of
+at least two, checks monotone snapshots against final writer progress, checks
+every batch's load count, and reconstructs all outcome/coverage totals. The
+[research report](../../docs/research/shared-scalar-memory/README.md#conc2a1-active-observation-contract)
+explains why two advances establish an intervening write burst without claiming
+simultaneous native instructions or serializing each tested scalar operation.
+
+Acceptance requires both workers and the active phase, positive completed writer
+work, at least the requested number of qualifying loads, both A and B in those
+qualifying loads, and no invalid value in any batch. Qualifying aggregate
+counters must equal the totals independently derived from raw batches. The
+maximum is 1,000,000 writer bursts and 4,096 reader batches. Deadline, work-budget
+or construction failure rejects the evidence even when the producer claims
+`passed`; an invalid observation rejects it even if coverage is otherwise
+complete. The fixture emits `incomplete` for coverage deficiencies and `failed`
+for forbidden observations or failed accesses. Completed records are flushed
+so an external process timeout retains preceding evidence.
+
+### Individually identifiable admission records
+
+The case ID is `authority-{load|store}-{reason}`, with the requested `width` as
+part of its matrix key. Each record contains one attempted rejection and an
+`admission` object: `accepted` must be false; `output_unchanged` and
+`storage_unchanged` must be true. Each attempted operation is checked immediately
+against its saved sentinel/storage, so a later operation cannot mask damage.
+An unexpected accepted access or changed state fails independently of the
+`rejected` counter. One-byte values have no misalignment case because every
+address meets their natural alignment. Unsupported widths represent zero,
+sub-byte, unsupported intermediate and above-profile widths.
+
+These controls use safe byte-address construction and compare storage after the
+helper returns. They do not perform a misaligned typed dereference or treat byte
+storage as a live admitted scalar. Null and unsupported accesses must return
+before any scalar operation. The source-bound shim, rather than production MEM
+authority, is the subject of these tests.
 
 The validator independently checks outcome counters, their exact inventory and
 sum, expected trial counts, and permitted/forbidden LLVM outcomes. A forged
@@ -111,7 +177,11 @@ receipts fail validation. Tests include changed source/artifact snapshots,
 missing configurations, weakened flags, missing zero counters, duplicate JSON
 keys, null counters, incompatible tool versions, invalid outcome totals,
 forbidden observations hidden by a success counter, weakened helper IR and an
-actual process timeout. Hashes detect accidental alteration; they are not a
+actual process timeout. V2 adds missing participant/phase fields, zero qualifying
+observations, single-pattern batches, inconsistent progress/operation/outcome
+counts, hidden invalid observations in unqualified batches, explicit incomplete
+flags behind success, omitted admission cases and incompatible historical
+schemas. Hashes detect accidental alteration; they are not a
 cryptographic attestation that an untrusted publisher executed a command.
 
 ## Ownership and limits
