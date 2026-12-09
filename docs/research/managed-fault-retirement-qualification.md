@@ -858,9 +858,49 @@ python3 -B docs/research/managed-fault-retirement-qualification/replay_outcome_c
 ```
 
 The [replay tool](managed-fault-retirement-qualification/replay_outcome_contracts.py)
-uses the adjacent preserved historical source archive and is deliberately scoped
-to this reviewed Release artifact. Additional native artifacts require their own
-source, integrity and configuration assessment.
+uses the adjacent preserved historical source archive. Its explicit artifact
+contracts now cover this Release artifact and the subsequently completed sanitizer
+artifact described below. Select `--evidence sanitize` with the extracted
+`exec-retirement/run-6zpwgmms` directory for the latter. Each selection pins its
+artifact digest and requires the original configuration, preset, job and exact
+sanitizer settings. Additional artifacts require their own source, integrity and
+configuration assessment.
+
+### Subsequent sanitizer checkpoint
+
+After the portable correction was published, the original
+[sanitizer job 147886720141](https://github.com/RecastIR/forge/actions/runs/48181347300/job/147886720141)
+completed **68/69 CTests**, with `guest_process` **passed in 61.4511 seconds**.
+The job remains **failed**: `compilation_scalability_summary` reported profiling
+worker/process-group cleanup failures, including `PermissionError: [Errno 1]
+Operation not permitted` while sending `SIGKILL` to a process group. Ten internal
+`ProfileValidationTests` failed. This observed profiling lifecycle failure is
+separate from the passing EXEC assertions; it is not waived or relabelled as a
+successful overall sanitizer gate. Later product/CTest inventory recording and
+fixture comparison steps were skipped after the failure.
+
+The original timings artifact `16229964548` retains a complete EXEC manifest:
+165 files, 36 records and 196 occurrences. Its producer is the same historical
+`c81cebd` implementation / `6a05d5d` tested merge, with `Debug`, preset `sanitize`,
+sanitizers requested `true`, raw cache value `TRUE`, and
+`generated_objects_sanitized=false`. The original artifact digest, diagnostics,
+failure receipts and source identities are preserved.
+[Exact sanitizer failure and evidence checkpoint](managed-fault-retirement-qualification/exec2b2-sanitize-checkpoint.json)
+
+All **196 sanitizer EXEC occurrences retrospectively pass** the stronger scenario
+obligations, original effects/progress and authority assertions; all 18 observed
+IR modules and activation projections remain unchanged. The Release replay was
+also repeated through the explicit artifact selector and passes again. The
+original Release replay report remains unchanged, with its exact original script
+retained in `exec2b2-portable-validation.zip`; separate successor reports bind the
+extended replay tool's source identity.
+[Release successor replay](managed-fault-retirement-qualification/exec2b2-release-replay-successor.json)
+· [Sanitizer replay](managed-fault-retirement-qualification/exec2b2-sanitize-replay.json)
+
+At **December 8, 2026, 7:05:36 p.m. EST**, Dev is running its native-test step and
+the downstream EXEC reference captures/comparison are still pending. No fresh v3
+native execution was introduced. Publication's CI-skip directive was verified:
+no new pull-request workflow was created, and the existing run continued.
 
 ### Integration, qualification and readiness
 
@@ -878,6 +918,11 @@ absent in this session; `make lint` is blocked by the unprovisioned lint preset.
 Neither is reported as passed. No C++ observer, runtime or compiler source is
 modified by EXEC.2b.2 relative to the accepted integration.
 [Commands, source identities and final qualification ledger](managed-fault-retirement-qualification/exec2b2-validation.json)
+
+The [subsequent evidence validation record](managed-fault-retirement-qualification/exec2b2-final-validation.json)
+preserves that first portable checkpoint and binds the narrowly extended replay
+tool, unchanged correction sources and additional sanitizer evidence. The source
+revision and earlier evidence identities are not overwritten.
 
 The [hosted checkpoint](managed-fault-retirement-qualification/exec2b2-hosted-checkpoint.json)
 at **December 8, 2026, 6:56:49 p.m. EST** records:
@@ -940,7 +985,7 @@ Inputs: [EXEC.1](guest-execution-state-research.md),
 
 | Priority | Finding / disposition | Next work |
 | --- | --- | --- |
-| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. EXEC.2b.1 Release observations retrospectively pass the EXEC.2b.2 return obligations; portable admission, scenario and outcome controls pass. | Complete fresh integrated v3 Dev/Release/Sanitize paired execution and independent ordinary-success comparisons before accepting the corrected qualification. |
+| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. EXEC.2b.1 Release and sanitizer EXEC observations retrospectively pass the EXEC.2b.2 return obligations; the overall sanitizer gate remains failed on profiling cleanup. Portable admission, scenario and outcome controls pass. | Complete fresh integrated v3 Dev/Release/Sanitize paired execution and independent ordinary-success comparisons before accepting the corrected qualification. |
 | P0 | Cleanup error can replace primary result and leave integrity uncertain; explicitly unresolved. | Dedicated EXEC/HOST design for primary/secondary observation and unsafe-environment handling; then deterministic safe failure qualification. |
 | P1 | Public result lacks general IP, width, execution identity and complete architectural state. | EXEC.2c chooses concrete consumers/publication points with MEM fault attribution; no in-place ABI growth. |
 | P1 | Terminal return leaves guest protections that cannot support a continuing ancestor. | MEM.3/EXEC must distinguish surviving and abandoned frame/stack incarnations before selective unwind/retry. |
@@ -950,8 +995,8 @@ Inputs: [EXEC.1](guest-execution-state-research.md),
 **EXEC.2b acceptance and EXEC.2c readiness remain blocked pending fresh integrated
 v3 native qualification and independent reference comparison.** Original v1
 observations lack the corrected admission/scenario fields. The retained v2
-Release observations are sufficient for the separately recorded retrospective
-return-obligation replay, but do not execute the newly integrated producer.
+Release and sanitizer EXEC observations are sufficient for the separately recorded
+retrospective return-obligation replay, but do not execute the newly integrated producer.
 Source-only planning of publication/reconstruction boundaries can proceed with
 that dependency explicit. Runtime retirement tests do not authorize
 resumption, guest handler dispatch, cleanup-error recovery or reuse of a faulted
@@ -978,8 +1023,9 @@ does not recursively lock. The hook does not retain a result pointer, release a
 runtime resource or mutate guest state. Wrong-view/carrier controls and actual
 terminal-admission captures exercise this boundary. Reference wrappers retain
 only process-local snapshot storage and use the existing process lifecycle
-runner; no new ownership or execution mechanism is introduced. Corrected Darwin
-runtime/harness sanitizer execution remains a separate pending gate.
+runner; no new ownership or execution mechanism is introduced. Historical
+sanitizer EXEC evidence is now retained with its stated instrumentation limits;
+fresh integrated v3 Darwin qualification remains a separate gate.
 
 The complete structural reassessment output is retained as lossless gzip; the
 validation manifest records both compressed and original byte identities.

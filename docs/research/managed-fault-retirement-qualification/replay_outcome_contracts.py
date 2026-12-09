@@ -1,6 +1,7 @@
 """Retrospectively apply EXEC.2b.2 obligations to one retained EXEC.2b.1 run.
 
 Usage: python3 -B replay_outcome_contracts.py NATIVE_RUN_DIRECTORY REPORT.json
+       [--evidence release|sanitize]
 
 The original native artifact and historical source snapshot are pinned before
 loading their historical comparator. Its v2 interpretation remains unchanged.
@@ -30,9 +31,20 @@ HISTORICAL_MERGE = "6a05d5df2babbef12ba3d03bc1c01e3182c9358d"
 HISTORICAL_TREE = "0f085fb757e7018a69a065c51ecee6a09488f625"
 SOURCE_ARCHIVE = HERE / "exec2b2-historical-producer.zip"
 SOURCE_SHA256 = "c159c69ec27ee002c62ae01b68a360f01471527b8fe2f935db7e3cc8827af26e"
-NATIVE_ARCHIVE = HERE / "exec2b2-release-native-diagnostics.zip"
-NATIVE_SHA256 = "3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524"
-ARCHIVED_RUN = "forge/forge/build/release/exec-retirement/run-8sev8qbg/"
+NATIVE_ARTIFACTS = {
+    "release": dict(
+        archive="exec2b2-release-native-diagnostics.zip", artifact_id=16228672436,
+        sha256="3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524",
+        directory="forge/forge/build/release/exec-retirement/run-8sev8qbg/",
+        configuration="Release", preset="release", job="macos-presets",
+        sanitizers_cache_value="OFF", sanitizers_requested=False),
+    "sanitize": dict(
+        archive="exec2b2-sanitize-native-timings.zip", artifact_id=16229964548,
+        sha256="04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf",
+        directory="exec-retirement/run-6zpwgmms/",
+        configuration="Debug", preset="sanitize", job="macos-sanitize",
+        sanitizers_cache_value="TRUE", sanitizers_requested=True),
+}
 OBSERVER = "tests/integration/execution_observation.py"
 DRIVER = "tests/integration/test_process.py"
 COMPARATOR = "tests/differential/reference/execution_retirement.py"
@@ -194,14 +206,16 @@ def reproduction(record, contract, observer, historical):
                 expected_result=expected, original_events=original, negative_control_events=delayed)
 
 
-def replay(native_directory):
+def replay(native_directory, *, evidence="release"):
     native_directory = Path(native_directory).resolve()
-    native_bytes = pinned_bytes(NATIVE_ARCHIVE, NATIVE_SHA256,
+    require(evidence in NATIVE_ARTIFACTS, "unknown historical native artifact selection")
+    selected_artifact = NATIVE_ARTIFACTS[evidence]
+    native_bytes = pinned_bytes(HERE / selected_artifact["archive"], selected_artifact["sha256"],
                                 "retained native artifact differs from its authenticated GitHub digest")
     original_manifest = (native_directory / "manifest.json").read_bytes()
     with ZipFile(io.BytesIO(native_bytes)) as archive:
-        require(original_manifest == archive.read(ARCHIVED_RUN + "manifest.json"),
-                "native run manifest does not belong to the retained reviewed Release artifact")
+        require(original_manifest == archive.read(selected_artifact["directory"] + "manifest.json"),
+                "native run manifest does not belong to the selected retained historical artifact")
     validation_paths = (OBSERVER, DRIVER, COMPARATOR, str(Path(__file__).resolve().relative_to(REPOSITORY)))
     validation_sources = {path: identity(REPOSITORY / path) for path in validation_paths}
     observer = load_module("_exec2b2_current_observer", REPOSITORY / OBSERVER)
@@ -211,9 +225,13 @@ def replay(native_directory):
         native = comparator.native_run(native_directory)
         producer = native["producer"]
         require((producer["reviewed_head"], producer["revision"], producer["tree"],
-                 producer["run_id"], producer["run_attempt"], producer["configuration"]) ==
-                (HISTORICAL_HEAD, HISTORICAL_MERGE, HISTORICAL_TREE, "48181347300", "1", "Release"),
+                 producer["run_id"], producer["run_attempt"]) ==
+                (HISTORICAL_HEAD, HISTORICAL_MERGE, HISTORICAL_TREE, "48181347300", "1"),
                 "native producer differs from the reviewed historical qualification")
+        for field in ("configuration", "preset", "job", "sanitizers_cache_value", "sanitizers_requested"):
+            require(type(producer.get(field)) is type(selected_artifact[field]) and
+                    producer[field] == selected_artifact[field],
+                    f"native producer {field} differs from the selected historical artifact contract")
         compatibility = source_compatibility(source, producer)
         fixture = json.loads((native_directory / "fixture.json").read_bytes())
         image_base = int(fixture["image_base_va"], 16)
@@ -256,7 +274,7 @@ def replay(native_directory):
                     "raw/instrumented effects differ after strengthened replay")
         occurrences = sum(record["occurrences"] for record in records)
         require((len(records), len(contracts), occurrences) == (36, 18, 196),
-                "historical Release scope differs from its reviewed complete inventory")
+                "historical native scope differs from its reviewed complete inventory")
         direct = next(record for record in native["records"]
                       if record["record_path"] == "direct-baseline-traced.record.json")
         controls = reproduction(direct, contracts["direct-baseline"]["contract"], observer, historical)
@@ -270,11 +288,13 @@ def replay(native_directory):
             fresh_native_execution=False, native_receipt_rewritten=False,
             native_qualification_of_current_implementation=False,
             limitations=["Does not execute regenerated native code or qualify the current merged producer.",
-                         "Release evidence only; Dev, sanitizer and Windows/Wine reference gates remain separate.",
+                         "Only the selected historical configuration; other native and reference gates remain separate.",
                          "First required terminal observation is not the production result-publication store.",
                          "Cleanup-error architecture and existing managed-execution restrictions are unchanged."],
-            historical_native_artifact=dict(path=NATIVE_ARCHIVE.name, artifact_id=16228672436,
-                                            sha256=NATIVE_SHA256, native_directory=ARCHIVED_RUN.rstrip("/")),
+            historical_native_artifact=dict(path=selected_artifact["archive"],
+                                            artifact_id=selected_artifact["artifact_id"],
+                                            sha256=selected_artifact["sha256"], selection=evidence,
+                                            native_directory=selected_artifact["directory"].rstrip("/")),
             historical_source_archive=dict(path=SOURCE_ARCHIVE.name, sha256=SOURCE_SHA256,
                                            revision=source_manifest["revision"], tree=source_manifest["tree"]),
             original_producer=producer, original_producer_sha256=native["producer_sha256"],
@@ -291,10 +311,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("native_run", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--evidence", choices=tuple(NATIVE_ARTIFACTS), default="release")
     args = parser.parse_args()
     require(args.native_run.resolve() not in args.report.resolve().parents,
             "retrospective report must not modify the original native evidence directory")
-    report = replay(args.native_run)
+    report = replay(args.native_run, evidence=args.evidence)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_bytes(encoded(report))
     print(json.dumps(dict(status=report["status"], classification=report["classification"],

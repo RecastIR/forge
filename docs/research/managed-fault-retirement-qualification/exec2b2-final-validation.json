@@ -1,0 +1,186 @@
+{
+  "schema": "forge.exec2b2.final-validation.v1",
+  "core_correction_revision": "51ece4eda471a5a2b088df767cb04bd21bb8106f",
+  "core_correction_tree": "3c4580be72d382fa8cac5ed33b913adf8c7898b1",
+  "previous_validation": {
+    "path": "exec2b2-validation.json",
+    "bytes": 9993,
+    "sha256": "fc0d17169ea48482436fa311ea94aaeddf7da799e4ad54b418f51bf3b726f5e9",
+    "interpretation": "Original portable correction and Release replay checkpoint remains unchanged."
+  },
+  "scope": "Record newly completed historical sanitizer evidence and extend only the research replay artifact selector; production, native observers, strengthened validator and regression tests are unchanged.",
+  "source_changes_since_portable_checkpoint": [
+    "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py"
+  ],
+  "current_source_identities": {
+    "tests/integration/execution_observation.py": {
+      "bytes": 24806,
+      "sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
+    },
+    "tests/integration/test_execution_observation.py": {
+      "bytes": 44304,
+      "sha256": "f73f7f27ad173d5dcc32076031e249151f8634fc0a4a30ce937da69f295e19b5"
+    },
+    "tests/integration/test_process.py": {
+      "bytes": 42293,
+      "sha256": "d1c743270300f426239a54170819f8291f3d1a3b359def28d99fd35ae374d51d"
+    },
+    "tests/differential/reference/execution_retirement.py": {
+      "bytes": 23359,
+      "sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9"
+    },
+    "tests/differential/reference/test_runner.py": {
+      "bytes": 35772,
+      "sha256": "b2f43b6423e029d206a01b07fafeb6e3fa114bc174bcad226e8400a9dfd807d3"
+    },
+    "tests/CMakeLists.txt": {
+      "bytes": 41209,
+      "sha256": "3f2c3e379921fdac05175f8c9ea33086241d852f8def11cfaede9e2c3bbfce6c"
+    },
+    "tests/differential/qualification-associations.json": {
+      "bytes": 918835,
+      "sha256": "ad41bc8dade9ff140e6ee0668834b717d6edf64e6a1270e78338356a459d6320"
+    },
+    "tests/differential/qualification-baseline.json": {
+      "bytes": 602210,
+      "sha256": "b4ba06f2739b02b2c8d7b5d37cd0a715c0bb627b5efe962ced40b38e4cf301bd"
+    },
+    "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py": {
+      "bytes": 19269,
+      "sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+    }
+  },
+  "unchanged_core_validation": {
+    "observer_scenario_tests": 44,
+    "reference_collector_comparator_tests": 30,
+    "qualification_tests": 76,
+    "coverage_tests": 53,
+    "qualification_evidence_tests_passed": 64,
+    "qualification_evidence_tests_skipped": 1,
+    "scope": "Sources unchanged; exact earlier commands/results remain in the previous validation record."
+  },
+  "retrospective_replays": {
+    "exec2b2-release-replay-successor.json": {
+      "identity": {
+        "bytes": 120516,
+        "sha256": "ba7e97a2038f1af8b23313d91cf7ca10c6750deeaa6e1608533197a50f456a5c"
+      },
+      "classification": "retrospective validation of historical native execution",
+      "checked": {
+        "applicable_rep_stack_and_progress": "passed",
+        "authority_retirement": "passed",
+        "contracts": 18,
+        "historical_owner_receipt": "passed",
+        "occurrences": 196,
+        "original_guest_visible_effects": "passed",
+        "raw_instrumented_pairs": 18,
+        "records": 36
+      },
+      "historical_native_artifact": {
+        "artifact_id": 16228672436,
+        "native_directory": "forge/forge/build/release/exec-retirement/run-8sev8qbg",
+        "path": "exec2b2-release-native-diagnostics.zip",
+        "selection": "release",
+        "sha256": "3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524"
+      },
+      "current_script_sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+    },
+    "exec2b2-sanitize-replay.json": {
+      "identity": {
+        "bytes": 120526,
+        "sha256": "23596dd4e44501a5ca6a415f2c2ae8f5186d5751e9c000b0052ff58f703f6624"
+      },
+      "classification": "retrospective validation of historical native execution",
+      "checked": {
+        "applicable_rep_stack_and_progress": "passed",
+        "authority_retirement": "passed",
+        "contracts": 18,
+        "historical_owner_receipt": "passed",
+        "occurrences": 196,
+        "original_guest_visible_effects": "passed",
+        "raw_instrumented_pairs": 18,
+        "records": 36
+      },
+      "historical_native_artifact": {
+        "artifact_id": 16229964548,
+        "native_directory": "exec-retirement/run-6zpwgmms",
+        "path": "exec2b2-sanitize-native-timings.zip",
+        "selection": "sanitize",
+        "sha256": "04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf"
+      },
+      "current_script_sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+    }
+  },
+  "independent_review": {
+    "path": "exec2b2-sanitize-independent-review.json",
+    "bytes": 9582,
+    "sha256": "e3a9f5f4148492ed400956839ba46712275b0922c9b91c77de391a9530e4ad21",
+    "result": "No blocking issue; both reports independently byte-identical; 9 descriptor guards reject; original Release report preserved."
+  },
+  "original_release_report": {
+    "path": "exec2b2-native-replay.json",
+    "bytes": 120482,
+    "sha256": "0b1eafd193a603d60a04c69643a76329031349f8684ec30e792560f36b7c2d22",
+    "original_script_location": "exec2b2-portable-validation.zip/source/docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py"
+  },
+  "native_status_at": "2026-12-09T00:05:36.606Z",
+  "native_status": {
+    "historical_release": "Passed six mandatory CTests; all 196 occurrences retrospectively validated.",
+    "historical_sanitize": "Overall failed: 68/69 CTests passed; compilation_scalability_summary failed with ten profiling process-cleanup subtest failures. guest_process passed in 61.4511 seconds and all 196 occurrences retrospectively validated.",
+    "historical_dev": "In progress at native-test.",
+    "fresh_exec2b2_native": "Not run.",
+    "independent_exec_windows_wine": "Not obtained.",
+    "reference_comparison": "Not obtained."
+  },
+  "failure_classification": "Observed profiling process lifecycle/cleanup failure, including process-group SIGKILL PermissionError EPERM. Underlying host-versus-harness cause remains undiagnosed; no EXEC semantic assertion failure observed. The overall sanitizer gate remains failed.",
+  "sanitizer_scope": "Historical C++ native build/link requested -fsanitize=address,undefined. Generated llc guest objects explicitly were not sanitizer-instrumented.",
+  "remaining_gates": [
+    "Fresh applicable qualification of the integrated v3 producer.",
+    "Completion and review of Dev qualification.",
+    "Resolution of the profiling-cleanup sanitizer gate failure.",
+    "Independent EXEC Windows/Wine captures and actual reference-to-native comparisons.",
+    "Local formatting/lint limitations remain as recorded in the previous checkpoint."
+  ],
+  "readiness": {
+    "exec2b": "Full qualification acceptance remains blocked.",
+    "exec2c": "Source-level planning can proceed with qualified-native dependency explicitly open."
+  },
+  "runner_conservation": {
+    "additional_macos_allocations": 0,
+    "dispatched_workflows": 0,
+    "reruns": 0,
+    "cancelled_jobs": 0,
+    "first_publication": "Verified no pull_request workflow for correction revision 51ece4e; original run continued.",
+    "next_publication_directive": "[skip ci]"
+  },
+  "retained_evidence": {
+    "exec2b2-sanitize-checkpoint.json": {
+      "bytes": 22079,
+      "sha256": "ffb6ec60430dc7be8a28d9f536409556ee718d306a2306fe0ddb6dfd7fb6c74c"
+    },
+    "exec2b2-release-replay-successor.json": {
+      "bytes": 120516,
+      "sha256": "ba7e97a2038f1af8b23313d91cf7ca10c6750deeaa6e1608533197a50f456a5c"
+    },
+    "exec2b2-sanitize-replay.json": {
+      "bytes": 120526,
+      "sha256": "23596dd4e44501a5ca6a415f2c2ae8f5186d5751e9c000b0052ff58f703f6624"
+    },
+    "exec2b2-sanitize-native-diagnostics.zip": {
+      "bytes": 124490,
+      "sha256": "ba2d406fc1bf5cc16cb61f8c31781ae95b94320ce00d1966927e52fcf053a7fd"
+    },
+    "exec2b2-sanitize-native-timings.zip": {
+      "bytes": 488489,
+      "sha256": "04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf"
+    },
+    "exec2b2-sanitize-review-evidence.zip": {
+      "bytes": 43768,
+      "sha256": "206346536dec4afc0b977744d2b3c5fed1a0ecbf077254212672fa70fb5b742a"
+    },
+    "exec2b2-sanitize-independent-review.json": {
+      "bytes": 9582,
+      "sha256": "e3a9f5f4148492ed400956839ba46712275b0922c9b91c77de391a9530e4ad21"
+    }
+  }
+}
