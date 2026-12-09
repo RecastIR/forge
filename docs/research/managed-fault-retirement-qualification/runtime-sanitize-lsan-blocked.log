@@ -1,0 +1,22 @@
+Start testing: Dec 08 15:38 EST
+----------------------------------------------------------
+2/5 Testing: runtime_process_admission
+2/5 Test: runtime_process_admission
+Command: "/workspace/scratch/68a2e37275c8/forge/build/tmp/runtime-sanitize/tests/runtime_process_admission"
+Directory: /workspace/scratch/68a2e37275c8/forge/build/tmp/runtime-sanitize/tests
+"runtime_process_admission" start time: Dec 08 15:38 EST
+Output:
+----------------------------------------------------------
+==138==LeakSanitizer has encountered a fatal error.
+==138==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==138==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+==138==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Failed.
+"runtime_process_admission" end time: Dec 08 15:38 EST
+"runtime_process_admission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 08 15:38 EST

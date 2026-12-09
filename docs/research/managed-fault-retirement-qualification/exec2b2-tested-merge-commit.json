@@ -1,0 +1,40 @@
+{
+  "sha": "6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+  "node_id": "C_kwDOVrRCpdoAKDZhMDVkNWRmMmJhYmJlZjEyYmEzZDAzYmMxYzAxZTMxODJjOTM1OGQ",
+  "url": "https://api.github.com/repos/RecastIR/forge/git/commits/6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+  "html_url": "https://github.com/RecastIR/forge/commit/6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+  "author": {
+    "name": "Tim Voronov",
+    "email": "ziflex@users.noreply.github.com",
+    "date": "2026-12-08T22:54:40Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-08T22:54:40Z"
+  },
+  "tree": {
+    "sha": "0f085fb757e7018a69a065c51ecee6a09488f625",
+    "url": "https://api.github.com/repos/RecastIR/forge/git/trees/0f085fb757e7018a69a065c51ecee6a09488f625"
+  },
+  "message": "Merge c81cebd69eabfe90c376b473d1753f729a9ee175 into 9922c203d352dc5d20288d81103f142a4a7515ce",
+  "parents": [
+    {
+      "sha": "9922c203d352dc5d20288d81103f142a4a7515ce",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/commits/9922c203d352dc5d20288d81103f142a4a7515ce",
+      "html_url": "https://github.com/RecastIR/forge/commit/9922c203d352dc5d20288d81103f142a4a7515ce"
+    },
+    {
+      "sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/commits/c81cebd69eabfe90c376b473d1753f729a9ee175",
+      "html_url": "https://github.com/RecastIR/forge/commit/c81cebd69eabfe90c376b473d1753f729a9ee175"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGIqwCRC1aQ7uu5UhlAAA0rYQAArX0k1Y/vkhxQtNizU7TBpG\niefKe+fvflpJzL2RSJ8lH+Pvil+JHPyaByQbmWxMo7fW2aWrjgi5u3Aqe0ZWyp42\ngD+Ks8i/743/jQntTGxk5DjXYZYplXEYKe+O/iGOT1yxxnWAnkkggO4q9/Pi7FId\nSyZ5UbwG9Mu7Ob+PQefTdNiHmeUV2thI+uw6n1+WGQ157Xgqb+SuLaanET8M4usy\ngSW8bfUw2GielKH5jRU6hvMb5N+wQI6mxSWPjtcfiyKie96sJFx0UPj4aFryojlH\nVIUtMNjbG6S685v7CGDmYV0eEKYDxJi6qeIex+03yddGPirqTpY5avForvEI7s6z\nXOe3lIuIQ0t5IR7yuFTwr0sheZmvnm+G8dPOm2lW5cEpLEWI2qHFafGrMydROTL4\n54ZHRhmDffmKZ69vcN9tNzVUjmfXHSAegjD5tu26sRbuUx/lAVY7HSrDcl/dIEjZ\nkxzUgvGd7tPbtUpAfJmCegA5zbaPG0teAdiTuslHoFYprj9CbVrreKS6i/vmRwBr\n6yjylRXolPVcRci3QATKZKVE8m8Lxz9+0JAdOFXui2cffTKDktge9MgNqlbgTnP6\nV5Uw5Jlu9l0ApQwiJ1AvNpMojbUZ9EuLxHy9AOqADfZQCTYKhHPaaYxkoHC8wQok\najMDsnRov28iogYjFWUj\n=bh2Y\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 0f085fb757e7018a69a065c51ecee6a09488f625\nparent 9922c203d352dc5d20288d81103f142a4a7515ce\nparent c81cebd69eabfe90c376b473d1753f729a9ee175\nauthor Tim Voronov <ziflex@users.noreply.github.com> 1796770480 +0000\ncommitter GitHub <noreply@github.com> 1796770480 +0000\n\nMerge c81cebd69eabfe90c376b473d1753f729a9ee175 into 9922c203d352dc5d20288d81103f142a4a7515ce\n",
+    "verified_at": "2026-12-08T22:54:41Z"
+  }
+}

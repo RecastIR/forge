@@ -1,0 +1,270 @@
+{
+  "schema": "forge.exec2b2.validation.v1",
+  "task": "EXEC.2b.2 \u2014 Bind terminal outcome propagation to scenario-specific activation contracts",
+  "reviewed_head": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+  "integrated_main": "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061",
+  "implementation_identity": "Exact source hashes below; published Git revision is recorded in PR #84.",
+  "publication": {
+    "pull_request": "https://github.com/RecastIR/forge/pull/84",
+    "leave_unmerged": true,
+    "ci_directive": "[skip ci]",
+    "additional_macos_allocations": 0,
+    "workflow_dispatches": 0,
+    "workflow_cancellations": 0
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "cmake_and_llvm_tools": "unavailable in this session",
+    "lint_preset": "not provisioned"
+  },
+  "sources": {
+    "tests/integration/execution_observation.py": {
+      "bytes": 24806,
+      "sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
+    },
+    "tests/integration/test_execution_observation.py": {
+      "bytes": 44304,
+      "sha256": "f73f7f27ad173d5dcc32076031e249151f8634fc0a4a30ce937da69f295e19b5"
+    },
+    "tests/integration/test_process.py": {
+      "bytes": 42293,
+      "sha256": "d1c743270300f426239a54170819f8291f3d1a3b359def28d99fd35ae374d51d"
+    },
+    "tests/differential/reference/execution_retirement.py": {
+      "bytes": 23359,
+      "sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9"
+    },
+    "tests/differential/reference/test_runner.py": {
+      "bytes": 35772,
+      "sha256": "b2f43b6423e029d206a01b07fafeb6e3fa114bc174bcad226e8400a9dfd807d3"
+    },
+    "tests/CMakeLists.txt": {
+      "bytes": 41209,
+      "sha256": "3f2c3e379921fdac05175f8c9ea33086241d852f8def11cfaede9e2c3bbfce6c"
+    },
+    "tests/differential/qualification-associations.json": {
+      "bytes": 918835,
+      "sha256": "ad41bc8dade9ff140e6ee0668834b717d6edf64e6a1270e78338356a459d6320"
+    },
+    "tests/differential/qualification-baseline.json": {
+      "bytes": 602210,
+      "sha256": "b4ba06f2739b02b2c8d7b5d37cd0a715c0bb627b5efe962ced40b38e4cf301bd"
+    },
+    "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py": {
+      "bytes": 17822,
+      "sha256": "9edba4ad0e684e0488b3105ca556fcc54b12eba59681be072b7854918039762a"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/integration/test_execution_observation.py"
+      ],
+      "result": "passed",
+      "tests": 44,
+      "log": "observer-controls.log"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/differential/reference/test_runner.py"
+      ],
+      "result": "passed",
+      "tests": 30,
+      "log": "reference-controls.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+        "RETAINED/forge/forge/build/release/exec-retirement/run-8sev8qbg",
+        "REPORT.json"
+      ],
+      "result": "passed",
+      "records": 36,
+      "occurrences": 196,
+      "contracts": 18,
+      "raw_instrumented_pairs": 18,
+      "report": "exec2b2-native-replay.json",
+      "independent_repeat": "passed; byte-identical report"
+    },
+    {
+      "result": "passed",
+      "scope": "historical replay integrity",
+      "controls": 6,
+      "report": "exec2b2-replay-integrity-controls.json"
+    },
+    {
+      "command": [
+        "make",
+        "format-check"
+      ],
+      "result": "blocked",
+      "exit_code": 2,
+      "reason": "CMake absent; pinned LLVM tools also unavailable.",
+      "log": "format-check.log"
+    },
+    {
+      "command": [
+        "make",
+        "lint"
+      ],
+      "result": "blocked",
+      "exit_code": 2,
+      "reason": "Lint preset not provisioned.",
+      "log": "lint.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main",
+        "--"
+      ],
+      "result": "passed",
+      "exit_code": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "integration_checks": {
+    "report": "exec2b2-observation-reassessment.json",
+    "qualification_tests": 76,
+    "coverage_tests": 53,
+    "evidence_tests_passed": 64,
+    "evidence_tests_skipped": 1,
+    "skip_reason": "Pinned Unicorn unavailable.",
+    "structural_against_each_parent": "passed, with 31 explicit review transitions",
+    "immutable_predecessors_retained": 105,
+    "successor_contracts": 13
+  },
+  "evidence_interpretation": {
+    "historical_native": "Original EXEC.2b.1 v2 Release execution from run 48181347300, artifact 16228672436; original producer and artifact identities retained.",
+    "retrospective_validation": "All retained 196 occurrences pass current v3 scenario-specific obligations using the same native qualification validator; no evidence schema or original receipt rewritten.",
+    "fresh_native": "Not run for EXEC.2b.2.",
+    "reference_capture": "Independent EXEC Windows/Wine captures not obtained.",
+    "reference_comparison": "Not run."
+  },
+  "schema_succession": {
+    "scenario": "forge.execution-retirement-scenario.v3",
+    "record": "forge.execution-retirement.v3",
+    "producer": "forge.execution-retirement-producer.v3",
+    "manifest": "forge.execution-retirement-manifest.v3",
+    "historical_interpretation": "Pinned unchanged v2 owner/observer source archive; current native comparator rejects v2 evidence."
+  },
+  "observer_independence": {
+    "source_record": "exec2b2-source-preservation.json",
+    "native_returns_unchanged": true,
+    "native_process_observer_unchanged": true,
+    "process_driver_change": "Three evidence schema names only; original effects, progress, lifecycle and pairing assertions unchanged.",
+    "selected_observed_ir_pairs_unchanged": 18,
+    "production_change_relative_to_integrated_main": false
+  },
+  "review": {
+    "implementation": "Independent scenario reviewer found no blocking issue; root self-review completed.",
+    "replay": "Independent provenance review and byte-identical replay passed.",
+    "meaningful_remaining_limitations": [
+      "Fresh integrated v3 native gates remain outstanding.",
+      "Historical Sanitize still in progress; no completed sanitizer receipt.",
+      "Dev runner still queued at retained checkpoint.",
+      "No independent EXEC reference capture or actual comparison.",
+      "Cleanup-error outcome replacement and integrity uncertainty remain dedicated EXEC/HOST work."
+    ]
+  },
+  "readiness": {
+    "exec2b": "Do not accept full qualification until fresh applicable native and independent reference gates are reviewed.",
+    "exec2c": "Source-level planning may continue; qualified-native dependency remains open."
+  },
+  "hosted_checkpoint": "exec2b2-hosted-checkpoint.json",
+  "portable_archive": {
+    "path": "exec2b2-portable-validation.zip",
+    "bytes": 174762,
+    "sha256": "e6d31e902b1c0684d4133ad15df74a21d6eb47fc747a8f05d5650d4adbea804d",
+    "logs": {
+      "observer-controls.log": {
+        "bytes": 7660,
+        "sha256": "60fe6c33e17b134d152754f51c8116b58c1b84ad9ec45c7ac4180509f8481b71"
+      },
+      "reference-controls.log": {
+        "bytes": 129,
+        "sha256": "a80c6bc9a8119c4ac03acdf8a7a45c81841e0ce201055251667f58441a7aee29"
+      },
+      "format-check.log": {
+        "bytes": 87,
+        "sha256": "a70aa2d4bb0b2e0bb5b1e0930ae32a8a00a59fbf8d632a7ec4ff2689c1ec0c4e"
+      },
+      "lint.log": {
+        "bytes": 141,
+        "sha256": "4e6917a410bc83138f26894790ecdd45276d69eb43b0b8ad0e1376540b978e0d"
+      },
+      "diff-check.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "retained_deliverables": {
+    "exec2b2-delayed-terminal-reproduction.json": {
+      "bytes": 10184,
+      "sha256": "3a758b94bd12d148c1b3addc80ea41dc4dba3e6a01967857202bc13b30c54597"
+    },
+    "exec2b2-historical-native-run-validation.json": {
+      "bytes": 4890,
+      "sha256": "ab19cb397560b22665e72d96065f594b90d6c0a9a4643a7335842c12f5dec322"
+    },
+    "exec2b2-historical-producer.zip": {
+      "bytes": 78546,
+      "sha256": "c159c69ec27ee002c62ae01b68a360f01471527b8fe2f935db7e3cc8827af26e"
+    },
+    "exec2b2-hosted-checkpoint.json": {
+      "bytes": 24440,
+      "sha256": "0528a64c865526c2f49a7dd6efb9efe02e31266b0550fd5646d1571b1a52ad3f"
+    },
+    "exec2b2-integration-validation.zip": {
+      "bytes": 332015,
+      "sha256": "6f94b67a61c0ada3c43a96a2324e252d9d68c2a055b714026f1c2c57bbb705ea"
+    },
+    "exec2b2-native-replay.json": {
+      "bytes": 120482,
+      "sha256": "0b1eafd193a603d60a04c69643a76329031349f8684ec30e792560f36b7c2d22"
+    },
+    "exec2b2-observation-reassessment.json": {
+      "bytes": 127923,
+      "sha256": "9d9cb2c078422d27a9d424b1d0d195d6906fcc44ec60c32bb4cc0b6ca824910f"
+    },
+    "exec2b2-portable-validation.zip": {
+      "bytes": 174762,
+      "sha256": "e6d31e902b1c0684d4133ad15df74a21d6eb47fc747a8f05d5650d4adbea804d"
+    },
+    "exec2b2-release-native-diagnostics.zip": {
+      "bytes": 900543,
+      "sha256": "3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524"
+    },
+    "exec2b2-release-review.json": {
+      "bytes": 11949,
+      "sha256": "9cd16c47ac9c7021a623a688dc62bcfd62d88e4e473beeeecdd684885bd0ea8a"
+    },
+    "exec2b2-replay-integrity-controls.json": {
+      "bytes": 1734,
+      "sha256": "91e6955c653fb1a3bcadfece4b0aa6f3e541aac2ef5c26dd71d3024c0545d0d7"
+    },
+    "exec2b2-reviewed-contracts.zip": {
+      "bytes": 150875,
+      "sha256": "6eddec7e17ea27a00a29a11ad8486f8e6505d05e13dfe1f18b570c3a851ac669"
+    },
+    "exec2b2-source-preservation.json": {
+      "bytes": 1560,
+      "sha256": "b87189e0bcd1d0bf3638969b45b302533fc710b9dccf9b953655d6e213987da9"
+    },
+    "exec2b2-tested-merge-commit.json": {
+      "bytes": 2808,
+      "sha256": "5cf60d324d1ad1bf4dbe5cc1cc20cf5111c7999e843fb13fec8b60ee5095ab2a"
+    }
+  }
+}

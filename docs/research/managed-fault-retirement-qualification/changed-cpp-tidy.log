@@ -1,0 +1,231 @@
+[1/2] Processing file /workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp.
+69 warnings generated.
+[2/2] Processing file /workspace/scratch/68a2e37275c8/forge/tests/unit/runtime_retirement.cpp.
+135 warnings generated.
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/crt/crt_parameters.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/crt/standard_streams.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/process_state.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/process_state.h:33:20: warning: enum 'Origin' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   33 |         enum class Origin { Default, PeSubsystem, Setter };
+      |                    ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/../../core/address_space.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/../../platform/darwin/io.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/process_parameters.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/standard_handles.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/core/instance.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../differential/fixtures/arithmetic/operand.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../differential/fixtures/arithmetic/operand.h:6:19: warning: invalid case style for function 'parse_operand' [readability-identifier-naming]
+    6 | static inline int parse_operand(const char *text, int64_t *value) {
+      |                   ^~~~~~~~~~~~~
+      |                   parseOperand
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:516:5: warning: function 'main' exceeds recommended size/complexity thresholds [readability-function-size]
+  516 | int main(int argc, char **argv) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:516:5: note: 96 lines including whitespace and comments (threshold 80)
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:516:5: warning: function 'main' has cognitive complexity of 28 (threshold 25) [readability-function-cognitive-complexity]
+  516 | int main(int argc, char **argv) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:517:23: note: +1
+  517 |     require(argc >= 4 && argc % 2 == 0, "arguments");
+      |                       ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:523:37: note: +1
+  523 |     observeMemory = observeProgress || std::string_view(argv[1]) == "observe-store";
+      |                                     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:528:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  528 |     if (observeRetirement) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:530:91: note: +1
+  530 |         require(parse_operand(argv[1] + std::string_view("retirement:").size(), &address) &&
+      |                                                                                           ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:541:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  541 |     for (uint64_t i = 0; i < artifact->importCount; ++i) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:547:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  547 |     for (int i = 2; i < argc; i += 2) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:553:33: note: +2, including nesting penalty of 1, nesting level increased to 2
+  553 |                                 ? forge_rt_process_register_with_startup(raw, artifact, &startup)
+      |                                 ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:558:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  558 |     for (size_t i = 0; i < processes.size(); ++i) {
+      |     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:561:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  561 |         if (!guestArgs) {
+      |         ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:562:58: note: +1
+  562 |             require(parse_operand(argv[2 + 2 * i], &rcx) && parse_operand(argv[3 + 2 * i], &rdx),
+      |                                                          ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:570:69: note: +2, including nesting penalty of 1, nesting level increased to 2
+  570 |         require(forge_rt_process_run(processes[i].get(), rcx || rdx ? &inputs : nullptr, &result) ==
+      |                                                                     ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:570:62: note: +1
+  570 |         require(forge_rt_process_run(processes[i].get(), rcx || rdx ? &inputs : nullptr, &result) ==
+      |                                                              ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:575:46: note: +1
+  575 |             result.kind == FORGE_RT_RETURNED || result.kind == FORGE_RT_EXIT_PROCESS;
+      |                                              ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:576:38: note: +2, including nesting penalty of 1, nesting level increased to 2
+  576 |         const auto terminal = normal ? FORGE_RT_PROCESS_EXITED : FORGE_RT_PROCESS_FAULTED;
+      |                                      ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:577:87: note: +1
+  577 |         require(forge_rt_process_get_state(processes[i].get(), &state) == FORGE_RT_OK &&
+      |                                                                                       ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:581:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  581 |         if (observeMemory) {
+      |         ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:585:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  585 |         if (observeRetirement) {
+      |         ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:593:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  593 |         if (mathErrorInstance) {
+      |         ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:605:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  605 |         if (console) {
+      |         ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/process.cpp:609:52: note: +1
+  609 |             require(std::fputc('!', stderr) != EOF && std::fflush(stderr) == 0, "borrowed stderr");
+      |                                                    ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/crt/crt_parameters.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/crt/standard_streams.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/process_state.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/process_state.h:33:20: warning: enum 'Origin' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   33 |         enum class Origin { Default, PeSubsystem, Setter };
+      |                    ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/../../core/address_space.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/../../platform/darwin/io.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/process_parameters.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/compat/win32/standard_handles.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/support/../../runtime/src/core/instance.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/68a2e37275c8/forge/tests/unit/../support/allocation_injection.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+runtime/include/forge/msvcrt_process.h:15:17: warning: invalid case style for function 'forge_rt_msvcrt_malloc' [readability-identifier-naming]
+   15 | forge_rt_status forge_rt_msvcrt_malloc(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtMalloc
+runtime/include/forge/msvcrt_process.h:17:17: warning: invalid case style for function 'forge_rt_msvcrt_calloc' [readability-identifier-naming]
+   17 | forge_rt_status forge_rt_msvcrt_calloc(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtCalloc
+runtime/include/forge/msvcrt_process.h:20:17: warning: invalid case style for function 'forge_rt_msvcrt_free' [readability-identifier-naming]
+   20 | forge_rt_status forge_rt_msvcrt_free(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtFree
+runtime/include/forge/msvcrt_process.h:22:17: warning: invalid case style for function 'forge_rt_msvcrt_errno' [readability-identifier-naming]
+   22 | forge_rt_status forge_rt_msvcrt_errno(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtErrno
+runtime/include/forge/msvcrt_process.h:24:17: warning: invalid case style for function 'forge_rt_msvcrt_getmainargs' [readability-identifier-naming]
+   24 | forge_rt_status forge_rt_msvcrt_getmainargs(forge_rt_instance *instance,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtGetmainargs
+runtime/include/forge/msvcrt_process.h:32:17: warning: invalid case style for function 'forge_rt_msvcrt_iob_func' [readability-identifier-naming]
+   32 | forge_rt_status forge_rt_msvcrt_iob_func(forge_rt_instance *, forge_rt_thread_token,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtIobFunc
+runtime/include/forge/msvcrt_process.h:34:17: warning: invalid case style for function 'forge_rt_msvcrt_fwrite' [readability-identifier-naming]
+   34 | forge_rt_status forge_rt_msvcrt_fwrite(forge_rt_instance *, forge_rt_thread_token, uint64_t source,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtFwrite
+runtime/include/forge/msvcrt_process.h:39:17: warning: invalid case style for function 'forge_rt_msvcrt_puts' [readability-identifier-naming]
+   39 | forge_rt_status forge_rt_msvcrt_puts(forge_rt_instance *, forge_rt_thread_token, uint64_t string,
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtPuts
+runtime/include/forge/msvcrt_process.h:43:17: warning: invalid case style for function 'forge_rt_msvcrt_vfprintf' [readability-identifier-naming]
+   43 | forge_rt_status forge_rt_msvcrt_vfprintf(forge_rt_instance *, forge_rt_thread_token,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtVfprintf
+runtime/include/forge/msvcrt_process.h:50:17: warning: invalid case style for function 'forge_rt_msvcrt_setusermatherr' [readability-identifier-naming]
+   50 | forge_rt_status forge_rt_msvcrt_setusermatherr(forge_rt_instance *instance,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtSetusermatherr
+runtime/include/forge/msvcrt_process.h:55:17: warning: invalid case style for function 'forge_rt_msvcrt_set_app_type' [readability-identifier-naming]
+   55 | forge_rt_status forge_rt_msvcrt_set_app_type(forge_rt_instance *instance,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtSetAppType
+runtime/include/forge/msvcrt_process.h:61:17: warning: invalid case style for function 'forge_rt_msvcrt_amsg_exit' [readability-identifier-naming]
+   61 | forge_rt_status forge_rt_msvcrt_amsg_exit(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtAmsgExit
+runtime/include/forge/msvcrt_process.h:65:17: warning: invalid case style for function 'forge_rt_msvcrt_abort' [readability-identifier-naming]
+   65 | forge_rt_status forge_rt_msvcrt_abort(forge_rt_instance *instance,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtAbort
+runtime/include/forge/msvcrt_process.h:73:16: warning: invalid case style for typedef 'forge_rt_termination_dispatch' [readability-identifier-naming]
+   73 | typedef void (*forge_rt_termination_dispatch)(struct forge_rt_execution *, uint64_t site,
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                ForgeRtTerminationDispatch
+   74 |                                               uint64_t target) FORGE_CRT_NOEXCEPT;
+   75 | forge_rt_status forge_rt_msvcrt_onexit(forge_rt_instance *, forge_rt_thread_token, uint64_t target,
+   76 |                                        uint64_t *out, uint64_t site) FORGE_CRT_NOEXCEPT;
+   77 | forge_rt_status forge_rt_msvcrt_cexit(forge_rt_instance *, forge_rt_thread_token,
+   78 |                                       forge_rt_termination_dispatch) FORGE_CRT_NOEXCEPT;
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       ForgeRtTerminationDispatch
+   79 | forge_rt_status forge_rt_msvcrt_exit(forge_rt_instance *, forge_rt_thread_token, int32_t,
+   80 |                                      forge_rt_termination_dispatch) FORGE_CRT_NOEXCEPT;
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                      ForgeRtTerminationDispatch
+runtime/include/forge/msvcrt_process.h:75:17: warning: invalid case style for function 'forge_rt_msvcrt_onexit' [readability-identifier-naming]
+   75 | forge_rt_status forge_rt_msvcrt_onexit(forge_rt_instance *, forge_rt_thread_token, uint64_t target,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtOnexit
+runtime/include/forge/msvcrt_process.h:77:17: warning: invalid case style for function 'forge_rt_msvcrt_cexit' [readability-identifier-naming]
+   77 | forge_rt_status forge_rt_msvcrt_cexit(forge_rt_instance *, forge_rt_thread_token,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtCexit
+runtime/include/forge/msvcrt_process.h:79:17: warning: invalid case style for function 'forge_rt_msvcrt_exit' [readability-identifier-naming]
+   79 | forge_rt_status forge_rt_msvcrt_exit(forge_rt_instance *, forge_rt_thread_token, int32_t,
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtExit
+runtime/include/forge/msvcrt_process.h:82:16: warning: invalid case style for typedef 'forge_rt_initializer_dispatch' [readability-identifier-naming]
+   82 | typedef void (*forge_rt_initializer_dispatch)(struct forge_rt_execution *,
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                ForgeRtInitializerDispatch
+   83 |                                               uint64_t) FORGE_CRT_NOEXCEPT;
+   84 | forge_rt_status forge_rt_msvcrt_initterm(forge_rt_instance *instance, forge_rt_thread_token thread,
+   85 |                                          uint64_t first, uint64_t last,
+   86 |                                          forge_rt_memory_fault *fault,
+   87 |                                          forge_rt_initializer_dispatch dispatch) FORGE_CRT_NOEXCEPT;
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                          ForgeRtInitializerDispatch
+runtime/include/forge/msvcrt_process.h:84:17: warning: invalid case style for function 'forge_rt_msvcrt_initterm' [readability-identifier-naming]
+   84 | forge_rt_status forge_rt_msvcrt_initterm(forge_rt_instance *instance, forge_rt_thread_token thread,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                 forgeRtMsvcrtInitterm
+Suppressed 293 warnings (74 in non-user code, 219 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
