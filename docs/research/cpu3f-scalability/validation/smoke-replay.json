@@ -1,0 +1,610 @@
+{
+  "schema": "forge.cpu3f-replay.v1",
+  "supplemental_complete": true,
+  "native_qualification": "incomplete",
+  "campaigns": [
+    {
+      "campaign": "14ccfc72eb505546fadef82dec5d9944c2a5c6f29c059a6297b684e9221ae4d1",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "carry": [
+            0,
+            1
+          ],
+          "flags": [
+            512,
+            769,
+            1536,
+            4608,
+            5888,
+            17920,
+            18177,
+            22272,
+            33280,
+            34304,
+            37377,
+            37632,
+            38656
+          ],
+          "overflow": [
+            0,
+            1
+          ],
+          "zero": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "2c462d869a31585801914624ebf3407e0d41eb05ac13b4625c6b62ddbdbcbf83",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "low_byte_preserved": [
+            1
+          ],
+          "replacement": [
+            0
+          ],
+          "upper_parent_nonzero": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "1d4e54cc88a64c2294ced7de5d30e4888300e53e6bdcd2a84fafb34fc5b61de4",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "low_byte_preserved": [
+            0
+          ],
+          "replacement": [
+            0
+          ],
+          "upper_parent_nonzero": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "7108db3aabc57d2a4f20183e41470577cfd5e4492913bc82c22a10904bce1069",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "low_byte_preserved": [
+            0
+          ],
+          "replacement": [
+            1
+          ],
+          "upper_parent_nonzero": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 7
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "b405b877d37fd7b5ad9da1d0ff6f797cbb3854d28ff0163ef3de432b7dfd3e13",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "carry": [
+            0,
+            1
+          ],
+          "count": [
+            0,
+            1,
+            2,
+            31
+          ],
+          "flags": [
+            1,
+            257,
+            65792,
+            65793
+          ],
+          "masked_zero": [
+            0,
+            1
+          ],
+          "upper_input_nonzero": [
+            1
+          ],
+          "zero": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 11
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "9e675ebec809c858b0ec8c719532cf6ebc6b86c2f2da9323332808879d39cc19",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "lea_wrap": [
+            0,
+            1
+          ],
+          "taken": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "03e541f66fd5ac433be5c790bb68cb050bbf7d30644efa731e0a230b5bae4ab7",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "adjacent_nonzero": [
+            0,
+            1
+          ],
+          "changed_slot": [
+            0,
+            1
+          ],
+          "zero_word": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "8d91fcf0bbf0b34e65fb533f72e1cb8fbf9a33d2b1f810647783b6362ecbbef9",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "lea_wrap": [
+            0,
+            1
+          ],
+          "taken": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    },
+    {
+      "campaign": "3a60583553ac7dd0045d223583650de5005dbd7be60eb9ef3fa8f770eb23ec90",
+      "accounting": {
+        "duplicate_inputs": 0,
+        "generated_inputs": 32,
+        "semantic_classes": {
+          "lea_wrap": [
+            0,
+            1
+          ],
+          "taken": [
+            0,
+            1
+          ],
+          "zero_result": [
+            0,
+            1
+          ]
+        },
+        "unique_architectural_inputs": 32,
+        "unique_effective_inputs": 32
+      },
+      "configurations": {
+        "forge-linux-baseline": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-linux-o2": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "forge-macos-baseline": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "forge-macos-o2": {
+          "completed_observations": 0,
+          "comparisons": 0,
+          "failures": [],
+          "status": "incomplete"
+        },
+        "native-linux-x64": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        },
+        "unicorn": {
+          "completed_observations": 32,
+          "comparisons": 32,
+          "failures": [],
+          "status": "complete"
+        }
+      }
+    }
+  ],
+  "payload_bytes": 722782,
+  "report_bytes": 673895,
+  "producer_replay": "existing owner verified local build artifacts and committed sources",
+  "reduction": {
+    "original_input": [
+      9223372036854775808,
+      254
+    ],
+    "reduced_input": [
+      0,
+      0
+    ],
+    "attempts": 9,
+    "category": "upper-parent-bit-32",
+    "scope": "retained actual mutation executions; use reproduce_reference for fresh execution"
+  },
+  "failure_capsules": 0,
+  "elapsed_seconds": 1.8141274720001093
+}

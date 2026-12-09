@@ -1,0 +1,395 @@
+{
+  "schema": "forge.cpu3f1-replay-performance.v1",
+  "reader_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "baseline_reader_revision": "99d28e6b99158b9f6bb2b03a561e2728364f893b",
+  "check_sources": true,
+  "baseline_check_sources": true,
+  "baseline_flag_confirmation": "Parent measurement owner confirmed default source validation for all before samples.",
+  "measurement_scope": "Full validate() calls including source validation and retained-stage/artifact/observation replay; no instruction reruns; elapsed process startup excluded.",
+  "concurrency": "No concurrent task-owned tests/builds during after samples; parent deferred broader suites.",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "cpu_count": 9
+  },
+  "original_directory": "/workspace/scratch/985770daa8e8/cpu3f-original",
+  "before_samples": [
+    {
+      "tier": "smoke",
+      "repeat": 0,
+      "wall_seconds": 0.4620108410000512,
+      "replay_seconds": 0.46122114800004965,
+      "supplemental_complete": true,
+      "payload_bytes": 722782
+    },
+    {
+      "tier": "smoke",
+      "repeat": 1,
+      "wall_seconds": 0.3688003209999806,
+      "replay_seconds": 0.36784196900009647,
+      "supplemental_complete": true,
+      "payload_bytes": 722782
+    },
+    {
+      "tier": "smoke",
+      "repeat": 2,
+      "wall_seconds": 0.36051847299995643,
+      "replay_seconds": 0.3595120610000322,
+      "supplemental_complete": true,
+      "payload_bytes": 722782
+    },
+    {
+      "tier": "standard",
+      "repeat": 0,
+      "wall_seconds": 0.49533508900003653,
+      "replay_seconds": 0.49275974700003644,
+      "supplemental_complete": true,
+      "payload_bytes": 722822
+    },
+    {
+      "tier": "standard",
+      "repeat": 1,
+      "wall_seconds": 0.41475144399998953,
+      "replay_seconds": 0.4117163249999294,
+      "supplemental_complete": true,
+      "payload_bytes": 722822
+    },
+    {
+      "tier": "standard",
+      "repeat": 2,
+      "wall_seconds": 0.5230917229999932,
+      "replay_seconds": 0.5193973310000501,
+      "supplemental_complete": true,
+      "payload_bytes": 722822
+    },
+    {
+      "tier": "extended",
+      "repeat": 0,
+      "wall_seconds": 3.1194781960000455,
+      "replay_seconds": 3.068570794999914,
+      "supplemental_complete": true,
+      "payload_bytes": 722820
+    },
+    {
+      "tier": "extended",
+      "repeat": 1,
+      "wall_seconds": 3.014861486000086,
+      "replay_seconds": 2.977962871000045,
+      "supplemental_complete": true,
+      "payload_bytes": 722820
+    },
+    {
+      "tier": "extended",
+      "repeat": 2,
+      "wall_seconds": 2.720043376999911,
+      "replay_seconds": 2.6826990810000098,
+      "supplemental_complete": true,
+      "payload_bytes": 722820
+    },
+    {
+      "tier": "randomized",
+      "repeat": 0,
+      "wall_seconds": 6.292592562999971,
+      "replay_seconds": 6.211003936999987,
+      "supplemental_complete": true,
+      "payload_bytes": 729138
+    },
+    {
+      "tier": "randomized",
+      "repeat": 1,
+      "wall_seconds": 6.765688829999931,
+      "replay_seconds": 6.694437659999949,
+      "supplemental_complete": true,
+      "payload_bytes": 729138
+    },
+    {
+      "tier": "randomized",
+      "repeat": 2,
+      "wall_seconds": 6.122604359999968,
+      "replay_seconds": 6.044593508999924,
+      "supplemental_complete": true,
+      "payload_bytes": 729138
+    }
+  ],
+  "samples": [
+    {
+      "tier": "smoke",
+      "repeat": 0,
+      "wall_seconds": 0.5609355829997185,
+      "replay_seconds": 0.5602198810001937,
+      "supplemental_complete": true,
+      "payload_bytes": 722782,
+      "report": "smoke-replay-0.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 1152
+    },
+    {
+      "tier": "smoke",
+      "repeat": 1,
+      "wall_seconds": 0.42476022000028024,
+      "replay_seconds": 0.4235749869999381,
+      "supplemental_complete": true,
+      "payload_bytes": 722782,
+      "report": "smoke-replay-1.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 1152
+    },
+    {
+      "tier": "smoke",
+      "repeat": 2,
+      "wall_seconds": 0.4755352810002478,
+      "replay_seconds": 0.4745191359997989,
+      "supplemental_complete": true,
+      "payload_bytes": 722782,
+      "report": "smoke-replay-2.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 1152
+    },
+    {
+      "tier": "standard",
+      "repeat": 0,
+      "wall_seconds": 0.4842795020003905,
+      "replay_seconds": 0.48161699799993585,
+      "supplemental_complete": true,
+      "payload_bytes": 722822,
+      "report": "standard-replay-0.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 8648
+    },
+    {
+      "tier": "standard",
+      "repeat": 1,
+      "wall_seconds": 0.5273285469997973,
+      "replay_seconds": 0.5238869519998843,
+      "supplemental_complete": true,
+      "payload_bytes": 722822,
+      "report": "standard-replay-1.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 8648
+    },
+    {
+      "tier": "standard",
+      "repeat": 2,
+      "wall_seconds": 0.559340875000089,
+      "replay_seconds": 0.5562465069997415,
+      "supplemental_complete": true,
+      "payload_bytes": 722822,
+      "report": "standard-replay-2.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 8648
+    },
+    {
+      "tier": "extended",
+      "repeat": 0,
+      "wall_seconds": 3.6797774259998732,
+      "replay_seconds": 3.6380731600002036,
+      "supplemental_complete": true,
+      "payload_bytes": 722820,
+      "report": "extended-replay-0.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 147456
+    },
+    {
+      "tier": "extended",
+      "repeat": 1,
+      "wall_seconds": 2.93712833499967,
+      "replay_seconds": 2.898321162999764,
+      "supplemental_complete": true,
+      "payload_bytes": 722820,
+      "report": "extended-replay-1.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 147456
+    },
+    {
+      "tier": "extended",
+      "repeat": 2,
+      "wall_seconds": 2.684603294000226,
+      "replay_seconds": 2.6449025980000442,
+      "supplemental_complete": true,
+      "payload_bytes": 722820,
+      "report": "extended-replay-2.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 147456
+    },
+    {
+      "tier": "randomized",
+      "repeat": 0,
+      "wall_seconds": 6.8410813089999465,
+      "replay_seconds": 6.760031196,
+      "supplemental_complete": true,
+      "payload_bytes": 729138,
+      "report": "randomized-replay-0.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 294912
+    },
+    {
+      "tier": "randomized",
+      "repeat": 1,
+      "wall_seconds": 6.49972187100002,
+      "replay_seconds": 6.420331369999985,
+      "supplemental_complete": true,
+      "payload_bytes": 729138,
+      "report": "randomized-replay-1.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 294912
+    },
+    {
+      "tier": "randomized",
+      "repeat": 2,
+      "wall_seconds": 7.808225197000411,
+      "replay_seconds": 7.227587357000175,
+      "supplemental_complete": true,
+      "payload_bytes": 729138,
+      "report": "randomized-replay-2.json",
+      "producer_replay": "retained build identities; full local producer replay requires the recorded fresh build",
+      "comparisons": 294912
+    }
+  ],
+  "comparison": [
+    {
+      "tier": "smoke",
+      "metric": "wall_seconds",
+      "before_median": 0.3688003209999806,
+      "after_median": 0.4755352810002478,
+      "absolute_change_seconds": 0.10673496000026717,
+      "relative_change_percent": 28.941124484615834,
+      "before_samples": [
+        0.4620108410000512,
+        0.3688003209999806,
+        0.36051847299995643
+      ],
+      "after_samples": [
+        0.5609355829997185,
+        0.42476022000028024,
+        0.4755352810002478
+      ]
+    },
+    {
+      "tier": "smoke",
+      "metric": "replay_seconds",
+      "before_median": 0.36784196900009647,
+      "after_median": 0.4745191359997989,
+      "absolute_change_seconds": 0.10667716699970242,
+      "relative_change_percent": 29.00081447739162,
+      "before_samples": [
+        0.46122114800004965,
+        0.36784196900009647,
+        0.3595120610000322
+      ],
+      "after_samples": [
+        0.5602198810001937,
+        0.4235749869999381,
+        0.4745191359997989
+      ]
+    },
+    {
+      "tier": "standard",
+      "metric": "wall_seconds",
+      "before_median": 0.49533508900003653,
+      "after_median": 0.5273285469997973,
+      "absolute_change_seconds": 0.03199345799976072,
+      "relative_change_percent": 6.458952476867297,
+      "before_samples": [
+        0.49533508900003653,
+        0.41475144399998953,
+        0.5230917229999932
+      ],
+      "after_samples": [
+        0.4842795020003905,
+        0.5273285469997973,
+        0.559340875000089
+      ]
+    },
+    {
+      "tier": "standard",
+      "metric": "replay_seconds",
+      "before_median": 0.49275974700003644,
+      "after_median": 0.5238869519998843,
+      "absolute_change_seconds": 0.03112720499984789,
+      "relative_change_percent": 6.316913097985988,
+      "before_samples": [
+        0.49275974700003644,
+        0.4117163249999294,
+        0.5193973310000501
+      ],
+      "after_samples": [
+        0.48161699799993585,
+        0.5238869519998843,
+        0.5562465069997415
+      ]
+    },
+    {
+      "tier": "extended",
+      "metric": "wall_seconds",
+      "before_median": 3.014861486000086,
+      "after_median": 2.93712833499967,
+      "absolute_change_seconds": -0.077733151000416,
+      "relative_change_percent": -2.5783324163110133,
+      "before_samples": [
+        3.1194781960000455,
+        3.014861486000086,
+        2.720043376999911
+      ],
+      "after_samples": [
+        3.6797774259998732,
+        2.93712833499967,
+        2.684603294000226
+      ]
+    },
+    {
+      "tier": "extended",
+      "metric": "replay_seconds",
+      "before_median": 2.977962871000045,
+      "after_median": 2.898321162999764,
+      "absolute_change_seconds": -0.07964170800028114,
+      "relative_change_percent": -2.6743687362877133,
+      "before_samples": [
+        3.068570794999914,
+        2.977962871000045,
+        2.6826990810000098
+      ],
+      "after_samples": [
+        3.6380731600002036,
+        2.898321162999764,
+        2.6449025980000442
+      ]
+    },
+    {
+      "tier": "randomized",
+      "metric": "wall_seconds",
+      "before_median": 6.292592562999971,
+      "after_median": 6.8410813089999465,
+      "absolute_change_seconds": 0.5484887459999754,
+      "relative_change_percent": 8.716419194610703,
+      "before_samples": [
+        6.292592562999971,
+        6.765688829999931,
+        6.122604359999968
+      ],
+      "after_samples": [
+        6.8410813089999465,
+        6.49972187100002,
+        7.808225197000411
+      ]
+    },
+    {
+      "tier": "randomized",
+      "metric": "replay_seconds",
+      "before_median": 6.211003936999987,
+      "after_median": 6.760031196,
+      "absolute_change_seconds": 0.5490272590000131,
+      "relative_change_percent": 8.839589614963316,
+      "before_samples": [
+        6.211003936999987,
+        6.694437659999949,
+        6.044593508999924
+      ],
+      "after_samples": [
+        6.760031196,
+        6.420331369999985,
+        7.227587357000175
+      ]
+    }
+  ]
+}

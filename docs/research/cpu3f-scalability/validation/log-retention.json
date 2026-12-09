@@ -1,0 +1,23 @@
+{
+  "reason": "Lossless wrappers preserve verbatim captured whitespace while satisfying git diff --check; original stdout/stderr bytes are unchanged.",
+  "logs": [
+    {
+      "original_path": "managed-dependencies-initial.log",
+      "path": "managed-dependencies-initial.log.gz",
+      "encoding": "gzip",
+      "original_bytes": 18635,
+      "original_sha256": "bdeb41b862ad65701333939e81daa5ec32087ee5e5d501fd66ebcb3f8be87cb2",
+      "compressed_bytes": 1101,
+      "compressed_sha256": "c0dc1d92c894ed6f93613350cb5b3a4a499609e834a0052e56a7a11136f90b96"
+    },
+    {
+      "original_path": "test_memory_dependencies.log",
+      "path": "test_memory_dependencies.log.gz",
+      "encoding": "gzip",
+      "original_bytes": 2764,
+      "original_sha256": "7280f71b05df7b31717d566bad0ac8e0295302acf5a1f86c43f2901a525bafa0",
+      "compressed_bytes": 578,
+      "compressed_sha256": "990755426ea88cf53b53f69d0c5dcf51d8989e9b9b8ff02a236d697f07787432"
+    }
+  ]
+}

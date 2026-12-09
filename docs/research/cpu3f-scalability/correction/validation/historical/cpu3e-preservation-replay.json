@@ -1,0 +1,297 @@
+{
+  "schema": "forge.cpu3f1-cpu3e-preservation-replay.v1",
+  "reader_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "original_producer": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+  "receipt_sha256": "2e7acac1848bc7734518379ae8afdd1030069a2631cef4478a0d11001ac3d4a2",
+  "existing_owner": "tests/differential/qualification_evidence.py::validate_memory_receipt",
+  "contract": "v1",
+  "stage_binding": "historical-unbound: original v1 does not establish the v2 stage/publication relationships",
+  "source_applicability_at_producer": {
+    "observation": "CPU.3e managed memory owner",
+    "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+    "status": "unchanged"
+  },
+  "source_applicability_at_current_implementation": {
+    "observation": "CPU.3e managed memory owner",
+    "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+    "status": "changed",
+    "changed_paths": [
+      ".github/actions/native-test/action.yml",
+      "CMakeLists.txt",
+      "compiler/CMakeLists.txt",
+      "compiler/probes/native_abi.c",
+      "compiler/probes/native_abi_ir.h.in",
+      "compiler/probes/native_contract.c",
+      "compiler/src/compilation_profile.cpp",
+      "compiler/src/compilation_profile.h",
+      "compiler/src/diagnostics.def",
+      "compiler/src/lift/execution_checks.cpp",
+      "compiler/src/lift/execution_context.cpp",
+      "compiler/src/lift/image_memory.cpp",
+      "compiler/src/lift/lift.cpp",
+      "compiler/src/lift/lift.h",
+      "compiler/src/output/build_environment.cpp",
+      "compiler/src/output/build_environment.h",
+      "compiler/src/output/darwin.cpp",
+      "compiler/src/output/darwin.h",
+      "compiler/src/output/executable.cpp",
+      "compiler/src/output/executable.h",
+      "compiler/src/output/publication.cpp",
+      "compiler/src/output/publication.h",
+      "compiler/src/target/configuration.cpp",
+      "compiler/src/target/configuration.h",
+      "compiler/src/target/native_abi.cpp",
+      "compiler/src/target/native_abi.h",
+      "compiler/targets/darwin-arm64.json",
+      "runtime/CMakeLists.txt",
+      "runtime/README.md",
+      "runtime/include/forge/process.h",
+      "runtime/include/forge/runtime.h",
+      "runtime/src/compat/crt/fatal.cpp",
+      "runtime/src/compat/crt/standard_streams.cpp",
+      "runtime/src/compat/win32/console.cpp",
+      "runtime/src/compat/win32/services.cpp",
+      "runtime/src/compat/win32/standard_handles.cpp",
+      "runtime/src/compat/win32/standard_handles.h",
+      "runtime/src/compat/win32/virtual_memory.h",
+      "runtime/src/core/address_space.cpp",
+      "runtime/src/core/address_space.h",
+      "runtime/src/core/process.cpp",
+      "runtime/src/core/process_image.h",
+      "runtime/src/core/runtime.cpp",
+      "runtime/src/managed_process.cpp",
+      "runtime/src/native_abi_fields.def",
+      "runtime/src/native_archive.h",
+      "runtime/src/native_contract.cpp",
+      "runtime/src/native_contract.h",
+      "runtime/src/native_contract_values.def",
+      "runtime/src/native_member.h",
+      "runtime/src/native_target_observation.h",
+      "runtime/src/platform/darwin/host_memory.cpp",
+      "runtime/src/platform/darwin/io.h",
+      "runtime/src/platform/darwin/output.cpp",
+      "runtime/src/platform/darwin/output.h",
+      "runtime/src/platform/darwin/startup.cpp",
+      "runtime/src/platform/darwin/wait.cpp",
+      "runtime/src/platform/darwin/wait.h",
+      "runtime/src/platform/host/error.h",
+      "runtime/src/platform/host/memory.h",
+      "runtime/src/platform/host/output.h",
+      "runtime/src/platform/host/wait.h",
+      "runtime/src/startup.cpp",
+      "runtime/src/startup.h",
+      "tests/CMakeLists.txt",
+      "tests/fixtures/generate.py",
+      "tests/integration/memory_event_reference.py",
+      "tests/integration/memory_events.py",
+      "tests/integration/test_process.py",
+      "tests/support/abi_services.h",
+      "tests/support/process.cpp"
+    ]
+  },
+  "samples": {
+    "baseline": {
+      "total": 38,
+      "matching": 34,
+      "mismatches": [
+        {
+          "family": "rep-progress",
+          "group": "up-observed",
+          "index": 1,
+          "input": {
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "id": "zero-count",
+            "inputs": [
+              1,
+              0
+            ],
+            "profile": "P0+P2"
+          },
+          "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+          "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+        },
+        {
+          "family": "rep-progress",
+          "group": "up-public-control",
+          "index": 1,
+          "input": {
+            "expected": "return 1311768467463790320",
+            "id": "zero-count",
+            "inputs": [
+              1,
+              0
+            ],
+            "profile": "P0"
+          },
+          "expected": "return 1311768467463790320",
+          "actual": "guard 3"
+        },
+        {
+          "family": "rep-progress",
+          "group": "down-observed",
+          "index": 1,
+          "input": {
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "id": "zero-count",
+            "inputs": [
+              1,
+              0
+            ],
+            "profile": "P0+P2"
+          },
+          "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+          "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+        },
+        {
+          "family": "rep-progress",
+          "group": "down-public-control",
+          "index": 1,
+          "input": {
+            "expected": "return 1311768467463790320",
+            "id": "zero-count",
+            "inputs": [
+              1,
+              0
+            ],
+            "profile": "P0"
+          },
+          "expected": "return 1311768467463790320",
+          "actual": "guard 3"
+        }
+      ]
+    },
+    "o2": {
+      "total": 38,
+      "matching": 38,
+      "mismatches": []
+    }
+  },
+  "samples_equal_original_cpu3f_preservation_record": true,
+  "fixed_choice_diagnostics": [
+    {
+      "id": "fixed-freeze-repeat_to_address",
+      "kind": "diagnostic-choice",
+      "original_experiment": "experiments/009-repeat_to_address",
+      "original_ir": {
+        "sha256": "ec05c57e40123b2aea144afef2eb1b1bfdbd13e409133febcea7f564840e7de6",
+        "bytes": 23159
+      },
+      "change": {
+        "original": "freeze i64 poison",
+        "replacement": "freeze i64 0",
+        "occurrences": 8
+      },
+      "variants": {
+        "baseline": {
+          "ir": {
+            "sha256": "4cd435eb1007386a7f150d8fbac256ef0e4f634ac373c45497b5ac1187b38ed1",
+            "bytes": 23119
+          },
+          "object": {
+            "sha256": "245921bc9f0d61c49daf7d2737e20c9932bc1d8f97e8c1b320c7000095976112",
+            "bytes": 3208
+          },
+          "executable": {
+            "sha256": "91cda664010a11110335e5852d26204bd9f01fabe60cdc4c057455f01853da9a",
+            "bytes": 1118576
+          },
+          "output": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+          "mismatch_indices": [],
+          "expected_control_observed": true
+        },
+        "o2": {
+          "ir": {
+            "sha256": "6e843da736c33316253b4581af0a4f32aa196a9779d74f458640e3701eba93b5",
+            "bytes": 11237
+          },
+          "object": {
+            "sha256": "e90dffdfffd41ef6c796dd39adf3ce89a10099d81a5c6e77e30f9e3b286ca52f",
+            "bytes": 3048
+          },
+          "executable": {
+            "sha256": "972b776e4772c0abed4045749fca05daf0aa00a815e0b7e50fe033935e74b010",
+            "bytes": 1118536
+          },
+          "output": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+          "mismatch_indices": [],
+          "expected_control_observed": true
+        }
+      },
+      "qualification_evidence": false
+    },
+    {
+      "id": "fixed-freeze-repeat_down_to_address",
+      "kind": "diagnostic-choice",
+      "original_experiment": "experiments/011-repeat_down_to_address",
+      "original_ir": {
+        "sha256": "798be4538fd26d910103119a2151c0a2ab4d1cf831fae5d6b6492e7a21a3b77a",
+        "bytes": 23936
+      },
+      "change": {
+        "original": "freeze i64 poison",
+        "replacement": "freeze i64 0",
+        "occurrences": 8
+      },
+      "variants": {
+        "baseline": {
+          "ir": {
+            "sha256": "dc5e216f866476c3184687ba6b35a22003f7ba8302ab2b88d5cf495f0158d8a8",
+            "bytes": 23896
+          },
+          "object": {
+            "sha256": "7d8d58441bca48322973820a92a021a47aaf505892745573d18ec20d09aa1c56",
+            "bytes": 3208
+          },
+          "executable": {
+            "sha256": "6593d87014cc89b9695e0be6cfc6f66afd65bc89af02e03624fb7e33348bc0d0",
+            "bytes": 1118576
+          },
+          "output": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+          "mismatch_indices": [],
+          "expected_control_observed": true
+        },
+        "o2": {
+          "ir": {
+            "sha256": "fed7bda1f22c31e35b5902443beb0accc41404ad517cec6c6b892d57f3921a78",
+            "bytes": 11446
+          },
+          "object": {
+            "sha256": "690c4520783c5fd0a1f59a385e46ffbaf98404e503077ae74476327f09c9d400",
+            "bytes": 3064
+          },
+          "executable": {
+            "sha256": "0b77e0a8bba478552300a8aaefd66e9a2c287699e5b48fe66ee7d4e6e51f66f8",
+            "bytes": 1118536
+          },
+          "output": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+          "mismatch_indices": [],
+          "expected_control_observed": true
+        }
+      },
+      "qualification_evidence": false
+    }
+  ],
+  "fixed_choice_payloads_and_original_ir_validated": true,
+  "fixed_choice_scope": "retained independent diagnostic copies; no original outcome replacement or instruction rerun",
+  "qualification_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "tests/differential/qualification.py",
+    "--format",
+    "json",
+    "--target",
+    "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+    "--base-ref",
+    "99d28e6b99158b9f6bb2b03a561e2728364f893b",
+    "--memory-event-receipt",
+    "build/tmp/cpu3f1-validation/historical/cpu3e-original/managed-observations.json",
+    "--require-qualified",
+    "x86-64.observation.managed-rep-progress"
+  ],
+  "qualification_exit_code": 2,
+  "qualification_validation_failures": [
+    "x86-64.observation.managed-rep-progress: support expansion requires qualified current evidence; derived unqualified"
+  ],
+  "qualification": "unavailable: historical v1 lacks the strengthened stage/publication contract",
+  "qualification_effect": "none; all four original supplemental baseline failures remain unresolved; historical v1 lacks v2 stage binding; no native macOS execution asserted"
+}

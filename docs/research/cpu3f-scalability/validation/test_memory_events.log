@@ -1,0 +1,26 @@
+test_byte_extent_and_marks (__main__.CaseContract.test_byte_extent_and_marks) ... ok
+test_complete_bounded_matrix (__main__.CaseContract.test_complete_bounded_matrix) ... ok
+test_crossing_success_is_not_claimed (__main__.CaseContract.test_crossing_success_is_not_claimed) ... ok
+test_logical_identity_does_not_depend_on_placement (__main__.CaseContract.test_logical_identity_does_not_depend_on_placement) ... ok
+test_prior_effect_is_distinct_from_sentinel (__main__.CaseContract.test_prior_effect_is_distinct_from_sentinel) ... ok
+test_rep_progress_and_zero_count_are_different_obligations (__main__.CaseContract.test_rep_progress_and_zero_count_are_different_obligations) ... ok
+test_unknown_family_and_outside_window_reject (__main__.CaseContract.test_unknown_family_and_outside_window_reject) ... ok
+test_only_existing_observation_calls_are_inserted (__main__.ObservationContract.test_only_existing_observation_calls_are_inserted) ... ok
+test_stale_or_duplicate_observer_refuses (__main__.ObservationContract.test_stale_or_duplicate_observer_refuses) ... ok
+test_actual_command_boundaries_and_publication_are_bound (__main__.RawEvidence.test_actual_command_boundaries_and_publication_are_bound) ... ok
+test_actual_failed_process_is_retained (__main__.RawEvidence.test_actual_failed_process_is_retained) ... ok
+test_artifact_identity_is_relative_and_exact (__main__.RawEvidence.test_artifact_identity_is_relative_and_exact) ... ok
+test_changed_publication_source_is_rejected (__main__.RawEvidence.test_changed_publication_source_is_rejected) ... ok
+test_fresh_destination_and_explicit_configuration_required (__main__.RawEvidence.test_fresh_destination_and_explicit_configuration_required) ... ok
+test_infrastructure_failure_is_retained (__main__.RawEvidence.test_infrastructure_failure_is_retained) ... ok
+test_input_mutation_during_actual_command_cannot_pass (__main__.RawEvidence.test_input_mutation_during_actual_command_cannot_pass) ... ok
+test_stale_output_is_rejected_before_execution (__main__.RawEvidence.test_stale_output_is_rejected_before_execution) ... ok
+test_successful_no_output_process_is_rejected (__main__.RawEvidence.test_successful_no_output_process_is_rejected) ... ok
+test_supplemental_runner_preserves_actual_failure_and_timeout (__main__.RawEvidence.test_supplemental_runner_preserves_actual_failure_and_timeout) ... ok
+test_timeout_is_not_a_guest_fault (__main__.RawEvidence.test_timeout_is_not_a_guest_fault) ... ok
+test_unattempted_variants_have_no_fabricated_commands (__main__.RawEvidence.test_unattempted_variants_have_no_fabricated_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.369s
+
+OK

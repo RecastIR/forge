@@ -1,0 +1,2206 @@
+{
+  "schema": "forge.cpu3f1-qualification-preservation.v1",
+  "reviewed_revision": "99d28e6b99158b9f6bb2b03a561e2728364f893b",
+  "implementation_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "counts": {
+    "claims": 26,
+    "semantic_obligations": 139,
+    "retained_observation_contracts": 161,
+    "active_observation_contracts": 18,
+    "named_hosted_requirements": 18
+  },
+  "qualification_documents": [
+    {
+      "path": "tests/differential/qualification-associations.json",
+      "sha256": "89d10107482bc89c64e52c01000408718d93b58017751bef5efd3d654f36a36c",
+      "bytes": 1236153,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "path": "tests/differential/qualification-baseline.json",
+      "sha256": "d0270cd89168f8e7ae1eaddf26d3dca75aaa70a25146609e05e3ecb6ead6419e",
+      "bytes": 755408,
+      "unchanged_from_reviewed_revision": true
+    }
+  ],
+  "retained_contracts": [
+    {
+      "id": "managed.crossing-rejection.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "86c659c9ccb651d888fafb12c8cff4964e13dac5abb9dc3676408622ebe40bbb",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.crossing-rejection.v2",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "e5937d6f15b76c9ace0aaf65d5d3f96ea40f9c6a104eada70c20979afd27197b",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.crossing-rejection.v3",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "2feef567e79e3a58d01015fd9cf462f6cdadbbeb6363cfa758669c40ace1d75a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.crossing-rejection.v4",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "dd285cabacdd623dcafc88428e007196595bea409c478bbdc1eafaacc6e03cc1",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.crossing-rejection.v5",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "a24a525e2c7aa2b3629de7ff073024ac991f64080c72204dcecada960a01010e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.crossing-rejection.v6",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "7807cebbf9291bb966b1b0db819966a40bc8f07a83edc56913a58781ba6615a8",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v2",
+      "case": "managed/exact-width",
+      "contract_sha256": "79c50ad28e8bf62b5facd25438228701c967353935b209563f4403b892dd3cd6",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v3",
+      "case": "managed/exact-width",
+      "contract_sha256": "fae133bf13ccb1810374464fc56ee81a64523ffbaf9c85d2e572e1afd65fe90e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v4",
+      "case": "managed/exact-width",
+      "contract_sha256": "2d1b1e266ecde16a44c75a81badb2879caaed04578608db337a0b76a6a471feb",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v5",
+      "case": "managed/exact-width",
+      "contract_sha256": "6dc2a2f404a75be0d3819a2ef13b8fa98fa8ca8f0682a86f34f15420f47687d3",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.exact-width.v6",
+      "case": "managed/exact-width",
+      "contract_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "7abab92e7e53c2f16be8ecf69e840d8b5b4596768d4df96609d937b9fbcb0248",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v2",
+      "case": "managed/prior-store",
+      "contract_sha256": "308f302933f0b5de789a264ab6a1ee35a4f2f555d39ca25adc5af377347b33fd",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v3",
+      "case": "managed/prior-store",
+      "contract_sha256": "55436482ee69d1a63214c901e68313ed3e7cab9930ef91f36906de6f48f7381d",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v4",
+      "case": "managed/prior-store",
+      "contract_sha256": "1b8c90e950e28319b32690f54f4817624c4d75c585df5ec4e85f25674905380a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v5",
+      "case": "managed/prior-store",
+      "contract_sha256": "d5922c69aa1b085cf97e6dced79ff58a03d85d0699580fb17e9dc2c72e717acc",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.prior-store.v6",
+      "case": "managed/prior-store",
+      "contract_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "b037a7b53882af8afd1cd4747534b71bb9dd9f1abe2f557c8f97df874d1c2f61",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v2",
+      "case": "managed/rep-progress",
+      "contract_sha256": "79ac537557c1e1dda753f45668872f28be7ae46527a41a195b4be8dd89535d6b",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v3",
+      "case": "managed/rep-progress",
+      "contract_sha256": "45fbdee792e3801e693471ab18b7794337757c0b9a45eed33cadfe0b7a1f58f8",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v4",
+      "case": "managed/rep-progress",
+      "contract_sha256": "083aa014606cf08d8ff3148eab0fea50e762074b950be04962f784b6bc721d8f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v5",
+      "case": "managed/rep-progress",
+      "contract_sha256": "9fb385cf82a43766141b0be46c4502d967ac08859c7f8813c9586c1080a8f0ed",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.rep-progress.v6",
+      "case": "managed/rep-progress",
+      "contract_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "abfc43bd3ea6adbe50c02375c3ab5c0c0f41fe81716fb7164865c504ac9183a5",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v2",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "8f023e541e881f6fe78b7802d2e1a42437a5349c9b691c95753a53e216a5585a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v3",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "bcc75d786500e8c6e7fbf09e13ceddb0569c8d773480cc74db1cd9d53465df12",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v4",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v5",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "managed.scalar-faults.v6",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b1.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "5870fbb557e51b8ba7d737d031d9535d504e5af178c2857e856e88c7b6e6a51f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b2.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "3892d4ba501d785d4eeeb7a4a2509b7a636a0cb6f4134955a0d8ad40db6296c6",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b2.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "524f8be8c8743114e520a1b8f70be3788a898c5f564753355ad91cc31f736de3",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.host1a.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "9d6b99a6df181a670a7459c1cd43d37f521dda25c969b88dbf69f657fe9a20ec",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.host1a.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "809ef811c9d57e27bfdfc533475429787296cfecdf2e53cb0451536eec1ba5ed",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.host1a.v3",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "3c1d373d8a1c316d49400033ead862dd73d5cc36f8fbfafc734ef7924ee50967",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "ee9b9f6c1d7bfb765ddc7c591a0ee08a38da5bb5b864525f7065bea861224e4b",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v3",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "ba40460847adcc618157e01468368fe5b31fd18f61ee7a9dff7c19e56541fb55",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v4",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v5",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v6",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v7",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "797c8f9425e26977369b364cd1211f6552230289fc276fddfcbd048df187ae70",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b2.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "d53cd7ecffb41081454f751a2edd6a0aff18caa30bac0734229ef41faeb54b79",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b2.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "d86b12d5d9dd5df32e7c27fb5e3d2f8ef65d03805badb0c787d4ac03e6326832",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.host1a.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "7311e6c16103ecfcb5f41f8b40445b20cad6c173ffef8ec07122782e4317f543",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.host1a.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "7a8f933ba0d7416e12d6a84d31968c4dafe5ebc5988a404dc6a013533a889d9a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.host1a.v3",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "de7a05a86b959d88bdb37ce14bf2b39f29d07627928b46a032979574baff4c0e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "0f605d5c1a8c033052cddd260c011e36c3f4b36d3c74bf4c3fed7f3506b417f3",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v3",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v4",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "2b131b423f3872e6a3b759797d982dff85a170422d01c85c5b8f04f52f654ccd",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b2.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "3b6c6a587591765fd8a07b9a50829b6ebdc27118ec6c038c3abe1bd1f74fc131",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "13d1706cb7adb201ee32d97a10f780b86a2cf0e62b361ecf111bef09c9c2d287",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.host1a.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "98dcbe57bfe8603a7a4396db022077ed0dc77f387829cfc9f54ead5a4605ec2d",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.host1a.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "9ceafee093bb54ff2f3082741faaa107c4426d7beac9f8703ab1e65ac3e9612e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.host1a.v3",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "9306c09669dcab2c3bf3f7129783eb9ae60922f5eafabf35a045d7e9f5768a51",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "6154b125eb46701613a25fa092c7bf28516ecb23adf677a21f5b044a751e44e3",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "e444570f9527ff6c22bd6e8f3ece3aa588e2707c34f681ca6fee0817091c5027",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b2.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "83422785812354c3f1eee1b760bfc259f272e5a6cd64dcf76db498b4acca8c4f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "3fd16b3af95eec6bedbc68c143e8d15a4620a09dc897a3d33cd8e5d3e9b4de8d",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.host1a.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "3debebce4074fbe5559f392d21b8812346cc47b7e8f462d3d20a8109b9e501a7",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.host1a.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "f24985f795253d1c6708134475523a6255e5b6f88ce3f16dea96d786187c35f9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.host1a.v3",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "42390ec4e37f6f880de4d702318d46ac98c02ff9291d9ba878eef5aed2304578",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "daf804730ee1dd5ad2d63b46fe1d75c345710fec91eb357614f5e370dac5f595",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "25791700321b9d6bfa99f5a5cc3741b342ed5272ea3f14d40fab223acf612142",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b2.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "18827f610044a9229a84938357cbdded00b4ad163b4fdba46143a52cd2503889",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "63714382ba3e73be71b3a922c3adeca45857b982562bdfa6c48e0274aa92b249",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.host1a.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "bfe0a591251f5a7495a1251e816fe158ed838badbd8952b03ca1f010471feab4",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.host1a.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "aa2e81b5d590be5fa6275859bf979e979055a106f02285e6809529af5498f75a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.host1a.v3",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "30b4f810aad731c68ff0938f2017d1fcb04770789061039ddc9bf41999f7e435",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "ba7a747c92f512fa7cd5634196671b983b4a810ed00a07e39be21a4415dcbd8c",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "7cc67239870c59bd357e6364d959970175e2f215596a2c1e5a1943e7606eb0ca",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b2.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "a6ab19483c4de889eb33c28d38aa12b334d37e0e6bef18683d465386b0c8e962",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b2.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "eab1099a5df1e82db9fb42775a80fe63e6032b3e12df9d2b1b75d9f3c3d43f28",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.host1a.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "7415f6bf1458140fe2313e86f9d31e3115a83fa59fca56628c87aa81a1d804a7",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.host1a.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "0c266d24be83efb5e125b53257c92c9046b19815945e6ff6c8d45f7761cbca1e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.host1a.v3",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "97d123bca8bc3dbb59e553a7af14338de90458169f02caa3b3826ed72de2cb6f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "2a2a52c01ceb9fcec67ac9d01f3dc4ff9fa303e0dc1c332148164f530c6935e8",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "1c17c218c071fa6292714e90dc5f56982006ff254a3d4101597c862e3c296865",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "4946a37fc63c44c6560fb7eee8d26a3aaa8d01e82849fd72bc952215d9a69424",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "449dcccfddd496660c54de507260dd563bec054cb0f8ea4d339114c7882c4bc3",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "c493a7d11fb3298f380c554e14ada9167bd8d559e020ce7926013804e779622e",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.host1a.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "954385718c4460f616b77e228e46ba4636424001c57f9a503e2e588a513825c7",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.host1a.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "e58d655f3c6b9b923010125c09b4b5587a210a9f7ccf285cd81d4d8224963aba",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "fbdbc0006b59005719d0051f110d0598b567540b594d631c90e6753a40aba221",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "4448936bedf9546541249905cd23f2ea93094e4d14320f3aea7c684329c2a1d6",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "b97497fb8f3e906fb9e989988dfe594eefea4bdd907be9e48da2254a2c57d1aa",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "a0296aa663ecbf60c808bb10d7841be19cf4f0d6ad144028fdb5509f9fe9079e",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "620c14935bc63dc97a168ae6a5a4fc027c59677ec4e9acba7e2a9768469ee3f5",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "be7d1980fceb3f97997575a6ce1065cbcd9b1c6c26003668733ce4385892dca1",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "b99a5864a0d611dee5646db5837f9f2713b0c7959e7c31f0ff52f89f603e35b9",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "a829f725f5eee040d7671de31d2234a3c90642f9112bc9da38a92432dcdc136d",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "b4deb7f3fe406c8b3b15b662a8a11f82d904d7ef9c801645795b963ba90d4b67",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "69d9a81ea82e467dc14b2d311066283645f3388673c189756d41c57f311f10cd",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "721b28c24953ab599d10353ad6a18fe91335c25872468974b8f28afe5c210b57",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "1aa0f2764d76084188d806fa65e96b73e5e7d93c18d72b4b556c48f2b5d98bfb",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "79f6e99fee90c5d43e85d48789f80d690a91e4bf2cc3c79aa1b972dd870432ab",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "f7ecc7423d68e00481a8dec9ebb061cb79a0947bcb520e32022d0450352d7858",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "dd9912fb7753fd9c96c44a7ca5234913b5171fb3eb116758d185babb22c0ca2c",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "b848574d05b7792803d6e1fc9b1cc1ecbf40a3814e51fcdabf24253f58765e11",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.host1a.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "1a0bd453fc2d580ec79ef7dfa1e48e143dc611440b3afb242af7e2cf6c592bd0",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.host1a.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "cc8b7ab8172e24a52a30171b9f8395f72190546b715286020af925ee50ccc798",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "eab896cc54037bbf79878136a170c490724335f32def59bdb9b527c7f699ddf5",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "06803439d5c4bcd569bdc334b0e04c2ce9a76e8805f841de034c31b9ae650ba4",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "3a1fc8e4c2c32b91ec59f4bc6da0b65d344ddef2dcd1a5a15e7fedb2b160d97f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "562019c473106d597d43e629fdbdb364d28cd472ac6ff112b6aa474dca050acb",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.host1a.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "471413cb83da62d717ab3adfbb961616a5f7dabd1797a47790e7795cb44234c2",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.host1a.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "0ff11e7d90b67340832d5523f821c1bbd87aec35586292466ebe696802608d86",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "5530e5a9f3185e1c16a240b1d9f422ebf5a0ffcfb2ea038371f76d5713d58827",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b1.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "0f7824562d46636042c534fbfb9bb5896bdf5a71e394b93d5e794fdb17a2a190",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b2.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "7363918ff2aa4918fd451425824147e07cf7773f68e8491a34591d20d0eb79d5",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "9843e6213816303ef38ef9a1d622ed5dd39efae4c49cce36b21d8501654f2b83",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.host1a.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "0b524af37c760d2cf7e3165980b16de898156395ad3cd2c54e72e7525f012686",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.host1a.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "eee3b51f1169347992d516fad26e7be1c51d1d43c606335e6ff4a2e4c49c4c27",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b1.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "c8de1bc537e65f208475cd114b93fc4a03fe6f631e5f7ebedb4c5c80e661b811",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b2.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "f5fc7801fefe9d20f2c3be60d20d039e9387478453d5428b561d9c954c08dc73",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b2.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "d96fc4cc7052b10a8b63657ef74500af74d63ccfdb94db6745930e25e695bc03",
+      "active": true,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.host1a.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "2e34796c9cf6bc243d4cd703e4dfe6c3e5e9bed08c77ce8c62d1fb1c560bc0a5",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.host1a.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "cde36170e517a57a58f363b3fc59938af15a4c3ab20cba007bbab7a36243f827",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.host1a.v3",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "1023e89ac3b7958a3ceaacd18c9c7a9ceb208818bbb75e8dea4b44bd8da9ad20",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "1b942aacf1c7585ee8148694ba378b8a53be3e76769ac4966c6c34bba0bc31e6",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v3",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "9c1f3bc861fcb3918ab08c91fc75a529158c191b7b4f5d3da917b59355575a72",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v4",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v5",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v6",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v7",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "active": false,
+      "complete_body_digest_validated": true,
+      "unchanged_from_reviewed_revision": true
+    }
+  ],
+  "prior_form_transitions": 361,
+  "prior_observation_transitions": 267,
+  "all_prior_transition_records_byte_preserved": true,
+  "new_transitions": 0,
+  "changed_implementation_paths": [
+    "docs/research/cpu3f-scalability/capture_campaign.py",
+    "tests/differential/campaign_evidence.py",
+    "tests/differential/campaign_execution.py",
+    "tests/differential/test_campaign_evidence.py",
+    "tests/differential/test_campaign_incomplete.py",
+    "tests/differential/test_campaign_preparation.py"
+  ],
+  "active_contracts": [
+    {
+      "id": "managed.crossing-rejection.v6",
+      "case": "managed/crossing-rejection",
+      "source_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "cmake/llvm.cmake",
+        "cmake/native_archive.cmake",
+        "cmake/native_target.cmake",
+        "cmake/native_target.h.in",
+        "cmake/runtime_target.cmake",
+        "compiler/CMakeLists.txt",
+        "docs/research/cpu3e-memory-events/capture_linux.py",
+        "runtime/CMakeLists.txt",
+        "tests/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/qualification_observations.py",
+        "tests/differential/reference/amsg_exit.py",
+        "tests/differential/reference/crt_streams.py",
+        "tests/differential/reference/lifecycle.py",
+        "tests/differential/test_memory_dependencies.py",
+        "tests/differential/test_memory_qualification.py",
+        "tests/fixtures/generate.py",
+        "tests/fixtures/image.s",
+        "tests/fixtures/provider_pair.py",
+        "tests/fixtures/stack.s",
+        "tests/integration/execution_observation.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/native_inputs.py",
+        "tests/integration/pe_layout.py",
+        "tests/integration/test_memory_event_reference.py",
+        "tests/integration/test_memory_events.py",
+        "tests/integration/test_memory_variants.py",
+        "tests/integration/test_process.py",
+        "tests/integration/unicorn_reference.py",
+        "tests/support/abi_services.cpp",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp",
+        "tests/unit/lift.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "managed.exact-width.v6",
+      "case": "managed/exact-width",
+      "source_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "cmake/llvm.cmake",
+        "cmake/native_archive.cmake",
+        "cmake/native_target.cmake",
+        "cmake/native_target.h.in",
+        "cmake/runtime_target.cmake",
+        "compiler/CMakeLists.txt",
+        "docs/research/cpu3e-memory-events/capture_linux.py",
+        "runtime/CMakeLists.txt",
+        "tests/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/qualification_observations.py",
+        "tests/differential/reference/amsg_exit.py",
+        "tests/differential/reference/crt_streams.py",
+        "tests/differential/reference/lifecycle.py",
+        "tests/differential/test_memory_dependencies.py",
+        "tests/differential/test_memory_qualification.py",
+        "tests/fixtures/generate.py",
+        "tests/fixtures/image.s",
+        "tests/fixtures/provider_pair.py",
+        "tests/fixtures/stack.s",
+        "tests/integration/execution_observation.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/native_inputs.py",
+        "tests/integration/pe_layout.py",
+        "tests/integration/test_memory_event_reference.py",
+        "tests/integration/test_memory_events.py",
+        "tests/integration/test_memory_variants.py",
+        "tests/integration/test_process.py",
+        "tests/integration/unicorn_reference.py",
+        "tests/support/abi_services.cpp",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp",
+        "tests/unit/lift.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "managed.prior-store.v6",
+      "case": "managed/prior-store",
+      "source_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "cmake/llvm.cmake",
+        "cmake/native_archive.cmake",
+        "cmake/native_target.cmake",
+        "cmake/native_target.h.in",
+        "cmake/runtime_target.cmake",
+        "compiler/CMakeLists.txt",
+        "docs/research/cpu3e-memory-events/capture_linux.py",
+        "runtime/CMakeLists.txt",
+        "tests/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/qualification_observations.py",
+        "tests/differential/reference/amsg_exit.py",
+        "tests/differential/reference/crt_streams.py",
+        "tests/differential/reference/lifecycle.py",
+        "tests/differential/test_memory_dependencies.py",
+        "tests/differential/test_memory_qualification.py",
+        "tests/fixtures/generate.py",
+        "tests/fixtures/image.s",
+        "tests/fixtures/provider_pair.py",
+        "tests/fixtures/stack.s",
+        "tests/integration/execution_observation.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/native_inputs.py",
+        "tests/integration/pe_layout.py",
+        "tests/integration/test_memory_event_reference.py",
+        "tests/integration/test_memory_events.py",
+        "tests/integration/test_memory_variants.py",
+        "tests/integration/test_process.py",
+        "tests/integration/unicorn_reference.py",
+        "tests/support/abi_services.cpp",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp",
+        "tests/unit/lift.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "managed.rep-progress.v6",
+      "case": "managed/rep-progress",
+      "source_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "cmake/llvm.cmake",
+        "cmake/native_archive.cmake",
+        "cmake/native_target.cmake",
+        "cmake/native_target.h.in",
+        "cmake/runtime_target.cmake",
+        "compiler/CMakeLists.txt",
+        "docs/research/cpu3e-memory-events/capture_linux.py",
+        "runtime/CMakeLists.txt",
+        "tests/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/qualification_observations.py",
+        "tests/differential/reference/amsg_exit.py",
+        "tests/differential/reference/crt_streams.py",
+        "tests/differential/reference/lifecycle.py",
+        "tests/differential/test_memory_dependencies.py",
+        "tests/differential/test_memory_qualification.py",
+        "tests/fixtures/generate.py",
+        "tests/fixtures/image.s",
+        "tests/fixtures/provider_pair.py",
+        "tests/fixtures/stack.s",
+        "tests/integration/execution_observation.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/native_inputs.py",
+        "tests/integration/pe_layout.py",
+        "tests/integration/test_memory_event_reference.py",
+        "tests/integration/test_memory_events.py",
+        "tests/integration/test_memory_variants.py",
+        "tests/integration/test_process.py",
+        "tests/integration/unicorn_reference.py",
+        "tests/support/abi_services.cpp",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp",
+        "tests/unit/lift.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "managed.scalar-faults.v6",
+      "case": "managed/scalar-faults",
+      "source_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "cmake/llvm.cmake",
+        "cmake/native_archive.cmake",
+        "cmake/native_target.cmake",
+        "cmake/native_target.h.in",
+        "cmake/runtime_target.cmake",
+        "compiler/CMakeLists.txt",
+        "docs/research/cpu3e-memory-events/capture_linux.py",
+        "runtime/CMakeLists.txt",
+        "tests/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_evidence.py",
+        "tests/differential/qualification_observations.py",
+        "tests/differential/reference/amsg_exit.py",
+        "tests/differential/reference/crt_streams.py",
+        "tests/differential/reference/lifecycle.py",
+        "tests/differential/test_memory_dependencies.py",
+        "tests/differential/test_memory_qualification.py",
+        "tests/fixtures/generate.py",
+        "tests/fixtures/image.s",
+        "tests/fixtures/provider_pair.py",
+        "tests/fixtures/stack.s",
+        "tests/integration/execution_observation.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/native_inputs.py",
+        "tests/integration/pe_layout.py",
+        "tests/integration/test_memory_event_reference.py",
+        "tests/integration/test_memory_events.py",
+        "tests/integration/test_memory_variants.py",
+        "tests/integration/test_process.py",
+        "tests/integration/unicorn_reference.py",
+        "tests/support/abi_services.cpp",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp",
+        "tests/unit/lift.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b2.v2",
+      "case": "differential/arithmetic/flag_add",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_flag_add.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b2.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_observe_add_byte.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_architectural_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_observe_mov_ah.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_architectural_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_observe_mov_ax.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_architectural_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b2.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_observe_mov_eax.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_architectural_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b2.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/architectural_observations.S",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_observe_shr_dword.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_architectural_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_alias.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_carry_borrow.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_flag_preserve.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_join.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_shift.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b2.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_sequence_stack.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/test_sequence_observations.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b2.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "source_paths": [
+        "CMakeLists.txt",
+        "cmake/dependencies.cmake",
+        "cmake/llvm.cmake",
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/caller_tables.py",
+        "tests/differential/comparison.py",
+        "tests/differential/coverage_report.py",
+        "tests/differential/differential.py",
+        "tests/differential/evidence.py",
+        "tests/differential/fixture_images.py",
+        "tests/differential/fixtures/CMakeLists.txt",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h",
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/differential/fixtures/arithmetic/integer_driver.c",
+        "tests/differential/fixtures/arithmetic/operand.h",
+        "tests/differential/fixtures/streams.h",
+        "tests/differential/lift_diagnostics.py",
+        "tests/differential/manifests.py",
+        "tests/differential/manifests/arithmetic_shift_dword.json",
+        "tests/differential/native.py",
+        "tests/differential/reference/artifacts.py",
+        "tests/differential/reference/capture.c",
+        "tests/differential/reference/docker_wine.py",
+        "tests/differential/reference/guest.py",
+        "tests/differential/reference/protocol.py",
+        "tests/differential/reference/run.py",
+        "tests/differential/toolchain/Dockerfile",
+        "tests/differential/toolchain/windows-x64.cmake",
+        "tests/integration/pe_layout.py",
+        "tests/support/decimal_pairs.cpp"
+      ],
+      "changed_dependencies": []
+    }
+  ],
+  "active_contract_dependency_changes": [],
+  "qualification_change": "none; CPU.3f remains experimental and supplies no qualified cells",
+  "named_hosted_requirements": [
+    "x86-64.observation.differential-flag-add",
+    "x86-64.observation.differential-shift-dword",
+    "x86-64.observation.differential-observe-add-byte",
+    "x86-64.observation.differential-observe-mov-ah",
+    "x86-64.observation.differential-observe-mov-ax",
+    "x86-64.observation.differential-observe-mov-eax",
+    "x86-64.observation.differential-observe-shr-dword",
+    "x86-64.sequence.differential-sequence-alias",
+    "x86-64.sequence.differential-sequence-carry-borrow",
+    "x86-64.sequence.differential-sequence-flag-preserve",
+    "x86-64.sequence.differential-sequence-shift",
+    "x86-64.sequence.differential-sequence-join",
+    "x86-64.sequence.differential-sequence-stack",
+    "x86-64.observation.managed-scalar-faults",
+    "x86-64.observation.managed-exact-width",
+    "x86-64.sequence.managed-prior-store",
+    "x86-64.observation.managed-rep-progress",
+    "x86-64.observation.managed-crossing-rejection"
+  ],
+  "protected_scope_paths": [
+    ".github",
+    "CMakeLists.txt",
+    "CMakePresets.json",
+    "Makefile",
+    "cli",
+    "cli/CMakeLists.txt",
+    "cmake",
+    "compiler",
+    "compiler/CMakeLists.txt",
+    "runtime",
+    "runtime/CMakeLists.txt",
+    "tests/CMakeLists.txt",
+    "tests/differential/fixtures",
+    "tests/differential/fixtures/CMakeLists.txt",
+    "tests/fixtures"
+  ],
+  "protected_tracked_files": 350,
+  "protected_changes": [],
+  "protected_working_tree_changes": [],
+  "protected_git_objects": [
+    {
+      "path": ".github",
+      "reviewed_git_object": "67c8904feefa53f338aef42b1912e3c64a5c1fad",
+      "current_git_object": "67c8904feefa53f338aef42b1912e3c64a5c1fad",
+      "unchanged": true
+    },
+    {
+      "path": "CMakeLists.txt",
+      "reviewed_git_object": "54cfd8c579b51b45cce3c5f84bce47a509f4ef0b",
+      "current_git_object": "54cfd8c579b51b45cce3c5f84bce47a509f4ef0b",
+      "unchanged": true
+    },
+    {
+      "path": "CMakePresets.json",
+      "reviewed_git_object": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+      "current_git_object": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+      "unchanged": true
+    },
+    {
+      "path": "Makefile",
+      "reviewed_git_object": "8b18dbe334f307b9d0c99a06ea2073f58bf6fe2c",
+      "current_git_object": "8b18dbe334f307b9d0c99a06ea2073f58bf6fe2c",
+      "unchanged": true
+    },
+    {
+      "path": "cli",
+      "reviewed_git_object": "efedce83578dc4f7d8fd785eda7dded0ff2df832",
+      "current_git_object": "efedce83578dc4f7d8fd785eda7dded0ff2df832",
+      "unchanged": true
+    },
+    {
+      "path": "cli/CMakeLists.txt",
+      "reviewed_git_object": "99ee4332e0232740752811be0773d6ab0534c694",
+      "current_git_object": "99ee4332e0232740752811be0773d6ab0534c694",
+      "unchanged": true
+    },
+    {
+      "path": "cmake",
+      "reviewed_git_object": "f78ae557903bbf6d4c95af399ba0de138fd79d48",
+      "current_git_object": "f78ae557903bbf6d4c95af399ba0de138fd79d48",
+      "unchanged": true
+    },
+    {
+      "path": "compiler",
+      "reviewed_git_object": "485d1d1a53f326083da86edc7eec030ce9053516",
+      "current_git_object": "485d1d1a53f326083da86edc7eec030ce9053516",
+      "unchanged": true
+    },
+    {
+      "path": "compiler/CMakeLists.txt",
+      "reviewed_git_object": "63093957ff1639c6321463004901c468b703415e",
+      "current_git_object": "63093957ff1639c6321463004901c468b703415e",
+      "unchanged": true
+    },
+    {
+      "path": "runtime",
+      "reviewed_git_object": "4dc261dfa7f70d9bd57e2502bde197452800fdbf",
+      "current_git_object": "4dc261dfa7f70d9bd57e2502bde197452800fdbf",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/CMakeLists.txt",
+      "reviewed_git_object": "a1cdb32cfdfba143b6841b4225918bccf18afb4f",
+      "current_git_object": "a1cdb32cfdfba143b6841b4225918bccf18afb4f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "reviewed_git_object": "ae191e252a9bdf6ca29a55c9a08964fc5679fb45",
+      "current_git_object": "ae191e252a9bdf6ca29a55c9a08964fc5679fb45",
+      "unchanged": true
+    },
+    {
+      "path": "tests/differential/fixtures",
+      "reviewed_git_object": "4330330b660373764dfb8e1f7c0ce8f55e196d9a",
+      "current_git_object": "4330330b660373764dfb8e1f7c0ce8f55e196d9a",
+      "unchanged": true
+    },
+    {
+      "path": "tests/differential/fixtures/CMakeLists.txt",
+      "reviewed_git_object": "a406a29c93dd6b6f20e7445f6e9bab65bbaac273",
+      "current_git_object": "a406a29c93dd6b6f20e7445f6e9bab65bbaac273",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures",
+      "reviewed_git_object": "403b81cc13144dbc92b8980fe9bdfa3b35cc9e83",
+      "current_git_object": "403b81cc13144dbc92b8980fe9bdfa3b35cc9e83",
+      "unchanged": true
+    }
+  ],
+  "campaign_historical_source_files": 119,
+  "campaign_current_source_files": 120,
+  "campaign_added_source_paths": [
+    "docs/research/guest-instruction-qualification/execution_evidence.py"
+  ],
+  "campaign_removed_source_paths": [],
+  "source_scope_note": "Existing native reference stage validator is newly explicit in v2; corrected campaign files are outside active ordinary/managed contract dependency sets."
+}

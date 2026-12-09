@@ -1,0 +1,42 @@
+{
+  "schema": "forge.cpu3f1-hosted-review.v1",
+  "run_id": 48301554141,
+  "url": "https://github.com/RecastIR/forge/actions/runs/48301554141",
+  "scope": "Read-only inspection of the existing reviewed run; no task-owned native allocation or rerun.",
+  "records": [
+    {
+      "job": 148296715934,
+      "profile": "macos-dev",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48301554141/job/148296715934",
+      "excerpt_file": "native-job-148296715934-excerpt.log"
+    },
+    {
+      "job": 148296715911,
+      "profile": "macos-sanitize",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48301554141/job/148296715911",
+      "excerpt_file": "native-job-148296715911-excerpt.log"
+    }
+  ],
+  "remaining": [
+    {
+      "finding": "compilation_scalability_summary timed out at the unchanged 30-second CTest limit on both native profiles",
+      "owner": "BUILD/compilation measurement"
+    },
+    {
+      "finding": "build_config nested standalone runtime_contract failed: Guest thread access or destruction violated its lifetime contract",
+      "owner": "runtime lifecycle/CONC and BUILD integration"
+    },
+    {
+      "finding": "Tested native products publication skipped after native test failure",
+      "owner": "existing native producer acceptance; no publication weakening"
+    },
+    {
+      "finding": "Independent CPU and combined hosted acceptance incomplete",
+      "owner": "CPU/CI after tested native producer prerequisites"
+    },
+    {
+      "finding": "Separate Windows executable-reference and lifecycle-observer failures",
+      "owner": "Windows reference/lifecycle"
+    }
+  ]
+}

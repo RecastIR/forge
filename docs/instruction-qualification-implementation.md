@@ -6,6 +6,11 @@ same association/evaluator system with existing `guest_process` owner receipts,
 five bounded claims and separate native Dev/Sanitize baseline/O2 cells. It does
 not replace ordinary differential or independent v3 evidence requirements.
 
+The [CPU.3f scalability report](research/cpu3f-scalability/README.md) records
+operation-bounded source identity reuse, comparable accounting measurements and
+the deterministic/randomized campaign pilot. Its summaries remain supplemental
+execution evidence and do not supply passing qualification cells.
+
 ## Baseline and scope
 
 Implementation starts from `main` at

@@ -1,0 +1,99 @@
+{
+  "schema": "forge.cpu3f1-quality.v1",
+  "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "environment": {
+    "PATH": "/workspace/scratch/985770daa8e8/python-deps/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LLVM_CONFIG": "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin/llvm-config",
+    "PYTHONPATH": "/workspace/scratch/985770daa8e8/python-deps"
+  },
+  "commands": [
+    {
+      "name": "format-check",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.8441753309998603,
+      "log": {
+        "path": "format-check.log",
+        "bytes": 220,
+        "sha256": "e36123c18fcb47ec0d0192ff2ffe4afd7fbb3265691caa77194901308878254e"
+      }
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.04062522499998522,
+      "log": {
+        "path": "lint.log",
+        "bytes": 141,
+        "sha256": "b0a97246f380114ad3a3f2414afc8d199b8873bb039d80f012f6a36c24aba1e7"
+      }
+    },
+    {
+      "name": "test-debug",
+      "argv": [
+        "make",
+        "test",
+        "CONFIG=Debug"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.04373733100010213,
+      "log": {
+        "path": "test-debug.log",
+        "bytes": 139,
+        "sha256": "28fe4473d39799d7f0838aacd5adc59f406d44909b1b1eac1676da7c7f4a3924"
+      }
+    },
+    {
+      "name": "sanitize",
+      "argv": [
+        "make",
+        "sanitize"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.043664984999850276,
+      "log": {
+        "path": "sanitize.log",
+        "bytes": 153,
+        "sha256": "affe67448fb0a913a536187d96456ecf92e4b7de765454d9fc3ce3532abbf89c"
+      }
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "99d28e6b99158b9f6bb2b03a561e2728364f893b"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.005211481000060303,
+      "log": {
+        "path": "diff-check.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "python_sources": [
+    "docs/research/cpu3f-scalability/capture_campaign.py",
+    "tests/differential/campaign_evidence.py",
+    "tests/differential/campaign_execution.py",
+    "tests/differential/test_campaign_evidence.py",
+    "tests/differential/test_campaign_incomplete.py",
+    "tests/differential/test_campaign_preparation.py"
+  ],
+  "python_39_grammar": "passed",
+  "python_compile": "passed",
+  "limits": [
+    "No native macOS job or full project configuration was provisioned for this correction.",
+    "The standalone Linux production core/probe capture is not a tested native macOS producer.",
+    "No sanitizer-instrumented production component was exercised locally."
+  ]
+}

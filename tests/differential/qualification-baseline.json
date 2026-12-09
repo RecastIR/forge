@@ -47,19 +47,19 @@
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "0d28083353a54605a6bbedb76e4e4974a8a5b9b387e36572045439a3dff2955b"
+      "contract_sha256": "9f926b18198f7abe9a1c40e98e695538e8967beb1275c6b39ba85b3d3ea77672"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "373b48fb7759647bf039202cf2b824dcd05e55537c15a6f7631e04d187a92af5"
+      "contract_sha256": "dabad32c45beea70afa75348bac80f2e65e725286201a41059e3abfd10549cb1"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "f78052df9d784666a200a5d84b1d56d16ef7714d312469759412e12deb11ecff"
+      "contract_sha256": "14a90aa7a01536ced693199762de2e3a97b5b748650451602f4d620062a50a2b"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "762ff959d4b907dac09bc1ac3f97367bb615c799f06d559313f56e0203891142"
+      "contract_sha256": "fa249a78d94ebc4657bff97b6e0527e64d7ac2d5d075b179b96901ea41358e02"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -95,7 +95,7 @@
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "75d6db42c4658e8ef75d72a383a9171b989f0075a8a75664b93d7977ad3548f2"
+      "contract_sha256": "a190ff01b639c5e41b141b7ed6bf1cc3b6f3131583e97a4c35830adcaaa5da8c"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -2242,6 +2242,36 @@
       "from_sha256": null,
       "to_sha256": "75d6db42c4658e8ef75d72a383a9171b989f0075a8a75664b93d7977ad3548f2",
       "reason": "MEM.2b.1a adds the private sparse reservation backend to runtime/CMakeLists.txt and registers its reservation and host-injection tests in tests/CMakeLists.txt. The managed capture binds both build recipes, so this successor records their merged source identities. It also records the dependency test's updated check of the selected successor and immutable v4 history. The existing managed cases, observations and comparison policy are preserved. Fresh managed execution evidence is required."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "0d28083353a54605a6bbedb76e4e4974a8a5b9b387e36572045439a3dff2955b",
+      "to_sha256": "9f926b18198f7abe9a1c40e98e695538e8967beb1275c6b39ba85b3d3ea77672",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "373b48fb7759647bf039202cf2b824dcd05e55537c15a6f7631e04d187a92af5",
+      "to_sha256": "dabad32c45beea70afa75348bac80f2e65e725286201a41059e3abfd10549cb1",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "f78052df9d784666a200a5d84b1d56d16ef7714d312469759412e12deb11ecff",
+      "to_sha256": "14a90aa7a01536ced693199762de2e3a97b5b748650451602f4d620062a50a2b",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "762ff959d4b907dac09bc1ac3f97367bb615c799f06d559313f56e0203891142",
+      "to_sha256": "fa249a78d94ebc4657bff97b6e0527e64d7ac2d5d075b179b96901ea41358e02",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "75d6db42c4658e8ef75d72a383a9171b989f0075a8a75664b93d7977ad3548f2",
+      "to_sha256": "a190ff01b639c5e41b141b7ed6bf1cc3b6f3131583e97a4c35830adcaaa5da8c",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
     }
   ],
   "observation_contracts": [
@@ -2273,6 +2303,12 @@
       "id": "managed.crossing-rejection.v5",
       "case": "managed/crossing-rejection",
       "contract_sha256": "a24a525e2c7aa2b3629de7ff073024ac991f64080c72204dcecada960a01010e",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.v6",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
       "active": true
     },
     {
@@ -2303,6 +2339,12 @@
       "id": "managed.exact-width.v5",
       "case": "managed/exact-width",
       "contract_sha256": "6dc2a2f404a75be0d3819a2ef13b8fa98fa8ca8f0682a86f34f15420f47687d3",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.v6",
+      "case": "managed/exact-width",
+      "contract_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
       "active": true
     },
     {
@@ -2333,6 +2375,12 @@
       "id": "managed.prior-store.v5",
       "case": "managed/prior-store",
       "contract_sha256": "d5922c69aa1b085cf97e6dced79ff58a03d85d0699580fb17e9dc2c72e717acc",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.v6",
+      "case": "managed/prior-store",
+      "contract_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
       "active": true
     },
     {
@@ -2363,6 +2411,12 @@
       "id": "managed.rep-progress.v5",
       "case": "managed/rep-progress",
       "contract_sha256": "9fb385cf82a43766141b0be46c4502d967ac08859c7f8813c9586c1080a8f0ed",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.v6",
+      "case": "managed/rep-progress",
+      "contract_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
       "active": true
     },
     {
@@ -2393,6 +2447,12 @@
       "id": "managed.scalar-faults.v5",
       "case": "managed/scalar-faults",
       "contract_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.v6",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
       "active": true
     },
     {
@@ -5278,6 +5338,46 @@
       "to_id": "managed.scalar-faults.v5",
       "to_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
       "reason": "MEM.2b.1a adds the private sparse reservation backend to runtime/CMakeLists.txt and registers its reservation and host-injection tests in tests/CMakeLists.txt. The managed capture binds both build recipes, so this successor records their merged source identities. It also records the dependency test's updated check of the selected successor and immutable v4 history. The existing managed cases, observations and comparison policy are preserved. Fresh managed execution evidence is required."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.v5",
+      "from_sha256": "a24a525e2c7aa2b3629de7ff073024ac991f64080c72204dcecada960a01010e",
+      "to_id": "managed.crossing-rejection.v6",
+      "to_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.v5",
+      "from_sha256": "6dc2a2f404a75be0d3819a2ef13b8fa98fa8ca8f0682a86f34f15420f47687d3",
+      "to_id": "managed.exact-width.v6",
+      "to_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.v5",
+      "from_sha256": "d5922c69aa1b085cf97e6dced79ff58a03d85d0699580fb17e9dc2c72e717acc",
+      "to_id": "managed.prior-store.v6",
+      "to_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.v5",
+      "from_sha256": "9fb385cf82a43766141b0be46c4502d967ac08859c7f8813c9586c1080a8f0ed",
+      "to_id": "managed.rep-progress.v6",
+      "to_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.v5",
+      "from_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "to_id": "managed.scalar-faults.v6",
+      "to_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
     }
   ]
 }

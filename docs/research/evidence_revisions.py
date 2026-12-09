@@ -106,7 +106,7 @@ class History:
             raise ValueError(f"{path} is not a file at recorded revision {commit}")
         return result.stdout
 
-    def read_many(self, revision, paths):
+    def read_many(self, revision, paths, *, allow_missing=False):
         """Read one invocation's immutable source snapshot with two Git queries.
 
         Resolve a movable revision once, then ask one cat-file process
@@ -115,7 +115,12 @@ class History:
         call reads again, including after a missing object or moved reference.
         The caller's optional timeout applies to each Git operation.
         Never return a partial mapping after a missing or malformed response.
+        With allow_missing, a path absent from the committed tree maps to None;
+        a missing repository object still raises MissingHistory. This distinction
+        lets applicability report a deleted source as changed without caching it.
         """
+        if type(allow_missing) is not bool:
+            raise ValueError("allow_missing must be boolean")
         paths = tuple(dict.fromkeys(paths))
         if any(not isinstance(path, str) or not path or any(character in path for character in "\0\r\n")
                for path in paths):
@@ -136,6 +141,10 @@ class History:
             if header == request.encode() + b" missing":
                 if self.object_id(commit, path) is not None:
                     raise MissingHistory(f"missing Git blob for {commit}:{path}; fetch complete local history")
+                if allow_missing:
+                    sources[path] = None
+                    offset = end + 1
+                    continue
                 raise ValueError(f"{path} is not a file at recorded revision {commit}")
             match = re.fullmatch(rb"([0-9a-f]{40}|[0-9a-f]{64}) blob (0|[1-9][0-9]*)", header)
             if match is None:
@@ -212,10 +221,11 @@ def compare(history, observation, target):
         target = history.commit(target)
         history.commit(observation.revision)
         changed = []
-        for path, digest in sorted(observation.files.items()):
-            current = history.object_id(target, path)
-            if current is None or sha256(history.read(target, path)) != digest:
-                changed.append(path)
+        if observation.files:
+            sources = history.read_many(target, sorted(observation.files), allow_missing=True)
+            for path, digest in sorted(observation.files.items()):
+                if sources[path] is None or sha256(sources[path]) != digest:
+                    changed.append(path)
         if observation.trees:
             moved = [path for path in observation.trees
                      if history.object_id(observation.revision, path) != history.object_id(target, path)]

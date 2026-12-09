@@ -532,14 +532,14 @@ def derive_form(form, cases, configurations, observation_contracts):
 
 
 def evaluate(document, cases, configurations, baseline, previous=None):
-    from qualification_observations import assess
+    from qualification_observations import assess_many
 
     validate_contract(document, cases, configurations)
     changes = check_baseline(document, baseline, previous)
     active = {row["observation_contract"] for form in document["forms"] for row in form["associations"]
               if "observation_contract" in row}
-    observation_contracts = {row["id"]: assess(row, cases[row["case"]])
-                             for row in document.get("observation_contracts", []) if row["id"] in active}
+    selected = [row for row in document.get("observation_contracts", []) if row["id"] in active]
+    observation_contracts = assess_many(selected, cases)
     return {"schema": "forge.instruction-qualification.v1", "implementation_baseline": document["implementation_baseline"],
             "forms": [derive_form(form, cases, configurations, observation_contracts) for form in document["forms"]],
             "observation_contracts": list(observation_contracts.values()),

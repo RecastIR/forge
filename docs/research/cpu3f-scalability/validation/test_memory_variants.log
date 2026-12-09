@@ -1,0 +1,14 @@
+test_unsuccessful_reference_fails_owner_without_skipping_target_groups (__main__.ReferenceCallerIsolation.test_unsuccessful_reference_fails_owner_without_skipping_target_groups) ... ok
+test_actual_failed_optimizer_preserves_completed_baseline (__main__.VariantFailures.test_actual_failed_optimizer_preserves_completed_baseline) ... ok
+test_actual_llvm_optimization_error_preserves_completed_baseline (__main__.VariantFailures.test_actual_llvm_optimization_error_preserves_completed_baseline) ... ok
+test_actual_publication_failure_is_saved_inside_variant_boundary (__main__.VariantFailures.test_actual_publication_failure_is_saved_inside_variant_boundary) ... ok
+test_baseline_codegen_failure_does_not_prevent_o2 (__main__.VariantFailures.test_baseline_codegen_failure_does_not_prevent_o2) ... ok
+test_baseline_mismatch_remains_independent_of_matching_o2 (__main__.VariantFailures.test_baseline_mismatch_remains_independent_of_matching_o2) ... ok
+test_o2_timeout_preserves_baseline_and_partial_stream (__main__.VariantFailures.test_o2_timeout_preserves_baseline_and_partial_stream) ... ok
+test_successful_independent_identical_outputs_are_retained (__main__.VariantFailures.test_successful_independent_identical_outputs_are_retained) ... ok
+test_translation_failure_leaves_both_variants_unattempted (__main__.VariantFailures.test_translation_failure_leaves_both_variants_unattempted) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.727s
+
+OK
