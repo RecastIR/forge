@@ -24,8 +24,9 @@ The gate writes `build/<preset>/stages.tsv` and
 `build/<preset>/required-tests.xml`. Hosted CI retains both when produced.
 
 The combined presets allocation also runs the Release `guest_process`,
-`runtime_process_admission`, `runtime_contract` and `execution_observation`
-suites alongside `cli` and their fixture setup. Its `release` stage checks the
+`runtime_process_admission`, `runtime_contract`, `execution_observation` and
+`native_executable` suites alongside `cli` and their fixture setup. This includes
+the immutable specialized-target execution controls. Its `release` stage checks the
 fresh `build/release/required-tests.xml` for every selected test; missing,
 duplicate, skipped, failed or errored results fail the stage. The Release
 selection and validation share the list in `tools/native_oracles.py`.

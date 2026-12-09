@@ -143,6 +143,9 @@ def capture(args):
         record["configuration"] = {"path": str(config), **identity(config)}
         flags = shlex.split(subprocess.check_output([llvm / "llvm-config", "--ldflags", "--libs",
             "debuginfodwarf", "object", "transformutils", "core", "x86disassembler", "x86desc", "x86info",
+            # HOST.1 made native target/ABI resolution a core dependency. Match
+            # the accepted supplemental managed-process caller's component set.
+            "analysis", "irreader", "asmparser", "aarch64codegen", "aarch64desc", "aarch64info",
             "--system-libs"], text=True))
         if args.xml2_library:
             if flags.count("-lxml2") != 1:

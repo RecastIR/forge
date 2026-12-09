@@ -1,0 +1,1651 @@
+{
+  "schema": "forge.cpu3a-validation.v2",
+  "validator": {
+    "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+    "committed_sources": true,
+    "source_files": {
+      "docs/research/guest-instruction-qualification/validate_evidence.py": "0c58515e2f61835f006ed9616803ca3ad9154ffc648e0052e454ca284c3e4799",
+      "docs/research/guest-instruction-qualification/applicability.py": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729",
+      "docs/research/guest-instruction-qualification/execution_evidence.py": "0e2a6b9238a170d76985a85481a27c6621e61507e76d040868b9d61b99fd9349",
+      "docs/research/guest-instruction-qualification/supplemental_controls.py": "47047de1a6c47b4d34a18237f1154280823899696613897829587889eb8c4597",
+      "docs/research/guest-instruction-qualification/pilot.py": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f",
+      "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+      "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84",
+      "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+      "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+      "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+      "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+      "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+      "tools/host_evidence.py": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0"
+    }
+  },
+  "ledger_sha256": "2f89e87549e2ab82ee36cd7f50f51684b2b7bf51fba20bbddc84b68e5b022cb1",
+  "historical_receipts": [
+    {
+      "id": "linux-reference",
+      "sha256": "7c0eb90c29862d56d38db180316e0ffd3fd01b32bd85860761b0d98fb0f0d899",
+      "source_revision": "00e0f7c5ab922405c6aa533a58b0ac733831e81f"
+    },
+    {
+      "id": "darwin-dll-rejected",
+      "sha256": "338d381ff94687bae585fdfff39dfcdc3e3d32bbe1bd7c195b4183a54fca1194",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+    },
+    {
+      "id": "windows-prerequisite-rejected",
+      "sha256": "653a9469b0724ed0e11af5a38f676325beb57716b525fe121dde6d9784ab85d8",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+    },
+    {
+      "id": "linux-exe-producer",
+      "sha256": "b6c3abcbb74a2dce4e4ad6815d9b2cca15f54d0774071fb6fe783b8792818b29",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107"
+    },
+    {
+      "id": "darwin-exe",
+      "sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107"
+    },
+    {
+      "id": "windows-dll",
+      "sha256": "0218b9c979e2ea345765a9d63bd4851e135692d8eae5334ff9aeb135db482eed",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107"
+    }
+  ],
+  "captures": [
+    {
+      "id": "linux-reference",
+      "mode": "linux-reference",
+      "source_revision": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+      "status": "completed",
+      "backends": {
+        "native-linux-x64": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "source_revision": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+        "producer_sha256": "33f1b425383bf69eb303da62df6ea1533e62083afdfd857add8280208e5e47cf",
+        "status": "validated",
+        "control_executions": 10,
+        "rejected_mutations": 10
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "applicability": {
+          "profile": "cpu3a-retained-pilot.v1",
+          "status": "applicable",
+          "unavailable_backends": []
+        },
+        "execution_evidence": {
+          "status": "validated",
+          "scope": "Recorded stage, input, artifact identity and observation relationships",
+          "backends": {
+            "native-linux-x64": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            }
+          },
+          "limitations": [
+            "Generated binary payloads are not retained here; their recorded identities and stage relationships are checked without claiming an independent payload rehash or execution attestation."
+          ]
+        }
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      }
+    },
+    {
+      "id": "darwin-dll-rejected",
+      "mode": "darwin",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+      "status": "failed",
+      "backends": {
+        "forge-baseline": {
+          "status": "not-run",
+          "observations": 0,
+          "probes": 0
+        },
+        "forge-o2": {
+          "status": "not-run",
+          "observations": 0,
+          "probes": 0
+        },
+        "unicorn": {
+          "status": "not-run",
+          "observations": 0,
+          "probes": 0
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "status": "failed-capture-retained",
+        "control_executions": 0,
+        "rejected_mutations": 0
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "status": "not-applicable-failed-capture"
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      },
+      "failure": "lift/cpuq_add8 failed: /Users/runner/work/_temp/cpu3a-darwin/pilot.dll: LIFT_ERROR: 0x1000: DLL lifting is unsupported\n"
+    },
+    {
+      "id": "windows-prerequisite-rejected",
+      "mode": "windows-reference",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+      "status": "failed",
+      "backends": {
+        "native-windows-x64": {
+          "status": "not-run",
+          "observations": 0,
+          "probes": 0
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "status": "failed-capture-retained",
+        "control_executions": 0,
+        "rejected_mutations": 0
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "status": "not-applicable-failed-capture"
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      },
+      "failure": "capture did not complete"
+    },
+    {
+      "id": "linux-exe-producer",
+      "mode": "linux-reference",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "status": "completed",
+      "backends": {
+        "native-linux-x64": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+        "producer_sha256": "7bcb999190ebf4019b676a637755ed44978c551122eaae979b83e79f32573c4d",
+        "status": "validated",
+        "control_executions": 10,
+        "rejected_mutations": 10
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "applicability": {
+          "profile": "cpu3a-retained-pilot.v1",
+          "status": "applicable",
+          "unavailable_backends": []
+        },
+        "execution_evidence": {
+          "status": "validated",
+          "scope": "Recorded stage, input, artifact identity and observation relationships",
+          "backends": {
+            "native-linux-x64": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            }
+          },
+          "limitations": [
+            "Generated binary payloads are not retained here; their recorded identities and stage relationships are checked without claiming an independent payload rehash or execution attestation."
+          ]
+        }
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      }
+    },
+    {
+      "id": "darwin-exe",
+      "mode": "darwin",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "status": "completed",
+      "backends": {
+        "forge-baseline": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        },
+        "forge-o2": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        },
+        "unicorn": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+        "producer_sha256": "7bcb999190ebf4019b676a637755ed44978c551122eaae979b83e79f32573c4d",
+        "status": "validated",
+        "control_executions": 10,
+        "rejected_mutations": 10
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "applicability": {
+          "profile": "cpu3a-retained-pilot.v1",
+          "status": "applicable",
+          "unavailable_backends": []
+        },
+        "execution_evidence": {
+          "status": "validated",
+          "scope": "Recorded stage, input, artifact identity and observation relationships",
+          "backends": {
+            "forge-baseline": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            },
+            "forge-o2": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            },
+            "unicorn": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            }
+          },
+          "limitations": [
+            "Generated binary payloads are not retained here; their recorded identities and stage relationships are checked without claiming an independent payload rehash or execution attestation.",
+            "verify-and-O2 records successful checked-subprocess completion and its 30-second deadline; that historical aggregate record contains no stdout/stderr.",
+            "Unicorn records the per-probe assertion of per-input RIP/RSP completion checks; individual RIP/RSP readings were not retained."
+          ]
+        }
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      }
+    },
+    {
+      "id": "windows-dll",
+      "mode": "windows-reference",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "status": "completed",
+      "backends": {
+        "native-windows-x64": {
+          "status": "completed",
+          "observations": 464,
+          "probes": 7
+        }
+      },
+      "historical_validation": {
+        "policy": "forge.cpu3a-pilot.v1",
+        "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+        "producer_sha256": "7bcb999190ebf4019b676a637755ed44978c551122eaae979b83e79f32573c4d",
+        "status": "validated",
+        "control_executions": 10,
+        "rejected_mutations": 10
+      },
+      "supplemental_validation": {
+        "policy": "forge.cpu3a-validation.v2",
+        "applicability": {
+          "profile": "cpu3a-retained-pilot.v1",
+          "status": "applicable",
+          "unavailable_backends": []
+        },
+        "execution_evidence": {
+          "status": "validated",
+          "scope": "Recorded stage, input, artifact identity and observation relationships",
+          "backends": {
+            "native-windows-x64": {
+              "status": "validated",
+              "probes": 7,
+              "observations": 464
+            }
+          },
+          "limitations": [
+            "Generated binary payloads are not retained here; their recorded identities and stage relationships are checked without claiming an independent payload rehash or execution attestation.",
+            "The worker loads an external DLL. The capture ledger must bind its image identity to the exact completed Darwin receipt and DLL build; Windows has no local compilation stage."
+          ]
+        }
+      },
+      "current_production_sources": {
+        "revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+        "status": "changed",
+        "changed_objects": [
+          "compiler",
+          "runtime",
+          "cmake",
+          "tests",
+          "cli",
+          "CMakeLists.txt"
+        ],
+        "working_changes": []
+      }
+    }
+  ],
+  "windows_bindings": [
+    {
+      "windows": "windows-dll",
+      "darwin": "darwin-exe",
+      "status": "matched"
+    }
+  ],
+  "linux_byte_comparisons": [
+    {
+      "linux": "linux-reference",
+      "darwin": "darwin-exe",
+      "different_probes": [],
+      "status": "identical"
+    },
+    {
+      "linux": "linux-exe-producer",
+      "darwin": "darwin-exe",
+      "different_probes": [],
+      "status": "identical"
+    }
+  ],
+  "selected_comparison": {
+    "captures": [
+      "linux-exe-producer",
+      "darwin-exe",
+      "windows-dll"
+    ],
+    "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+    "backends": {
+      "native-linux-x64": {
+        "status": "completed",
+        "observations": 464,
+        "probes": 7
+      },
+      "forge-baseline": {
+        "status": "completed",
+        "observations": 464,
+        "probes": 7
+      },
+      "forge-o2": {
+        "status": "completed",
+        "observations": 464,
+        "probes": 7
+      },
+      "unicorn": {
+        "status": "completed",
+        "observations": 464,
+        "probes": 7
+      },
+      "native-windows-x64": {
+        "status": "completed",
+        "observations": 464,
+        "probes": 7
+      }
+    },
+    "scalar_observations": 2320
+  },
+  "supplemental_negative_controls": {
+    "all_completed_captures": {
+      "unique_control_types": 34,
+      "backend_control_executions": 106,
+      "capture_control_executions": 25,
+      "rejected_mutations": 131,
+      "unexpectedly_accepted_mutations": 0,
+      "unexpected_rejections": 0,
+      "unavailable_controls": 0,
+      "non_applicable_controls": 3,
+      "additional_semantic_observations": 0
+    },
+    "selected_comparison": {
+      "unique_control_types": 34,
+      "backend_control_executions": 87,
+      "capture_control_executions": 20,
+      "rejected_mutations": 107,
+      "unexpectedly_accepted_mutations": 0,
+      "unexpected_rejections": 0,
+      "unavailable_controls": 0,
+      "non_applicable_controls": 3,
+      "additional_semantic_observations": 0
+    },
+    "records": [
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "native-linux-x64",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "native-linux-x64",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "native-linux-x64",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "native-linux-x64",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "missing-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing command: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "duplicate-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: duplicate command: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: duplicate command: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "failed-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "skipped-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incomplete-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-command-input",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command input differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command input differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "contradictory-command-stdout",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "contradictory-command-stderr",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "missing-generated-artifact-identity",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing or invalid artifact identity: cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing or invalid artifact identity: cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "missing-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: link-reference/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing command: link-reference/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "failed-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: link-reference/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: link-reference/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incorrect-definedness-mask",
+        "scope": "capture",
+        "expected_reason": "case definitions or definedness mask changed",
+        "reason": "case definitions or definedness mask changed",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "stale-reference-digest",
+        "scope": "capture",
+        "expected_reason": "stale reference identity",
+        "reason": "stale reference identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "stale-producer-digest",
+        "scope": "capture",
+        "expected_reason": "stale producer identity",
+        "reason": "stale producer identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incompatible-reference-backend",
+        "scope": "capture",
+        "expected_reason": "applicability: reference backend differs",
+        "reason": "applicability: reference backend differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-reference",
+        "name": "incompatible-native-platform",
+        "scope": "capture",
+        "expected_reason": "applicability: native platform differs",
+        "reason": "applicability: native platform differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-linux-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "native-linux-x64",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "native-linux-x64",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "native-linux-x64",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "native-linux-x64",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "missing-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing command: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "duplicate-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: duplicate command: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: duplicate command: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "failed-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "skipped-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incomplete-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-command-input",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command input differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command input differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "contradictory-command-stdout",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "contradictory-command-stderr",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command output differs: native-linux-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "missing-generated-artifact-identity",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing or invalid artifact identity: cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing or invalid artifact identity: cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "missing-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: link-reference/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: missing command: link-reference/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "failed-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: link-reference/cpuq_add8",
+        "backend": "native-linux-x64",
+        "reason": "execution-binding: command did not complete successfully: link-reference/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incorrect-definedness-mask",
+        "scope": "capture",
+        "expected_reason": "case definitions or definedness mask changed",
+        "reason": "case definitions or definedness mask changed",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "stale-reference-digest",
+        "scope": "capture",
+        "expected_reason": "stale reference identity",
+        "reason": "stale reference identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "stale-producer-digest",
+        "scope": "capture",
+        "expected_reason": "stale producer identity",
+        "reason": "stale producer identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incompatible-reference-backend",
+        "scope": "capture",
+        "expected_reason": "applicability: reference backend differs",
+        "reason": "applicability: reference backend differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "linux-exe-producer",
+        "name": "incompatible-native-platform",
+        "scope": "capture",
+        "expected_reason": "applicability: native platform differs",
+        "reason": "applicability: native platform differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-baseline",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-baseline",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-baseline",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-baseline",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "forge-baseline",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "forge-baseline",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "forge-baseline",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "forge-baseline",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: missing command: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "duplicate-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: duplicate command: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: duplicate command: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "failed-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "skipped-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incomplete-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command did not complete successfully: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-command-input",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command input differs: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command input differs: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "contradictory-command-stdout",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command output differs: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "contradictory-command-stderr",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command output differs: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-generated-artifact-identity",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing or invalid artifact identity: cpuq_add8forge-baseline",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: missing or invalid artifact identity: cpuq_add8forge-baseline",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: codegen/forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: missing command: codegen/forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "failed-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: codegen/forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command did not complete successfully: codegen/forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "optimization-execution-substitution",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command arguments differ: forge-baseline/cpuq_add8",
+        "backend": "forge-baseline",
+        "reason": "execution-binding: command arguments differ: forge-baseline/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-o2",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-o2",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-o2",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "forge-o2",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "forge-o2",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "forge-o2",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "forge-o2",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "forge-o2",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: missing command: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "duplicate-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: duplicate command: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: duplicate command: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "failed-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "skipped-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incomplete-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command did not complete successfully: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-command-input",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command input differs: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command input differs: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "contradictory-command-stdout",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command output differs: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "contradictory-command-stderr",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command output differs: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-generated-artifact-identity",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing or invalid artifact identity: cpuq_add8forge-o2",
+        "backend": "forge-o2",
+        "reason": "execution-binding: missing or invalid artifact identity: cpuq_add8forge-o2",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: codegen/forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: missing command: codegen/forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "failed-build-stage",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: codegen/forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command did not complete successfully: codegen/forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "optimization-execution-substitution",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command arguments differ: forge-o2/cpuq_add8",
+        "backend": "forge-o2",
+        "reason": "execution-binding: command arguments differ: forge-o2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "unicorn",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "unicorn",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "unicorn",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "unicorn",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "unicorn",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "unicorn",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "unicorn",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "unicorn",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "missing-unicorn-completion",
+        "scope": "backend",
+        "expected_reason": "execution-binding: Unicorn completion evidence differs",
+        "backend": "unicorn",
+        "reason": "execution-binding: Unicorn completion evidence differs: cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "invalid-unicorn-completion",
+        "scope": "backend",
+        "expected_reason": "execution-binding: Unicorn completion evidence differs",
+        "backend": "unicorn",
+        "reason": "execution-binding: Unicorn completion evidence differs: cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "invalid-unicorn-instruction-limit",
+        "scope": "backend",
+        "expected_reason": "execution-binding: Unicorn instruction limit differs",
+        "backend": "unicorn",
+        "reason": "execution-binding: Unicorn instruction limit differs: cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-definedness-mask",
+        "scope": "capture",
+        "expected_reason": "case definitions or definedness mask changed",
+        "reason": "case definitions or definedness mask changed",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "stale-reference-digest",
+        "scope": "capture",
+        "expected_reason": "stale reference identity",
+        "reason": "stale reference identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "stale-producer-digest",
+        "scope": "capture",
+        "expected_reason": "stale producer identity",
+        "reason": "stale producer identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incompatible-reference-backend",
+        "scope": "capture",
+        "expected_reason": "applicability: reference backend differs",
+        "reason": "applicability: reference backend differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incompatible-native-platform",
+        "scope": "capture",
+        "expected_reason": "applicability: native platform differs",
+        "reason": "applicability: native platform differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "incorrect-generated-source-digest",
+        "scope": "capture",
+        "expected_reason": "execution-binding: generated COFF assembly differs from producer source",
+        "reason": "execution-binding: generated COFF assembly differs from producer source",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "digest-consistent-incompatible-llvm",
+        "scope": "capture",
+        "expected_reason": "applicability: LLVM version requires 23.1.5",
+        "reason": "applicability: LLVM version requires 23.1.5",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "digest-consistent-incompatible-unicorn",
+        "scope": "capture",
+        "expected_reason": "applicability: Unicorn version requires 2.1.4",
+        "reason": "applicability: Unicorn version requires 2.1.4",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "digest-consistent-incompatible-unicorn-model",
+        "scope": "capture",
+        "expected_reason": "applicability: Unicorn core/model policy differs",
+        "reason": "applicability: Unicorn core/model policy differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "darwin-exe",
+        "name": "inconsistent-optimization-profile",
+        "scope": "capture",
+        "expected_reason": "optimization-profile: command arguments differ: verify-and-O2/cpuq_add8",
+        "reason": "optimization-profile: command arguments differ: verify-and-O2/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-arithmetic-result",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-windows-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 413, 'actual_size': 414, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n80'\", 'actual': \"b'14600\\\\n10200\\\\n7f0200\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-defined-flag",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-windows-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 1, 'expected_size': 413, 'actual_size': 413, 'expected': \"b'4600\\\\n10200\\\\n7f0200\\\\n808'\", 'actual': \"b'4700\\\\n10200\\\\n7f0200\\\\n808'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-register-preservation",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-windows-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 503, 'actual_size': 518, 'expected': \"b'0\\\\n100\\\\n7f00\\\\n8000\\\\nff00'\", 'actual': \"b'8000000000000000\\\\n100'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-memory-readback",
+        "scope": "backend",
+        "expected_reason": "semantic/stream mismatch",
+        "backend": "native-windows-x64",
+        "reason": "semantic/stream mismatch: [{'field': 'stdout', 'offset': 0, 'expected_size': 533, 'actual_size': 537, 'expected': \"b'0\\\\n10000\\\\n7f0000\\\\n80000'\", 'actual': \"b'10000\\\\n10000\\\\n7f0000\\\\n8'\"}]",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "missing-probe-execution",
+        "scope": "backend",
+        "expected_reason": "missing or extra executed probe",
+        "backend": "native-windows-x64",
+        "reason": "missing or extra executed probe",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "skipped-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete or skipped execution",
+        "backend": "native-windows-x64",
+        "reason": "incomplete or skipped execution",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incomplete-execution",
+        "scope": "backend",
+        "expected_reason": "incomplete observation count",
+        "backend": "native-windows-x64",
+        "reason": "incomplete observation count",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-case-association",
+        "scope": "backend",
+        "expected_reason": "stale input/case identity",
+        "backend": "native-windows-x64",
+        "reason": "stale input/case identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "missing-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: missing command: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: missing command: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "duplicate-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: duplicate command: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: duplicate command: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "failed-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "skipped-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incomplete-execution-command",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command did not complete successfully: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-command-input",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command input differs: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command input differs: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "contradictory-command-stdout",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command output differs: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "contradictory-command-stderr",
+        "scope": "backend",
+        "expected_reason": "execution-binding: command output differs: native-windows-x64/cpuq_add8",
+        "backend": "native-windows-x64",
+        "reason": "execution-binding: command output differs: native-windows-x64/cpuq_add8",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "missing-generated-artifact-identity",
+        "scope": "backend",
+        "backend": "native-windows-x64",
+        "status": "non-applicable",
+        "reason": "Windows executes the paired DLL through a Python worker; no executable is built in this capture."
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "missing-build-stage",
+        "scope": "backend",
+        "backend": "native-windows-x64",
+        "status": "non-applicable",
+        "reason": "Windows executes the paired DLL through a Python worker; no executable is built in this capture."
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "failed-build-stage",
+        "scope": "backend",
+        "backend": "native-windows-x64",
+        "status": "non-applicable",
+        "reason": "Windows executes the paired DLL through a Python worker; no executable is built in this capture."
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "missing-paired-dll-identity",
+        "scope": "backend",
+        "expected_reason": "missing paired-container image identity",
+        "backend": "native-windows-x64",
+        "reason": "missing paired-container image identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incorrect-definedness-mask",
+        "scope": "capture",
+        "expected_reason": "case definitions or definedness mask changed",
+        "reason": "case definitions or definedness mask changed",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "stale-reference-digest",
+        "scope": "capture",
+        "expected_reason": "stale reference identity",
+        "reason": "stale reference identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "stale-producer-digest",
+        "scope": "capture",
+        "expected_reason": "stale producer identity",
+        "reason": "stale producer identity",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incompatible-reference-backend",
+        "scope": "capture",
+        "expected_reason": "applicability: reference backend differs",
+        "reason": "applicability: reference backend differs",
+        "status": "rejected"
+      },
+      {
+        "capture_id": "windows-dll",
+        "name": "incompatible-native-platform",
+        "scope": "capture",
+        "expected_reason": "applicability: native platform differs",
+        "reason": "applicability: native platform differs",
+        "status": "rejected"
+      }
+    ],
+    "new_instruction_observations": 0
+  },
+  "scope": "Original producer comparison, retained execution consistency and pilot applicability; no native re-execution, cryptographic attestation or current semantic requalification."
+}

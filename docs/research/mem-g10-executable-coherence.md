@@ -5,7 +5,8 @@ The authoritative contract is
 [Executable-content stability](../guest-memory-architecture.md#executable-content-stability-contract).
 Sections 1–8 retain the original MEM.G10 observations and their limitations; they
 are historical, not qualification of MEM.G10a. [Section 9](#9-memg10a-correction)
-records the correction, revised inventory and outstanding gates. Source
+records the correction and its initial reconciliation. [Section 11](#11-latest-main-reconciliation-and-release-gate)
+records the later accepted CPU.3f integration and current qualification disposition. Source
 observations of the original behaviour refer to Forge `main` at
 [`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`](https://github.com/RecastIR/forge/commit/9860bc2bac5a7536ffa863abd8b00b4685ccf24b).
 Results of the corrected behaviour were observed on the MEM.G10 change itself, on
@@ -164,7 +165,7 @@ the derived snapshot and introduce no runtime code mutation.
 ## 9. MEM.G10a correction
 
 MEM.G10a continues reviewed PR head `9b929a77ccfb188379aaa5b3058c0a03a50f877a`
-and reconciles accepted main `b06c66cd9e666cdee283a2a3d5b68b6f16344db0`, including
+and initially reconciled accepted main `b06c66cd9e666cdee283a2a3d5b68b6f16344db0`, including
 MEM.2b.1, EXEC.2b.2, CONC.2a, REC.1a and the intervening CPU/BUILD contracts.
 The three corrections share the existing REC, MEM and qualification owners.
 There is no new execution mode, public ABI, backing authority or evidence ledger.
@@ -335,7 +336,7 @@ not newly admitted or claimed as executed by this correction.
 
 ### Qualification contracts and historical integrity
 
-Accepted main contains 156 historical observation contracts. All remain unchanged.
+The initial accepted main `b06c66c` contains 156 historical observation contracts. All remain unchanged.
 The reviewed PR independently reused 13 ordinary `.exec2b2.v2` names with different
 source identities. Those exact PR contract objects and their original names/digests
 are retained in [parallel-contracts.json](mem-g10-executable-coherence/parallel-contracts.json),
@@ -396,7 +397,7 @@ transformation qualification.
 
 ## 10. Retained MEM.G10a validation
 
-The published implementation producer is
+The initial published implementation producer is
 [`b8b7bdb779bdffa434c987e0202d6e9d807559d5`](https://github.com/RecastIR/forge/commit/b8b7bdb779bdffa434c987e0202d6e9d807559d5).
 The [command manifest](mem-g10-executable-coherence/validation-g10a.json) identifies
 actual revisions, commands, tool/binary/source identities, original failures and
@@ -463,3 +464,50 @@ with PR head `9b929a7` but actual merge producer
 belongs to that producer, not the corrected revision. It is not proof of the
 separate historical local macOS `EPERM` cause. Full native qualification and
 production merge readiness remain explicit outstanding gates.
+
+## 11. Latest-main reconciliation and Release gate
+
+Accepted main advanced to
+`fe4ca402a2accdd678cd58b63923105f9b385267` while the first G10a native jobs were
+waiting for runners. That revision merges CPU.3f and its corrections. This
+integration preserves its qualification batching, campaign execution and
+historical-reader changes without extending G10a's scope.
+
+The current registry preserves all **161 contracts from that main** and all
+**179 contracts from G10a publication `322e08c`** as exact objects. Their union
+contains 184 objects. Five new managed `.memg10a.v2` successors bind the changed
+`qualification.py` and `qualification_observations.py` dependencies, producing
+**189 canonical contracts**. The 13 ordinary `.memg10a.v1` successors remain
+applicable unchanged. There are still **18 active contracts and 26 unchanged
+instruction forms**. The original 13 conflicting G10 historical objects remain
+unchanged in their producer-bound archive.
+
+Each managed successor changes only its identifier and source digests. Its
+39-file dependency scope, manifest, definitions, inputs, observations,
+configurations, comparison policy, semantic scope and limitations match both
+parents. The baseline preserves every earlier transition and records exact
+transitions from both parents. The existing validator accepts 41 structural
+review records against new main and ten against the earlier G10a publication.
+Those records request review; they are not code-owner acceptance or fresh
+execution qualification. Prior captures keep their actual producer identities.
+
+The final evidence audit also found that `native_executable` was required in Dev
+and Sanitize but absent from the standard Release selection. The existing
+`RELEASE_REQUIRED` list now includes it, so the combined presets allocation runs
+seven required CTests and reaches the 15 specialized positive configurations in
+Release too. The same validator rejects missing, duplicate, skipped, failed,
+errored or unrun results. The launcher and rejection controls cover the added
+requirement. No workflow, timeout, retry budget or additional runner allocation
+was introduced. These selection/test files are outside the current observation
+contracts' explicit source maps and require no further successor.
+
+The initial [Forge CI #503](https://github.com/RecastIR/forge/actions/runs/48336240408)
+used PR head `322e08c` and actual merge producer
+`b3f8ff68c04ca3450e40aa3fe7114b75187a0726`. Its Linux structural, historical BUILD
+and formatting checks, Windows fixture/reference prerequisites and Wine
+prerequisites passed. Linux static analysis was not assigned in that run; its
+success does not establish macOS lint. At the retained December 9, 2026,
+15:38:10 UTC observation, all three macOS jobs were queued without an assigned
+runner or executed step. No native qualification is attributed to that run.
+The latest source requires its own applicable existing-workflow observations;
+the PR remains unmerged until the required gates and review are complete.

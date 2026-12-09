@@ -474,7 +474,9 @@ class ObservationContractTests(unittest.TestCase):
                 if not target.exists():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(q.ROOT / path, target)
-            self.refresh(contract)
+        # One fixture setup owns one snapshot. Do not reload the entire catalog
+        # for every retained historical contract; later mutations refresh again.
+        self.refresh_many(self.document["observation_contracts"])
         self.reviewed = baseline(self.document)
         for patch in (mock.patch.object(observations, "ROOT", self.root),
                       mock.patch.object(differential, "SUITE", self.root / "tests/differential")):
@@ -482,11 +484,15 @@ class ObservationContractTests(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def refresh(self, contract):
-        current = self.observations.owner_identities(contract, self.root)
-        contract["sources"] = current["sources"]
-        contract["manifest"] = current["manifest"]
-        contract["definition"]["configurations"] = current["definitions"]
-        contract["inputs_sha256"] = current["inputs_sha256"]
+        self.refresh_many([contract])
+
+    def refresh_many(self, contracts):
+        snapshots = self.observations.owner_identities_many(contracts, self.root)
+        for contract, current in zip(contracts, snapshots):
+            contract["sources"] = current["sources"]
+            contract["manifest"] = current["manifest"]
+            contract["definition"]["configurations"] = current["definitions"]
+            contract["inputs_sha256"] = current["inputs_sha256"]
 
     def fresh_cases(self):
         import qualification_evidence as evidence
@@ -682,8 +688,7 @@ class ObservationContractTests(unittest.TestCase):
 
     def test_refreshing_current_digests_without_review_cannot_hide_change(self):
         self.mutate(self.ASSEMBLY, ".macro snapshot", "# Refactored helper\n.macro snapshot")
-        for record in self.document["observation_contracts"]:
-            self.refresh(record)
+        self.refresh_many(self.document["observation_contracts"])
         with self.assertRaisesRegex(ValueError, "reviewed observation baseline differs"):
             self.evaluate()
         with self.assertRaisesRegex(ValueError, "previous reviewed observation contract must be retained unchanged"):

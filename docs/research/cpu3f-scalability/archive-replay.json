@@ -1,0 +1,134 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "archive": "campaign-evidence.tar.xz",
+  "archive_sha256": "98cdabc45e160d81eea0431506330271249b7df9c96fdbf6167c99b50654946f",
+  "extraction_seconds": 0.6772809670001152,
+  "verified_payloads": 504,
+  "identical_container_tar_sha256": "60a62262589e9498018e173a29ffb7def344f394d66eb89967f5142ee86a997b",
+  "uncompressed_tar_bytes": 130027520,
+  "replays": [
+    {
+      "tier": "smoke",
+      "samples": [
+        {
+          "seconds": 2.183211813000071,
+          "reported_seconds": 2.182391477999772,
+          "payload_bytes": 722782,
+          "report_bytes": 673895,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 1.2849085840002772,
+          "reported_seconds": 1.2833006629998636,
+          "payload_bytes": 722782,
+          "report_bytes": 673895,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 1.3249391549998109,
+          "reported_seconds": 1.3237793499997679,
+          "payload_bytes": 722782,
+          "report_bytes": 673895,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        }
+      ],
+      "median_seconds": 1.3249391549998109
+    },
+    {
+      "tier": "standard",
+      "samples": [
+        {
+          "seconds": 1.1365106220000598,
+          "reported_seconds": 1.1336776839998493,
+          "payload_bytes": 722822,
+          "report_bytes": 2286310,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 1.1058070260000932,
+          "reported_seconds": 1.1024204689997532,
+          "payload_bytes": 722822,
+          "report_bytes": 2286310,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 1.0696624659999543,
+          "reported_seconds": 1.066096774000016,
+          "payload_bytes": 722822,
+          "report_bytes": 2286310,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        }
+      ],
+      "median_seconds": 1.1058070260000932
+    },
+    {
+      "tier": "extended",
+      "samples": [
+        {
+          "seconds": 3.9508982830002424,
+          "reported_seconds": 3.9090367950002474,
+          "payload_bytes": 722820,
+          "report_bytes": 41115081,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 4.047880195999824,
+          "reported_seconds": 3.9884628889999476,
+          "payload_bytes": 722820,
+          "report_bytes": 41115081,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 4.024876751000193,
+          "reported_seconds": 3.962472291999802,
+          "payload_bytes": 722820,
+          "report_bytes": 41115081,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        }
+      ],
+      "median_seconds": 4.024876751000193
+    },
+    {
+      "tier": "randomized",
+      "samples": [
+        {
+          "seconds": 7.320513363999908,
+          "reported_seconds": 7.248118626999712,
+          "payload_bytes": 729138,
+          "report_bytes": 84773532,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 7.453053005000129,
+          "reported_seconds": 7.3812344799998755,
+          "payload_bytes": 729138,
+          "report_bytes": 84773532,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        },
+        {
+          "seconds": 7.702918313000282,
+          "reported_seconds": 7.591975952000212,
+          "payload_bytes": 729138,
+          "report_bytes": 84773532,
+          "producer_replay": "existing owner verified local build artifacts and committed sources",
+          "failure_capsules": 0
+        }
+      ],
+      "median_seconds": 7.453053005000129
+    }
+  ],
+  "peak_rss_kib": 628060,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope": "three same-process replay samples from actual extracted archive; fresh complete validation each call; task CPU-heavy experiments idle, no OS cache eviction; original local producer build available and revalidated"
+}

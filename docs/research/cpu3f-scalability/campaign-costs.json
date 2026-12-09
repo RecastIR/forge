@@ -1,0 +1,337 @@
+{
+  "schema": "forge.cpu3f-campaign-costs.v1",
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "capture_sha256": "1575947d9acb4ad1f9be1e4929a70c818b76d69d915b85ce165222b1ef074c11",
+  "measurement_source_sha256": "bbabfa0768e82e990f337e54432c9e231379cbbbe69317b64903927221ebfd08",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "scope": "explicit synthetic scaling parameters; actual reference execution; no registry mutation or qualification evidence",
+  "process_policy": "same process repetitions, fresh Unicorn per input; no OS file-cache eviction",
+  "startup_samples": [
+    {
+      "seconds": 0.13506133800001408,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import unicorn; assert unicorn.__version__ == '2.1.4'"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "seconds": 0.07037387599984868,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import unicorn; assert unicorn.__version__ == '2.1.4'"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "seconds": 0.06372992500018881,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import unicorn; assert unicorn.__version__ == '2.1.4'"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "scaling": [
+    {
+      "inputs": 32,
+      "samples": [
+        {
+          "generation_seconds": 0.01020503900008407,
+          "reference_seconds": 0.04024249399981272,
+          "serialization_seconds": 0.00011509000023579574,
+          "compression_seconds": 0.00016017699999792967,
+          "replay_seconds": 0.003940691000025254,
+          "raw_bytes": 13772,
+          "gzip_bytes": 2334
+        },
+        {
+          "generation_seconds": 0.003636621000168816,
+          "reference_seconds": 0.022384349999811093,
+          "serialization_seconds": 0.000102121000054467,
+          "compression_seconds": 0.00024118700002873084,
+          "replay_seconds": 0.0039405900001838745,
+          "raw_bytes": 13773,
+          "gzip_bytes": 2334
+        },
+        {
+          "generation_seconds": 0.003976223999870854,
+          "reference_seconds": 0.021978940000281,
+          "serialization_seconds": 0.0002090799998768489,
+          "compression_seconds": 0.00014550500009136158,
+          "replay_seconds": 0.004140816000017367,
+          "raw_bytes": 13770,
+          "gzip_bytes": 2333
+        }
+      ],
+      "median": {
+        "generation_seconds": 0.003976223999870854,
+        "reference_seconds": 0.022384349999811093,
+        "serialization_seconds": 0.00011509000023579574,
+        "compression_seconds": 0.00016017699999792967,
+        "replay_seconds": 0.003940691000025254,
+        "raw_bytes": 13772,
+        "gzip_bytes": 2334
+      }
+    },
+    {
+      "inputs": 256,
+      "samples": [
+        {
+          "generation_seconds": 0.004441451000275265,
+          "reference_seconds": 0.1379523160003373,
+          "serialization_seconds": 0.0006310039998425054,
+          "compression_seconds": 0.0006193469998834189,
+          "replay_seconds": 0.00593001400011417,
+          "raw_bytes": 86361,
+          "gzip_bytes": 5758
+        },
+        {
+          "generation_seconds": 0.004378438000003371,
+          "reference_seconds": 0.14799335199995767,
+          "serialization_seconds": 0.0007133060003070568,
+          "compression_seconds": 0.0005475600000863778,
+          "replay_seconds": 0.005754655000146158,
+          "raw_bytes": 86362,
+          "gzip_bytes": 5759
+        },
+        {
+          "generation_seconds": 0.004788655000083963,
+          "reference_seconds": 0.14280952299986893,
+          "serialization_seconds": 0.0005830530003549939,
+          "compression_seconds": 0.0005708549997507362,
+          "replay_seconds": 0.005653153999901406,
+          "raw_bytes": 86362,
+          "gzip_bytes": 5759
+        }
+      ],
+      "median": {
+        "generation_seconds": 0.004441451000275265,
+        "reference_seconds": 0.14280952299986893,
+        "serialization_seconds": 0.0006310039998425054,
+        "compression_seconds": 0.0005708549997507362,
+        "replay_seconds": 0.005754655000146158,
+        "raw_bytes": 86362,
+        "gzip_bytes": 5759
+      }
+    },
+    {
+      "inputs": 1024,
+      "samples": [
+        {
+          "generation_seconds": 0.011822080999991158,
+          "reference_seconds": 0.5375688919998538,
+          "serialization_seconds": 0.0026059050001094874,
+          "compression_seconds": 0.002245762999791623,
+          "replay_seconds": 0.011065862999657838,
+          "raw_bytes": 338702,
+          "gzip_bytes": 18909
+        },
+        {
+          "generation_seconds": 0.0065549290002309135,
+          "reference_seconds": 0.5439085419998264,
+          "serialization_seconds": 0.0028536229997371265,
+          "compression_seconds": 0.002511014999981853,
+          "replay_seconds": 0.013586662999841792,
+          "raw_bytes": 338702,
+          "gzip_bytes": 18911
+        },
+        {
+          "generation_seconds": 0.007281694000084826,
+          "reference_seconds": 0.6949241299998903,
+          "serialization_seconds": 0.002763940000022558,
+          "compression_seconds": 0.002538094999636087,
+          "replay_seconds": 0.012295582000206196,
+          "raw_bytes": 338702,
+          "gzip_bytes": 18909
+        }
+      ],
+      "median": {
+        "generation_seconds": 0.007281694000084826,
+        "reference_seconds": 0.5439085419998264,
+        "serialization_seconds": 0.002763940000022558,
+        "compression_seconds": 0.002511014999981853,
+        "replay_seconds": 0.012295582000206196,
+        "raw_bytes": 338702,
+        "gzip_bytes": 18909
+      }
+    },
+    {
+      "inputs": 4096,
+      "samples": [
+        {
+          "generation_seconds": 0.017773858000055043,
+          "reference_seconds": 2.2266223880001235,
+          "serialization_seconds": 0.010989490000156366,
+          "compression_seconds": 0.02673165299984248,
+          "replay_seconds": 0.03766116500037242,
+          "raw_bytes": 1425191,
+          "gzip_bytes": 212017
+        },
+        {
+          "generation_seconds": 0.01816860299959444,
+          "reference_seconds": 2.20643285999995,
+          "serialization_seconds": 0.012476660999709566,
+          "compression_seconds": 0.027565015999698517,
+          "replay_seconds": 0.0400864640000691,
+          "raw_bytes": 1425189,
+          "gzip_bytes": 212015
+        },
+        {
+          "generation_seconds": 0.018180609999944863,
+          "reference_seconds": 2.2995567799998753,
+          "serialization_seconds": 0.010075487999984034,
+          "compression_seconds": 0.02599006599984932,
+          "replay_seconds": 0.04726844100014205,
+          "raw_bytes": 1425191,
+          "gzip_bytes": 212017
+        }
+      ],
+      "median": {
+        "generation_seconds": 0.01816860299959444,
+        "reference_seconds": 2.2266223880001235,
+        "serialization_seconds": 0.010989490000156366,
+        "compression_seconds": 0.02673165299984248,
+        "replay_seconds": 0.0400864640000691,
+        "raw_bytes": 1425191,
+        "gzip_bytes": 212017
+      }
+    }
+  ],
+  "native_batch_scaling": [
+    {
+      "inputs": 1024,
+      "batch_size": 1,
+      "samples": [
+        {
+          "seconds": 1.7405137260002448,
+          "subprocesses": 1024,
+          "observations": 1024
+        },
+        {
+          "seconds": 1.666197540000212,
+          "subprocesses": 1024,
+          "observations": 1024
+        },
+        {
+          "seconds": 1.6013388929995926,
+          "subprocesses": 1024,
+          "observations": 1024
+        }
+      ]
+    },
+    {
+      "inputs": 1024,
+      "batch_size": 32,
+      "samples": [
+        {
+          "seconds": 0.060302550999949744,
+          "subprocesses": 32,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.06298586499997327,
+          "subprocesses": 32,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.06289863199981482,
+          "subprocesses": 32,
+          "observations": 1024
+        }
+      ]
+    },
+    {
+      "inputs": 1024,
+      "batch_size": 128,
+      "samples": [
+        {
+          "seconds": 0.03151945899981001,
+          "subprocesses": 8,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.09472297799993612,
+          "subprocesses": 8,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.024108156000238523,
+          "subprocesses": 8,
+          "observations": 1024
+        }
+      ]
+    },
+    {
+      "inputs": 1024,
+      "batch_size": 256,
+      "samples": [
+        {
+          "seconds": 0.01574092400005611,
+          "subprocesses": 4,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.015357716999915283,
+          "subprocesses": 4,
+          "observations": 1024
+        },
+        {
+          "seconds": 0.01565026999969632,
+          "subprocesses": 4,
+          "observations": 1024
+        }
+      ]
+    }
+  ],
+  "reference_phases": {
+    "inputs": 256,
+    "phases": {
+      "creation": {
+        "seconds": 0.007526881999638135,
+        "calls": 512
+      },
+      "mapping": {
+        "seconds": 0.03977275400529834,
+        "calls": 512
+      },
+      "mapping_and_input_initialization": {
+        "seconds": 0.004111726008432015,
+        "calls": 768
+      },
+      "architectural_initialization": {
+        "seconds": 0.023233840008742845,
+        "calls": 5120
+      },
+      "execution": {
+        "seconds": 0.03863832899924091,
+        "calls": 256
+      },
+      "extraction": {
+        "seconds": 0.009671005984273506,
+        "calls": 1792
+      },
+      "completion_check": {
+        "seconds": 0.0004807579998669098,
+        "calls": 256
+      },
+      "cleanup": {
+        "seconds": 0.02498212900127328,
+        "calls": 256
+      }
+    },
+    "profiled_total_seconds": 0.16439321600000767,
+    "scope": "outermost named Unicorn Python methods, includes their native calls; remaining Python/compare overhead separate"
+  },
+  "peak_rss_kib": 52604
+}

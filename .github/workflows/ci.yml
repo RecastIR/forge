@@ -654,6 +654,7 @@ jobs:
             ef713e1cfbe7e7e7955c39bf49c854380b83bac1 \
             d7a3210111ad47937a67504e2ee68472e9f31f3b
           python3 -B tests/differential/test_qualification.py
+          python3 -B tests/differential/test_qualification_scalability.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_memory_qualification.py
           python3 -B tests/differential/test_memory_dependencies.py
@@ -663,6 +664,8 @@ jobs:
           python3 -B tests/integration/test_memory_event_reference.py
           python3 -B tests/differential/test_architectural_observations.py
           python3 -B tests/differential/test_sequence_observations.py
+          # CPU.3f bounded generation/replay controls; larger campaigns are opt-in.
+          python3 -B tests/differential/test_campaign.py
           python3 -B -m unittest discover -s docs/research/cpu3d-sequences -p test_inspect_ir.py
           python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py
           /usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only

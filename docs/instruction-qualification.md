@@ -44,6 +44,7 @@ the original inventory and evidence are unchanged.
 | Mixed-width, carry/borrow, flag, shift, join and stack/call sequence projections | CPU.3d bounded sequence claims through the existing ordinary owners; supplemental experiments do not fill missing native/hosted evidence |
 | General definedness-mask engine, input generator, fuzzer, complete state observer or dependency graph | Deferred; no current implementation claim |
 | Bounded managed fault, byte-effect and REP progress observations | CPU.3e consumer through the existing process owner; successful crossing, retry and complete terminal state remain blocked on their authoritative implementations |
+| Deterministic boundary and seeded operand campaigns, bounded MOV/LEA sequence templates, exact batch replay and same-category reduction | CPU.3f experimental consumer of existing cases; expanded domains require reassessment and do not automatically qualify enclosing instruction forms |
 | Overall x64 certification or retrospective qualification of existing admission | Not established |
 
 ## Adopted decisions
@@ -746,6 +747,9 @@ costs, self-review and remaining limitations.
 CPU.3c owns independent reference execution after target failure, deterministic
 reference reset and selected missing observations. CPU.3d extends bounded
 instruction sequences and LLVM regression coverage. CPU.3e consumes accepted
-fault/event/retry contracts with MEM and EXEC. CPU.3f introduces larger generated
-campaigns only after valid-input, replay and cost requirements are met. These
+fault/event/retry contracts with MEM and EXEC. The
+[CPU.3f pilot](research/cpu3f-scalability/README.md) implements bounded generated
+campaigns with exact inputs, fresh references, independent baseline/O2 records,
+failure replay and measured cost tiers. Its new domains remain supplemental;
+adoption into reviewed observations requires the existing transition mechanism. These
 tasks extend the current owners; CPU.3b is not a prerequisite universal framework.

@@ -1,0 +1,162 @@
+[
+  {
+    "tier": "smoke",
+    "mode": "mixed",
+    "argv": [
+      "python3",
+      "-B",
+      "docs/research/cpu3f-scalability/capture_campaign.py",
+      "--llvm-bin",
+      "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin",
+      "--lift-probe",
+      "build/tmp/cpu3f-producer-final/lift_probe",
+      "--producer-build-record",
+      "build/tmp/cpu3f-producer-final/build-record.json",
+      "--seed",
+      "0x3f",
+      "--output",
+      "build/tmp/cpu3f-final-smoke",
+      "--tier",
+      "smoke",
+      "--mode",
+      "mixed"
+    ],
+    "seconds": 8.04104149800014,
+    "exit_code": 0,
+    "log": "campaign-smoke.log",
+    "capture": "build/tmp/cpu3f-final-smoke",
+    "replay": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "build/tmp/cpu3f-final-smoke",
+        "--report",
+        "/workspace/scratch/55a0b194ac90/forge/docs/research/cpu3f-scalability/validation/smoke-replay.json"
+      ],
+      "seconds": 1.9073922039997342,
+      "exit_code": 0,
+      "log": "replay-smoke.log"
+    }
+  },
+  {
+    "tier": "standard",
+    "mode": "boundary",
+    "argv": [
+      "python3",
+      "-B",
+      "docs/research/cpu3f-scalability/capture_campaign.py",
+      "--llvm-bin",
+      "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin",
+      "--lift-probe",
+      "build/tmp/cpu3f-producer-final/lift_probe",
+      "--producer-build-record",
+      "build/tmp/cpu3f-producer-final/build-record.json",
+      "--seed",
+      "0x3f",
+      "--output",
+      "build/tmp/cpu3f-final-standard",
+      "--tier",
+      "standard",
+      "--mode",
+      "boundary"
+    ],
+    "seconds": 6.463102608000099,
+    "exit_code": 0,
+    "log": "campaign-standard.log",
+    "capture": "build/tmp/cpu3f-final-standard",
+    "replay": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "build/tmp/cpu3f-final-standard",
+        "--report",
+        "/workspace/scratch/55a0b194ac90/forge/docs/research/cpu3f-scalability/validation/standard-replay.json"
+      ],
+      "seconds": 1.415841003999958,
+      "exit_code": 0,
+      "log": "replay-standard.log"
+    }
+  },
+  {
+    "tier": "extended",
+    "mode": "mixed",
+    "argv": [
+      "python3",
+      "-B",
+      "docs/research/cpu3f-scalability/capture_campaign.py",
+      "--llvm-bin",
+      "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin",
+      "--lift-probe",
+      "build/tmp/cpu3f-producer-final/lift_probe",
+      "--producer-build-record",
+      "build/tmp/cpu3f-producer-final/build-record.json",
+      "--seed",
+      "0x3f",
+      "--output",
+      "build/tmp/cpu3f-final-extended",
+      "--tier",
+      "extended",
+      "--mode",
+      "mixed"
+    ],
+    "seconds": 29.306621519000146,
+    "exit_code": 0,
+    "log": "campaign-extended.log",
+    "capture": "build/tmp/cpu3f-final-extended",
+    "replay": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "build/tmp/cpu3f-final-extended",
+        "--report",
+        "/workspace/scratch/55a0b194ac90/forge/docs/research/cpu3f-scalability/validation/extended-replay.json"
+      ],
+      "seconds": 3.6717667289999554,
+      "exit_code": 0,
+      "log": "replay-extended.log"
+    }
+  },
+  {
+    "tier": "randomized",
+    "mode": "randomized",
+    "argv": [
+      "python3",
+      "-B",
+      "docs/research/cpu3f-scalability/capture_campaign.py",
+      "--llvm-bin",
+      "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin",
+      "--lift-probe",
+      "build/tmp/cpu3f-producer-final/lift_probe",
+      "--producer-build-record",
+      "build/tmp/cpu3f-producer-final/build-record.json",
+      "--seed",
+      "0x3f",
+      "--output",
+      "build/tmp/cpu3f-final-randomized",
+      "--tier",
+      "randomized",
+      "--mode",
+      "randomized"
+    ],
+    "seconds": 56.47686395499977,
+    "exit_code": 0,
+    "log": "campaign-randomized.log",
+    "capture": "build/tmp/cpu3f-final-randomized",
+    "replay": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "build/tmp/cpu3f-final-randomized",
+        "--report",
+        "/workspace/scratch/55a0b194ac90/forge/docs/research/cpu3f-scalability/validation/randomized-replay.json"
+      ],
+      "seconds": 7.362775293000141,
+      "exit_code": 0,
+      "log": "replay-randomized.log"
+    }
+  }
+]

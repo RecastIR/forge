@@ -1,0 +1,213 @@
+{
+  "schema": "forge.cpu3f1-corrective-captures.v1",
+  "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "integrated_main": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "commands": [
+    {
+      "name": "complete",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/cpu3f-scalability/capture_campaign.py",
+        "--llvm-bin",
+        "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin",
+        "--tier",
+        "smoke",
+        "--seed",
+        "0x3f",
+        "--lift-probe",
+        "build/tmp/cpu3f1-producer/lift_probe",
+        "--producer-build-record",
+        "build/tmp/cpu3f1-producer/build-record.json",
+        "--output",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/complete"
+      ],
+      "environment": {
+        "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "PYTHONPATH": "/workspace/scratch/985770daa8e8/python-deps"
+      },
+      "exit_code": 0,
+      "wall_seconds": 8.56789804500022,
+      "status": "supplemental-complete",
+      "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+      "counts": {
+        "forge-linux-baseline": 288,
+        "forge-linux-o2": 288,
+        "forge-macos-baseline": 0,
+        "forge-macos-o2": 0,
+        "native-linux-x64": 288,
+        "unicorn": 288
+      },
+      "log": "complete-capture.log",
+      "replay": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tests/differential/campaign_evidence.py",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/complete",
+          "--report",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/complete-replay.json"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.2712737990000278,
+        "log": "complete-replay.log",
+        "report": "complete-replay.json"
+      }
+    },
+    {
+      "name": "no-producer",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/cpu3f-scalability/capture_campaign.py",
+        "--llvm-bin",
+        "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin",
+        "--tier",
+        "smoke",
+        "--seed",
+        "0x3f",
+        "--lift-probe",
+        "build/tmp/absent-probe",
+        "--producer-build-record",
+        "build/tmp/absent-producer.json",
+        "--output",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-producer"
+      ],
+      "environment": {
+        "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "PYTHONPATH": "/workspace/scratch/985770daa8e8/python-deps"
+      },
+      "exit_code": 1,
+      "wall_seconds": 2.810325108000143,
+      "status": "incomplete-or-failed",
+      "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+      "counts": {
+        "forge-linux-baseline": 0,
+        "forge-linux-o2": 0,
+        "forge-macos-baseline": 0,
+        "forge-macos-o2": 0,
+        "native-linux-x64": 288,
+        "unicorn": 288
+      },
+      "log": "no-producer-capture.log",
+      "replay": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tests/differential/campaign_evidence.py",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-producer",
+          "--report",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/no-producer-replay.json"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 0.5153508070002317,
+        "log": "no-producer-replay.log",
+        "report": "no-producer-replay.json"
+      }
+    },
+    {
+      "name": "no-unicorn",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/cpu3f-scalability/capture_campaign.py",
+        "--llvm-bin",
+        "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin",
+        "--tier",
+        "smoke",
+        "--seed",
+        "0x3f",
+        "--lift-probe",
+        "build/tmp/cpu3f1-producer/lift_probe",
+        "--producer-build-record",
+        "build/tmp/cpu3f1-producer/build-record.json",
+        "--output",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-unicorn"
+      ],
+      "environment": {
+        "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "PYTHONPATH": null
+      },
+      "exit_code": 1,
+      "wall_seconds": 7.716805911999927,
+      "status": "incomplete-or-failed",
+      "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+      "counts": {
+        "forge-linux-baseline": 288,
+        "forge-linux-o2": 288,
+        "forge-macos-baseline": 0,
+        "forge-macos-o2": 0,
+        "native-linux-x64": 288,
+        "unicorn": 0
+      },
+      "log": "no-unicorn-capture.log",
+      "replay": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tests/differential/campaign_evidence.py",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-unicorn",
+          "--report",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/no-unicorn-replay.json"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 1.5942468690000169,
+        "log": "no-unicorn-replay.log",
+        "report": "no-unicorn-replay.json"
+      }
+    },
+    {
+      "name": "no-as",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/cpu3f-scalability/capture_campaign.py",
+        "--llvm-bin",
+        "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin",
+        "--tier",
+        "smoke",
+        "--seed",
+        "0x3f",
+        "--lift-probe",
+        "build/tmp/cpu3f1-producer/lift_probe",
+        "--producer-build-record",
+        "build/tmp/cpu3f1-producer/build-record.json",
+        "--output",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-as"
+      ],
+      "environment": {
+        "PATH": "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-no-as-path",
+        "PYTHONPATH": "/workspace/scratch/985770daa8e8/python-deps"
+      },
+      "exit_code": 1,
+      "wall_seconds": 7.372177096000087,
+      "status": "incomplete-or-failed",
+      "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+      "counts": {
+        "forge-linux-baseline": 288,
+        "forge-linux-o2": 288,
+        "forge-macos-baseline": 0,
+        "forge-macos-o2": 0,
+        "native-linux-x64": 0,
+        "unicorn": 288
+      },
+      "log": "no-as-capture.log",
+      "replay": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tests/differential/campaign_evidence.py",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-as",
+          "--report",
+          "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/no-as-replay.json"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 1.3347703990002628,
+        "log": "no-as-replay.log",
+        "report": "no-as-replay.json"
+      }
+    }
+  ]
+}

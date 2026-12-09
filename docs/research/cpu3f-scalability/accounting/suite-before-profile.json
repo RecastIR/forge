@@ -1,0 +1,104 @@
+{
+  "schema": "forge.cpu3f.accounting-profile.v1",
+  "semantic_evidence": false,
+  "workload": "suite",
+  "profiled": true,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "git": "git version 2.56.1"
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_tree": "?? tests/differential/campaign.py\n?? tests/differential/profile_qualification.py\n",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18,
+    "source_sha256": {
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+      "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+      "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e",
+      "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "process_phase": "first-in-process",
+      "duration_seconds": 172.88738475700006,
+      "peak_rss_kib_process_high_water": 32000,
+      "outcome": {
+        "tests": 76,
+        "skipped": 0
+      },
+      "operations": {
+        "open_operations": 561298,
+        "sha256_constructions": 575423,
+        "sha256_constructor_input_bytes": 2368250729,
+        "subprocesses": 11
+      },
+      "subprocess_commands": {
+        "git init": 1,
+        "git -C": 4,
+        "git rev-parse": 3,
+        "git cat-file": 2,
+        "git show": 1
+      },
+      "distinct_opened_paths": 8736,
+      "top_opened_paths": [
+        [
+          "/tmp/tmpnm17y63a/tests/differential/fixtures/arithmetic/operand.h",
+          679
+        ],
+        [
+          "/tmp/tmpnm17y63a/CMakeLists.txt",
+          679
+        ],
+        [
+          "/tmp/tmpnm17y63a/cmake/llvm.cmake",
+          679
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/CMakeLists.txt",
+          679
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/integration/pe_layout.py",
+          679
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/cases.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/functions_calls.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/control_flow_entry_backedge.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/control_flow_shift_loop.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/image_direct.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/arithmetic_joined_flags.json",
+          510
+        ],
+        [
+          "/tmp/tmpnm17y63a/tests/differential/manifests/control_flow_flag_join.json",
+          510
+        ]
+      ],
+      "profile_cumulative": "         433755865 function calls (423016317 primitive calls) in 172.887 seconds\n\n   Ordered by: cumulative time\n   List reduced from 1377 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000  172.887  172.887 profile_qualification.py:39(workload)\n        1    0.000    0.000  172.838  172.838 runner.py:224(run)\n      4/1    0.001    0.000  172.837  172.837 suite.py:83(__call__)\n      4/1    0.019    0.005  172.837  172.837 suite.py:102(run)\n       76    0.000    0.000  172.817    2.274 case.py:689(__call__)\n       76    0.003    0.000  172.817    2.274 case.py:599(run)\n     4924    0.344    0.000  160.448    0.033 qualification_observations.py:23(owner_identities)\n     4118    3.527    0.001  150.570    0.037 manifests.py:64(load_catalog)\n     4006    0.406    0.000  135.179    0.034 test_qualification.py:484(refresh)\n       76    0.000    0.000  133.415    1.755 case.py:585(_callSetUp)\n       28    0.113    0.004  133.411    4.765 test_qualification.py:461(setUp)\n   382974    4.604    0.000   49.869    0.000 manifests.py:29(validate)\n  1313644    1.839    0.000   44.360    0.000 pathlib.py:690(is_relative_to)\n   547696    2.416    0.000   40.836    0.000 pathlib.py:663(relative_to)\n       76    0.004    0.000   39.315    0.517 case.py:588(_callTestMethod)\n      118    0.008    0.000   33.248    0.282 qualification.py:534(evaluate)\n  9082484    5.095    0.000   32.349    0.000 pathlib.py:437(__str__)\n   770077    0.559    0.000   32.214    0.000 pathlib.py:1228(resolve)\n   770077    0.727    0.000   29.424    0.000 <frozen posixpath>:420(realpath)\n  6555476    2.214    0.000   28.357    0.000 <frozen _collections_abc>:1022(__iter__)\n  6566651    3.339    0.000   28.301    0.000 pathlib.py:551(drive)\n 10196638    6.030    0.000   27.647    0.000 pathlib.py:380(with_segments)\n  5241841    4.182    0.000   26.143    0.000 pathlib.py:277(__getitem__)\n      918    0.090    0.000   25.812    0.028 qualification_observations.py:70(assess)\n  4403603    3.839    0.000   24.962    0.000 pathlib.py:407(_load_parts)\n   770077    5.454    0.000   22.111    0.000 <frozen posixpath>:429(_joinrealpath)\n  3813389    1.993    0.000   21.262    0.000 pathlib.py:519(__eq__)\n  1313644    1.784    0.000   21.076    0.000 <frozen _collections_abc>:1032(__contains__)\n  8009752    5.008    0.000   19.217    0.000 pathlib.py:484(_str_normcase)\n 10971352    5.362    0.000   18.994    0.000 pathlib.py:1157(__init__)\n        1    0.009    0.009   18.950   18.950 test_qualification.py:767(test_new_claims_require_reference_baseline_and_o2_separately)\n  4695246    2.569    0.000   16.881    0.000 pathlib.py:420(_from_parsed_parts)\n  4411839    8.264    0.000   16.443    0.000 pathlib.py:387(_parse_path)\n 10971352    8.647    0.000   13.633    0.000 pathlib.py:358(__init__)\n       24    0.000    0.000   12.609    0.525 test_qualification.py:505(evaluate)\n\n\n"
+    }
+  ]
+}

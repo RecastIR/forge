@@ -47,19 +47,19 @@
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "2bcbd0b562eb0aa7e7aab727a4f3da327d95b7f56e7085258b6d3359acab611b"
+      "contract_sha256": "ede9ef955a46d443a01f46954f19c0887eac6f98a3e698754e9e73ac58213d96"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "a514f0d691fa5f76255c9041bc060d8504cd88ed5df0b8b8cd0e70fbe05c8c2d"
+      "contract_sha256": "46baf6fe33d1aaa91e1b47e6270f941a871a1f5c93795a2386bbaff2afd07f35"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "afa5d8ec9492165c6c9a93a4d8f5ff8ccb9d69fe572878979888a71d54bdaba5"
+      "contract_sha256": "f58c1205669e9d02989ef23e38f94b62ef22ed47ae502f4eac3b4465b5280d77"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "b43c647814ccee54aa94e64c53d7e7d7bbd29b020273f7e3fb3f553466b6ed0e"
+      "contract_sha256": "02d8de592daf2ce457c470a254fc06a0bae22e8d7c3409527a7ca994bd2700df"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -95,7 +95,7 @@
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "5ba7cebbe0c8eb3b3545c1af538f7a1b0e2412277f8f6c798a362feac6ebafba"
+      "contract_sha256": "19feab834e34e1b0162b5499b0b859cd02f37b92cece6c5404fe7e8c0dd63bee"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -2548,6 +2548,96 @@
       "from_sha256": "a8eb64c603297ef9e797ea4dada5e4df544c846c0bf63921d3bf109d570923ae",
       "to_sha256": "00979beca81d74ecc547fc05a6e7180553d41be21d8083a6351696bac5a4026a",
       "reason": "MEM.G10a: association selects explicitly versioned source-dependency successor(s); form identity, admission, semantic obligations and comparison expectations are unchanged. See matching observation_changes for exact sources and required fresh execution."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "0d28083353a54605a6bbedb76e4e4974a8a5b9b387e36572045439a3dff2955b",
+      "to_sha256": "9f926b18198f7abe9a1c40e98e695538e8967beb1275c6b39ba85b3d3ea77672",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "373b48fb7759647bf039202cf2b824dcd05e55537c15a6f7631e04d187a92af5",
+      "to_sha256": "dabad32c45beea70afa75348bac80f2e65e725286201a41059e3abfd10549cb1",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "f78052df9d784666a200a5d84b1d56d16ef7714d312469759412e12deb11ecff",
+      "to_sha256": "14a90aa7a01536ced693199762de2e3a97b5b748650451602f4d620062a50a2b",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "762ff959d4b907dac09bc1ac3f97367bb615c799f06d559313f56e0203891142",
+      "to_sha256": "fa249a78d94ebc4657bff97b6e0527e64d7ac2d5d075b179b96901ea41358e02",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "75d6db42c4658e8ef75d72a383a9171b989f0075a8a75664b93d7977ad3548f2",
+      "to_sha256": "a190ff01b639c5e41b141b7ed6bf1cc3b6f3131583e97a4c35830adcaaa5da8c",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "2bcbd0b562eb0aa7e7aab727a4f3da327d95b7f56e7085258b6d3359acab611b",
+      "to_sha256": "ede9ef955a46d443a01f46954f19c0887eac6f98a3e698754e9e73ac58213d96",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "a514f0d691fa5f76255c9041bc060d8504cd88ed5df0b8b8cd0e70fbe05c8c2d",
+      "to_sha256": "46baf6fe33d1aaa91e1b47e6270f941a871a1f5c93795a2386bbaff2afd07f35",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "afa5d8ec9492165c6c9a93a4d8f5ff8ccb9d69fe572878979888a71d54bdaba5",
+      "to_sha256": "f58c1205669e9d02989ef23e38f94b62ef22ed47ae502f4eac3b4465b5280d77",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "b43c647814ccee54aa94e64c53d7e7d7bbd29b020273f7e3fb3f553466b6ed0e",
+      "to_sha256": "02d8de592daf2ce457c470a254fc06a0bae22e8d7c3409527a7ca994bd2700df",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "5ba7cebbe0c8eb3b3545c1af538f7a1b0e2412277f8f6c798a362feac6ebafba",
+      "to_sha256": "19feab834e34e1b0162b5499b0b859cd02f37b92cece6c5404fe7e8c0dd63bee",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "9f926b18198f7abe9a1c40e98e695538e8967beb1275c6b39ba85b3d3ea77672",
+      "to_sha256": "ede9ef955a46d443a01f46954f19c0887eac6f98a3e698754e9e73ac58213d96",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "dabad32c45beea70afa75348bac80f2e65e725286201a41059e3abfd10549cb1",
+      "to_sha256": "46baf6fe33d1aaa91e1b47e6270f941a871a1f5c93795a2386bbaff2afd07f35",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "14a90aa7a01536ced693199762de2e3a97b5b748650451602f4d620062a50a2b",
+      "to_sha256": "f58c1205669e9d02989ef23e38f94b62ef22ed47ae502f4eac3b4465b5280d77",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "fa249a78d94ebc4657bff97b6e0527e64d7ac2d5d075b179b96901ea41358e02",
+      "to_sha256": "02d8de592daf2ce457c470a254fc06a0bae22e8d7c3409527a7ca994bd2700df",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "a190ff01b639c5e41b141b7ed6bf1cc3b6f3131583e97a4c35830adcaaa5da8c",
+      "to_sha256": "19feab834e34e1b0162b5499b0b859cd02f37b92cece6c5404fe7e8c0dd63bee",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
     }
   ],
   "observation_contracts": [
@@ -2561,6 +2651,12 @@
       "id": "managed.crossing-rejection.memg10a.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "7b4d1346471db5f49e77bd6371d39356b8363e9686e92ec649d6fe85e8bfe817",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.memg10a.v2",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "60dc4003a7383c872fa36712733a4a9a30bf5db68778c60966f647aaee1e9a84",
       "active": true
     },
     {
@@ -2594,6 +2690,12 @@
       "active": false
     },
     {
+      "id": "managed.crossing-rejection.v6",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "active": false
+    },
+    {
       "id": "managed.exact-width.memg10.v1",
       "case": "managed/exact-width",
       "contract_sha256": "08895390ffef98017fbee2599c2b9f2b0f228f65d1f69be543e0b00eb8097abe",
@@ -2603,6 +2705,12 @@
       "id": "managed.exact-width.memg10a.v1",
       "case": "managed/exact-width",
       "contract_sha256": "8946675da3e374159b584c3d46809563e43ef3f83234fda56b364afbc1c80149",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.memg10a.v2",
+      "case": "managed/exact-width",
+      "contract_sha256": "c3d08023d3367482f3565586537b141c243169c9c28fc70c06da50793e88e807",
       "active": true
     },
     {
@@ -2636,6 +2744,12 @@
       "active": false
     },
     {
+      "id": "managed.exact-width.v6",
+      "case": "managed/exact-width",
+      "contract_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "active": false
+    },
+    {
       "id": "managed.prior-store.memg10.v1",
       "case": "managed/prior-store",
       "contract_sha256": "0a8a2ef6ba599f2622249414d450ec16399e9ecb0752570794e0b07223217508",
@@ -2645,6 +2759,12 @@
       "id": "managed.prior-store.memg10a.v1",
       "case": "managed/prior-store",
       "contract_sha256": "35264c5afa3b69289c61eaf2ff1103687fc106146648fcca63807cb0995cd087",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.memg10a.v2",
+      "case": "managed/prior-store",
+      "contract_sha256": "9754875ce158e37cfa6c2d97a40e129ce32177d5d497fcfb91269a3e37b01f79",
       "active": true
     },
     {
@@ -2678,6 +2798,12 @@
       "active": false
     },
     {
+      "id": "managed.prior-store.v6",
+      "case": "managed/prior-store",
+      "contract_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "active": false
+    },
+    {
       "id": "managed.rep-progress.memg10.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "37e4133c806081990302e27e0f675db4548bec71d29f0916de57ad3269d8ac1b",
@@ -2687,6 +2813,12 @@
       "id": "managed.rep-progress.memg10a.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "92d213afa194fc2ef3f01cf16c421c0effa0fd6dbc4f8a0a7932738674da60f7",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.memg10a.v2",
+      "case": "managed/rep-progress",
+      "contract_sha256": "287d482fc3a71c53754448831615dde07ae007863d528afa9fbacc24adc695da",
       "active": true
     },
     {
@@ -2720,6 +2852,12 @@
       "active": false
     },
     {
+      "id": "managed.rep-progress.v6",
+      "case": "managed/rep-progress",
+      "contract_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "active": false
+    },
+    {
       "id": "managed.scalar-faults.memg10.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "6c113148e18a27e4de25abfab20bc8e21fdf09e72932f138f6be6ad1dae70f64",
@@ -2729,6 +2867,12 @@
       "id": "managed.scalar-faults.memg10a.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "65e69fead20206587e97aa050ae4d5b8c5a0e641f266465110326112907307d2",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.memg10a.v2",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "b474e0166f0aa71d7bbb7301e4f4d4ae10ad5c7f54d77240d326fcf7e3152946",
       "active": true
     },
     {
@@ -2759,6 +2903,12 @@
       "id": "managed.scalar-faults.v5",
       "case": "managed/scalar-faults",
       "contract_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.v6",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
       "active": false
     },
     {
@@ -6050,6 +6200,126 @@
       "to_id": "ordinary.arithmetic.shift_dword.memg10a.v1",
       "to_sha256": "f8cf99d4da88c6b4125ba8ec626156b7a091e5994b2a4d66dceadc6f0ec8eafd",
       "reason": "MEM.G10a reconciles accepted main b06c66cd9e666cdee283a2a3d5b68b6f16344db0 and preserves its exact historical contract. Changed source dependencies: tests/differential/caller_tables.py, tests/differential/differential.py, tests/differential/lift_diagnostics.py. F2 independently classifies inferred executable windows and validates reachable caller/target relationships and path-specific diagnostic precedence; F3 adds isolated target fixtures through existing owners. This observation case retains exactly its input, manifest, definition, observations, comparison policy, scope and limitations. No instruction form or semantic expectation changes. Structural reassessment requires code-owner review and fresh ordinary/managed execution qualification; it is not execution evidence."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.v5",
+      "from_sha256": "a24a525e2c7aa2b3629de7ff073024ac991f64080c72204dcecada960a01010e",
+      "to_id": "managed.crossing-rejection.v6",
+      "to_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.v5",
+      "from_sha256": "6dc2a2f404a75be0d3819a2ef13b8fa98fa8ca8f0682a86f34f15420f47687d3",
+      "to_id": "managed.exact-width.v6",
+      "to_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.v5",
+      "from_sha256": "d5922c69aa1b085cf97e6dced79ff58a03d85d0699580fb17e9dc2c72e717acc",
+      "to_id": "managed.prior-store.v6",
+      "to_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.v5",
+      "from_sha256": "9fb385cf82a43766141b0be46c4502d967ac08859c7f8813c9586c1080a8f0ed",
+      "to_id": "managed.rep-progress.v6",
+      "to_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.v5",
+      "from_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "to_id": "managed.scalar-faults.v6",
+      "to_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
+      "reason": "CPU.3f batches source and definition identities within one validation invocation after measured repeated catalog and source reads. These managed v6 successors extend the accepted MEM.2b.1 managed v5 contracts at main b06c66cd9e666cdee283a2a3d5b68b6f16344db0, binding only the changed qualification.py and qualification_observations.py implementation. Every accepted ordinary and managed contract and prior transition remains immutable. Case definitions, inputs, observations, required configurations, comparison policy, producer source scope, admission restrictions and unresolved obligations are unchanged. No successful validation is cached across calls and no historical receipt becomes fresh native evidence. These exact transitions request maintainer review and do not establish native or hosted qualification."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.memg10a.v1",
+      "from_sha256": "7b4d1346471db5f49e77bd6371d39356b8363e9686e92ec649d6fe85e8bfe817",
+      "to_id": "managed.crossing-rejection.memg10a.v2",
+      "to_sha256": "60dc4003a7383c872fa36712733a4a9a30bf5db68778c60966f647aaee1e9a84",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.memg10a.v1",
+      "from_sha256": "8946675da3e374159b584c3d46809563e43ef3f83234fda56b364afbc1c80149",
+      "to_id": "managed.exact-width.memg10a.v2",
+      "to_sha256": "c3d08023d3367482f3565586537b141c243169c9c28fc70c06da50793e88e807",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.memg10a.v1",
+      "from_sha256": "35264c5afa3b69289c61eaf2ff1103687fc106146648fcca63807cb0995cd087",
+      "to_id": "managed.prior-store.memg10a.v2",
+      "to_sha256": "9754875ce158e37cfa6c2d97a40e129ce32177d5d497fcfb91269a3e37b01f79",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.memg10a.v1",
+      "from_sha256": "92d213afa194fc2ef3f01cf16c421c0effa0fd6dbc4f8a0a7932738674da60f7",
+      "to_id": "managed.rep-progress.memg10a.v2",
+      "to_sha256": "287d482fc3a71c53754448831615dde07ae007863d528afa9fbacc24adc695da",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.memg10a.v1",
+      "from_sha256": "65e69fead20206587e97aa050ae4d5b8c5a0e641f266465110326112907307d2",
+      "to_id": "managed.scalar-faults.memg10a.v2",
+      "to_sha256": "b474e0166f0aa71d7bbb7301e4f4d4ae10ad5c7f54d77240d326fcf7e3152946",
+      "reason": "MEM.G10a reconciles MEM.G10a producer 322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors bind the accepted CPU.3f invocation-scoped identity batching changes in tests/differential/qualification.py and tests/differential/qualification_observations.py. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.v6",
+      "from_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "to_id": "managed.crossing-rejection.memg10a.v2",
+      "to_sha256": "60dc4003a7383c872fa36712733a4a9a30bf5db68778c60966f647aaee1e9a84",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.v6",
+      "from_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "to_id": "managed.exact-width.memg10a.v2",
+      "to_sha256": "c3d08023d3367482f3565586537b141c243169c9c28fc70c06da50793e88e807",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.v6",
+      "from_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "to_id": "managed.prior-store.memg10a.v2",
+      "to_sha256": "9754875ce158e37cfa6c2d97a40e129ce32177d5d497fcfb91269a3e37b01f79",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.v6",
+      "from_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "to_id": "managed.rep-progress.memg10a.v2",
+      "to_sha256": "287d482fc3a71c53754448831615dde07ae007863d528afa9fbacc24adc695da",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.v6",
+      "from_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
+      "to_id": "managed.scalar-faults.memg10a.v2",
+      "to_sha256": "b474e0166f0aa71d7bbb7301e4f4d4ae10ad5c7f54d77240d326fcf7e3152946",
+      "reason": "MEM.G10a reconciles accepted CPU.3f main fe4ca402a2accdd678cd58b63923105f9b385267 with the other parent's preserved observation contracts. The five managed .memg10a.v2 successors retain the accepted managed v6 source scope while binding MEM.G10a changes in tests/differential/qualification_evidence.py, tests/fixtures/generate.py and tests/integration/test_process.py: original MEM.G10 producer recognition, isolated specialized-target fixtures and executable-backing process admission controls. Each new observation object changes only its ID and source digests; the 39-file managed scope, manifest, selected definitions, inputs, observations, configurations, comparison policy, semantic scope and limitations remain exact. All historical contracts and transitions from both parents remain immutable, including managed v6, managed .memg10a.v1 and the separately retained original G10 ID collisions. The 13 ordinary .memg10a.v1 successors remain applicable unchanged. All 26 form semantics, obligations, admission restrictions and unresolved effects remain unchanged; only selected observation references and their projected digests change. These exact transitions request review; they do not establish fresh native execution qualification or transfer earlier observations to the merged producer."
     }
   ]
 }
