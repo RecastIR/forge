@@ -1,0 +1,589 @@
+{
+  "artifact_inventory": [
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16230807951/zip",
+      "created_at": "2026-12-08T23:58:52Z",
+      "digest": "sha256:ba2d406fc1bf5cc16cb61f8c31781ae95b94320ce00d1966927e52fcf053a7fd",
+      "expired": false,
+      "expires_at": "2026-12-15T23:58:51Z",
+      "id": 16230807951,
+      "name": "native-diagnostics-sanitize-a1",
+      "size_in_bytes": 124490,
+      "updated_at": "2026-12-08T23:58:52Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16230807951",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229964548/zip",
+      "created_at": "2026-12-08T23:58:50Z",
+      "digest": "sha256:04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf",
+      "expired": false,
+      "expires_at": "2026-12-15T23:58:49Z",
+      "id": 16229964548,
+      "name": "native-timings-sanitize-a1",
+      "size_in_bytes": 488489,
+      "updated_at": "2026-12-08T23:58:50Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229964548",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229400886/zip",
+      "created_at": "2026-12-08T23:18:19Z",
+      "digest": "sha256:33fbc18a335344c3e780ced1cdbca4173e9b794bf90e872d7e4a9ee03e6fa619",
+      "expired": false,
+      "expires_at": "2026-12-15T23:18:18Z",
+      "id": 16229400886,
+      "name": "quality-presets-a1",
+      "size_in_bytes": 5556,
+      "updated_at": "2026-12-08T23:18:19Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229400886",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228672436/zip",
+      "created_at": "2026-12-08T23:18:21Z",
+      "digest": "sha256:3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524",
+      "expired": false,
+      "expires_at": "2026-12-15T23:18:19Z",
+      "id": 16228672436,
+      "name": "diagnostics-presets-a1",
+      "size_in_bytes": 900543,
+      "updated_at": "2026-12-08T23:18:21Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228672436",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228235297/zip",
+      "created_at": "2026-12-08T22:55:22Z",
+      "digest": "sha256:97b6ff528ed928165e0a952f44e7978c4ede0ea10c48dde4b7add2209ea05a2c",
+      "expired": false,
+      "expires_at": "2027-03-08T22:54:43Z",
+      "id": 16228235297,
+      "name": "critical-section-windows-a1",
+      "size_in_bytes": 7020,
+      "updated_at": "2026-12-08T22:55:22Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228235297",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228085659/zip",
+      "created_at": "2026-12-08T22:55:14Z",
+      "digest": "sha256:905e2cb614e95b862362742e07e8829c20dced65c84f3ae18440c297da88e975",
+      "expired": false,
+      "expires_at": "2027-03-08T22:54:43Z",
+      "id": 16228085659,
+      "name": "matherr-reference-a1",
+      "size_in_bytes": 7855,
+      "updated_at": "2026-12-08T22:55:14Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228085659",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227442052/zip",
+      "created_at": "2026-12-08T22:57:52Z",
+      "digest": "sha256:4098636cbc5c167cc1730d7cad9ab6777897537f096378366ed2d98544c2bde0",
+      "expired": false,
+      "expires_at": "2026-12-15T22:57:49Z",
+      "id": 16227442052,
+      "name": "windows-x64-inputs",
+      "size_in_bytes": 18482808,
+      "updated_at": "2026-12-08T22:57:52Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227442052",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227046288/zip",
+      "created_at": "2026-12-08T22:56:20Z",
+      "digest": "sha256:565c534b0424c7a678f7f7c9c264590f192c79c56fa79c5a364c94ddbf69576c",
+      "expired": false,
+      "expires_at": "2027-03-08T22:54:43Z",
+      "id": 16227046288,
+      "name": "critical-section-wine-a1",
+      "size_in_bytes": 942,
+      "updated_at": "2026-12-08T22:56:20Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227046288",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16226876492/zip",
+      "created_at": "2026-12-08T22:56:08Z",
+      "digest": "sha256:031cae6594ed2b8452dc01388cebe94b066d5552abab96be0ff08b2358bf6b4f",
+      "expired": false,
+      "expires_at": "2027-03-08T22:54:43Z",
+      "id": 16226876492,
+      "name": "dynamic-tls-wine-a1",
+      "size_in_bytes": 12042,
+      "updated_at": "2026-12-08T22:56:08Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16226876492",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225689033/zip",
+      "created_at": "2026-12-08T22:55:13Z",
+      "digest": "sha256:dacf2f21ecba14e03b2356532f2c1212b1b056970e7076161540b41fa7cbe2b8",
+      "expired": false,
+      "expires_at": "2027-03-08T22:54:43Z",
+      "id": 16225689033,
+      "name": "dynamic-tls-windows-a1",
+      "size_in_bytes": 19715,
+      "updated_at": "2026-12-08T22:55:13Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225689033",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225539494/zip",
+      "created_at": "2026-12-08T22:57:49Z",
+      "digest": "sha256:48dcf4be4842c8c9cd1b4f5f1f89bf8d3d4cb6176864679c51eb4163f57a41d8",
+      "expired": false,
+      "expires_at": "2026-12-15T22:57:47Z",
+      "id": 16225539494,
+      "name": "amsg-observer",
+      "size_in_bytes": 106954,
+      "updated_at": "2026-12-08T22:57:49Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225539494",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225469395/zip",
+      "created_at": "2026-12-08T22:56:47Z",
+      "digest": "sha256:9a555f016da540689d97e5f0d446646bc965a812e2b083ee73535a672ca3a4bd",
+      "expired": false,
+      "expires_at": "2026-12-15T22:56:46Z",
+      "id": 16225469395,
+      "name": "quality-diagnostics-linux",
+      "size_in_bytes": 3379,
+      "updated_at": "2026-12-08T22:56:47Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225469395",
+      "workflow_run": {
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_repository_id": 1454654117,
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+        "id": 48181347300,
+        "repository_id": 1454654117
+      }
+    }
+  ],
+  "checked_at": "2026-12-09T00:05:36.606Z",
+  "descriptor_guard_controls": {
+    "classification": "portable descriptor rejection controls; no native execution",
+    "controls": [
+      {
+        "diagnostic": "native run manifest does not belong to the selected retained historical artifact",
+        "name": "Sanitize native manifest selected as Release",
+        "status": "rejected"
+      },
+      {
+        "diagnostic": "native producer sanitizers_requested differs from the selected historical artifact contract",
+        "name": "Sanitize artifact paired with an incorrect sanitizer contract",
+        "status": "rejected"
+      }
+    ],
+    "script_sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20",
+    "source_or_native_artifacts_modified": false
+  },
+  "dev_job": {
+    "conclusion": null,
+    "id": 147886720012,
+    "logs_url": null,
+    "name": "macos-dev",
+    "run_id": 48181347300,
+    "status": "in_progress",
+    "steps": [
+      {
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/checkout@v6",
+        "number": 2,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Select focused Windows capture for compatibility changes",
+        "number": 3,
+        "status": "completed"
+      },
+      {
+        "conclusion": null,
+        "name": "Run ./.github/actions/native-test",
+        "number": 4,
+        "status": "in_progress"
+      },
+      {
+        "conclusion": null,
+        "name": "Prepare independently validated CPU reference inputs",
+        "number": 5,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Preserve failed CPU input preparation diagnostics",
+        "number": 6,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 7,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Observe independent CPU baseline, O2 and Unicorn outcomes",
+        "number": 8,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Retain deliberate target failure with independent CPU reference",
+        "number": 9,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Measure the bounded CPU reference reset strategies",
+        "number": 10,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 11,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Package native executable reference inputs",
+        "number": 12,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 13,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Package Windows termination reference inputs",
+        "number": 14,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 15,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Package Windows abort reference inputs",
+        "number": 16,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 17,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Package VirtualQuery reference inputs",
+        "number": 18,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run actions/upload-artifact@v4",
+        "number": 19,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Download validated Windows fixture inputs",
+        "number": 20,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Compare Release fixtures",
+        "number": 21,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Run the negative differential suite",
+        "number": 22,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Post Run ./.github/actions/native-test",
+        "number": 43,
+        "status": "pending"
+      },
+      {
+        "conclusion": null,
+        "name": "Post Run actions/checkout@v6",
+        "number": 44,
+        "status": "pending"
+      }
+    ]
+  },
+  "failure": {
+    "classification": "compilation profiling harness process lifecycle/cleanup failure observed on hosted macOS",
+    "exec_semantic_assertion_failure_observed": false,
+    "failed_ctest": "compilation_scalability_summary",
+    "failed_python_subtests": [
+      "test_deadline_keeps_logs_and_incomplete_metrics_explicit (test_profile_validation.ProfileValidationTests.test_deadline_keeps_logs_and_incomplete_metrics_explicit)",
+      "test_nested_timeout_keeps_its_failure_and_settles_its_worker (test_profile_validation.ProfileValidationTests.test_nested_timeout_keeps_its_failure_and_settles_its_worker)",
+      "test_outer_timeout_retires_an_active_nested_worker (test_profile_validation.ProfileValidationTests.test_outer_timeout_retires_an_active_nested_worker)",
+      "test_process_listing_is_not_required_for_observed_cleanup (test_profile_validation.ProfileValidationTests.test_process_listing_is_not_required_for_observed_cleanup)",
+      "test_repeated_cleanup_does_not_signal_released_identity (test_profile_validation.ProfileValidationTests.test_repeated_cleanup_does_not_signal_released_identity)",
+      "test_timeout_and_cleanup_failure_remain_separate (test_profile_validation.ProfileValidationTests.test_timeout_and_cleanup_failure_remain_separate)",
+      "test_worker_completion_retires_an_active_managed_child (test_profile_validation.ProfileValidationTests.test_worker_completion_retires_an_active_managed_child)",
+      "test_worker_counts_actual_tests_and_subprocesses (test_profile_validation.ProfileValidationTests.test_worker_counts_actual_tests_and_subprocesses)",
+      "test_worker_rejects_process_creation_that_escapes_the_supported_contract (test_profile_validation.ProfileValidationTests.test_worker_rejects_process_creation_that_escapes_the_supported_contract)",
+      "test_worker_shutdown_preserves_the_process_creation_guard (test_profile_validation.ProfileValidationTests.test_worker_shutdown_preserves_the_process_creation_guard)"
+    ],
+    "observed_diagnostics": [
+      "SIGKILL process group: PermissionError: [Errno 1] Operation not permitted",
+      "worker remained active after owner cleanup",
+      "AssertionError: 'incomplete' != 'passed'"
+    ],
+    "scope": "The full sanitizer job remains failed; the separately successful EXEC guest_process test and complete owner receipt do not override that failure.",
+    "underlying_host_or_harness_cause": "Not established beyond the retained process cleanup diagnostics; no repair attempted."
+  },
+  "full_ctest": {
+    "failed": 1,
+    "failures": [
+      {
+        "classname": "compilation_scalability_summary",
+        "name": "compilation_scalability_summary",
+        "status": "fail",
+        "time": "26.4625"
+      }
+    ],
+    "junit_identity": {
+      "bytes": 602271,
+      "path": "required-tests.xml",
+      "sha256": "224472e8f62de5017ede8b5504741e25c0a422af401ec204543e4245111b14e8"
+    },
+    "passed": 68,
+    "reported_total_seconds": 1011.62,
+    "tests": 69
+  },
+  "historical_exec_evidence": {
+    "complete_native_owner_receipt": true,
+    "configuration": "Debug",
+    "empty_native_stderr_records": 36,
+    "fresh_exec2b2_native_execution": false,
+    "generated_objects_sanitized": false,
+    "guest_process": {
+      "classname": "guest_process",
+      "name": "guest_process",
+      "status": "run",
+      "time": "61.4511"
+    },
+    "historical_owner_receipt_validation": "passed",
+    "linker_sanitizer_option": "-fsanitize=address,undefined",
+    "manifest_files": 165,
+    "manifest_identity": {
+      "bytes": 29404,
+      "path": "manifest.json",
+      "sha256": "026a4bf1f255465a8b1c2a13b4dde79209f6bae2793f3e59cf4652fc1669bbe8"
+    },
+    "occurrences": 196,
+    "preset": "sanitize",
+    "producer_identity": {
+      "bytes": 3856,
+      "path": "producer.json",
+      "sha256": "0b0231a41784e2a1082c9eeb5994520b492b8a786d1babc6ff510746c452da93"
+    },
+    "raw_instrumented_pairs": 18,
+    "records": 36,
+    "replay_report": {
+      "bytes": 120526,
+      "path": "exec2b2-sanitize-replay.json",
+      "sha256": "23596dd4e44501a5ca6a415f2c2ae8f5186d5751e9c000b0052ff58f703f6624"
+    },
+    "sanitizer_scope": "The retained producer requested sanitizer instrumentation for the native C++ build/link. Generated llc guest objects are explicitly not sanitizer-instrumented.",
+    "sanitizers_cache_value": "TRUE",
+    "sanitizers_requested": true,
+    "strengthened_retrospective_replay": "passed"
+  },
+  "native_workflow_actions_performed": [],
+  "original_release_report_preserved": {
+    "bytes": 120482,
+    "path": "exec2b2-native-replay.json",
+    "sha256": "0b1eafd193a603d60a04c69643a76329031349f8684ec30e792560f36b7c2d22"
+  },
+  "release_successor_report": {
+    "bytes": 120516,
+    "path": "exec2b2-release-replay-successor.json",
+    "sha256": "ba7e97a2038f1af8b23313d91cf7ca10c6750deeaa6e1608533197a50f456a5c"
+  },
+  "remaining_gates": {
+    "current_merged_implementation_native_qualification": "not run; no new allocations or reruns",
+    "dev": "in_progress at native-test step",
+    "independent_exec_windows_wine_captures": "not obtained; no EXEC capture artifacts in inventory",
+    "reference_to_native_comparison": "not obtained"
+  },
+  "replay_tool": {
+    "bytes": 19269,
+    "path": "replay_outcome_contracts.py",
+    "sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+  },
+  "retained_artifacts": [
+    {
+      "bytes": 124490,
+      "path": "exec2b2-sanitize-native-diagnostics.zip",
+      "sha256": "ba2d406fc1bf5cc16cb61f8c31781ae95b94320ce00d1966927e52fcf053a7fd"
+    },
+    {
+      "bytes": 488489,
+      "path": "exec2b2-sanitize-native-timings.zip",
+      "sha256": "04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf"
+    }
+  ],
+  "reviewed_implementation": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+  "run_attempt": 1,
+  "run_id": 48181347300,
+  "sanitize_job": {
+    "conclusion": "failure",
+    "id": 147886720141,
+    "logs_url": null,
+    "name": "macos-sanitize",
+    "run_id": 48181347300,
+    "status": "completed",
+    "steps": [
+      {
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/checkout@v6",
+        "number": 2,
+        "status": "completed"
+      },
+      {
+        "conclusion": "failure",
+        "name": "Run ./.github/actions/native-test",
+        "number": 3,
+        "status": "completed"
+      },
+      {
+        "conclusion": "skipped",
+        "name": "Download validated Windows fixture inputs",
+        "number": 4,
+        "status": "completed"
+      },
+      {
+        "conclusion": "skipped",
+        "name": "Compare Debug fixtures",
+        "number": 5,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run ./.github/actions/native-test",
+        "number": 9,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@v6",
+        "number": 10,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 11,
+        "status": "completed"
+      }
+    ]
+  },
+  "schema": "forge.exec2b2.sanitize-checkpoint.v1",
+  "supporting_review_archive": {
+    "bytes": 43768,
+    "path": "exec2b2-sanitize-review-evidence.zip",
+    "sha256": "206346536dec4afc0b977744d2b3c5fed1a0ecbf077254212672fa70fb5b742a"
+  },
+  "tested_merge_revision": "6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+  "tested_tree": "0f085fb757e7018a69a065c51ecee6a09488f625"
+}

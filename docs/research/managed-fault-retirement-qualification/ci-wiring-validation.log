@@ -1,0 +1,221 @@
+EXEC.2b Release CI wiring validation
+Portable orchestration/validator checks on Linux; no generated Darwin guest execution claimed.
+The orchestration suite uses a stub native host and commands; the real Make/CTest probe uses trivial local test bodies.
+
+$ python3 -B tests/differential/test_coverage.py StageOrchestrationTests -v
+test_full_and_individual_stage_commands (__main__.StageOrchestrationTests.test_full_and_individual_stage_commands) ... Debug differential generator must be Xcode or Ninja.
+ok
+test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence (__main__.StageOrchestrationTests.test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence) ... ok
+test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results (__main__.StageOrchestrationTests.test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results) ... ok
+test_negative_evidence_directory_preserves_selected_tools (__main__.StageOrchestrationTests.test_negative_evidence_directory_preserves_selected_tools) ... ok
+test_preset_launcher_scope (__main__.StageOrchestrationTests.test_preset_launcher_scope) ... ok
+test_release_stage_requires_fresh_passing_oracles (__main__.StageOrchestrationTests.test_release_stage_requires_fresh_passing_oracles) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.972s
+
+OK
+
+exit_code=0
+
+$ python3 -B tests/integration/test_qualify_native_ctest.py -v
+test_complete_candidate (__main__.QualificationEvidence.test_complete_candidate) ... ok
+test_missing_required_artifacts (__main__.QualificationEvidence.test_missing_required_artifacts) ... ok
+test_missing_trial_and_invalid_baseline (__main__.QualificationEvidence.test_missing_trial_and_invalid_baseline) ... ok
+test_requested_candidate_failures (__main__.QualificationEvidence.test_requested_candidate_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.048s
+
+OK
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=True median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=None
+dev workers=1 qualified=False median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+dev workers=1 qualified=True median_seconds=11.0
+dev workers=3 qualified=False median_seconds=9.0
+
+exit_code=0
+
+$ python3 -B tests/differential/test_coverage.py -v
+test_actual_matrix (__main__.CoverageTests.test_actual_matrix) ... ok
+test_artifact_isolation_and_identity (__main__.CoverageTests.test_artifact_isolation_and_identity) ... ok
+test_both_tested_binaries_are_required (__main__.CoverageTests.test_both_tested_binaries_are_required) ... ok
+test_combined_job_requires_both_outcomes_from_its_producing_attempt (__main__.CoverageTests.test_combined_job_requires_both_outcomes_from_its_producing_attempt) ... ok
+test_compatibility_keeps_independent_roles_and_checks_cmake (__main__.CoverageTests.test_compatibility_keeps_independent_roles_and_checks_cmake) ... ok
+test_critical_section_windows_mismatch_with_successful_wine_capture (__main__.CoverageTests.test_critical_section_windows_mismatch_with_successful_wine_capture) ... ok
+test_disjoint_enabled_and_blocked_configurations (__main__.CoverageTests.test_disjoint_enabled_and_blocked_configurations) ... ok
+test_enabled_stage_errors_reach_gate (__main__.CoverageTests.test_enabled_stage_errors_reach_gate) ... ok
+test_failed_config_leaves_other_stage_evidence_usable (__main__.CoverageTests.test_failed_config_leaves_other_stage_evidence_usable) ... ok
+test_green_jobs_require_complete_stage_outputs (__main__.CoverageTests.test_green_jobs_require_complete_stage_outputs) ... ok
+test_invalid_fixture_and_helper_identity (__main__.CoverageTests.test_invalid_fixture_and_helper_identity) ... ok
+test_lift_diagnostic_classification_reaches_gate (__main__.CoverageTests.test_lift_diagnostic_classification_reaches_gate) ... ok
+test_membership_and_freshness (__main__.CoverageTests.test_membership_and_freshness) ... ok
+test_missing_and_stale_variant (__main__.CoverageTests.test_missing_and_stale_variant) ... ok
+test_missing_or_changed_ir (__main__.CoverageTests.test_missing_or_changed_ir) ... ok
+test_native_producer_identity_and_inventory (__main__.CoverageTests.test_native_producer_identity_and_inventory) ... ok
+test_negative_inventory_and_outcomes (__main__.CoverageTests.test_negative_inventory_and_outcomes) ... ok
+test_partial_execution (__main__.CoverageTests.test_partial_execution) ... ok
+test_partial_rerun_requires_the_differential_jobs_actual_evidence (__main__.CoverageTests.test_partial_rerun_requires_the_differential_jobs_actual_evidence) ... ok
+test_producer_and_baseline_integrity (__main__.CoverageTests.test_producer_and_baseline_integrity) ... ok
+test_qualification_selects_actual_attempt_and_inspects_published_macho (__main__.CoverageTests.test_qualification_selects_actual_attempt_and_inspects_published_macho) ... ok
+test_quality_requires_correct_and_complete_analysis_evidence (__main__.CoverageTests.test_quality_requires_correct_and_complete_analysis_evidence) ... ok
+test_quality_requires_each_compile_variant (__main__.CoverageTests.test_quality_requires_each_compile_variant) ... ok
+test_quality_uses_analysis_producer_image (__main__.CoverageTests.test_quality_uses_analysis_producer_image) ... ok
+test_reclassification_or_skipped_stage (__main__.CoverageTests.test_reclassification_or_skipped_stage) ... ok
+test_reference_only_requires_a_trusted_reference (__main__.CoverageTests.test_reference_only_requires_a_trusted_reference) ... ok
+test_reference_stage_failures_fail_even_when_the_job_reports_success (__main__.CoverageTests.test_reference_stage_failures_fail_even_when_the_job_reports_success) ... ok
+test_requested_query_requires_independent_wine_capture (__main__.CoverageTests.test_requested_query_requires_independent_wine_capture) ... ok
+test_required_jobs_fail_closed (__main__.CoverageTests.test_required_jobs_fail_closed) ... ok
+test_substituted_debug_variant (__main__.CoverageTests.test_substituted_debug_variant) ... ok
+test_three_observation_mismatches (__main__.CoverageTests.test_three_observation_mismatches) ... ok
+test_windows_capture_required_when_requested (__main__.CoverageTests.test_windows_capture_required_when_requested) ... ok
+test_windows_capture_requires_an_explicit_decision (__main__.CoverageTests.test_windows_capture_requires_an_explicit_decision) ... ok
+test_wine_requires_the_native_tested_pe_inputs (__main__.CoverageTests.test_wine_requires_the_native_tested_pe_inputs) ... ok
+test_zero_cases (__main__.CoverageTests.test_zero_cases) ... ok
+test_cpu3c_named_claims_require_every_new_ordinary_configuration (__main__.HostedQualificationAcceptanceTests.test_cpu3c_named_claims_require_every_new_ordinary_configuration) ... ok
+test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases) ... ok
+test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base) ... ok
+test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) ... ok
+test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report) ... ok
+test_named_acceptance_rejects_local_evidence_and_still_writes_reports (__main__.HostedQualificationAcceptanceTests.test_named_acceptance_rejects_local_evidence_and_still_writes_reports) ... ok
+test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim) ... ok
+test_structural_failure_retains_requested_claims_and_both_reports (__main__.HostedQualificationAcceptanceTests.test_structural_failure_retains_requested_claims_and_both_reports) ... ok
+test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted) ... ok
+test_full_and_individual_stage_commands (__main__.StageOrchestrationTests.test_full_and_individual_stage_commands) ... Debug differential generator must be Xcode or Ninja.
+ok
+test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence (__main__.StageOrchestrationTests.test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence) ... ok
+test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results (__main__.StageOrchestrationTests.test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results) ... ok
+test_negative_evidence_directory_preserves_selected_tools (__main__.StageOrchestrationTests.test_negative_evidence_directory_preserves_selected_tools) ... ok
+test_preset_launcher_scope (__main__.StageOrchestrationTests.test_preset_launcher_scope) ... ok
+test_release_stage_requires_fresh_passing_oracles (__main__.StageOrchestrationTests.test_release_stage_requires_fresh_passing_oracles) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 7.575s
+
+OK
+
+exit_code=0
+
+$ sh -n tools/test-forge.sh
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B tools/native_oracles.py --suite release --ctest-regex
+^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$
+exit_code=0
+
+$ make test PRESET=release BUILD_TESTING=ON 'CTEST_ARGS=--test-output-size-passed 1048576 --output-junit "/tmp/exec2b make zcyw6n2u/required-tests.xml" -R "^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$$"'
+"--test-output-size-passed 1048576 --output-junit \"/tmp/exec2b make zcyw6n2u/required-tests.xml\" -R \"^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$\""
+exit_code=0
+
+PASS: real Makefile exported an exact anchored CTest filter and preserved the space-bearing XML path.
+
+$ /workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir '/tmp/exec2b ctest 1x9oi1hw/passing' --output-on-failure --no-tests=error --output-junit '/tmp/exec2b ctest 1x9oi1hw/passing/required-tests.xml' -R '^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$'
+Test project /tmp/exec2b ctest 1x9oi1hw/passing
+    Start 1: cli
+1/6 Test #1: cli ..............................   Passed    0.01 sec
+    Start 2: execution_observation
+2/6 Test #2: execution_observation ............   Passed    0.02 sec
+    Start 3: fixtures
+3/6 Test #3: fixtures .........................   Passed    0.01 sec
+    Start 4: guest_process
+4/6 Test #4: guest_process ....................   Passed    0.01 sec
+    Start 5: runtime_contract
+5/6 Test #5: runtime_contract .................   Passed    0.01 sec
+    Start 6: runtime_process_admission
+6/6 Test #6: runtime_process_admission ........   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.08 sec
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /workspace/scratch/68a2e37275c8/forge/tools/native_oracles.py --suite release '/tmp/exec2b ctest 1x9oi1hw/passing/required-tests.xml'
+exit_code=0
+
+PASS: actual CTest passing result accepted or rejected as required.
+
+$ /workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir '/tmp/exec2b ctest 1x9oi1hw/skip77' --output-on-failure --no-tests=error --output-junit '/tmp/exec2b ctest 1x9oi1hw/skip77/required-tests.xml' -R '^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$'
+Test project /tmp/exec2b ctest 1x9oi1hw/skip77
+    Start 1: cli
+1/6 Test #1: cli ..............................   Passed    0.02 sec
+    Start 2: execution_observation
+2/6 Test #2: execution_observation ............   Passed    0.01 sec
+    Start 3: fixtures
+3/6 Test #3: fixtures .........................   Passed    0.02 sec
+    Start 4: guest_process
+4/6 Test #4: guest_process ....................***Skipped   0.01 sec
+    Start 5: runtime_contract
+5/6 Test #5: runtime_contract .................   Passed    0.01 sec
+    Start 6: runtime_process_admission
+6/6 Test #6: runtime_process_admission ........   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.08 sec
+
+The following tests did not run:
+	  4 - guest_process (Skipped)
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /workspace/scratch/68a2e37275c8/forge/tools/native_oracles.py --suite release '/tmp/exec2b ctest 1x9oi1hw/skip77/required-tests.xml'
+Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.
+exit_code=1
+
+PASS: actual CTest skip77 result accepted or rejected as required.
+
+$ /workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest --test-dir '/tmp/exec2b ctest 1x9oi1hw/missing' --output-on-failure --no-tests=error --output-junit '/tmp/exec2b ctest 1x9oi1hw/missing/required-tests.xml' -R '^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$'
+Test project /tmp/exec2b ctest 1x9oi1hw/missing
+    Start 1: cli
+1/5 Test #1: cli ..............................   Passed    0.01 sec
+    Start 2: execution_observation
+2/5 Test #2: execution_observation ............   Passed    0.01 sec
+    Start 3: fixtures
+3/5 Test #3: fixtures .........................   Passed    0.01 sec
+    Start 4: runtime_contract
+4/5 Test #4: runtime_contract .................   Passed    0.01 sec
+    Start 5: runtime_process_admission
+5/5 Test #5: runtime_process_admission ........   Passed    0.01 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   0.06 sec
+exit_code=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /workspace/scratch/68a2e37275c8/forge/tools/native_oracles.py --suite release '/tmp/exec2b ctest 1x9oi1hw/missing/required-tests.xml'
+Required CTest oracles did not pass exactly once: guest_process. Activate the documented build-tools environment before running the native gate.
+exit_code=1
+
+PASS: actual CTest missing result accepted or rejected as required.
+
+$ git diff --check
+exit_code=0
+
+Final source SHA256
+b5fcd3e94d7b670242e203a328fa8c8018bc05cdf2555cc1a1fe5fc6cabb1ba0  tools/test-forge.sh
+86b34e8e7f212a4bee2019e8ba4d4b7204919c3d4658b590e7353db0f03b6517  tools/native_oracles.py
+3840038988e491ee78e0f38291e0f0ca3a2c47e6e247bbed7c768957d370b531  tests/differential/test_coverage.py

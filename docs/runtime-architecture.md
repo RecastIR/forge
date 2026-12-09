@@ -50,6 +50,13 @@ The instance’s address space is the only writer of the allocation index, the b
 
 Allocation records borrow their descriptors, and backing records borrow their bytes and writable claim words. On registration failure or close, the occurrence’s destructor calls `ProcessImage::retire`. It retires the address space, clears thread records and drops the two instance borrows while the parameter cells, heap blocks, PE backing and primary stack are still live. A successful writable claim remains consumed for the lifetime of that backing, including after detach. During execution, the running state pins the occurrence. The runner retires the invocation and stack, releases the captured descriptors, then publishes completion. [Core retirement](../runtime/src/core/process.cpp) · [Registration rules](#process-mappings-and-lifecycle) · [Managed lifecycle](#12f--process-lifecycle-integration)
 
+The [EXEC.2b qualification report](research/managed-fault-retirement-qualification.md)
+distinguishes root invocation retirement from optimized translated activations,
+retained guest stack bytes and final occurrence destruction. It records the
+current terminal propagation evidence and the unresolved primary-outcome and
+host-integrity boundary when cleanup itself fails; ordinary retirement does not
+establish guest unwind or resumability.
+
 ### From PE import to native call
 
 1. **Identify the import.** The PE reader relates an import address table (IAT) slot to its owning descriptor and symbol. Recovery validates the slot and call evidence, including a supported linker thunk or statically proved register target where applicable. It selects the normalized DLL and exact export name from the Windows x64 service catalogue. An unsupported or ambiguous call produces a lift diagnostic. [PE import evidence](../compiler/src/pe/image.h) · [Call recovery](../compiler/src/lift/recovery.cpp)

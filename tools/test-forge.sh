@@ -102,6 +102,17 @@ native_tests() (
     stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
 )
 
+release_tests() (
+    result="$BUILD_ROOT/release/required-tests.xml"
+    mkdir -p "$BUILD_ROOT/release" || exit "$?"
+    if test -f "$result"; then unlink "$result" || exit "$?"; fi
+    selection=$(python3 -B tools/native_oracles.py --suite release --ctest-regex) || exit "$?"
+    # Make consumes one of the doubled terminal dollars in its exported variable.
+    make test PRESET=release BUILD_TESTING=ON \
+        CTEST_ARGS="--test-output-size-passed 1048576 --output-junit \"$result\" -R \"$selection\$\"" || exit "$?"
+    python3 -B tools/native_oracles.py --suite release "$result"
+)
+
 check_layout() {
     test ! -f "$BUILD_ROOT/CMakeCache.txt" &&
         test -z "$(find . -maxdepth 1 -type d -name 'build-*' -print)" &&
@@ -129,7 +140,7 @@ case "$1" in
         xcode_args="$xcode_args -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER=\"$FORGE_PRESET_CCACHE\""
     fi
     if test "${FORGE_RELEASE_PROVISION:-success}" = success; then
-        CMAKE_ARGS="$release_args" stage release make test PRESET=release CTEST_ARGS='-R ^cli$$' || status=1
+        CMAKE_ARGS="$release_args" stage release release_tests || status=1
     else
         status=1
     fi
