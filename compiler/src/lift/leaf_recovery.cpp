@@ -131,6 +131,13 @@ namespace forge::x86 {
                                       FailureCode::InvalidCallTarget);
             }
 
+            if (mapped->section.writableCode()) {
+                throw InspectionError(
+                    "inferred leaf requires immutable executable bytes in section " +
+                        mapped->section.name,
+                    FailureCode::UnsupportedControlFlow);
+            }
+
             const auto next =
                 std::partition_point(recorded.begin(), recorded.end(),
                                      [rva](RvaRange range) { return range.end <= rva; });

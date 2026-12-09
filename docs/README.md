@@ -89,6 +89,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
+- [Executable-content immutability and compiled-code coherence (MEM.G10)](research/mem-g10-executable-coherence.md)
 - [Resolver and region-cache measurements (MEM.1b.1)](research/region-cache-measurements.md)
 - [Backing storage and sparse commitment measurements (MEM.1b.2)](research/backing-storage-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)

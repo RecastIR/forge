@@ -65,6 +65,40 @@ instruction can belong to another function.
 RVA fields use lowercase hexadecimal strings with a `0x` prefix.
 `file_offset` is an integer byte offset.
 
+### Independent writable-target observations
+
+An eligible caller does not establish an eligible destination. The differential
+observer retains each selected recorded function or inferred leaf's section
+identity, permissions and file-backed extent. Focused writable-target controls
+also bind those facts to the PE section table and prove the reachable transfer
+from instruction bytes and independent disassembly. They supply the expected
+target RVA and recovery class independently of the compiler diagnostic.
+
+`LIFT_UNSUPPORTED_CONTROL_FLOW` alone establishes only the reported category.
+`validate_writable_target_failure` additionally checks the selected root, the
+diagnostic-owning caller, the resolved destination and the applicable rejection
+boundary. It never derives writability from the diagnostic message. A callee
+failure cannot substitute `ENTRY_WRITABLE_CODE` for an otherwise eligible root.
+No public diagnostic fields were added for this observation contract.
+
+The bounded reason validator supports direct, LEA-resolved register,
+guarded immutable pointer-cell, forward-table and direct tail transfers. Its
+owner is the recorded root or a recorded caller with an explicit incoming edge
+from that root. Missing evidence, deeper ownership and unsupported resolution
+shapes fail closed. Dedicated specialized fixtures separately exercise the
+other admitted table, initializer and termination mechanisms. These limits
+describe the observer's evidence scope, not additional production admission.
+
+Precedence follows the applicable recovery path. Recorded direct and
+register-resolved callees retain relocation-overlap precedence; inferred windows,
+tails and specialized table gates require immutable executable content before
+decoding the destination. Invalid or ambiguous records, unmapped extents,
+unsupported unwind metadata, chained fragments and DLL admission cannot be
+used as evidence for an isolated writable-target rejection. PE-entry admission
+also retains its whole-image startup policy. The
+[MEM.G10a inventory](research/mem-g10-executable-coherence.md#9-memg10a-correction)
+records the qualified mechanisms and outstanding execution gates.
+
 ## Executable readiness
 
 A successful `lift --executable` emits `EXECUTABLE_READY` with stage
@@ -98,7 +132,7 @@ including native compilation.
 | `pe` | `invalid_input` | `INVALID_PE` for malformed or unmappable container metadata. PE initialization failures during jump-table recovery include the dispatch location and table range. Conflicting fixups within an entry also identify its index. |
 | `pe` | `unsupported` | `UNSUPPORTED_ARCHITECTURE` for the PE machine or hybrid image |
 | `entry` | `invalid_input` | `ENTRY_INVALID_START` for missing, invalid or ambiguous starts, `ENTRY_UNMAPPED_CODE` for a unique, non-overlapping exact record whose code bytes lack file backing |
-| `entry` | `unsupported` | `ENTRY_DLL`, `ENTRY_UNWIND_VERSION`, `ENTRY_CHAINED_FRAGMENT`, `ENTRY_RELOCATION_OVERLAP`, `EXECUTABLE_UNSUPPORTED_STARTUP` |
+| `entry` | `unsupported` | `ENTRY_DLL`, `ENTRY_UNWIND_VERSION`, `ENTRY_CHAINED_FRAGMENT`, `ENTRY_RELOCATION_OVERLAP`, `ENTRY_WRITABLE_CODE` for a selected function in a writable executable section, `EXECUTABLE_UNSUPPORTED_STARTUP` |
 | `lifting` | `invalid_input` | `LIFT_INVALID_ENCODING` for undecodable or truncated instructions, `LIFT_INVALID_BRANCH_TARGET` for an invalid recovered table destination, `LIFT_INVALID_CALL_TARGET` for a call into a decoded instruction, outside file-backed executable bytes, to a start with malformed or conflicting function metadata, or to a candidate with conflicting instruction boundaries |
 | `lifting` | `unsupported` | `LIFT_FUNCTION_SIZE`, `LIFT_IMAGE_MEMORY` (fixed access, collision, or mapping budget), `LIFT_UNSUPPORTED_INSTRUCTION` (including operand forms), `LIFT_UNSUPPORTED_REGISTER`, `LIFT_UNSUPPORTED_PREFIX`, `LIFT_UNSUPPORTED_CONTROL_FLOW`, `LIFT_UNDEFINED_REGISTER`, `LIFT_UNDEFINED_FLAG` |
 | `lifting` | `internal` | `LIFT_BACKEND_SETUP` for LLVM decoder or native target-machine setup |

@@ -764,6 +764,9 @@ namespace {
         };
 
         rejected({}, {}); // Rows of an internal owner need a layout.
+        internal.rows[0].permissions = FORGE_RT_READ | FORGE_RT_EXECUTE;
+        rejected({}, {}); // An executable claim does not turn an internal defect into host input.
+        internal.rows[0].permissions = readWrite;
         rejected(sources, std::span(placements).first(2));
         const RowPlacement outside[]{{0, 0}, {0, 2}, {3, 8}};
         const RowPlacement wrapping[]{{0, 0}, {0, UINT64_MAX - 1}, {1, 8}};

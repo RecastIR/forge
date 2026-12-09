@@ -166,7 +166,9 @@ The research driver is `EXCLUDE_FROM_ALL` and built only by explicit request.
 
 The summary CTest's 30-second deadline is an infrastructure watchdog. It does
 not establish compilation speed, memory use, or scalability. All existing
-semantic and negative controls remain required. Each BUILD Git operation has
+semantic and negative controls remain required. The launch-heavy summary runs
+alone within each CTest invocation so concurrent native builds and sanitizer
+tests cannot consume its execution window. Each BUILD Git operation has
 a five-second deadline; expired source reads produce explicit incomplete
 history, never a successful verification. Historical source binding resolves
 one commit and reads its distinct source blobs in one batch. Every validation
@@ -199,7 +201,11 @@ delegated cleanup. Only confirmed root retirement can qualify a passing
 measurement. Python process creation and lifecycle operations use the guarded
 main-thread contract described in the investigation; external commands must
 remain in that group and retire their own descendants. Cleanup is bounded and
-does not require process listing. Earlier v1 reports retain their original
+does not invoke a process-listing program. After observing worker exit, Darwin
+queries at most two members of its still-owned group using system `libproc`.
+Only an exact sole-leader result omits the otherwise-required group signal;
+the direct child must still be reaped and group absence observed. A full buffer,
+different member or unavailable query retains enforced group cleanup. Earlier v1 reports retain their original
 outcomes and do not establish the new cleanup requirement.
 
 ## Native experiment

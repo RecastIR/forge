@@ -1,0 +1,7 @@
+{"case":"borrowed-null-claim","status":0,"claim_after":0,"allocations":1,"backings":1,"views":1,"page_runs":1,"committed_bytes":8}
+{"case":"borrowed-writable-claim","status":1,"claim_after":0,"allocations":0,"backings":0,"views":0,"page_runs":0,"committed_bytes":0}
+{"case":"internal-immutable-template","status":0,"claim_after":0,"allocations":1,"backings":1,"views":1,"page_runs":1,"committed_bytes":8}
+{"case":"internal-mutable-template-claim","status":5,"claim_after":0,"allocations":0,"backings":0,"views":0,"page_runs":0,"committed_bytes":0}
+{"case":"internal-mutable-template-no-claim","status":5,"claim_after":0,"allocations":0,"backings":0,"views":0,"page_runs":0,"committed_bytes":0}
+{"case":"managed-immutable-template","status":0,"process_state":2}
+{"case":"managed-mutable-template","status":1,"process_state":1}

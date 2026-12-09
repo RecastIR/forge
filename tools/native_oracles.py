@@ -20,7 +20,7 @@ REQUIRED = (
 )
 
 RELEASE_REQUIRED = (
-    "cli", "execution_observation", "fixtures", "guest_process", "runtime_contract", "runtime_process_admission",
+    "cli", "execution_observation", "fixtures", "guest_process", "native_executable", "runtime_contract", "runtime_process_admission",
 )
 
 

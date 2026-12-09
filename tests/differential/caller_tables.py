@@ -8,7 +8,7 @@ import struct
 import subprocess
 import sys
 
-from build import CONDITIONS, FALLTHROUGH, iat_call_slot, reachable_instructions, register_call_targets
+from build import CONDITIONS, FALLTHROUGH, direct_target, iat_call_slot, reachable_instructions, register_call_targets, split_rex
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
 from pe_layout import Layout
@@ -114,12 +114,15 @@ class CallerTables:
         self.entries = 0
         self.call_slots = set()
         self.tail_slots = set()
+        self.cell_calls = set()
+        self.pointer_cells = set()
+        self.tail_targets = {}
 
     @cached_property
     def layout(self):
         return Layout(self.image.read_bytes())
 
-    def reachable(self, encoding, *, diagnostic_site=None):
+    def reachable(self, encoding, *, diagnostic_site=None, tail_site=None):
         begin, end = self.base + self.caller.start, self.base + self.caller.end
         ordinary = FALLTHROUGH | {"adc", "sbb", "leave", "lahf", "sal"} | {
             prefix + jump[1:] for prefix in ("cmov", "set") for jump in CONDITIONS}
@@ -140,7 +143,23 @@ class CallerTables:
                 self.tail_slots.add(slot)
             return []
 
-        graph = reachable_instructions(begin, self.decode, lambda a: begin <= a < end,
+        def decode(address):
+            text, following = self.decode(address)
+            op, _, operand = text.partition(" ")
+            target = direct_target(operand)
+            if address == tail_site and op == "jmp" and target is not None and not begin <= target < end:
+                raw = encoding(address, following)
+                _, body = split_rex(raw)
+                size = {0xeb: 1, 0xe9: 4}.get(body[0]) if body else None
+                if size is None or len(body) != size + 1 or following + int.from_bytes(body[1:], "little", signed=True) != target:
+                    raise ValueError("tail target disagrees with the signed JMP displacement")
+                self.tail_targets[address] = target
+                # A proven outgoing tail ends this caller's path; it does not make
+                # the target part of the caller or admit that target for recovery.
+                return "ret", following
+            return text, following
+
+        graph = reachable_instructions(begin, decode, lambda a: begin <= a < end,
                                        lambda _: True, ordinary, end=end, indirect=jump,
                                        register_calls=True, iat_call=iat_call, terminals=("ret", "ud2"))
         addresses = sorted(graph)
@@ -150,6 +169,10 @@ class CallerTables:
 
     def register_targets(self, graph, encoding, *, unguarded_site=None):
         def table_call(address, reg, predecessors):
+            target = self.guarded_cell_target(address, reg, predecessors, encoding)
+            if target is not None:
+                self.cell_calls.add(address)
+                return self.base + target
             proof = forward_call(graph, self.decode, self.base, address, reg, predecessors)
             # Only the diagnostic about this loop may describe a bypassed guard.
             if not proof.guarded and address != unguarded_site:
@@ -157,6 +180,63 @@ class CallerTables:
             return proof
 
         return register_call_targets(graph, self.decode, encoding=encoding, forward_call=table_call)
+
+    def guarded_cell_target(self, site, reg, predecessors, encoding):
+        """Observe the bounded load/load/null-guard chain without consuming recovery results."""
+        cursor = site
+
+        def previous():
+            nonlocal cursor
+            incoming = predecessors.get(cursor, ())
+            if len(incoming) != 1 or self.decode(incoming[0])[1] != cursor:
+                return None
+            cursor = incoming[0]
+            return self.decode(cursor)[0].partition("#")[0].strip()
+
+        guard = previous()
+        # The production profile admits up to four argument writes between JE and CALL.
+        arguments = {"ecx", "edx", "r8d", "r9d"}
+        aliases = {"rcx": "ecx", "rdx": "edx", "r8": "r8d", "r9": "r9d"}
+        for _ in range(4):
+            setup = re.fullmatch(r"(mov|xor) (\w+), (\w+|0x[0-9a-f]+|\d+)", guard or "")
+            if not setup or setup[2] not in arguments or setup[2] == aliases.get(reg):
+                break
+            immediate = re.fullmatch(r"0x[0-9a-f]+|\d+", setup[3])
+            if setup[3] not in DWORD.values() and not (setup[1] == "mov" and immediate):
+                return None
+            guard = previous()
+        if not guard or not guard.startswith("je ") or direct_target(guard[3:]) != self.decode(site)[1]:
+            return None
+        if previous() != f"test {reg}, {reg}" or previous() != f"mov {reg}, qword ptr [{reg}]":
+            return None
+        producer = previous()
+        load = re.fullmatch(r"mov " + reg + r", qword ptr \[rip(?: ([+-]) (0x[0-9a-f]+|\d+))?\]", producer or "")
+        if not load:
+            return None
+        displacement = int(load[2] or "0", 0) * (-1 if load[1] == "-" else 1)
+        rex, body = split_rex(encoding(cursor, self.decode(cursor)[1]))
+        if (not rex & 8 or len(body) != 6 or body[0] != 0x8b or body[1] & 0xc7 != 5
+                or int.from_bytes(body[2:], "little", signed=True) != displacement):
+            raise ValueError("guarded-cell producer disagrees with its instruction bytes")
+        slot = self.decode(cursor)[1] - self.base + displacement
+        cell = self.immutable_pointer(slot)
+        return self.immutable_pointer(cell)
+
+    def immutable_pointer(self, slot):
+        """Read a full pointer from the snapshot; validate loader/fixup facts separately."""
+        layout = self.layout
+        start, last = layout.file_offset(slot), layout.file_offset(slot + 7)
+        header = layout.section_header(slot)
+        flags = layout.u32(header + 36)
+        if (last != start + 7 or layout.section_header(slot + 7) != header
+                or not flags & 0x40000000 or flags & (0x80000000 | 0x20000000 | 0x02000000)):
+            raise ValueError("guarded-cell pointer requires immutable non-executable backing")
+        value, = struct.unpack_from("<Q", layout.data, start)
+        target = value - self.base
+        if not 0 <= target < layout.u32(layout.opt + 56):
+            raise ValueError("guarded-cell pointer is outside the image")
+        self.pointer_cells.add((slot, slot + 8, target))
+        return target
 
     def targets(self, site, target, graph):
         cursor = site
@@ -214,7 +294,7 @@ class CallerTables:
         return [self.base + dest for dest in targets]
 
     def validate(self, graph, forge, *, register_calls=False, forward_target=()):
-        if not self.proofs and not register_calls and not self.call_slots and not self.tail_slots:
+        if not self.proofs and not register_calls and not self.call_slots and not self.tail_slots and not self.pointer_cells:
             return
         explicit = {self.base + self.caller.start}
         for addr, edges in graph.items():
@@ -233,15 +313,16 @@ class CallerTables:
         # The disassembly, index bounds and signed table words above establish the edges.
         ranges = [(self.caller.start, self.caller.end), *sorted(self.spans)]
         args = [hex(rva) for pair in ranges for rva in pair]
-        if forward_target:
-            args.extend(["--forward-target", *map(hex, forward_target)])
+        slot_args = []
         if self.call_slots or self.tail_slots:
-            args.extend(["--iat-slots", *map(hex, sorted(self.call_slots))])
-            args.extend(f"tail:{slot:#x}" for slot in sorted(self.tail_slots - self.call_slots))
+            slot_args.extend(["--iat-slots", *map(hex, sorted(self.call_slots))])
+            slot_args.extend(f"tail:{slot:#x}" for slot in sorted(self.tail_slots - self.call_slots))
         try:
-            result = subprocess.run([recovery_contract(forge), "--check-dispatch-spans", self.image, *args],
-                                    capture_output=True, text=True, timeout=30)
+            for pointer in [forward_target, *sorted(self.pointer_cells)]:
+                proof = ["--forward-target", *map(hex, pointer)] if pointer else []
+                result = subprocess.run([recovery_contract(forge), "--check-dispatch-spans", self.image,
+                                         *args, *proof, *slot_args], capture_output=True, text=True, timeout=30)
+                if result.returncode:
+                    raise ValueError(f"unstable caller dispatch: {result.stderr.strip()}")
         except (OSError, subprocess.SubprocessError) as error:
             raise ValueError(f"cannot verify caller PE evidence: {error}") from error
-        if result.returncode:
-            raise ValueError(f"unstable caller dispatch: {result.stderr.strip()}")

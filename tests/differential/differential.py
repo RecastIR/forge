@@ -11,6 +11,7 @@ import platform
 import re
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
@@ -19,7 +20,7 @@ import time
 from build import direct_target
 from caller_tables import CallerTables, ForwardCall
 from comparison import describe, differences
-from lift_diagnostics import SelectedFunction, caller_decoder, parse_diagnostic
+from lift_diagnostics import ExecutableSection, SelectedFunction, caller_decoder, context_rva, parse_diagnostic
 from manifests import FIXTURE_ID, SUITE, field, load_catalog, unique_keys
 
 sys.path.insert(0, str(SUITE / "reference"))
@@ -106,6 +107,35 @@ def resolve_export(inspection, analysis, name):
     return resolve_function(module, analysis, rva, f"export {name}")
 
 
+def executable_section(module, rva, end=None):
+    """Require a unique executable mapping from inspected facts, never diagnostic prose."""
+    matches = []
+    for index, section in enumerate(field(module, "sections", list)):
+        start = int(field(section, "rva", str), 16)
+        extent = min(field(section, "virtual_size", int), field(section, "raw_size", int))
+        permissions = field(section, "permissions", str)
+        offset = field(section, "file_offset", int)
+        if not re.fullmatch(r"[r-][w-][x-]", permissions) or min(start, extent, offset) < 0:
+            raise ValueError("invalid inspected executable section")
+        if start <= rva < start + extent and (end is None or end <= start + extent) and permissions[2] == "x":
+            matches.append(ExecutableSection(index, section.get("name", ""), start, start + extent,
+                                             offset, permissions, section.get("discardable", False)))
+    if len(matches) != 1:
+        raise ValueError("function range requires one executable file-backed section")
+    return matches[0]
+
+
+def relocation_overlap(module, rva, end):
+    # Relocations can start before the selected extent and still touch it.
+    def overlaps(reloc):
+        address = int(field(reloc, "rva", str), 16)
+        width = {0: 0, 1: 2, 2: 2, 3: 4, 4: 2}.get(field(reloc, "type", int), 8)
+        return width > 0 and address < end and address + width > rva
+
+    return any(overlaps(reloc) for block in field(module, "relocations", list)
+               for reloc in field(block, "entries", list))
+
+
 def resolve_function(module, analysis, rva, description):
     rows = [row for row in analysis["functions"] if int(row["start_rva"], 16) == rva]
     if not rows:
@@ -118,28 +148,14 @@ def resolve_function(module, analysis, rva, description):
     end = int(field(rows[0], "end_rva", str), 16)
     if not 0 <= rva < end <= 0xffffffff:
         raise ValueError("invalid discovered function extent")
-    offsets = []
-    for section in field(module, "sections", list):
-        start = int(field(section, "rva", str), 16)
-        extent = min(field(section, "virtual_size", int), field(section, "raw_size", int))
-        if start <= rva and end <= start + extent and field(section, "permissions", str).endswith("x"):
-            offsets.append(field(section, "file_offset", int) + rva - start)
-    if len(offsets) != 1 or offsets[0] < 0:
-        raise ValueError("function range requires one executable file-backed section")
-
-    # PE base relocations can start before the selected function and still touch it.
-    def overlaps(reloc):
-        address = int(field(reloc, "rva", str), 16)
-        width = {0: 0, 1: 2, 2: 2, 3: 4, 4: 2}.get(field(reloc, "type", int), 8)
-        return width > 0 and address < end and address + width > rva
-
-    relocated = any(overlaps(reloc) for block in field(module, "relocations", list)
-                    for reloc in field(block, "entries", list))
-    return SelectedFunction(rva, end, offsets[0], module["image_kind"], relocated)
+    section = executable_section(module, rva, end)
+    return SelectedFunction(rva, end, section.file_offset + rva - section.start, module["image_kind"],
+                            relocation_overlap(module, rva, end),
+                            writable_code=section.permissions[1] == "w", section=section)
 
 
 def verified_call_target(image, module, caller, site, forge, *, require_continuation,
-                         reported_range=None, expected_target=None):
+                         reported_range=None, expected_target=None, allow_tail=False, with_kind=False):
     base = int(field(module, "image_base_va", str), 16)
     begin, end = base + caller.start, base + caller.end
     try:
@@ -150,7 +166,7 @@ def verified_call_target(image, module, caller, site, forge, *, require_continua
                 source.seek(caller.file_offset + first - begin)
                 return source.read(last - first)
 
-            graph = tables.reachable(encoding)
+            graph = tables.reachable(encoding, tail_site=base + site if allow_tail else None)
 
             unguarded = base + site if reported_range is not None and not require_continuation else None
             registers = tables.register_targets(graph, encoding, unguarded_site=unguarded)
@@ -174,12 +190,17 @@ def verified_call_target(image, module, caller, site, forge, *, require_continua
                 else:
                     table_target = (dest.first, dest.last, expected_target)
                 tables.validate(graph, forge, register_calls=True, forward_target=table_target)
-                return expected_target
+                return (expected_target, "bounded_table") if with_kind else expected_target
             if reported_range is not None:
                 raise ValueError("reported pointer range requires a forward register call")
             if dest is not None:
                 tables.validate(graph, forge, register_calls=bool(registers))
-                return dest - base
+                kind = "guarded_cell" if address in tables.cell_calls else "lea_register" if address in registers else "direct"
+                return (dest - base, kind) if with_kind else dest - base
+        if allow_tail and opcode == "jmp" and address in tables.tail_targets:
+            tables.validate(graph, forge, register_calls=True)
+            dest = tables.tail_targets[address] - base
+            return (dest, "tail") if with_kind else dest
     raise ValueError("callee disagrees with reachable direct CALL or register call evidence")
 
 
@@ -195,7 +216,13 @@ def resolve_leaf_window(module, analysis, image, rva, caller_rva, site, forge=DE
     if any(int(row["start_rva"], 16) == rva for row in analysis["functions"]):
         return resolve_function(module, analysis, rva, "callee")
 
+    return inferred_window(module, analysis, rva)
+
+
+def inferred_window(module, analysis, rva):
     # Bound a reported location independently. No gap becomes an analysis function.
+    if not 0 <= rva < 0xffffffff:
+        raise ValueError("inferred callee has no bounded RVA window")
     limit = min(0xffffffff, rva + 65536)
     for record in analysis["functions"]:
         begin, end = (int(record[key], 16) for key in ("start_rva", "end_rva"))
@@ -203,13 +230,11 @@ def resolve_leaf_window(module, analysis, image, rva, caller_rva, site, forge=DE
             raise ValueError("inferred callee conflicts with an observed record")
         if begin > rva:
             limit = min(limit, begin)
-    for section in module["sections"]:
-        start = int(section["rva"], 16)
-        end = start + min(section["raw_size"], section["virtual_size"])
-        if start <= rva < end and section["permissions"].endswith("x"):
-            return SelectedFunction(rva, min(end, limit), section["file_offset"] + rva - start,
-                                    module["image_kind"], False, recorded=False)
-    raise ValueError("inferred callee requires file-backed executable bytes")
+    section = executable_section(module, rva)
+    end = min(section.end, limit)
+    return SelectedFunction(rva, end, section.file_offset + rva - section.start,
+                            module["image_kind"], relocation_overlap(module, rva, end), recorded=False,
+                            writable_code=section.permissions[1] == "w", section=section)
 
 
 def analyze(forge, image, symbol, work):
@@ -264,9 +289,99 @@ def parse_lift_failure(raw, image, selected, ir, forge):
 
     def register_target(owner, site, **evidence):
         module = read_json(work / "inspect.json")["modules"][0]
-        return verified_call_target(image, module, owner, site, forge, require_continuation=False, **evidence)
+        if owner.entry_restriction():
+            raise ValueError("transfer requires an independently eligible caller")
+        return verified_call_target(image, module, owner, site, forge, require_continuation=False,
+                                    allow_tail=True, **evidence)
 
     return parse_diagnostic(raw, image, selected, ir, resolve_callee, register_target, forge=forge)
+
+
+def validate_writable_target_failure(raw, image, selected, ir, forge, *, target_rva, target_kind):
+    """Qualify a writable-target rejection using an independently specified obligation.
+
+    Ordinary unsupported-control-flow validation does not certify this reason. A
+    focused control supplies the intended target and recovery class, then this
+    observer establishes the transfer, mapping and path-specific precedence from
+    the inspected image, disassembly and source bytes. No message is interpreted.
+    """
+    diagnostic = parse_lift_failure(raw, image, selected, ir, forge)
+    context = diagnostic["context"]
+    required = {"instruction_rva", "opcode", "bytes", "branch_target"}
+    if not required <= context.keys() or field(context, "branch_target", int) != target_rva:
+        raise ValueError("writable-target rejection lacks its actual target and transfer evidence")
+    work = ir.parent.parent
+    module = read_json(work / "inspect.json")["modules"][0]
+    analysis = read_json(work / "analysis.json")
+    root = resolve_function(module, analysis, selected.start, "selected root")
+    if root != selected:
+        raise ValueError("selected root contradicts independently inspected observations")
+    caller_rva = context_rva(context, "function_rva") if "function_rva" in context else selected.start
+    caller = resolve_function(module, analysis, caller_rva, "diagnostic caller")
+    if selected.entry_restriction() or caller.entry_restriction():
+        raise ValueError("writable-target rejection requires eligible root and caller")
+    if caller_rva != selected.start:
+        if not {"caller_rva", "call_site_rva"} <= context.keys() or context_rva(context, "caller_rva") != selected.start:
+            raise ValueError("writable-target caller lacks an independently bound incoming edge")
+        incoming = verified_call_target(image, module, selected, context_rva(context, "call_site_rva"), forge,
+                                        require_continuation=True, expected_target=caller_rva)
+        if incoming != caller_rva:
+            raise ValueError("writable-target diagnostic owner contradicts the incoming edge")
+    site = context_rva(context, "instruction_rva")
+    actual, transfer = verified_call_target(image, module, caller, site, forge, require_continuation=False,
+                                            expected_target=target_rva, allow_tail=True, with_kind=True)
+    if actual != target_rva:
+        raise ValueError("writable-target rejection disagrees with the independently resolved destination")
+    opcodes = {"direct": {"CALL64pcrel32"}, "tail": {"JMP_1", "JMP_4"},
+               "lea_register": {"CALL64r"}, "guarded_cell": {"CALL64r"}, "bounded_table": {"CALL64r"}}
+    if context["opcode"] not in opcodes[transfer]:
+        raise ValueError("writable-target diagnostic reports a different transfer class")
+    recorded = any(int(row["start_rva"], 16) == actual for row in analysis["functions"])
+    target = resolve_function(module, analysis, actual, "target") if recorded else inferred_window(module, analysis, actual)
+    kind = "recorded" if recorded else "inferred_leaf"
+    with image.open("rb") as source:
+        source.seek(target.file_offset)
+        prefix = source.read(min(6, target.end - target.start))
+    if not recorded and len(prefix) == 6 and prefix[:2] == b"\xff\x25" and transfer in ("direct", "tail"):
+        kind = "import_thunk"
+    if transfer == "tail" and kind == "inferred_leaf":
+        raise ValueError("tail admission requires an independently recorded target or import thunk")
+    if target_kind != kind:
+        raise ValueError("writable-target recovery class disagrees with independent evidence")
+    verify_section_snapshot(image, caller.section)
+    verify_section_snapshot(image, target.section)
+    if not target.writable_code or target.section.permissions != "rwx" or target.section.discardable:
+        raise ValueError("target does not independently establish isolated writable executable content")
+    # Recorded direct/LEA/cell callees check relocations first. Leaf windows and
+    # specialized immutable-section gates reject writable content before decoding.
+    if recorded and transfer not in ("tail", "bounded_table") and target.relocation_overlap:
+        raise ValueError("recorded target relocation rejection precedes writable-code rejection")
+    expected = "LIFT_INVALID_CALL_TARGET" if transfer == "bounded_table" else "LIFT_UNSUPPORTED_CONTROL_FLOW"
+    category = "invalid_input" if transfer == "bounded_table" else "unsupported"
+    if (diagnostic["stage"], diagnostic["category"], diagnostic["code"]) != ("lifting", category, expected):
+        raise ValueError("writable-target diagnostic disagrees with its recovery boundary")
+    return target
+
+
+def verify_section_snapshot(image, section):
+    """Bind inspected executable permissions and extent to the PE section table."""
+    from pe_layout import Layout
+    try:
+        layout = Layout(Path(image).read_bytes())
+        if section is None or not 0 <= section.index < len(layout.sections):
+            raise ValueError("missing executable section identity")
+        header = layout.section_table + section.index * 40
+        size, start, raw_size, offset = layout.sections[section.index]
+        flags = layout.u32(header + 36)
+        permissions = "".join(letter if flags & mask else "-"
+                              for letter, mask in (("r", 0x40000000), ("w", 0x80000000), ("x", 0x20000000)))
+        name = layout.data[header:header + 8].rstrip(b"\0").decode("utf-8")
+        actual = ExecutableSection(section.index, name, start, start + min(size, raw_size), offset,
+                                   permissions, bool(flags & 0x02000000))
+        if section != actual:
+            raise ValueError("executable section observation contradicts the PE snapshot")
+    except (OSError, UnicodeError, struct.error) as error:
+        raise ValueError("cannot verify executable section observation") from error
 
 
 def native_differences(wanted, actual, harness, args):

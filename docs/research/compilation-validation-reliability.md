@@ -490,7 +490,7 @@ A dedicated lifecycle pipe observes direct-worker exit without reaping the
 group leader. Its writer stays open until operating-system process exit and
 is not inherited by ordinary descendants. EOF is a direct-worker observation,
 not a claim that the group is empty. The still-unreaped leader reserves its
-PID while the root issues its final destructive group signal. After the
+PID through the root's final destructive cleanup. After the
 bounded direct-child wait, the owner makes only nondestructive kernel
 `killpg(group, 0)` probes. It never signals that numeric group again after
 releasing the leader. Repeated cleanup returns the retained result.
@@ -505,8 +505,9 @@ Only a reaped direct child, kernel-reported root-group absence and successful
 required cleanup operations can confirm root cleanup. A group that remains
 present, a denied probe or missing evidence is unconfirmed. A failed required
 termination operation is retained as a cleanup failure even if later probes
-show absence. The mechanism never requires `ps` or `pgrep`, enumerates the
-host process table, or terminates an unrelated discovered PID.
+show absence. The mechanism never invokes `ps` or `pgrep` or terminates an
+unrelated discovered PID. The Darwin correction below uses a bounded kernel
+query restricted to the still-owned process group.
 
 ### Supported boundary and limits
 
@@ -687,6 +688,104 @@ records the exact ordinary-CI head, jobs and accessible outcomes without
 launching a dedicated experiment or retry. Implementation completion and
 native qualification remain separate decisions; leave the PR unmerged until
 the required native evidence is complete.
+
+## PR #92 pipeline correction: Darwin retirement and CTest scheduling
+
+The [Dev job in Forge CI #505](https://github.com/RecastIR/forge/actions/runs/48345571786/job/148490775841)
+again reached the unchanged 30-second summary watchdog. The 25-second Python
+trace was inside a synthetic-history Git commit, and the output later recorded
+the nested-timeout profiler control as failed before the watchdog cut off its
+failure detail. The summary overlapped `build_config` for its entire execution:
+17:16:15–17:16:45 UTC versus 17:16:04–17:27:17 UTC on December 9, 2026.
+This is evidence of concurrent launch-heavy work, not a measured attribution of
+all elapsed time to contention.
+
+There is also a Darwin-specific retirement defect. Apple's
+[`killpg1` implementation](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c)
+filters zombie members from process-group signalling and can return `EPERM`
+when a group contains only the exited, unreaped leader. The profiler purposely
+retains that leader to reserve its PID, so an unconditional group signal can
+report a failure for its own already-exited worker. This kernel behavior does
+not require a sandbox denial; a denied `ps` launch is a separate observation.
+
+After lifecycle EOF, the Darwin owner now asks system `libproc` for at most two
+PIDs in its still-owned group. Apple's
+[kernel query](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/proc_info.c)
+includes both active and zombie processes under the process-list lock, and the
+[library wrapper](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/libsyscall/wrappers/libproc/libproc.c)
+returns the number of copied PIDs. Exactly one PID matching the unreaped leader
+therefore permits omitting the unnecessary group signal. Two entries, another
+PID, or an unavailable query preserves the original enforced-cleanup path.
+The query diagnostic is retained; lookup failure is never interpreted as an
+empty group. No process-listing executable, extra dependency or broader host
+process inventory is introduced.
+
+The direct child still receives its final signal before reaping, and root
+cleanup still requires direct reaping followed by a kernel-reported absent
+group. Real signal failures remain failures even if the group later disappears.
+No destructive signal follows reaping, and all prior timeout, incomplete
+measurement, delegated ownership and failed-cleanup distinctions remain intact.
+Focused controls exercise the sole exited leader, additional or wrong members,
+lookup refusal, invalid API counts and the live-worker path. Existing real
+worker tests exercise the native query when run on Darwin; Linux-only execution
+cannot establish native qualification of that call.
+
+The complete summary CTest now uses `RUN_SERIAL`, preventing other tests in the
+same CTest invocation from competing for its short execution window. All
+existing controls remain in the same entry, the 30-second timeout remains
+unchanged, and the number of hosted allocations is unchanged. Linux execution
+at PR head `0f2bf7a` passed all 242 baseline cases in 7.485 seconds.
+The corrected working tree passed all 246 cases in 7.990 seconds; an independent
+profiler invocation retained all 246 cases in 8.600 seconds with no skipped
+tests and confirmed worker/root cleanup. These Linux runs include mocked Darwin
+API controls, not native Darwin execution. Hosted
+timing and native retirement results must be established by the corrected CI
+run; the baseline's timeout is not relabeled as a success.
+
+## PR #92 sanitizer follow-up: FIFO retirement observation
+
+The [sanitizer job in Forge CI #506](https://github.com/RecastIR/forge/actions/runs/48387392022/job/148603739831)
+executed PR head `29c15f45ed39ce441229f03372421dd221010b41` through merge producer
+`7d4e21de91be9860ef3cfb46b3c86da8ec0f35c7`. Its retained CTest XML reports
+75 passing tests and one failure, with no skipped tests. The only failing
+CTest was `compilation_scalability_summary`: 26.7468 seconds, within its
+unchanged 30-second deadline. Its Python suite ran 246 tests in 26.386 seconds
+and reported four failures, all in `WorkerPipes.close()` during test cleanup.
+The [native diagnostics artifact](https://github.com/RecastIR/forge/actions/runs/48387392022/artifacts/16330212164)
+has ZIP SHA-256 `9a2fff72952487b4ad0a7ab9f99a19c6ccf17ed1da68a8f362b93425957ab24a`.
+
+Each affected test had already observed a zero-byte read in its explicit
+`await_retired()` call. Cleanup then called the same observer again. Apple's
+[`fifo_read` and `fifo_select` implementations](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/miscfs/fifofs/fifo_vnops.c)
+explain the difference from Linux: the first EOF read clears the backing
+socket's `SS_CANTRCVMORE` state, and subsequent FIFO readiness comes from that
+socket. A second `select()` can therefore time out after retirement has
+already been established. These four teardown failures do not establish
+that the workers remained alive, and they are not sanitizer findings.
+
+The fixture now retains its successful retirement observation. It sets that
+state only after readiness and an actual zero-byte read; a timeout, unexpected
+data or read exception cannot set it. Repeated observations reuse that fact,
+and cleanup still releases the fixture's owned descriptors. This is a
+single-worker fixture whose ready writer remains open until process exit;
+the observation does not apply to a reopened FIFO or another worker.
+The production `AttemptOwner` already retains lifecycle EOF and is unchanged.
+Its independent reaping, group-absence and cleanup-error requirements remain
+in force, as do all existing timeouts and CTest scheduling rules.
+
+The new consumed-EOF regression fails against the helper at `29c15f4` in the
+same `close()` to `await_retired()` path. With the correction, all four new
+controls pass; they cover a real FIFO EOF with single-use readiness, an active
+writer without EOF, unexpected bytes/read errors, and descriptor release after
+a failed retirement check. On Linux x86-64 the focused module passes all 44
+tests in 1.961 seconds, and the full summary passes all 250 tests in 7.726
+seconds. One instrumented full-summary attempt also passes all 250 tests with
+zero skips in 7.969 seconds of measured suite time, with direct reaping,
+root-group absence and cleanup confirmed and no cleanup errors. These are
+local controls, not a native macOS rerun or a controlled performance comparison.
+`make format-check` remains blocked locally by missing CMake, and `make lint`
+by the unprovisioned lint preset. The existing hosted workflow must establish
+native verification of the corrected helper.
 
 ## Future BUILD experiments
 

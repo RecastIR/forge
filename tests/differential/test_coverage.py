@@ -924,7 +924,7 @@ fi''')):
                 self.assertEqual(shlex.split(call[3].removeprefix("CTEST_ARGS=")), [
                     "--test-output-size-passed", "1048576", "--output-junit",
                     str(repo / "build/release/required-tests.xml"), "-R",
-                    "^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$$",
+                    "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$",
                 ])
 
     def test_release_stage_requires_fresh_passing_oracles(self):
@@ -1002,6 +1002,7 @@ fi''')):
 
     def test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results(self):
         self.assertIn("execution_observation", native_oracles.REQUIRED)
+        self.assertIn("native_executable", native_oracles.RELEASE_REQUIRED)
         self.assertTrue(set(native_oracles.RELEASE_REQUIRED).issubset(native_oracles.REQUIRED))
         for required in (native_oracles.REQUIRED, native_oracles.RELEASE_REQUIRED):
             cases = [ElementTree.Element("testcase", name=name, status="run") for name in required]

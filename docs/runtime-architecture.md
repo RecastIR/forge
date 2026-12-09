@@ -259,6 +259,32 @@ Each checked function artifact supplies a native C descriptor generated from its
 
 On the first checked entry, `forge_rt_enter` validates the thread, image and optional stack, checks overlaps against existing reservations, and commits the image and activation together. Later entries reuse the registration in that instance. A checked module also exports `const forge_rt_image *forge_lifted_image(void)`. This accessor completes backing initialization and supplies the same stable descriptor to a host that needs explicit registration or detach. The runtime entry uses it for lazy registration. The owner keeps the descriptor, row table and backing addresses stable while borrowed. Descriptors, row tables and claim words reside outside guest-accessible storage. [Generated descriptors and C ABI](../runtime/include/forge/runtime.h)
 
+Compiled guest code requires immutable executable backing for the complete registration and
+execution borrow. An RX view over mutable storage is insufficient even without a writable
+alias. Public borrowed descriptors express immutable backing with a null writable claim;
+every executable row must use that representation. `AddressSpace::admit` enforces the rule
+for explicit registration and lazy checked entry. Internal layouts must additionally identify
+the authoritative source as an artifact-owned immutable image template and match its extent,
+native bytes and null claim. A contradictory internal layout reports `FORGE_RT_INTERNAL_ERROR`;
+an incompatible externally supplied descriptor reports `FORGE_RT_INVALID_ARGUMENT`.
+`ProcessImage::bindRegions` rejects executable managed rows over mutable per-process copies
+before they reach that shared boundary. Supported artifact versions 1–8 share this path.
+
+Native-byte alias exclusion remains independent: an executable row cannot overlap a writable
+row, a live writable view or a lent stack in one instance. Conflicts within one request report
+`FORGE_RT_INVALID_ARGUMENT`; conflicts with existing mappings report `FORGE_RT_MAPPING_CONFLICT`.
+Backing refusal and alias refusal precede claim acquisition, mapping publication, commitment
+charges, stack publication and visible execution admission. Separate ordinary writable data
+and read-only non-executable views of mutable backing remain supported. No public ABI changes.
+[Executable-content stability and qualification status](guest-memory-architecture.md#executable-content-stability-contract)
+
+The null claim is a trusted-host guarantee, not a physical protection mechanism. The host
+preserves executable content and stable backing/descriptor lifetimes for every borrow, prevents
+external writes and incompatible writable aliases across instances or distinct native mappings
+of the same storage, and follows the stack/mark separation and stop-and-drain rules below.
+Native address-range comparison cannot discover all underlying storage aliases. Arbitrary
+trusted native writes into Forge-private memory are outside this enforcement contract.
+
 Each initialized writable backing has an owner-supplied claim word shared by all its aliases, including read-only intervals. Each interval's permissions bound reads and writes through its guest VA. The first successful registration binds the backing to a non-recycled occurrence identity, even after detach or process destruction. A failed registration consumes no claims. Loading the same guest VAs independently requires fresh writable storage. Immutable relocated bytes can be shared. The published row permissions and backing are fixed for the registration lifetime, including between entries when optimizations may have folded immutable loads. In a managed process, [page protection](#managed-guest-page-protection) can narrow effective access below a row's permission, never above it. [Sealed-image contract](guest-memory-architecture.md#sealed-image-contract)
 
 An outer entry obtains a fresh invocation token and publishes its stack bytes, marks and synthetic return-slot location. The owner lends the bytes and marks exclusively to that activation. Native descriptor producers must keep the two spans disjoint from each other, all image backing, other active stacks and registration metadata across instances. Nested recovered guest bodies share that activation. Each guest thread admits one independent execution chain. The fixed guest stack VA admits at most one published stack per process. This is a current limit. [Target stack contract](guest-memory-architecture.md#target-stack-contract) Entry collisions fail before the guest body runs. `forge_rt_leave` removes the association and stack before the generated activation releases its storage. A native service can call other runtime functions synchronously. Guest execution and imported calls run with the mapping lock released.

@@ -399,6 +399,9 @@ _MANAGED_V2_EMITTERS = {
     _MANAGED_V2_PRE_EXEC_EMITTER,
     ("4b3ce5b95673cf93788d715f0027a6c204ec254ffb2f63742e3cd29292e45592",
      "006d277805f92eac06cfe030be5d4b74a5c14824e62b43c944f9a69c7a409e34"),
+    # MEM.G10 adds a writable-code rejection test outside the managed recorder.
+    ("4b3ce5b95673cf93788d715f0027a6c204ec254ffb2f63742e3cd29292e45592",
+     "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d"),
 }
 
 

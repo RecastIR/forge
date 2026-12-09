@@ -159,8 +159,11 @@ class IndirectCalls(GuestExecution):
         headers = self.layout.opt + struct.unpack_from("<H", self.original, self.layout.pe + 20)[0]
         self.assertEqual(self.original[headers:headers+5], b".text")
         flags = headers + 36
-        self.check_site([(flags, struct.pack("<I", self.layout.u32(flags) | 0x80000000))],
-                        self.root + 26, b"\xff\xd0", target=self.shared)
+        # Writable caller code is rejected when its function is admitted, before any call site.
+        report = self.diagnostic([(flags, struct.pack("<I", self.layout.u32(flags) | 0x80000000))])
+        self.assertEqual((report["stage"], report["code"], report["context"]["entry_rva"]),
+                         ("entry", "ENTRY_WRITABLE_CODE", hex(self.root)))
+        self.assertIn("writable executable section .text", report["message"])
         self.check_site([(self.layout.file_offset(self.leaf), b"\x50\xc3")],
                         self.root + 61, bytes.fromhex("41 ff d2"), target=self.leaf)
         # Unknown transfer in a nested recorded callee retains the callee's own instruction.
@@ -255,6 +258,12 @@ class IndirectCalls(GuestExecution):
                 selected = diff.analyze(FORGE, image, "call_indirect", self.work)
                 with self.assertRaisesRegex(ValueError, "lifting/" + code):
                     diff.lift(FORGE, image, {"signature": "i64(i64,i64)"}, selected, ir)
+                if reg == "R16":
+                    forged = diff.read_json(self.work / "lifting.log")
+                    forged["context"]["branch_target"] += 1
+                    with self.assertRaisesRegex(ValueError, "independently reachable transfer"):
+                        diff.parse_lift_failure((json.dumps(forged) + "\n").encode(),
+                                                image, selected, ir, FORGE)
 
         # A modeled REX2 call also executes, and the independent walk agrees on its callee.
         data = bytearray(self.original)

@@ -172,7 +172,9 @@ namespace forge::runtime {
 
     // One storage object that an internal owner lends through some of a descriptor's rows.
     // Publication rejects a source whose native start contradicts its declared alignment, as a
-    // runtime defect, before anything is claimed or recorded.
+    // runtime defect, before anything is claimed or recorded. Executable rows additionally
+    // require an ImageTemplate owned by Artifact with no writable claim. View permissions or
+    // the absence of writable aliases cannot make occurrence-owned backing immutable.
     struct BackingSource {
         const void *bytes;
         uint64_t size;

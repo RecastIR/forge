@@ -297,6 +297,12 @@ namespace forge::runtime {
                 return FORGE_RT_INVALID_ARGUMENT;
             }
 
+            // Executable content must be the artifact's immutable template: the bytes the
+            // compiler translated. A per-process copy is writable storage.
+            if (!source.immutableBytes && (row.permissions & FORGE_RT_EXECUTE)) {
+                return FORGE_RT_INVALID_ARGUMENT;
+            }
+
             const auto *start = static_cast<const uint8_t *>(source.immutableBytes);
             uint64_t *claim = nullptr;
 

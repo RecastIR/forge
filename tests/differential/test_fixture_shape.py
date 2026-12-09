@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build import INTEGER_WITNESSES, SEQUENCE_PROJECTIONS, SEQUENCE_WITNESSES, call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, check_sequence_leaf, leaf_instructions, register_call_targets
+from build import INTEGER_WITNESSES, SEQUENCE_PROJECTIONS, SEQUENCE_WITNESSES, call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, check_sequence_leaf, leaf_instructions, reachable_leaf, register_call_targets
 from lstrlen_shape import check_listing as check_string_listing
 
 
@@ -165,6 +165,36 @@ class FixtureShapeTests(unittest.TestCase):
         bypass = {0xfe: ("je 107", 0x100), **code}
         with self.assertRaisesRegex(ValueError, "unproven"):
             register_call_targets({0xfe: [0x107, 0x100], **graph}, bypass.__getitem__)
+
+    def test_apx_register_rejection_targets_remain_independently_observable(self):
+        # These are diagnostic witnesses, not an assertion that Forge models APX registers.
+        for number in range(16, 32):
+            with self.subTest(register=number):
+                reg = f"r{number}"
+                code = {0x100: (f"lea {reg}, [rip + 0x100]", 0x108),
+                        0x108: (f"call {reg}", 0x10c), 0x10c: ("ret", None)}
+                encoded = {
+                    0x100: bytes([0xd5, 0x48 | ((number >> 3 & 1) << 2),
+                                  0x8d, ((number & 7) << 3) | 5]) + b"\x00\x01\x00\x00",
+                    0x108: bytes([0xd5, 0x10 | (number >> 3 & 1), 0xff, 0xd0 | (number & 7)]),
+                    0x10c: b"\xc3",
+                }
+                listing = {address: instruction for address, (instruction, _) in code.items()}
+                graph = reachable_leaf(listing, register_calls=True)
+                self.assertEqual(register_call_targets(graph, code.__getitem__,
+                                 encoding=lambda first, last: encoded[first]), {0x108: 0x208})
+                with self.assertRaisesRegex(ValueError, "unexpected direct call target"):
+                    reachable_leaf(listing)
+                changed = {**code, 0x100: (f"mov {reg}, 0x208", 0x108)}
+                with self.assertRaisesRegex(ValueError, "unproven register call"):
+                    register_call_targets(graph, changed.__getitem__)
+                bypass = {0xfe: ("je 108", 0x100), **code}
+                with self.assertRaisesRegex(ValueError, "unproven register call"):
+                    register_call_targets({0xfe: [0x108, 0x100], **graph}, bypass.__getitem__)
+
+        for operand in ("r32", "r16d", "r16w", "r16b", "unknown"):
+            with self.subTest(operand=operand), self.assertRaisesRegex(ValueError, "unexpected direct call target"):
+                reachable_leaf({0x100: f"call {operand}", 0x104: "ret"}, register_calls=True)
 
     def test_call_padding_requires_admitted_nop_encoding(self):
         # Objdump prints reserved 0F 1F hints as NOP. Only Forge's admitted /0 spellings pad.
