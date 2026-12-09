@@ -1,0 +1,316 @@
+{
+  "schema": "forge.cpu3e1-local-validation.v1",
+  "source_revision": "2181f5129dc4e49a10616432e7b5edbb9e84ec1a",
+  "environment": {
+    "PYTHONPATH": "/workspace/scratch/16dcfb584b1a/validation-tools/python:tests/integration",
+    "FORGE_MEMORY_REFERENCE_READOBJ": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+    "FORGE_TEST_OPT": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/opt"
+  },
+  "results": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "returncode": 0,
+      "seconds": 74.95600802399997,
+      "tests": 76,
+      "skipped": 0,
+      "stdout": "00-test_qualification.stdout",
+      "stderr": "00-test_qualification.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "returncode": 0,
+      "seconds": 10.018827699999974,
+      "tests": 65,
+      "skipped": 0,
+      "stdout": "01-test_qualification_evidence.stdout",
+      "stderr": "01-test_qualification_evidence.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_memory_qualification.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.9930333739999924,
+      "tests": 105,
+      "skipped": 0,
+      "stdout": "02-test_memory_qualification.stdout",
+      "stderr": "02-test_memory_qualification.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_memory_dependencies.py"
+      ],
+      "returncode": 0,
+      "seconds": 9.370616487000007,
+      "tests": 15,
+      "skipped": 0,
+      "stdout": "03-test_memory_dependencies.stdout",
+      "stderr": "03-test_memory_dependencies.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/test_memory_events.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.5579988319999529,
+      "tests": 21,
+      "skipped": 0,
+      "stdout": "04-test_memory_events.stdout",
+      "stderr": "04-test_memory_events.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/test_memory_variants.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.598399930000028,
+      "tests": 9,
+      "skipped": 0,
+      "stdout": "05-test_memory_variants.stdout",
+      "stderr": "05-test_memory_variants.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/test_memory_event_reference.py",
+        "--capture",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/reference.json"
+      ],
+      "returncode": 0,
+      "seconds": 3.570421544999931,
+      "tests": 34,
+      "skipped": 0,
+      "stdout": "06-test_memory_event_reference.stdout",
+      "stderr": "06-test_memory_event_reference.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_architectural_observations.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.08285162199990737,
+      "tests": 5,
+      "skipped": 0,
+      "stdout": "07-test_architectural_observations.stdout",
+      "stderr": "07-test_architectural_observations.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_sequence_observations.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.23156469399998514,
+      "tests": 9,
+      "skipped": 0,
+      "stdout": "08-test_sequence_observations.stdout",
+      "stderr": "08-test_sequence_observations.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/research/cpu3d-sequences",
+        "-p",
+        "test_inspect_ir.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.49212430700004006,
+      "tests": 9,
+      "skipped": 0,
+      "stdout": "09-test_inspect_ir.stdout",
+      "stderr": "09-test_inspect_ir.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_independent_reference.py"
+      ],
+      "returncode": 0,
+      "seconds": 6.841947024999968,
+      "tests": 124,
+      "skipped": 0,
+      "stdout": "10-test_independent_reference.stdout",
+      "stderr": "10-test_independent_reference.stderr"
+    }
+  ],
+  "public_reference_commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/memory_event_reference.py",
+        "--fixtures",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/fixtures",
+        "--readobj",
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+        "--output",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/reference.json"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.34501006400000733,
+      "stdout": "reference.stdout",
+      "stderr": "reference.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/memory_event_reference.py",
+        "--fixtures",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/fixtures",
+        "--readobj",
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+        "--output",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/reference-mismatch.json",
+        "--testing-control",
+        "prior-store-missing-prior-write"
+      ],
+      "returncode": 1,
+      "expected_returncode": 1,
+      "seconds": 0.3807445129999678,
+      "stdout": "reference-mismatch.stdout",
+      "stderr": "reference-mismatch.stderr"
+    }
+  ],
+  "tests": 472,
+  "skipped": 0,
+  "passed": true,
+  "source_publication": {
+    "tested_local_revision": "2181f5129dc4e49a10616432e7b5edbb9e84ec1a",
+    "published_revision": "d7a3210111ad47937a67504e2ee68472e9f31f3b",
+    "tree_sha": "1b2649d3ac5a52a1f0c6437d88a0b44d531b9b6d",
+    "trees_identical": true,
+    "local_source_bundle": "producer.bundle",
+    "local_source_bundle_sha256": "8656eb29d8888305b4905cf5344c462a1c48514f24f32044fff95e7625d762db",
+    "explanation": "GitHub API commit identity differs from local Git identity; both complete trees are exactly equal. The original test report identity and source commit are retained without relabeling."
+  },
+  "additional_checks": [
+    {
+      "name": "format",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "returncode": 0,
+      "seconds": 4.317698025999903,
+      "stdout": "format.stdout",
+      "stderr": "format.stderr"
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "returncode": 2,
+      "seconds": 0.04917120799996155,
+      "stdout": "lint.stdout",
+      "stderr": "lint.stderr"
+    },
+    {
+      "name": "debug",
+      "argv": [
+        "make",
+        "test",
+        "CONFIG=Debug"
+      ],
+      "returncode": 2,
+      "seconds": 0.04493838400003369,
+      "stdout": "debug.stdout",
+      "stderr": "debug.stderr"
+    },
+    {
+      "name": "sanitize",
+      "argv": [
+        "make",
+        "sanitize"
+      ],
+      "returncode": 2,
+      "seconds": 0.07031327300001067,
+      "stdout": "sanitize.stdout",
+      "stderr": "sanitize.stderr"
+    },
+    {
+      "name": "llvm-link-components",
+      "argv": [
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-config",
+        "--ldflags",
+        "--libs",
+        "debuginfodwarf",
+        "object",
+        "transformutils",
+        "core",
+        "x86disassembler",
+        "x86desc",
+        "x86info",
+        "analysis",
+        "irreader",
+        "asmparser",
+        "aarch64codegen",
+        "aarch64desc",
+        "aarch64info",
+        "--system-libs"
+      ],
+      "returncode": 1,
+      "seconds": 0.004251691000035862,
+      "stdout": "llvm-link-components.stdout",
+      "stderr": "llvm-link-components.stderr",
+      "limitation": "The restored validation-only tool subset has no static LLVM libraries; full link-flag expansion is unavailable. No link or build is claimed."
+    },
+    {
+      "name": "llvm-component-inventory",
+      "argv": [
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-config",
+        "--components"
+      ],
+      "returncode": 0,
+      "required_components": [
+        "aarch64codegen",
+        "aarch64desc",
+        "aarch64info",
+        "asmparser",
+        "irreader"
+      ],
+      "stdout": "llvm-component-inventory.stdout",
+      "stderr": "llvm-component-inventory.stderr",
+      "result": "All HOST.1 native target/ABI components are recognized by pinned LLVM 23.1.5."
+    }
+  ],
+  "limitations": [
+    "Lint, Debug and Sanitize presets are unprovisioned; their commands stopped before execution.",
+    "Full LLVM link-flag expansion is unavailable in the validation-only extracted tool subset, which has no static libraries. The new component names are verified with llvm-config --components.",
+    "No new complete native target capture or sanitizer-instrumented Darwin execution is claimed. Original supplemental receipts remain historical and cannot qualify native cells."
+  ],
+  "logs": {
+    "path": "validation-logs.zip",
+    "bytes": 827616,
+    "sha256": "d82f36bb680b12f89485a6a85ceea6cf74bb6226b3e09e7ff6b7986c3d46c7f0"
+  }
+}
