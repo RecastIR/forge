@@ -1,4 +1,4 @@
-#include "host_memory.h"
+#include "../host/memory.h"
 
 #include <bit>
 #include <cassert>
@@ -9,9 +9,10 @@
 #include <unistd.h>
 #include <utility>
 
-// Test executables compile their own copy of this file with mmap, munmap and sysconf renamed
-// to counted substitutes. The archive member therefore holds only these definitions.
-namespace forge::runtime::darwin {
+// The Darwin implementation of the private host memory declarations. Test executables compile
+// their own copy of this file with mmap, munmap and sysconf renamed to counted substitutes. The
+// archive member therefore holds only these definitions.
+namespace forge::runtime::host {
     uint64_t hostPageSize() noexcept {
         const long reported = ::sysconf(_SC_PAGESIZE);
 
@@ -28,7 +29,8 @@ namespace forge::runtime::darwin {
         assert(!owner && extent != 0);
 
         if (extent > std::numeric_limits<size_t>::max()) {
-            return {MappingAcquisition::Status::Exhausted, ENOMEM};
+            return {MappingAcquisition::Status::Exhausted,
+                    {ErrorCategory::ResourceExhausted, ENOMEM}};
         }
 
         const auto length = static_cast<size_t>(extent);
@@ -37,14 +39,17 @@ namespace forge::runtime::darwin {
 
         if (start == MAP_FAILED) {
             const int error = errno;
-            const bool exhausted = error == ENOMEM || error == EAGAIN;
-            const auto status = exhausted ? MappingAcquisition::Status::Exhausted
-                                          : MappingAcquisition::Status::NativeFailure;
-            return {status, error};
+
+            if (error == ENOMEM || error == EAGAIN) {
+                return {MappingAcquisition::Status::Exhausted,
+                        {ErrorCategory::ResourceExhausted, error}};
+            }
+
+            return {MappingAcquisition::Status::NativeFailure, {ErrorCategory::Other, error}};
         }
 
         owner.emplace(AnonymousMapping(static_cast<uint8_t *>(start), length));
-        return {MappingAcquisition::Status::Acquired, 0};
+        return {MappingAcquisition::Status::Acquired, {}};
     }
 
     AnonymousMapping::AnonymousMapping(AnonymousMapping &&other) noexcept
@@ -52,8 +57,8 @@ namespace forge::runtime::darwin {
 
     AnonymousMapping &AnonymousMapping::operator=(AnonymousMapping &&other) noexcept {
         if (this != &other) {
-            [[maybe_unused]] const int error = retire();
-            assert(error == 0);
+            [[maybe_unused]] const auto error = retire();
+            assert(!error);
             start = std::exchange(other.start, nullptr);
             length = std::exchange(other.length, 0);
         }
@@ -64,13 +69,13 @@ namespace forge::runtime::darwin {
     AnonymousMapping::~AnonymousMapping() {
         // An owner that is still holding a mapping retires it here. The explicit path reports a
         // failure. Here the range can only be abandoned.
-        [[maybe_unused]] const int error = retire();
-        assert(error == 0);
+        [[maybe_unused]] const auto error = retire();
+        assert(!error);
     }
 
-    int AnonymousMapping::retire() noexcept {
+    Error AnonymousMapping::retire() noexcept {
         if (!start) {
-            return 0;
+            return {};
         }
 
         // The range is exactly the one mmap returned, and this owner still holds it, so the
@@ -78,6 +83,11 @@ namespace forge::runtime::darwin {
         // abandoned rather than unmapped twice or lent again.
         auto *bytes = std::exchange(start, nullptr);
         const auto size = std::exchange(length, 0);
-        return ::munmap(bytes, size) == 0 ? 0 : errno;
+
+        if (::munmap(bytes, size) != 0) {
+            return {ErrorCategory::Other, errno};
+        }
+
+        return {};
     }
-} // namespace forge::runtime::darwin
+} // namespace forge::runtime::host

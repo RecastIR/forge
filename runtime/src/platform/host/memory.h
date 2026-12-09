@@ -1,24 +1,29 @@
 #pragma once
 
+#include "error.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 
-namespace forge::runtime::darwin {
+namespace forge::runtime::host {
     // The host page size, or zero when the host reports none that is a power of two. It is
     // discovered on every call and never assumed. It is unrelated to the guest page size.
     uint64_t hostPageSize() noexcept;
 
+    // Exhausted reports a native refusal for lack of memory or mapping resources; every other
+    // refusal is NativeFailure. error carries the classified native code either way.
     struct MappingAcquisition {
         enum class Status : uint8_t { Acquired, Exhausted, NativeFailure };
         Status status;
-        int error;
+        Error error;
     };
 
     // Exclusive ownership of one anonymous private host mapping. It knows nothing about guest
-    // addresses, commitment, protection or identities. The mapping is readable and writable
-    // from the start and the host materializes its pages on first use, so acquisition never
-    // initializes the extent. Its start is aligned to the host page that mmap guarantees.
+    // addresses, commitment, protection or identities, and its native start never becomes a
+    // guest value. The mapping is readable and writable from the start and the host
+    // materializes its pages on first use, so acquisition never initializes the extent. Its
+    // start is aligned to the host page that the native mapping call guarantees.
     class AnonymousMapping {
       public:
         // Success transfers a mapping of extent bytes to an empty owner. Failure leaves the
@@ -40,10 +45,11 @@ namespace forge::runtime::darwin {
 
         size_t extent() const noexcept { return length; }
 
-        // Return the exact owned range to the host while a failure can still be reported. Zero
-        // on success, else the native error. Either way the owner is empty afterwards: a range
-        // the host refused to unmap is abandoned, never unmapped again and never reused.
-        int retire() noexcept;
+        // Return the exact owned range to the host while a failure can still be reported. No
+        // error on success, else the classified native error. Either way the owner is empty
+        // afterwards: a range the host refused to unmap is abandoned, never unmapped again and
+        // never reused.
+        Error retire() noexcept;
 
       private:
         AnonymousMapping(uint8_t *start, size_t length) noexcept : start(start), length(length) {}
@@ -51,4 +57,4 @@ namespace forge::runtime::darwin {
         uint8_t *start;
         size_t length;
     };
-} // namespace forge::runtime::darwin
+} // namespace forge::runtime::host

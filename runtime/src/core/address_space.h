@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../platform/darwin/host_memory.h"
+#include "../platform/host/memory.h"
 #include "forge/process.h"
 #include "forge/runtime.h"
 
@@ -472,12 +472,12 @@ namespace forge::runtime {
         void insertOmitted(OmittedRealization pages) noexcept;
         void remove(std::vector<Allocation>::const_iterator allocation) noexcept;
         void publishReservation(uint64_t base, uint64_t size, uint64_t alignment,
-                                darwin::AnonymousMapping &&mapping) noexcept;
+                                host::AnonymousMapping &&mapping) noexcept;
 
         // The owner of one reservation's mapping, named by its backing identity.
         struct OwnedMapping {
             BackingId backing;
-            darwin::AnonymousMapping mapping;
+            host::AnonymousMapping mapping;
         };
 
         std::vector<Allocation> index;

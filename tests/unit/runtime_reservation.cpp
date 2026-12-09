@@ -128,7 +128,7 @@ namespace {
 
     void testGeometry() {
         const auto host = hostPage();
-        REQUIRE(darwin::hostPageSize() == host);
+        REQUIRE(host::hostPageSize() == host);
         REQUIRE(host >= page && (host & (host - 1)) == 0);
         std::printf("host page %" PRIu64 " bytes, guest page %" PRIu64 ", granularity %" PRIu64
                     "\n",

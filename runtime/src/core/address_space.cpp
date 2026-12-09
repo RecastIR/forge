@@ -579,7 +579,7 @@ namespace forge::runtime {
     }
 
     void AddressSpace::publishReservation(uint64_t base, uint64_t size, uint64_t alignment,
-                                          darwin::AnonymousMapping &&mapping) noexcept {
+                                          host::AnonymousMapping &&mapping) noexcept {
         const auto allocation = insert({.base = base,
                                         .size = size,
                                         .image = nullptr,
@@ -638,7 +638,7 @@ namespace forge::runtime {
         }
 
         // The host page is discovered, never assumed. The mapping's start is aligned to it.
-        const auto hostPage = darwin::hostPageSize();
+        const auto hostPage = host::hostPageSize();
 
         if (!hostPage) {
             return FORGE_RT_HOST_CONFIGURATION;
@@ -662,21 +662,21 @@ namespace forge::runtime {
             return FORGE_RT_RESOURCE_EXHAUSTED;
         }
 
-        std::optional<darwin::AnonymousMapping> mapping;
-        const auto acquired = darwin::AnonymousMapping::acquire(*extent, mapping);
+        std::optional<host::AnonymousMapping> mapping;
+        const auto acquired = host::AnonymousMapping::acquire(*extent, mapping);
 
-        if (acquired.status == darwin::MappingAcquisition::Status::Exhausted) {
+        if (acquired.status == host::MappingAcquisition::Status::Exhausted) {
             return FORGE_RT_RESOURCE_EXHAUSTED;
         }
 
-        if (acquired.status != darwin::MappingAcquisition::Status::Acquired) {
+        if (acquired.status != host::MappingAcquisition::Status::Acquired) {
             return FORGE_RT_INTERNAL_ERROR;
         }
 
         // The record declares the host page as its alignment. A start that disproves it is a
         // host defect, and the unpublished mapping is returned before anything is recorded.
         if (reinterpret_cast<uintptr_t>(mapping->bytes()) % hostPage != 0) {
-            [[maybe_unused]] const int error = mapping->retire();
+            [[maybe_unused]] const auto error = mapping->retire();
             return FORGE_RT_INTERNAL_ERROR;
         }
 
@@ -709,7 +709,7 @@ namespace forge::runtime {
         remove(found);
         mappings.erase(owner);
 
-        return mapping.retire() == 0 ? FORGE_RT_OK : FORGE_RT_INTERNAL_ERROR;
+        return mapping.retire() ? FORGE_RT_INTERNAL_ERROR : FORGE_RT_OK;
     }
 
     uint64_t AddressSpace::mappedExtent() const noexcept {
@@ -888,7 +888,7 @@ namespace forge::runtime {
         forge_rt_status status = FORGE_RT_OK;
 
         for (auto &owned : mappings) {
-            if (owned.mapping.retire() != 0) {
+            if (owned.mapping.retire()) {
                 status = FORGE_RT_INTERNAL_ERROR;
             }
         }
