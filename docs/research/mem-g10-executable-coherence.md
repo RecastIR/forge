@@ -511,3 +511,57 @@ success does not establish macOS lint. At the retained December 9, 2026,
 runner or executed step. No native qualification is attributed to that run.
 The latest source requires its own applicable existing-workflow observations;
 the PR remains unmerged until the required gates and review are complete.
+
+### Fresh reconciled-producer capture
+
+The reconciled source producer is
+[`1d4d111ac1f0c66ffd9e9194a75b343be5f05d48`](https://github.com/RecastIR/forge/commit/1d4d111ac1f0c66ffd9e9194a75b343be5f05d48).
+Its full tree is `3921976859eaa48c127bf6eeec0b3b195c6410e9`, with the earlier PR
+publication and accepted CPU.3f main as its two parents. The additional
+[raw capture](mem-g10-executable-coherence/reconciled-g10a.tar.xz) and the
+`latest_reconciliation` section of the existing command manifest retain its own
+commands, logs, 807 stable before/after source hashes and 17 generated PE fixtures.
+The original local archive, source bundle and observations remain unchanged.
+
+All **33 primary capture commands succeeded**. Command success does not imply
+that every optional test case executed:
+
+| Reconciled-producer check | Executed result and exclusions |
+| --- | --- |
+| Runtime-only Debug and Release build/CTest | 8/8 pass each |
+| Complete core Debug and Release build/CTest | 51 pass and one optional Unicorn reset skip in each 52-test inventory; no failed test, including nested build and style checks |
+| Runtime ASan/UBSan focused gate | Seven pass with `detect_leaks=0`; the full-gate limitations in section 10 remain unchanged |
+| Diagnostic and actual compiler controls | 60 diagnostic tests pass, one existing skip; all eight WritableCode methods, 31 fixture-shape tests, 27 full function tests, 59 readiness tests and 16 process-artifact tests pass |
+| Specialized admission | Four methods pass, retaining the 15 positive / 14 writable-negative / two excluded-target inventory |
+| Release selection controls | 54/54 pass |
+| Qualification unit and scalability | 76/76 and 10/10 pass; the structural validator accepts the latest-main reconciliation |
+| Qualification evidence | 64 pass, one optional reference test skipped |
+| CPU campaign generation/execution and preparation | 30 pass with two optional Unicorn skips; 14/14 preparation controls pass |
+| Exact latest-main BUILD summary baseline | 242/242 pass at `fe4ca402`; the corrected summary suite also passes in both complete CTest inventories |
+| `make format-check` | Pass |
+
+Two additional capture-dependent CPU mutation commands initially skipped all 36
+and 24 cases because no capture arguments were supplied. These are not counted
+as exercised controls. A later attempt to apply the current mutation test directly
+to the original CPU smoke capture rejected its older definition/source identity
+before the intended mutations. That invocation and its failures remain recorded;
+historical replay uses the existing producer-bound reader instead. No captured
+identity, source digest or expected result is changed to make old observations
+applicable to the current producer.
+
+The bounded producer-bound replay subsequently validates the original smoke
+capture and all four CPU.3f correction captures. The complete captures pass with
+288 comparisons in each available supplemental reference/target stream. The
+`no-producer`, `no-unicorn` and `no-as` captures retain valid integrity and their
+expected incomplete exit status. Every capture still reports native qualification
+incomplete and is ineligible to qualify the current G10a producer.
+
+The original smoke replay uses reader `d67642a` and capture producer `7d570cc`.
+The correction replays use the original source checkout at actual reader
+`ed33a7d875b29d16221fd8e638e5eee9e2c69145`, whose 120 declared source hashes match
+recorded producer `d67642a08fc96f41e4bb03271de1d2c29aa19029`. Those identities
+remain separate. Initial replay setup failures from a Git-less archive and a
+relocated checkout remain in the capture: the reader requires the Git source
+inventory and, while original build files remain available, their recorded source
+directory. Using the original unchanged checkout satisfies those existing checks;
+no source inspection or applicability validation was disabled.

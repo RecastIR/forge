@@ -313,5 +313,543 @@
     ],
     "history_import_command": "git fetch docs/research/mem-g10-executable-coherence/local-source-history.bundle refs/heads/claude/mem-g10-executable-immutability-bf8389:refs/research/mem-g10a-local-producer",
     "branch_publication": "No branch moved during object preparation; one final compare-and-swap ref update is intended."
+  },
+  "current_source_revision": "1d4d111ac1f0c66ffd9e9194a75b343be5f05d48",
+  "latest_reconciliation": {
+    "purpose": "Additional command capture through the existing qualification owners; not another qualification ledger or retrospective strengthening of earlier evidence",
+    "source_revision": "1d4d111ac1f0c66ffd9e9194a75b343be5f05d48",
+    "source_tree": "3921976859eaa48c127bf6eeec0b3b195c6410e9",
+    "parents": [
+      "322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b",
+      "fe4ca402a2accdd678cd58b63923105f9b385267"
+    ],
+    "accepted_main_revision": "fe4ca402a2accdd678cd58b63923105f9b385267",
+    "archive": {
+      "path": "reconciled-g10a.tar.xz",
+      "sha256": "83a1327e78a9296527babbe706f84c4f4c8a5edfcc80d65479f62a761a770eda",
+      "size": 151044
+    },
+    "command_receipt": "final/receipt.json",
+    "generated_fixture_inventory": "final/generated-fixtures.json",
+    "test_execution_limits": {
+      "optional_unicorn_reset": "skipped in each complete core inventory",
+      "differential_oracle": "60 executed,1 pre-existing skip",
+      "qualification_evidence": "64 executed,1 optional reference skip",
+      "cpu_campaign": "30 executed,2 optional Unicorn skips",
+      "capture_dependent_initial_invocations": "36 and24 cases respectively skipped without capture arguments; not counted as exercised",
+      "extra_current_mutation_probe": "Historical smoke input rejected at current definition/source identity before most intended mutations; exact failure retained"
+    },
+    "commands": 36,
+    "primary_capture_commands": 33,
+    "primary_capture_commands_succeeded": true,
+    "all_commands_succeeded": false,
+    "additional_command_results": [
+      {
+        "id": "retained-history-cpu3f-original",
+        "returncode": 0,
+        "log": "retained-history-cpu3f-original.log"
+      },
+      {
+        "id": "retained-history-cpu3f1-producer",
+        "returncode": 0,
+        "log": "retained-history-cpu3f1-producer.log"
+      },
+      {
+        "id": "cpu-retained-evidence-controls",
+        "returncode": 1,
+        "log": "cpu-retained-evidence-controls.log"
+      }
+    ],
+    "source_files_before_after_identical": true,
+    "source_file_count": 807,
+    "historical_capture_preservation": {
+      "previous_report_and_manifest": "previous/",
+      "original_raw_capture_unchanged": true,
+      "original_local_history_bundle_unchanged": true,
+      "observations_retagged": false
+    },
+    "registry": {
+      "report": "preparation/main-reconciliation/reconciliation.json",
+      "independent_parent_check": "preparation/main-reconciliation/independent-parent-check.json",
+      "canonical_contracts": 189,
+      "active_contracts": 18,
+      "unchanged_ordinary_memg10a_v1": 13,
+      "new_managed_memg10a_v2": 5,
+      "unchanged_forms": 26,
+      "prior_branch_contracts_preserved": 179,
+      "accepted_main_contracts_preserved": 161,
+      "original_archived_identity_collisions_preserved": 13,
+      "review_or_execution_qualification_claimed": false
+    },
+    "release_selection": {
+      "owner": "tools/native_oracles.py::RELEASE_REQUIRED",
+      "newly_required_existing_suite": "native_executable",
+      "mandatory_ctest_count": 7,
+      "specialized_positive_configurations": 15,
+      "additional_workflow_or_allocation": false,
+      "new_observation_dependency_change": false
+    },
+    "initial_hosted_run": {
+      "run_id": 48336240408,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48336240408",
+      "head_revision": "322e08c30ad40bf0e6ad7d8bc84f3c4cbfde8f3b",
+      "actual_merge_producer": "b3f8ff68c04ca3450e40aa3fe7114b75187a0726",
+      "jobs_observation": "preparation/release-gate/ci503-before-selection-correction.json",
+      "checkout_excerpt": "preparation/release-gate/ci503-checkout-excerpt.txt",
+      "native_at_observation": "All three jobs queued without assigned runners or executed steps; no native execution evidence",
+      "linux_static_analysis": "Not assigned; skipped. Linux job success does not qualify macOS lint."
+    },
+    "historical_cpu_replay": {
+      "disposition": "historical-cpu/disposition.json",
+      "correction_reader_revision": "ed33a7d875b29d16221fd8e638e5eee9e2c69145",
+      "correction_capture_producer": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+      "original_smoke_capture_producer": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+      "source_and_capture_files_unchanged": true,
+      "native_qualification": "incomplete; historical replay does not qualify the current G10a source",
+      "setup_and_current_applicability_failures_retained": true
+    },
+    "qualification_disposition": "Implementation complete; applicable fresh native Debug/Release, differential/reference, ordinary/managed successors, full sanitizer, canonical lint and regression gate remain outstanding. See PR92 for latest existing-workflow state. Prior producer evidence is not transferred.",
+    "files": {
+      "final/backing-probe-build.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "final/backing-probe.log": {
+        "sha256": "931c3651b36d724572e57e40a21c0aa90b0de078a9b7c654ca4b97402274dac1",
+        "size": 826
+      },
+      "final/core-debug-build.log": {
+        "sha256": "a365a71d66695a82a3d1c2a84b00f3bbe0b469d59fcf8e93589b7ad27621128d",
+        "size": 970
+      },
+      "final/core-debug-ctest.log": {
+        "sha256": "f549884b955c303b345643147ec86beb3104aa24d58953bc5e0e6aa5b34e2d02",
+        "size": 6398
+      },
+      "final/core-release-build.log": {
+        "sha256": "c933d5b0efaf8dbc3d98f25815797c0d16ff8a007454d6e352cbfb4cc86c421b",
+        "size": 970
+      },
+      "final/core-release-ctest.log": {
+        "sha256": "ed1b08b68cdc992b4c9bc9d327546ccde2a0978a4920d8abdd5eef88a558c0c8",
+        "size": 6414
+      },
+      "final/cpu-campaign-evidence.log": {
+        "sha256": "a815156556cabf9d3923cdbc9f98aa933117e9a807c71201fb7fef1566a1cab1",
+        "size": 148
+      },
+      "final/cpu-campaign-incomplete.log": {
+        "sha256": "dfddae9b67071750cb270bd01c39d05c64391162e6a9d60f6767d855f84922fd",
+        "size": 136
+      },
+      "final/cpu-campaign-preparation.log": {
+        "sha256": "c631752f9825dbd4252c2b7867dd4a2961f920b552ccbf068de05f5bf6aa6cfd",
+        "size": 114
+      },
+      "final/cpu-campaign.log": {
+        "sha256": "806bd45f89fee8b5acc4982e36886f228635320409e0128700729769c9251007",
+        "size": 143
+      },
+      "final/cpu-retained-evidence-controls.log": {
+        "sha256": "551736ebc5979c5232e296e1f30adcd5aa2b280f504e1fb5a1cdee8ed07baca1",
+        "size": 30080
+      },
+      "final/differential-full.log": {
+        "sha256": "af5aefda54d1029e0c771ddd05c4f34c7df9f7c7e80472bfa8142c3ea9aa5ecf",
+        "size": 172
+      },
+      "final/executable-readiness-full.log": {
+        "sha256": "7520c0b1cd5865891801f854c7223f21a88e78baddc11caea8c0dbc503b095c6",
+        "size": 10457
+      },
+      "final/fixture-generation.log": {
+        "sha256": "63c0e92b5f73f7e41a3c6ed7467822c32fae4b567a609a8581cda8d9bcdd56ea",
+        "size": 142
+      },
+      "final/fixture-shape.log": {
+        "sha256": "e6217f820ab2e42d497f4d3b8d81532f47a36e8aee5f49aae86e6ed937a47c4a",
+        "size": 130
+      },
+      "final/format-check.log": {
+        "sha256": "20d0c471be301f7560d8541565589321568e4fd52ef625dc9986811f8e260168",
+        "size": 214
+      },
+      "final/functions-full.log": {
+        "sha256": "a529587f05aa711b054fc49224e43d69dabb552e0e5444b6155de28affafdea3",
+        "size": 2854
+      },
+      "final/generated-fixtures.json": {
+        "sha256": "b0fd13f67f63bd2eede49045ee6a4b0d1ea5e5b8ea3cddc1bfb0d6ec8659bd5a",
+        "size": 3214
+      },
+      "final/latest-main-build-summary.log": {
+        "sha256": "450a8f328419df771358b232abd6c6c8e8b7e88539a7a86041073463dd3ecd70",
+        "size": 40347
+      },
+      "final/oracle-baseline.log": {
+        "sha256": "ebed813441f9293844508e42162d693595bef36246af46ecaf0ea416c2f5f645",
+        "size": 1688
+      },
+      "final/process-artifact-full.log": {
+        "sha256": "df7147a0e684ee4a7d2792ae0240d137a0aa351b453baad1c45bb088f329e802",
+        "size": 1591
+      },
+      "final/qualification-evidence.log": {
+        "sha256": "00235e779dff36360b1e5bc4829da44eebd18438374151e347b7481d8fd95b5d",
+        "size": 176
+      },
+      "final/qualification-scalability.log": {
+        "sha256": "14008e87ccce243caf89d2b180713127fca10cc6bc408fd98e765d894ed883c6",
+        "size": 109
+      },
+      "final/qualification-structural.log": {
+        "sha256": "410b920064220c6598501c4bbbb2dc431e55b363354ac805ea694aa9009c6934",
+        "size": 2278247
+      },
+      "final/qualification-unit.log": {
+        "sha256": "30dd8a37a798ba69454231863fc5400501388c0f68316fc181368fc5e2b1ed20",
+        "size": 175
+      },
+      "final/receipt.json": {
+        "sha256": "42e6518ce82b613007b759df387dbbd1bff43f6ad9d7c25ad90e9b4bfd33961a",
+        "size": 208049
+      },
+      "final/release-gate-controls.log": {
+        "sha256": "b39d8ac3a3dcba30f9ef624eb26f3fba3ed0f418fe23b74353da5b8231fc438f",
+        "size": 206
+      },
+      "final/retained-history-cpu3f-original.log": {
+        "sha256": "2716db4853dd4f51cd123201ee85e67e31b26def9935f68c52f2c1f324a8b8af",
+        "size": 117
+      },
+      "final/retained-history-cpu3f1-producer.log": {
+        "sha256": "375afa3d242b1a6b52a8ae94a6455b1555c26105412beb0726683bbd37dc8894",
+        "size": 129
+      },
+      "final/runtime-debug-build.log": {
+        "sha256": "96823279f5395b6b0dee0944a4fa69f1b16d8a48e8cbad150b98703fc2ac78d8",
+        "size": 486
+      },
+      "final/runtime-debug-ctest.log": {
+        "sha256": "da6a9f876d04fcd5fca3cb38c362e20f17a68c8f9b7bee06861eb58644f7ff29",
+        "size": 1087
+      },
+      "final/runtime-release-build.log": {
+        "sha256": "00d233e440a0429ceb43283824a9b919956975b7a76e9733f7915ca302b0cbd6",
+        "size": 486
+      },
+      "final/runtime-release-ctest.log": {
+        "sha256": "4750cb6fe723d1b1542d6f2daa939ff899a0b7c2b1bed0ce9cac4b3120128f29",
+        "size": 1093
+      },
+      "final/runtime-sanitize-build.log": {
+        "sha256": "00d233e440a0429ceb43283824a9b919956975b7a76e9733f7915ca302b0cbd6",
+        "size": 486
+      },
+      "final/runtime-sanitize-focused.log": {
+        "sha256": "ee8d58b3e4b46b43f035df926c46cc1a433337a71394e1ea132d93841351a2c6",
+        "size": 984
+      },
+      "final/specialized-gates.log": {
+        "sha256": "89fc24840393670e3d16061b85d549a99c914beac81a33dd51ee7f5256338934",
+        "size": 3395
+      },
+      "final/supplemental-compiler-build.json": {
+        "sha256": "b17a833cadd45dd1e275911c8f9e197867fbc3766fc17c7ae73d5563369b606a",
+        "size": 15511
+      },
+      "final/supplemental-compiler-build.log": {
+        "sha256": "f64ddbb131de28871a4aa1868bb79a937210ab00b6a16386e5bb52510a13669e",
+        "size": 69
+      },
+      "final/writable-final-class.log": {
+        "sha256": "6b9c39c2bc8bccf3f0df1842362e9c6394b66ee32b623e33174c49a4eb4de7aa",
+        "size": 1172
+      },
+      "fixtures/executable-stable-count-inferred.exe": {
+        "sha256": "646bbaf6411e8a813ff3082bd7f1015fe7cebe05f8b7bb99f0805352b26b6afb",
+        "size": 6144
+      },
+      "fixtures/executable-stable-count-recorded.exe": {
+        "sha256": "4fb97cd674a4eee3bdacfa884e0c4ec18b74aa567476c5deaf7d5970e0365dd4",
+        "size": 6144
+      },
+      "fixtures/executable-stable-cursor-inferred.exe": {
+        "sha256": "073ff9b8bfd1fdaac1dab53970ced6338128ad5cd2936d59ad67b355e6478b59",
+        "size": 6144
+      },
+      "fixtures/executable-stable-cursor-recorded.exe": {
+        "sha256": "dcb75d30b0efd6af367a0f53a9f1a17a6384b0a2f8196e66ccdf2f3632934038",
+        "size": 6144
+      },
+      "fixtures/executable-stable-forward-inferred.exe": {
+        "sha256": "4d76965e69b85e4cf92525d562268648fb429cb597ce54ee4379cd2c2816b3ed",
+        "size": 6144
+      },
+      "fixtures/executable-stable-forward-recorded.exe": {
+        "sha256": "a19e7c9130b4bf9599d1badcf4af2bbcd74da96ca13d87d10c323b9046707718",
+        "size": 6144
+      },
+      "fixtures/executable-stable-initializer-inferred.exe": {
+        "sha256": "897d11d8a55499f93afde8059e9949e71877f634a79528b8e836b8add4c14999",
+        "size": 6144
+      },
+      "fixtures/executable-stable-initializer-recorded.exe": {
+        "sha256": "630d6b4a4f9cbeab9695f03d49420f1cb4031795017939c16c7dd8fe7696e96e",
+        "size": 6144
+      },
+      "fixtures/executable-stable-jump-external.exe": {
+        "sha256": "c18bde936c180785a2ebcd85a21fe23ba427d2eec402b2b8c4d9f7c04948c534",
+        "size": 6144
+      },
+      "fixtures/executable-stable-jump.exe": {
+        "sha256": "d56fa9d6d364b025de430ef36027566efa7e682d8eb391f2a66c829436649abe",
+        "size": 5632
+      },
+      "fixtures/executable-stable-sentinel-inferred.exe": {
+        "sha256": "c3776e2786b780673ac320db18af4a559871dc7fd29b10b9189dab1dae880bcf",
+        "size": 6144
+      },
+      "fixtures/executable-stable-sentinel-recorded.exe": {
+        "sha256": "2d923554af78a9636b2e8cc7ddba2dafb41d0595a60bf60c37a327b55d4a0ed5",
+        "size": 6144
+      },
+      "fixtures/executable-stable-termination-inferred.exe": {
+        "sha256": "3c01f669f08158c79e3b0409e27fcb933b45b25911c50b835b7eca24be994969",
+        "size": 6144
+      },
+      "fixtures/executable-stable-termination-recorded.exe": {
+        "sha256": "e29f7308aaacab0a7c38522a55c411f99adf6482ab81b4189f43a0d1debe7c95",
+        "size": 6144
+      },
+      "fixtures/executable-stable-thunk_call.exe": {
+        "sha256": "82382798a0053fe1b1e76cfc2f01cef93200f0c24e88b7bb57f803d23cfffe49",
+        "size": 5632
+      },
+      "fixtures/executable-stable-thunk_tail.exe": {
+        "sha256": "7c36679abc5bfda25f3ccc33e3a6ceaa55caeab8338c5edf1303d4fa5602acc3",
+        "size": 5632
+      },
+      "fixtures/writable-code.exe": {
+        "sha256": "89c5548189b592e99daeeb939b101db003606e356c893812376a0c39cdc5956a",
+        "size": 4096
+      },
+      "historical-cpu/applicability-analysis.json": {
+        "sha256": "3bceb2c1c55fa048b6b34baeba922e48b6caee29f517abe2675cb61916de74ef",
+        "size": 53096
+      },
+      "historical-cpu/correction-complete-historical-replay.log": {
+        "sha256": "0271a308613588896a0960d0e81abba6bfdc34c7e4ec8de3e4fec4879ea00db2",
+        "size": 1461
+      },
+      "historical-cpu/correction-complete-original-source-replay.json": {
+        "sha256": "34d70a7ee302469839d7ceee68f14dd2cb36a59574008706582cd8c66f8110e5",
+        "size": 15564
+      },
+      "historical-cpu/correction-complete-original-source-replay.log": {
+        "sha256": "418191ed39618d207abd34e5d0d6b22393de173929307b40945c52258572f12d",
+        "size": 133
+      },
+      "historical-cpu/correction-no-as-original-source-replay.json": {
+        "sha256": "d697eb23b85d21f701c910319c2c950f7f720e31148b0f6a5f586b5f44b28392",
+        "size": 15567
+      },
+      "historical-cpu/correction-no-as-original-source-replay.log": {
+        "sha256": "7e8afa7a51f1af3c3a631225eaff686cca48452626d3b86f540a7fecff7283a0",
+        "size": 135
+      },
+      "historical-cpu/correction-no-producer-original-source-replay.json": {
+        "sha256": "bb746865f3d5a3ea163471e1fe90771d5823904eb083cfe2e67f3b1f53a64c4b",
+        "size": 15593
+      },
+      "historical-cpu/correction-no-producer-original-source-replay.log": {
+        "sha256": "b6e9c49f206a3da2fb8a093391ee97671af4080b72fed2c65beba40c16ac5ed1",
+        "size": 135
+      },
+      "historical-cpu/correction-no-unicorn-original-source-replay.json": {
+        "sha256": "e859d96f574bbcbb720b4a95accd89f4ff9b868c88af81dd4b70b47fc5cb7437",
+        "size": 15379
+      },
+      "historical-cpu/correction-no-unicorn-original-source-replay.log": {
+        "sha256": "db9ea2e0ae723c9f07e7dc745f41580863ea72b31b0b18f0bce26a21c24a15ee",
+        "size": 135
+      },
+      "historical-cpu/disposition.json": {
+        "sha256": "8ecd90411d80800fc82269abc556f5e604eb65bc8c549e1bc023c83ff5020aed",
+        "size": 9478
+      },
+      "historical-cpu/historical-checkout-0.log": {
+        "sha256": "7ecf388381df03a862461f6150418b9b44c21a18e4d32f6fe3ac7e732dc422ed",
+        "size": 125
+      },
+      "historical-cpu/historical-checkout-1.log": {
+        "sha256": "c2e18fe798f7a6ffedbb6ed64affc499d7a991aaa6ccc901ebc9ae0e028682cf",
+        "size": 94
+      },
+      "historical-cpu/historical-checkout.json": {
+        "sha256": "c123446673bef9a9230068a606356144ffde2e3e8906cdd26c29bfc6de9a6abe",
+        "size": 917
+      },
+      "historical-cpu/historical-replay-receipt.json": {
+        "sha256": "b11da1f02b5457506bdb9c9202cd26bafbaa96afcf1cc763c94d2fec37feb8fd",
+        "size": 3090
+      },
+      "historical-cpu/inspect-and-replay.py": {
+        "sha256": "ed3e1fbb4c2ccbcc9fbfcd1a1f80dea599666e0cea4d653c6cc97ba76e0dd2a8",
+        "size": 9434
+      },
+      "historical-cpu/original-smoke-historical-replay.json": {
+        "sha256": "128ba88902bd24ad7add41b3cdeb1c53f6f2668273729fcdfe06435d657d4c56",
+        "size": 15642
+      },
+      "historical-cpu/original-smoke-historical-replay.log": {
+        "sha256": "86a15deb76f9c564c4964e429d4140cb05a5502ebe1f2213abf994bbc980c3f2",
+        "size": 134
+      },
+      "historical-cpu/original-smoke-replay.log": {
+        "sha256": "6a4109d413943308d8f9ee80f3cc096ebe708942f08e93974173ce93ed668d2a",
+        "size": 1057
+      },
+      "historical-cpu/original-source-replay-receipt.json": {
+        "sha256": "826291add1449628f6f6ed0f73204b47ecff8696cd657a1b3fc17bcd16091e25",
+        "size": 33028
+      },
+      "historical-cpu/receipt.json": {
+        "sha256": "9efc20da53a8d2f8a882e32fba2ec817f53daaac3e34ee7755c1e215b84a73ac",
+        "size": 54229
+      },
+      "historical-cpu/replay-checkout.py": {
+        "sha256": "e8f66bcf3e196e9c476311a6203be4a57cc4fb0e07dd2adf404081c38c89f134",
+        "size": 4126
+      },
+      "historical-cpu/replay-recorded-source.py": {
+        "sha256": "cafb81a8e3e95f17ac3ce4b510d8bc705e818dfef5a277fb8b5f2c35652449e8",
+        "size": 4678
+      },
+      "preparation/main-reconciliation/accepted_main.patch": {
+        "sha256": "d04c53a303588acc4e4ef474f82a634784f740262ccca23c06e98f16bb280c7e",
+        "size": 349745
+      },
+      "preparation/main-reconciliation/independent-parent-check.json": {
+        "sha256": "859523c44cd5007af8ab4e42bcd3e2c7400f7d835d86c0c8d067a75aef5d5cbe",
+        "size": 249
+      },
+      "preparation/main-reconciliation/managed-dependencies.log": {
+        "sha256": "2239d637697728ef00b0b7d517ac9044404a6b308ff38974141c83aaf0970663",
+        "size": 2848
+      },
+      "preparation/main-reconciliation/managed-qualification.log": {
+        "sha256": "8bd612f6e9a289396f48c383e9bfd0a1544c4268a529f870b31314d20b29b01a",
+        "size": 15968
+      },
+      "preparation/main-reconciliation/original_published_branch.patch": {
+        "sha256": "7fd37e556c7ee4b60780763883479e06a17586dfcecc79c92175888072308f5d",
+        "size": 128261
+      },
+      "preparation/main-reconciliation/qualification-scalability.log": {
+        "sha256": "14008e87ccce243caf89d2b180713127fca10cc6bc408fd98e765d894ed883c6",
+        "size": 109
+      },
+      "preparation/main-reconciliation/qualification-structural-main.log": {
+        "sha256": "410b920064220c6598501c4bbbb2dc431e55b363354ac805ea694aa9009c6934",
+        "size": 2278247
+      },
+      "preparation/main-reconciliation/qualification-unit.log": {
+        "sha256": "7c565626bbe28e5c41428cb1061681495f28dfd7ff3a6f2981d711b92fed9d06",
+        "size": 175
+      },
+      "preparation/main-reconciliation/receipt.json": {
+        "sha256": "3e1773eeb163e0899dd2227def6d3e6cb7d78fa71965c88e33b558bf1db75d9b",
+        "size": 42703
+      },
+      "preparation/main-reconciliation/reconcile.py": {
+        "sha256": "a5adda696c55e089edbf94bec7e7ded7f2002b8e2ecb6a213c7a8803a3f7bf15",
+        "size": 12667
+      },
+      "preparation/main-reconciliation/reconciliation.json": {
+        "sha256": "a3f8de0bbbf306cc1f23233cfcec164bfab715842a666cb22fe7edf331747837",
+        "size": 63159
+      },
+      "preparation/main-reconciliation/registry-diff-check.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "preparation/main-reconciliation/run-checks.py": {
+        "sha256": "ffac417429929e6303988d29b5e4563f0c86c242bf30ca5588130abab409aa43",
+        "size": 4709
+      },
+      "preparation/release-gate/ci503-before-publication.json": {
+        "sha256": "acb05bf2884da02050522b50ee5275fdc1d47bd5e5770c2078d6336ff78f8df6",
+        "size": 40740
+      },
+      "preparation/release-gate/ci503-before-selection-correction.json": {
+        "sha256": "16b65c155a59606ad311f4f69cd7b35616aa6b55952c0232c9c98e4bfff6f8c4",
+        "size": 32934
+      },
+      "preparation/release-gate/ci503-checkout-excerpt.txt": {
+        "sha256": "fb69e9310057b43d1a92c08d4efd075df38a0156819e38a0d717497b0858fff3",
+        "size": 5372
+      },
+      "preparation/release-gate/ci503-preset-disposition.json": {
+        "sha256": "1c8c2e8a0acfe7d3f58eecccd8afe66574a8114bade0bc41ecb57a45ba669e0c",
+        "size": 16216
+      },
+      "preparation/release-gate/diff-check.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "preparation/release-gate/differential-coverage-full.log": {
+        "sha256": "82e1fb9bf8f0b0e6fa9e629376f96f477a90ba0d62c7589e61f9af440f559260",
+        "size": 207
+      },
+      "preparation/release-gate/patch.diff": {
+        "sha256": "8122a936157ba72d710b0f516679394d03574244c72552b8dbdd89cd5e73ca99",
+        "size": 1835
+      },
+      "preparation/release-gate/receipt.json": {
+        "sha256": "3600a75b9817f57f2e70a4c57f7a902bbcad56841cde0aae9e5068ac99284c20",
+        "size": 3291
+      },
+      "preparation/release-gate/stage-orchestration.log": {
+        "sha256": "1b56ea3c29c50967673a379225855b4e86bee4a3b8a072e6d6a2d7f015b1a879",
+        "size": 158
+      },
+      "previous/mem-g10-executable-coherence.md": {
+        "sha256": "aaf17994d665a77304b2803fb944e891c495141b5c8abcd1497ff00166e648c9",
+        "size": 37424
+      },
+      "previous/validation-g10a.json": {
+        "sha256": "deca241ffe19ee77cdb83d4e369d2f9cda207b8048b817b10e61e6e0b8676fc9",
+        "size": 14319
+      },
+      "recipes/build_diagnostic_cli.py": {
+        "sha256": "63ae493654306bf26069b84149e20940f736f1672fc46e16d5829d601083f03c",
+        "size": 2570
+      },
+      "recipes/capture-reconciled.py": {
+        "sha256": "6f94de7acc203a8d0f37663164c9b7e78d2ce16e837450e4e7936f5403263038",
+        "size": 5990
+      },
+      "recipes/capture-retained-cpu.py": {
+        "sha256": "ddef65fafb60c0d12fd862d7b6e1e7c87f76de93b08c352d895d211f1d80a24a",
+        "size": 2617
+      },
+      "recipes/commands.json": {
+        "sha256": "c7131f6dcedab6f95f9e85ded0f447fddde638e16dae4228fd350fa63b715e5c",
+        "size": 10621
+      },
+      "recipes/package-reconciled.py": {
+        "sha256": "e99dfd715a02ed367b594b02ac3348b4067ca4bba3719f982515e48c37a868ca",
+        "size": 7036
+      },
+      "recipes/reproduce-oracle-baseline.py": {
+        "sha256": "7bec0c02ceafec846bb415fef6818b8191a4937a04031f5b5117c255603a36c3",
+        "size": 4519
+      },
+      "recipes/run-focused.py": {
+        "sha256": "d8be8ee155690d8ec5a78b9f22187598b45df9d3efe972ebb256bad07d748a0a",
+        "size": 2661
+      }
+    }
   }
 }
