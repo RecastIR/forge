@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.zst",
+    "sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+    "size": 1198896522
+  },
+  "scope": "Validation tool subset only; not a complete native build toolchain",
+  "tools": {
+    "llvm-readobj": {
+      "path": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.",
+      "sha256": "cf0bcfc310992da94f3d64a50bf2587a10d3cee4bf1c349c084e9ab891a4755d",
+      "size": 13104584
+    },
+    "opt": {
+      "path": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/opt",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: emeraldrapids",
+      "sha256": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+      "size": 200036656
+    },
+    "clang-format": {
+      "path": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/clang-format",
+      "version": "clang-format version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+      "sha256": "c954f89878843d325e99c0edf41eed785898157f9388222b175138bcc7b5a229",
+      "size": 5585800
+    },
+    "llvm-config": {
+      "path": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-config",
+      "version": "23.1.5",
+      "sha256": "d510722d188ba25771617c3464be5ac5f746270cc1989972553f7de5cf64bfa0",
+      "size": 768544
+    }
+  },
+  "extracted": [
+    "bin/llvm-readobj",
+    "bin/clang-format",
+    "bin/llvm-config",
+    "bin/opt",
+    "lib/cmake/llvm/LLVMConfig.cmake"
+  ]
+}

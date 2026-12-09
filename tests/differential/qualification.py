@@ -174,8 +174,11 @@ def validate_contract(document, cases, configurations):
         associated = set()
         for association in field(form, "associations", list):
             fields = {"case", "obligations", "configurations", "comparison_policy", "scope", "limitations", "required"}
-            ordinary = str(association.get("case", "")).startswith("differential/")
-            keys(association, fields | ({"observation_contract"} if ordinary else set()), f"{name} association")
+            case_name = str(association.get("case", ""))
+            ordinary = case_name.startswith("differential/")
+            managed = case_name.startswith("managed/")
+            reviewed_case = ordinary or managed
+            keys(association, fields | ({"observation_contract"} if reviewed_case else set()), f"{name} association")
             case_id = identity(association["case"], f"{name} case")
             require(case_id in cases, f"{name}: unknown case reference {case_id}")
             require(case_id not in associated, f"{name}: duplicate case association {case_id}")
@@ -184,7 +187,7 @@ def validate_contract(document, cases, configurations):
             observed = strings(association["obligations"], f"{name}/{case_id} obligations", nonempty=True)
             require(set(observed) <= obligations.keys(), f"{name}/{case_id}: unknown obligation reference")
             case = cases[case_id]
-            if ordinary:
+            if reviewed_case:
                 reviewed = association["observation_contract"]
                 require(reviewed in observation_contracts and observation_contracts[reviewed]["case"] == case_id,
                         f"{name}/{case_id}: missing or incompatible reviewed observation contract")
@@ -200,6 +203,12 @@ def validate_contract(document, cases, configurations):
                 defined = observation_contracts[association["observation_contract"]]["definition"]["configurations"]
                 require(all(config.startswith("differential-") and config.split("-")[1] in defined for config in configs),
                         f"{name}/{case_id}: observation contract does not bind all associated build configurations")
+            if managed:
+                defined = observation_contracts[association["observation_contract"]]["definition"]["configurations"]
+                require(all((config == "managed-contract-reference" and "reference" in defined)
+                            or (config.startswith("managed-") and config.split("-")[1] in defined)
+                            for config in configs),
+                        f"{name}/{case_id}: observation contract does not bind all managed configurations")
             require(association["comparison_policy"] == case["comparison_policy"],
                     f"{name}/{case_id}: comparison policy differs from case owner")
             string(association["scope"], f"{name}/{case_id} evidence scope")
@@ -225,8 +234,9 @@ def validate_observation_contracts(document, cases):
         name = identity(row["id"], "observation contract")
         require(name not in records, f"duplicate observation contract: {name}")
         records[name] = row
-        require(row["case"] in cases and row["case"].startswith("differential/"),
-                f"{name}: unknown ordinary observation case")
+        require(row["case"] in cases and row["case"].startswith(("differential/", "managed/")),
+                f"{name}: unknown reviewed observation case")
+        managed = row["case"].startswith("managed/")
         strings(row["observations"], f"{name} observations", nonempty=True)
         strings(row["limitations"], f"{name} limitations", nonempty=True)
         for key in ("comparison_policy", "scope", "source_scope"):
@@ -240,10 +250,12 @@ def validate_observation_contracts(document, cases):
         contract_path(row["manifest"]["path"], f"{name} manifest")
         contract_digest(row["manifest"]["sha256"], f"{name} manifest")
         keys(row["definition"], {"path", "configurations"}, f"{name} definition")
-        require(row["definition"]["path"] == "tests/differential/cases.json",
-                f"{name}: ordinary definition must retain its existing owner")
+        owner = "tests/integration/memory_events.py" if managed else "tests/differential/cases.json"
+        require(row["definition"]["path"] == owner,
+                f"{name}: observation definition must retain its existing owner")
         defined = field(row["definition"], "configurations", dict)
-        require(defined and set(defined) <= {"debug", "release"}, f"{name}: invalid definition configurations")
+        allowed = {"dev", "sanitize", "reference"} if managed else {"debug", "release"}
+        require(defined and set(defined) <= allowed, f"{name}: invalid definition configurations")
         for config, value in defined.items():
             contract_digest(value, f"{name} definition/{config}")
         contract_digest(row["inputs_sha256"], f"{name} inputs")
@@ -605,25 +617,38 @@ def main():
                         help="actual independent capture; repeat for distinct target/reference producers")
     parser.add_argument("--require-independent-contract", choices=("v3",),
                         help="require the current producer-bound contract for fresh hosted CPU evidence")
+    parser.add_argument("--memory-event-receipt", type=Path, action="append", default=[],
+                        help="raw guest_process owner capture; repeat for Dev and Sanitize")
+    parser.add_argument("--require-memory-event-hosted", action="store_true",
+                        help="bind managed captures to their existing native CTest/producer evidence")
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="fail unless this explicitly named support expansion has qualified current evidence")
     args = parser.parse_args()
     try:
-        from qualification_evidence import CONFIGURATIONS, MissingEvidence, load_cases, load_catalog, load_independent_cases
+        from qualification_evidence import (CONFIGURATIONS, MissingEvidence, load_cases, load_catalog,
+                                            load_independent_cases, load_memory_cases)
         require(not args.independent_receipt or args.independent_inputs,
                 "independent receipts require validated input provenance")
         require(not (args.structural_only and args.independent_inputs),
                 "independent execution evidence is incompatible with structural-only mode")
         require(not args.require_independent_contract or args.independent_inputs,
                 "a required independent contract needs independent input evidence")
-        if args.independent_inputs:
+        require(not (args.memory_event_receipt and (args.independent_inputs or args.structural_only)),
+                "managed owner evidence requires its own existing qualification invocation")
+        require(not args.require_memory_event_hosted or args.memory_event_receipt,
+                "hosted managed qualification requires actual owner receipts")
+        if args.memory_event_receipt:
+            cases, metadata = load_memory_cases(args.memory_event_receipt, args.target,
+                                                hosted=args.require_memory_event_hosted)
+        elif args.independent_inputs:
             cases, metadata = load_independent_cases(args.independent_inputs, args.independent_receipt, args.target,
                                                     required_contract=args.require_independent_contract)
         else:
             cases, metadata = load_catalog() if args.structural_only else load_cases(args.target)
         previous = previous_baseline(args.base_ref) if args.base_ref else None
         report = evaluate(read_json(args.associations), cases, CONFIGURATIONS, read_json(args.baseline), previous)
-        mode = "independent-pilot" if args.independent_inputs else "structural-only" if args.structural_only else "historical-and-current"
+        mode = ("managed-memory-events" if args.memory_event_receipt else "independent-pilot"
+                if args.independent_inputs else "structural-only" if args.structural_only else "historical-and-current")
         report.update(mode=mode, evidence=metadata)
         result = 0 if require_qualified(report, args.require_qualified) else 1
         if not args.structural_only and metadata.get("incomplete"):

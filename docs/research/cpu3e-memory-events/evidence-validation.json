@@ -1,0 +1,602 @@
+{
+  "schema": "forge.cpu3e-evidence-validation.v1",
+  "source_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+  "archive": {
+    "path": "docs/research/cpu3e-memory-events/evidence-linux.zip",
+    "sha256": "f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797",
+    "bytes": 17790167
+  },
+  "replay": {
+    "directory": "build/tmp/cpu3e-replay",
+    "source_applicability": {
+      "observation": "CPU.3e managed memory owner",
+      "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+      "status": "unchanged"
+    },
+    "supplemental": true,
+    "outcomes": {
+      "scalar-faults": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "exact-width": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "prior-store": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "rep-progress": {
+        "baseline": [
+          "failed",
+          [
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 6582 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320\n",
+              "actual": "entry 5368709120 6582 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+              "actual": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nguard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 7045 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320\n",
+              "actual": "entry 5368709120 7045 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+              "actual": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nguard 3\n",
+              "stderr": ""
+            }
+          ]
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "crossing-rejection": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      }
+    },
+    "samples": {
+      "crossing-rejection": {
+        "baseline": {
+          "matches": 5,
+          "total": 5
+        },
+        "o2": {
+          "matches": 5,
+          "total": 5
+        }
+      },
+      "exact-width": {
+        "baseline": {
+          "matches": 8,
+          "total": 8
+        },
+        "o2": {
+          "matches": 8,
+          "total": 8
+        }
+      },
+      "prior-store": {
+        "baseline": {
+          "matches": 10,
+          "total": 10
+        },
+        "o2": {
+          "matches": 10,
+          "total": 10
+        }
+      },
+      "rep-progress": {
+        "baseline": {
+          "matches": 4,
+          "total": 8
+        },
+        "o2": {
+          "matches": 8,
+          "total": 8
+        }
+      },
+      "scalar-faults": {
+        "baseline": {
+          "matches": 7,
+          "total": 7
+        },
+        "o2": {
+          "matches": 7,
+          "total": 7
+        }
+      }
+    },
+    "reference": {
+      "status": "passed",
+      "cases": 17,
+      "executed_mutations": 5,
+      "families": {
+        "crossing-rejection": {
+          "status": "passed",
+          "formula_cases": 5,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 0,
+          "covered_fields": [
+            "contract accessible-cross-row rejection",
+            "first inaccessible byte"
+          ],
+          "excluded_fields": [
+            "positive crossing-load semantics",
+            "positive crossing-store semantics"
+          ],
+          "native_target_execution": false
+        },
+        "exact-width": {
+          "status": "passed",
+          "formula_cases": 8,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 8,
+          "covered_fields": [
+            "scalar result",
+            "selected retained bytes",
+            "contract initialization marks"
+          ],
+          "excluded_fields": [
+            "physical access composition",
+            "memory outside the declared observation window"
+          ],
+          "native_target_execution": false
+        },
+        "prior-store": {
+          "status": "passed",
+          "formula_cases": 8,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 4,
+          "covered_fields": [
+            "prior committed bytes",
+            "dependent sentinel suppression",
+            "contract protected/uninitialized faults"
+          ],
+          "excluded_fields": [
+            "target fault-time destination/flags",
+            "public continuation state"
+          ],
+          "native_target_execution": false
+        },
+        "rep-progress": {
+          "status": "passed",
+          "formula_cases": 4,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 0,
+          "covered_fields": [
+            "contract committed prefix",
+            "contract pending RCX/RDI/DF",
+            "contract zero-count suppression"
+          ],
+          "excluded_fields": [
+            "Unicorn equivalence for Forge return-slot protection",
+            "retry",
+            "restart",
+            "resumption"
+          ],
+          "native_target_execution": false
+        },
+        "scalar-faults": {
+          "status": "passed",
+          "formula_cases": 7,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 5,
+          "covered_fields": [
+            "selected scalar result",
+            "unmapped/read-only model fault",
+            "contract extent overflow"
+          ],
+          "excluded_fields": [
+            "Windows exception",
+            "sub-page Unicorn protection",
+            "target fault-time registers/flags"
+          ],
+          "native_target_execution": false
+        }
+      },
+      "fixtures": {
+        "image": {
+          "sha256": "0e49ce838995858e43a6d370d1cc8648ffa75c53bee35bc9d137a6297668a68a",
+          "exports": {
+            "address_only": 4132,
+            "argument_return_slot": 5230,
+            "argument_to_image": 5030,
+            "bad_end": 4206,
+            "bad_write": 4192,
+            "caller_local": 4959,
+            "choose_local_or_image": 4542,
+            "conditional_saved": 5176,
+            "constant_sub_offset": 4897,
+            "different_offsets": 4367,
+            "direct32": 4140,
+            "direct_rx": 4147,
+            "displace_argument": 5049,
+            "escape_stack": 4395,
+            "exchange_byte": 4470,
+            "frame_join": 4233,
+            "high_byte": 4213,
+            "image_flags": 4167,
+            "implicit_leave": 4365,
+            "implicit_pop": 4363,
+            "implicit_push": 4360,
+            "incomplete_spill_join": 4652,
+            "increment_counter": 4455,
+            "increment_counter_reg": 4508,
+            "indirect_spill_store": 4629,
+            "inspect_saved": 5124,
+            "joined_stack_va": 4751,
+            "lea32": 4125,
+            "load32": 4097,
+            "load64": 4476,
+            "loop_pointer": 4295,
+            "lost_origin": 4334,
+            "low_image_offset": 4784,
+            "maybe_read": 4100,
+            "maybe_write": 4494,
+            "maybe_write_literal": 4522,
+            "mixed_argument": 4983,
+            "mixed_join": 4273,
+            "nested_join": 4931,
+            "nested_reload": 4945,
+            "new_rsp": 4321,
+            "opaque_store": 4480,
+            "partial_relocation": 4199,
+            "partial_spill": 4574,
+            "pointer_va": 4419,
+            "read_argument": 5026,
+            "read_argument_slot": 5249,
+            "recursive_argument": 5064,
+            "recursive_slot": 5200,
+            "reloaded_stack_va": 4724,
+            "return_saved": 5100,
+            "select_rx": 4155,
+            "spill_numeric_alias": 4599,
+            "stack_fault": 4353,
+            "store_middle": 4486,
+            "sub32_offset": 4864,
+            "sub_zero_offset": 4842,
+            "unknown_saved": 5156,
+            "unused_saved": 5142,
+            "update": 4186,
+            "update_alias": 4427,
+            "walk_image": 4682,
+            "wide_mask": 4708,
+            "widened_return": 5257,
+            "write32": 4111,
+            "xor_zero_offset": 4820
+          }
+        },
+        "stack": {
+          "sha256": "2521850fcc1ac850365afc9cdc461e8a32334f8c5f1230c6aa92e81a04acc828",
+          "exports": {
+            "access_b": 4097,
+            "access_l": 4119,
+            "access_q": 4129,
+            "access_w": 4107,
+            "alias_ax": 4262,
+            "alias_bp": 4587,
+            "alias_bx": 4627,
+            "alias_cx": 4301,
+            "alias_di": 4706,
+            "alias_dx": 4340,
+            "alias_r10": 4463,
+            "alias_r11": 4505,
+            "alias_r12": 4746,
+            "alias_r13": 4788,
+            "alias_r14": 4830,
+            "alias_r15": 4872,
+            "alias_r8": 4379,
+            "alias_r9": 4421,
+            "alias_si": 4666,
+            "alias_sp": 4547,
+            "atomic_lock": 6608,
+            "atomic_readonly": 6678,
+            "atomic_unaligned": 6694,
+            "bad_teardown": 5246,
+            "call_access_b": 5384,
+            "call_access_l": 5559,
+            "call_access_q": 5645,
+            "call_access_w": 5470,
+            "call_add_carry": 5901,
+            "call_bad_shadow": 5766,
+            "call_bad_teardown": 5752,
+            "call_bridge_b": 5370,
+            "call_bridge_l": 5545,
+            "call_bridge_q": 5631,
+            "call_bridge_w": 5456,
+            "call_byte": 5953,
+            "call_carry": 5878,
+            "call_clear_af": 5992,
+            "call_clobber": 5841,
+            "call_copy_slot": 6093,
+            "call_depth": 5794,
+            "call_fifth": 5872,
+            "call_fourth": 5970,
+            "call_join": 6006,
+            "call_join_helper": 6064,
+            "call_misaligned": 5780,
+            "call_missing_flag": 5974,
+            "call_missing_register": 5956,
+            "call_narrow": 5936,
+            "call_nonvolatile": 5822,
+            "call_pointer_alias": 6113,
+            "call_preserves_carry": 5908,
+            "call_redirect": 6160,
+            "call_released": 5706,
+            "call_result": 5748,
+            "call_return_copy": 6079,
+            "call_slot_b": 5356,
+            "call_slot_l": 5531,
+            "call_slot_q": 5617,
+            "call_slot_w": 5442,
+            "call_stack_argument": 5848,
+            "call_undefined_join": 6042,
+            "checked_read": 4141,
+            "conditional_read": 4150,
+            "corrupt_save": 5143,
+            "early_clobber": 5166,
+            "entry_memory_loop": 4222,
+            "frame_layout": 5030,
+            "frame_loop": 5199,
+            "high_bytes": 4914,
+            "implicit_extensions": 5342,
+            "leak_address": 5192,
+            "leak_return": 5185,
+            "moved_rsp_slot": 4194,
+            "opaque_arithmetic": 5121,
+            "opaque_return_rsp": 5999,
+            "opaque_scratch": 5114,
+            "parallel_memory_edges": 4243,
+            "partial_opaque_return": 5128,
+            "pop_uninitialized": 5240,
+            "push_boundary": 5254,
+            "push_pop_order": 4968,
+            "push_rsp_value": 5008,
+            "push_rsp_value_modrm": 5011,
+            "read_modify_uninitialized": 5322,
+            "recovery_cmov_source": 6316,
+            "recovery_cmp_input": 6274,
+            "recovery_extend_source": 6302,
+            "recovery_invalid_callee": 6232,
+            "recovery_invalid_entry": 6218,
+            "recovery_mov_source": 6260,
+            "recovery_mutual_a": 6167,
+            "recovery_mutual_b": 6181,
+            "recovery_no_base": 6204,
+            "recovery_saved_input": 6330,
+            "recovery_store_source": 6288,
+            "recovery_unrecorded": 6246,
+            "register_save": 5098,
+            "reordered_save": 5153,
+            "repeat_down_to_address": 7045,
+            "repeat_join": 6503,
+            "repeat_join_opaque": 6545,
+            "repeat_opaque_destination": 6488,
+            "repeat_qword": 6405,
+            "repeat_to_address": 6582,
+            "repeat_unconsumed": 6479,
+            "reserved_pop": 5251,
+            "restore_rsp": 4177,
+            "rsp_pop_destination": 5015,
+            "save_all_nonvolatiles": 5270,
+            "saved_registers": 5074,
+            "scalar_boundary_prefix": 6373,
+            "shifted_rsp": 4169,
+            "store_immediates": 4933,
+            "store_then_load": 7031,
+            "swapped_saves": 5135,
+            "tail_caller": 6713,
+            "tail_eight": 6739,
+            "tail_nine": 6856,
+            "tail_only": 6728,
+            "tail_reader": 6730,
+            "wrap_index": 4211
+          }
+        }
+      }
+    }
+  },
+  "seconds": {
+    "archive_extraction": 0.5230159989987442,
+    "raw_owner_validation": 0.23560448100033682,
+    "pure_reference_replay": 0.002481565999914892,
+    "selected_exact_comparison": 7.422999988193624e-05
+  },
+  "qualification_commands": [
+    {
+      "name": "structural",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--base-ref",
+        "49405676941d95289b7e6fd7d3993eed2519ae0f",
+        "--structural-only"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "seconds": 0.42398517800029367,
+      "stdout_bytes": 2236451,
+      "form_status_counts": {
+        "unqualified": 25,
+        "unknown": 1
+      },
+      "validation_failures": []
+    },
+    {
+      "name": "supplemental-projection",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--base-ref",
+        "49405676941d95289b7e6fd7d3993eed2519ae0f",
+        "--memory-event-receipt",
+        "build/tmp/cpu3e-replay/managed-observations.json",
+        "--require-qualified",
+        "x86-64.observation.managed-scalar-faults",
+        "--require-qualified",
+        "x86-64.observation.managed-exact-width",
+        "--require-qualified",
+        "x86-64.sequence.managed-prior-store",
+        "--require-qualified",
+        "x86-64.observation.managed-rep-progress",
+        "--require-qualified",
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "returncode": 2,
+      "stderr": "",
+      "seconds": 0.8182668459994602,
+      "stdout_bytes": 2252917,
+      "form_status_counts": {
+        "unqualified": 25,
+        "unknown": 1
+      },
+      "validation_failures": [
+        "x86-64.observation.managed-crossing-rejection: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-exact-width: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-rep-progress: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-scalar-faults: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.sequence.managed-prior-store: support expansion requires qualified current evidence; derived unqualified"
+      ]
+    },
+    {
+      "name": "missing-hosted",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--base-ref",
+        "49405676941d95289b7e6fd7d3993eed2519ae0f",
+        "--memory-event-receipt",
+        "build/quality/dev/memory-events.json",
+        "--memory-event-receipt",
+        "build/quality/sanitize/memory-events.json",
+        "--require-memory-event-hosted",
+        "--require-qualified",
+        "x86-64.observation.managed-scalar-faults",
+        "--require-qualified",
+        "x86-64.observation.managed-exact-width",
+        "--require-qualified",
+        "x86-64.sequence.managed-prior-store",
+        "--require-qualified",
+        "x86-64.observation.managed-rep-progress",
+        "--require-qualified",
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "returncode": 2,
+      "stderr": "",
+      "seconds": 0.44759782800247194,
+      "stdout_bytes": 2237564,
+      "form_status_counts": {
+        "unqualified": 25,
+        "unknown": 1
+      },
+      "validation_failures": [
+        "x86-64.observation.managed-crossing-rejection: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-exact-width: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-rep-progress: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.observation.managed-scalar-faults: support expansion requires qualified current evidence; derived unqualified",
+        "x86-64.sequence.managed-prior-store: support expansion requires qualified current evidence; derived unqualified"
+      ]
+    }
+  ],
+  "preservation": {
+    "forms": {
+      "original": 21,
+      "current": 26,
+      "original_objects_unchanged": true
+    },
+    "observation_contracts": {
+      "original": 33,
+      "current": 38,
+      "original_objects_unchanged": true
+    },
+    "baseline_original_entries_unchanged": true,
+    "original_named_selections": [
+      "x86-64.observation.differential-flag-add",
+      "x86-64.observation.differential-shift-dword",
+      "x86-64.observation.differential-observe-add-byte",
+      "x86-64.observation.differential-observe-mov-ah",
+      "x86-64.observation.differential-observe-mov-ax",
+      "x86-64.observation.differential-observe-mov-eax",
+      "x86-64.observation.differential-observe-shr-dword",
+      "x86-64.sequence.differential-sequence-alias",
+      "x86-64.sequence.differential-sequence-carry-borrow",
+      "x86-64.sequence.differential-sequence-flag-preserve",
+      "x86-64.sequence.differential-sequence-shift",
+      "x86-64.sequence.differential-sequence-join",
+      "x86-64.sequence.differential-sequence-stack"
+    ],
+    "unchanged_paths": [
+      "compiler",
+      "runtime",
+      "tests/fixtures",
+      "tests/support",
+      "tests/CMakeLists.txt",
+      "docs/research/guest-instruction-qualification",
+      "docs/research/cpu3d-sequences",
+      "docs/research/cpu3c-implementation.md",
+      "docs/research/cpu3d-implementation.md",
+      "docs/research/cpu3d-llvm-semantics.md"
+    ]
+  },
+  "qualification_reports": {
+    "path": "docs/research/cpu3e-memory-events/qualification-local.zip",
+    "bytes": 233816,
+    "sha256": "c3ad47493e2f66e511879d180461d898f6a3376a9e0aa8e1d78d5ef5aa3c12d4"
+  },
+  "publication_container": {
+    "path": "docs/research/cpu3e-memory-events/evidence-linux.zip.xz",
+    "encoding": "xz of the original ZIP, byte-for-byte reversible",
+    "bytes": 6676604,
+    "sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a",
+    "original_zip_bytes": 17790167,
+    "original_zip_sha256": "f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797",
+    "packing_seconds": 5.677722417000041
+  },
+  "archive_location_note": "The original ZIP used for this validation is preserved byte-for-byte inside publication_container; decode it before following the recorded ZIP replay."
+}
