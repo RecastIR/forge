@@ -3,63 +3,63 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "79de3b2b63923faef3ced1cd68f9927b2dbb94fa1e0c572a270682b3754008a5"
+      "contract_sha256": "33cc8e60225033315ccbc91235df49e3d9e6613e095cc28d36c05f49f89c0034"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "8ac184920fd0bcd264b8ccd8d2ed86d74c41bc0330ece4eaa8059d6524d3a1f4"
+      "contract_sha256": "30895b5fd01051c644a00dfc067bfdc6b0ef0ad86bfc09fc81ca0fad3de1cde7"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "f17cf50d540a5d3bc0d04bd57bd757e982da34ee1553160f5cd202f49ca09438"
+      "contract_sha256": "cafa9b58166c633d91d6f22a4bcc53dced8f29af2d38b9029aa77c19c6ab7c0f"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "56b7e355710348e4f807a29ba44c3680ccfc8a0ff9c9622e045e14ef129868da"
+      "contract_sha256": "63e465c3b6508e8afbd1bb580fe8c91c66f9e6cd67b96ec99b690cfba8c3b6b4"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "85da7faec8fcabab46ef06dd5d91ed6a6ec6206efdc7aa7256c35030840f5382"
+      "contract_sha256": "16c6d0f1bc371b8fb2ea576383cefc133d968b3b09bf7d0f8dc056d21f3340d2"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "2031b1dd0038e1937e2049384bb64803dd5c49b1cf8e9174923758744afb997c"
+      "contract_sha256": "d09945a1f3124185567fa9abb29601f1f9252b8013a044d34fa29fd51e8dce7c"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "2499c5d07b9b13c2069cb20d0fd510326eb36e999f92dfbd6f49b28a97e65f19"
+      "contract_sha256": "b72a5a5ebd3336749dfb61ac374abcb50a5d40cccbd091cc9bc7a91a2bd10711"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "93c7b15144236c5af054b68991c90d8814a0f9f1210ce5566c659322445f4925"
+      "contract_sha256": "c600e0a2049afc36717961dffed0b3b843722b4d9ffaa30983c1a2ef9d58a7eb"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "3857ad0566ce8ad8b6690096b835590818de6f6153eba6023887e821a5991eb8"
+      "contract_sha256": "ddebbe70026452e65fa6d00e9441778a3c1847b60bb4e60c15ada300901bf3d3"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "45cb57ee543655f549115ab5f7c195e78f911b9618ad8e190b3ec17810969a5e"
+      "contract_sha256": "ec6670c7dbb0ac7ad7b14ff4654f416fd30d673fa93406b896d09535f2794b19"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "f673d371c8252daf4747635f5bc9a75ddb98c9c621684297bc158644611df1e9"
+      "contract_sha256": "986734608499091ac93bddd7c3e6ed2e1ca698f57d2dc54e1dad6b5878f64b59"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "241ec375c7707475aa77fb3865d750954d55a8450d7b1121771cb547d8852b83"
+      "contract_sha256": "077e22ad592e2b9c6d417db6bf77cd773d03e1916198eec1cba46e37184db509"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "9a656f0435423a7e54791736d8035765e3b28fe0532d2ec2fe2883f27c136d0c"
+      "contract_sha256": "13bda59122630a9ba94cc5bfc497a73b4362cbe9758d9bcfa00ed8f226721ad2"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "dc90f345064b86f012eaa91cb8d4ab1c5a58930faac1617b6ce97195bf993de7"
+      "contract_sha256": "d834e1f74a881309c0b62f5ac6a422b26c1ab6c2c6ccd4457806fa0ca81f3034"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "b63122faf73e62cf17847fc0b8b55fc4f107244cc3b5750eb732d16e55bd42f2"
+      "contract_sha256": "ad40b534f8114f7fa1fb0b205dedadcbff8cbb31313934f1bd1a25e069ebf18f"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -71,31 +71,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "d19da4dce53eb004f47bd23db4bf4d9b94db472b3cf73179be5b7a855c31ac77"
+      "contract_sha256": "15a75ba153296b198011327fd2353a1f35d9eae88505d241567af011276267b8"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "6555168428830e34d72b552808b583b903e734e616ce222952405dafb2a66043"
+      "contract_sha256": "c7cb8b90e169501b647a056295671b299a3bc7a7992ae2b2cf28c22d82e30ec0"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "8aac9d711afea73c907d8120413a18b17d394aacc9e7017b85fa6915ed2ed052"
+      "contract_sha256": "1defdac13b6ec1c52800863f72f18adee429055e0e8f2b80c498cc9856615e0e"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "70b7ed5f11463e56e3cfe49b71bfdad1e0503c4be3c2ca40975acb6eafd358a8"
+      "contract_sha256": "485c68d748f1825015685f940dab00d8bde6e0540bea9c3525578c2b7e5c7c69"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "b3e6432dbf83aae2e63f1158340521565827b8ea128d1ae01527d71c8cc115b5"
+      "contract_sha256": "aeec37bda422905bdfa8a722483b43bf3ccd54b3a8ce1644df626abcdc242444"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "07d171bc2c79b72e5f1b1a238a22e082b758ac0a5d10986c59c6362c7356c58e"
+      "contract_sha256": "36a447165da97effb2e785a5220889310a1f3320461dfdba331ebf8ffb71c88f"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "648711c6a736ba6ffca22701689b7a73b36666cf19d19e988e242e9e0e32fc7c"
+      "contract_sha256": "6f1063ddfae985ebeee2b4c9da660d306ced23c10870c87803e01c6bcaf89a26"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -103,7 +103,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "ba17fa27f93bb5d55c89688c173522a53e78bc66b44fc8a73ddbee630dbaba7c"
+      "contract_sha256": "f5025ceb45645b4d4315f791ac09c3fd448ab47be252b8f88d358f0aeadc7e63"
     }
   ],
   "changes": [
@@ -2914,9 +2914,399 @@
       "from_sha256": "a8eb64c603297ef9e797ea4dada5e4df544c846c0bf63921d3bf109d570923ae",
       "to_sha256": "ba17fa27f93bb5d55c89688c173522a53e78bc66b44fc8a73ddbee630dbaba7c",
       "reason": "MEM.G10 CI correction: preserve every prior observation contract and semantic obligation; reassess exact source identities after the independent disassembly observer recognizes APX register names for unsupported-call target validation, provider shape validation binds the reported address to the PE process entry, and compilation_scalability_summary receives exclusive CTest scheduling under its unchanged timeout. No inputs, observations, comparison policies, required configurations, admission or support scope change. This structural transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "c0179de6e1968b5b683750510a125a9569ad6c941218f209bcf56545e1b3b1a1",
+      "to_sha256": "00c5bdf8258c173f9b3341cd3ee8ce66ae26ce51b226d3d1d49de8bf8eb144fd",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "e894132df91b80cbe193abfd2db811b5eb359d1669d73972d715300a2a3969c8",
+      "to_sha256": "1f9e239cb6495917b9019c0101f6313040cbfed3e0f15882ea605e33fadc87b3",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "3fb4813b7be5ab4fd91202bd6e5fe67fdefe4b36a74a1474e4a21c5c81fe2a9a",
+      "to_sha256": "edf222493664dbae1bd968125a1b199661027345bf2e40a2c159caee9fb52159",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "0b62d4955adcad7614b30291a6be12da4e2762466aa42a4c1758f7eabf7ed159",
+      "to_sha256": "cf8eae8a43cdfa3ae7034a31d7e2be7f07778aa358c35d7271e7e673e457cdf6",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "9a60206cd5d14b1448d926f5a16c287595c165ccad864e92f62b504694c51cc5",
+      "to_sha256": "10b44b0102c7ca3a288d031c0e5af9a276d3578cbde3ad731ab6d13616849825",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "8d900d85157df29e3d62e3fb7ca41e5ef3647d48b968ef4ccaeb1e83c06e7936",
+      "to_sha256": "2ef4811f6aac9467a312bb5e8ea4abb9e8aa7eb4416f3c5512d4a1e3809f6b95",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "2be1ae5c9bdf64181330e40e7a8a04db19456b0f551a70e44a64f1499d906442",
+      "to_sha256": "48c4d0ed70681b0fc473711a5d9688faa0b1c67a5e7897f5facbec00ab270d61",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "c7a8d9a29fc7e5a02da9c280c18c6bdd9411a227c79f76b7be0f01624a3362d0",
+      "to_sha256": "fa44204576786867fea7e0a5e3d1104311a1c0a6aaf867535d422ac10b2f78ff",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "0027bd2a03c699b9930b9a04f424de585f947367aba76072df3fded83b59a0f7",
+      "to_sha256": "43ab4c90778878842403346350a4b81744d2ff3e29be9081e8832ffad68355bc",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "d384c2b49497d0de5575bfba7b4f3b6b618ffc694cf06b617bd7afc691219aaa",
+      "to_sha256": "ef9e8afb89c876e0575ba535635d83e02b19b89e3936c7eeceacdbebddbe6280",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "8cb2f644a738aa01445bca328c716bac59ddce3df60fd8e6fa732d1fb8b739cd",
+      "to_sha256": "20c11684b0d6ae8ff4b97312997183490591edbae780645028ca735acde95b70",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "b2f63b7e055e6d4715cd819f5edef5fd923ef88c55c7e27bbb2d8d389cce148c",
+      "to_sha256": "ad950d6db3846366f24ea5ec272bf81b2c7996e48956f71436545b029d634ef6",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "31c335df2dec39cc3974b57384d689a4a6167fb4c584fd036de714b954d5d08d",
+      "to_sha256": "54638c60c7b4af080aa016e3e8a93b504a1f53b97951c2facdbe402f4db4abbf",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "89be470f8636177c7909358ef2065932c8867b5e9cf8d36d80147cba5a1b9abc",
+      "to_sha256": "7e5241d3b6a3fe9943895106edfb700458da91a053edd5bcc4739a840572a354",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "401bf3990bc1000a2c59b203445df91051718adc2a294fbebbbd3eab0b36e338",
+      "to_sha256": "18e8d78d7b2763413243228c75ae2af497429385b0b8672214e31ae6ee313c5e",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "a88067e31fcd75a38719d3c187b32b20a92488dea66758e28dbd08e7e1aec4fa",
+      "to_sha256": "a27cf6cc8a9d70fa87c07c4c02b62213d9935d1209a28a1b52d056f39061dcb4",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "5d6f2d503bb1bb2c2f701390b1f753e181431a887e416bcd63b1dd73b8cc1ec1",
+      "to_sha256": "cc4a66fbfdd35df99d71daf59a3cd6e69832471694275073513dc3db78d12d76",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "d2b0dab36c067f13783666d0763cb5d6eef6993143852e8ade7beda5ddda242b",
+      "to_sha256": "31c893829feada2ea4f175a9c0e846e3a58306f64982d82af0d065e9e9f4534c",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Rebinds the form to the successor observation contracts; no semantic scope, obligation or configuration change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "79de3b2b63923faef3ced1cd68f9927b2dbb94fa1e0c572a270682b3754008a5",
+      "to_sha256": "33cc8e60225033315ccbc91235df49e3d9e6613e095cc28d36c05f49f89c0034",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "8ac184920fd0bcd264b8ccd8d2ed86d74c41bc0330ece4eaa8059d6524d3a1f4",
+      "to_sha256": "30895b5fd01051c644a00dfc067bfdc6b0ef0ad86bfc09fc81ca0fad3de1cde7",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "f17cf50d540a5d3bc0d04bd57bd757e982da34ee1553160f5cd202f49ca09438",
+      "to_sha256": "cafa9b58166c633d91d6f22a4bcc53dced8f29af2d38b9029aa77c19c6ab7c0f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "56b7e355710348e4f807a29ba44c3680ccfc8a0ff9c9622e045e14ef129868da",
+      "to_sha256": "63e465c3b6508e8afbd1bb580fe8c91c66f9e6cd67b96ec99b690cfba8c3b6b4",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "85da7faec8fcabab46ef06dd5d91ed6a6ec6206efdc7aa7256c35030840f5382",
+      "to_sha256": "16c6d0f1bc371b8fb2ea576383cefc133d968b3b09bf7d0f8dc056d21f3340d2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "2031b1dd0038e1937e2049384bb64803dd5c49b1cf8e9174923758744afb997c",
+      "to_sha256": "d09945a1f3124185567fa9abb29601f1f9252b8013a044d34fa29fd51e8dce7c",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "2499c5d07b9b13c2069cb20d0fd510326eb36e999f92dfbd6f49b28a97e65f19",
+      "to_sha256": "b72a5a5ebd3336749dfb61ac374abcb50a5d40cccbd091cc9bc7a91a2bd10711",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "93c7b15144236c5af054b68991c90d8814a0f9f1210ce5566c659322445f4925",
+      "to_sha256": "c600e0a2049afc36717961dffed0b3b843722b4d9ffaa30983c1a2ef9d58a7eb",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "3857ad0566ce8ad8b6690096b835590818de6f6153eba6023887e821a5991eb8",
+      "to_sha256": "ddebbe70026452e65fa6d00e9441778a3c1847b60bb4e60c15ada300901bf3d3",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "45cb57ee543655f549115ab5f7c195e78f911b9618ad8e190b3ec17810969a5e",
+      "to_sha256": "ec6670c7dbb0ac7ad7b14ff4654f416fd30d673fa93406b896d09535f2794b19",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f673d371c8252daf4747635f5bc9a75ddb98c9c621684297bc158644611df1e9",
+      "to_sha256": "986734608499091ac93bddd7c3e6ed2e1ca698f57d2dc54e1dad6b5878f64b59",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "241ec375c7707475aa77fb3865d750954d55a8450d7b1121771cb547d8852b83",
+      "to_sha256": "077e22ad592e2b9c6d417db6bf77cd773d03e1916198eec1cba46e37184db509",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "9a656f0435423a7e54791736d8035765e3b28fe0532d2ec2fe2883f27c136d0c",
+      "to_sha256": "13bda59122630a9ba94cc5bfc497a73b4362cbe9758d9bcfa00ed8f226721ad2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "dc90f345064b86f012eaa91cb8d4ab1c5a58930faac1617b6ce97195bf993de7",
+      "to_sha256": "d834e1f74a881309c0b62f5ac6a422b26c1ab6c2c6ccd4457806fa0ca81f3034",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "b63122faf73e62cf17847fc0b8b55fc4f107244cc3b5750eb732d16e55bd42f2",
+      "to_sha256": "ad40b534f8114f7fa1fb0b205dedadcbff8cbb31313934f1bd1a25e069ebf18f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "d19da4dce53eb004f47bd23db4bf4d9b94db472b3cf73179be5b7a855c31ac77",
+      "to_sha256": "15a75ba153296b198011327fd2353a1f35d9eae88505d241567af011276267b8",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "6555168428830e34d72b552808b583b903e734e616ce222952405dafb2a66043",
+      "to_sha256": "c7cb8b90e169501b647a056295671b299a3bc7a7992ae2b2cf28c22d82e30ec0",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "8aac9d711afea73c907d8120413a18b17d394aacc9e7017b85fa6915ed2ed052",
+      "to_sha256": "1defdac13b6ec1c52800863f72f18adee429055e0e8f2b80c498cc9856615e0e",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70b7ed5f11463e56e3cfe49b71bfdad1e0503c4be3c2ca40975acb6eafd358a8",
+      "to_sha256": "485c68d748f1825015685f940dab00d8bde6e0540bea9c3525578c2b7e5c7c69",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "b3e6432dbf83aae2e63f1158340521565827b8ea128d1ae01527d71c8cc115b5",
+      "to_sha256": "aeec37bda422905bdfa8a722483b43bf3ccd54b3a8ce1644df626abcdc242444",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "07d171bc2c79b72e5f1b1a238a22e082b758ac0a5d10986c59c6362c7356c58e",
+      "to_sha256": "36a447165da97effb2e785a5220889310a1f3320461dfdba331ebf8ffb71c88f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "648711c6a736ba6ffca22701689b7a73b36666cf19d19e988e242e9e0e32fc7c",
+      "to_sha256": "6f1063ddfae985ebeee2b4c9da660d306ced23c10870c87803e01c6bcaf89a26",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "ba17fa27f93bb5d55c89688c173522a53e78bc66b44fc8a73ddbee630dbaba7c",
+      "to_sha256": "f5025ceb45645b4d4315f791ac09c3fd448ab47be252b8f88d358f0aeadc7e63",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "00c5bdf8258c173f9b3341cd3ee8ce66ae26ce51b226d3d1d49de8bf8eb144fd",
+      "to_sha256": "33cc8e60225033315ccbc91235df49e3d9e6613e095cc28d36c05f49f89c0034",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "1f9e239cb6495917b9019c0101f6313040cbfed3e0f15882ea605e33fadc87b3",
+      "to_sha256": "30895b5fd01051c644a00dfc067bfdc6b0ef0ad86bfc09fc81ca0fad3de1cde7",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "edf222493664dbae1bd968125a1b199661027345bf2e40a2c159caee9fb52159",
+      "to_sha256": "cafa9b58166c633d91d6f22a4bcc53dced8f29af2d38b9029aa77c19c6ab7c0f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "cf8eae8a43cdfa3ae7034a31d7e2be7f07778aa358c35d7271e7e673e457cdf6",
+      "to_sha256": "63e465c3b6508e8afbd1bb580fe8c91c66f9e6cd67b96ec99b690cfba8c3b6b4",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "10b44b0102c7ca3a288d031c0e5af9a276d3578cbde3ad731ab6d13616849825",
+      "to_sha256": "16c6d0f1bc371b8fb2ea576383cefc133d968b3b09bf7d0f8dc056d21f3340d2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "2ef4811f6aac9467a312bb5e8ea4abb9e8aa7eb4416f3c5512d4a1e3809f6b95",
+      "to_sha256": "d09945a1f3124185567fa9abb29601f1f9252b8013a044d34fa29fd51e8dce7c",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "48c4d0ed70681b0fc473711a5d9688faa0b1c67a5e7897f5facbec00ab270d61",
+      "to_sha256": "b72a5a5ebd3336749dfb61ac374abcb50a5d40cccbd091cc9bc7a91a2bd10711",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "fa44204576786867fea7e0a5e3d1104311a1c0a6aaf867535d422ac10b2f78ff",
+      "to_sha256": "c600e0a2049afc36717961dffed0b3b843722b4d9ffaa30983c1a2ef9d58a7eb",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "43ab4c90778878842403346350a4b81744d2ff3e29be9081e8832ffad68355bc",
+      "to_sha256": "ddebbe70026452e65fa6d00e9441778a3c1847b60bb4e60c15ada300901bf3d3",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "ef9e8afb89c876e0575ba535635d83e02b19b89e3936c7eeceacdbebddbe6280",
+      "to_sha256": "ec6670c7dbb0ac7ad7b14ff4654f416fd30d673fa93406b896d09535f2794b19",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "20c11684b0d6ae8ff4b97312997183490591edbae780645028ca735acde95b70",
+      "to_sha256": "986734608499091ac93bddd7c3e6ed2e1ca698f57d2dc54e1dad6b5878f64b59",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": null,
+      "to_sha256": "077e22ad592e2b9c6d417db6bf77cd773d03e1916198eec1cba46e37184db509",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": null,
+      "to_sha256": "13bda59122630a9ba94cc5bfc497a73b4362cbe9758d9bcfa00ed8f226721ad2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": null,
+      "to_sha256": "d834e1f74a881309c0b62f5ac6a422b26c1ab6c2c6ccd4457806fa0ca81f3034",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": null,
+      "to_sha256": "ad40b534f8114f7fa1fb0b205dedadcbff8cbb31313934f1bd1a25e069ebf18f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "ad950d6db3846366f24ea5ec272bf81b2c7996e48956f71436545b029d634ef6",
+      "to_sha256": "15a75ba153296b198011327fd2353a1f35d9eae88505d241567af011276267b8",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "54638c60c7b4af080aa016e3e8a93b504a1f53b97951c2facdbe402f4db4abbf",
+      "to_sha256": "c7cb8b90e169501b647a056295671b299a3bc7a7992ae2b2cf28c22d82e30ec0",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "7e5241d3b6a3fe9943895106edfb700458da91a053edd5bcc4739a840572a354",
+      "to_sha256": "1defdac13b6ec1c52800863f72f18adee429055e0e8f2b80c498cc9856615e0e",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "18e8d78d7b2763413243228c75ae2af497429385b0b8672214e31ae6ee313c5e",
+      "to_sha256": "485c68d748f1825015685f940dab00d8bde6e0540bea9c3525578c2b7e5c7c69",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "a27cf6cc8a9d70fa87c07c4c02b62213d9935d1209a28a1b52d056f39061dcb4",
+      "to_sha256": "aeec37bda422905bdfa8a722483b43bf3ccd54b3a8ce1644df626abcdc242444",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "cc4a66fbfdd35df99d71daf59a3cd6e69832471694275073513dc3db78d12d76",
+      "to_sha256": "36a447165da97effb2e785a5220889310a1f3320461dfdba331ebf8ffb71c88f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": null,
+      "to_sha256": "6f1063ddfae985ebeee2b4c9da660d306ced23c10870c87803e01c6bcaf89a26",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "31c893829feada2ea4f175a9c0e846e3a58306f64982d82af0d065e9e9f4534c",
+      "to_sha256": "f5025ceb45645b4d4315f791ac09c3fd448ab47be252b8f88d358f0aeadc7e63",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
     }
   ],
   "observation_contracts": [
+    {
+      "id": "managed.crossing-rejection.ci4c1.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
+      "active": true
+    },
     {
       "id": "managed.crossing-rejection.memg10.v1",
       "case": "managed/crossing-rejection",
@@ -2939,7 +3329,7 @@
       "id": "managed.crossing-rejection.memg10ci.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "b3fc673cc25d7886b899d03d06190a82240be0617ed261ea19bca6c0017f903b",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.crossing-rejection.v1",
@@ -2978,6 +3368,12 @@
       "active": false
     },
     {
+      "id": "managed.exact-width.ci4c1.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
+      "active": true
+    },
+    {
       "id": "managed.exact-width.memg10.v1",
       "case": "managed/exact-width",
       "contract_sha256": "08895390ffef98017fbee2599c2b9f2b0f228f65d1f69be543e0b00eb8097abe",
@@ -2999,7 +3395,7 @@
       "id": "managed.exact-width.memg10ci.v1",
       "case": "managed/exact-width",
       "contract_sha256": "82e14407d51c4fa3af52d58d43bf1011e92f59bf319e10a07712f69accedd364",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.exact-width.v1",
@@ -3038,6 +3434,12 @@
       "active": false
     },
     {
+      "id": "managed.prior-store.ci4c1.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
+      "active": true
+    },
+    {
       "id": "managed.prior-store.memg10.v1",
       "case": "managed/prior-store",
       "contract_sha256": "0a8a2ef6ba599f2622249414d450ec16399e9ecb0752570794e0b07223217508",
@@ -3059,7 +3461,7 @@
       "id": "managed.prior-store.memg10ci.v1",
       "case": "managed/prior-store",
       "contract_sha256": "36418b2bd7ed9fe536170efd37c5a83a0876a9041c61f6d204225ce9cddb1233",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.prior-store.v1",
@@ -3098,6 +3500,12 @@
       "active": false
     },
     {
+      "id": "managed.rep-progress.ci4c1.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
+      "active": true
+    },
+    {
       "id": "managed.rep-progress.memg10.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "37e4133c806081990302e27e0f675db4548bec71d29f0916de57ad3269d8ac1b",
@@ -3119,7 +3527,7 @@
       "id": "managed.rep-progress.memg10ci.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "d57b194e4b8ffe3e64a192d25aad3586be11c9c5d7e0e9f8236d644a436e0cb2",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.rep-progress.v1",
@@ -3158,6 +3566,12 @@
       "active": false
     },
     {
+      "id": "managed.scalar-faults.ci4c1.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
+      "active": true
+    },
+    {
       "id": "managed.scalar-faults.memg10.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "6c113148e18a27e4de25abfab20bc8e21fdf09e72932f138f6be6ad1dae70f64",
@@ -3179,7 +3593,7 @@
       "id": "managed.scalar-faults.memg10ci.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "6bdfb3ef81e4c07c621fb94aa794d0698a682a8bdd17bd1ba329d21f3ac31fb5",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.scalar-faults.v1",
@@ -3216,6 +3630,12 @@
       "case": "managed/scalar-faults",
       "contract_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.ci4c1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "43960770db5eeb4fa69bf02e8abc54dce33bbf734b965666beca33c7d456e392",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
@@ -3260,6 +3680,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.flag_add.host1a.v4",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "20be6452e31d124496a738f48cbf4fa72eb14c8a4ddc85caaaa7323484969524",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.flag_add.memg10a.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "6cceff62ab44c447ab19a68b9ab4d89ba08bbcd0eb6bbd0a2a1dea3c38a66ad0",
@@ -3269,7 +3695,7 @@
       "id": "ordinary.arithmetic.flag_add.memg10ci.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "2e2787a2628e4a78bc71e561610410f8b0cb227d66da61e8bbdf1745cb99b8a6",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.flag_add.v1",
@@ -3314,6 +3740,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_add_byte.ci4c1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "e29c197d1e3cc7ed9e06875287cdca43e06017b52d4cceb917ba70bcfd22d2a2",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
@@ -3356,6 +3788,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_add_byte.host1a.v4",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "39cb8e4cceec7a3785b679c4d53c006d52d3d890dba69f19546399f5ed290a99",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.observe_add_byte.memg10a.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "a0660d9708243809bf457906dae63889ddf7f7490d4d954238371b4446b297b6",
@@ -3365,7 +3803,7 @@
       "id": "ordinary.arithmetic.observe_add_byte.memg10ci.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "bc1dbd9c98af9bf1aae4591df59907f5887d2e60411dc49e809b3797890697f7",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.v1",
@@ -3390,6 +3828,12 @@
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.ci4c1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "286615ce70e01280360981cdf026a23e2bf5597a7d2c392a24ce7944890f6c40",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
@@ -3434,6 +3878,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ah.host1a.v4",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "863ee01c98f37b51f49a2e4c41055a4cf25119c02305c3e23e2c6e3fa29da022",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ah.memg10a.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "8bc06b077973cabf07eb173ba4d80838bff2cb6703de4c91b8734bd286637d84",
@@ -3443,7 +3893,7 @@
       "id": "ordinary.arithmetic.observe_mov_ah.memg10ci.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "d037df8f8508f0f7fd87a631866d51817a4ee6c94b2069a4308d2bba05826119",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.v1",
@@ -3468,6 +3918,12 @@
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.ci4c1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "3c01121a36cbdd5c2a0f5983cc7b1cdd8fea05372fa0608655ede3b5bf5e3726",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
@@ -3512,6 +3968,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ax.host1a.v4",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "66748582e600133f084823c6b48cd3958598c319210ee5638d6bba441c768e5d",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ax.memg10a.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "98872d28e119aaf3ec87345343f302a82d78f3eecc8a927d12a33fca28667212",
@@ -3521,7 +3983,7 @@
       "id": "ordinary.arithmetic.observe_mov_ax.memg10ci.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "0bfd59d1041e77b75ce51df2be65eee5cbd86661d5e79d96ace97251c114e513",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.v1",
@@ -3546,6 +4008,12 @@
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.ci4c1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "e6b7d2e4357f6e337c1609b4db90fd19875e4a272be3a0c26bc476e9e4c37115",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
@@ -3590,6 +4058,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_eax.host1a.v4",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "e45841fff7b3baac03ef2eb23e95df6fe98038330f6fa96e5a9b145714d4d4a5",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_eax.memg10a.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "23523334c757b783120a7965faed39bb18c2b3e781c978d70fe3314956722dcf",
@@ -3599,7 +4073,7 @@
       "id": "ordinary.arithmetic.observe_mov_eax.memg10ci.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "4a3eec1730fa4fd695af1b721e6276fb61c64815f0aca4c26600bd3f1428bc42",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.v1",
@@ -3624,6 +4098,12 @@
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.ci4c1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "6e46ac51273b0666faa7a420351640883795a807d94e985d7cf9e69f051d19d8",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
@@ -3668,6 +4148,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_shr_dword.host1a.v4",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "7129c3722400056bc9319850a349ebb47cc710a941254a1d743b93981508a71c",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.observe_shr_dword.memg10a.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "aedeae7b9ae8808b31db32a76810d5d9c45535f9f7757851acb5f8dd87902056",
@@ -3677,7 +4163,7 @@
       "id": "ordinary.arithmetic.observe_shr_dword.memg10ci.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "854a2cfad2c399f0ccba05735cef95948a62b5b15fdb3f79f96f894d21f8a21a",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.v1",
@@ -3702,6 +4188,12 @@
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "548f55845956a2ce80f73bb427ee785218a6a5116c8658c7d360493089b3cf6e",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
@@ -3740,6 +4232,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_alias.host1a.v3",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "b3846465c07c9d3ef835566cf88d57e6351666e9021e45ca9e59029bd0cbd051",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_alias.memg10a.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "4538360ebb55a01a7600accbfc04ad6aabd0ee7273114f43bf964c6e9bcaf60c",
@@ -3749,7 +4247,7 @@
       "id": "ordinary.arithmetic.sequence_alias.memg10ci.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "48e439ca78f71b6ecaa67d280ba507d84b0b4cb1b5069815103739b69be243f8",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.v1",
@@ -3762,6 +4260,12 @@
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "d12971be82e6edd38f0c42c0e3954ee81ac78cb6cb8a709307d7be02ec7473da",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
@@ -3800,6 +4304,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v3",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "25350e89018277f40891a7ff23e3ca2542e9ce5367d7886345e3b459577d0de4",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_carry_borrow.memg10a.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "8132fb5d1e1b570a50894c20d70cb85b579f547a3da32d395eb828291b147a29",
@@ -3809,7 +4319,7 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.memg10ci.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "721c379b2cfd5fdc83d42514bb5ea451f68790f929ca448f6c4fa5cf7f75237f",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
@@ -3822,6 +4332,12 @@
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "27c0a32cff79c0a89e43aa9c6b4daabbccfbf6b8b7fd3db2a53c3a0ac24b7549",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
@@ -3860,6 +4376,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v3",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "898067a47fd684df5dbe3a57f28d2ad8ed532bad6a1e4c512bf464710fc29e08",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_flag_preserve.memg10a.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "35c388d66ed850f0003ac57efde16a9889e44e7c36162102eceeba2c7aac8358",
@@ -3869,7 +4391,7 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.memg10ci.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "30a0d3f997f4b4205b889e8d5c0226db0b1da340f02056fecaaa8bfcd204b1dc",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
@@ -3882,6 +4404,12 @@
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "2ac15e4c3dadeb098e8255af35f9ab0110d927a23184526bb9a0c8a06f0dff10",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
@@ -3920,6 +4448,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_join.host1a.v3",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "7ce7ab7a89eee2d908e8814d74dfbcf5db7af5c6daa57c03f25f04ddcedec547",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_join.memg10a.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "f68b1185a5fba5c89e5b3edfbd63a894af056de33229d79530fef119f6c33dbb",
@@ -3929,7 +4463,7 @@
       "id": "ordinary.arithmetic.sequence_join.memg10ci.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "b0ffac3be0b9a653f8cd4664c1a361722c523d480dd1f786c529d1cd104c4e49",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_join.v1",
@@ -3942,6 +4476,12 @@
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "c925b3e29a861e33a45cf0ba629bb6feb86d89cbbd35d523d768f7e483efc221",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
@@ -3980,6 +4520,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_shift.host1a.v3",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "23e0c72f58e61fb2902d6edfdbf00613e9f33a5715f40a9ef5179e52469c2f0c",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_shift.memg10a.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "b91c281e1883cd3ef75fd131998ffc9326e5a3010a024c0a8c873788a0037ee1",
@@ -3989,7 +4535,7 @@
       "id": "ordinary.arithmetic.sequence_shift.memg10ci.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "e89ff3020d3bdba21cc21257fdc06656680b3e42452bd9c03ec3f6ee0b69a1d2",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.v1",
@@ -4002,6 +4548,12 @@
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.ci4c1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "9f36c45e3abb215db1d3a32ae7a4e6bf75dd4062d3907674f17e723c58f562c1",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
@@ -4040,6 +4592,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_stack.host1a.v3",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "bc5b313dedef2335f035272b311ba2555969e799701456ef444887755669fd51",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.sequence_stack.memg10a.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "25dcfb2a376f883f6fd7db4362cf92533c2f93a8b27d3cc05a90eed991950033",
@@ -4049,7 +4607,7 @@
       "id": "ordinary.arithmetic.sequence_stack.memg10ci.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "3af3f6454479f3821ff987057142afa3a3fb02801f54885afe2348863875445b",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.v1",
@@ -4062,6 +4620,12 @@
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.ci4c1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "2f86f5df90d2a3b259848701d31614ffb249908c788c50838b0c18d916337816",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
@@ -4106,6 +4670,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.shift_dword.host1a.v4",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "ef21b648ee83148b110a09b91c79bb1b63412e5686a82fc299a8946d6eb36bbe",
+      "active": false
+    },
+    {
       "id": "ordinary.arithmetic.shift_dword.memg10a.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "f8cf99d4da88c6b4125ba8ec626156b7a091e5994b2a4d66dceadc6f0ec8eafd",
@@ -4115,7 +4685,7 @@
       "id": "ordinary.arithmetic.shift_dword.memg10ci.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "f1bbdc24eb67d5b799503031087ba6b392874e6f323db9a88d650cb97fe69998",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.shift_dword.v1",
@@ -6992,6 +7562,398 @@
       "to_id": "ordinary.arithmetic.shift_dword.memg10ci.v1",
       "to_sha256": "f1bbdc24eb67d5b799503031087ba6b392874e6f323db9a88d650cb97fe69998",
       "reason": "MEM.G10 CI correction: preserve every prior observation contract and semantic obligation; reassess exact source identities after the independent disassembly observer recognizes APX register names for unsupported-call target validation, provider shape validation binds the reported address to the PE process entry, and compilation_scalability_summary receives exclusive CTest scheduling under its unchanged timeout. No inputs, observations, comparison policies, required configurations, admission or support scope change. This structural transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.host1a.v3",
+      "from_sha256": "3c1d373d8a1c316d49400033ead862dd73d5cc36f8fbfafc734ef7924ee50967",
+      "to_id": "ordinary.arithmetic.flag_add.host1a.v4",
+      "to_sha256": "20be6452e31d124496a738f48cbf4fa72eb14c8a4ddc85caaaa7323484969524",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.host1a.v3",
+      "from_sha256": "de7a05a86b959d88bdb37ce14bf2b39f29d07627928b46a032979574baff4c0e",
+      "to_id": "ordinary.arithmetic.observe_add_byte.host1a.v4",
+      "to_sha256": "39cb8e4cceec7a3785b679c4d53c006d52d3d890dba69f19546399f5ed290a99",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.host1a.v3",
+      "from_sha256": "9306c09669dcab2c3bf3f7129783eb9ae60922f5eafabf35a045d7e9f5768a51",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.host1a.v4",
+      "to_sha256": "863ee01c98f37b51f49a2e4c41055a4cf25119c02305c3e23e2c6e3fa29da022",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.host1a.v3",
+      "from_sha256": "42390ec4e37f6f880de4d702318d46ac98c02ff9291d9ba878eef5aed2304578",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.host1a.v4",
+      "to_sha256": "66748582e600133f084823c6b48cd3958598c319210ee5638d6bba441c768e5d",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.host1a.v3",
+      "from_sha256": "30b4f810aad731c68ff0938f2017d1fcb04770789061039ddc9bf41999f7e435",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.host1a.v4",
+      "to_sha256": "e45841fff7b3baac03ef2eb23e95df6fe98038330f6fa96e5a9b145714d4d4a5",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.host1a.v3",
+      "from_sha256": "97d123bca8bc3dbb59e553a7af14338de90458169f02caa3b3826ed72de2cb6f",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.host1a.v4",
+      "to_sha256": "7129c3722400056bc9319850a349ebb47cc710a941254a1d743b93981508a71c",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.host1a.v2",
+      "from_sha256": "e58d655f3c6b9b923010125c09b4b5587a210a9f7ccf285cd81d4d8224963aba",
+      "to_id": "ordinary.arithmetic.sequence_alias.host1a.v3",
+      "to_sha256": "b3846465c07c9d3ef835566cf88d57e6351666e9021e45ca9e59029bd0cbd051",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v2",
+      "from_sha256": "be7d1980fceb3f97997575a6ce1065cbcd9b1c6c26003668733ce4385892dca1",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v3",
+      "to_sha256": "25350e89018277f40891a7ff23e3ca2542e9ce5367d7886345e3b459577d0de4",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v2",
+      "from_sha256": "1aa0f2764d76084188d806fa65e96b73e5e7d93c18d72b4b556c48f2b5d98bfb",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v3",
+      "to_sha256": "898067a47fd684df5dbe3a57f28d2ad8ed532bad6a1e4c512bf464710fc29e08",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.host1a.v2",
+      "from_sha256": "cc8b7ab8172e24a52a30171b9f8395f72190546b715286020af925ee50ccc798",
+      "to_id": "ordinary.arithmetic.sequence_join.host1a.v3",
+      "to_sha256": "7ce7ab7a89eee2d908e8814d74dfbcf5db7af5c6daa57c03f25f04ddcedec547",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.host1a.v2",
+      "from_sha256": "0ff11e7d90b67340832d5523f821c1bbd87aec35586292466ebe696802608d86",
+      "to_id": "ordinary.arithmetic.sequence_shift.host1a.v3",
+      "to_sha256": "23e0c72f58e61fb2902d6edfdbf00613e9f33a5715f40a9ef5179e52469c2f0c",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.host1a.v2",
+      "from_sha256": "eee3b51f1169347992d516fad26e7be1c51d1d43c606335e6ff4a2e4c49c4c27",
+      "to_id": "ordinary.arithmetic.sequence_stack.host1a.v3",
+      "to_sha256": "bc5b313dedef2335f035272b311ba2555969e799701456ef444887755669fd51",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.host1a.v3",
+      "from_sha256": "1023e89ac3b7958a3ceaacd18c9c7a9ceb208818bbb75e8dea4b44bd8da9ad20",
+      "to_id": "ordinary.arithmetic.shift_dword.host1a.v4",
+      "to_sha256": "ef21b648ee83148b110a09b91c79bb1b63412e5686a82fc299a8946d6eb36bbe",
+      "reason": "CI.4c/CI.4c.1 registers the entry-lifecycle CTests (windows_entry_lifecycle, entry_lifecycle_observer, entry_lifecycle_evidence) and the host observer harness target in tests/CMakeLists.txt; ordinary reference executables are byte-identical. Retain the previous immutable contract and bind the changed shared owner file(s) tests/CMakeLists.txt. Fresh ordinary evidence is required for the successor."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.memg10ci.v1",
+      "from_sha256": "2e2787a2628e4a78bc71e561610410f8b0cb227d66da61e8bbdf1745cb99b8a6",
+      "to_id": "ordinary.arithmetic.flag_add.ci4c1.v1",
+      "to_sha256": "43960770db5eeb4fa69bf02e8abc54dce33bbf734b965666beca33c7d456e392",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.memg10ci.v1",
+      "from_sha256": "bc1dbd9c98af9bf1aae4591df59907f5887d2e60411dc49e809b3797890697f7",
+      "to_id": "ordinary.arithmetic.observe_add_byte.ci4c1.v1",
+      "to_sha256": "e29c197d1e3cc7ed9e06875287cdca43e06017b52d4cceb917ba70bcfd22d2a2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.memg10ci.v1",
+      "from_sha256": "d037df8f8508f0f7fd87a631866d51817a4ee6c94b2069a4308d2bba05826119",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.ci4c1.v1",
+      "to_sha256": "286615ce70e01280360981cdf026a23e2bf5597a7d2c392a24ce7944890f6c40",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.memg10ci.v1",
+      "from_sha256": "0bfd59d1041e77b75ce51df2be65eee5cbd86661d5e79d96ace97251c114e513",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.ci4c1.v1",
+      "to_sha256": "3c01121a36cbdd5c2a0f5983cc7b1cdd8fea05372fa0608655ede3b5bf5e3726",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.memg10ci.v1",
+      "from_sha256": "4a3eec1730fa4fd695af1b721e6276fb61c64815f0aca4c26600bd3f1428bc42",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.ci4c1.v1",
+      "to_sha256": "e6b7d2e4357f6e337c1609b4db90fd19875e4a272be3a0c26bc476e9e4c37115",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.memg10ci.v1",
+      "from_sha256": "854a2cfad2c399f0ccba05735cef95948a62b5b15fdb3f79f96f894d21f8a21a",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.ci4c1.v1",
+      "to_sha256": "6e46ac51273b0666faa7a420351640883795a807d94e985d7cf9e69f051d19d8",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.memg10ci.v1",
+      "from_sha256": "48e439ca78f71b6ecaa67d280ba507d84b0b4cb1b5069815103739b69be243f8",
+      "to_id": "ordinary.arithmetic.sequence_alias.ci4c1.v1",
+      "to_sha256": "548f55845956a2ce80f73bb427ee785218a6a5116c8658c7d360493089b3cf6e",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.memg10ci.v1",
+      "from_sha256": "721c379b2cfd5fdc83d42514bb5ea451f68790f929ca448f6c4fa5cf7f75237f",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.ci4c1.v1",
+      "to_sha256": "d12971be82e6edd38f0c42c0e3954ee81ac78cb6cb8a709307d7be02ec7473da",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.memg10ci.v1",
+      "from_sha256": "30a0d3f997f4b4205b889e8d5c0226db0b1da340f02056fecaaa8bfcd204b1dc",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.ci4c1.v1",
+      "to_sha256": "27c0a32cff79c0a89e43aa9c6b4daabbccfbf6b8b7fd3db2a53c3a0ac24b7549",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.memg10ci.v1",
+      "from_sha256": "b0ffac3be0b9a653f8cd4664c1a361722c523d480dd1f786c529d1cd104c4e49",
+      "to_id": "ordinary.arithmetic.sequence_join.ci4c1.v1",
+      "to_sha256": "2ac15e4c3dadeb098e8255af35f9ab0110d927a23184526bb9a0c8a06f0dff10",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.memg10ci.v1",
+      "from_sha256": "e89ff3020d3bdba21cc21257fdc06656680b3e42452bd9c03ec3f6ee0b69a1d2",
+      "to_id": "ordinary.arithmetic.sequence_shift.ci4c1.v1",
+      "to_sha256": "c925b3e29a861e33a45cf0ba629bb6feb86d89cbbd35d523d768f7e483efc221",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.memg10ci.v1",
+      "from_sha256": "3af3f6454479f3821ff987057142afa3a3fb02801f54885afe2348863875445b",
+      "to_id": "ordinary.arithmetic.sequence_stack.ci4c1.v1",
+      "to_sha256": "9f36c45e3abb215db1d3a32ae7a4e6bf75dd4062d3907674f17e723c58f562c1",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.memg10ci.v1",
+      "from_sha256": "f1bbdc24eb67d5b799503031087ba6b392874e6f323db9a88d650cb97fe69998",
+      "to_id": "ordinary.arithmetic.shift_dword.ci4c1.v1",
+      "to_sha256": "2f86f5df90d2a3b259848701d31614ffb249908c788c50838b0c18d916337816",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.memg10ci.v1",
+      "from_sha256": "b3fc673cc25d7886b899d03d06190a82240be0617ed261ea19bca6c0017f903b",
+      "to_id": "managed.crossing-rejection.ci4c1.v1",
+      "to_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.memg10ci.v1",
+      "from_sha256": "82e14407d51c4fa3af52d58d43bf1011e92f59bf319e10a07712f69accedd364",
+      "to_id": "managed.exact-width.ci4c1.v1",
+      "to_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.memg10ci.v1",
+      "from_sha256": "36418b2bd7ed9fe536170efd37c5a83a0876a9041c61f6d204225ce9cddb1233",
+      "to_id": "managed.prior-store.ci4c1.v1",
+      "to_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.memg10ci.v1",
+      "from_sha256": "d57b194e4b8ffe3e64a192d25aad3586be11c9c5d7e0e9f8236d644a436e0cb2",
+      "to_id": "managed.rep-progress.ci4c1.v1",
+      "to_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.memg10ci.v1",
+      "from_sha256": "6bdfb3ef81e4c07c621fb94aa794d0698a682a8bdd17bd1ba329d21f3ac31fb5",
+      "to_id": "managed.scalar-faults.ci4c1.v1",
+      "to_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.host1a.v4",
+      "from_sha256": "20be6452e31d124496a738f48cbf4fa72eb14c8a4ddc85caaaa7323484969524",
+      "to_id": "ordinary.arithmetic.flag_add.ci4c1.v1",
+      "to_sha256": "43960770db5eeb4fa69bf02e8abc54dce33bbf734b965666beca33c7d456e392",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.host1a.v4",
+      "from_sha256": "39cb8e4cceec7a3785b679c4d53c006d52d3d890dba69f19546399f5ed290a99",
+      "to_id": "ordinary.arithmetic.observe_add_byte.ci4c1.v1",
+      "to_sha256": "e29c197d1e3cc7ed9e06875287cdca43e06017b52d4cceb917ba70bcfd22d2a2",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.host1a.v4",
+      "from_sha256": "863ee01c98f37b51f49a2e4c41055a4cf25119c02305c3e23e2c6e3fa29da022",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.ci4c1.v1",
+      "to_sha256": "286615ce70e01280360981cdf026a23e2bf5597a7d2c392a24ce7944890f6c40",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.host1a.v4",
+      "from_sha256": "66748582e600133f084823c6b48cd3958598c319210ee5638d6bba441c768e5d",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.ci4c1.v1",
+      "to_sha256": "3c01121a36cbdd5c2a0f5983cc7b1cdd8fea05372fa0608655ede3b5bf5e3726",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.host1a.v4",
+      "from_sha256": "e45841fff7b3baac03ef2eb23e95df6fe98038330f6fa96e5a9b145714d4d4a5",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.ci4c1.v1",
+      "to_sha256": "e6b7d2e4357f6e337c1609b4db90fd19875e4a272be3a0c26bc476e9e4c37115",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.host1a.v4",
+      "from_sha256": "7129c3722400056bc9319850a349ebb47cc710a941254a1d743b93981508a71c",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.ci4c1.v1",
+      "to_sha256": "6e46ac51273b0666faa7a420351640883795a807d94e985d7cf9e69f051d19d8",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.host1a.v3",
+      "from_sha256": "b3846465c07c9d3ef835566cf88d57e6351666e9021e45ca9e59029bd0cbd051",
+      "to_id": "ordinary.arithmetic.sequence_alias.ci4c1.v1",
+      "to_sha256": "548f55845956a2ce80f73bb427ee785218a6a5116c8658c7d360493089b3cf6e",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v3",
+      "from_sha256": "25350e89018277f40891a7ff23e3ca2542e9ce5367d7886345e3b459577d0de4",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.ci4c1.v1",
+      "to_sha256": "d12971be82e6edd38f0c42c0e3954ee81ac78cb6cb8a709307d7be02ec7473da",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v3",
+      "from_sha256": "898067a47fd684df5dbe3a57f28d2ad8ed532bad6a1e4c512bf464710fc29e08",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.ci4c1.v1",
+      "to_sha256": "27c0a32cff79c0a89e43aa9c6b4daabbccfbf6b8b7fd3db2a53c3a0ac24b7549",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.host1a.v3",
+      "from_sha256": "7ce7ab7a89eee2d908e8814d74dfbcf5db7af5c6daa57c03f25f04ddcedec547",
+      "to_id": "ordinary.arithmetic.sequence_join.ci4c1.v1",
+      "to_sha256": "2ac15e4c3dadeb098e8255af35f9ab0110d927a23184526bb9a0c8a06f0dff10",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.host1a.v3",
+      "from_sha256": "23e0c72f58e61fb2902d6edfdbf00613e9f33a5715f40a9ef5179e52469c2f0c",
+      "to_id": "ordinary.arithmetic.sequence_shift.ci4c1.v1",
+      "to_sha256": "c925b3e29a861e33a45cf0ba629bb6feb86d89cbbd35d523d768f7e483efc221",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.host1a.v3",
+      "from_sha256": "bc5b313dedef2335f035272b311ba2555969e799701456ef444887755669fd51",
+      "to_id": "ordinary.arithmetic.sequence_stack.ci4c1.v1",
+      "to_sha256": "9f36c45e3abb215db1d3a32ae7a4e6bf75dd4062d3907674f17e723c58f562c1",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.host1a.v4",
+      "from_sha256": "ef21b648ee83148b110a09b91c79bb1b63412e5686a82fc299a8946d6eb36bbe",
+      "to_id": "ordinary.arithmetic.shift_dword.ci4c1.v1",
+      "to_sha256": "2f86f5df90d2a3b259848701d31614ffb249908c788c50838b0c18d916337816",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.crossing-rejection.ci4c1.v1",
+      "to_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.exact-width.ci4c1.v1",
+      "to_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.prior-store.ci4c1.v1",
+      "to_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.rep-progress.ci4c1.v1",
+      "to_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.scalar-faults.ci4c1.v1",
+      "to_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
+      "reason": "CI.4c.1 merge with current main: retain both parents' immutable observation histories and all main forms, obligations and execution requirements. The merged tests/CMakeLists.txt adds only the lifecycle observer harness and lifecycle CTests to main; tests/fixtures/generate.py preserves main's execution-retirement reference cleanup and adds the isolated lifecycle fixture admission/build path. Reassess only these changed shared source identities, without changing existing inputs, observation scopes, comparison policies or required configurations. This transition requests review and fresh applicable execution; it does not assert qualification or maintainer approval."
     }
   ]
 }

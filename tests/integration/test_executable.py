@@ -18,10 +18,12 @@ from pe_layout import Layout
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
 from amsg_exit import byte_identity, forge_stderr, windows_evidence
+from entry_lifecycle import decode_records, load_manifest as lifecycle_manifest
 import lifecycle
 
 MODE, fixture_dir, *tools = sys.argv[1:]
-NATIVE_SUITES = {"native": ("Native", "Console"), "native_executable": ("Native",), "native_console": ("Console",)}
+NATIVE_SUITES = {"native": ("Native", "Console", "EntryLifecycle"), "native_executable": ("Native", "EntryLifecycle"),
+                 "native_console": ("Console",)}
 if MODE == "compiler":
     CONTRACT, = tools
 elif MODE == "object":
@@ -5005,6 +5007,81 @@ class Native(Workspace):
         self.output.write_bytes(pe.read_bytes())
         self.assertEqual(self.compile(self.output, success=False)["code"], "OUTPUT_ALIAS")
         self.assertEqual(self.output.read_bytes(), pe.read_bytes())
+
+
+# Forge's current behaviour for the CI.4c lifecycle fixtures that it can translate, labelled by
+# the gap each row characterises (docs/research/entry-lifecycle-semantics.md#6-gap-inventory).
+# These rows describe limitations; they are not claims of Windows-compatible support.
+# (status, stdout, records as (tag, value)).
+LIFECYCLE_TRANSLATED = {
+    # CI4C-G01/G03: the raw return ends the guest process; the host sees the low byte of RAX.
+    "L01": (42, b"", [("start", 0), ("initial-terminal", 0x10000002A)]),
+    "L06": (6, b"", [("start", 0), ("initial-terminal", 6)]),
+    "L07": (7, b"main\r\n", [("start", 0), ("main-return", 7), ("onexit", 0)]),
+    # CI4C-G09: no _onexit handler runs after a raw return or ExitProcess; stdout is drained.
+    "L09": (9, b"probe\r\n", [("start", 0), ("initial-terminal", 9)]),
+    "L09b": (9, b"probe\r\n", [("start", 0), ("initial-terminal", 9)]),
+    "L10": (42, b"probe\r\n", [("start", 0), ("initial-terminal", 42)]),
+}
+
+
+def lifecycle_refusal(fixture):
+    """The first service Forge refuses for a fixture it cannot translate (CI4C-G04, CI4C-G05)."""
+    defines = fixture["defines"]
+    if "THREADS" in defines:
+        return "KERNEL32.dll", "GetCurrentThreadId"
+    if "DLL_HOST" in defines:
+        return "lifecycle-dll.dll", "lifecycle_mark"
+    return "KERNEL32.dll", "ExitThread"
+
+
+class EntryLifecycle(Workspace):
+    """Characterise Forge's current handling of the CI.4c lifecycle fixtures."""
+
+    def setUp(self):
+        super().setUp()
+        self.fixtures = {row["id"]: row for row in lifecycle_manifest()["fixtures"]
+                         if row.get("producer", "generate.py") == "generate.py"}
+
+    def test_translated_single_thread_fixtures(self):
+        for fixture_id, (status, stdout, records) in LIFECYCLE_TRANSLATED.items():
+            with self.subTest(fixture=fixture_id):
+                self.compile(FIXTURES / self.fixtures[fixture_id]["name"])
+                result = self.program()
+                rows, problems = decode_records(result.stderr)
+                self.assertEqual((result.returncode, result.stdout, problems), (status, stdout, []))
+                self.assertEqual([(row["tag"], row["value"]) for row in rows], records)
+
+    def test_managed_entry_result_keeps_the_full_register(self):
+        # CI4C-G02: Windows reports EAX (42) as the thread and process status; Forge's managed
+        # result for a returning PE entry carries all 64 bits of RAX.
+        _, runtime, sdk, *flags = LINK
+        for fixture_id, expected in (("L01", f"return {0x10000002A}"), ("L06", "exit 6")):
+            with self.subTest(fixture=fixture_id):
+                obj = self.dir / f"{fixture_id}.o"
+                run(CONTRACT, FIXTURES / self.fixtures[fixture_id]["name"], "--object", obj, OPT, LLC, check=True)
+                run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+                    PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
+                # The fixture writes its records to standard error. The harness does not ignore
+                # SIGPIPE, so the runtime accepts only a file there, as in the isolation test.
+                captured = self.dir / f"{fixture_id}.stderr"
+                with captured.open("wb") as stream:
+                    result = subprocess.run([self.output, "console", "0", "0"], input=b"s",
+                                            stdout=subprocess.PIPE, stderr=stream, timeout=10)
+                self.assertEqual(result.returncode, 0, captured.read_bytes())
+                self.assertEqual(result.stdout.splitlines()[-1], expected.encode())
+
+    def test_thread_and_loader_services_are_refused(self):
+        refused = sorted(set(self.fixtures) - set(LIFECYCLE_TRANSLATED))
+        self.assertGreaterEqual(len(refused), 10)
+        for fixture_id in refused:
+            fixture = self.fixtures[fixture_id]
+            with self.subTest(fixture=fixture_id):
+                diagnostic = self.compile(FIXTURES / fixture["name"], success=False)
+                context = diagnostic["context"]
+                self.assertEqual(diagnostic["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", diagnostic)
+                self.assertEqual((context["import_dll"], context["import_symbol"]), lifecycle_refusal(fixture))
+                self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

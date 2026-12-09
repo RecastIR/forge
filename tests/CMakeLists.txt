@@ -475,6 +475,17 @@ add_test(NAME windows_reference_reliability COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_reliability.py")
 add_test(NAME windows_reference_symbolize COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_symbolize.py")
+add_test(NAME windows_entry_lifecycle COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_entry_lifecycle.py")
+# The unchanged CI.4c lifecycle observer, built for the host against scripted Win32
+# results, so its failure, cleanup and handle-release paths run deterministically.
+add_executable(entry_lifecycle_observer_fake
+  differential/reference/entry-lifecycle/observe_fake.c)
+configure_forge_native(entry_lifecycle_observer_fake C c_std_11)
+target_link_options(entry_lifecycle_observer_fake PRIVATE ${sanitizer_link_flags})
+add_test(NAME entry_lifecycle_observer COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_entry_lifecycle.py"
+  --observer-fake "$<TARGET_FILE:entry_lifecycle_observer_fake>")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
@@ -510,6 +521,10 @@ add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
 # CI.4 incident, scan and reproduction counts are recomputed from the retained files.
 add_test(NAME reference_reliability_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/reference-process-reliability/test_validate_evidence.py")
+# CI.4c lifecycle experiments are re-derived from raw evidence at their recorded research
+# revisions, in throwaway Git repositories; imports never overwrite retained evidence.
+add_test(NAME entry_lifecycle_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/entry-lifecycle/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()

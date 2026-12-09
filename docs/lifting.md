@@ -192,4 +192,6 @@ an explicit `ExitProcess` call, the host exits with the low eight bits of
 the guest result. Startup or execution failure exits 125 with a diagnostic
 on stderr. Normal completion adds no diagnostic. See the
 [runtime lifecycle](runtime-architecture.md#12f--process-lifecycle-integration)
-for full guest results and fault handling.
+for full guest results and fault handling. A guest return is treated as process exit because Forge refuses
+thread creation; Windows retires only the initial thread
+([CI.4c](research/entry-lifecycle-semantics.md)).

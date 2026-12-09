@@ -32,13 +32,79 @@ EXIT_ENTRY = """.text
     callq *__imp_ExitProcess(%rip)
 .seh_endproc
 """
+# CI.4c lifecycle research images deliberately end their initial thread in other ways
+# (docs/research/entry-lifecycle-semantics.md). This manifest is the only route around the
+# process-exit entry: its fixtures are linked as written, and its observer is an ordinary
+# process-exit program.
+LIFECYCLE_MANIFEST = REFERENCE_LISTS / "entry-lifecycle/manifest.json"
+LIFECYCLE_PREFIX = "lifecycle-"
+
+
+def ordinary_references():
+    return {name for listed in WINDOWS_REFERENCES for name in listed.read_text().split()}
+
+
+def lifecycle_admission(manifest=LIFECYCLE_MANIFEST, ordinary=None):
+    """Return the validated lifecycle manifest, refusing any overlap with ordinary references."""
+    admitted = json.loads(manifest.read_text())
+    if admitted.get("schema") != "forge.entry-lifecycle-fixtures.v2":
+        raise ValueError(f"{manifest}: unexpected lifecycle manifest schema")
+    names = [admitted["observer"]["name"], admitted["dll"]["name"], *(row["name"] for row in admitted["fixtures"])]
+    if len(set(names)) != len(names):
+        raise ValueError(f"{manifest}: duplicate lifecycle image names")
+    if bad := [name for name in names if not name.startswith(LIFECYCLE_PREFIX)]:
+        raise ValueError(f"{manifest}: lifecycle images must be named {LIFECYCLE_PREFIX}*: {bad}")
+    ordinary = ordinary_references() if ordinary is None else ordinary
+    if overlap := sorted(set(names) & ordinary):
+        raise ValueError(f"lifecycle images may not be ordinary Windows references: {overlap}")
+    if listed := sorted(name for name in ordinary if name.startswith(LIFECYCLE_PREFIX)):
+        raise ValueError(f"ordinary Windows reference lists name lifecycle images: {listed}")
+    return admitted
+
+
+def build_lifecycle(output, work, run, link_image, dlltool, clang):
+    """Build the CI.4c lifecycle observer, its DLL and fixtures from the admission manifest."""
+    admitted = lifecycle_admission()
+    root = Path(__file__).resolve().parents[2]
+    for key, imports in admitted["imports"].items():
+        definition = work / f"lifecycle-{key}.def"
+        definition.write_text(f"LIBRARY {imports['library']}\nEXPORTS\n" + "\n".join(imports["symbols"]) + "\n")
+        run(dlltool, "-m", "i386:x86-64", "-d", definition, "-l", f"lifecycle-{key}.lib")
+
+    def compile_source(source, defines, obj):
+        # Unwind tables give Forge exact function starts; null stores in the fault fixture must stay stores.
+        run(clang, "--target=x86_64-pc-windows-msvc", "-O1", "-ffreestanding", "-funwind-tables", "-fno-stack-protector",
+            "-fno-delete-null-pointer-checks", *("-D" + define for define in defines), "-c", root / source, "-o", obj)
+
+    def publish(name):
+        (output / name).write_bytes((work / name).read_bytes())
+
+    observer = admitted["observer"]
+    compile_source(observer["source"], (), "lifecycle-observer.obj")
+    link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console", "/out:" + observer["name"],
+               "lifecycle-observer.obj", "lifecycle-observer.lib")
+    publish(observer["name"])
+    dll = admitted["dll"]
+    compile_source(admitted["source"], dll["defines"], "lifecycle-dll.obj")
+    link_image("/nodefaultlib", "/timestamp:0", "/dll", "/entry:" + dll["entry"], "/implib:lifecycle-dll.lib",
+               "/out:" + dll["name"], "lifecycle-dll.obj", "lifecycle-kernel32.lib")
+    publish(dll["name"])
+    for fixture in admitted["fixtures"]:
+        if fixture.get("producer", "generate.py") != "generate.py":
+            continue
+        compile_source(admitted["source"], fixture["defines"], "lifecycle.obj")
+        link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console", "/out:" + fixture["name"],
+                   "lifecycle.obj", *(f"{library}.lib" if library == "lifecycle-dll" else f"lifecycle-{library}.lib"
+                                      for library in fixture["imports"]))
+        publish(fixture["name"])
 
 
 def generate(output, mc, link, dlltool, clang, readobj):
     output.mkdir(parents=True, exist_ok=True)
     reference_facts_path = output / "execution-retirement-reference.json"
     reference_facts_path.unlink(missing_ok=True)
-    windows_references = {name for listed in WINDOWS_REFERENCES for name in listed.read_text().split()}
+    windows_references = ordinary_references()
+    windows_references.add(lifecycle_admission(ordinary=set(windows_references))["observer"]["name"])
     metadata = Path(__file__).with_name("metadata.s").read_text()
     stub = ".text\n.globl entry\nentry:\n  retq\n"
     helper = ".text\n.globl __delayLoadHelper2\n__delayLoadHelper2:\n  retq\n"
@@ -582,6 +648,7 @@ entry:
         image("graph.exe", imports=[("Bridge.dll", "Bridge"), ("Late.dll", "Later")], delays=["Late.dll"])
         image("optional.exe", imports=[("Late.dll", "Later")], delays=["Late.dll"])
         provider_pair.build(work, output, run, link_image, mc)
+        build_lifecycle(output, work, run, link_image, dlltool, clang)
         (work / "x86.s").write_text(".text\n.globl _entry\n_entry:\n  retl\n")
         run(mc, "-triple=i686-pc-windows-msvc", "-filetype=obj", "x86.s", "-o", "x86.obj")
         link_image("/machine:x86", "/safeseh:no", "/nodefaultlib", "/entry:entry",
