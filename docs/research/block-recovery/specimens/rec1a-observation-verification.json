@@ -1,0 +1,208 @@
+{
+  "schema": "rec1-production-observation-verification-v1",
+  "result": "passed",
+  "validator_build": {
+    "schema": "rec1-observation-validator-build-v1",
+    "revision": "5ad89c63714025b054042e09585ee26e2800fd91",
+    "source_digest": "a571338da97ce64a8f28daf30395c97108773d3e5351abd21a1a7ab37fb2f92c",
+    "sources": [
+      {
+        "path": "docs/research/block-recovery/specimens/expected-observations.json",
+        "sha256": "109b6e3c4865c11b027b95b2cd498a1c39a815480e67e47be4b0c4316c03bd43",
+        "bytes": 5807
+      },
+      {
+        "path": "docs/research/block-recovery/specimens/observations.go",
+        "sha256": "0091fa73d7d4d5c65359f4d368105fae96838fa25099f22c61d9e18bb412bc80",
+        "bytes": 16764
+      },
+      {
+        "path": "docs/research/block-recovery/specimens/reproduce.go",
+        "sha256": "945ee6f526bfd283ef37a7f68269fa3a1da1c3477222a7e23154728b1ef1313e",
+        "bytes": 12214
+      },
+      {
+        "path": "docs/research/block-recovery/specimens/verify_observations.go",
+        "sha256": "cae9290ac89f5172c02053925d5b19139ed4bb607247b319185fc4a561137278",
+        "bytes": 19344
+      }
+    ],
+    "go_version": "go1.27.4",
+    "go_tool_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "arguments": [
+      "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+      "build",
+      "-buildvcs=false",
+      "-ldflags",
+      "-X main.observationValidatorRevision=5ad89c63714025b054042e09585ee26e2800fd91 -X main.observationValidatorDigest=a571338da97ce64a8f28daf30395c97108773d3e5351abd21a1a7ab37fb2f92c",
+      "-o",
+      "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-observation-validator-2375055527/verify-production-observations",
+      "docs/research/block-recovery/specimens/reproduce.go",
+      "docs/research/block-recovery/specimens/observations.go",
+      "docs/research/block-recovery/specimens/verify_observations.go"
+    ],
+    "environment": [
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "GOSUMDB=off",
+      "GOWORK=off",
+      "GOFLAGS=",
+      "GOOS=linux",
+      "GOARCH=amd64",
+      "CGO_ENABLED=0"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "executable_sha256": "85b683a65304994db8f8e435c9bdd36d896bb7bdb593171ea83ad05bef3b3c62"
+  },
+  "original_producer_revision": "d82e9b4ee58310348c8a45172f9d40174c8fc782",
+  "original_baseline_revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "capture_inputs": [
+    {
+      "path": "disjoint-forward.exe",
+      "sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01",
+      "bytes": 69120
+    },
+    {
+      "path": "disjoint-reverse.exe",
+      "sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018",
+      "bytes": 69120
+    },
+    {
+      "path": "leaves.exe",
+      "sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb",
+      "bytes": 69120
+    },
+    {
+      "path": "leaves.s",
+      "sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907",
+      "bytes": 963
+    },
+    {
+      "path": "production-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "production-recovery.stdout",
+      "sha256": "a58c9ddcf058fb1b0415bce23ee9a15cf1aa7530573a364d0095384fcad84ded",
+      "bytes": 1883
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+      "bytes": 58905
+    },
+    {
+      "path": "shared-forward.exe",
+      "sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+      "bytes": 69120
+    },
+    {
+      "path": "shared-reverse.exe",
+      "sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1",
+      "bytes": 69120
+    }
+  ],
+  "observations": [
+    {
+      "input": "disjoint-forward.exe",
+      "status": "recovered",
+      "counts": {
+        "functions": 3,
+        "blocks": 4,
+        "instructions": 9,
+        "intraprocedural_edges": 1
+      }
+    },
+    {
+      "input": "disjoint-reverse.exe",
+      "status": "recovered",
+      "counts": {
+        "functions": 3,
+        "blocks": 4,
+        "instructions": 9,
+        "intraprocedural_edges": 1
+      }
+    },
+    {
+      "input": "shared-forward.exe",
+      "status": "rejected",
+      "validated_rejection": {
+        "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+        "stage": "lifting",
+        "category": "unsupported",
+        "caller_rva": 4097,
+        "call_instruction": {
+          "rva": 4108,
+          "opcode": "CALL64pcrel32",
+          "bytes": "e8f32f0000",
+          "size": 5
+        },
+        "target_leaf_rva": 16388,
+        "rejected_instruction": {
+          "rva": 16392,
+          "opcode": "RET64",
+          "bytes": "c3",
+          "size": 1
+        },
+        "overlap_owner_rva": 16384,
+        "owner_call_site_rva": 4103
+      },
+      "derived_evidence": [
+        "category/stage: pinned diagnostic-code mapping",
+        "caller: entry_rva plus frozen fixture CALL provenance",
+        "call site: outer instruction_rva/opcode/bytes",
+        "rejected RET and owner: exact legacy nested diagnostic plus frozen PE bytes"
+      ],
+      "absent_structured_fields": [
+        "call_site_rva",
+        "caller_rva",
+        "category",
+        "stage"
+      ]
+    },
+    {
+      "input": "shared-reverse.exe",
+      "status": "rejected",
+      "validated_rejection": {
+        "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+        "stage": "lifting",
+        "category": "unsupported",
+        "caller_rva": 4097,
+        "call_instruction": {
+          "rva": 4103,
+          "opcode": "CALL64pcrel32",
+          "bytes": "e8f82f0000",
+          "size": 5
+        },
+        "target_leaf_rva": 16388,
+        "rejected_instruction": {
+          "rva": 16392,
+          "opcode": "RET64",
+          "bytes": "c3",
+          "size": 1
+        },
+        "overlap_owner_rva": 16384,
+        "owner_call_site_rva": 4108
+      },
+      "derived_evidence": [
+        "category/stage: pinned diagnostic-code mapping",
+        "caller: entry_rva plus frozen fixture CALL provenance",
+        "call site: outer instruction_rva/opcode/bytes",
+        "rejected RET and owner: exact legacy nested diagnostic plus frozen PE bytes"
+      ],
+      "absent_structured_fields": [
+        "call_site_rva",
+        "caller_rva",
+        "category",
+        "stage"
+      ]
+    }
+  ],
+  "historical_sources_verified": 79,
+  "production_executed": false,
+  "native_probe_rebuilt": false,
+  "integrated_production_applicability": "not-established; historical baseline only",
+  "unretained_native_program": "original executable digest retained; native executable not rebuilt or rerun"
+}

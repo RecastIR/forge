@@ -1,0 +1,2226 @@
+{
+  "schema": "rec1-capture-v2",
+  "baseline": "7d9b69b9151e49a35d1147e0a02dde5041ce28a9",
+  "build": {
+    "schema": "rec1-build-v2",
+    "revision": "5ad89c63714025b054042e09585ee26e2800fd91",
+    "source_digest": "7fa6532595359cdedfd10dacc93d6352e09eaaee47858eafcec013de51a716d2",
+    "sources": {
+      "docs/research/block-recovery/fixtures/manifest-v2.json": "c0a929087d8ce16c878027d238f708c2f5d3785cdb0431a7340362b762d00c81",
+      "docs/research/block-recovery/specimens/inputs/shared-forward.exe": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+      "tools/block-recovery/capture.go": "c514ab4b284ae7ae1ee45efa0960661cd288cf10ae7c0c5c5ce057de04f6a1ca",
+      "tools/block-recovery/capture_test.go": "d939cb1ad4d24ada472776e53ad595530fb798342a867f8606ffd8039cc9a72e",
+      "tools/block-recovery/decode.go": "acaaeeb3b97b7889ad89c065c22fbffe008c055733ce0404c32cf2ddca3e8873",
+      "tools/block-recovery/fixtures.go": "ac1c1a177fd0ce5bd93000b54e5d64d3a37885253e191cd382df16bceea4edfb",
+      "tools/block-recovery/fixtures_test.go": "9d72e32972a4305230a76c4d924ad1ee3fb39c2f1425e5651f409f0acc2779ec",
+      "tools/block-recovery/indirect.go": "784364f7a78cafe4c5f25e14df7db34ed762bff149cdda3c35c79a9a69a3f2bc",
+      "tools/block-recovery/indirect_engine_test.go": "cf7640ecbd4257c92c26b2a4ead1ca395eb81f2d6063c78fd1c4cbfd7baad614",
+      "tools/block-recovery/indirect_expectations.go": "ffabf971fb50472b3a6397edb55a2e62f6ebcec3fcf298d5ff444e219bc80096",
+      "tools/block-recovery/indirect_verification_test.go": "7ba7a14b205ac49a04b6e7db649455e8ed17ec0c8244ae62bfdc37139342881f",
+      "tools/block-recovery/invalidation.go": "a982a913870e0538168b6d562c8a19f1d2f8413869615ed21b04cb502a6c07d8",
+      "tools/block-recovery/main.go": "f1987ca65767f74042e84c2ddf3fe4546e22dec906f56158e2c386cc1cb9c798",
+      "tools/block-recovery/model.go": "6ce1e87fa5db4280d58b81538176a0eec3180d2994308b83b3f9d251cdd8f040",
+      "tools/block-recovery/recover.go": "354fc4dab9b671b9681b3db9edc212badcba5578a56b2dc023476846c39bbc6d",
+      "tools/block-recovery/recover_test.go": "a274a9285f4ac118d2b54b4777216e69860907792ae633a3ef75160a59c790b9",
+      "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+      "tools/internal/research/harness.go": "fb6d802a1414bb4b330e73b4d9b815d914cc59150ac3d8562efabbd119f7c9dd",
+      "tools/internal/research/identity.go": "b61dd10dad359c4ce68d611faeb95ca32dbd769d7f2ac00e71331b20cf9fbb81",
+      "tools/internal/research/stats.go": "c7457d40152a1c57211ce9eeef7b0bc44ad57344ecb8bc61bd314e420bf6947c",
+      "tools/internal/research/stats_test.go": "56c6aa3473e15dc9c688b7417519493ae9b217a6ec9f642a3af40cd39bc4321b"
+    },
+    "go_version": "go1.27.4",
+    "go_tool_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "command": [
+      "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+      "build",
+      "-buildvcs=false",
+      "-mod=readonly",
+      "-ldflags",
+      "-X main.producerDigest=7fa6532595359cdedfd10dacc93d6352e09eaaee47858eafcec013de51a716d2 -X main.producerRevision=5ad89c63714025b054042e09585ee26e2800fd91",
+      "-o",
+      "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1a-producer/rec1-pilot",
+      "."
+    ],
+    "stdout": "",
+    "stderr": "",
+    "executable_sha256": "060654617d9841338ff3a3ee8c5311219f554bc024cb35887ccbe20dd962f436",
+    "development": false
+  },
+  "build_settings": {
+    "-buildmode": "exe",
+    "-compiler": "gc",
+    "-ldflags": "-X main.producerDigest=7fa6532595359cdedfd10dacc93d6352e09eaaee47858eafcec013de51a716d2 -X main.producerRevision=5ad89c63714025b054042e09585ee26e2800fd91",
+    "CGO_CFLAGS": "",
+    "CGO_CPPFLAGS": "",
+    "CGO_CXXFLAGS": "",
+    "CGO_ENABLED": "1",
+    "CGO_LDFLAGS": "",
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOOS": "linux"
+  },
+  "host": "linux/amd64",
+  "reference_tool_path": "/usr/bin/objdump",
+  "reference_tool_version": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+  "reference_tool_sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+  "cases": [
+    {
+      "fixture": "R01",
+      "case": "initial",
+      "input": {
+        "path": "R01/initial/input.bin",
+        "sha256": "c5b83db2691a0e151d62446da0aa02fb968b3960bca5a14a6d332adade763267"
+      },
+      "report": {
+        "path": "R01/initial/recovery.json",
+        "sha256": "41a39a46a6ba54c09e0ca21950f121078e5e06c40205193b98e199135039aa71"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-0000.txt",
+            "sha256": "e452fa60d64c814148d514d66d217f9ad467d88560d29cc6e1374010750fffa3"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4103",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-0005.txt",
+            "sha256": "0f9ea78a47830bd399631b611f2454db125b8c9854e7b8f14fd7cedadbd2886b"
+          }
+        },
+        {
+          "offset": 7,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4103",
+            "--stop-address=4104",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-0007.txt",
+            "sha256": "6de5b7fb558d9543fcec09d50fdc24fda00b5f424e12730fe99ed7452ad32331"
+          }
+        },
+        {
+          "offset": 8,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4104",
+            "--stop-address=4105",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-0008.txt",
+            "sha256": "1c6dccde665578a05117377c3cd9c1d7fab4e5df13d884f02e610a07325ab91a"
+          }
+        },
+        {
+          "offset": 9,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4105",
+            "--stop-address=4110",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-0009.txt",
+            "sha256": "024ee700ce9cd5b17970e694feef1a05ab9420e8b62d83f453ba33e3bad09833"
+          }
+        },
+        {
+          "offset": 14,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4110",
+            "--stop-address=4111",
+            "R01/initial/input.bin"
+          ],
+          "output": {
+            "path": "R01/initial/reference-000e.txt",
+            "sha256": "9676236a026d49b18ea5a43708a808445d157cf1ab7851774a037945f9f60f61"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 141696,
+      "allocation_bytes": 20728
+    },
+    {
+      "fixture": "R02",
+      "case": "initial",
+      "input": {
+        "path": "R02/initial/input.bin",
+        "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3"
+      },
+      "report": {
+        "path": "R02/initial/recovery.json",
+        "sha256": "809255a441741f59d658f052b0172800aa8ded59dafd43c7fecf8f6e94c77a1f"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4097",
+            "R02/initial/input.bin"
+          ],
+          "output": {
+            "path": "R02/initial/reference-0000.txt",
+            "sha256": "e4c5ef321e06888bf6e573318959d9fcf1e080e00375883e555c3404c7be69f8"
+          }
+        },
+        {
+          "offset": 1,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4097",
+            "--stop-address=4098",
+            "R02/initial/input.bin"
+          ],
+          "output": {
+            "path": "R02/initial/reference-0001.txt",
+            "sha256": "560820e32176f4d45a3c0210d4c313067753ea3dc304d7855b3293bd14033e9a"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4099",
+            "R02/initial/input.bin"
+          ],
+          "output": {
+            "path": "R02/initial/reference-0002.txt",
+            "sha256": "e23f13c9c072e51a745b7e07a4ea27963be4018331d1c6271fd59290f6b0ba70"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 128303,
+      "allocation_bytes": 10280
+    },
+    {
+      "fixture": "R03",
+      "case": "initial",
+      "input": {
+        "path": "R03/initial/input.bin",
+        "sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37"
+      },
+      "report": {
+        "path": "R03/initial/recovery.json",
+        "sha256": "390696cca927e2adf67c9c3eeb34c74f2230799cd4e0dc6ad808de5c2fd406d1"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R03/initial/input.bin"
+          ],
+          "output": {
+            "path": "R03/initial/reference-0000.txt",
+            "sha256": "66576da060ea6d2b18cb613aa5ceb458ca9fec19dd45ea3511153fd602e25450"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4102",
+            "R03/initial/input.bin"
+          ],
+          "output": {
+            "path": "R03/initial/reference-0004.txt",
+            "sha256": "8c53f1369ec05f7a8a7955ce7b9b0a8c4f99ab5ce43f643ac0ecd52c65a438e0"
+          }
+        },
+        {
+          "offset": 8,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4104",
+            "--stop-address=4105",
+            "R03/initial/input.bin"
+          ],
+          "output": {
+            "path": "R03/initial/reference-0008.txt",
+            "sha256": "0116ba5b3fe55e7f3a01c2eb477bcfcaec81ac4e7c5c6f8475d3c14164f6d08f"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 54293,
+      "allocation_bytes": 11200
+    },
+    {
+      "fixture": "R04",
+      "case": "initial",
+      "input": {
+        "path": "R04/initial/input.bin",
+        "sha256": "056850c0cb839f72676ff7935400e1d0d85ad77d8ff0dc13865bdf950adf81fd"
+      },
+      "report": {
+        "path": "R04/initial/recovery.json",
+        "sha256": "d5fbede01c899e766cece5dee5bb17f8ca613de8a2c7276b5513be46689c7eb2"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R04/initial/input.bin"
+          ],
+          "output": {
+            "path": "R04/initial/reference-0000.txt",
+            "sha256": "07f419f42f30dc15e4e1f7ef6dd6fe456685a2f8b88ca0b7412fd36990145f6c"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4106",
+            "R04/initial/input.bin"
+          ],
+          "output": {
+            "path": "R04/initial/reference-0005.txt",
+            "sha256": "0466198c1646c878cc115042784370b85858f5218e36d0769c0d175be0f979f1"
+          }
+        },
+        {
+          "offset": 10,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4106",
+            "--stop-address=4107",
+            "R04/initial/input.bin"
+          ],
+          "output": {
+            "path": "R04/initial/reference-000a.txt",
+            "sha256": "6d0c7a003b14fe9b1c288e23fa2709bc440d9ab5347ffe5b4be111701eab2721"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 70516,
+      "allocation_bytes": 10888
+    },
+    {
+      "fixture": "R05",
+      "case": "initial",
+      "input": {
+        "path": "R05/initial/input.bin",
+        "sha256": "11db5348e275fb704be582e8005ee7d604f7f17b154d6cc644d240eef29d456a"
+      },
+      "report": {
+        "path": "R05/initial/recovery.json",
+        "sha256": "295ee617e48cd4955a701cf90a77530538ea45d315b57f063036d48f48bf5a90"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R05/initial/input.bin"
+          ],
+          "output": {
+            "path": "R05/initial/reference-0000.txt",
+            "sha256": "8ecbb4955d9ad9f233f0046fc5c4b5f399b44abd71355c0df1265754844b77a1"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R05/initial/input.bin"
+          ],
+          "output": {
+            "path": "R05/initial/reference-0005.txt",
+            "sha256": "414ebe8551f319c160b2b4a4722aeddd52c4d288f397d69ef6614478dd977900"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 67969,
+      "allocation_bytes": 7216
+    },
+    {
+      "fixture": "R06",
+      "case": "initial",
+      "input": {
+        "path": "R06/initial/input.bin",
+        "sha256": "5fa7e63522bfc8f0264a4f6f5f28978d257f62f588df3f824a88bf0a9a7c30f9"
+      },
+      "report": {
+        "path": "R06/initial/recovery.json",
+        "sha256": "e0e845453612088f540e0a6e4b99fcd8a9aa688f91eb14eb58e709796a983d13"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06/initial/input.bin"
+          ],
+          "output": {
+            "path": "R06/initial/reference-0000.txt",
+            "sha256": "0cc788fdeab1a89a20a8426779f96a47e01484b3fa417358c1a19c6e1a1b4709"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4100",
+            "R06/initial/input.bin"
+          ],
+          "output": {
+            "path": "R06/initial/reference-0002.txt",
+            "sha256": "6e5381f770c6bba3a90710922f40b2ade2677dbd15e8c7801c6eb2e3c448252c"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06/initial/input.bin"
+          ],
+          "output": {
+            "path": "R06/initial/reference-0004.txt",
+            "sha256": "37cfeb251622a1ed9a840e8ff7c3bf5dafb32760200fe96ca1ff7b2db912e375"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 60587,
+      "allocation_bytes": 10696
+    },
+    {
+      "fixture": "R07",
+      "case": "initial",
+      "input": {
+        "path": "R07/initial/input.bin",
+        "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3"
+      },
+      "report": {
+        "path": "R07/initial/recovery.json",
+        "sha256": "4abe7f021f2966ec67845adfa2fa3cc8581c4aa4fd48f5c6aae76ab790b6e56d"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4097",
+            "R07/initial/input.bin"
+          ],
+          "output": {
+            "path": "R07/initial/reference-0000.txt",
+            "sha256": "4ab1acc2b8399dc7b080288c4b007b91e8fef0704d002b5806818d3233b78834"
+          }
+        },
+        {
+          "offset": 1,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4097",
+            "--stop-address=4098",
+            "R07/initial/input.bin"
+          ],
+          "output": {
+            "path": "R07/initial/reference-0001.txt",
+            "sha256": "82604f7d5b2537d0f933e6b91d1e4f5cf1255a7fae442109609fd1e457bcc15a"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4099",
+            "R07/initial/input.bin"
+          ],
+          "output": {
+            "path": "R07/initial/reference-0002.txt",
+            "sha256": "0775bd7414930656b094d507aed88b9710c3ecefa85173164d1d0b6cc123fd52"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 60688,
+      "allocation_bytes": 8264
+    },
+    {
+      "fixture": "R07",
+      "case": "added-entry",
+      "input": {
+        "path": "R07/added-entry/input.bin",
+        "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3"
+      },
+      "report": {
+        "path": "R07/added-entry/recovery.json",
+        "sha256": "5c12bd8000fb006cac9c3b3d717fffb9c3ab561a2446805bdca1996fbc3c299c"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4097",
+            "R07/added-entry/input.bin"
+          ],
+          "output": {
+            "path": "R07/added-entry/reference-0000.txt",
+            "sha256": "56376b9f7664dc0a12193491f0dc46223a10216538b60b0e34a88d671f8a9013"
+          }
+        },
+        {
+          "offset": 1,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4097",
+            "--stop-address=4098",
+            "R07/added-entry/input.bin"
+          ],
+          "output": {
+            "path": "R07/added-entry/reference-0001.txt",
+            "sha256": "4af07c5c289f4315f57a922fa707b22a5a8d43ebddefc2812443e652738f0cd8"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4099",
+            "R07/added-entry/input.bin"
+          ],
+          "output": {
+            "path": "R07/added-entry/reference-0002.txt",
+            "sha256": "42e662b6a3ddee2d001aab57b0d02c8ac568949096a89bd9d7eafddfba2ec632"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 74690,
+      "allocation_bytes": 10280
+    },
+    {
+      "fixture": "R08",
+      "case": "initial",
+      "input": {
+        "path": "R08/initial/input.bin",
+        "sha256": "ba15b38b8a4fd611c97d6e8e0268f3254dda035546222080ee1e695eb5627d64"
+      },
+      "report": {
+        "path": "R08/initial/recovery.json",
+        "sha256": "b4e3d80564580c92e48d0e6bae0f2fea0c2d1abfc20ce96067d22a530a23ae21"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0000.txt",
+            "sha256": "2c753df1af60d9814c25884e641dc1c939b26f65f7ac94841e2ecce8eb2b044e"
+          }
+        },
+        {
+          "offset": 1,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4097",
+            "--stop-address=4098",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0001.txt",
+            "sha256": "ddaf74391b87853c073ca80f1e127534eb70f8b0fbcf549ef310908c63ac30a7"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4099",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0002.txt",
+            "sha256": "114ee06cfc320d20e509aff57d590bb2d2708f4210b09288e57283de1e330e49"
+          }
+        },
+        {
+          "offset": 3,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4099",
+            "--stop-address=4100",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0003.txt",
+            "sha256": "a0a1fdd4fa9da7446a044f7c85c11e388fcabb051eb74087098184e4a91b346d"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0004.txt",
+            "sha256": "fb5a9ccf4cf3c9b77a1ddf0e89637a4e8106dc5a7fb6526547a88d976eb25f49"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R08/initial/input.bin"
+          ],
+          "output": {
+            "path": "R08/initial/reference-0005.txt",
+            "sha256": "5a0b10ac77118fbf1332b8b75442c300d012fdf8f95631b2d5c16f37f00432fb"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 419898,
+      "allocation_bytes": 16936
+    },
+    {
+      "fixture": "R09",
+      "case": "initial",
+      "input": {
+        "path": "R09/initial/input.bin",
+        "sha256": "ab9622c9cfb82e7656a7c79622377df68c2e05a7fcf7f42576807d94c6fc6c6c"
+      },
+      "report": {
+        "path": "R09/initial/recovery.json",
+        "sha256": "93ff2e17057e4329572abb027eec03a39375e9365a39843f198d913473becfd3"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R09/initial/input.bin"
+          ],
+          "output": {
+            "path": "R09/initial/reference-0000.txt",
+            "sha256": "7a9536728e78fb623cb20716ce1a04c36ac4fc774e6c84f7db70066eff91f3a0"
+          }
+        },
+        {
+          "offset": 6,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4102",
+            "--stop-address=4103",
+            "R09/initial/input.bin"
+          ],
+          "output": {
+            "path": "R09/initial/reference-0006.txt",
+            "sha256": "5e6763eb988edcee41faa9142fd61d8a1371bd78bbdbef2d32b0b4eadd686c22"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 63059,
+      "allocation_bytes": 7896
+    },
+    {
+      "fixture": "R10",
+      "case": "initial",
+      "input": {
+        "path": "R10/initial/input.bin",
+        "sha256": "5cfb7c95b0177d7060c6b1d894b3a568238e5da1290b066923ba09bd37583371"
+      },
+      "report": {
+        "path": "R10/initial/recovery.json",
+        "sha256": "3efa0b40751c199084726e4e64775caa499c2a122298bbeca87552e99771eb63"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4097",
+            "R10/initial/input.bin"
+          ],
+          "output": {
+            "path": "R10/initial/reference-0000.txt",
+            "sha256": "d8107c290c8fc6fd734a93619f68caafd519dd634e9aaba65380aba74181d434"
+          }
+        },
+        {
+          "offset": 1,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4097",
+            "--stop-address=4099",
+            "R10/initial/input.bin"
+          ],
+          "output": {
+            "path": "R10/initial/reference-0001.txt",
+            "sha256": "093f60bb12136c346c66382dc2ca0eab74edb846648c9e3b36093df6c2826f7a"
+          }
+        },
+        {
+          "offset": 3,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4099",
+            "--stop-address=4100",
+            "R10/initial/input.bin"
+          ],
+          "output": {
+            "path": "R10/initial/reference-0003.txt",
+            "sha256": "799666b852cb3e2035b844d2773092a762f65b4038b1a341f3f63edc753ad649"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 57725,
+      "allocation_bytes": 9624
+    },
+    {
+      "fixture": "R11",
+      "case": "initial",
+      "input": {
+        "path": "R11/initial/input.bin",
+        "sha256": "e2df8511cc6782ac888d6a79a143d3e2f4509c29f161dfa3b56001f1e42ffdab"
+      },
+      "report": {
+        "path": "R11/initial/recovery.json",
+        "sha256": "4b2f51d22507947b79ac42d9bfc76822795751cbab9dd876008aa8f830dcfce7"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R11/initial/input.bin"
+          ],
+          "output": {
+            "path": "R11/initial/reference-0000.txt",
+            "sha256": "69d01226a044942a7c4198364312ae28533c656ac0d5889e90bae7faf59badfa"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 50093,
+      "allocation_bytes": 5528
+    },
+    {
+      "fixture": "R12",
+      "case": "initial",
+      "input": {
+        "path": "R12/initial/input.bin",
+        "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
+      },
+      "report": {
+        "path": "R12/initial/recovery.json",
+        "sha256": "505dba7df452a4515c7841ad3d74eae08c94794264baf1ef19c700b44fe8d632"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R12/initial/input.bin"
+          ],
+          "output": {
+            "path": "R12/initial/reference-0000.txt",
+            "sha256": "e4e0707c40abb7878ce537def33bfcc8db7a4f166b6b99e58ce532e768256bb6"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R12/initial/input.bin"
+          ],
+          "output": {
+            "path": "R12/initial/reference-0005.txt",
+            "sha256": "02d96f90925f43a6df5d4b73efb95a850e06805ff9f69a77e24b50db997c4782"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 40406,
+      "allocation_bytes": 6384
+    },
+    {
+      "fixture": "R12",
+      "case": "changed-bytes",
+      "input": {
+        "path": "R12/changed-bytes/input.bin",
+        "sha256": "7140f35dee6220b79b12aecc27acf5105bf3b77d1588e89fce345de7c16c72b7"
+      },
+      "report": {
+        "path": "R12/changed-bytes/recovery.json",
+        "sha256": "c1448008b6321f2c91c06e675884a06ed923fb4fb01610415dd27752d6de825d"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R12/changed-bytes/input.bin"
+          ],
+          "output": {
+            "path": "R12/changed-bytes/reference-0000.txt",
+            "sha256": "c9e6e64ddab33054d447e8579411dd0467e053a985da6b97c7e03a5aa8b7f614"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R12/changed-bytes/input.bin"
+          ],
+          "output": {
+            "path": "R12/changed-bytes/reference-0005.txt",
+            "sha256": "37bf8fa859ce04bf1abd23bf2b472b152988dd7d13ed5436053459588b630e53"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 56464,
+      "allocation_bytes": 7216
+    },
+    {
+      "fixture": "R12",
+      "case": "changed-annotation",
+      "input": {
+        "path": "R12/changed-annotation/input.bin",
+        "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
+      },
+      "report": {
+        "path": "R12/changed-annotation/recovery.json",
+        "sha256": "3709c3ee57aacb6d3a015fdc008aef618770e84989dc894adf74f2e4f1b5010e"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4101",
+            "R12/changed-annotation/input.bin"
+          ],
+          "output": {
+            "path": "R12/changed-annotation/reference-0000.txt",
+            "sha256": "613e2ff7341caa3a60bfcd7b13973c9d0ca39929154216ce1f188de8a0f389fc"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R12/changed-annotation/input.bin"
+          ],
+          "output": {
+            "path": "R12/changed-annotation/reference-0005.txt",
+            "sha256": "8c7a8f1e4f7fa74b60425f1fd91b2beccc0e72ec80531ab817564ba94e0cde2e"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 38420,
+      "allocation_bytes": 6384
+    },
+    {
+      "fixture": "S01",
+      "case": "initial",
+      "input": {
+        "path": "S01/initial/input.bin",
+        "sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37"
+      },
+      "report": {
+        "path": "S01/initial/recovery.json",
+        "sha256": "96a654bd77f0de2d2913bbdc5e560734c0c4930a38de8595a13305cc1a488d14"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=16384",
+            "--start-address=16384",
+            "--stop-address=16386",
+            "S01/initial/input.bin"
+          ],
+          "output": {
+            "path": "S01/initial/reference-0000.txt",
+            "sha256": "310753744db6b9ea0c5bd4c5a102c2bb9853078b8f67636842d7497f080e3639"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=16384",
+            "--start-address=16388",
+            "--stop-address=16390",
+            "S01/initial/input.bin"
+          ],
+          "output": {
+            "path": "S01/initial/reference-0004.txt",
+            "sha256": "23cc51721aec4938a5814136d1c7595eade4c15a8cd64559d674605659e8d711"
+          }
+        },
+        {
+          "offset": 8,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=16384",
+            "--start-address=16392",
+            "--stop-address=16393",
+            "S01/initial/input.bin"
+          ],
+          "output": {
+            "path": "S01/initial/reference-0008.txt",
+            "sha256": "e15c223a050b5e3af1b2efd01f6dad5a976fa1624b515e2f563bc899cf718147"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 50809,
+      "allocation_bytes": 11264
+    },
+    {
+      "fixture": "R06a",
+      "case": "empty-inventory",
+      "input": {
+        "path": "R06a/empty-inventory/input.bin",
+        "sha256": "b5916d40205265465cce91e2cd0704bf6e1e36263acfe53c729a06f296e9f353"
+      },
+      "report": {
+        "path": "R06a/empty-inventory/recovery.json",
+        "sha256": "6c93ebfb3787809ede445570c57a7052941b47b31886330a6e296a68f46e9a69"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06a/empty-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06a/empty-inventory/reference-0000.txt",
+            "sha256": "ae0fbe097f3c73b39dca40998be6bf65f99274a37a064a406aa172d936c06b24"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 192401,
+      "allocation_bytes": 10096
+    },
+    {
+      "fixture": "R06b",
+      "case": "partial-inventory",
+      "input": {
+        "path": "R06b/partial-inventory/input.bin",
+        "sha256": "dbf5e5061411d2d2ed0c8c943e6be34e3572cc8d285e779098a9f553811ea356"
+      },
+      "report": {
+        "path": "R06b/partial-inventory/recovery.json",
+        "sha256": "4c9bfa85caa4bc36c0d0052598c5013b7ed4c5069c911d6e5a8b024f6bf12b1d"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06b/partial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06b/partial-inventory/reference-0000.txt",
+            "sha256": "2796902230d8281db0ddcdb72783f6ebaacb34a1a196c6af5b98019834415f1e"
+          }
+        },
+        {
+          "offset": 2,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4098",
+            "--stop-address=4100",
+            "R06b/partial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06b/partial-inventory/reference-0002.txt",
+            "sha256": "00f929060b7577bbd464a3e127e5a8fc055a989ff4ccf45b744713f8043eb19f"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06b/partial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06b/partial-inventory/reference-0004.txt",
+            "sha256": "909ade3c74796558213f9b854337324deca0c49f2be908de0fb107c860e000a9"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R06b/partial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06b/partial-inventory/reference-0005.txt",
+            "sha256": "f6438cebdd842c58e1335724147c7a9f4b8dd08613634b0f486d737011c92759"
+          }
+        },
+        {
+          "offset": 6,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4102",
+            "--stop-address=4103",
+            "R06b/partial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06b/partial-inventory/reference-0006.txt",
+            "sha256": "c5ca65e0b7e0cccd5a8ea7019c9f85d0489769a3dd8b2d1be27fed5d97f9262c"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 98244,
+      "allocation_bytes": 21992
+    },
+    {
+      "fixture": "R06c",
+      "case": "merged-provenance",
+      "input": {
+        "path": "R06c/merged-provenance/input.bin",
+        "sha256": "b9ce5f7844ce73cae976750ad95d9d18b5331179fa342c5452a27af7d10ad947"
+      },
+      "report": {
+        "path": "R06c/merged-provenance/recovery.json",
+        "sha256": "ed0bc33f387c5093fff3a97542ce490b6fdc801facb1cb1c3868636b1726d819"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06c/merged-provenance/input.bin"
+          ],
+          "output": {
+            "path": "R06c/merged-provenance/reference-0000.txt",
+            "sha256": "a25286384105a07cdd053299464a97872ee637beaeb018bb8d7efcb732ac78c3"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06c/merged-provenance/input.bin"
+          ],
+          "output": {
+            "path": "R06c/merged-provenance/reference-0004.txt",
+            "sha256": "18ed592562102fc0cde810c51bba13a70324cf8c652bdaa4a0f4f8c4da539c7d"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 75322,
+      "allocation_bytes": 10648
+    },
+    {
+      "fixture": "R06d",
+      "case": "outside-candidate",
+      "input": {
+        "path": "R06d/outside-candidate/input.bin",
+        "sha256": "b5916d40205265465cce91e2cd0704bf6e1e36263acfe53c729a06f296e9f353"
+      },
+      "report": {
+        "path": "R06d/outside-candidate/recovery.json",
+        "sha256": "7833c3df783f3f811f0500ed06aca15591953e63a2837dc121ee858364243aca"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06d/outside-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06d/outside-candidate/reference-0000.txt",
+            "sha256": "a23918fa9af06f7ebda4cd7fae66085a00c41c110babde9bee217c92207f7b59"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 77363,
+      "allocation_bytes": 8216
+    },
+    {
+      "fixture": "R06e",
+      "case": "unavailable-candidate",
+      "input": {
+        "path": "R06e/unavailable-candidate/input.bin",
+        "sha256": "e99f1e9d15d8b1808e08c6f5efaa99a1582bd512202867b01de20d44d4564992"
+      },
+      "report": {
+        "path": "R06e/unavailable-candidate/recovery.json",
+        "sha256": "ca0125ad788022895f855f805206e347882e97f22130b6d7e0483b18850e8f4b"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06e/unavailable-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06e/unavailable-candidate/reference-0000.txt",
+            "sha256": "47d62c4bcbc6c98b4e3c662c454d51f9b68e6f76c3cb73173ed2d8a0ee932de1"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 79583,
+      "allocation_bytes": 9896
+    },
+    {
+      "fixture": "R06e",
+      "case": "overlapping-candidates",
+      "input": {
+        "path": "R06e/overlapping-candidates/input.bin",
+        "sha256": "5ef19962210105baa41e2b2e211ab25b3ed0237b0e7e2639dd24728f448efde0"
+      },
+      "report": {
+        "path": "R06e/overlapping-candidates/recovery.json",
+        "sha256": "2472390f32d862735066d2f69f9f6476a170d2aa73ad184bd64089a4b69ef7fe"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0000.txt",
+            "sha256": "e765b3502ffe5294a835edd252551c6d58c39a6fd7c8fcb445923c2f96378ff9"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4105",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0004.txt",
+            "sha256": "bc224b11ab991c12c6cb9ae9d881548d474a69c65e9239739644f909827d2af0"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0005.txt",
+            "sha256": "ba383ef6795456afb02b73846df95ac11cf7eca7aa672259d3bdb3c9cb34ed90"
+          }
+        },
+        {
+          "offset": 6,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4102",
+            "--stop-address=4103",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0006.txt",
+            "sha256": "0feeae055e36b550063a4ada9dab85159abfbb05af5637ed1eafa9360b26f043"
+          }
+        },
+        {
+          "offset": 7,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4103",
+            "--stop-address=4104",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0007.txt",
+            "sha256": "0c36f5c2aa6079bcb8fe4de2c0b85e660f84638b7cbcfb61700a2e87f87b6b2a"
+          }
+        },
+        {
+          "offset": 8,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4104",
+            "--stop-address=4105",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0008.txt",
+            "sha256": "da23381ac19da01f6c5a034824e7466dcb4f930ade6a188f3d1b88d1917bf8a3"
+          }
+        },
+        {
+          "offset": 9,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4105",
+            "--stop-address=4106",
+            "R06e/overlapping-candidates/input.bin"
+          ],
+          "output": {
+            "path": "R06e/overlapping-candidates/reference-0009.txt",
+            "sha256": "04b7b2cd9707e6e20786e2a7f4918265bcf0869b33bbec53b64d618b5c53bd60"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 85656,
+      "allocation_bytes": 23136
+    },
+    {
+      "fixture": "R06f",
+      "case": "unestablished-exhaustiveness",
+      "input": {
+        "path": "R06f/unestablished-exhaustiveness/input.bin",
+        "sha256": "b9ce5f7844ce73cae976750ad95d9d18b5331179fa342c5452a27af7d10ad947"
+      },
+      "report": {
+        "path": "R06f/unestablished-exhaustiveness/recovery.json",
+        "sha256": "91f91f5ea69404aabdc361046bbc04a498c434463ab38b453dd27ecc633d93c6"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06f/unestablished-exhaustiveness/input.bin"
+          ],
+          "output": {
+            "path": "R06f/unestablished-exhaustiveness/reference-0000.txt",
+            "sha256": "eed3f907fc2f4f6e339b157e750d9265de371136e2b56d2a09d6ed6c7ec6e092"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06f/unestablished-exhaustiveness/input.bin"
+          ],
+          "output": {
+            "path": "R06f/unestablished-exhaustiveness/reference-0004.txt",
+            "sha256": "1053804e149abf0f265cc40090ef5ca106812b39edf3abc475b807edbd18e4a8"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 90074,
+      "allocation_bytes": 11856
+    },
+    {
+      "fixture": "R06g",
+      "case": "initial-inventory",
+      "input": {
+        "path": "R06g/initial-inventory/input.bin",
+        "sha256": "bc4636c77d931430d891d4e5e3fffc543f1c72db90cd6cb5e65f5ca05ceacd25"
+      },
+      "report": {
+        "path": "R06g/initial-inventory/recovery.json",
+        "sha256": "0fa6d8b8e4d86734f45f030fa875dd957628d1168e431b6d323080784e7db22e"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06g/initial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06g/initial-inventory/reference-0000.txt",
+            "sha256": "27159d687c12283ed323f6888521397570b92909fbf4fee64de6cf9f0f7315f6"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06g/initial-inventory/input.bin"
+          ],
+          "output": {
+            "path": "R06g/initial-inventory/reference-0004.txt",
+            "sha256": "ffc73952030b9292363d5207f7c9b5a1e1010e908be85ef7bcda997def772ff5"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 59850,
+      "allocation_bytes": 9216
+    },
+    {
+      "fixture": "R06g",
+      "case": "added-candidate",
+      "input": {
+        "path": "R06g/added-candidate/input.bin",
+        "sha256": "bc4636c77d931430d891d4e5e3fffc543f1c72db90cd6cb5e65f5ca05ceacd25"
+      },
+      "report": {
+        "path": "R06g/added-candidate/recovery.json",
+        "sha256": "6530dbd46a6db086837846c6f5aa5d0d41a42726127217d84b10b7e1f0d0f643"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06g/added-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-candidate/reference-0000.txt",
+            "sha256": "b3cfbbb897f1931c623aae6c139b36c1717562fa1bb6565808bfcf6800be734c"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06g/added-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-candidate/reference-0004.txt",
+            "sha256": "4db0c15deb611276863ed9fca033ebbc277e7b66db75ab6c02fc808f903d00be"
+          }
+        },
+        {
+          "offset": 5,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4101",
+            "--stop-address=4102",
+            "R06g/added-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-candidate/reference-0005.txt",
+            "sha256": "3fefd4c19ee0b5180a806dc4b21295beef780118d09df00f99ac40a1b930c96c"
+          }
+        },
+        {
+          "offset": 6,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4102",
+            "--stop-address=4103",
+            "R06g/added-candidate/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-candidate/reference-0006.txt",
+            "sha256": "e406662fe141444b0984f84ce844088bd0873952d99c2be0eb6170cbfa7dfe33"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 76847,
+      "allocation_bytes": 16400
+    },
+    {
+      "fixture": "R06g",
+      "case": "added-provenance",
+      "input": {
+        "path": "R06g/added-provenance/input.bin",
+        "sha256": "bc4636c77d931430d891d4e5e3fffc543f1c72db90cd6cb5e65f5ca05ceacd25"
+      },
+      "report": {
+        "path": "R06g/added-provenance/recovery.json",
+        "sha256": "11d3823ab0061cd3df9915fd589f7daa78aca68871991747d8d07e1b9edd4910"
+      },
+      "references": [
+        {
+          "offset": 0,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4096",
+            "--stop-address=4098",
+            "R06g/added-provenance/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-provenance/reference-0000.txt",
+            "sha256": "ad0656489557449bd5ac3be64afe029c01efeaf918ac43f2aae0ac62d3fda1a3"
+          }
+        },
+        {
+          "offset": 4,
+          "command": [
+            "/usr/bin/objdump",
+            "-D",
+            "-b",
+            "binary",
+            "-m",
+            "i386:x86-64",
+            "-M",
+            "intel",
+            "--insn-width=16",
+            "--disassemble-zeroes",
+            "--adjust-vma=4096",
+            "--start-address=4100",
+            "--stop-address=4101",
+            "R06g/added-provenance/input.bin"
+          ],
+          "output": {
+            "path": "R06g/added-provenance/reference-0004.txt",
+            "sha256": "5da105e699b1ca0b941a6541122dc72c75efa2bf6df582d19ada417d56d79e34"
+          }
+        }
+      ],
+      "recovery_nanoseconds": 57378,
+      "allocation_bytes": 11672
+    }
+  ],
+  "scale": [
+    {
+      "blocks": 16,
+      "instructions": 32,
+      "edges": 32,
+      "unresolved": 0,
+      "duplicate_decode_work": 0,
+      "evidence_bytes": 17128,
+      "recovery_nanoseconds": 272129,
+      "allocation_bytes": 75192
+    },
+    {
+      "blocks": 128,
+      "instructions": 256,
+      "edges": 256,
+      "unresolved": 0,
+      "duplicate_decode_work": 0,
+      "evidence_bytes": 132601,
+      "recovery_nanoseconds": 1378844,
+      "allocation_bytes": 564056
+    },
+    {
+      "blocks": 512,
+      "instructions": 1024,
+      "edges": 1024,
+      "unresolved": 0,
+      "duplicate_decode_work": 0,
+      "evidence_bytes": 528506,
+      "recovery_nanoseconds": 4831243,
+      "allocation_bytes": 2454056
+    }
+  ],
+  "peak_process_rss_bytes": 12513280,
+  "limitations": [
+    "Research structure only; no guest or translated native execution, LLVM generation, CPU qualification, memory-effect or continuation proof.",
+    "Reference disassembly checks only hand-selected instruction extents and direct targets; it does not independently infer reachability or function ownership.",
+    "Scale cases are original synthetic independent two-instruction regions, not production recovery or large-application performance evidence.",
+    "AllocationBytes measures Go TotalAlloc delta; peak RSS is cumulative for this producer process and its retained reference buffers; it excludes objdump child processes and is not per-scenario peak memory.",
+    "No production recovery timing comparison is claimed; the selected production specimen is handled by the separate baseline evidence."
+  ]
+}

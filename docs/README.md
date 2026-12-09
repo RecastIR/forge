@@ -58,6 +58,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
 - [pcrecomp, static recompilation and PC game preservation (COMP.2)](research/pcrecomp-comparative-investigation.md)
 - [Guest CPU architecture and multi-ISA extensibility (CPU.0)](research/guest-cpu-architecture.md)
+- [Block-oriented guest code recovery (REC.1)](research/block-oriented-code-recovery.md), with an isolated structural pilot, an existing shared-tail rejection and explicit translation/execution qualification gaps.
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Reference isolation, independent execution and architectural observations (CPU.3c)](research/cpu3c-implementation.md)
 - [Instruction-sequence semantics and LLVM optimization qualification (CPU.3d)](research/cpu3d-implementation.md)

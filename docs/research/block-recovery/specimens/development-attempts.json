@@ -1,0 +1,23 @@
+{
+  "status": "development-history-only-not-final-accepted-evidence",
+  "archive": "development-attempts.zip",
+  "archive_sha256": "8fc3e80257b549251222f4d9dced9dd7271b33462f68254480e58290871f83ce",
+  "limitation": "Old unstaged producer source snapshots were not retained; source digests identify consumed bytes but do not reconstruct the earlier producer. The archive retains original records without rewriting their diagnostics or declared statuses.",
+  "attempts": [
+    {
+      "directory": "evidence-linux-v1",
+      "accepted": false,
+      "reason": "Build stopped because the libxml2 development linker name was absent; the retry explicitly names the installed libxml2.so.2."
+    },
+    {
+      "directory": "evidence-linux-v2",
+      "accepted": false,
+      "reason": "Research observer retained borrowed error.what() storage in JSON. One serialized diagnostic is corrupted. The passed status in the original receipt is invalid and is not accepted."
+    },
+    {
+      "directory": "evidence-linux-v3",
+      "accepted": false,
+      "reason": "Owned error text and serialized-output validation fixed the observer; all four observations matched. This development run predates the committed-producer requirement. Its deterministic PE inputs are frozen for the final capture."
+    }
+  ]
+}

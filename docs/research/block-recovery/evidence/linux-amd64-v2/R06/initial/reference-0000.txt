@@ -1,0 +1,8 @@
+
+R06/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	74 02                                           	je     0x1004

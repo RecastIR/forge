@@ -1,0 +1,8 @@
+
+R06e/overlapping-candidates/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001004 <.data+0x4>:
+    1004:	b8 90 90 90 90                                  	mov    eax,0x90909090

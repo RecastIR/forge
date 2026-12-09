@@ -1,0 +1,165 @@
+{
+  "schema": "rec1-production-observations-v1",
+  "baseline_revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "image_base": 5368709120,
+  "evidence_sources": [
+    {
+      "path": "tests/integration/test_functions.py",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "fa4cd6e58b6cdeb4b59c0f8a526937e5f311b52ab35521b812091ca86dcd0437"
+    },
+    {
+      "path": "tests/fixtures/generate.py",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6"
+    },
+    {
+      "path": "tests/differential/fixtures/functions/call_leaves.S",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "f5e96150652985bce58273fe727ccfe75039eae386d7065b5ead1ce139121794"
+    },
+    {
+      "path": "compiler/src/lift/cfg.cpp",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a"
+    },
+    {
+      "path": "compiler/src/lift/leaf_recovery.cpp",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b"
+    },
+    {
+      "path": "compiler/src/lift/recovery.cpp",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a"
+    },
+    {
+      "path": "compiler/src/diagnostics.def",
+      "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "sha256": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df"
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/recover.cpp",
+      "revision": "d82e9b4ee58310348c8a45172f9d40174c8fc782",
+      "sha256": "0223e2d7827c77301bc373f8541582fca1945c894d239c588897bb4166a59405"
+    }
+  ],
+  "specimens": [
+    {
+      "input": "disjoint-forward.exe",
+      "sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01",
+      "status": "recovered",
+      "entry_rva": 4097,
+      "probe_rva": 16384,
+      "probe_file_offset": 2560,
+      "region_hex": "eb06ccccc3ccccccc3",
+      "call_targets": [
+        16384,
+        16388
+      ],
+      "source_test": "test_inferred_leaf_boundaries_and_effects",
+      "counts": {
+        "functions": 3,
+        "blocks": 4,
+        "instructions": 9,
+        "intraprocedural_edges": 1
+      }
+    },
+    {
+      "input": "disjoint-reverse.exe",
+      "sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018",
+      "status": "recovered",
+      "entry_rva": 4097,
+      "probe_rva": 16384,
+      "probe_file_offset": 2560,
+      "region_hex": "eb06ccccc3ccccccc3",
+      "call_targets": [
+        16388,
+        16384
+      ],
+      "source_test": "test_inferred_leaf_boundaries_and_effects",
+      "counts": {
+        "functions": 3,
+        "blocks": 4,
+        "instructions": 9,
+        "intraprocedural_edges": 1
+      }
+    },
+    {
+      "input": "shared-forward.exe",
+      "sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+      "status": "rejected",
+      "entry_rva": 4097,
+      "probe_rva": 16384,
+      "probe_file_offset": 2560,
+      "region_hex": "eb06cccceb02ccccc3",
+      "call_targets": [
+        16384,
+        16388
+      ],
+      "source_test": "test_inferred_leaf_boundaries_and_effects",
+      "rejection": {
+        "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+        "stage": "lifting",
+        "category": "unsupported",
+        "caller_rva": 4097,
+        "call_instruction": {
+          "rva": 4108,
+          "opcode": "CALL64pcrel32",
+          "bytes": "e8f32f0000",
+          "size": 5
+        },
+        "target_leaf_rva": 16388,
+        "rejected_instruction": {
+          "rva": 16392,
+          "opcode": "RET64",
+          "bytes": "c3",
+          "size": 1
+        },
+        "overlap_owner_rva": 16384,
+        "owner_call_site_rva": 4103
+      }
+    },
+    {
+      "input": "shared-reverse.exe",
+      "sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1",
+      "status": "rejected",
+      "entry_rva": 4097,
+      "probe_rva": 16384,
+      "probe_file_offset": 2560,
+      "region_hex": "eb06cccceb02ccccc3",
+      "call_targets": [
+        16388,
+        16384
+      ],
+      "source_test": "test_inferred_leaf_boundaries_and_effects",
+      "rejection": {
+        "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+        "stage": "lifting",
+        "category": "unsupported",
+        "caller_rva": 4097,
+        "call_instruction": {
+          "rva": 4103,
+          "opcode": "CALL64pcrel32",
+          "bytes": "e8f82f0000",
+          "size": 5
+        },
+        "target_leaf_rva": 16388,
+        "rejected_instruction": {
+          "rva": 16392,
+          "opcode": "RET64",
+          "bytes": "c3",
+          "size": 1
+        },
+        "overlap_owner_rva": 16384,
+        "owner_call_site_rva": 4108
+      }
+    }
+  ],
+  "limitations": [
+    "The unchanged legacy observer has no separate category/stage fields; the exact code maps to them in pinned diagnostics.def. Optional supplied category/stage fields must agree.",
+    "The wrapped shared-tail failures expose the outer CALL in instruction_rva/opcode/bytes. The nested RET and overlap owner appear only in the version-bound diagnostic message.",
+    "The legacy capture has no separate caller_rva/call_site_rva for these wrapped errors; caller is the observed entry plus frozen fixture provenance, and source call site is outer instruction_rva. Optional supplied fields must agree.",
+    "These expectations qualify historical structural recovery observations at the pinned production baseline. They do not qualify current integrated production sources, translated execution, or shared-tail semantics."
+  ]
+}

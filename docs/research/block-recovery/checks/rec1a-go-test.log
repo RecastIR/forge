@@ -1,0 +1,248 @@
+=== RUN   TestHistoricalVerificationAndCurrentApplicabilitySeparate
+--- PASS: TestHistoricalVerificationAndCurrentApplicabilitySeparate (0.33s)
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/source-omission
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/reference-command
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/reference-version
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/dropped-shared-origin
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/corrupt-overlap
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/missing-ambiguous-blocks
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/unsupported-status
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/dropped-edge
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/unresolved-count
+--- PASS: TestHistoricalVerifierRejectsRehashedContractMutations (0.66s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/source-omission (0.01s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/reference-command (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/reference-version (0.01s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/dropped-shared-origin (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/corrupt-overlap (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/missing-ambiguous-blocks (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/unsupported-status (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/dropped-edge (0.08s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/unresolved-count (0.08s)
+=== RUN   TestControlledExpectations
+=== RUN   TestControlledExpectations/R01
+=== RUN   TestControlledExpectations/R02
+=== RUN   TestControlledExpectations/R03
+=== RUN   TestControlledExpectations/R04
+=== RUN   TestControlledExpectations/R05
+=== RUN   TestControlledExpectations/R06
+=== RUN   TestControlledExpectations/R07
+=== RUN   TestControlledExpectations/R08
+=== RUN   TestControlledExpectations/R09
+=== RUN   TestControlledExpectations/R10
+=== RUN   TestControlledExpectations/R11
+=== RUN   TestControlledExpectations/R12
+=== RUN   TestControlledExpectations/S01
+=== RUN   TestControlledExpectations/R06a
+=== RUN   TestControlledExpectations/R06b
+=== RUN   TestControlledExpectations/R06c
+=== RUN   TestControlledExpectations/R06d
+=== RUN   TestControlledExpectations/R06e
+=== RUN   TestControlledExpectations/R06f
+=== RUN   TestControlledExpectations/R06g
+--- PASS: TestControlledExpectations (0.00s)
+    --- PASS: TestControlledExpectations/R01 (0.00s)
+    --- PASS: TestControlledExpectations/R02 (0.00s)
+    --- PASS: TestControlledExpectations/R03 (0.00s)
+    --- PASS: TestControlledExpectations/R04 (0.00s)
+    --- PASS: TestControlledExpectations/R05 (0.00s)
+    --- PASS: TestControlledExpectations/R06 (0.00s)
+    --- PASS: TestControlledExpectations/R07 (0.00s)
+    --- PASS: TestControlledExpectations/R08 (0.00s)
+    --- PASS: TestControlledExpectations/R09 (0.00s)
+    --- PASS: TestControlledExpectations/R10 (0.00s)
+    --- PASS: TestControlledExpectations/R11 (0.00s)
+    --- PASS: TestControlledExpectations/R12 (0.00s)
+    --- PASS: TestControlledExpectations/S01 (0.00s)
+    --- PASS: TestControlledExpectations/R06a (0.00s)
+    --- PASS: TestControlledExpectations/R06b (0.00s)
+    --- PASS: TestControlledExpectations/R06c (0.00s)
+    --- PASS: TestControlledExpectations/R06d (0.00s)
+    --- PASS: TestControlledExpectations/R06e (0.00s)
+    --- PASS: TestControlledExpectations/R06f (0.00s)
+    --- PASS: TestControlledExpectations/R06g (0.00s)
+=== RUN   TestExpectationCheckerRejectsDroppedEdge
+--- PASS: TestExpectationCheckerRejectsDroppedEdge (0.00s)
+=== RUN   TestExpectationCheckerRejectsFalseQualification
+--- PASS: TestExpectationCheckerRejectsFalseQualification (0.00s)
+=== RUN   TestIntegrityRejectsByteAndProvenanceMutation
+--- PASS: TestIntegrityRejectsByteAndProvenanceMutation (0.00s)
+=== RUN   TestManifestRejectsMissingScenarioAndUnknownField
+--- PASS: TestManifestRejectsMissingScenarioAndUnknownField (0.00s)
+=== RUN   TestIndependentReferenceChecksEncodingAndTarget
+--- PASS: TestIndependentReferenceChecksEncodingAndTarget (0.00s)
+=== RUN   TestRetainedBytesRejectMutationAndTraversal
+--- PASS: TestRetainedBytesRejectMutationAndTraversal (0.00s)
+=== RUN   TestBoundedScaleAccounting
+--- PASS: TestBoundedScaleAccounting (0.01s)
+=== RUN   TestCurrentSourceInventoryBindsV2ContractAndObserver
+--- PASS: TestCurrentSourceInventoryBindsV2ContractAndObserver (0.00s)
+=== RUN   TestIndirectExplicitEmptyInventoryPreservesUnknownAndLegacyReportShape
+--- PASS: TestIndirectExplicitEmptyInventoryPreservesUnknownAndLegacyReportShape (0.00s)
+=== RUN   TestIndirectCandidatesRemainIndependentOfAnEntirelyUnknownSecondSource
+--- PASS: TestIndirectCandidatesRemainIndependentOfAnEntirelyUnknownSecondSource (0.00s)
+=== RUN   TestIndirectSameDestinationRetainsEachOriginatingInstruction
+--- PASS: TestIndirectSameDestinationRetainsEachOriginatingInstruction (0.00s)
+=== RUN   TestIndirectCandidateUnionIsCanonicalAndDoesNotBorrowCallerSlices
+--- PASS: TestIndirectCandidateUnionIsCanonicalAndDoesNotBorrowCallerSlices (0.00s)
+=== RUN   TestIndirectCandidatesKeepOutsideAndUnavailableClassifications
+--- PASS: TestIndirectCandidatesKeepOutsideAndUnavailableClassifications (0.00s)
+=== RUN   TestIndirectOverlappingCandidatesRetainConflictsAndUnknownRemainder
+--- PASS: TestIndirectOverlappingCandidatesRetainConflictsAndUnknownRemainder (0.00s)
+=== RUN   TestIndirectExhaustiveClaimCannotDischargeUnknownRemainder
+--- PASS: TestIndirectExhaustiveClaimCannotDischargeUnknownRemainder (0.00s)
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/new_candidate
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/new_source_assertion
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/changed_provenance
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/removed_knowledge
+=== RUN   TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/unsupported_exhaustive_claim
+--- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions (0.00s)
+    --- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/new_candidate (0.00s)
+    --- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/new_source_assertion (0.00s)
+    --- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/changed_provenance (0.00s)
+    --- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/removed_knowledge (0.00s)
+    --- PASS: TestIndirectKnowledgeChangesInvalidateRecoveryWithoutRenamingInstructions/unsupported_exhaustive_claim (0.00s)
+=== RUN   TestIndirectCandidateCanReachAnotherEvidencedIndirectSource
+--- PASS: TestIndirectCandidateCanReachAnotherEvidencedIndirectSource (0.00s)
+=== RUN   TestIndirectCallCandidatesRetainContinuationObligation
+--- PASS: TestIndirectCallCandidatesRetainContinuationObligation (0.00s)
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/outside_source
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/duplicate_source
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/missing_candidate_provenance
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/blank_provenance
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/invalid_UTF-8
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/oversized_field
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_content
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_target
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_instruction
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/exhaustive_claim_without_evidence
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/claim_evidence_without_claim
+=== RUN   TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/claim_reuses_candidate_assertion
+--- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/outside_source (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/duplicate_source (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/missing_candidate_provenance (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/blank_provenance (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/invalid_UTF-8 (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/oversized_field (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_content (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_target (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/same_ID_different_instruction (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/exhaustive_claim_without_evidence (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/claim_evidence_without_claim (0.00s)
+    --- PASS: TestIndirectEvidenceRejectsInvalidAndContradictoryAssertions/claim_reuses_candidate_assertion (0.00s)
+=== RUN   TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions
+=== RUN   TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/unreached_indirect
+=== RUN   TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/decoded_non-indirect
+=== RUN   TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/undecodable_source
+--- PASS: TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions (0.00s)
+    --- PASS: TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/unreached_indirect (0.00s)
+    --- PASS: TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/decoded_non-indirect (0.00s)
+    --- PASS: TestIndirectInventoriesCannotCreateRootsOrNameNonIndirectInstructions/undecodable_source (0.00s)
+=== RUN   TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication
+=== RUN   TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/inventories
+=== RUN   TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/candidates
+=== RUN   TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/provenance
+--- PASS: TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication (0.00s)
+    --- PASS: TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/inventories (0.00s)
+    --- PASS: TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/candidates (0.00s)
+    --- PASS: TestIndirectEvidenceBudgetsAreCheckedBeforeCanonicalDeduplication/provenance (0.00s)
+=== RUN   TestOriginalV1HistoryRemainsValidWithoutProducerExecution
+--- PASS: TestOriginalV1HistoryRemainsValidWithoutProducerExecution (0.19s)
+=== RUN   TestV2PreservesOriginalFixtureObservations
+--- PASS: TestV2PreservesOriginalFixtureObservations (0.00s)
+=== RUN   TestRehashedIndirectEvidenceMutationsReject
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/removed-candidate
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/removed-provenance
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/wrong-origin-association
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/removed-unknown-remainder
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/fabricated-completeness
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/wrong-destination-classification
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/stale-inventory
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/wrong-origin-instruction-id
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/removed-claim-provenance
+=== RUN   TestRehashedIndirectEvidenceMutationsReject/removed-failure-provenance
+--- PASS: TestRehashedIndirectEvidenceMutationsReject (0.99s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/removed-candidate (0.08s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/removed-provenance (0.10s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/wrong-origin-association (0.08s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/removed-unknown-remainder (0.08s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/fabricated-completeness (0.09s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/wrong-destination-classification (0.08s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/stale-inventory (0.07s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/wrong-origin-instruction-id (0.07s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/removed-claim-provenance (0.08s)
+    --- PASS: TestRehashedIndirectEvidenceMutationsReject/removed-failure-provenance (0.07s)
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-source
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-target
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-provenance
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/empty-provenance
+=== RUN   TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/incomplete-provenance
+--- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance (0.01s)
+    --- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-source (0.00s)
+    --- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-target (0.00s)
+    --- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/missing-provenance (0.00s)
+    --- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/empty-provenance (0.00s)
+    --- PASS: TestV2CandidateEvidenceRequiresExplicitAssociationAndProvenance/incomplete-provenance (0.00s)
+=== RUN   TestSharedTailHasOneInstructionAndBothIncomingProvenances
+--- PASS: TestSharedTailHasOneInstructionAndBothIncomingProvenances (0.00s)
+=== RUN   TestAdditionalEntrySplitsBlockAndInvalidatesOnlyRecoveryContext
+--- PASS: TestAdditionalEntrySplitsBlockAndInvalidatesOnlyRecoveryContext (0.00s)
+=== RUN   TestOverlappingInterpretationsRemainVisibleAndBlocked
+--- PASS: TestOverlappingInterpretationsRemainVisibleAndBlocked (0.00s)
+=== RUN   TestIndirectDestinationDoesNotBecomeRecoveryClosure
+--- PASS: TestIndirectDestinationDoesNotBecomeRecoveryClosure (0.00s)
+=== RUN   TestUnsupportedInstructionPreservesFollowingStructure
+--- PASS: TestUnsupportedInstructionPreservesFollowingStructure (0.00s)
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/9001c3
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/90e9ff
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/900f
+--- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/9001c3 (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/90e9ff (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/900f (0.00s)
+=== RUN   TestDirectOutsideAndFallOffEdgesRemainExplicit
+--- PASS: TestDirectOutsideAndFallOffEdgesRemainExplicit (0.00s)
+=== RUN   TestCallsPreserveUnprovenContinuationAndCallee
+--- PASS: TestCallsPreserveUnprovenContinuationAndCallee (0.00s)
+=== RUN   TestIndirectCallRetainsBothUnknownTargetAndCandidateContinuation
+--- PASS: TestIndirectCallRetainsBothUnknownTargetAndCandidateContinuation (0.00s)
+=== RUN   TestUnclaimedBytesAreNotScannedOrAssertedToBeData
+--- PASS: TestUnclaimedBytesAreNotScannedOrAssertedToBeData (0.00s)
+=== RUN   TestReturnAndTerminalInstructionsRetainExecutionObligations
+--- PASS: TestReturnAndTerminalInstructionsRetainExecutionObligations (0.00s)
+=== RUN   TestBackwardLoopDecodesOnceWithoutAssumingTermination
+--- PASS: TestBackwardLoopDecodesOnceWithoutAssumingTermination (0.00s)
+=== RUN   TestConditionalEdgeMultiplicityIsNotCollapsed
+--- PASS: TestConditionalEdgeMultiplicityIsNotCollapsed (0.00s)
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/annotation
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/entry
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/bytes
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/image
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/mode
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/arch
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/address
+--- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/annotation (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/entry (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/bytes (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/image (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/mode (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/arch (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/address (0.00s)
+=== RUN   TestEntryOrderAndRepeatedIdenticalSeedsDoNotChangeResults
+--- PASS: TestEntryOrderAndRepeatedIdenticalSeedsDoNotChangeResults (0.00s)
+=== RUN   TestRejectMissingProvenanceAndInvalidInputDomain
+--- PASS: TestRejectMissingProvenanceAndInvalidInputDomain (0.00s)
+=== RUN   TestOutOfRegionEntryAndRepeatedFailureRetainProvenance
+--- PASS: TestOutOfRegionEntryAndRepeatedFailureRetainProvenance (0.00s)
+=== RUN   TestRelativeTargetArithmeticCannotWrapIntoFragment
+--- PASS: TestRelativeTargetArithmeticCannotWrapIntoFragment (0.00s)
+PASS
+ok  	github.com/RecastIR/forge/tools/block-recovery	2.206s

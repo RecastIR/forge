@@ -1,0 +1,8 @@
+
+R01/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+000000000000100e <.data+0xe>:
+    100e:	c3                                              	ret

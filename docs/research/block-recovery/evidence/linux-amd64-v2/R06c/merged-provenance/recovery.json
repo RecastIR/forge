@@ -1,0 +1,131 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "059ced1a16384ee16c5293f2efe8e630b09c873d32ac481b9334216cd3613caf",
+  "recovery_key": "747214c67873964509b8363b0387cd7361e955a253a34a4377d16aad6cde08dd",
+  "fragment_sha256": "b9ce5f7844ce73cae976750ad95d9d18b5331179fa342c5452a27af7d10ad947",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "6627156e78d85010cf1708af7128493a80524c65473db8dc1ebbaf9a09fd4a7a",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "6cb8718c0f9ca9732d4e743838a96aacb171fd896b28bfc229d21fac1d65b30c",
+      "rva": 4100,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06c-source-a"
+        },
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06c-source-b"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b7bdf79e730798d0518326ef3b7cef11910c722b2d93cfa9c0a1f1f178960120",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "ad5cca2e6c62f47280e0e6820a6da238f8a639fbaeee7f13f28304c47d2c8cc0",
+      "start_rva": 4100,
+      "end_rva": 4101,
+      "instruction_rvas": [
+        4100
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4100,
+      "target_status": "recovered",
+      "candidate_provenance": [
+        {
+          "id": "r06c-source-a",
+          "kind": "controlled-candidate",
+          "source": "original candidate provider A"
+        },
+        {
+          "id": "r06c-source-b",
+          "kind": "controlled-candidate",
+          "source": "independent candidate provider B"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    },
+    {
+      "source_rva": 4100,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "indirect_inventories": [
+    {
+      "source_rva": 4096,
+      "source_instruction_id": "6627156e78d85010cf1708af7128493a80524c65473db8dc1ebbaf9a09fd4a7a",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [
+    {
+      "start_rva": 4098,
+      "end_rva": 4100
+    }
+  ],
+  "local_validity": "valid",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-unresolved-control-flow",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 2,
+  "repeated_requests": 1,
+  "unresolved_destinations": 1
+}

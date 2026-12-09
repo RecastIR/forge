@@ -1,0 +1,8 @@
+
+R01/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001009 <.data+0x9>:
+    1009:	b8 02 00 00 00                                  	mov    eax,0x2
