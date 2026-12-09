@@ -214,10 +214,28 @@ exist; current experiment sources must match the captured snapshots.
 
 ## Native macOS ARM64 obligation
 
-**BLOCKED: no applicable corrected v2 native macOS ARM64 capture has yet been
-retained and reviewed.** The earlier reviewed PR head's workflow run
-[48166736955](https://github.com/RecastIR/forge/actions/runs/48166736955) had its
-macOS presets job queued when checked. Even a successful result from that old
+**BLOCKED: the corrected-source macOS presets job has not started, so no
+applicable native capture or artifact is available to inspect.** At the
+December 8, 2026, 19:19:41 EST check (`2026-12-09T00:19:41Z`):
+
+| Native attempt | Observed state |
+| --- | --- |
+| Corrected source revision | `d7bc830cf1c952d13a5e8a1d729eb95f75208a04` |
+| Forge CI | [Run 48193648107](https://github.com/RecastIR/forge/actions/runs/48193648107), queued |
+| Existing macOS presets allocation | [Job 147929139271](https://github.com/RecastIR/forge/actions/runs/48193648107/job/147929139271), queued on `macos-26`; no assigned runner or executed steps |
+| Prerequisites | `runners` and `quality-linux` succeeded |
+| Applicable shared-scalar artifact | None; the eight available artifacts concern other CI checks |
+| Native capture identity / qualification | No capture produced; **BLOCKED** |
+
+The precise observed blocker is the queued native job after its prerequisites
+completed. The API does not establish the cause of the queue. No native compiler,
+linker, SDK, executable or observation result is inferred from this state. The
+follow-up ledger publication does not change the corrected experiment sources;
+subsequent workflow status must be checked independently.
+
+The earlier reviewed PR head's workflow run
+[48166736955](https://github.com/RecastIR/forge/actions/runs/48166736955) also had
+its macOS presets job queued when checked. Even a successful result from that old
 source could not close the revised v2 gate.
 
 The existing [shared-scalar action](../../../../.github/actions/shared-scalar-qualification/action.yml)

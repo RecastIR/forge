@@ -812,5 +812,31 @@
       "e23a4022a970f33e6359f0d4269a5929565a9be5",
       "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061"
     ]
+  },
+  "native_qualification": {
+    "status": "BLOCKED",
+    "checked_utc": "2026-12-09T00:19:41Z",
+    "source_revision": "d7bc830cf1c952d13a5e8a1d729eb95f75208a04",
+    "native_fixture_sha256": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+    "workflow_run_id": 48193648107,
+    "workflow_url": "https://github.com/RecastIR/forge/actions/runs/48193648107",
+    "workflow_status": "queued",
+    "job_id": 147929139271,
+    "job_name": "macos-presets",
+    "job_status": "queued",
+    "prerequisites": {
+      "runners": "success",
+      "quality-linux": "success"
+    },
+    "available_artifacts": 8,
+    "shared_scalar_artifact_id": null,
+    "capture_identity": null,
+    "reason": "The existing macOS presets job is queued with no assigned runner or executed steps after its prerequisites succeeded. No corrected native capture or shared-scalar artifact is available to inspect. The cause of the queue is not established.",
+    "architecture": "CONDITIONAL",
+    "runner_labels": [
+      "macos-26"
+    ],
+    "assigned_runner_id": 0,
+    "executed_steps": 0
   }
 }
