@@ -565,3 +565,67 @@ relocated checkout remain in the capture: the reader requires the Git source
 inventory and, while original build files remain available, their recorded source
 directory. Using the original unchanged checkout satisfies those existing checks;
 no source inspection or applicability validation was disabled.
+
+## 12. Pipeline correction after Forge CI #505
+
+The second attempt of [Forge CI #505](https://github.com/RecastIR/forge/actions/runs/48345571786)
+at PR head `0f2bf7a74b7545693cd9a8173e4ef571eba6b87c` exposed independent test
+infrastructure and fixture failures. Its failed and cancelled outcomes remain
+historical evidence; they do not qualify the corrected source.
+
+| Observed failure | Correction and retained boundary |
+| --- | --- |
+| `guest_indirect` could not validate the existing `call r16` unsupported diagnostic | The independent disassembly observer recognizes architectural register names through R31. It still requires the reachable RIP-relative producer and validates its target. Production APX-register execution remains unsupported. A portable regression reproduces the former parser failure; the actual compiler integration also rejects a tampered reported target. |
+| `compilation_scalability_summary` timed out and reported a failing nested-timeout control | The summary runs exclusively within CTest under its unchanged 30-second watchdog. Darwin cleanup uses a bounded query of the still-owned process group to avoid signalling an already-exited sole leader; unknown membership, live descendants and real signal failures retain the strict cleanup path. The [BUILD correction](compilation-validation-reliability.md#pr-92-pipeline-correction-darwin-retirement-and-ctest-scheduling) records the ownership, source evidence and timing limits. |
+| Windows `test_failed_dump_leaves_no_file` unexpectedly wrote a valid dump | The negative test now supplies a real read-only destination handle to DbgHelp. This forces the intended write failure while retaining real native execution and checks both failed-file cleanup and preservation of the existing file. Portable controls also check cleanup after partial writes. |
+| Wine provider-pair checks derived an incorrect application base | The fixture now reports `forge_process_entry`, matching the PE process-entry RVA used by the reference observer. Its shape oracle and a mutation regression reject the former original-function-entry address. Expected reference behavior and comparison requirements are unchanged. |
+
+The exact failed-run provider artifact confirms a process-entry RVA of `0x11a8`
+and an original-function RVA of `0x1000`. Reporting `0x140001000` while subtracting
+`0x11a8` produced the incorrect base `0x13ffffe58`; the loader independently
+reported `0x140000000`. This is a fixture-observation mismatch, not a production
+relocation change. The old artifact and observations remain unchanged.
+
+### Observation-contract reassessment
+
+All 189 canonical contracts at the previous PR head and all 161 contracts from
+accepted main `fe4ca402` are retained as exact objects. Eighteen `.memg10ci.v1`
+successors produce 207 canonical contracts with 18 active selections. Their
+only changes are identifiers and source digests: `tests/CMakeLists.txt` for all
+18, the independent `build.py` observer for the 13 ordinary contracts, and
+`tests/fixtures/provider_pair.py` for the five managed contracts. Source scopes,
+case definitions, inputs, observations, policies, required configurations and
+limitations remain unchanged. The original separately retained conflicting
+historical objects are also unchanged.
+
+An independent structural review verified all 68 active dependency paths,
+preservation of all 26 form semantics, every earlier transition, and the exact
+23 form plus 18 observation transitions from both accepted main and the prior
+PR head. The existing validator accepts both baselines. These records request
+review and fresh execution; they do not assert maintainer approval or native
+qualification.
+
+### Validation and remaining execution
+
+Linux checks pass: 32 fixture-shape tests; 60 diagnostic/consumer tests with one
+pre-existing skip; 76 qualification tests; ten qualification-scalability tests;
+22 provider-reference tests; and 48 lifecycle tests with five native-Windows
+skips. The corrected BUILD summary passes all 246 controls, including the
+profiler's real local worker lifecycle and the new Darwin decision-path controls.
+The nested profile run completes those 246 controls in 8.600 seconds under the
+unchanged 30-second limit. Independent review found no blocking issue in the
+parser, Windows failure control, Darwin ownership changes or successor records.
+
+This checkout has no CMake or LLVM toolchain. `make format-check` cannot run
+without CMake; `make lint` requires the provisioned lint preset. Actual LLVM
+fixture regeneration, native `guest_indirect`, Windows DbgHelp, Wine execution,
+Darwin process-group queries, full sanitizers and the aggregate regression gate
+therefore require the corrected existing workflow. No hosted allocation, retry
+budget, reference expectation, timeout or required test was removed or relaxed.
+
+Memory/resource review preserves the unreaped leader's ownership through all
+destructive signals and permits only nondestructive group probes after reaping.
+The Windows test borrows its protected-file handle while its context remains
+open; the minidump implementation owns and closes its separate attempted output,
+and the test closes the process handle in `finally`. Linux controls verify the
+failure paths; platform execution remains a separate required observation.

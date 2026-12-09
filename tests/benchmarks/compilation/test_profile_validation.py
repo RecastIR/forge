@@ -1,5 +1,6 @@
 """Focused reliability controls for the validator measurement tool."""
 
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -548,6 +549,86 @@ class ProfileValidationTests(unittest.TestCase):
         self.assertEqual(result["status"], "unconfirmed")
         self.assertFalse(result["group_empty"])
         self.assertTrue(result["direct_reaped"])
+        self.assertEqual(observations, [(signal.SIGKILL, None), (0, 0)])
+
+    def test_darwin_exited_leader_alone_needs_no_group_signal(self):
+        owner = self.root_owner_after_eof()
+        observations = []
+
+        def signal_group(group, signum):
+            observations.append((signum, owner.process.returncode))
+            if signum:
+                raise PermissionError("Darwin excludes the zombie-only group")
+            raise ProcessLookupError("reaping removed the last member")
+
+        with mock.patch.object(ownership.sys, "platform", "darwin"), \
+                mock.patch.object(ownership, "_darwin_group_members", return_value=(owner.process.pid,)), \
+                mock.patch.object(ownership.os, "killpg", side_effect=signal_group), \
+                mock.patch.object(ownership.os, "kill"):
+            result = owner.close()
+        self.assertEqual(result["status"], "confirmed", result)
+        self.assertEqual(observations, [(0, 0)])
+        self.assertEqual(result["operations"][0]["result"], "sole exited leader")
+
+    def test_darwin_unknown_or_additional_members_still_require_group_signal(self):
+        for membership in ((987654321, 987654322), (987654322,), PermissionError("query denied")):
+            with self.subTest(membership=membership):
+                owner = self.root_owner_after_eof()
+                observations = []
+
+                def signal_group(group, signum):
+                    observations.append((signum, owner.process.returncode))
+                    if signum:
+                        raise PermissionError("actual group termination denial")
+                    raise ProcessLookupError("group later became empty")
+
+                query = mock.Mock(side_effect=membership) if isinstance(membership, Exception) \
+                    else mock.Mock(return_value=membership)
+                with mock.patch.object(ownership.sys, "platform", "darwin"), \
+                        mock.patch.object(ownership, "_darwin_group_members", query), \
+                        mock.patch.object(ownership.os, "killpg", side_effect=signal_group), \
+                        mock.patch.object(ownership.os, "kill"):
+                    result = owner.close()
+                self.assertEqual(result["status"], "failed", result)
+                self.assertEqual(observations, [(signal.SIGKILL, None), (0, 0)])
+                self.assertTrue(any("termination denial" in error for error in result["errors"]))
+
+    def test_darwin_membership_query_is_bounded_and_includes_only_reported_slots(self):
+        library = mock.Mock()
+
+        def query(group, members, size):
+            self.assertEqual(group, 123)
+            self.assertEqual(size, 2 * ctypes.sizeof(ctypes.c_int))
+            members[0] = 123
+            return 1
+
+        library.proc_listpgrppids.side_effect = query
+        with mock.patch.object(ownership.ctypes, "CDLL", return_value=library):
+            self.assertEqual(ownership._darwin_group_members(123), (123,))
+            for count in (0, -1, 3):
+                library.proc_listpgrppids.side_effect = None
+                library.proc_listpgrppids.return_value = count
+                with self.subTest(count=count), self.assertRaises(OSError):
+                    ownership._darwin_group_members(123)
+
+    def test_darwin_live_worker_never_uses_membership_to_skip_termination(self):
+        owner = self.root_owner_after_eof()
+        owner._eof = False
+        owner.observe = mock.Mock(return_value=False)
+        observations = []
+
+        def signal_group(group, signum):
+            observations.append((signum, owner.process.returncode))
+            if not signum:
+                raise ProcessLookupError("group is empty after cleanup")
+
+        with mock.patch.object(ownership.sys, "platform", "darwin"), \
+                mock.patch.object(ownership, "_darwin_group_members",
+                                  side_effect=AssertionError("live group must be signalled")), \
+                mock.patch.object(ownership.os, "killpg", side_effect=signal_group), \
+                mock.patch.object(ownership.os, "kill"):
+            result = owner.close()
+        self.assertEqual(result["status"], "confirmed", result)
         self.assertEqual(observations, [(signal.SIGKILL, None), (0, 0)])
 
     def test_failed_group_signal_is_not_erased_by_a_later_empty_probe(self):

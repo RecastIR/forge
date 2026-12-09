@@ -258,6 +258,12 @@ class IndirectCalls(GuestExecution):
                 selected = diff.analyze(FORGE, image, "call_indirect", self.work)
                 with self.assertRaisesRegex(ValueError, "lifting/" + code):
                     diff.lift(FORGE, image, {"signature": "i64(i64,i64)"}, selected, ir)
+                if reg == "R16":
+                    forged = diff.read_json(self.work / "lifting.log")
+                    forged["context"]["branch_target"] += 1
+                    with self.assertRaisesRegex(ValueError, "independently reachable transfer"):
+                        diff.parse_lift_failure((json.dumps(forged) + "\n").encode(),
+                                                image, selected, ir, FORGE)
 
         # A modeled REX2 call also executes, and the independent walk agrees on its callee.
         data = bytearray(self.original)

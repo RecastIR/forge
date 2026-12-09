@@ -163,7 +163,9 @@ def direct_target(operands):
     return int(target[1], 16) if target else None
 
 
-GPRS = set("rax rbx rcx rdx rsi rdi rsp rbp".split()) | {f"r{i}" for i in range(8, 16)}
+# Architectural names in independently decoded evidence, not Forge's modeled
+# register set. An unsupported APX call still needs a verified diagnostic target.
+GPRS = set("rax rbx rcx rdx rsi rdi rsp rbp".split()) | {f"r{i}" for i in range(8, 32)}
 
 
 def split_rex(raw):
