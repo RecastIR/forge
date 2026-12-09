@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "task": "EXEC.2b.1",
+  "recorded_at_utc": "2026-12-08T22:43:52.094106+00:00",
+  "scope": "Qualification correction; local results are scoped to source hashes below. Hosted qualification is not inferred from them.",
+  "reviewed_head": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+  "local_integration_checkpoint": "01f33091dfb5887838b498c31ca22ee1b76bdcbc",
+  "integration_main": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+  "sources_sha256": {
+    ".github/actions/native-test/action.yml": "12f04d43cd2932f1daf35baf52334fbd70b88eaca0b4e923896c37fdbcb7352c",
+    ".github/actions/presets-quality/action.yml": "5274c3aef0efb6bf543e17c1d1e327b17f2b5154152830b8bb68acae22ab881f",
+    ".github/workflows/ci.yml": "9e0b3874f0233b11379a82c4e30472cffcbea9baeaca42e4bfcd6cdb3d08b6b0",
+    "tests/differential/reference/executable-inputs.txt": "9df3749ecde2667bf282be46d8a4e56363b3a2b4e1aee9a08c0ef4f449270734",
+    "tests/differential/reference/execution_retirement.py": "76f47d9cd70a73f063a7aacb33b0e1bdc937e8a342e621d7473b4ca56f4b9929",
+    "tests/differential/reference/test_runner.py": "74858619fcc691a3d20200f6e3c245c6d2157718cd85fe22d61c3dd386601e60",
+    "tests/differential/test_coverage.py": "100425b379d182a111e274a3d0a9af0101e5bb7a49ee6157a06822ac1751954c",
+    "tests/fixtures/execution-retirement-reference.s": "ebe46b0167d56d10df5a550fd4706e05a035e35f2e7c885493f3fa9ca0e29987",
+    "tests/fixtures/generate.py": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+    "tests/integration/execution_observation.py": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+    "tests/integration/test_executable.py": "feb334549e7979272bf597334a08d76acb0763d1ee41b4ecbeafe414d1052d10",
+    "tests/integration/test_execution_observation.py": "b8ce6ca8f7da8d859495b6c0ceaea7acf6bd66b682de6fdfecbd4362957f8a66",
+    "tests/integration/test_process.py": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+    "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+    "tools/native_oracles.py": "aefdcdf682c54d8c4baf7171ab564d04374bd564703f5b4da379306e3348b060",
+    "tests/CMakeLists.txt": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7",
+    "tests/differential/qualification-associations.json": "124bc64a035d88b7832d95757f133d106b2972ef715833de803658418e8d4f3a",
+    "tests/differential/qualification-baseline.json": "280cda6ec81eac46cbbd9141acdd2c869befe523a6c22c911aa4156242b063c2",
+    "tests/fixtures/executable-execution-retirement.s": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+    "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
+  },
+  "archives": {
+    "exec2b1-local-evidence.zip": {
+      "bytes": 497276,
+      "sha256": "bdf75aabe990451c771c49edf682cdebc5562e466bdc4794383ce0a44504d2bf"
+    },
+    "exec2b1-historical-evidence.zip": {
+      "bytes": 1118502,
+      "sha256": "ce618a1c95ca8860f0a19667487e6af0f2741e26644531b7f804b76f5b707d69"
+    },
+    "exec2b1-reviewed-contracts.zip": {
+      "bytes": 32961,
+      "sha256": "f18f9a4a51b0373bbe1fa88ee3eb3776d6522e0bca8cb42201f6b94f3d536143"
+    }
+  },
+  "historical_native": {
+    "run_id": 48163070661,
+    "tested_merge_revision": "c20b5b1924b9e9f26ba4fc1834b76bcb6ed0e271",
+    "release": {
+      "required_ctests_passed": 6,
+      "required_ctests_total": 6,
+      "guest_process_seconds": 38.4583,
+      "records": 36,
+      "occurrences": 196,
+      "pairs": 18,
+      "complete": true
+    },
+    "dev": {
+      "ctests_passed": 64,
+      "ctests_total": 65,
+      "failed_test": "compilation_scalability_summary",
+      "guest_process_seconds": 24.3034,
+      "records": 36,
+      "occurrences": 196,
+      "pairs": 18,
+      "complete": true
+    },
+    "sanitize": "queued at retained API snapshot",
+    "applicability": "Original observer only; does not qualify corrected admissions or exact scenario contracts."
+  },
+  "local_validation": [
+    {
+      "check": "observer/scenario controls",
+      "passed": 31,
+      "total": 31,
+      "evidence": "portable/final-observer-controls.log"
+    },
+    {
+      "check": "execution_observation CTest",
+      "passed": 1,
+      "total": 1,
+      "evidence": "observer/observer-ctest.xml"
+    },
+    {
+      "check": "selected-module contracts, LLVM verification and ARM64 emission",
+      "contracts": 18,
+      "verified_modules": 18,
+      "emitted_objects": 18,
+      "evidence": "observer/selected-modules.json"
+    },
+    {
+      "check": "actual C++ admission controls",
+      "cases": 6,
+      "evidence": "admission-controls/smoke.json",
+      "replay": "observer/captured-admission-replay.json"
+    },
+    {
+      "check": "reference collector/comparator controls",
+      "passed": 29,
+      "total": 29,
+      "evidence": "reference/reference-runner.log"
+    },
+    {
+      "check": "reference process-exit guard",
+      "passed": 3,
+      "total": 3,
+      "evidence": "reference/reference-process-entry.log"
+    },
+    {
+      "check": "full fixture generation",
+      "exit_code": 0,
+      "companions": 4,
+      "evidence": "reference/local-validation.json"
+    },
+    {
+      "check": "coverage and retention",
+      "passed": 53,
+      "total": 53,
+      "evidence": "portable/final-coverage-tests.log"
+    },
+    {
+      "check": "native qualification controls",
+      "passed": 4,
+      "total": 4,
+      "evidence": "portable/native-qualification-tests.log"
+    },
+    {
+      "check": "qualification unit tests",
+      "passed": 76,
+      "total": 76,
+      "evidence": "portable/test_qualification.log"
+    },
+    {
+      "check": "qualification evidence tests",
+      "passed": 64,
+      "skipped": 1,
+      "total": 65,
+      "skip_reason": "pinned Unicorn unavailable",
+      "evidence": "portable/test_qualification_evidence.log"
+    },
+    {
+      "check": "structural reassessment",
+      "exit_code": 0,
+      "base_revision": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+      "evidence": "portable/final-structural-reassessment.log.gz"
+    },
+    {
+      "check": "make format-check",
+      "exit_code": 0,
+      "evidence": "portable/format-check.log"
+    },
+    {
+      "check": "make lint",
+      "status": "blocked",
+      "exit_code": 2,
+      "reason": "lint preset not provisioned",
+      "evidence": "portable/make-lint.log"
+    },
+    {
+      "check": "strict C++ syntax/format/targeted clang-tidy",
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "portable/process-cpp-validation.json",
+      "limitations": "Existing surrounding header/main advisories; no full lint or native execution claim."
+    }
+  ],
+  "independent_review": {
+    "observer_and_retention": "Runtime reviewer: admission schema, scenario geometry, single-carrier mutex scopes and conservative failure retention reviewed. Sanitizer TRUE normalization and CMake source-home binding corrected.",
+    "reference": "Compiler reviewer confirmed exact native protocol compatibility and complete manifest/byte/producer/stream binding after the incomplete/mixed-run false-pass correction; independently reran all29 reference tests, passed. No remaining concrete blocker. Lifecycle remains owned by the source-bound native test.",
+    "report": "Runtime reviewer checked publication/observation distinction, inlining limits, historical applicability and sanitizer ownership; abrupt runner termination wording corrected."
+  },
+  "gates": {
+    "native_dev": "pending hosted execution of corrected observer",
+    "native_release": "pending hosted execution of corrected observer",
+    "native_sanitize": "pending hosted execution of corrected observer",
+    "windows_reference": "blocked locally: no Windows host",
+    "wine_reference": "blocked locally: no Wine/Docker/Podman",
+    "independent_comparison": "not performed without actual reference and corrected native records"
+  },
+  "unchanged_restrictions": [
+    "single managed execution",
+    "one-shot occurrence admission",
+    "existing supported callbacks and instruction forms",
+    "no resumable faults, guest unwind or concurrency"
+  ],
+  "cleanup_error_finding": "Unresolved: primary guest outcome, secondary retirement/cleanup outcome, environment integrity and future admission eligibility require dedicated EXEC/HOST policy before resumable execution.",
+  "acceptance": "Blocked until corrected native qualification and bounded independent reference comparison are reviewed; explicit infrastructure blockers may remain at publication."
+}

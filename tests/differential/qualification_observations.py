@@ -22,6 +22,8 @@ def value_digest(value):
 
 def owner_identities(contract, root=None):
     """Hash the selected case-owned entries without copying their contents."""
+    if contract["case"].startswith("managed/"):
+        return managed_identities(contract, root)
     from differential import case_definitions
 
     root = root or ROOT
@@ -42,6 +44,26 @@ def owner_identities(contract, root=None):
                         if (fixture, build) in definitions else None
                         for build in contract["definition"]["configurations"]},
         "inputs_sha256": value_digest(manifest.case["args"]) if manifest else None,
+    }
+
+
+def managed_identities(contract, root=None):
+    """Bind the existing managed integration owner and symbolic case matrix."""
+    from qualification_evidence import managed_owner
+
+    root = root or ROOT
+    owner = managed_owner()
+    name = contract["case"].removeprefix("managed/")
+    path = "tests/integration/memory_events.py"
+    source = root / path
+    definition = owner.definition(name)
+    return {
+        "sources": {name: sha256((root / name).read_bytes()) if (root / name).is_file() else None
+                    for name in contract["sources"]},
+        "manifest": {"path": path, "sha256": sha256(source.read_bytes())} if source.is_file() else None,
+        "definitions": {config: value_digest({"profile": config, "definition": definition})
+                        for config in contract["definition"]["configurations"]},
+        "inputs_sha256": value_digest(definition),
     }
 
 

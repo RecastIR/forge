@@ -1,0 +1,353 @@
+{
+  "schema": "forge.cpu3e1-merge-validation.v1",
+  "scope": "Focused portable merge validation; historical native and reference captures retain their original producer identities.",
+  "parents": [
+    "e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b",
+    "c6990416c64e3591a4068f0062ee7252fd0ab092"
+  ],
+  "resolved_source_tree": "7ae3c19ab96cc00e6e43ea48bedd032673327d06",
+  "execution_context": "Resolved local merge working tree; test commands did not claim a clean committed native producer.",
+  "environment": {
+    "Unicorn": "2.1.4",
+    "LLVM": "23.1.5",
+    "PYTHONPATH": "/workspace/scratch/16dcfb584b1a/validation-tools/python",
+    "FORGE_MEMORY_REFERENCE_READOBJ": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+    "FORGE_TEST_OPT": "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/opt"
+  },
+  "tests": 428,
+  "skips": 0,
+  "results": [
+    {
+      "name": "memory-events",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_events.py"
+      ],
+      "returncode": 0,
+      "tests": 21,
+      "skipped": 0,
+      "seconds": 0.663,
+      "log": "memory-events.log"
+    },
+    {
+      "name": "memory-variants",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_variants.py"
+      ],
+      "returncode": 0,
+      "tests": 9,
+      "skipped": 0,
+      "seconds": 2.646,
+      "log": "memory-variants.log"
+    },
+    {
+      "name": "execution-observation",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_execution_observation.py"
+      ],
+      "returncode": 0,
+      "tests": 44,
+      "skipped": 0,
+      "seconds": 0.173,
+      "log": "execution-observation.log"
+    },
+    {
+      "name": "qualification",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "returncode": 0,
+      "tests": 76,
+      "skipped": 0,
+      "seconds": 88.536,
+      "log": "qualification.log"
+    },
+    {
+      "name": "coverage",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "returncode": 0,
+      "tests": 53,
+      "skipped": 0,
+      "seconds": 16.236,
+      "log": "coverage.log"
+    },
+    {
+      "name": "qualification-evidence",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "returncode": 0,
+      "tests": 65,
+      "skipped": 0,
+      "seconds": 9.34,
+      "log": "qualification-evidence.log"
+    },
+    {
+      "name": "memory-qualification",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_qualification.py"
+      ],
+      "returncode": 0,
+      "tests": 110,
+      "skipped": 0,
+      "seconds": 4.11,
+      "log": "memory-qualification.log"
+    },
+    {
+      "name": "memory-dependencies",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_dependencies.py"
+      ],
+      "returncode": 0,
+      "tests": 16,
+      "skipped": 0,
+      "seconds": 9.669,
+      "log": "memory-dependencies.log"
+    },
+    {
+      "name": "memory-reference-replay",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_event_reference.py",
+        "--capture",
+        "docs/research/cpu3e1-memory-events/reference.json"
+      ],
+      "returncode": 0,
+      "tests": 34,
+      "skipped": 0,
+      "seconds": 2.436,
+      "log": "memory-reference-replay.log"
+    }
+  ],
+  "preliminary_reference_invocation": [
+    {
+      "name": "memory-reference",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_event_reference.py"
+      ],
+      "returncode": 0,
+      "tests": 34,
+      "skipped": 7,
+      "seconds": 2.365,
+      "log": "memory-reference.log"
+    }
+  ],
+  "quality": [
+    {
+      "name": "format",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "returncode": 0,
+      "tests": null,
+      "skipped": 0,
+      "seconds": 3.05,
+      "log": "format.log"
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "returncode": 2,
+      "tests": null,
+      "skipped": 0,
+      "seconds": 0.062,
+      "log": "lint.log"
+    }
+  ],
+  "integration_checks": {
+    "python_3_9_syntax_files": [
+      "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+      "tests/differential/qualification_evidence.py",
+      "tests/differential/reference/execution_retirement.py",
+      "tests/differential/reference/test_runner.py",
+      "tests/differential/test_coverage.py",
+      "tests/differential/test_memory_dependencies.py",
+      "tests/differential/test_memory_qualification.py",
+      "tests/fixtures/generate.py",
+      "tests/integration/execution_observation.py",
+      "tests/integration/memory_events.py",
+      "tests/integration/test_executable.py",
+      "tests/integration/test_execution_observation.py",
+      "tests/integration/test_process.py",
+      "tools/native_oracles.py"
+    ],
+    "historical_cpu_research_unchanged": true,
+    "production_and_native_support_equal_main": true,
+    "named_hosted_requirements": 18,
+    "ci_job_names_unchanged_from_main": true,
+    "both_capture_artifact_paths_retained": true,
+    "conflict_markers_absent": true,
+    "resolved_source_tree": "7ae3c19ab96cc00e6e43ea48bedd032673327d06"
+  },
+  "observer_preservation": {
+    "parents": [
+      "e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b",
+      "c6990416c64e3591a4068f0062ee7252fd0ab092"
+    ],
+    "historical_observers_preserved": 133,
+    "observers": 138,
+    "active": 18,
+    "claims": 26,
+    "obligations": 139,
+    "form_transitions": 328,
+    "observer_transitions": 239,
+    "successors": {
+      "managed.scalar-faults.v4": {
+        "added_sources": [
+          "tests/integration/execution_observation.py"
+        ],
+        "changed_sources": [
+          ".github/actions/native-test/action.yml",
+          "tests/CMakeLists.txt",
+          "tests/differential/qualification_evidence.py",
+          "tests/differential/test_memory_dependencies.py",
+          "tests/differential/test_memory_qualification.py",
+          "tests/fixtures/generate.py",
+          "tests/integration/memory_events.py",
+          "tests/integration/test_process.py",
+          "tests/support/abi_services.h",
+          "tests/support/process.cpp"
+        ],
+        "contract_sha256": "dd1adbc33b3f7d13bbb1e686aad098b4f8b8d4a3301709eea84d02eebc1f8495"
+      },
+      "managed.exact-width.v4": {
+        "added_sources": [
+          "tests/integration/execution_observation.py"
+        ],
+        "changed_sources": [
+          ".github/actions/native-test/action.yml",
+          "tests/CMakeLists.txt",
+          "tests/differential/qualification_evidence.py",
+          "tests/differential/test_memory_dependencies.py",
+          "tests/differential/test_memory_qualification.py",
+          "tests/fixtures/generate.py",
+          "tests/integration/memory_events.py",
+          "tests/integration/test_process.py",
+          "tests/support/abi_services.h",
+          "tests/support/process.cpp"
+        ],
+        "contract_sha256": "2d1b1e266ecde16a44c75a81badb2879caaed04578608db337a0b76a6a471feb"
+      },
+      "managed.prior-store.v4": {
+        "added_sources": [
+          "tests/integration/execution_observation.py"
+        ],
+        "changed_sources": [
+          ".github/actions/native-test/action.yml",
+          "tests/CMakeLists.txt",
+          "tests/differential/qualification_evidence.py",
+          "tests/differential/test_memory_dependencies.py",
+          "tests/differential/test_memory_qualification.py",
+          "tests/fixtures/generate.py",
+          "tests/integration/memory_events.py",
+          "tests/integration/test_process.py",
+          "tests/support/abi_services.h",
+          "tests/support/process.cpp"
+        ],
+        "contract_sha256": "1b8c90e950e28319b32690f54f4817624c4d75c585df5ec4e85f25674905380a"
+      },
+      "managed.rep-progress.v4": {
+        "added_sources": [
+          "tests/integration/execution_observation.py"
+        ],
+        "changed_sources": [
+          ".github/actions/native-test/action.yml",
+          "tests/CMakeLists.txt",
+          "tests/differential/qualification_evidence.py",
+          "tests/differential/test_memory_dependencies.py",
+          "tests/differential/test_memory_qualification.py",
+          "tests/fixtures/generate.py",
+          "tests/integration/memory_events.py",
+          "tests/integration/test_process.py",
+          "tests/support/abi_services.h",
+          "tests/support/process.cpp"
+        ],
+        "contract_sha256": "083aa014606cf08d8ff3148eab0fea50e762074b950be04962f784b6bc721d8f"
+      },
+      "managed.crossing-rejection.v4": {
+        "added_sources": [
+          "tests/integration/execution_observation.py"
+        ],
+        "changed_sources": [
+          ".github/actions/native-test/action.yml",
+          "tests/CMakeLists.txt",
+          "tests/differential/qualification_evidence.py",
+          "tests/differential/test_memory_dependencies.py",
+          "tests/differential/test_memory_qualification.py",
+          "tests/fixtures/generate.py",
+          "tests/integration/memory_events.py",
+          "tests/integration/test_process.py",
+          "tests/support/abi_services.h",
+          "tests/support/process.cpp"
+        ],
+        "contract_sha256": "dd285cabacdd623dcafc88428e007196595bea409c478bbdc1eafaacc6e03cc1"
+      }
+    }
+  },
+  "structural_checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "HEAD",
+        "--format",
+        "json"
+      ],
+      "resolved_base": "e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b",
+      "returncode": 0,
+      "report": "observer-ledgers-head.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "origin/main",
+        "--format",
+        "json"
+      ],
+      "resolved_base": "c6990416c64e3591a4068f0062ee7252fd0ab092",
+      "returncode": 0,
+      "report": "observer-ledgers-main.json"
+    }
+  ],
+  "limitations": [
+    "Lint preset unprovisioned; make lint exited 2 before execution.",
+    "No native build, macOS execution or sanitizer campaign was performed for this merge.",
+    "Original native qualification requirements remain outstanding."
+  ],
+  "logs": {
+    "path": "merge-exec2b2-validation.zip",
+    "bytes": 171385,
+    "sha256": "cf191f49efb5b265e1e1d33aefadf707f23f5fe06972f76136211b412159fb6e"
+  }
+}

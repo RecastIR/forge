@@ -360,6 +360,7 @@
   "tests/unit/runtime_page_state.cpp": "platform-sensitive",
   "tests/unit/runtime_process.cpp": "platform-sensitive",
   "tests/unit/runtime_process_admission.cpp": "platform-sensitive",
+  "tests/unit/runtime_retirement.cpp": "platform-sensitive",
   "tests/unit/runtime_service_state.cpp": "platform-sensitive",
   "tests/unit/runtime_sleep_adapter.cpp": "platform-sensitive",
   "tests/unit/runtime_startup_contract.cpp": "platform-sensitive",

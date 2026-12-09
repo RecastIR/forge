@@ -18,6 +18,8 @@
 #include <utility>
 #include <vector>
 
+void testRuntimeRetirement();
+
 namespace {
     thread_local bool rejectAllocations = false;
     thread_local const uint8_t *publishedCount = nullptr;
@@ -1540,6 +1542,7 @@ namespace {
 int main() {
     forge::test::setRejectionHook(admissionRejects);
 
+    testRuntimeRetirement();
     checkStreamAllocation();
     checkAdmission(false);
     checkAdmission(true);

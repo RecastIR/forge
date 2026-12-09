@@ -393,7 +393,7 @@ class RepositoryContractTests(unittest.TestCase):
         cases, metadata = evidence.load_catalog()
         result = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
         self.assertEqual(metadata["pilot"]["status"], "not-run")
-        self.assertEqual(len(result["forms"]), 21)
+        self.assertEqual(len(result["forms"]), 26)
         self.assertFalse(any(form["status"] == "qualified" for form in result["forms"]))
         self.assertEqual(set(name for name in cases if name.startswith("cpu3a/")),
                          {"cpu3a/" + name for name in evidence.PILOT_OBSERVATIONS})
@@ -660,7 +660,14 @@ class ObservationContractTests(unittest.TestCase):
                     "tests/differential/toolchain/Dockerfile", "tests/differential/reference/protocol.py",
                     "tests/differential/fixtures/arithmetic/operand.h", "tests/differential/fixtures/streams.h"}
         for record in self.document["observation_contracts"]:
-            self.assertTrue(required <= record["sources"].keys())
+            if record["case"].startswith("managed/"):
+                managed = {"CMakeLists.txt", "tests/CMakeLists.txt", "cmake/llvm.cmake",
+                           "tests/integration/memory_events.py", "tests/integration/memory_event_reference.py",
+                           "tests/integration/test_process.py", "tests/support/process.cpp",
+                           "tests/fixtures/generate.py", ".github/actions/native-test/action.yml"}
+                self.assertTrue(managed <= record["sources"].keys())
+            else:
+                self.assertTrue(required <= record["sources"].keys())
 
     def test_associated_configuration_needs_a_reviewed_case_definition_identity(self):
         self.document["observation_contracts"][self.active_index()]["definition"]["configurations"].pop("release")

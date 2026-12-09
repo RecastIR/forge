@@ -1,5 +1,7 @@
 """Build SDK-free Windows machine-code fixtures with deterministic timestamps."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -34,6 +36,8 @@ EXIT_ENTRY = """.text
 
 def generate(output, mc, link, dlltool, clang, readobj):
     output.mkdir(parents=True, exist_ok=True)
+    reference_facts_path = output / "execution-retirement-reference.json"
+    reference_facts_path.unlink(missing_ok=True)
     windows_references = {name for listed in WINDOWS_REFERENCES for name in listed.read_text().split()}
     metadata = Path(__file__).with_name("metadata.s").read_text()
     stub = ".text\n.globl entry\nentry:\n  retq\n"
@@ -116,6 +120,35 @@ def generate(output, mc, link, dlltool, clang, readobj):
                      "executable-tib", "executable-guarded-call", "executable-prefixed-nop",
                      "recursive-continuation"):
             image(f"{name}.exe", (sources / f"{name}.s").read_text())
+        retirement_imports = [("KERNEL32.dll", name) for name in ("SetLastError", "lstrlenA", "ExitProcess")]
+        retirement_imports += [("msvcrt.dll", "_initterm")]
+        image("executable-execution-retirement.exe",
+              (sources / "executable-execution-retirement.s").read_text(), retirement_imports,
+              exports=["direct", "before_call", "direct_b", "scalar_c", "indirect", "indirect_b",
+                       "runtime", "runtime_b", "runtime_c", "runtime_then_fault",
+                       "runtime_then_fault_b", "runtime_then_fault_c", "callback", "callback_b",
+                       "later_initializer", "repeat", "repeat_b", "repeat_c", "repeat_down",
+                       "repeat_down_b", "repeat_down_c", "exit_root", "exit_b", "exit_c",
+                       "effects", "payload"])
+        # Each reference links the very same guest object with an observation-only entry.
+        retirement_object = (work / "image.obj").read_bytes()
+        (work / "retirement.obj").write_bytes(retirement_object)
+        reference_source = sources / "execution-retirement-reference.s"
+        reference_imports = retirement_imports + [("KERNEL32.dll", name)
+                                                  for name in ("GetLastError", "GetStdHandle", "WriteFile")]
+        references = {}
+        for root in ("direct", "indirect", "runtime", "callback"):
+            filename = f"executable-execution-retirement-reference-{root}.exe"
+            image(filename, reference_source.read_text().format(target=root),
+                  reference_imports, link_flags=["retirement.obj"], entry="retirement_reference")
+            references[root] = dict(file=filename, sha256=hashlib.sha256((output / filename).read_bytes()).hexdigest())
+        reference_facts = dict(
+            schema_version=1, references=references,
+            fixture_sha256=hashlib.sha256((output / "executable-execution-retirement.exe").read_bytes()).hexdigest(),
+            object_sha256=hashlib.sha256(retirement_object).hexdigest(),
+            sources={name: hashlib.sha256((sources / name).read_bytes()).hexdigest()
+                     for name in ("executable-execution-retirement.s", reference_source.name, "generate.py")},
+            toolchain={Path(tool).name: provider_pair.tool_identity(tool) for tool in (mc, link)})
         protect_def = work / "memory.def"
         protect_def.write_text("LIBRARY KERNEL32.dll\nEXPORTS\nVirtualProtect\nVirtualAlloc\nVirtualFree\nVirtualQuery\nGetSystemInfo\n")
         run(dlltool, "-m", "i386:x86-64", "-d", protect_def, "-l", "memory.lib")
@@ -552,6 +585,12 @@ entry:
         provider_pair.write_facts(output, readobj, (mc, link))
     except provider_pair.ShapeError as error:
         sys.exit(f"provider-pair fixture shape is invalid:\n{error}")
+    retirement_image = provider_pair.Image(output, "executable-execution-retirement.exe", readobj)
+    payload_rva = retirement_image.exports()["payload"]
+    reference_facts["fixture_input"] = dict(
+        address=retirement_image.facts["image_base"] + payload_rva, count=0, last_error=0,
+        value=int.from_bytes(retirement_image.read(payload_rva, 8), "little"))
+    reference_facts_path.write_text(json.dumps(reference_facts, indent=2) + "\n")
 
 
 if __name__ == "__main__":

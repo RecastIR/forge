@@ -80,6 +80,8 @@ runs:
           ${{ runner.temp }}/forge-host.json
           ${{ runner.temp }}/presets.tsv
           ${{ runner.temp }}/presets-ccache.log
+          build/release/required-tests.xml
+          build/release/exec-retirement/**
           build/*/Testing/Temporary/*.log
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn

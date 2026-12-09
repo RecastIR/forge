@@ -1,0 +1,263 @@
+{
+  "schema": "forge.cpu3e-local-validation.v1",
+  "source_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+  "scope": "Local validation outcomes; unavailable presets do not count as native test execution.",
+  "source_sha256": {
+    ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+    ".github/workflows/ci.yml": "9ed0d35a9f553854dc0a1a38a5e5d350248f9694674b858001052ddcc3802aee",
+    "docs/research/cpu3e-memory-events/capture_linux.py": "430c41372bd5d715333ac42875f46827a52840a3dcb0fa6367ebf73ee2e360cc",
+    "docs/research/cpu3e-memory-events/inspect_probe.cpp": "bccdbab4a074d6f94bc99de99ae3eb3fbf5dcc9f958e399cb8554deb3ff864a8",
+    "tests/differential/qualification-associations.json": "d60bf152eb2b34b522b1fb63452b51d4b1ff0056ce04d6e6e1e7d3ca6c12ae83",
+    "tests/differential/qualification-baseline.json": "f022696ef9205816cac74609024ca136033955c1dd8239fb9ed2de975cd73752",
+    "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+    "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+    "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+    "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd",
+    "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e",
+    "tests/differential/test_qualification_evidence.py": "4c5eb82d830dc63016f6d5838ed9dbbf2eec5e1c52826631b0e5d0730d1054ce",
+    "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+    "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+    "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+    "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+    "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1"
+  },
+  "environment": {
+    "PYTHONPATH": "/tmp/forge-cpu3e/build/tmp/python-tools",
+    "LLVM_bin": "/workspace/scratch/bd13824c319e/llvm23/bin"
+  },
+  "commands": [
+    {
+      "name": "qualification-accounting",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 27.576s\n\nOK\n",
+      "seconds": 27.6910340300019,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "ordinary-evidence",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".................................................................\n----------------------------------------------------------------------\nRan 65 tests in 5.938s\n\nOK\n",
+      "seconds": 6.1022929579994525,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "managed-evidence",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_qualification.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_forged_image_or_entry_address_rejects (__main__.FixtureMetadataBindings.test_forged_image_or_entry_address_rejects) ... ok\ntest_forged_section_extent_or_permissions_rejects (__main__.FixtureMetadataBindings.test_forged_section_extent_or_permissions_rejects) ... ok\ntest_invalid_section_name_encoding_is_a_validation_error (__main__.FixtureMetadataBindings.test_invalid_section_name_encoding_is_a_validation_error) ... ok\ntest_matching_metadata_binds_to_original_bytes (__main__.FixtureMetadataBindings.test_matching_metadata_binds_to_original_bytes) ... ok\ntest_omitted_section_inventory_rejects (__main__.FixtureMetadataBindings.test_omitted_section_inventory_rejects) ... ok\ntest_truncated_pe_is_a_validation_error (__main__.FixtureMetadataBindings.test_truncated_pe_is_a_validation_error) ... ok\ntest_capture_run_differs_from_producer (__main__.NativeProducerBindings.test_capture_run_differs_from_producer) ... ok\ntest_capture_source_differs_from_producer (__main__.NativeProducerBindings.test_capture_source_differs_from_producer) ... ok\ntest_different_ctest_harness_rejects (__main__.NativeProducerBindings.test_different_ctest_harness_rejects) ... ok\ntest_different_ctest_linker_rejects (__main__.NativeProducerBindings.test_different_ctest_linker_rejects) ... ok\ntest_exact_producer_delegates_to_existing_owner (__main__.NativeProducerBindings.test_exact_producer_delegates_to_existing_owner) ... ok\ntest_foreign_workflow_run_rejects (__main__.NativeProducerBindings.test_foreign_workflow_run_rejects) ... ok\ntest_future_attempt_rejects (__main__.NativeProducerBindings.test_future_attempt_rejects) ... ok\ntest_host_owner_failure_propagates (__main__.NativeProducerBindings.test_host_owner_failure_propagates) ... ok\ntest_unqualified_host_profile_rejects (__main__.NativeProducerBindings.test_unqualified_host_profile_rejects) ... ok\ntest_wrong_runtime_digest_rejects (__main__.NativeProducerBindings.test_wrong_runtime_digest_rejects) ... ok\ntest_wrong_tool_digest_rejects (__main__.NativeProducerBindings.test_wrong_tool_digest_rejects) ... ok\ntest_changed_source_during_capture_rejects (__main__.SourceAndObserverControls.test_changed_source_during_capture_rejects) ... ok\ntest_defined_cases_never_claim_execution (__main__.SourceAndObserverControls.test_defined_cases_never_claim_execution) ... ok\ntest_failed_second_reference_is_not_hidden_by_unavailable_first (__main__.SourceAndObserverControls.test_failed_second_reference_is_not_hidden_by_unavailable_first) ... ok\ntest_missing_receipt_remains_missing_without_owner_execution (__main__.SourceAndObserverControls.test_missing_receipt_remains_missing_without_owner_execution) ... ok\ntest_missing_source_scope_rejects (__main__.SourceAndObserverControls.test_missing_source_scope_rejects) ... ok\ntest_native_label_without_hosted_owner_cannot_fill_cells (__main__.SourceAndObserverControls.test_native_label_without_hosted_owner_cannot_fill_cells) ... ok\ntest_stale_observer_invalidates_matching_execution (__main__.SourceAndObserverControls.test_stale_observer_invalidates_matching_execution) ... ok\ntest_supplemental_projection_does_not_fill_any_native_cell (__main__.SourceAndObserverControls.test_supplemental_projection_does_not_fill_any_native_cell) ... ok\ntest_additional_link_input_rejects (__main__.SyntheticManagedCapture.test_additional_link_input_rejects) ... ok\ntest_artifact_symlink_escape_rejects (__main__.SyntheticManagedCapture.test_artifact_symlink_escape_rejects) ... ok\ntest_artifact_tamper_rejects (__main__.SyntheticManagedCapture.test_artifact_tamper_rejects) ... ok\ntest_artifact_traversal_rejects (__main__.SyntheticManagedCapture.test_artifact_traversal_rejects) ... ok\ntest_changed_comparison_policy_rejects (__main__.SyntheticManagedCapture.test_changed_comparison_policy_rejects) ... ok\ntest_changed_fixture_rejects (__main__.SyntheticManagedCapture.test_changed_fixture_rejects) ... ok\ntest_host_crash_cannot_masquerade_as_guest_fault (__main__.SyntheticManagedCapture.test_host_crash_cannot_masquerade_as_guest_fault) ... ok\ntest_missing_variant_is_incomplete (__main__.SyntheticManagedCapture.test_missing_variant_is_incomplete) ... ok\ntest_native_platform_label_is_required (__main__.SyntheticManagedCapture.test_native_platform_label_is_required) ... ok\ntest_retargeted_canonical_ir_rejects (__main__.SyntheticManagedCapture.test_retargeted_canonical_ir_rejects) ... ok\ntest_serialized_success_cannot_hide_missing_effect (__main__.SyntheticManagedCapture.test_serialized_success_cannot_hide_missing_effect) ... ok\ntest_supplemental_capture_cannot_supply_hosted_qualification (__main__.SyntheticManagedCapture.test_supplemental_capture_cannot_supply_hosted_qualification) ... ok\ntest_synthetic_complete_reader_shape (__main__.SyntheticManagedCapture.test_synthetic_complete_reader_shape) ... ok\ntest_timeout_cannot_masquerade_as_guest_fault (__main__.SyntheticManagedCapture.test_timeout_cannot_masquerade_as_guest_fault) ... ok\ntest_undeclared_baseline_mutation_rejects (__main__.SyntheticManagedCapture.test_undeclared_baseline_mutation_rejects) ... ok\ntest_unexpected_stderr_is_not_success (__main__.SyntheticManagedCapture.test_unexpected_stderr_is_not_success) ... ok\ntest_wrong_access_result_is_semantic_mismatch (__main__.SyntheticManagedCapture.test_wrong_access_result_is_semantic_mismatch) ... ok\ntest_wrong_guest_site_rejects (__main__.SyntheticManagedCapture.test_wrong_guest_site_rejects) ... ok\ntest_wrong_input_matrix_rejects (__main__.SyntheticManagedCapture.test_wrong_input_matrix_rejects) ... ok\ntest_wrong_linker_rejects (__main__.SyntheticManagedCapture.test_wrong_linker_rejects) ... ok\ntest_wrong_native_architecture_rejects (__main__.SyntheticManagedCapture.test_wrong_native_architecture_rejects) ... ok\ntest_wrong_optimization_contract_rejects (__main__.SyntheticManagedCapture.test_wrong_optimization_contract_rejects) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 0.148s\n\nOK\n",
+      "seconds": 0.3277627310017124,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "managed-case-owner",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_events.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_byte_extent_and_marks (__main__.CaseContract.test_byte_extent_and_marks) ... ok\ntest_complete_bounded_matrix (__main__.CaseContract.test_complete_bounded_matrix) ... ok\ntest_crossing_success_is_not_claimed (__main__.CaseContract.test_crossing_success_is_not_claimed) ... ok\ntest_logical_identity_does_not_depend_on_placement (__main__.CaseContract.test_logical_identity_does_not_depend_on_placement) ... ok\ntest_prior_effect_is_distinct_from_sentinel (__main__.CaseContract.test_prior_effect_is_distinct_from_sentinel) ... ok\ntest_rep_progress_and_zero_count_are_different_obligations (__main__.CaseContract.test_rep_progress_and_zero_count_are_different_obligations) ... ok\ntest_unknown_family_and_outside_window_reject (__main__.CaseContract.test_unknown_family_and_outside_window_reject) ... ok\ntest_only_existing_observation_calls_are_inserted (__main__.ObservationContract.test_only_existing_observation_calls_are_inserted) ... ok\ntest_stale_or_duplicate_observer_refuses (__main__.ObservationContract.test_stale_or_duplicate_observer_refuses) ... ok\ntest_actual_failed_process_is_retained (__main__.RawEvidence.test_actual_failed_process_is_retained) ... ok\ntest_artifact_identity_is_relative_and_exact (__main__.RawEvidence.test_artifact_identity_is_relative_and_exact) ... ok\ntest_fresh_destination_and_explicit_configuration_required (__main__.RawEvidence.test_fresh_destination_and_explicit_configuration_required) ... ok\ntest_infrastructure_failure_is_retained (__main__.RawEvidence.test_infrastructure_failure_is_retained) ... ok\ntest_timeout_is_not_a_guest_fault (__main__.RawEvidence.test_timeout_is_not_a_guest_fault) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.061s\n\nOK\n",
+      "seconds": 0.15712970399908954,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "independent-memory-reference",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_event_reference.py",
+        "--capture",
+        "build/tmp/cpu3e-final-reference.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_complete_execution_and_formula_matrix_replays (__main__.CaptureReplayControls.test_complete_execution_and_formula_matrix_replays) ... ok\ntest_formula_control_cannot_fabricate_retry_or_crossing_success (__main__.CaptureReplayControls.test_formula_control_cannot_fabricate_retry_or_crossing_success) ... ok\ntest_missing_or_unexecuted_mutation_is_rejected (__main__.CaptureReplayControls.test_missing_or_unexecuted_mutation_is_rejected) ... ok\ntest_missing_reordered_and_duplicated_inputs_are_rejected (__main__.CaptureReplayControls.test_missing_reordered_and_duplicated_inputs_are_rejected) ... ok\ntest_pure_replay_does_not_import_unicorn (__main__.CaptureReplayControls.test_pure_replay_does_not_import_unicorn) ... ok\ntest_stale_source_and_original_fixture_bytes_are_rejected (__main__.CaptureReplayControls.test_stale_source_and_original_fixture_bytes_are_rejected) ... ok\ntest_wrong_observed_width_site_effect_and_outcome_are_rejected (__main__.CaptureReplayControls.test_wrong_observed_width_site_effect_and_outcome_are_rejected) ... ok\ntest_actual_access_beyond_extent_mutation_is_detected (__main__.MemoryReferenceControls.test_actual_access_beyond_extent_mutation_is_detected) ... ok\ntest_actual_fault_removal_and_later_execution_are_detected (__main__.MemoryReferenceControls.test_actual_fault_removal_and_later_execution_are_detected) ... ok\ntest_actual_fault_site_mutation_is_detected (__main__.MemoryReferenceControls.test_actual_fault_site_mutation_is_detected) ... ok\ntest_actual_incorrect_width_mutation_is_detected (__main__.MemoryReferenceControls.test_actual_incorrect_width_mutation_is_detected) ... ok\ntest_actual_missing_prior_write_mutation_is_detected (__main__.MemoryReferenceControls.test_actual_missing_prior_write_mutation_is_detected) ... ok\ntest_engines_and_hook_cycles_are_released_on_success_and_failure (__main__.MemoryReferenceControls.test_engines_and_hook_cycles_are_released_on_success_and_failure) ... ok\ntest_exact_scalar_widths_and_unaligned_neighbors (__main__.MemoryReferenceControls.test_exact_scalar_widths_and_unaligned_neighbors) ... ok\ntest_fresh_registers_memory_flags_and_fault_state_after_failure (__main__.MemoryReferenceControls.test_fresh_registers_memory_flags_and_fault_state_after_failure) ... ok\ntest_invalid_instruction_fetch_and_budget_are_not_data_faults (__main__.MemoryReferenceControls.test_invalid_instruction_fetch_and_budget_are_not_data_faults) ... ok\ntest_original_prior_store_and_terminal_fault (__main__.MemoryReferenceControls.test_original_prior_store_and_terminal_fault) ... ok\ntest_pin (__main__.MemoryReferenceControls.test_pin) ... ok\ntest_readonly_mapping_has_structured_failure_and_unchanged_bytes (__main__.MemoryReferenceControls.test_readonly_mapping_has_structured_failure_and_unchanged_bytes) ... ok\ntest_reference_mapping_and_input_validation (__main__.MemoryReferenceControls.test_reference_mapping_and_input_validation) ... ok\ntest_timeout_does_not_become_a_memory_fault (__main__.MemoryReferenceControls.test_timeout_does_not_become_a_memory_fault) ... ok\ntest_wrong_stack_completion_is_not_a_success (__main__.MemoryReferenceControls.test_wrong_stack_completion_is_not_a_success) ... ok\ntest_incomplete_or_asserted_success_is_not_evidence (__main__.PureReferenceControls.test_incomplete_or_asserted_success_is_not_evidence) ... ok\ntest_serialized_only_destination_corruption_is_rejected (__main__.PureReferenceControls.test_serialized_only_destination_corruption_is_rejected) ... ok\ntest_validator_import_and_rejection_do_not_import_unicorn (__main__.PureReferenceControls.test_validator_import_and_rejection_do_not_import_unicorn) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.240s\n\nOK\n",
+      "seconds": 0.3763062309990346,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "architectural-observations",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_architectural_observations.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n",
+      "seconds": 0.18962857700171298,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "sequence-observations",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_sequence_observations.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n",
+      "seconds": 0.13782870400245884,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "sequence-ir-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/research/cpu3d-sequences",
+        "-p",
+        "test_inspect_ir.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.121s\n\nOK\n",
+      "seconds": 0.2336818139992829,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "independent-v3-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_independent_reference.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "............................................................................................................................\n----------------------------------------------------------------------\nRan 124 tests in 4.696s\n\nOK\n",
+      "seconds": 4.885725913998613,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "format-check",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "returncode": 0,
+      "stdout": "-- Using LLVM 23.1.5 at /workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm (tools: /workspace/scratch/bd13824c319e/llvm23/bin)\n--   clang-format: /workspace/scratch/bd13824c319e/llvm23/bin/clang-format\n",
+      "stderr": "",
+      "seconds": 2.061621708999155,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "research-probe-format",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang-format",
+        "--dry-run",
+        "--Werror",
+        "docs/research/cpu3e-memory-events/inspect_probe.cpp"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.0051859859995602164,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Forge: Run make provision PRESET=lint BUILD_DIR=/tmp/forge-cpu3e/build/lint first.\nmake: *** [Makefile:9: lint] Error 1\n",
+      "seconds": 0.0557797359979304,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "not-run-missing-preset"
+    },
+    {
+      "name": "debug-ctest",
+      "argv": [
+        "make",
+        "test",
+        "CONFIG=Debug"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Forge: Run make provision PRESET=dev BUILD_DIR=/tmp/forge-cpu3e/build/dev first.\nmake: *** [Makefile:9: test] Error 1\n",
+      "seconds": 0.0489435859999503,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "not-run-missing-preset"
+    },
+    {
+      "name": "sanitize",
+      "argv": [
+        "make",
+        "sanitize"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Forge: Run make provision PRESET=sanitize BUILD_DIR=/tmp/forge-cpu3e/build/sanitize first.\nmake: *** [Makefile:9: sanitize] Error 1\n",
+      "seconds": 0.042783021002833266,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "not-run-missing-preset"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.004404084000270814,
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "outcome": "passed"
+    }
+  ],
+  "source_snapshot_unchanged": true,
+  "unexpected_validation_failure": false
+}

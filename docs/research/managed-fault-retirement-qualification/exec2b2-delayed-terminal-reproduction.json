@@ -1,0 +1,607 @@
+{
+  "schema": "forge.exec2b2.delayed-terminal-reproduction.v1",
+  "historical_implementation": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+  "historical_validator_sha256": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+  "native_artifact_id": 16228672436,
+  "native_record": "direct-baseline-traced.record.json",
+  "native_record_sha256": "d74451cb1d67f61da0af45aaa193de6cd237c898e599ce89a7e2e1d8d2b79ff1",
+  "observed_execution": 1,
+  "expected_result": [
+    2,
+    9,
+    0,
+    1,
+    1,
+    1,
+    2
+  ],
+  "bodies": {
+    "1": "forge_guest_1002",
+    "2": "forge_guest_1073",
+    "3": "forge_guest_109c",
+    "4": "forge_process_entry"
+  },
+  "contract": {
+    "edges": [
+      [
+        "forge_guest_1002",
+        "forge_guest_1073"
+      ],
+      [
+        "forge_guest_1073",
+        "forge_guest_109c"
+      ],
+      [
+        "forge_process_entry",
+        "forge_guest_1002"
+      ]
+    ],
+    "image_base": 5368709120,
+    "optimized": false,
+    "paths": {
+      "returned": [
+        {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "event": "enter",
+          "parent": 0,
+          "target": 0
+        },
+        {
+          "activation": 2,
+          "body": "forge_guest_1002",
+          "event": "enter",
+          "parent": 1,
+          "target": 0
+        },
+        {
+          "activation": 3,
+          "body": "forge_guest_1073",
+          "event": "enter",
+          "parent": 2,
+          "target": 0
+        },
+        {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "event": "enter",
+          "parent": 3,
+          "target": 0
+        },
+        {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "event": "return"
+        },
+        {
+          "activation": 3,
+          "body": "forge_guest_1073",
+          "event": "return"
+        },
+        {
+          "activation": 2,
+          "body": "forge_guest_1002",
+          "event": "return"
+        },
+        {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "event": "return"
+        }
+      ],
+      "terminal": [
+        {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "event": "enter",
+          "parent": 0,
+          "target": 0
+        },
+        {
+          "activation": 2,
+          "body": "forge_guest_1002",
+          "event": "enter",
+          "parent": 1,
+          "target": 0
+        },
+        {
+          "activation": 3,
+          "body": "forge_guest_1073",
+          "event": "enter",
+          "parent": 2,
+          "target": 0
+        },
+        {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "event": "enter",
+          "parent": 3,
+          "target": 0
+        },
+        {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "event": "return"
+        },
+        {
+          "activation": 3,
+          "body": "forge_guest_1073",
+          "event": "return"
+        },
+        {
+          "activation": 2,
+          "body": "forge_guest_1002",
+          "event": "return"
+        },
+        {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "event": "return"
+        }
+      ]
+    },
+    "root": "direct",
+    "surviving": {
+      "forge_guest_1002": "guest",
+      "forge_guest_1073": "guest",
+      "forge_guest_109c": "guest",
+      "forge_process_entry": "entry"
+    }
+  },
+  "original_events": [
+    {
+      "event": "admitted",
+      "execution": 1,
+      "invocation": 25,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "activation": 1,
+      "body": 4,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 0,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 2,
+      "body": 1,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 1,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 3,
+      "body": 2,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 2,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 4,
+      "body": 3,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 3,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 4,
+      "body": 3,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 0,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "activation": 3,
+      "body": 2,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 0,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "activation": 2,
+      "body": 1,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 0,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "activation": 1,
+      "body": 4,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 2,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "event": "boundary",
+      "execution": 1,
+      "invocation": 25,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "active": 0,
+      "callback": 0,
+      "depth": 4,
+      "effects": [
+        161,
+        177,
+        193,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entered": 4,
+      "event": "retired",
+      "execution": 1,
+      "invocation": 25,
+      "last_error": 0,
+      "progress": [
+        1,
+        0,
+        0
+      ],
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "returned": 4,
+      "routing": 0,
+      "stack": [
+        [
+          0,
+          0
+        ],
+        [
+          5067190893803820033,
+          18374403900871474942
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stacks": 0
+    }
+  ],
+  "negative_control_events": [
+    {
+      "event": "admitted",
+      "execution": 1,
+      "invocation": 25,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "activation": 1,
+      "body": 4,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 0,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 2,
+      "body": 1,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 1,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 3,
+      "body": 2,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 2,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 4,
+      "body": 3,
+      "event": "enter",
+      "execution": 1,
+      "invocation": 25,
+      "parent": 3,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "activation": 4,
+      "body": 3,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 1,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "activation": 3,
+      "body": 2,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 0,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "activation": 2,
+      "body": 1,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 0,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "activation": 1,
+      "body": 4,
+      "event": "return",
+      "execution": 1,
+      "invocation": 25,
+      "normal": 2,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "event": "boundary",
+      "execution": 1,
+      "invocation": 25,
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "active": 0,
+      "callback": 0,
+      "depth": 4,
+      "effects": [
+        161,
+        177,
+        193,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entered": 4,
+      "event": "retired",
+      "execution": 1,
+      "invocation": 25,
+      "last_error": 0,
+      "progress": [
+        1,
+        0,
+        0
+      ],
+      "result": [
+        2,
+        9,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "returned": 4,
+      "routing": 0,
+      "stack": [
+        [
+          0,
+          0
+        ],
+        [
+          5067190893803820033,
+          18374403900871474942
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stacks": 0
+    }
+  ],
+  "changed_fields": [
+    "first return normal: 0 -> 1",
+    "first return result: expected terminal outcome -> pending"
+  ],
+  "historical_validator_accepts_negative_control": true,
+  "qualification": "validator reproduction using retained trace; negative control is synthetic and is not native execution"
+}
