@@ -1,0 +1,706 @@
+{
+  "schema": "rec1a-verification-v1",
+  "recorded_at_utc": "2026-12-09T00:08:56.160299+00:00",
+  "reviewed_revision": "155d2eb1788212bff6c6d52e79fd224985de29c2",
+  "integration_revision": "7d9b69b9151e49a35d1147e0a02dde5041ce28a9",
+  "integrated_main_revision": "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061",
+  "producer_revision": "5ad89c63714025b054042e09585ee26e2800fd91",
+  "producer_tree": "b069b434e9f1b240c144158dba00b9c2df1b2033",
+  "toolchain": {
+    "go_version": "go1.27.4",
+    "go_tool_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "reference_version": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+    "reference_tool_sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+    "platform": "linux/amd64",
+    "offline_go_overrides": {
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off"
+    }
+  },
+  "commands": [
+    {
+      "name": "pilot-fresh-capture",
+      "argv": [
+        "build/tmp/rec1a-producer/rec1-pilot",
+        "-root",
+        ".",
+        "-build-manifest",
+        "build/tmp/rec1a-producer/build.json",
+        "-objdump",
+        "/usr/bin/objdump",
+        "-out",
+        "docs/research/block-recovery/evidence/linux-amd64-v2"
+      ],
+      "expected_exit": 0,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:50.489062+00:00",
+      "duration_seconds": 0.2549691520000579,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pilot-original-current-reuse-rejection",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-reproduce",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "expected_exit": 1,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:50.892696+00:00",
+      "duration_seconds": 0.12935071700007938,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REC.1: superseded historical capture cannot satisfy current applicability; use -verify for historical validation\nexit status 1\n"
+    },
+    {
+      "name": "pilot-original-historical-verification",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "expected_exit": 0,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:50.744474+00:00",
+      "duration_seconds": 0.14782300599995324,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pilot-prepare",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-prepare-build",
+        "build/tmp/rec1a-producer"
+      ],
+      "expected_exit": 0,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:49.370813+00:00",
+      "duration_seconds": 1.1175486490001276,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pilot-tests",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "test",
+        "./block-recovery",
+        "-count=1",
+        "-v"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:03:04.347080+00:00",
+      "duration_seconds": 3.2126688959999683,
+      "exit_code": 0,
+      "stderr": "",
+      "top_level_passes": 46,
+      "test_execution_context": "Pre-commit working tree; the reviewed source tree was checked equal to the actual committed producer tree before capture.",
+      "stdout_sha256": "63bf9d3782979c5995dd5a41863d61a73d75d1a89e36690734d91d112f51ff4b",
+      "retained_output": {
+        "path": "docs/research/block-recovery/checks/rec1a-go-test.log",
+        "sha256": "63bf9d3782979c5995dd5a41863d61a73d75d1a89e36690734d91d112f51ff4b",
+        "bytes": 18930
+      }
+    },
+    {
+      "name": "pilot-v2-current-reproduction",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-reproduce",
+        "docs/research/block-recovery/evidence/linux-amd64-v2"
+      ],
+      "expected_exit": 0,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:51.175620+00:00",
+      "duration_seconds": 0.14443757799995183,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pilot-v2-historical-verification",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64-v2"
+      ],
+      "expected_exit": 0,
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:04:51.022572+00:00",
+      "duration_seconds": 0.15264258899992456,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pilot-vet",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "vet",
+        "./block-recovery"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:03:04.365440+00:00",
+      "duration_seconds": 0.38980959200011966,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "production-observation-tests",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "test",
+        "docs/research/block-recovery/specimens/reproduce.go",
+        "docs/research/block-recovery/specimens/observations.go",
+        "docs/research/block-recovery/specimens/verify_observations.go",
+        "docs/research/block-recovery/specimens/observations_test.go",
+        "-count=1",
+        "-v"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:03:04.306997+00:00",
+      "duration_seconds": 5.381466407999824,
+      "exit_code": 0,
+      "stderr": "",
+      "top_level_passes": 18,
+      "test_execution_context": "Pre-commit working tree; the reviewed source tree was checked equal to the actual committed producer tree before capture.",
+      "stdout_sha256": "20d2708ada1ae721e197da441f5e3a33c316db8971b84e7c21e26f7595835476",
+      "retained_output": {
+        "path": "docs/research/block-recovery/checks/rec1a-production-observation-tests.log",
+        "sha256": "20d2708ada1ae721e197da441f5e3a33c316db8971b84e7c21e26f7595835476",
+        "bytes": 17728
+      }
+    },
+    {
+      "schema": "rec1a-production-observation-validation-command-v1",
+      "producer_revision": "5ad89c63714025b054042e09585ee26e2800fd91",
+      "arguments": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "run",
+        "docs/research/block-recovery/specimens/reproduce.go",
+        "docs/research/block-recovery/specimens/observations.go",
+        "docs/research/block-recovery/specimens/verify_observations.go",
+        "-root",
+        "/workspace/scratch/5338e03f2960/forge",
+        "-verify-observations",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/evidence-linux-qualified",
+        "-verification-out",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/rec1a-observation-verification.json"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "utc_start": "2026-12-09T00:04:47.620+00:00",
+      "utc_finish": "2026-12-09T00:04:49.256+00:00",
+      "duration_nanoseconds": 1635835071,
+      "stdout": "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/rec1a-observation-verification.json\n",
+      "stderr": "",
+      "exit": 0,
+      "go_tool_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+      "original_receipt_sha256_before": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+      "original_receipt_sha256_after": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+      "head_after": "5ad89c63714025b054042e09585ee26e2800fd91",
+      "verification_event_sha256": "eb7264bc646b0479fed77f3977f91a0275237eb084e1929f0cc05981a637e66b"
+    },
+    {
+      "name": "production-observation-vet",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "vet",
+        "docs/research/block-recovery/specimens/reproduce.go",
+        "docs/research/block-recovery/specimens/observations.go",
+        "docs/research/block-recovery/specimens/verify_observations.go",
+        "docs/research/block-recovery/specimens/observations_test.go"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "environment": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "started_at": "2026-12-09T00:03:04.335322+00:00",
+      "duration_seconds": 0.22956843100018887,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "go-formatting",
+      "arguments": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/gofmt",
+        "-l",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/capture.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/capture_test.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/decode.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/fixtures.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/fixtures_test.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/indirect.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/indirect_engine_test.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/indirect_expectations.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/indirect_verification_test.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/invalidation.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/main.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/model.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/recover.go",
+        "/workspace/scratch/5338e03f2960/forge/tools/block-recovery/recover_test.go",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/reproduce.go",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/observations.go",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/verify_observations.go",
+        "/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/observations_test.go"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "scope": "No source files required formatting."
+    },
+    {
+      "name": "repository-format-check",
+      "shell_command": "PATH=/workspace/scratch/5338e03f2960/toolchains/cmake-python/cmake/data/bin:$PATH LLVM_CONFIG=/workspace/scratch/5338e03f2960/toolchains/llvm23-format/bin/llvm-config make format-check",
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 0,
+      "outcome": "passed",
+      "stdout_retained": false,
+      "scope": "Observed successful repository formatting check with LLVM/clang-format 23.1.5. No C++ sources changed in REC.1a."
+    },
+    {
+      "name": "repository-lint",
+      "shell_command": "PATH=/workspace/scratch/5338e03f2960/toolchains/cmake-python/cmake/data/bin:$PATH LLVM_CONFIG=/workspace/scratch/5338e03f2960/toolchains/llvm23-format/bin/llvm-config make lint",
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 2,
+      "output": "Forge: Run make provision PRESET=lint BUILD_DIR=/workspace/scratch/5338e03f2960/forge/build/lint first.\nmake: *** [Makefile:9: lint] Error 1\n",
+      "outcome": "blocked-before-analysis",
+      "reason": "The normal lint preset is not provisioned on this Linux workspace."
+    },
+    {
+      "name": "final-diff-check",
+      "arguments": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "documentation-links",
+      "method": "Check local Markdown link targets in the seven updated research documents. URL links and intra-document fragments excluded.",
+      "documents": [
+        "docs/research/block-oriented-code-recovery.md",
+        "docs/research/block-recovery/README.md",
+        "docs/research/block-recovery/fixtures/README.md",
+        "docs/research/block-recovery/rec1a.md",
+        "docs/research/block-recovery/specimen.md",
+        "docs/research/block-recovery/specimens/production-validation.md",
+        "tools/block-recovery/README.md"
+      ],
+      "local_targets_checked": 103,
+      "missing_targets": [],
+      "outcome": "passed"
+    }
+  ],
+  "pilot": {
+    "receipt_path": "docs/research/block-recovery/evidence/linux-amd64-v2/receipt.json",
+    "receipt_sha256": "f206a86ed86fbf4bb1e143677c06942633d836fda313ac6ed67689a330932665",
+    "schema": "rec1-capture-v2",
+    "source_digest": "7fa6532595359cdedfd10dacc93d6352e09eaaee47858eafcec013de51a716d2",
+    "source_count": 21,
+    "source_inputs_match_producer": true,
+    "scenarios": 20,
+    "phases": 26,
+    "instruction_references": 74,
+    "retained_files": 127,
+    "retained_bytes": 170555,
+    "phase_results": [
+      {
+        "fixture": "R01",
+        "phase": "initial",
+        "instructions": 6,
+        "blocks": 3,
+        "edges": 7,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R02",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R03",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 3,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R04",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R05",
+        "phase": "initial",
+        "instructions": 2,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R06",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 3,
+        "edges": 4,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R07",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 1,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R07",
+        "phase": "added-entry",
+        "instructions": 3,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R08",
+        "phase": "initial",
+        "instructions": 6,
+        "blocks": 3,
+        "edges": 6,
+        "local_validity": "ambiguous",
+        "coverage": "open",
+        "translation_eligibility": "blocked-ambiguous"
+      },
+      {
+        "fixture": "R09",
+        "phase": "initial",
+        "instructions": 2,
+        "blocks": 2,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R10",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 1,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "blocked-unsupported-instruction"
+      },
+      {
+        "fixture": "R11",
+        "phase": "initial",
+        "instructions": 1,
+        "blocks": 1,
+        "edges": 1,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R12",
+        "phase": "initial",
+        "instructions": 2,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R12",
+        "phase": "changed-bytes",
+        "instructions": 2,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R12",
+        "phase": "changed-annotation",
+        "instructions": 2,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "S01",
+        "phase": "initial",
+        "instructions": 3,
+        "blocks": 3,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "closed-static",
+        "translation_eligibility": "not-established"
+      },
+      {
+        "fixture": "R06a",
+        "phase": "empty-inventory",
+        "instructions": 1,
+        "blocks": 1,
+        "edges": 1,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06b",
+        "phase": "partial-inventory",
+        "instructions": 5,
+        "blocks": 4,
+        "edges": 7,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06c",
+        "phase": "merged-provenance",
+        "instructions": 2,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06d",
+        "phase": "outside-candidate",
+        "instructions": 1,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06e",
+        "phase": "unavailable-candidate",
+        "instructions": 1,
+        "blocks": 1,
+        "edges": 2,
+        "local_validity": "partial",
+        "coverage": "open",
+        "translation_eligibility": "blocked-incomplete"
+      },
+      {
+        "fixture": "R06e",
+        "phase": "overlapping-candidates",
+        "instructions": 7,
+        "blocks": 4,
+        "edges": 9,
+        "local_validity": "ambiguous",
+        "coverage": "open",
+        "translation_eligibility": "blocked-ambiguous"
+      },
+      {
+        "fixture": "R06f",
+        "phase": "unestablished-exhaustiveness",
+        "instructions": 2,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06g",
+        "phase": "initial-inventory",
+        "instructions": 2,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06g",
+        "phase": "added-candidate",
+        "instructions": 4,
+        "blocks": 3,
+        "edges": 6,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      },
+      {
+        "fixture": "R06g",
+        "phase": "added-provenance",
+        "instructions": 2,
+        "blocks": 2,
+        "edges": 3,
+        "local_validity": "valid",
+        "coverage": "open",
+        "translation_eligibility": "blocked-unresolved-control-flow"
+      }
+    ]
+  },
+  "production_validation": {
+    "event_path": "docs/research/block-recovery/specimens/rec1a-observation-verification.json",
+    "event_sha256": "eb7264bc646b0479fed77f3977f91a0275237eb084e1929f0cc05981a637e66b",
+    "source_digest": "a571338da97ce64a8f28daf30395c97108773d3e5351abd21a1a7ab37fb2f92c",
+    "source_count": 4,
+    "source_inputs_match_producer": true,
+    "historical_sources_verified": 79,
+    "capture_inputs_verified": 9,
+    "observations": 4,
+    "production_executed": false,
+    "native_probe_rebuilt": false,
+    "scope": "Stronger validation of the preserved original execution at baseline 9860bc2bac5a7536ffa863abd8b00b4685ccf24b; no current-main native qualification."
+  },
+  "preservation": {
+    "record": "docs/research/block-recovery/checks/rec1a-preservation.json",
+    "historical_files_unchanged": 108,
+    "historical_bytes_unchanged": 1206273,
+    "d1_d11_text_unchanged": true
+  },
+  "independent_reviews": {
+    "f1_source_and_fixture_contract": "passed",
+    "f1_actual_capture_and_bound_producer": "passed",
+    "f2_source_and_independent_contract": "passed",
+    "f2_actual_event_bound_validator_and_original_evidence": "passed"
+  },
+  "hosted_usage": {
+    "ci_configuration_changed": false,
+    "extra_jobs_or_matrices_added": false,
+    "manual_native_workflows_requested": 0,
+    "policy": "Only the normal repository-required CI triggered by the existing PR branch update."
+  },
+  "not_run": {
+    "full_macos_arm64_tests": "Not run locally; no production behavior change. Normal required PR CI remains enabled.",
+    "windows_reference_execution": "No guest semantics or new instruction claim.",
+    "translated_native_execution": "Pilot emits no native code and makes no execution eligibility claim.",
+    "sanitizers": "No sanitizer qualification claimed for the Go research correction or historical native evidence."
+  }
+}

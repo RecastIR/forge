@@ -1,0 +1,301 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "cc3a3f0c1d6cdb5a37ff6038e83e7d5bbc05a82a60fc9c96c208fde08ccf88f9",
+  "recovery_key": "515064637287dce2b90d16fa3fc9326ee927618440b0a32719b8f641a45b60fd",
+  "fragment_sha256": "5ef19962210105baa41e2b2e211ab25b3ed0237b0e7e2639dd24728f448efde0",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "e358d35f3a5408dbf1cbffebcd6e240b23c87e41f3e5a657bbe33a7a78a6b1b9",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "3cdd506a6f2d78c081f81856ab7ff49041433a5144c460882c02310bc884e279",
+      "rva": 4100,
+      "size": 5,
+      "bytes_hex": "b890909090",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06e-overlap-4"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "63cc935b4f841fa8fc2a02f1c448365cdf86f36e04aba9d16767e4288be1a527",
+      "rva": 4101,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06e-overlap-5"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "853f9055e7ca6a67d4f1061c3bb79954720d348c0dc8de0967d4c58765f4fb90",
+      "rva": 4102,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4101,
+          "kind": "decoded-sequential",
+          "source": "63cc935b4f841fa8fc2a02f1c448365cdf86f36e04aba9d16767e4288be1a527"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "e4818c9af3ba7f22e8e691335349c5e47195573617e0c86f2ea521fd264080ba",
+      "rva": 4103,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4102,
+          "kind": "decoded-sequential",
+          "source": "853f9055e7ca6a67d4f1061c3bb79954720d348c0dc8de0967d4c58765f4fb90"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "07a6fd16dc8d2988b8f90a53d2dde5e6f3c1f6d144627af7bae1187764dea657",
+      "rva": 4104,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4103,
+          "kind": "decoded-sequential",
+          "source": "e4818c9af3ba7f22e8e691335349c5e47195573617e0c86f2ea521fd264080ba"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "4d965f7af2eb915d958ca792cec9768a2360c4d0b26ac0316eccaceb301d4fa6",
+      "rva": 4105,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4100,
+          "kind": "decoded-sequential",
+          "source": "3cdd506a6f2d78c081f81856ab7ff49041433a5144c460882c02310bc884e279"
+        },
+        {
+          "rva": 4104,
+          "kind": "decoded-sequential",
+          "source": "07a6fd16dc8d2988b8f90a53d2dde5e6f3c1f6d144627af7bae1187764dea657"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "518c33b0233de29b92cc7efa1b7f4edab22c0b3cf4ec256e2e233e7607144336",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "3e41ca3baddb2deffe0de986294b03ec35fbeb80a1a0ee3e5085e330d73c31e6",
+      "start_rva": 4100,
+      "end_rva": 4105,
+      "instruction_rvas": [
+        4100
+      ],
+      "local_validity": "ambiguous",
+      "translation_eligibility": "blocked-ambiguous"
+    },
+    {
+      "id": "4120982e6f36118d23eaa561562fde4a39014b7f1ec5a7245e0d548a9b9157e9",
+      "start_rva": 4101,
+      "end_rva": 4105,
+      "instruction_rvas": [
+        4101,
+        4102,
+        4103,
+        4104
+      ],
+      "local_validity": "ambiguous",
+      "translation_eligibility": "blocked-ambiguous"
+    },
+    {
+      "id": "97e5b2ce07883ea16adc89828635d6a66b7a536c0dcc9aa8c7432279b94be9dd",
+      "start_rva": 4105,
+      "end_rva": 4106,
+      "instruction_rvas": [
+        4105
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4100,
+      "target_status": "ambiguous",
+      "candidate_provenance": [
+        {
+          "id": "r06e-overlap-4",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4101,
+      "target_status": "ambiguous",
+      "candidate_provenance": [
+        {
+          "id": "r06e-overlap-5",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    },
+    {
+      "source_rva": 4100,
+      "kind": "sequential",
+      "target_rva": 4105,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "sequential",
+      "target_rva": 4102,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4102,
+      "kind": "sequential",
+      "target_rva": 4103,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4103,
+      "kind": "sequential",
+      "target_rva": 4104,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4104,
+      "kind": "sequential",
+      "target_rva": 4105,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4105,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "indirect_inventories": [
+    {
+      "source_rva": 4096,
+      "source_instruction_id": "e358d35f3a5408dbf1cbffebcd6e240b23c87e41f3e5a657bbe33a7a78a6b1b9",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    }
+  ],
+  "conflicts": [
+    {
+      "first_rva": 4100,
+      "second_rva": 4101,
+      "start_rva": 4101,
+      "end_rva": 4102,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4100,
+      "second_rva": 4102,
+      "start_rva": 4102,
+      "end_rva": 4103,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4100,
+      "second_rva": 4103,
+      "start_rva": 4103,
+      "end_rva": 4104,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4100,
+      "second_rva": 4104,
+      "start_rva": 4104,
+      "end_rva": 4105,
+      "reason": "overlapping instruction interpretations"
+    }
+  ],
+  "failures": [],
+  "unclaimed": [
+    {
+      "start_rva": 4098,
+      "end_rva": 4100
+    }
+  ],
+  "local_validity": "ambiguous",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-ambiguous",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 7,
+  "repeated_requests": 1,
+  "unresolved_destinations": 6
+}

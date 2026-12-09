@@ -11,7 +11,17 @@ original results below remain historical observations. The current pilot uses a
 v2 contract; its fresh capture and the separate production revalidation event
 must not be attributed to the original producers. D1–D11 remain unchanged.
 
-## 1. Evidence identities and claims
+The fresh [v2 pilot receipt](evidence/linux-amd64-v2/receipt.json) records **20
+scenarios, 26 phases and 74 independent instruction observations**, all matching
+their authored contract. The separate
+[production verification event](specimens/rec1a-observation-verification.json)
+passes all four structured observation contracts without native execution.
+Both use committed producer `5ad89c63714025b054042e09585ee26e2800fd91`.
+See the [REC.1a outcomes](rec1a.md#recorded-rec1a-qualification) and
+[new check record](checks/rec1a-verification.json) for identities, negative controls,
+replay results and limits.
+
+## 1. Original REC.1 evidence identities and claims
 
 | Record | Identity and scope |
 | --- | --- |

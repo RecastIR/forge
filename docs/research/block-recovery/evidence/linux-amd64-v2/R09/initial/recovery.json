@@ -1,0 +1,99 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "a6111c593aad38419419d1205c8176308ec638c3615ebff974b9af3c2a5fc6f9",
+  "recovery_key": "fb87ed475442e47ce044b7b8c89dd1fd62e8e1f0d0fa5978c4f29ea5d7cee4b3",
+  "fragment_sha256": "ab9622c9cfb82e7656a7c79622377df68c2e05a7fcf7f42576807d94c6fc6c6c",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "5ad3e775542f861a3b845de18a6cf9033ed5ada69a4e4987d57187bcaae05e0b",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "eb04",
+      "mnemonic": "jmp",
+      "flow": "direct-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "1be2be0a7008dac250a00b47644f73ce954c85047b4f4a1257531cdd9b9c5b1d",
+      "rva": 4102,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-direct-jump",
+          "source": "5ad3e775542f861a3b845de18a6cf9033ed5ada69a4e4987d57187bcaae05e0b"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "c2bc11220871be4d5596cc7977f0f02f6352cd51bcb972302ba9ff62f3399d05",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "c7414ddfc10f1327a26506e2f62291e26bbe4e5415d636849ac03c6f8d05277c",
+      "start_rva": 4102,
+      "end_rva": 4103,
+      "instruction_rvas": [
+        4102
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "direct-jump",
+      "target_rva": 4102,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4102,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [
+    {
+      "start_rva": 4098,
+      "end_rva": 4102
+    }
+  ],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 2,
+  "repeated_requests": 0,
+  "unresolved_destinations": 0
+}

@@ -1,0 +1,8 @@
+
+R11/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	e9 fb 0f 00 00                                  	jmp    0x2000

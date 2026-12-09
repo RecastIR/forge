@@ -161,6 +161,7 @@ production sources that differ from that baseline, including the integrated
 current-main tree. REC.1a uses retained-observation validation; a new native
 execution is unnecessary for this correction. The original recipe and producer
 remain recoverable at `d82e9b4ee58310348c8a45172f9d40174c8fc782`.
+Run the historical one-file invocation below from a checkout of that producer.
 
 Use **Go 1.27.4**, the exact **LLVM 23.1.5** distribution identified by the
 retained tool hashes, and a Linux x86-64 host with the LLVM distribution's
@@ -175,8 +176,6 @@ export GOTOOLCHAIN=local
 export GOPROXY=off
 export GOSUMDB=off
 go run docs/research/block-recovery/specimens/reproduce.go \
-  docs/research/block-recovery/specimens/observations.go \
-  docs/research/block-recovery/specimens/verify_observations.go \
   -root "$PWD" \
   -llvm-bin /absolute/path/to/llvm-23.1.5/bin \
   -out "$PWD/build/tmp/rec1-production-capture"
@@ -204,11 +203,13 @@ host assignments or CI allocation. The probe's purpose is exercising actual
 recovery policy before native code generation, where the APIs have no Darwin
 execution dependency.
 
-The REC.1a capture entry point applies the shared structured validator to all
-four serialized outcomes after the C++ driver exits. It checks both exact
-rejections, all disjoint counts, required fields and case coverage, and compares
-all regenerated PE/source digests against the frozen inputs.
-The final capture also retains raw `production-recovery.stdout` and independent
+The current REC.1a native entry point compiles `reproduce.go`, `observations.go`
+and `verify_observations.go` together. It applies the shared structured validator
+to all four serialized outcomes after the C++ driver exits, checking exact
+rejections, disjoint counts, required fields, case coverage and regenerated
+PE/source digests. Its baseline guard remains in force. REC.1a exercised this
+validator through retained-output verification, without a fresh native capture.
+The original capture retains raw `production-recovery.stdout` and independent
 LLVM disassembly for review.
 
 **Accepted capture:** producer

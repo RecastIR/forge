@@ -174,3 +174,16 @@ new receipts. Its existing baseline guard still rejects production sources that
 differ from `9860bc2bac5a7536ffa863abd8b00b4685ccf24b`; the integrated current-main
 tree does not qualify for that old build recipe. REC.1a therefore uses the
 retained-validation path above and makes no current-main native execution claim.
+
+## Recorded validation event
+
+The accepted [REC.1a event](rec1a-observation-verification.json) was produced by
+the actual prepared validator from commit
+`5ad89c63714025b054042e09585ee26e2800fd91`. Its SHA-256 is
+`eb7264bc646b0479fed77f3977f91a0275237eb084e1929f0cc05981a637e66b`.
+It passes all four contracts, verifies 79 historical source identities and binds
+nine retained capture inputs. The original native receipt is unchanged.
+The [correction record](../rec1a.md#recorded-rec1a-qualification) and
+[command record](../checks/rec1a-verification.json) distinguish this new
+validation from the original native execution and retain the actual build and
+verification outcomes.

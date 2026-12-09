@@ -1,0 +1,8 @@
+
+R06e/overlapping-candidates/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001009 <.data+0x9>:
+    1009:	c3                                              	ret

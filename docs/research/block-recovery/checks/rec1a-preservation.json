@@ -547,5 +547,10 @@
     }
   ],
   "d1_d11_section_sha256": "b09a62b0140891c842dff4fdefe1a7eae39376a861e0a12f6be489cb264d58b1",
-  "scope": "Original accepted and failed/development captures, original input contract and PE inputs, original producer history bundle, unchanged native observer, and D1\u2013D11 decision text. Changes to current research producer/validator are recorded separately."
+  "scope": "Original accepted and failed/development captures, original input contract and PE inputs, original producer history bundle, unchanged native observer, and D1–D11 decision text. Changes to current research producer/validator are recorded separately.",
+  "d1_d11_section_selection": {
+    "after_heading_line": "## 10. Decision recommendations D1–D11",
+    "before_heading_line": "## 11. Incremental implementation and migration proposal",
+    "include_intervening_blank_lines": true
+  }
 }
