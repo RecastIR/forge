@@ -43,7 +43,7 @@ the original inventory and evidence are unchanged.
 | Independent native prerequisite validation, actual LLVM tool compatibility and supplementary Linux body/bridge binding | CPU.3c.1 hardening of the existing evidence owners; versioned fresh records preserve historical contract limits |
 | Mixed-width, carry/borrow, flag, shift, join and stack/call sequence projections | CPU.3d bounded sequence claims through the existing ordinary owners; supplemental experiments do not fill missing native/hosted evidence |
 | General definedness-mask engine, input generator, fuzzer, complete state observer or dependency graph | Deferred; no current implementation claim |
-| Fault, partial commitment and retry observations | Concrete CPU.3e consumers coordinated with CPU.2/EXEC, CPU.4 and MEM |
+| Bounded managed fault, byte-effect and REP progress observations | CPU.3e consumer through the existing process owner; successful crossing, retry and complete terminal state remain blocked on their authoritative implementations |
 | Overall x64 certification or retrospective qualification of existing admission | Not established |
 
 ## Adopted decisions
@@ -224,6 +224,15 @@ participating instructions. Both fixture configurations, both target IR variants
 and matching Wine references are required. Existing instruction-form debt and
 fresh v3 CPU.3c capture requirements remain.
 [Scope, controls and evidence](research/cpu3d-implementation.md)
+
+CPU.3e adds five bounded managed observation/sequence claims through the existing
+`guest_process` owner. Raw receipts retain the exact input matrix, baseline/O2
+commands, tagged outcomes, selected private byte/progress observations and an
+independent reference. Native Dev/Sanitize results require their existing hosted
+producer binding. Unsupported crossing rejection qualifies rejection only;
+successful MEM.2b loads, MEM.3 retry and unavailable terminal state remain
+separate blocked obligations. The original thirteen named selections and fresh
+v3 requirements are preserved. [Scope and evidence](research/cpu3e-implementation.md)
 
 The shared
 assembly file is bound in full so changes to its initialization and projection
