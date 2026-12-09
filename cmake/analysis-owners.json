@@ -179,6 +179,22 @@
       ]
     }
   },
+  "runtime/src/platform/darwin/host_memory.cpp": {
+    "classification": "Darwin-specific",
+    "variants": {
+      "forge_runtime": [],
+      "runtime_memory_qualification": [
+        "mmap=forgeTestMap",
+        "munmap=forgeTestUnmap",
+        "sysconf=forgeTestSysconf"
+      ],
+      "runtime_reservation": [
+        "mmap=forgeTestMap",
+        "munmap=forgeTestUnmap",
+        "sysconf=forgeTestSysconf"
+      ]
+    }
+  },
   "runtime/src/platform/darwin/io.cpp": "Darwin-specific",
   "runtime/src/platform/darwin/output.cpp": "Darwin-specific",
   "runtime/src/platform/darwin/startup.cpp": "Darwin-specific",
@@ -307,7 +323,8 @@
       "backend_lifetime": [],
       "runtime_host_output": [],
       "runtime_memory_qualification": [],
-      "runtime_process_admission": []
+      "runtime_process_admission": [],
+      "runtime_reservation": []
     }
   },
   "tests/support/checked_memory.cpp": "Darwin-specific",
@@ -324,6 +341,13 @@
   "tests/support/memory_model.cpp": "platform-sensitive",
   "tests/support/memory_trace.cpp": "platform-sensitive",
   "tests/support/native_harness.cpp": "platform-sensitive",
+  "tests/support/native_injection.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "runtime_memory_qualification": [],
+      "runtime_reservation": []
+    }
+  },
   "tests/support/process.cpp": "Darwin-specific",
   "tests/support/register_state.cpp": "platform-sensitive",
   "tests/support/runtime_pairs.cpp": "platform-sensitive",
@@ -360,6 +384,7 @@
   "tests/unit/runtime_page_state.cpp": "platform-sensitive",
   "tests/unit/runtime_process.cpp": "platform-sensitive",
   "tests/unit/runtime_process_admission.cpp": "platform-sensitive",
+  "tests/unit/runtime_reservation.cpp": "platform-sensitive",
   "tests/unit/runtime_retirement.cpp": "platform-sensitive",
   "tests/unit/runtime_service_state.cpp": "platform-sensitive",
   "tests/unit/runtime_sleep_adapter.cpp": "platform-sensitive",

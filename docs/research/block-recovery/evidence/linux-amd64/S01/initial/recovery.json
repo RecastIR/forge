@@ -1,0 +1,145 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "d94abb4b536c8e58d82a2fe0c04e16dc48e25d18777f41907ae8dbceaf2cbe05",
+  "recovery_key": "3516d2b76e33c5cc832fad6d7b77b38a7123e09fbe35bdbd69e1878e073d176e",
+  "fragment_sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37",
+  "entries": [
+    {
+      "rva": 16384,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    },
+    {
+      "rva": 16388,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "4cb742734d651dc44e549ddd5eff9682590e8b2c00a17d52ccf7612920a0d4b1",
+      "rva": 16384,
+      "size": 2,
+      "bytes_hex": "eb06",
+      "mnemonic": "jmp",
+      "flow": "direct-jump",
+      "provenance": [
+        {
+          "rva": 16384,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "820d40ce291bf563d33bb4ef05a0f370a9278ebdd08516a98e208bc06f035b10",
+      "rva": 16388,
+      "size": 2,
+      "bytes_hex": "eb02",
+      "mnemonic": "jmp",
+      "flow": "direct-jump",
+      "provenance": [
+        {
+          "rva": 16388,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "498f217476f441b1c261013197d042ae9768ac0555abb00d5c0ea2b3b91e7ebd",
+      "rva": 16392,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 16384,
+          "kind": "decoded-direct-jump",
+          "source": "4cb742734d651dc44e549ddd5eff9682590e8b2c00a17d52ccf7612920a0d4b1"
+        },
+        {
+          "rva": 16388,
+          "kind": "decoded-direct-jump",
+          "source": "820d40ce291bf563d33bb4ef05a0f370a9278ebdd08516a98e208bc06f035b10"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "a09625141508f7e02b23fe08e2be016ee76f4403962644b41bd0cf114f2b6c94",
+      "start_rva": 16384,
+      "end_rva": 16386,
+      "instruction_rvas": [
+        16384
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "6ed56b029241811064ab542f7054d45ef70d280dee4a574aa2cc8c1cac76229c",
+      "start_rva": 16388,
+      "end_rva": 16390,
+      "instruction_rvas": [
+        16388
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "e5858fe041280eb9f558122e1b7cc9ea6add4df7723c134f3d1f1996b22b0767",
+      "start_rva": 16392,
+      "end_rva": 16393,
+      "instruction_rvas": [
+        16392
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 16384,
+      "kind": "direct-jump",
+      "target_rva": 16392,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 16388,
+      "kind": "direct-jump",
+      "target_rva": 16392,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 16392,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [
+    {
+      "start_rva": 16386,
+      "end_rva": 16388
+    },
+    {
+      "start_rva": 16390,
+      "end_rva": 16392
+    }
+  ],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 3,
+  "repeated_requests": 1,
+  "unresolved_destinations": 0
+}

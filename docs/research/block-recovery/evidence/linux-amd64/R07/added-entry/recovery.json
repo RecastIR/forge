@@ -1,0 +1,127 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "47b9f7b3907f1d9a23c25b80d6af1cfcf2f649fca7968026a351e9550d765fa5",
+  "recovery_key": "7ecb4ecc0f1817afa18d1e61ca2cfef15c71d9819e7ea7e43204573f8e351c48",
+  "fragment_sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    },
+    {
+      "rva": 4097,
+      "kind": "additional-entry",
+      "source": "later controlled discovery"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "de701a8ad519df5d9d3782099940dbfa5dd28f4f715e9a99666888b62955cca8",
+      "rva": 4096,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "43f37839110733bf106de51c538fa2af0f08042babea066995c68dd49ab52352",
+      "rva": 4097,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-sequential",
+          "source": "de701a8ad519df5d9d3782099940dbfa5dd28f4f715e9a99666888b62955cca8"
+        },
+        {
+          "rva": 4097,
+          "kind": "additional-entry",
+          "source": "later controlled discovery"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "83d9f7f06f368287997eac298239b8a86c8fa4910f7ff34cee60acc68cb37403",
+      "rva": 4098,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4097,
+          "kind": "decoded-sequential",
+          "source": "43f37839110733bf106de51c538fa2af0f08042babea066995c68dd49ab52352"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "f3ba6c64552ea1cd6c2184e12b5b687009ffeaca401b5159f73280f1c21c1c8f",
+      "start_rva": 4096,
+      "end_rva": 4097,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "05f5121c3c50bbf280eeed4372bc4da44bb5ecb067f05005966ed948e4a4a2a0",
+      "start_rva": 4097,
+      "end_rva": 4099,
+      "instruction_rvas": [
+        4097,
+        4098
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "sequential",
+      "target_rva": 4097,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4097,
+      "kind": "sequential",
+      "target_rva": 4098,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4098,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 3,
+  "repeated_requests": 1,
+  "unresolved_destinations": 0
+}

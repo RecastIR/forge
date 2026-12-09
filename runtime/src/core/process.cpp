@@ -399,13 +399,14 @@ namespace forge::runtime {
         return FORGE_RT_OK;
     }
 
-    void ProcessImage::retire() noexcept {
+    forge_rt_status ProcessImage::retire() noexcept {
         // Rollback and close are quiescent. Release borrows while every descriptor,
         // stack, claim word and mapped byte is still owned by the occurrence.
-        instance.addressSpace.retire();
+        const auto status = instance.addressSpace.retire();
         instance.threads.clear();
         instance.managedExecution = nullptr;
         instance.windows = nullptr;
+        return status;
     }
 
     forge_rt_status checkManagedInvocation(const forge_rt_instance &owner,

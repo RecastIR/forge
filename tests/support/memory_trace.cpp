@@ -199,7 +199,8 @@ namespace forge::test {
                                                         {"enomem", Kind::Enomem},
                                                         {"invalid", Kind::Invalid},
                                                         {"lost", Kind::Lost},
-                                                        {"described", Kind::Described}};
+                                                        {"described", Kind::Described},
+                                                        {"conflict", Kind::Conflict}};
 
             for (const auto &[text, kind] : words) {
                 if (word == text) {
@@ -330,6 +331,36 @@ namespace forge::test {
                 return op;
             }
 
+            if (word == "reserve" && (count == 3 || count == 5)) {
+                const auto size = value(2);
+                const auto name = address(tokens[1]);
+                const auto requested = count == 5 ? at(4) : std::optional<TraceAddress>{};
+
+                if (!size || !name || name->offset != 0 || tokens[1] == "image" ||
+                    (count == 5 && (tokens[3] != "at" || !requested))) {
+                    return {};
+                }
+
+                op.operation = TraceOperation::Reserve;
+                op.name = tokens[1];
+                op.size = *size;
+                op.placed = count == 5;
+                op.address = requested.value_or(TraceAddress{});
+                return op;
+            }
+
+            if (word == "release" && count == 2) {
+                const auto where = at(1);
+
+                if (!where) {
+                    return {};
+                }
+
+                op.operation = TraceOperation::Release;
+                op.address = *where;
+                return op;
+            }
+
             if (word == "limit" && count == 2) {
                 op.operation = TraceOperation::Limit;
                 op.relative = tokens[1][0] == '+';
@@ -346,7 +377,8 @@ namespace forge::test {
             const std::pair<const char *, TraceOperation> counters[]{
                 {"identities", TraceOperation::Identities},
                 {"backing-identities", TraceOperation::BackingIdentities},
-                {"inject", TraceOperation::Inject}};
+                {"inject", TraceOperation::Inject},
+                {"inject-native", TraceOperation::InjectNative}};
 
             for (const auto &[text, kind] : counters) {
                 if (word == text && count == 2 && !op.expected) {
@@ -561,6 +593,8 @@ namespace forge::test {
             return "lost";
         case Kind::Described:
             return "described";
+        case Kind::Conflict:
+            return "conflict";
         }
 
         return "?";
@@ -648,6 +682,17 @@ namespace forge::test {
             case TraceOperation::Free:
                 text += "free " + addressText(op.address);
                 break;
+            case TraceOperation::Reserve:
+                text += "reserve " + op.name + " " + hex(op.size);
+
+                if (op.placed) {
+                    text += " at " + addressText(op.address);
+                }
+
+                break;
+            case TraceOperation::Release:
+                text += "release " + addressText(op.address);
+                break;
             case TraceOperation::Limit:
                 text += "limit " + std::string(op.relative ? "+" : "") + hex(op.number);
                 break;
@@ -659,6 +704,9 @@ namespace forge::test {
                 break;
             case TraceOperation::Inject:
                 text += "inject " + std::to_string(op.number);
+                break;
+            case TraceOperation::InjectNative:
+                text += "inject-native " + std::to_string(op.number);
                 break;
             }
 

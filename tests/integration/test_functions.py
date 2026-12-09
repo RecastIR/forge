@@ -1330,6 +1330,91 @@ class WritableCode(Case):
         p, _ = self.lift(image, "wc_root", code=1)
         self.assertEqual(json.loads(p.stderr)["code"], "ENTRY_RELOCATION_OVERLAP")
 
+    def test_writable_target_diagnostics_through_independent_oracle(self):
+        from cli_case import FORGE
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        import differential as diff
+        sys.path.pop(0)
+        ir = self.dir / diff.CANONICAL_IR
+        ir.parent.mkdir()
+        for path, (root, target, code, _) in self.INVENTORY.items():
+            with self.subTest(path=path):
+                image = self.image(None)
+                selected = diff.analyze(FORGE, image, root, self.dir)
+                diff.lift(FORGE, image, {"signature": "i64(i64,i64)"}, selected, ir)
+                self.assertTrue(ir.is_file())
+                ir.unlink()
+                image = self.image(".wcode")
+                selected = diff.analyze(FORGE, image, root, self.dir)
+                with self.assertRaisesRegex(diff.Unsupported, code):
+                    diff.lift(FORGE, image, {"signature": "i64(i64,i64)"}, selected, ir)
+                self.assertFalse(ir.exists())
+                if target is None:
+                    continue
+                kind = "inferred_leaf" if path == "inferred_leaf" else "recorded"
+                raw = (self.dir / "lifting.log").read_bytes()
+                observed = diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                                                                 target_rva=self.exports[target], target_kind=kind)
+                self.assertEqual((observed.writable_code, observed.recorded), (True, kind == "recorded"))
+                # Keep the actual source bytes, eligible caller and generic code.
+                # A different target, a missing edge, and a root/callee substitution
+                # must each invalidate the specific writable-target claim.
+                original = json.loads(raw)
+                for changed in (dict(branch_target=self.exports[target] + 1), dict(branch_target=None),
+                                dict(function_rva=hex(self.exports[target]))):
+                    forged = dict(original, context=dict(original["context"], **changed))
+                    if forged["context"].get("branch_target") is None:
+                        del forged["context"]["branch_target"]
+                    with self.subTest(changed=changed), self.assertRaises(ValueError):
+                        diff.validate_writable_target_failure((json.dumps(forged) + "\n").encode(),
+                                                               image, selected, ir, FORGE,
+                                                               target_rva=self.exports[target], target_kind=kind)
+                inspection = diff.read_json(self.dir / "inspect.json")
+                section, = (s for s in inspection["modules"][0]["sections"] if s["name"] == ".wcode")
+                section["permissions"] = "r-x"
+                (self.dir / "inspect.json").write_text(json.dumps(inspection))
+                with self.assertRaisesRegex(ValueError, "contradicts the PE snapshot"):
+                    diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                                                           target_rva=self.exports[target], target_kind=kind)
+
+    def test_specialized_writable_targets_through_independent_oracle(self):
+        from cli_case import FORGE
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        import differential as diff
+        sys.path.pop(0)
+        ir = self.dir / diff.CANONICAL_IR
+        ir.parent.mkdir()
+        for mechanism, kind in (("forward", "recorded"), ("forward", "inferred"),
+                                 ("thunk_call", "import_thunk"), ("thunk_tail", "import_thunk")):
+            with self.subTest(mechanism=mechanism, kind=kind):
+                suffix = f"{mechanism}-{kind}" if mechanism == "forward" else mechanism
+                original = (FIXTURES / f"executable-stable-{suffix}.exe").read_bytes()
+                image = self.dir / "specialized.exe"
+                image.write_bytes(original)
+                root = f"{mechanism}_root"
+                selected = diff.analyze(FORGE, image, root, self.dir)
+                module = diff.read_json(self.dir / "inspect.json")["modules"][0]
+                exports = {name: int(row["rva"], 16) for row in module["exports"] for name in row["names"]}
+                target = exports["import_target" if kind == "import_thunk" else f"{kind}_target"]
+                case = {"signature": "i64(i64,i64)", "harness": "runtime_pairs", "checked_memory": True}
+                diff.lift(FORGE, image, case, selected, ir)
+                ir.unlink()
+                data = bytearray(original)
+                layout = Layout(data)
+                flags = layout.section_header(target) + 36
+                struct.pack_into("<I", data, flags, layout.u32(flags) | IMAGE_SCN_MEM_WRITE)
+                image.write_bytes(data)
+                selected = diff.analyze(FORGE, image, root, self.dir)
+                code = "LIFT_INVALID_CALL_TARGET" if mechanism == "forward" else "LIFT_UNSUPPORTED_CONTROL_FLOW"
+                with self.assertRaisesRegex(ValueError, code):
+                    diff.lift(FORGE, image, case, selected, ir)
+                self.assertFalse(ir.exists())
+                raw = (self.dir / "lifting.log").read_bytes()
+                observed = diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                                                                 target_rva=target,
+                                                                 target_kind="inferred_leaf" if kind == "inferred" else kind)
+                self.assertTrue(observed.writable_code)
+
 
 if __name__ == "__main__":
     # WritableCode runs with Lift, so the CTest registration that observation contracts bind stays unchanged.

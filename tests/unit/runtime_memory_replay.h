@@ -43,6 +43,7 @@ namespace forge::test {
     struct ReplayedOp {
         TraceOutcome outcome;
         uint64_t attempts = 0;
+        uint64_t nativeAttempts = 0; // Host mapping acquisitions, including refused ones.
         bool injected = false, consumed = false;
         std::vector<AllocationRecord> records;
         // Ordinals whose blocks hold the canonical start of a runtime-owned backing that the

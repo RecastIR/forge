@@ -913,6 +913,69 @@ namespace {
         rejectRun(process.get(), FORGE_RT_INVALID_STATE);
     }
 
+    // Versions 1-8 all reach the same bindRegions and address-space admission. Extended
+    // metadata supplies valid prerequisites, so only executable backing differs on refusal.
+    void checkExecutableBackingVersions() {
+        constexpr uint64_t imageBase = 0x150000000;
+        const std::array<uint8_t, 8> code{0xc3};
+        const forge_rt_fragment contents{0, code.size(), code.data()};
+        const forge_rt_section_protection sections[]{
+            {0x1000, 0x1000, FORGE_RT_READ | FORGE_RT_EXECUTE},
+            {0x2000, 0x1000, FORGE_RT_READ | FORGE_RT_WRITE | FORGE_RT_LOADER_MAY_WRITE},
+        };
+        const forge_rt_loader_pages pages{0x2000, 0x2000};
+        const forge_rt_region_template rows[]{
+            {imageBase + 0x1000, 8, 0, 0, FORGE_RT_READ | FORGE_RT_EXECUTE},
+            {imageBase + 0x2000, 8, 1, 0, FORGE_RT_READ | FORGE_RT_WRITE},
+        };
+
+        for (uint32_t version = FORGE_RT_ARTIFACT_VERSION;
+             version <= FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION; ++version) {
+            forge_rt_backing templates[]{{8, nullptr, &contents, 1}, {8, nullptr, nullptr, 0}};
+            forge_rt_loader_pages_artifact extended{};
+            auto &protection = extended.header.protection;
+            auto &named = protection.pe.functions.crt.named;
+            auto &artifact = named.artifact;
+            artifact = {version,
+                        imageBase,
+                        0x3000,
+                        0x1000,
+                        0x1000,
+                        templates,
+                        2,
+                        rows,
+                        2,
+                        nullptr,
+                        0,
+                        [](forge_rt_execution *execution) {
+                            execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+                        }};
+            named.executableName = "executable-backing.exe";
+            protection.pe.subsystem = 3;
+            protection.sections = sections;
+            protection.sectionCount = std::size(sections);
+            extended.header.sizeOfHeaders = 0x200;
+            extended.pages = &pages;
+            extended.pageRunCount = 1;
+            const auto process = create();
+
+            REQUIRE(forge_rt_process_register(process.get(), &artifact) ==
+                    FORGE_RT_INVALID_ARGUMENT);
+            expectState(process.get(), FORGE_RT_PROCESS_CREATED);
+            rejectRun(process.get(), FORGE_RT_INVALID_STATE);
+            REQUIRE(code[0] == 0xc3);
+
+            // The same process and descriptor retry after correcting the unborrowed backing.
+            templates[0] = {8, code.data(), nullptr, 0};
+            REQUIRE(forge_rt_process_register(process.get(), &artifact) == FORGE_RT_OK);
+            expectState(process.get(), FORGE_RT_PROCESS_READY);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process.get(), nullptr, &result) == FORGE_RT_OK);
+            REQUIRE(result.kind == FORGE_RT_RETURNED && result.status == FORGE_RT_OK &&
+                    result.value == 42 && code[0] == 0xc3);
+        }
+    }
+
     void checkInvalidExitCode() {
         const auto artifact = artifactWith([](forge_rt_execution *execution) {
             execution->result = {FORGE_RT_EXIT_PROCESS, FORGE_RT_OK, UINT64_C(0x100000000), {}, 0};
@@ -1084,6 +1147,7 @@ namespace {
 void testRuntimeProcess() {
     checkCloseCreated();
     checkRegistration();
+    checkExecutableBackingVersions();
     checkParameters();
     checkHeap();
     checkHeapBudgetRefund();

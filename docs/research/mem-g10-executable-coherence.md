@@ -1,9 +1,12 @@
 # MEM.G10 — Executable-content immutability and compiled-code coherence
 
-**Status: implemented enforcement for the stated scope.** The authoritative contract is
+**Status: MEM.G10a implementation corrected; production qualification outstanding.**
+The authoritative contract is
 [Executable-content stability](../guest-memory-architecture.md#executable-content-stability-contract).
-This report keeps the baseline reproduction, the admission-path inventory and the
-validation record. Source observations of the previous behaviour refer to Forge `main` at
+Sections 1–8 retain the original MEM.G10 observations and their limitations; they
+are historical, not qualification of MEM.G10a. [Section 9](#9-memg10a-correction)
+records the correction, revised inventory and outstanding gates. Source
+observations of the original behaviour refer to Forge `main` at
 [`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`](https://github.com/RecastIR/forge/commit/9860bc2bac5a7536ffa863abd8b00b4685ccf24b).
 Results of the corrected behaviour were observed on the MEM.G10 change itself, on
 macOS ARM64 with the `dev` preset. They are not a qualification of later revisions.
@@ -157,3 +160,236 @@ PATCH.2 compiles a validated derived snapshot. Its derived code is admitted by t
 recovery and registration rules as an original image, so PATCH.2 needs no write check of its
 own. It must keep derived code in non-writable executable sections, bind BUILD identities to
 the derived snapshot and introduce no runtime code mutation.
+
+## 9. MEM.G10a correction
+
+MEM.G10a continues reviewed PR head `9b929a77ccfb188379aaa5b3058c0a03a50f877a`
+and reconciles accepted main `b06c66cd9e666cdee283a2a3d5b68b6f16344db0`, including
+MEM.2b.1, EXEC.2b.2, CONC.2a, REC.1a and the intervening CPU/BUILD contracts.
+The three corrections share the existing REC, MEM and qualification owners.
+There is no new execution mode, public ABI, backing authority or evidence ledger.
+
+### F1: admission reproduction and immutable backing
+
+The bounded [probe](mem-g10-executable-coherence/backing_probe.cpp) links unchanged
+against each revision's own runtime and headers. Its
+[baseline observations](mem-g10-executable-coherence/baseline-backing.jsonl)
+come from the exact reviewed PR. The corrected observations and command/source
+identities are retained alongside them in the validation capture. These are
+admission-contract observations; no stale-code execution defect is claimed.
+All seven probes request an RX row and publish **no existing writable view**.
+
+| Case | Backing kind / owner | Writable claim | Reviewed result | Corrected result | Stability contract |
+| --- | --- | --- | --- | --- | --- |
+| Borrowed executable row | External borrowed storage / host | Null | Accept | Accept | Explicit host immutable-backing guarantee for the complete borrow |
+| Borrowed executable row with mutable claim | External borrowed storage / host | Non-null | Accept; claim acquired | `FORGE_RT_INVALID_ARGUMENT` | A writable-backing representation cannot establish immutable code |
+| Internal immutable template | `ImageTemplate` / `Artifact` | Null | Accept | Accept | Internal source and row must agree with immutable artifact ownership |
+| Internal mutable template | `ImageTemplate` / `Occurrence` | Non-null | Accept; claim acquired | `FORGE_RT_INTERNAL_ERROR` | An internal owner contradicts its executable backing invariant |
+| Internal mutable template, no published writable alias | `ImageTemplate` / `Occurrence` | Null | Accept | `FORGE_RT_INTERNAL_ERROR` | Neither an absent claim nor an absent writable view changes the source owner |
+| Managed immutable template | Artifact `immutableBytes`, borrowed | Null | Accept; ready | Accept; ready | Managed registration uses the same immutable source model |
+| Managed mutable per-process copy | Occurrence-owned copy | Internal mutable claim | `FORGE_RT_INVALID_ARGUMENT`; created | Same | Existing external artifact validation refuses mutable executable backing |
+
+`AddressSpace::admit` rejects an executable borrowed host row with a writable
+claim. `validLayout` also validates each internal executable row against the
+source's kind, owner, claim and backing-relative extent. Only `ImageTemplate` /
+`Artifact` / null claim establishes the current internal immutable representation.
+A malformed internal owner keeps `FORGE_RT_INTERNAL_ERROR`, including a missing
+layout with an executable claim. `ProcessImage::bindRegions` preserves the
+caller-facing invalid-argument classification for incompatible artifact templates.
+
+These checks precede claim acquisition, record preparation/publication,
+commitment charging, stack publication and visible execution admission. The
+existing shared path covers explicit `forge_rt_register_image`, `forge_rt_enter`
+including lazy registration, internal layouts and managed registration. Already
+attached images rely on their previously validated, immutable descriptor borrow.
+Changing a live descriptor violates that borrow; it is not a supported admission
+update. Managed artifact versions 1–8 have explicit paired rejection and corrected
+same-process retry controls. No version or layout size changes.
+
+Backing ownership, backing kind, source extent, writable claim, view ceiling,
+effective page protection and lifetime remain separate facts. Ordinary writable
+data and read-only non-executable views of mutable backing retain their supported
+claims. RX page permissions do not make mutable content immutable.
+
+The page-state `Image` helper now names immutable backing indices explicitly.
+`checkExecuteBoundary` still proves that ordinary data can be realized beside an
+executable region without changing execution eligibility. The separate mutable
+backing negative controls cannot pass through the immutable helper accidentally.
+
+The existing native-range alias exclusion is complementary. The controls retain
+identical, partial and single-byte overlaps; both publication orders; conflicting
+rows in one request; conflicts with a live view; lent stacks; and accepted adjacent
+storage. Malformed same-request aliases return invalid argument, while conflicts
+with already live storage return mapping conflict. Internal snapshots compare
+allocation/backing/view identities and fields, source claims, page runs and
+realized pages, commitment and bytes. Borrowed rejection also preserves nonzero
+claim values and the caller's output invocation sentinel. A corrected descriptor
+can retry without losing unrelated registrations or their execution eligibility.
+
+The public runtime/process headers now require the host to preserve executable
+content for the complete applicable borrow: no external mutation, incompatible
+alias through another instance, or writable native mapping of the same underlying
+storage; stable bytes/descriptors; stack/mark separation; and stop-and-drain before
+retirement. Native address comparisons do not discover distinct mappings of the
+same physical storage. Forge neither inspects all OS mappings nor protects its
+private memory from arbitrary trusted native code.
+
+### F2: independent diagnostic observation
+
+The reviewed observer lost executable-content classification in inferred-leaf
+windows and could accept a contradictory unsupported-target identity while the
+caller bytes still matched. The retained oracle baseline capture compares that
+exact reviewed implementation with the corrected one. It is independent-oracle
+sensitivity evidence, not guest execution evidence.
+
+`SelectedFunction` now retains an `ExecutableSection` with section identity,
+file-backed bounds, raw offset, permissions and discardability for both recorded
+and inferred code. `resolve_leaf_window` preserves independently checked caller
+and target relationships, and inferred-window observations retain relocation
+facts. The focused writable-reason validator also compares section observations
+with the actual PE section table.
+
+`validate_writable_target_failure` requires a separately specified target RVA and
+recovery class. It establishes the eligible root, diagnostic-owning caller,
+reachable transfer, resolved destination, target content facts and expected
+stage/category/code. It does not interpret diagnostic text as writability, and a
+generic unsupported-control-flow code alone does not certify the writable reason.
+Wrong target, owner, opcode, site, target class, permission observation, missing
+evidence and root/callee diagnostic substitution are negative controls. Actual
+compiler diagnostics for direct recorded, LEA, guarded-cell, inferred-leaf and
+tail targets pass through this observer. Forward table targets and direct/tail
+import thunks also have actual compiler/oracle controls.
+
+The strict reason-observation profile currently covers a recorded selected root
+and either that root or an eligible recorded caller with an evidenced one-step
+incoming edge from the root. Missing/deeper ownership evidence and unsupported
+register-resolution shapes fail closed. Guarded-cell proof covers the existing
+bounded two-level immutable-pointer chain and null guard. Mutable or loader-written
+pointer cells and unrecorded non-thunk tails cannot supply the proof. Dedicated
+specialized fixtures independently specify callback and other table obligations;
+the strict reason observer does not claim to decode every recovery shape.
+
+Precedence remains path-specific. Recorded direct/LEA/cell targets retain
+relocation rejection before writable-code rejection. Inferred windows, tails and
+specialized immutable-section gates reject incompatible content before decoding.
+An invalid/ambiguous record, unmapped extent, unsupported unwind version, chained
+fragment, DLL restriction or oversized function cannot be used to certify an
+isolated writable target. PE-entry retains its separate whole-image startup gate.
+The compiler's diagnostic ordering and public diagnostic schema did not change.
+
+### F3: specialized gate inventory
+
+`tests/fixtures/executable-stable-targets.s` is a dedicated fixture. Its immutable
+root remains in `.text`; target instructions live in a separate executable section.
+Negative variants change the target section's write permission only. They preserve
+valid table, callback, import and relocation prerequisites. Existing reference
+fixtures are unchanged. Positive process-artifact IR assertions establish that the
+specific target/mechanism was recovered. Each negative checks the expected owner,
+site/target context, incomplete recovery and preservation of a prior output file.
+
+| Path / meaningful target roles | Existing authoritative boundary | Immutable positives | Writable negatives | Required diagnostic |
+| --- | --- | --- | --- | --- |
+| Count-bounded table: recorded + inferred | `GroupDiscovery::admitTableTarget` | 2 | 2 | `LIFT_INVALID_CALL_TARGET`; bounded table target outside immutable executable code |
+| Sentinel table: recorded + inferred | Same | 2 | 2 | Same |
+| Forward range: recorded + inferred | Same | 2 | 2 | Same |
+| Persistent cursor: recorded + inferred | Same | 2 | 2 | Same |
+| Initializer: recorded + inferred | `GroupDiscovery::admitCallback` | 2 | 2 | `LIFT_INVALID_CALL_TARGET`; initializer target requires immutable executable bytes |
+| Termination: recorded + inferred | Same | 2 | 2 | `LIFT_INVALID_CALL_TARGET`; termination callback requires immutable executable bytes |
+| Direct import thunk | `GroupDiscovery::bindImportThunk` | 1 | 1 | `LIFT_UNSUPPORTED_CONTROL_FLOW`; import thunk overlaps mutable, loader-written, relocated or recorded code |
+| Tail import thunk | Earlier `validateCallee` immutable-target gate | 1 | 1 | `LIFT_UNSUPPORTED_CONTROL_FLOW`; tail jump requires immutable target code |
+| Local jump-table dispatch | `JumpTableReader::targets`, validated function extent | 1 | — | Accepted within immutable validated function |
+| External jump-table destination | Existing validated-function extent gate | — | — | Immutable and writable external targets both reject as destination outside validated function |
+
+Totals are **15 admitted IR configurations, 14 isolated writable-target
+rejections, and two explicit cross-function jump exclusions**. The 15 positive
+execution controls are also in the existing native suite; portable IR success is
+not their native execution qualification.
+
+A jump-table destination must lie inside the validated function extent, and that
+extent must map into one executable section. A separate writable destination
+beside an immutable root therefore cannot currently contribute executable
+behavior. The paired external-target controls establish this prerequisite
+boundary; they do not pretend to reach a downstream writable-code gate. REC owns
+any future expansion beyond the current function extent. TLS callbacks and SEH
+handlers likewise retain their existing unsupported admission boundaries and are
+not newly admitted or claimed as executed by this correction.
+
+### Reconfirmed access-path ownership
+
+| Dependency or access | Authoritative owner / guarantee | Applicable evidence and limit |
+| --- | --- | --- |
+| Selected root and recorded callee extents | REC `validateFunction` and caller recovery | WritableCode actual compiler/oracle controls; region-specific policy retained |
+| Inferred leaves and return probes | REC `LeafRecovery::window` | WritableCode and inferred-window observer controls |
+| Specialized targets | REC table/callback/thunk/jump owners above | Dedicated paired fixture inventory; exclusions explicit |
+| Loader writes and relocation overlap | PE facts and REC extent validation | Existing relocation/loader tests plus oracle precedence controls; no new code write path |
+| Code-as-data reads | Existing image planning and immutable source snapshots | Recovery/process suites; no read authority introduced |
+| Static direct guest accesses | Compiler image planning and existing view ceilings | Existing lifting and memory controls; ordinary data remains mutable |
+| Checked scalar access and guest copies | MEM resolution/copy permission checks | Runtime memory contract, unchanged code bytes after refused writes |
+| Runtime-provider output buffers | Existing checked guest access | Runtime host-output and service suites; native service execution still requires native qualification |
+| Effective page protection | MEM page state, Win32 adapter | Execute-boundary and page-state controls preserve adjacent ordinary data |
+| Backing aliases | MEM shared native-range checker plus host contract | Both orders, exact/partial/byte overlap, request/live distinction and adjacency; distinct native mappings remain a host obligation |
+| Stack publication and marks | MEM admission with EXEC invocation lifetime | Lent-stack conflicts, failure atomicity and unchanged output invocation |
+| Artifact registration | MEM shared admission and `ProcessImage::bindRegions` | Borrowed/internal/managed controls, versions 1–8, retry after correction |
+| Embedding lifetime | Host borrow; MEM registration; EXEC stop-and-drain | Public obligations and existing detach/retirement tests; arbitrary host mutation excluded |
+| Retirement and detach | Existing MEM/EXEC ownership | No second lifetime or executable-content authority; native managed execution gate outstanding |
+
+### Qualification contracts and historical integrity
+
+Accepted main contains 156 historical observation contracts. All remain unchanged.
+The reviewed PR independently reused 13 ordinary `.exec2b2.v2` names with different
+source identities. Those exact PR contract objects and their original names/digests
+are retained in [parallel-contracts.json](mem-g10-executable-coherence/parallel-contracts.json),
+bound to producer `9b929a77ccfb188379aaa5b3058c0a03a50f877a` and the original
+associations-file digest. The canonical registry keeps accepted main's same-named
+records; historical PR observations are not retagged as main observations. Its five
+uniquely named managed `.memg10.v1` records also remain in the registry. This snapshot
+preserves a parallel-branch identity collision; it is not a competing qualification
+ledger or a source of current acceptance.
+
+The corrected dependency assessment adds **18 `.memg10a.v1` successors: 13 ordinary
+and five managed**, yielding 179 canonical records plus the 13 archived conflicting
+historical states. The ordinary changes bind `caller_tables.py`, `differential.py`
+and `lift_diagnostics.py`. Managed changes bind the reconciled existing evidence
+reader, fixture generator and process test owner. The actual source changes, exact
+old/new identities and transition reasons are in the existing
+`qualification-baseline.json`; 23 form projections select successors. All 26 form
+identities, semantic obligations, case inputs, definitions, observations, comparison
+policies, scopes and limitations remain unchanged. The structural comparison uses
+accepted main, not an assumed earlier count.
+
+Existing BUILD source-integrity/applicability separation and `evidence_revisions`
+are consumed unchanged. No historical benchmark digest, fixture, producer revision,
+threshold or timeout is rewritten. Structural acceptance and historical integrity
+are separate from fresh ordinary/managed execution, code-owner review and the
+hosted regression gate. A previous G10 observation does not qualify G10a.
+
+### Qualification disposition and PATCH.2
+
+Portable controls establish the corrected production admission and observer
+behavior. The retained validation capture identifies actual revisions, source and
+fixture hashes, tool versions, commands, outcomes and exclusions. Canonical native
+Debug/Release execution, differential configurations, Windows observations, fresh
+ordinary/managed successors, the complete regression gate and full applicable
+sanitizers must be evaluated for the corrected producer. Until those gates supply
+applicable evidence, **implementation correction is complete for the documented
+scope; applicable production qualification and merge readiness are outstanding**.
+
+The earlier local macOS process-group `EPERM` report remains historical. This Linux
+container ran all 242 `compilation_scalability_summary` unit cases successfully on
+both unmodified reviewed PR and accepted main. It therefore does not independently
+reproduce that sandbox failure. The old reviewed-head hosted sanitizer failure was
+a 30-second summary-test timeout; that classification is not proof of the historical
+`EPERM` cause. Current failures, if any, are retained with their own commands and
+outputs rather than relabeled environmental.
+
+PATCH.2's validated derived image enters the same region-specific function/process
+admission and the same shared runtime backing/alias boundary as an original image.
+PE-entry retains its stricter whole-image policy. PATCH needs no separate stability
+tracker, writable-code rejector, alias checker, invalidation or runtime instruction
+replacement. The per-artifact handoff in
+[binary-transformation.md](../binary-transformation.md#10-executable-content-coherence-and-memg10)
+keeps production consumption excluded until the applicable G10 native gates and
+PATCH's own qualification are complete. PATCH owns transformation identity and
+provenance; REC recovered code; MEM backing stability; EXEC execution lifetime;
+BUILD artifact compatibility. G10 is one PATCH prerequisite, not production
+transformation qualification.

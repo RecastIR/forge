@@ -44,6 +44,18 @@ FAILURE_KINDS = {
 
 
 @dataclass(frozen=True)
+class ExecutableSection:
+    """One inspected section and its complete file-backed executable extent."""
+    index: int
+    name: str
+    start: int
+    end: int
+    file_offset: int
+    permissions: str
+    discardable: bool
+
+
+@dataclass(frozen=True)
 class SelectedFunction:
     """Facts from successful AMD64 inspection and discovery of an eligible entry."""
     start: int
@@ -54,11 +66,14 @@ class SelectedFunction:
     recorded: bool = True
     # The inspected section permits guest writes to these instruction bytes.
     writable_code: bool = False
+    section: ExecutableSection = None
 
     def entry_restriction(self):
         if self.image_kind == "dll":
             return "ENTRY_DLL"
-        if self.relocation_overlap:
+        # Recorded extents are checked before their section's writability. Inferred
+        # windows reject writable code before decoding individual relocated instructions.
+        if self.recorded and self.relocation_overlap:
             return "ENTRY_RELOCATION_OVERLAP"
         if self.writable_code:
             return "ENTRY_WRITABLE_CODE"
@@ -361,6 +376,14 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             target = instruction + len(encoded) + int.from_bytes(encoded[-4:], "little", signed=True)
             if target != context["branch_target"]:
                 raise ValueError("call target disagrees with the signed displacement")
+        if (register_target is not None and code == "LIFT_UNSUPPORTED_CONTROL_FLOW" and not import_tail and not local_range
+                and context.get("opcode") in ("CALL64pcrel32", "CALL64r", "JMP_1", "JMP_4")
+                and 0 <= context.get("branch_target", -1) <= 0xffffffff):
+            # The owner can be eligible while the destination is incompatible. The
+            # category alone says nothing about why a target was rejected, but its
+            # claimed identity must still follow from a reachable transfer.
+            if register_target(owner, instruction) != context["branch_target"]:
+                raise ValueError("unsupported target disagrees with independently reachable transfer")
         with Path(image).open("rb") as source:
             source.seek(offset)
             if source.read(len(encoded)) != encoded:

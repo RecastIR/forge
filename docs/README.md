@@ -58,6 +58,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
 - [pcrecomp, static recompilation and PC game preservation (COMP.2)](research/pcrecomp-comparative-investigation.md)
 - [Guest CPU architecture and multi-ISA extensibility (CPU.0)](research/guest-cpu-architecture.md)
+- [Block-oriented guest code recovery (REC.1)](research/block-oriented-code-recovery.md), with an isolated structural pilot, an existing shared-tail rejection and explicit translation/execution qualification gaps.
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Reference isolation, independent execution and architectural observations (CPU.3c)](research/cpu3c-implementation.md)
 - [Instruction-sequence semantics and LLVM optimization qualification (CPU.3d)](research/cpu3d-implementation.md)
@@ -65,6 +66,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Managed memory evidence integrity and independent failure accounting (CPU.3e.1)](research/cpu3e1-evidence-integrity.md)
 - [Opaque incoming RDI preservation investigation](research/cpu-opaque-rdi-investigation.md) records the separate supplemental discrepancy and the evidence needed to determine its production significance.
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
+- [Shared-scalar LLVM representation qualification (CONC.2a)](research/shared-scalar-memory/README.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)

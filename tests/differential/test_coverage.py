@@ -458,6 +458,63 @@ class CoverageTests(ArtifactSetup):
         diff.write_json(manifest, {"tests": [t for t in diff.read_json(manifest)["tests"] if t["name"] != "cli"]})
         self.assertEqual(self.hosted(valid)["gate"], "failed")
 
+    def test_reservation_oracle_must_execute_successfully(self):
+        # MEM.2b.1 qualifies sparse reservations in runtime_reservation. A configured target is not
+        # evidence: the gate requires one successful execution in each tested native build.
+        valid = self.needs()
+        name = "runtime_reservation"
+
+        # Each tested build reports one successful execution, whatever the oracle list says, so
+        # an unregistered oracle shows up as an accepted omission below.
+        for role in ("dev", "sanitize"):
+            junit = self.quality / role / "required-tests.xml"
+            manifest = self.quality / role / "inventory.json"
+            suite = ElementTree.parse(junit)
+            tests = diff.read_json(manifest)["tests"]
+            if {"name": name} not in tests:
+                ElementTree.SubElement(suite.getroot(), "testcase", name=name, status="run")
+                suite.write(junit)
+                diff.write_json(manifest, {"tests": [*tests, {"name": name}]})
+
+        report = self.hosted(valid)
+        self.assertEqual(report["gate"], "passed", report["errors"])
+
+        def omit(suite, tests):
+            suite.getroot().remove(suite.find(f".//testcase[@name='{name}']"))
+            tests.remove({"name": name})
+
+        def skip(suite, tests):
+            case = suite.find(f".//testcase[@name='{name}']")
+            case.set("status", "notrun")
+            ElementTree.SubElement(case, "skipped")
+
+        def child(tag):
+            return lambda suite, tests: ElementTree.SubElement(
+                suite.find(f".//testcase[@name='{name}']"), tag)
+
+        def duplicate(suite, tests):
+            ElementTree.SubElement(suite.getroot(), "testcase", name=name, status="run")
+            tests.append({"name": name})
+
+        for role in ("dev", "sanitize"):
+            junit = self.quality / role / "required-tests.xml"
+            manifest = self.quality / role / "inventory.json"
+            original_junit, original_manifest = junit.read_bytes(), manifest.read_bytes()
+            for label, mutate in (("omitted", omit), ("skipped", skip), ("failed", child("failure")),
+                                  ("error", child("error")), ("duplicate", duplicate)):
+                with self.subTest(role=role, evidence=label):
+                    suite = ElementTree.parse(junit)
+                    tests = diff.read_json(manifest)["tests"]
+                    mutate(suite, tests)
+                    suite.write(junit)
+                    diff.write_json(manifest, {"tests": tests})
+                    try:
+                        self.assertEqual(self.hosted(valid)["gate"], "failed")
+                    finally:
+                        junit.write_bytes(original_junit)
+                        manifest.write_bytes(original_manifest)
+                    self.assertEqual(self.hosted(valid)["gate"], "passed")
+
     def test_combined_job_requires_both_outcomes_from_its_producing_attempt(self):
         valid = self.needs()
         for outcome in ("skipped", "failure", ""):

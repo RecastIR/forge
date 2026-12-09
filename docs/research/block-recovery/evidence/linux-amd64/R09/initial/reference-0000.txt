@@ -1,0 +1,8 @@
+
+R09/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	eb 04                                           	jmp    0x1006

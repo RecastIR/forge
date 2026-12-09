@@ -101,7 +101,11 @@ typedef struct forge_rt_fragment {
 
 /* immutableBytes lends size bytes of immutable native storage. A null pointer
  * requests fresh zeroed writable storage with the supplied ordered, disjoint fragments.
- * Fragments contain initialization bytes at this artifact's selected guest load base. */
+ * Fragments contain initialization bytes at this artifact's selected guest load base.
+ * An execute-read view of the fresh mutable copy does not establish executable stability.
+ * The host preserves immutableBytes and its stable address throughout all registered uses,
+ * including across instances and distinct native aliases of the underlying storage; see the
+ * executable-backing borrow contract at forge_rt_image_region in runtime.h. */
 typedef struct forge_rt_backing {
     uint64_t size;
     const void *immutableBytes;
@@ -281,6 +285,8 @@ forge_rt_process_allow_host_output_signals(forge_rt_process *process) FORGE_PROC
 forge_rt_status forge_rt_process_run(forge_rt_process *process, const forge_rt_entry_inputs *inputs,
                                      forge_rt_process_result *outResult) FORGE_PROCESS_NOEXCEPT;
 /* Close releases the process payload, is idempotent, and returns BUSY during execution.
+ * INTERNAL_ERROR reports that the host refused to return native storage. The payload is
+ * still released and the process is closed, so a repeated close or destroy succeeds.
  * Destroy also closes a live process. Quiesce all other callers before destroying.
  * The handle expires on successful destroy. */
 forge_rt_status forge_rt_process_close(forge_rt_process *process) FORGE_PROCESS_NOEXCEPT;

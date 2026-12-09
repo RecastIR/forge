@@ -1,0 +1,93 @@
+{
+  "kind": "REC.1-completion-verification",
+  "date": "2026-12-08",
+  "timezone": "America/New_York",
+  "baseline_revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "pilot_producer_revision": "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd",
+  "production_probe_revision": "d82e9b4ee58310348c8a45172f9d40174c8fc782",
+  "checks": [
+    {
+      "name": "Go package tests",
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/70f382e54468/toolchains/go/bin/go -C tools test ./block-recovery -count=1 -v",
+      "exit_code": 0,
+      "status": "passed",
+      "top_level_tests": 28,
+      "output": "go-test.log"
+    },
+    {
+      "name": "Go package vet",
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/70f382e54468/toolchains/go/bin/go -C tools vet ./block-recovery",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "Pilot historical integrity",
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/70f382e54468/toolchains/go/bin/go -C tools run ./block-recovery -root .. -verify docs/research/block-recovery/evidence/linux-amd64",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "Pilot current applicability and fresh engine replay",
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/70f382e54468/toolchains/go/bin/go -C tools run ./block-recovery -root .. -reproduce docs/research/block-recovery/evidence/linux-amd64",
+      "exit_code": 0,
+      "status": "passed",
+      "limit": "Reads retained independent disassembly; no fresh objdump execution in this mode."
+    },
+    {
+      "name": "Repository formatting",
+      "command": "PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:$PATH LLVM_CONFIG=/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config make format-check",
+      "exit_code": 0,
+      "status": "passed",
+      "prior_attempts": "Plain make format-check could not locate cmake; a Python cmake wrapper lacked its module; using the existing actual CMake binary succeeded."
+    },
+    {
+      "name": "Research driver formatting",
+      "command": "/workspace/scratch/bd13824c319e/llvm23/bin/clang-format --style=file --dry-run --Werror docs/research/block-recovery/specimens/recover.cpp",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "Repository lint",
+      "command": "make lint",
+      "exit_code": 2,
+      "status": "blocked-prerequisite",
+      "reason": "No provisioned lint preset in this Linux workspace; command asks for make provision PRESET=lint."
+    },
+    {
+      "name": "Supplementary driver static analysis",
+      "command": "/workspace/scratch/bd13824c319e/llvm23/bin/clang-tidy --header-filter='.*docs/research/block-recovery/specimens/.*' docs/research/block-recovery/specimens/recover.cpp -- -std=c++20 -fexceptions -Icompiler/src -Iruntime/include -isystem /workspace/scratch/bd13824c319e/llvm23/include",
+      "exit_code": 0,
+      "status": "completed-with-reviewed-advisories",
+      "output": "clang-tidy.log",
+      "advisories": [
+        "recover nesting depth 4 vs threshold 3",
+        "main nesting depth 4 vs threshold 3",
+        "main cognitive complexity 46 vs threshold 25"
+      ],
+      "disposition": "Retained readable fixed-case orchestration and explicit observed-output predicates; no suppressions or threshold changes. Prior signed-mask warning fixed with 255U."
+    },
+    {
+      "name": "Production rejection and controls",
+      "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off /workspace/scratch/70f382e54468/toolchains/go/bin/go run docs/research/block-recovery/specimens/reproduce.go -root . -llvm-bin /workspace/scratch/bd13824c319e/llvm23/bin -xml-library /usr/lib/x86_64-linux-gnu/libxml2.so.2 -out docs/research/block-recovery/specimens/evidence-linux-qualified",
+      "exit_code": 0,
+      "status": "passed",
+      "receipt": "../specimens/evidence-linux-qualified/receipt.json",
+      "scope": "Actual unchanged production library recovery, both rejection orders and both disjoint controls. No native runtime execution."
+    },
+    {
+      "name": "Source and artifact identity review",
+      "status": "passed",
+      "scope": "50 source inventory records against baseline git objects; 79 production receipt source identities against producer git objects; production raw streams equal receipt streams; regenerated PE/source outputs equal frozen input bytes; no changes to compiler, runtime, CLI, tests, CMake, CI or tools/go.mod."
+    },
+    {
+      "name": "Full native CTest and sanitizers",
+      "status": "not-run",
+      "reason": "Linux research host; no macOS ARM64 or Windows guest execution claim."
+    }
+  ],
+  "retained_check_output_sha256": {
+    "go-test.log": "127831ceb1522514c4b76e44d052bf1eee921c8c1edfe1bcab4d9989a586de44",
+    "clang-tidy.log": "15b94bad6ba839e3fd46c85956e55e7d659e563d1c6afde26e3a14796d964481"
+  },
+  "limit": "Check log and receipt integrity are not independent execution attestations. Experimental evidence does not qualify instruction semantics or translated execution."
+}

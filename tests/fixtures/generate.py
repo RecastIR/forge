@@ -120,6 +120,18 @@ def generate(output, mc, link, dlltool, clang, readobj):
                      "executable-tib", "executable-guarded-call", "executable-prefixed-nop",
                      "recursive-continuation", "writable-code"):
             image(f"{name}.exe", (sources / f"{name}.s").read_text())
+        stable_targets = (sources / "executable-stable-targets.s").read_text()
+        stable_imports = [("KERNEL32.dll", "GetLastError"),
+                          *(("msvcrt.dll", name) for name in ("_initterm", "_onexit", "_cexit"))]
+        for mechanism in ("count", "sentinel", "forward", "cursor", "initializer", "termination"):
+            for kind, setup in (("recorded", ""), ("inferred", "infer_target = 1\n")):
+                image(f"executable-stable-{mechanism}-{kind}.exe", setup + stable_targets,
+                      stable_imports, entry=f"{mechanism}_root")
+        for mechanism in ("thunk_call", "thunk_tail", "jump"):
+            image(f"executable-stable-{mechanism}.exe", stable_targets,
+                  stable_imports, entry=f"{mechanism}_root")
+        image("executable-stable-jump-external.exe", "external_jump = 1\n" + stable_targets,
+              stable_imports, entry="jump_root")
         retirement_imports = [("KERNEL32.dll", name) for name in ("SetLastError", "lstrlenA", "ExitProcess")]
         retirement_imports += [("msvcrt.dll", "_initterm")]
         image("executable-execution-retirement.exe",

@@ -1,0 +1,8 @@
+
+R01/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001007 <.data+0x7>:
+    1007:	90                                              	nop

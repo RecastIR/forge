@@ -484,6 +484,14 @@ namespace {
         REQUIRE(forge_rt_register_image(instance.get(), &aliased) == FORGE_RT_INVALID_ARGUMENT);
         REQUIRE(codeClaim == 0);
 
+        const forge_rt_image_region reversedAlias[]{
+            {base, 2, code.data() + 6, readWrite, &codeClaim},
+            {base + 16, code.size(), code.data(), readExecute, nullptr},
+        };
+        const forge_rt_image reversed{base, 64, reversedAlias, std::size(reversedAlias)};
+        REQUIRE(forge_rt_register_image(instance.get(), &reversed) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(codeClaim == 0);
+
         // Executable bytes, with natively unrelated writable data beside them in guest space.
         const forge_rt_image_region rows[]{
             {base, code.size(), code.data(), readExecute, nullptr},
@@ -507,6 +515,54 @@ namespace {
         REQUIRE(active.write(base + 8, patch, fault) == FORGE_RT_OK);
         REQUIRE(data[0] == 42);
 
+        // A distinct RX view of mutable backing is incompatible even with no writable alias.
+        // Both explicit registration and lazy entry reject before claiming, charging or
+        // publishing a stack, and leave the caller's output invocation unchanged.
+        std::array<uint8_t, 8> candidateCode{0xc3}, candidateData{}, stackBytes{}, stackMarks{};
+        uint64_t candidateClaim = 0, candidateDataClaim = 0;
+        forge_rt_image_region candidateRows[]{
+            {0x8000, 8, candidateData.data(), readWrite, &candidateDataClaim},
+            {0x8008, 8, candidateCode.data(), readExecute, &candidateClaim},
+        };
+        const forge_rt_image candidate{0x8000, 16, candidateRows, std::size(candidateRows)};
+        const forge_rt_stack candidateStack{0x71000000, 8, stackBytes.data(), stackMarks.data(),
+                                            0x71000000};
+        Activation attempt{instance.get(), createThread(instance.get()), 0xabc};
+        auto &space = instance->addressSpace;
+        const auto allocations = space.allocations().size(), backings = space.backings().size();
+        const auto views = space.views().size(), runs = space.pageRuns().size();
+        const auto commitment = space.committed(), heldClaim = dataClaim;
+
+        for (const auto initialClaim : {uint64_t{0}, uint64_t{73}}) {
+            candidateClaim = initialClaim;
+            REQUIRE(forge_rt_register_image(instance.get(), &candidate) ==
+                    FORGE_RT_INVALID_ARGUMENT);
+            REQUIRE(attempt.enter(candidate, &candidateStack) == FORGE_RT_INVALID_ARGUMENT);
+            REQUIRE(attempt.id == 0xabc && candidateClaim == initialClaim &&
+                    candidateDataClaim == 0 && dataClaim == heldClaim);
+            REQUIRE(space.allocations().size() == allocations &&
+                    space.backings().size() == backings && space.views().size() == views &&
+                    space.pageRuns().size() == runs && space.committed() == commitment);
+            REQUIRE(candidateCode[0] == 0xc3 && code == before);
+            REQUIRE(std::ranges::all_of(stackMarks, [](uint8_t mark) { return mark == 0; }));
+            REQUIRE(active.read(base, read, fault) == FORGE_RT_OK);
+        }
+
+        // Correcting the unregistered descriptor permits lazy registration and execution entry.
+        candidateRows[1].claim = nullptr;
+        auto aliasedStack = candidateStack;
+        aliasedStack.bytes = candidateCode.data();
+        REQUIRE(attempt.enter(candidate, &aliasedStack) == FORGE_RT_INVALID_ARGUMENT);
+        REQUIRE(attempt.id == 0xabc && candidateDataClaim == 0 &&
+                space.allocations().size() == allocations && space.committed() == commitment);
+        REQUIRE(attempt.enter(candidate, &candidateStack) == FORGE_RT_OK);
+        REQUIRE(attempt.id != 0xabc && candidateDataClaim != 0 && candidateClaim == 73);
+        const forge_rt_image_region stackCode{0xa000, 8, stackBytes.data(), readExecute, nullptr};
+        const forge_rt_image stackAlias{0xa000, 8, &stackCode, 1};
+        REQUIRE(forge_rt_register_image(instance.get(), &stackAlias) == FORGE_RT_MAPPING_CONFLICT);
+        REQUIRE(attempt.leave() == FORGE_RT_OK);
+        REQUIRE(forge_rt_detach_image(instance.get(), &candidate) == FORGE_RT_OK);
+
         // A later image or stack may not lend those bytes writably, wholly or in part.
         uint64_t aliasClaim = 0;
         for (const auto &[offset, size] :
@@ -527,9 +583,15 @@ namespace {
         REQUIRE(other.id == 0xff);
 
         // Writable bytes already lent may not become executable through another image.
-        const forge_rt_image_region overlay{0x5000, data.size(), data.data(), readExecute, nullptr};
-        const forge_rt_image remapped{0x5000, 64, &overlay, 1};
-        REQUIRE(forge_rt_register_image(instance.get(), &remapped) == FORGE_RT_MAPPING_CONFLICT);
+        for (const auto &[offset, size] :
+             {std::pair{size_t{0}, data.size()}, std::pair{size_t{5}, size_t{2}},
+              std::pair{size_t{7}, size_t{1}}}) {
+            const forge_rt_image_region overlay{0x5000, size, data.data() + offset, readExecute,
+                                                nullptr};
+            const forge_rt_image remapped{0x5000, 64, &overlay, 1};
+            REQUIRE(forge_rt_register_image(instance.get(), &remapped) ==
+                    FORGE_RT_MAPPING_CONFLICT);
+        }
         REQUIRE(code == before);
 
         REQUIRE(active.leave() == FORGE_RT_OK);

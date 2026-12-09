@@ -53,6 +53,28 @@ AMSG_ARGUMENTS = {"exit-31": 31, "exit-8": 8, "exit--1": -1, "exit--2147483648":
 # Handler exports passed to __setusermatherr by each translated prefix. None clears it.
 MATHERR_CALLS = {"install": ("handler_a",), "replace": ("handler_a", "handler_b"),
                  "clear": ("handler_a", "handler_b", None), "direct": ("handler_a", "handler_b")}
+# MEM.G10a's specialized gates are exercised by immutable roots with separate
+# target sections. These expected classifications are independent of recovery.
+STABLE_TARGET_GATES = {
+    "count": ("table_target_rva", "LIFT_INVALID_CALL_TARGET", "bounded table target outside immutable executable code"),
+    "sentinel": ("table_target_rva", "LIFT_INVALID_CALL_TARGET", "bounded table target outside immutable executable code"),
+    "forward": ("table_target_rva", "LIFT_INVALID_CALL_TARGET", "bounded table target outside immutable executable code"),
+    "cursor": ("table_target_rva", "LIFT_INVALID_CALL_TARGET", "bounded table target outside immutable executable code"),
+    "initializer": ("initializer_target_rva", "LIFT_INVALID_CALL_TARGET", "initializer target requires immutable executable bytes"),
+    "termination": ("termination_target_rva", "LIFT_INVALID_CALL_TARGET", "termination callback requires immutable executable bytes"),
+}
+
+
+def stable_target_images():
+    for mechanism in STABLE_TARGET_GATES:
+        for kind in ("recorded", "inferred"):
+            yield mechanism, kind, image(f"stable-{mechanism}-{kind}")
+
+
+def named_section(layout, name):
+    headers = (layout.section_table + index * 40 for index in range(len(layout.sections)))
+    header, = (header for header in headers if layout.data[header:header + 8].rstrip(b"\0") == name.encode())
+    return header
 
 
 def run(*args, **options):
@@ -227,6 +249,31 @@ class Workspace(unittest.TestCase):
 
 
 class Portable(Workspace):
+    def test_immutable_specialized_target_ir(self):
+        for mechanism, kind, pe in stable_target_images():
+            with self.subTest(mechanism=mechanism, kind=kind):
+                data = pe.read_bytes()
+                layout = Layout(data)
+                header = named_section(layout, ".wcode")
+                target = layout.u32(header + 12) + (16 if kind == "inferred" else 0)
+                # Both dedicated bodies begin with the marker increment. Their
+                # declared identities come from this fixture, not recovered IR.
+                self.assertEqual(data[layout.file_offset(target):layout.file_offset(target) + 2], b"\x83\x05")
+                self.assertFalse(layout.u32(layout.section_header(entry(data)) + 36) & 0x80000000)
+                compiled = run(CONTRACT, pe, check=True).stdout
+                self.assertIn("define dso_local ptr @forge_lifted_artifact(", compiled)
+                self.assertIn(f"@forge_guest_{target:x}(", compiled)
+                if mechanism in ("initializer", "termination"):
+                    adapter = "initterm" if mechanism == "initializer" else "onexit"
+                    self.assertIn(f"@forge_rt_msvcrt_{adapter}(", compiled)
+        for mechanism in ("thunk_call", "thunk_tail", "jump"):
+            with self.subTest(mechanism=mechanism):
+                compiled = run(CONTRACT, image(f"stable-{mechanism}"), check=True).stdout
+                if mechanism.startswith("thunk"):
+                    self.assertIn("@forge_rt_get_last_error(", compiled)
+                else:
+                    self.assertIn("switch i64", compiled)
+
     def test_cursor_extent_controls(self):
         # Four walks of 1024 occupied slots each, then an empty walk. All four
         # lists share a single target and each still consumes its full slot budget.
@@ -542,6 +589,73 @@ class StartupAdmission(Workspace):
 
 
 class Readiness(Workspace):
+    def test_writable_specialized_target_rejections(self):
+        for mechanism, kind, pe in stable_target_images():
+            with self.subTest(mechanism=mechanism, kind=kind):
+                original, symbols = bounded_fixture(pe)
+                data = bytearray(original)
+                layout = Layout(data)
+                root = symbols[f"{mechanism}_root"]
+                target = symbols[f"{kind}_target"]
+                header = layout.section_header(target)
+                self.assertNotEqual(header, layout.section_header(root))
+                self.assertFalse(layout.u32(layout.section_header(root) + 36) & 0x80000000)
+                self.assertEqual(layout.u32(header + 36) & 0xe0000000, 0x60000000)
+                struct.pack_into("<I", data, header + 36, layout.u32(header + 36) | 0x80000000)
+                self.assertEqual([i for i, (a, b) in enumerate(zip(original, data)) if a != b], [header + 39])
+                failure = self.reject(data)
+                field, code, reason = STABLE_TARGET_GATES[mechanism]
+                self.assertEqual(failure["code"], code, failure)
+                self.assertIn(reason, failure["message"])
+                context = failure["context"]
+                self.assertTrue(context["entry_recovered"])
+                self.assertFalse(context["recovery_complete"])
+                self.assertEqual(context["instruction_rva"], hex(symbols[f"{mechanism}_root_site"]))
+                self.assertEqual(context[field], hex(target))
+                self.assertNotIn("function_rva", context)
+
+    def test_writable_import_thunk_rejections(self):
+        for mechanism, reason in (("thunk_call", "import thunk overlaps mutable"),
+                                   ("thunk_tail", "tail jump requires immutable target code")):
+            with self.subTest(mechanism=mechanism):
+                original, symbols = bounded_fixture(image(f"stable-{mechanism}"))
+                data = bytearray(original)
+                layout = Layout(data)
+                target = symbols["import_target"]
+                header = layout.section_header(target)
+                self.assertNotEqual(header, layout.section_header(entry(data)))
+                self.assertEqual(data[layout.file_offset(target):layout.file_offset(target) + 2], b"\xff\x25")
+                struct.pack_into("<I", data, header + 36, layout.u32(header + 36) | 0x80000000)
+                self.assertEqual([i for i, (a, b) in enumerate(zip(original, data)) if a != b], [header + 39])
+                failure = self.reject(data)
+                self.assertEqual(failure["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", failure)
+                self.assertIn(reason, failure["message"])
+                context = failure["context"]
+                self.assertTrue(context["entry_recovered"])
+                self.assertFalse(context["recovery_complete"])
+                self.assertEqual((context["instruction_rva"], context["branch_target"]),
+                                 (hex(symbols[f"{mechanism}_root_site"]), target))
+
+    def test_jump_targets_remain_within_the_validated_function(self):
+        original, symbols = bounded_fixture(image("stable-jump-external"))
+        # Cross-function/cross-section dispatch is not admitted, even with an
+        # immutable destination. Its writable variant cannot supply a downstream
+        # executable-content gate witness and must not be counted as one.
+        for writable in (False, True):
+            with self.subTest(writable=writable):
+                data = bytearray(original)
+                layout = Layout(data)
+                target = symbols["recorded_target"]
+                header = layout.section_header(target)
+                self.assertNotEqual(header, layout.section_header(entry(data)))
+                if writable:
+                    struct.pack_into("<I", data, header + 36, layout.u32(header + 36) | 0x80000000)
+                failure = self.reject(data)
+                self.assertEqual(failure["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", failure)
+                self.assertIn("destination outside validated function", failure["message"])
+                self.assertEqual((failure["context"]["instruction_rva"], failure["context"]["branch_target"]),
+                                 (hex(symbols["jump_root_site"]), target))
+
     def test_call_inputs_from_unpublished_caller(self):
         for bypass in (False, True):
             with self.subTest(bypass=bypass):
@@ -3990,6 +4104,16 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_immutable_specialized_targets_execute(self):
+        cases = [(pe, 42) for _, _, pe in stable_target_images()]
+        cases += [(image("stable-thunk_call"), 42), (image("stable-thunk_tail"), 0),
+                  (image("stable-jump"), 42)]
+        for pe, status in cases:
+            with self.subTest(fixture=pe.name):
+                self.compile(pe)
+                program = self.program()
+                self.assertEqual((program.returncode, program.stdout, program.stderr), (status, b"", b""))
+
     def test_cli_releases_owners_before_backend(self):
         result = run(FORGE, "lift", image("call"), "--executable", "--profile",
                      "--output", self.output, "--diagnostics-format", "json")

@@ -1,0 +1,132 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "1d6de8b8ac365f377f325f635ac557c87eec58284810a5391abc4465dc3443ab",
+  "recovery_key": "381021f32fb688c16b95d9ae63774f88996433c3df4fe5134bdc70100e7063a9",
+  "fragment_sha256": "056850c0cb839f72676ff7935400e1d0d85ad77d8ff0dc13865bdf950adf81fd",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "conventional-function-label",
+      "source": "original fixture label a"
+    },
+    {
+      "rva": 4101,
+      "kind": "conventional-function-label",
+      "source": "original fixture label b"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "812fba4247007fb2033da9af5eb7b04ca9eba2128d2a70ea52772754502110c0",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "eb03",
+      "mnemonic": "jmp",
+      "flow": "direct-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "conventional-function-label",
+          "source": "original fixture label a"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "0894f5c3877fcc9b2708f7238137de96dd06d10679d4e61fa4ce1365d61be470",
+      "rva": 4101,
+      "size": 5,
+      "bytes_hex": "b801000000",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-direct-jump",
+          "source": "812fba4247007fb2033da9af5eb7b04ca9eba2128d2a70ea52772754502110c0"
+        },
+        {
+          "rva": 4101,
+          "kind": "conventional-function-label",
+          "source": "original fixture label b"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "b9107579b5e4797943638648da58d81c76c2574ea22491abc46ffadfc33c004d",
+      "rva": 4106,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4101,
+          "kind": "decoded-sequential",
+          "source": "0894f5c3877fcc9b2708f7238137de96dd06d10679d4e61fa4ce1365d61be470"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "861649ab2a16aef7761d8057a4dfd81f1d9fa12823247f8d4a8896e007b67923",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "621efd123758952258672c1878ff5cd644356257bffcecd0d9dcef7f56472fc1",
+      "start_rva": 4101,
+      "end_rva": 4107,
+      "instruction_rvas": [
+        4101,
+        4106
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "direct-jump",
+      "target_rva": 4101,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "sequential",
+      "target_rva": 4106,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4106,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [
+    {
+      "start_rva": 4098,
+      "end_rva": 4101
+    }
+  ],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 3,
+  "repeated_requests": 1,
+  "unresolved_destinations": 0
+}

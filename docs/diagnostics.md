@@ -65,6 +65,40 @@ instruction can belong to another function.
 RVA fields use lowercase hexadecimal strings with a `0x` prefix.
 `file_offset` is an integer byte offset.
 
+### Independent writable-target observations
+
+An eligible caller does not establish an eligible destination. The differential
+observer retains each selected recorded function or inferred leaf's section
+identity, permissions and file-backed extent. Focused writable-target controls
+also bind those facts to the PE section table and prove the reachable transfer
+from instruction bytes and independent disassembly. They supply the expected
+target RVA and recovery class independently of the compiler diagnostic.
+
+`LIFT_UNSUPPORTED_CONTROL_FLOW` alone establishes only the reported category.
+`validate_writable_target_failure` additionally checks the selected root, the
+diagnostic-owning caller, the resolved destination and the applicable rejection
+boundary. It never derives writability from the diagnostic message. A callee
+failure cannot substitute `ENTRY_WRITABLE_CODE` for an otherwise eligible root.
+No public diagnostic fields were added for this observation contract.
+
+The bounded reason validator supports direct, LEA-resolved register,
+guarded immutable pointer-cell, forward-table and direct tail transfers. Its
+owner is the recorded root or a recorded caller with an explicit incoming edge
+from that root. Missing evidence, deeper ownership and unsupported resolution
+shapes fail closed. Dedicated specialized fixtures separately exercise the
+other admitted table, initializer and termination mechanisms. These limits
+describe the observer's evidence scope, not additional production admission.
+
+Precedence follows the applicable recovery path. Recorded direct and
+register-resolved callees retain relocation-overlap precedence; inferred windows,
+tails and specialized table gates require immutable executable content before
+decoding the destination. Invalid or ambiguous records, unmapped extents,
+unsupported unwind metadata, chained fragments and DLL admission cannot be
+used as evidence for an isolated writable-target rejection. PE-entry admission
+also retains its whole-image startup policy. The
+[MEM.G10a inventory](research/mem-g10-executable-coherence.md#9-memg10a-correction)
+records the qualified mechanisms and outstanding execution gates.
+
 ## Executable readiness
 
 A successful `lift --executable` emits `EXECUTABLE_READY` with stage

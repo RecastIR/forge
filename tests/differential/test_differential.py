@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
@@ -840,6 +841,196 @@ class LiftDiagnosticTests(unittest.TestCase):
         self.assertEqual(actual | other, expected)
 
 
+class WritableTargetDiagnosticTests(unittest.TestCase):
+    """Source-bound controls; real compiler records are exercised by WritableCode."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
+        self.image = self.work / "target.exe"
+        self.ir = self.work / "generated/lifted.ll"
+        self.ir.parent.mkdir()
+        self.forge = self.work / "forge"
+
+    def fixture(self, mode="direct", *, recorded=True, writable=True, relocated=False):
+        base, root, target = 0x140000000, 0x1000, 0x2000
+        if mode == "direct":
+            body = b"\xe8" + struct.pack("<i", target - root - 5) + b"\xc3"
+            listing = {root: (f"call {base + target:#x}", root + 5), root + 5: ("ret", root + 6)}
+            site, opcode, size = root, "CALL64pcrel32", 5
+        elif mode == "lea":
+            body = b"\x48\x8d\x05" + struct.pack("<i", target - root - 7) + b"\xff\xd0\xc3"
+            listing = {root: (f"lea rax, [rip + {target - root - 7:#x}]", root + 7),
+                       root + 7: ("call rax", root + 9), root + 9: ("ret", root + 10)}
+            site, opcode, size = root + 7, "CALL64r", 2
+        elif mode == "cell":
+            body = b"\x48\x8b\x05" + struct.pack("<i", 0x3000 - root - 7) + bytes.fromhex("488b004885c07402ffd0c3")
+            listing = {root: (f"mov rax, qword ptr [rip + {0x3000 - root - 7:#x}]", root + 7),
+                       root + 7: ("mov rax, qword ptr [rax]", root + 10),
+                       root + 10: ("test rax, rax", root + 13),
+                       root + 13: (f"je {base + root + 17:#x}", root + 15),
+                       root + 15: ("call rax", root + 17), root + 17: ("ret", root + 18)}
+            site, opcode, size = root + 15, "CALL64r", 2
+        elif mode == "tail":
+            body = b"\xe9" + struct.pack("<i", target - root - 5)
+            listing = {root: (f"jmp {base + target:#x}", root + 5)}
+            site, opcode, size = root, "JMP_4", 5
+        else:
+            raise AssertionError(mode)
+        self.listing = {base + address: (text, base + end) for address, (text, end) in listing.items()}
+        data = bytearray(0xa00)
+        data[:2] = b"MZ"
+        struct.pack_into("<I", data, 0x3c, 0x80)
+        data[0x80:0x84] = b"PE\0\0"
+        struct.pack_into("<H", data, 0x86, 3)
+        struct.pack_into("<H", data, 0x94, 0xf0)
+        opt = 0x98
+        struct.pack_into("<Q", data, opt + 24, base)
+        struct.pack_into("<I", data, opt + 56, 0x4000)
+        sections = []
+        for index, (name, rva, offset, extent, flags) in enumerate((
+                (".text", root, 0x400, len(body), 0x60000020),
+                (".wcode", target, 0x600, 16, 0xe0000020 if writable else 0x60000020),
+                (".rdata", 0x3000, 0x800, 16, 0x40000040))):
+            struct.pack_into("<8sIIIIIIHHI", data, opt + 0xf0 + 40 * index, name.encode(), extent, rva,
+                             0x200, offset, 0, 0, 0, 0, flags)
+            permissions = "".join(letter if flags & mask else "-" for letter, mask in
+                                  (("r", 0x40000000), ("w", 0x80000000), ("x", 0x20000000)))
+            sections.append(dict(name=name, rva=hex(rva), virtual_size=extent, raw_size=0x200,
+                                 file_offset=offset, permissions=permissions, discardable=False))
+        data[0x400:0x400 + len(body)] = body
+        data[0x600:0x606] = bytes.fromhex("b82d000000c3")
+        struct.pack_into("<QQ", data, 0x800, base + 0x3008, base + target)
+        self.image.write_bytes(data)
+        self.module = dict(sections=sections, image_base_va=hex(base), image_kind="exe",
+                           relocations=[dict(entries=[dict(rva=hex(target), type=10)])] if relocated else [])
+        rows = [dict(start_rva=hex(root), end_rva=hex(root + len(body)), liftable=True, status="valid")]
+        if recorded:
+            rows.append(dict(start_rva=hex(target), end_rva=hex(target + 6), liftable=True, status="valid"))
+        self.analysis = dict(functions=rows)
+        self.save_reports()
+        self.selected = diff.resolve_function(self.module, self.analysis, root, "root")
+        self.target_kind = "recorded" if recorded else "inferred_leaf"
+        self.record = dict(schema_version=1, stage="lifting", category="unsupported",
+                           code="LIFT_UNSUPPORTED_CONTROL_FLOW", message="prose is not evidence",
+                           context=dict(input=str(self.image), entry_rva=hex(root), end_rva=hex(root + len(body)),
+                                        instruction_rva=hex(site), block_rva=hex(root), opcode=opcode,
+                                        bytes=body[site - root:site - root + size].hex(), branch_target=target))
+        return site
+
+    def save_reports(self):
+        (self.work / "inspect.json").write_text(json.dumps(dict(modules=[self.module])))
+        (self.work / "analysis.json").write_text(json.dumps(self.analysis))
+
+    def validate(self, record=None, *, kind=None):
+        raw = (json.dumps(record or self.record) + "\n").encode()
+        # Unit controls isolate caller reconstruction. The integration counterpart
+        # runs the actual recovery_contract PE/fixup checks and LLVM disassembler.
+        with patch.object(diff, "caller_decoder", return_value=self.listing.__getitem__), \
+                patch("caller_tables.subprocess.run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            return diff.validate_writable_target_failure(raw, self.image, self.selected, self.ir, self.forge,
+                                                         target_rva=0x2000, target_kind=kind or self.target_kind)
+
+    def test_recorded_and_inferred_writable_targets(self):
+        for mode, recorded in (("direct", True), ("direct", False), ("lea", True), ("lea", False),
+                               ("cell", True), ("cell", False), ("tail", True)):
+            with self.subTest(mode=mode, recorded=recorded):
+                self.fixture(mode, recorded=recorded)
+                observed = self.validate()
+                self.assertTrue(observed.writable_code)
+                self.assertEqual(observed.recorded, recorded)
+                self.assertEqual((observed.section.name, observed.section.permissions), (".wcode", "rwx"))
+
+    def test_generic_unsupported_does_not_establish_writable_reason(self):
+        self.fixture(writable=False)
+        raw = (json.dumps(self.record) + "\n").encode()
+        with patch.object(diff, "caller_decoder", return_value=self.listing.__getitem__):
+            self.assertEqual(diff.parse_lift_failure(raw, self.image, self.selected, self.ir, self.forge), self.record)
+        with self.assertRaisesRegex(ValueError, "does not independently establish"):
+            self.validate()
+
+    def test_target_owner_and_evidence_sensitivity(self):
+        self.fixture()
+        for updates in (dict(branch_target=0x2001), dict(function_rva="0x2000"),
+                        dict(instruction_rva="0x1001"), dict(opcode="JMP_4")):
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                self.validate(dict(self.record, context=dict(self.record["context"], **updates)))
+        for missing in ("branch_target", "instruction_rva", "bytes", "opcode"):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                self.validate(dict(self.record, context={k: v for k, v in self.record["context"].items() if k != missing}))
+        with self.assertRaisesRegex(ValueError, "recovery class"):
+            self.validate(kind="inferred_leaf")
+        entry = dict(input=str(self.image), entry_rva="0x1000", end_rva=hex(self.selected.end))
+        with self.assertRaises(ValueError):
+            self.validate(dict(self.record, stage="entry", code="ENTRY_WRITABLE_CODE", context=entry))
+
+    def test_permission_observation_is_bound_to_snapshot(self):
+        self.fixture(writable=False)
+        self.module["sections"][1]["permissions"] = "rwx"
+        self.save_reports()
+        with self.assertRaisesRegex(ValueError, "contradicts the PE snapshot"):
+            self.validate()
+        self.fixture()
+        self.module["sections"][1]["permissions"] = "r-x"
+        self.save_reports()
+        with self.assertRaisesRegex(ValueError, "contradicts the PE snapshot"):
+            self.validate()
+
+    def test_path_specific_relocation_precedence(self):
+        self.fixture(relocated=True)
+        with self.assertRaisesRegex(ValueError, "relocation rejection precedes"):
+            self.validate()
+        for mode, recorded in (("direct", False), ("tail", True)):
+            with self.subTest(mode=mode, recorded=recorded):
+                self.fixture(mode, recorded=recorded, relocated=True)
+                self.assertTrue(self.validate().relocation_overlap)
+
+    def test_missing_or_ineligible_caller_and_target(self):
+        self.fixture()
+        self.analysis["functions"] = self.analysis["functions"][1:]
+        self.save_reports()
+        with self.assertRaisesRegex(ValueError, "no discovered function"):
+            self.validate()
+        self.fixture()
+        self.analysis["functions"][1]["liftable"] = False
+        self.analysis["functions"][1]["unwind_version"] = 2
+        self.save_reports()
+        with self.assertRaisesRegex(ValueError, "ineligible"):
+            self.validate()
+        self.fixture()
+        self.module["sections"] = self.module["sections"][:1]
+        self.save_reports()
+        with self.assertRaisesRegex(ValueError, "executable file-backed"):
+            self.validate()
+
+    def test_inferred_window_retains_writability_and_bounds(self):
+        for writable in (False, True):
+            with self.subTest(writable=writable):
+                site = self.fixture(recorded=False, writable=writable)
+                with patch.object(diff, "caller_decoder", return_value=self.listing.__getitem__):
+                    leaf = diff.resolve_leaf_window(self.module, self.analysis, self.image,
+                                                   0x2000, 0x1000, site, self.forge)
+                self.assertFalse(leaf.recorded)
+                self.assertEqual((leaf.start, leaf.end, leaf.file_offset), (0x2000, 0x2010, 0x600))
+                self.assertEqual(leaf.writable_code, writable)
+                self.assertEqual(leaf.entry_restriction(), "ENTRY_WRITABLE_CODE" if writable else None)
+
+    def test_guarded_cell_needs_dominating_guard_and_immutable_pointers(self):
+        self.fixture("cell")
+        changed = dict(self.listing)
+        changed[0x14000100d] = ("je 0x14000100f", 0x14000100f)
+        self.listing = changed
+        with self.assertRaises(ValueError):
+            self.validate()
+        self.fixture("cell")
+        data = bytearray(self.image.read_bytes())
+        struct.pack_into("<I", data, 0x98 + 0xf0 + 2 * 40 + 36, 0xc0000040)
+        self.image.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "immutable non-executable"):
+            self.validate()
+
+
 class AnalysisTests(unittest.TestCase):
     def test_range_and_export_identity(self):
         item = dict(names=["sum"], rva="0x10")
@@ -851,7 +1042,10 @@ class AnalysisTests(unittest.TestCase):
                           relocations=[dict(entries=list(relocations))])
             inspection = dict(schema_version=1, inspection=dict(status="completed", root_module=0), modules=[module])
             return diff.resolve_export(inspection, dict(schema_version=1, functions=rows), "sum")
-        self.assertEqual(resolve([item], [row]), diff.SelectedFunction(0x10, 0x14, 20, "exe", False))
+        selected = resolve([item], [row])
+        self.assertEqual(dataclasses.replace(selected, section=None), diff.SelectedFunction(0x10, 0x14, 20, "exe", False))
+        self.assertEqual((selected.section.index, selected.section.start, selected.section.end,
+                          selected.section.permissions), (0, 12, 20, "r-x"))
         before = dict(rva="0xf", type=3)
         for kind, relocs, expected in (("exe", [before], "ENTRY_RELOCATION_OVERLAP"),
                                        ("exe", [dict(rva="0xc", type=3), dict(rva="0x10", type=0)], None),

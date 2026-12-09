@@ -1,0 +1,122 @@
+=== RUN   TestHistoricalVerificationAndCurrentApplicabilitySeparate
+--- PASS: TestHistoricalVerificationAndCurrentApplicabilitySeparate (0.19s)
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/source-omission
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/reference-command
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/reference-version
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/dropped-shared-origin
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/corrupt-overlap
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/missing-ambiguous-blocks
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/unsupported-status
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/dropped-edge
+=== RUN   TestHistoricalVerifierRejectsRehashedContractMutations/unresolved-count
+--- PASS: TestHistoricalVerifierRejectsRehashedContractMutations (0.34s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/source-omission (0.00s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/reference-command (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/reference-version (0.01s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/dropped-shared-origin (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/corrupt-overlap (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/missing-ambiguous-blocks (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/unsupported-status (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/dropped-edge (0.04s)
+    --- PASS: TestHistoricalVerifierRejectsRehashedContractMutations/unresolved-count (0.04s)
+=== RUN   TestControlledExpectations
+=== RUN   TestControlledExpectations/R01
+=== RUN   TestControlledExpectations/R02
+=== RUN   TestControlledExpectations/R03
+=== RUN   TestControlledExpectations/R04
+=== RUN   TestControlledExpectations/R05
+=== RUN   TestControlledExpectations/R06
+=== RUN   TestControlledExpectations/R07
+=== RUN   TestControlledExpectations/R08
+=== RUN   TestControlledExpectations/R09
+=== RUN   TestControlledExpectations/R10
+=== RUN   TestControlledExpectations/R11
+=== RUN   TestControlledExpectations/R12
+=== RUN   TestControlledExpectations/S01
+--- PASS: TestControlledExpectations (0.00s)
+    --- PASS: TestControlledExpectations/R01 (0.00s)
+    --- PASS: TestControlledExpectations/R02 (0.00s)
+    --- PASS: TestControlledExpectations/R03 (0.00s)
+    --- PASS: TestControlledExpectations/R04 (0.00s)
+    --- PASS: TestControlledExpectations/R05 (0.00s)
+    --- PASS: TestControlledExpectations/R06 (0.00s)
+    --- PASS: TestControlledExpectations/R07 (0.00s)
+    --- PASS: TestControlledExpectations/R08 (0.00s)
+    --- PASS: TestControlledExpectations/R09 (0.00s)
+    --- PASS: TestControlledExpectations/R10 (0.00s)
+    --- PASS: TestControlledExpectations/R11 (0.00s)
+    --- PASS: TestControlledExpectations/R12 (0.00s)
+    --- PASS: TestControlledExpectations/S01 (0.00s)
+=== RUN   TestExpectationCheckerRejectsDroppedEdge
+--- PASS: TestExpectationCheckerRejectsDroppedEdge (0.00s)
+=== RUN   TestExpectationCheckerRejectsFalseQualification
+--- PASS: TestExpectationCheckerRejectsFalseQualification (0.00s)
+=== RUN   TestIntegrityRejectsByteAndProvenanceMutation
+--- PASS: TestIntegrityRejectsByteAndProvenanceMutation (0.00s)
+=== RUN   TestManifestRejectsMissingScenarioAndUnknownField
+--- PASS: TestManifestRejectsMissingScenarioAndUnknownField (0.00s)
+=== RUN   TestIndependentReferenceChecksEncodingAndTarget
+--- PASS: TestIndependentReferenceChecksEncodingAndTarget (0.00s)
+=== RUN   TestRetainedBytesRejectMutationAndTraversal
+--- PASS: TestRetainedBytesRejectMutationAndTraversal (0.00s)
+=== RUN   TestBoundedScaleAccounting
+--- PASS: TestBoundedScaleAccounting (0.00s)
+=== RUN   TestSharedTailHasOneInstructionAndBothIncomingProvenances
+--- PASS: TestSharedTailHasOneInstructionAndBothIncomingProvenances (0.00s)
+=== RUN   TestAdditionalEntrySplitsBlockAndInvalidatesOnlyRecoveryContext
+--- PASS: TestAdditionalEntrySplitsBlockAndInvalidatesOnlyRecoveryContext (0.00s)
+=== RUN   TestOverlappingInterpretationsRemainVisibleAndBlocked
+--- PASS: TestOverlappingInterpretationsRemainVisibleAndBlocked (0.00s)
+=== RUN   TestIndirectDestinationDoesNotBecomeRecoveryClosure
+--- PASS: TestIndirectDestinationDoesNotBecomeRecoveryClosure (0.00s)
+=== RUN   TestUnsupportedInstructionPreservesFollowingStructure
+--- PASS: TestUnsupportedInstructionPreservesFollowingStructure (0.00s)
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/9001c3
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/90e9ff
+=== RUN   TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/900f
+--- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/9001c3 (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/90e9ff (0.00s)
+    --- PASS: TestUnknownAndTruncatedFormsHaveNoInventedInstructionExtent/900f (0.00s)
+=== RUN   TestDirectOutsideAndFallOffEdgesRemainExplicit
+--- PASS: TestDirectOutsideAndFallOffEdgesRemainExplicit (0.00s)
+=== RUN   TestCallsPreserveUnprovenContinuationAndCallee
+--- PASS: TestCallsPreserveUnprovenContinuationAndCallee (0.00s)
+=== RUN   TestIndirectCallRetainsBothUnknownTargetAndCandidateContinuation
+--- PASS: TestIndirectCallRetainsBothUnknownTargetAndCandidateContinuation (0.00s)
+=== RUN   TestUnclaimedBytesAreNotScannedOrAssertedToBeData
+--- PASS: TestUnclaimedBytesAreNotScannedOrAssertedToBeData (0.00s)
+=== RUN   TestReturnAndTerminalInstructionsRetainExecutionObligations
+--- PASS: TestReturnAndTerminalInstructionsRetainExecutionObligations (0.00s)
+=== RUN   TestBackwardLoopDecodesOnceWithoutAssumingTermination
+--- PASS: TestBackwardLoopDecodesOnceWithoutAssumingTermination (0.00s)
+=== RUN   TestConditionalEdgeMultiplicityIsNotCollapsed
+--- PASS: TestConditionalEdgeMultiplicityIsNotCollapsed (0.00s)
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/bytes
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/image
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/mode
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/arch
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/address
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/annotation
+=== RUN   TestEvidenceInvalidationIncludesContentContextAndDiscovery/entry
+--- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/bytes (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/image (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/mode (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/arch (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/address (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/annotation (0.00s)
+    --- PASS: TestEvidenceInvalidationIncludesContentContextAndDiscovery/entry (0.00s)
+=== RUN   TestEntryOrderAndRepeatedIdenticalSeedsDoNotChangeResults
+--- PASS: TestEntryOrderAndRepeatedIdenticalSeedsDoNotChangeResults (0.00s)
+=== RUN   TestRejectMissingProvenanceAndInvalidInputDomain
+--- PASS: TestRejectMissingProvenanceAndInvalidInputDomain (0.00s)
+=== RUN   TestOutOfRegionEntryAndRepeatedFailureRetainProvenance
+--- PASS: TestOutOfRegionEntryAndRepeatedFailureRetainProvenance (0.00s)
+=== RUN   TestRelativeTargetArithmeticCannotWrapIntoFragment
+--- PASS: TestRelativeTargetArithmeticCannotWrapIntoFragment (0.00s)
+PASS
+ok  	github.com/RecastIR/forge/tools/block-recovery	0.545s

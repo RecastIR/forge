@@ -1,0 +1,556 @@
+{
+  "schema": "rec1a-preservation-v1",
+  "status": "passed-byte-for-byte",
+  "reviewed_revision": "155d2eb1788212bff6c6d52e79fd224985de29c2",
+  "integration_revision": "7d9b69b9151e49a35d1147e0a02dde5041ce28a9",
+  "integrated_main_revision": "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061",
+  "historical_files": [
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/input.bin",
+      "sha256": "c5b83db2691a0e151d62446da0aa02fb968b3960bca5a14a6d332adade763267",
+      "bytes": 15
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/recovery.json",
+      "sha256": "41a39a46a6ba54c09e0ca21950f121078e5e06c40205193b98e199135039aa71",
+      "bytes": 5309
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-0000.txt",
+      "sha256": "e452fa60d64c814148d514d66d217f9ad467d88560d29cc6e1374010750fffa3",
+      "bytes": 180
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-0005.txt",
+      "sha256": "0f9ea78a47830bd399631b611f2454db125b8c9854e7b8f14fd7cedadbd2886b",
+      "bytes": 183
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-0007.txt",
+      "sha256": "6de5b7fb558d9543fcec09d50fdc24fda00b5f424e12730fe99ed7452ad32331",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-0008.txt",
+      "sha256": "1c6dccde665578a05117377c3cd9c1d7fab4e5df13d884f02e610a07325ab91a",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-0009.txt",
+      "sha256": "024ee700ce9cd5b17970e694feef1a05ab9420e8b62d83f453ba33e3bad09833",
+      "bytes": 184
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R01/initial/reference-000e.txt",
+      "sha256": "9676236a026d49b18ea5a43708a808445d157cf1ab7851774a037945f9f60f61",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R02/initial/input.bin",
+      "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3",
+      "bytes": 3
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R02/initial/recovery.json",
+      "sha256": "809255a441741f59d658f052b0172800aa8ded59dafd43c7fecf8f6e94c77a1f",
+      "bytes": 3303
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R02/initial/reference-0000.txt",
+      "sha256": "e4c5ef321e06888bf6e573318959d9fcf1e080e00375883e555c3404c7be69f8",
+      "bytes": 169
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R02/initial/reference-0001.txt",
+      "sha256": "560820e32176f4d45a3c0210d4c313067753ea3dc304d7855b3293bd14033e9a",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R02/initial/reference-0002.txt",
+      "sha256": "e23f13c9c072e51a745b7e07a4ea27963be4018331d1c6271fd59290f6b0ba70",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R03/initial/input.bin",
+      "sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37",
+      "bytes": 9
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R03/initial/recovery.json",
+      "sha256": "390696cca927e2adf67c9c3eeb34c74f2230799cd4e0dc6ad808de5c2fd406d1",
+      "bytes": 3696
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R03/initial/reference-0000.txt",
+      "sha256": "66576da060ea6d2b18cb613aa5ceb458ca9fec19dd45ea3511153fd602e25450",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R03/initial/reference-0004.txt",
+      "sha256": "8c53f1369ec05f7a8a7955ce7b9b0a8c4f99ab5ce43f643ac0ecd52c65a438e0",
+      "bytes": 183
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R03/initial/reference-0008.txt",
+      "sha256": "0116ba5b3fe55e7f3a01c2eb477bcfcaec81ac4e7c5c6f8475d3c14164f6d08f",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R04/initial/input.bin",
+      "sha256": "056850c0cb839f72676ff7935400e1d0d85ad77d8ff0dc13865bdf950adf81fd",
+      "bytes": 11
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R04/initial/recovery.json",
+      "sha256": "d5fbede01c899e766cece5dee5bb17f8ca613de8a2c7276b5513be46689c7eb2",
+      "bytes": 3450
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R04/initial/reference-0000.txt",
+      "sha256": "07f419f42f30dc15e4e1f7ef6dd6fe456685a2f8b88ca0b7412fd36990145f6c",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R04/initial/reference-0005.txt",
+      "sha256": "0466198c1646c878cc115042784370b85858f5218e36d0769c0d175be0f979f1",
+      "bytes": 184
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R04/initial/reference-000a.txt",
+      "sha256": "6d0c7a003b14fe9b1c288e23fa2709bc440d9ab5347ffe5b4be111701eab2721",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R05/initial/input.bin",
+      "sha256": "11db5348e275fb704be582e8005ee7d604f7f17b154d6cc644d240eef29d456a",
+      "bytes": 6
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R05/initial/recovery.json",
+      "sha256": "295ee617e48cd4955a701cf90a77530538ea45d315b57f063036d48f48bf5a90",
+      "bytes": 2253
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R05/initial/reference-0000.txt",
+      "sha256": "8ecbb4955d9ad9f233f0046fc5c4b5f399b44abd71355c0df1265754844b77a1",
+      "bytes": 181
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R05/initial/reference-0005.txt",
+      "sha256": "414ebe8551f319c160b2b4a4722aeddd52c4d288f397d69ef6614478dd977900",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R06/initial/input.bin",
+      "sha256": "5fa7e63522bfc8f0264a4f6f5f28978d257f62f588df3f824a88bf0a9a7c30f9",
+      "bytes": 5
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R06/initial/recovery.json",
+      "sha256": "e0e845453612088f540e0a6e4b99fcd8a9aa688f91eb14eb58e709796a983d13",
+      "bytes": 3526
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R06/initial/reference-0000.txt",
+      "sha256": "0cc788fdeab1a89a20a8426779f96a47e01484b3fa417358c1a19c6e1a1b4709",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R06/initial/reference-0002.txt",
+      "sha256": "6e5381f770c6bba3a90710922f40b2ade2677dbd15e8c7801c6eb2e3c448252c",
+      "bytes": 180
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R06/initial/reference-0004.txt",
+      "sha256": "37cfeb251622a1ed9a840e8ff7c3bf5dafb32760200fe96ca1ff7b2db912e375",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/added-entry/input.bin",
+      "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3",
+      "bytes": 3
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/added-entry/recovery.json",
+      "sha256": "5c12bd8000fb006cac9c3b3d717fffb9c3ab561a2446805bdca1996fbc3c299c",
+      "bytes": 3321
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/added-entry/reference-0000.txt",
+      "sha256": "56376b9f7664dc0a12193491f0dc46223a10216538b60b0e34a88d671f8a9013",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/added-entry/reference-0001.txt",
+      "sha256": "4af07c5c289f4315f57a922fa707b22a5a8d43ebddefc2812443e652738f0cd8",
+      "bytes": 177
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/added-entry/reference-0002.txt",
+      "sha256": "42e662b6a3ddee2d001aab57b0d02c8ac568949096a89bd9d7eafddfba2ec632",
+      "bytes": 177
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/initial/input.bin",
+      "sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3",
+      "bytes": 3
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/initial/recovery.json",
+      "sha256": "4abe7f021f2966ec67845adfa2fa3cc8581c4aa4fd48f5c6aae76ab790b6e56d",
+      "bytes": 2818
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/initial/reference-0000.txt",
+      "sha256": "4ab1acc2b8399dc7b080288c4b007b91e8fef0704d002b5806818d3233b78834",
+      "bytes": 169
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/initial/reference-0001.txt",
+      "sha256": "82604f7d5b2537d0f933e6b91d1e4f5cf1255a7fae442109609fd1e457bcc15a",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R07/initial/reference-0002.txt",
+      "sha256": "0775bd7414930656b094d507aed88b9710c3ecefa85173164d1d0b6cc123fd52",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/input.bin",
+      "sha256": "ba15b38b8a4fd611c97d6e8e0268f3254dda035546222080ee1e695eb5627d64",
+      "bytes": 6
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/recovery.json",
+      "sha256": "b4e3d80564580c92e48d0e6bae0f2fea0c2d1abfc20ce96067d22a530a23ae21",
+      "bytes": 6058
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0000.txt",
+      "sha256": "2c753df1af60d9814c25884e641dc1c939b26f65f7ac94841e2ecce8eb2b044e",
+      "bytes": 187
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0001.txt",
+      "sha256": "ddaf74391b87853c073ca80f1e127534eb70f8b0fbcf549ef310908c63ac30a7",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0002.txt",
+      "sha256": "114ee06cfc320d20e509aff57d590bb2d2708f4210b09288e57283de1e330e49",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0003.txt",
+      "sha256": "a0a1fdd4fa9da7446a044f7c85c11e388fcabb051eb74087098184e4a91b346d",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0004.txt",
+      "sha256": "fb5a9ccf4cf3c9b77a1ddf0e89637a4e8106dc5a7fb6526547a88d976eb25f49",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R08/initial/reference-0005.txt",
+      "sha256": "5a0b10ac77118fbf1332b8b75442c300d012fdf8f95631b2d5c16f37f00432fb",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R09/initial/input.bin",
+      "sha256": "ab9622c9cfb82e7656a7c79622377df68c2e05a7fcf7f42576807d94c6fc6c6c",
+      "bytes": 7
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R09/initial/recovery.json",
+      "sha256": "93ff2e17057e4329572abb027eec03a39375e9365a39843f198d913473becfd3",
+      "bytes": 2553
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R09/initial/reference-0000.txt",
+      "sha256": "7a9536728e78fb623cb20716ce1a04c36ac4fc774e6c84f7db70066eff91f3a0",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R09/initial/reference-0006.txt",
+      "sha256": "5e6763eb988edcee41faa9142fd61d8a1371bd78bbdbef2d32b0b4eadd686c22",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R10/initial/input.bin",
+      "sha256": "5cfb7c95b0177d7060c6b1d894b3a568238e5da1290b066923ba09bd37583371",
+      "bytes": 4
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R10/initial/recovery.json",
+      "sha256": "3efa0b40751c199084726e4e64775caa499c2a122298bbeca87552e99771eb63",
+      "bytes": 2859
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R10/initial/reference-0000.txt",
+      "sha256": "d8107c290c8fc6fd734a93619f68caafd519dd634e9aaba65380aba74181d434",
+      "bytes": 169
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R10/initial/reference-0001.txt",
+      "sha256": "093f60bb12136c346c66382dc2ca0eab74edb846648c9e3b36093df6c2826f7a",
+      "bytes": 175
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R10/initial/reference-0003.txt",
+      "sha256": "799666b852cb3e2035b844d2773092a762f65b4038b1a341f3f63edc753ad649",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R11/initial/input.bin",
+      "sha256": "e2df8511cc6782ac888d6a79a143d3e2f4509c29f161dfa3b56001f1e42ffdab",
+      "bytes": 5
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R11/initial/recovery.json",
+      "sha256": "4b2f51d22507947b79ac42d9bfc76822795751cbab9dd876008aa8f830dcfce7",
+      "bytes": 1650
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R11/initial/reference-0000.txt",
+      "sha256": "69d01226a044942a7c4198364312ae28533c656ac0d5889e90bae7faf59badfa",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-annotation/input.bin",
+      "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+      "bytes": 6
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-annotation/recovery.json",
+      "sha256": "3709c3ee57aacb6d3a015fdc008aef618770e84989dc894adf74f2e4f1b5010e",
+      "bytes": 2233
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-annotation/reference-0000.txt",
+      "sha256": "613e2ff7341caa3a60bfcd7b13973c9d0ca39929154216ce1f188de8a0f389fc",
+      "bytes": 191
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-annotation/reference-0005.txt",
+      "sha256": "8c7a8f1e4f7fa74b60425f1fd91b2beccc0e72ec80531ab817564ba94e0cde2e",
+      "bytes": 184
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-bytes/input.bin",
+      "sha256": "7140f35dee6220b79b12aecc27acf5105bf3b77d1588e89fce345de7c16c72b7",
+      "bytes": 6
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-bytes/recovery.json",
+      "sha256": "c1448008b6321f2c91c06e675884a06ed923fb4fb01610415dd27752d6de825d",
+      "bytes": 2233
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-bytes/reference-0000.txt",
+      "sha256": "c9e6e64ddab33054d447e8579411dd0467e053a985da6b97c7e03a5aa8b7f614",
+      "bytes": 186
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/changed-bytes/reference-0005.txt",
+      "sha256": "37bf8fa859ce04bf1abd23bf2b472b152988dd7d13ed5436053459588b630e53",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/initial/input.bin",
+      "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+      "bytes": 6
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/initial/recovery.json",
+      "sha256": "505dba7df452a4515c7841ad3d74eae08c94794264baf1ef19c700b44fe8d632",
+      "bytes": 2233
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/initial/reference-0000.txt",
+      "sha256": "e4e0707c40abb7878ce537def33bfcc8db7a4f166b6b99e58ce532e768256bb6",
+      "bytes": 180
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/R12/initial/reference-0005.txt",
+      "sha256": "02d96f90925f43a6df5d4b73efb95a850e06805ff9f69a77e24b50db997c4782",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/S01/initial/input.bin",
+      "sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37",
+      "bytes": 9
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/S01/initial/recovery.json",
+      "sha256": "96a654bd77f0de2d2913bbdc5e560734c0c4930a38de8595a13305cc1a488d14",
+      "bytes": 3723
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/S01/initial/reference-0000.txt",
+      "sha256": "310753744db6b9ea0c5bd4c5a102c2bb9853078b8f67636842d7497f080e3639",
+      "bytes": 179
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/S01/initial/reference-0004.txt",
+      "sha256": "23cc51721aec4938a5814136d1c7595eade4c15a8cd64559d674605659e8d711",
+      "bytes": 183
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/S01/initial/reference-0008.txt",
+      "sha256": "e15c223a050b5e3af1b2efd01f6dad5a976fa1624b515e2f563bc899cf718147",
+      "bytes": 173
+    },
+    {
+      "path": "docs/research/block-recovery/evidence/linux-amd64/receipt.json",
+      "sha256": "081907758b7317d6910d4308cd0f485782ed4e917f2cf8fed582531a57b9d5d1",
+      "bytes": 43151
+    },
+    {
+      "path": "docs/research/block-recovery/fixtures/manifest.json",
+      "sha256": "6cd1923ade3acc00c283a0e1bab10dc5748250217bcdcd1c4c3cd34dfdabb0eb",
+      "bytes": 37431
+    },
+    {
+      "path": "docs/research/block-recovery/producer.bundle",
+      "sha256": "574646fb6ae8ab2f05936fab697ffe4adf225d19d5962db3e9deb0889fd73769",
+      "bytes": 108154
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/development-attempts.json",
+      "sha256": "a7e7257b20dcf2e827bbaf829ecec1a1e43fbb034fe28a9c7fc603780015c22c",
+      "bytes": 1298
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/development-attempts.zip",
+      "sha256": "8fc3e80257b549251222f4d9dced9dd7271b33462f68254480e58290871f83ce",
+      "bytes": 69336
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-final/leaves.exe",
+      "sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-final/leaves.s",
+      "sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907",
+      "bytes": 963
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-final/production-recovery.stderr",
+      "sha256": "c15fea3ee6af52c61c70a197529de5e35346725722f900d48a090df37b1930b8",
+      "bytes": 41
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-final/production-recovery.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-final/receipt.json",
+      "sha256": "b0bbd21b5ce6dfd5bd5e45c5cb6454c82f462f5c807d46298823799ed048abbf",
+      "bytes": 53587
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/disjoint-forward.exe",
+      "sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/disjoint-reverse.exe",
+      "sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/independent-disassembly.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/independent-disassembly.stdout",
+      "sha256": "308c67bb35f129fd288af7c74b67e2e5717b4918c475208236dc08defc3c6c65",
+      "bytes": 570
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/leaves.exe",
+      "sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/leaves.s",
+      "sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907",
+      "bytes": 963
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/production-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/production-recovery.stdout",
+      "sha256": "a58c9ddcf058fb1b0415bce23ee9a15cf1aa7530573a364d0095384fcad84ded",
+      "bytes": 1883
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/receipt.json",
+      "sha256": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+      "bytes": 58905
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/shared-forward.exe",
+      "sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/evidence-linux-qualified/shared-reverse.exe",
+      "sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/disjoint-forward.exe",
+      "sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/disjoint-reverse.exe",
+      "sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/leaves.exe",
+      "sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/leaves.s",
+      "sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907",
+      "bytes": 963
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/region-binding.json",
+      "sha256": "945e760ba4c8b4a49e76e4114276ffad840d5b7044fa28ce390e071e9d37767f",
+      "bytes": 1086
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/shared-forward.exe",
+      "sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/inputs/shared-reverse.exe",
+      "sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1",
+      "bytes": 69120
+    },
+    {
+      "path": "docs/research/block-recovery/specimens/recover.cpp",
+      "sha256": "0223e2d7827c77301bc373f8541582fca1945c894d239c588897bb4166a59405",
+      "bytes": 7992
+    }
+  ],
+  "d1_d11_section_sha256": "b09a62b0140891c842dff4fdefe1a7eae39376a861e0a12f6be489cb264d58b1",
+  "scope": "Original accepted and failed/development captures, original input contract and PE inputs, original producer history bundle, unchanged native observer, and D1–D11 decision text. Changes to current research producer/validator are recorded separately.",
+  "d1_d11_section_selection": {
+    "after_heading_line": "## 10. Decision recommendations D1–D11",
+    "before_heading_line": "## 11. Incremental implementation and migration proposal",
+    "include_intervening_blank_lines": true
+  }
+}

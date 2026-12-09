@@ -1,0 +1,84 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "e896a1fc878bcb549f507adbb4da381b6a600edcbe69f82973bbfcf691574a9a",
+  "recovery_key": "e60995e486519dbdc84da45fdfa80498e190d6ee3934e5fdbd4cdbf39f54a30e",
+  "fragment_sha256": "b5916d40205265465cce91e2cd0704bf6e1e36263acfe53c729a06f296e9f353",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "3917f68a18c2d49b4c4c90e7b8f9ecf880a583832ab9e2484d35ec7a84510720",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "ec98f294f6fc0f260f007a6fdba7dc23f9d6df639479b526b5a8a5e5b4c1b0c0",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 8192,
+      "target_status": "outside-region",
+      "candidate_provenance": [
+        {
+          "id": "r06d-outside",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    }
+  ],
+  "indirect_inventories": [
+    {
+      "source_rva": 4096,
+      "source_instruction_id": "3917f68a18c2d49b4c4c90e7b8f9ecf880a583832ab9e2484d35ec7a84510720",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-unresolved-control-flow",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 1,
+  "repeated_requests": 0,
+  "unresolved_destinations": 2
+}

@@ -63,7 +63,8 @@ namespace {
         REQUIRE(at == runs.size());
     }
 
-    // A managed image whose rows view writable template backings, published with its facts.
+    // A managed image with explicitly selected immutable templates; other backings are mutable
+    // occurrence storage. Permissions alone never select a backing's content-stability contract.
     struct Image {
         struct Row {
             uint64_t rva, size;
@@ -75,7 +76,8 @@ namespace {
         // A reserved span replaces the storage of the only backing. Nothing may touch its bytes.
         Image(uint64_t base, uint64_t size, std::vector<forge_rt_section_protection> table,
               const std::vector<uint64_t> &backingSizes, const std::vector<Row> &layout,
-              uint32_t headers = 0, std::span<uint8_t> reserved = {})
+              uint32_t headers = 0, std::span<uint8_t> reserved = {},
+              const std::vector<size_t> &immutable = {})
             : sections(std::move(table)), claims(backingSizes.size()) {
             if (!reserved.empty()) {
                 REQUIRE(backingSizes.size() == 1 && backingSizes.front() == reserved.size());
@@ -88,13 +90,16 @@ namespace {
             }
 
             for (size_t i = 0; i < storage.size(); ++i) {
-                sources.push_back(BackingSource::of(storage[i], BackingKind::ImageTemplate,
-                                                    StorageOwner::Occurrence, &claims[i]));
+                const bool fixed = std::ranges::find(immutable, i) != immutable.end();
+                sources.push_back(
+                    BackingSource::of(storage[i], BackingKind::ImageTemplate,
+                                      fixed ? StorageOwner::Artifact : StorageOwner::Occurrence,
+                                      fixed ? nullptr : &claims[i]));
             }
 
             for (const auto &row : layout) {
                 rows.push_back({base + row.rva, row.size, storage[row.backing].data() + row.offset,
-                                row.permissions, &claims[row.backing]});
+                                row.permissions, sources[row.backing].claim});
                 placements.push_back({row.backing, row.offset});
             }
 
@@ -445,7 +450,7 @@ namespace {
                 sizeAt(space, base + page) == 2 * page);
         REQUIRE(space.realizedRanges().size() == 1 && space.omittedRealizations().empty());
 
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.pageRuns().empty() && space.realizedRanges().empty() &&
                 space.omittedRealizations().empty());
     }
@@ -528,14 +533,34 @@ namespace {
     struct Records {
         std::vector<std::array<uint64_t, 3>> realized, omitted;
         std::vector<std::array<uint64_t, 5>> runs;
-        std::vector<std::array<uint64_t, 4>> views;
-        size_t backings;
+        std::vector<std::array<uint64_t, 6>> views;
+        std::vector<std::array<uint64_t, 9>> allocations, backings;
+        uint64_t commitment;
 
         bool operator==(const Records &) const = default;
     };
 
     Records records(const AddressSpace &space) {
-        Records state{{}, {}, {}, {}, space.backings().size()};
+        Records state{};
+        state.commitment = space.committed();
+
+        for (const auto &allocation : space.allocations()) {
+            state.allocations.push_back({allocation.id.value, allocation.base, allocation.size,
+                                         static_cast<uint64_t>(allocation.kind),
+                                         static_cast<uint64_t>(allocation.owner),
+                                         static_cast<uint64_t>(allocation.release),
+                                         reinterpret_cast<uintptr_t>(allocation.image),
+                                         reinterpret_cast<uintptr_t>(allocation.stackOwner),
+                                         reinterpret_cast<uintptr_t>(allocation.facts)});
+        }
+
+        for (const auto &backing : space.backings()) {
+            state.backings.push_back(
+                {backing.id.value, backing.allocation.value, backing.size, backing.alignment,
+                 static_cast<uint64_t>(backing.kind), static_cast<uint64_t>(backing.owner),
+                 reinterpret_cast<uintptr_t>(backing.bytes),
+                 reinterpret_cast<uintptr_t>(backing.claim), backing.claim ? *backing.claim : 0});
+        }
 
         for (const auto &range : space.realizedRanges()) {
             state.realized.push_back({range.backing.value, range.first, range.last});
@@ -552,7 +577,8 @@ namespace {
         }
 
         for (const auto &view : space.views()) {
-            state.views.push_back({view.start, view.size, view.backing.value, view.offset});
+            state.views.push_back({view.start, view.size, view.backing.value, view.offset,
+                                   view.permissions, reinterpret_cast<uintptr_t>(view.bytes)});
         }
 
         return state;
@@ -695,7 +721,7 @@ namespace {
     void checkExecuteBoundary() {
         constexpr uint64_t base = 0x70000000;
         Image image(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page, page},
-                    {{page, 2 * page, 0, 0, rw}, {3 * page, page, 1, 0, rx}});
+                    {{page, 2 * page, 0, 0, rw}, {3 * page, page, 1, 0, rx}}, 0, {}, {1});
         AddressSpace space;
         REQUIRE(image.publish(space) == FORGE_RT_OK);
 
@@ -707,6 +733,51 @@ namespace {
         REQUIRE(records(space) == settled);
     }
 
+    // Internal source ownership, not just view permissions or absence of writable aliases,
+    // establishes the executable template contract. Rejection preserves a live mixed image.
+    void checkExecutableBacking() {
+        constexpr uint64_t base = 0x71000000;
+        Image live(base, 2 * page, {{0, page, rx}, {page, page, rw}}, {page, page},
+                   {{0, page, 0, 0, rx}, {page, page, 1, 0, rw}}, 0, {}, {0});
+        Image candidate(base + 4 * page, page, {{0, page, rx}}, {page}, {{0, page, 0, 0, rx}});
+        Image readonly(base + 6 * page, page, {{0, page, r}}, {page}, {{0, page, 0, 0, r}});
+        AddressSpace space;
+        REQUIRE(live.publish(space) == FORGE_RT_OK);
+        writeAt(space, base + page);
+        const auto before = records(space);
+        const auto bytes = live.owned;
+
+        const auto rejected = [&] {
+            REQUIRE(candidate.publish(space) == FORGE_RT_INTERNAL_ERROR);
+            REQUIRE(records(space) == before && live.owned == bytes && candidate.claims[0] == 0);
+            REQUIRE(accessAt(space, base) == PageAccess::ExecuteRead);
+            REQUIRE(accessAt(space, base + page) == PageAccess::ReadWrite);
+        };
+
+        rejected(); // Mutable template, with a writable claim and no published writable alias.
+        candidate.rows[0].claim = nullptr;
+        candidate.sources[0].claim = nullptr;
+        rejected(); // Removing the claim cannot make the authoritative mutable source immutable.
+        candidate.sources[0].kind = BackingKind::AnonymousPrivate;
+        rejected();
+        candidate.sources[0].owner = StorageOwner::Artifact;
+        rejected(); // Artifact ownership alone does not describe an immutable image template.
+
+        candidate.sources[0].kind = BackingKind::ImageTemplate;
+        candidate.rows[0].claim = &candidate.claims[0];
+        candidate.sources[0].claim = candidate.rows[0].claim;
+        rejected(); // Immutable template metadata must agree with the row's null-claim contract.
+
+        candidate.rows[0].claim = nullptr;
+        candidate.sources[0].claim = nullptr;
+        REQUIRE(candidate.publish(space) == FORGE_RT_OK); // Same descriptor is retryable.
+        REQUIRE(accessAt(space, candidate.image.base) == PageAccess::ExecuteRead);
+
+        // An ordinary read-only view of mutable storage remains supported and claimed.
+        REQUIRE(readonly.publish(space) == FORGE_RT_OK && readonly.claims[0] != 0);
+        REQUIRE(accessAt(space, readonly.image.base) == PageAccess::ReadOnly);
+    }
+
     // Compiled guest code depends on executable bytes, so no writable view may alias them
     // (MEM.G10). Admission refuses before claiming or recording anything: within one descriptor
     // as a malformed request, and against a live view as a mapping conflict.
@@ -714,8 +785,13 @@ namespace {
         constexpr uint64_t base = 0x70000000;
 
         {
-            Image aliased(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page},
-                          {{page, 2 * page, 0, 0, rw}, {3 * page, page, 0, page, rx}});
+            Image aliased(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}},
+                          {2 * page, page},
+                          {{page, 2 * page, 0, 0, rw}, {3 * page, page, 1, 0, rx}}, 0, {}, {1});
+            // Each row has a compatible backing description. Their native ranges nevertheless
+            // overlap, so the independent alias check must still reject this malformed request.
+            aliased.sources[1].bytes = aliased.storage[0].data() + page;
+            aliased.rows[1].bytes = aliased.sources[1].bytes;
             AddressSpace space;
             REQUIRE(aliased.publish(space) == FORGE_RT_INVALID_ARGUMENT);
             REQUIRE(space.allocations().empty() && space.views().empty() &&
@@ -729,7 +805,7 @@ namespace {
         const auto code = std::span(storage).first(2 * page);
         const auto data = std::span(storage).subspan(2 * page);
         Image executable(base, 2 * page, {{0, 2 * page, rx}}, {2 * page}, {{0, 2 * page, 0, 0, rx}},
-                         0, code);
+                         0, code, {0});
         Image neighbour(base + 4 * page, page, {{0, page, rw}}, {page}, {{0, page, 0, 0, rw}}, 0,
                         data);
         AddressSpace space;
@@ -751,7 +827,7 @@ namespace {
 
         // A later executable row may not alias bytes that a live writable view lends.
         Image laterCode(base + 8 * page, page, {{0, page, rx}}, {page}, {{0, page, 0, 0, rx}}, 0,
-                        data);
+                        data, {0});
         REQUIRE(laterCode.publish(space) == FORGE_RT_MAPPING_CONFLICT);
         REQUIRE(space.allocations().size() == 2);
     }
@@ -879,6 +955,7 @@ void testRuntimePageState() {
     checkScaling(omittedStretch);
     checkScaling(materializedPrefix);
     checkExecuteBoundary();
+    checkExecutableBacking();
     checkExecutableAliases();
     checkCombinedCoverage();
     checkLoaderUncertainty();

@@ -53,15 +53,22 @@ extern "C" forge_rt_status forge_rt_destroy(forge_rt_instance *instance) noexcep
         return FORGE_RT_INVALID_ARGUMENT;
     }
 
-    // Host quiescence prevents new uses between the check and release.
-    const auto status = withInstance(instance, [](const auto &process) {
+    // Host quiescence prevents new uses between the check and release. Retirement returns every
+    // owned native mapping while a refusal can still be reported. The instance then stays
+    // valid, with nothing left to retire, so a repeated destroy releases it.
+    const auto status = withInstance(instance, [](auto &process) {
         if (process.managedExecution) {
             return FORGE_RT_INVALID_STATE;
         }
 
         const bool active = std::ranges::any_of(
             process.threads, [](const auto &entry) { return entry.second.invocation != 0; });
-        return active ? FORGE_RT_BUSY : FORGE_RT_OK;
+
+        if (active) {
+            return FORGE_RT_BUSY;
+        }
+
+        return process.addressSpace.retire();
     });
 
     if (status != FORGE_RT_OK) {
