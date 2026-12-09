@@ -83,10 +83,15 @@ PRE_HOST_SOURCE_PATHS = LEGACY_SOURCE_PATHS + (
     "tests/differential/reference/lifecycle.py",
     "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
 )
-SOURCE_PATHS = PRE_HOST_SOURCE_PATHS + (
+# Published HOST.1-era captures predate the EXEC.2b startup dependency.
+PRE_EXEC_SOURCE_PATHS = PRE_HOST_SOURCE_PATHS + (
     # These included recipes sit outside the compiler/runtime tree identities.
     "cmake/native_target.cmake", "cmake/native_target.h.in",
     "cmake/runtime_target.cmake", "cmake/native_archive.cmake",
+)
+SOURCE_PATHS = PRE_EXEC_SOURCE_PATHS + (
+    # test_process imports this observer before selecting its memory capture.
+    "tests/integration/execution_observation.py",
 )
 
 

@@ -651,7 +651,8 @@ jobs:
           # Historical managed replay keeps its original producer after squash merges.
           git fetch --no-tags origin \
             b43a7c661fe509e428a76e63d3a5f15f6c14b603 \
-            ef713e1cfbe7e7e7955c39bf49c854380b83bac1
+            ef713e1cfbe7e7e7955c39bf49c854380b83bac1 \
+            d7a3210111ad47937a67504e2ee68472e9f31f3b
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_memory_qualification.py
@@ -818,7 +819,7 @@ jobs:
 
   windows-integer-reference:
     needs: [macos-dev, windows-fixtures]
-    if: ${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || (needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '')) }}
+    if: ${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || needs.macos-dev.outputs.executable_inputs_artifact_id != '') }}
     runs-on: windows-2022
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -856,11 +857,29 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - uses: actions/download-artifact@v4
-        if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
+        id: execution_inputs
+        if: ${{ !cancelled() && needs.macos-dev.outputs.executable_inputs_artifact_id != '' }}
         with:
           artifact-ids: ${{ needs.macos-dev.outputs.executable_inputs_artifact_id }}
           merge-multiple: true
           path: executables
+      - name: Capture ordinary nested execution on Windows x64
+        id: execution_retirement
+        if: ${{ !cancelled() && steps.execution_inputs.outcome == 'success' }}
+        shell: bash
+        env:
+          PE_MANIFEST_SHA256: ${{ needs.macos-dev.outputs.executable_inputs_sha256 }}
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/execution-retirement-windows/lifecycle
+        run: >-
+          python -B tests/differential/reference/execution_retirement.py
+          executables execution-retirement-windows
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.execution_retirement.outcome != 'skipped' }}
+        with:
+          name: execution-retirement-windows-a${{ github.run_attempt }}
+          path: execution-retirement-windows
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/download-artifact@v4
         if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
         with:
@@ -905,7 +924,7 @@ jobs:
   windows-executable-reference:
     needs: [macos-dev, matherr-windows]
     # A failed Windows math oracle must not hide the independent Wine stages.
-    if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
+    if: ${{ !cancelled() && needs.macos-dev.outputs.executable_inputs_artifact_id != '' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -972,7 +991,7 @@ jobs:
           install -d -m 1777 "$RUNNER_TEMP/stream-observations"
           status=0
           ./tools/test-forge.sh --executable-reference || status=1
-          for suite in crt_abort crt_streams crt_vfprintf provider_pair; do
+          for suite in crt_abort crt_streams crt_vfprintf provider_pair execution_retirement; do
             outcome=success
             docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
               --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \
@@ -1001,6 +1020,7 @@ jobs:
             ${{ runner.temp }}/stream-observations/vfprintf-*
             ${{ runner.temp }}/stream-observations/abort-observations
             ${{ runner.temp }}/stream-observations/provider-pair-*
+            ${{ runner.temp }}/stream-observations/execution-retirement-*
           if-no-files-found: warn
 
   regression-gate:

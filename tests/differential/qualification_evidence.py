@@ -388,11 +388,17 @@ _MANAGED_V2_PRE_HOST_EMITTER = (
     "edb2a8a21ef9efc4834fa636078073f08b1741bc1c8fee162a7fcdc60f324265",
     "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5",
 )
+# The published HOST.1-era producer recorded 30 sources, before EXEC.2b startup.
+_MANAGED_V2_PRE_EXEC_EMITTER = (
+    "92c69006280e993eb72b7c9e4fe8abb49533181936c3698fad1f81387866add1",
+    "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5",
+)
 # Updated only with the reviewed recorder/test_process source transition.
 _MANAGED_V2_EMITTERS = {
     _MANAGED_V2_PRE_HOST_EMITTER,
-    ("92c69006280e993eb72b7c9e4fe8abb49533181936c3698fad1f81387866add1",
-     "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5"),
+    _MANAGED_V2_PRE_EXEC_EMITTER,
+    ("4b3ce5b95673cf93788d715f0027a6c204ec254ffb2f63742e3cd29292e45592",
+     "006d277805f92eac06cfe030be5d4b74a5c14824e62b43c944f9a69c7a409e34"),
 }
 
 
@@ -558,8 +564,14 @@ def memory_source_applicability(receipt, target, *, supplemental=False):
     before = field(receipt, "source_files", dict)
     emitter = tuple(before.get(name) for name in
                     ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
-    scope = (owner.LEGACY_SOURCE_PATHS if legacy else owner.PRE_HOST_SOURCE_PATHS
-             if emitter == _MANAGED_V2_PRE_HOST_EMITTER else owner.SOURCE_PATHS)
+    if legacy:
+        scope = owner.LEGACY_SOURCE_PATHS
+    elif emitter == _MANAGED_V2_PRE_HOST_EMITTER:
+        scope = owner.PRE_HOST_SOURCE_PATHS
+    elif emitter == _MANAGED_V2_PRE_EXEC_EMITTER:
+        scope = owner.PRE_EXEC_SOURCE_PATHS
+    else:
+        scope = owner.SOURCE_PATHS
     pilot.require(set(before) == set(scope) and before == receipt.get("source_files_after"),
                   "managed capture source scope is incomplete or changed during execution")
     revision = field(receipt, "source_revision", str)

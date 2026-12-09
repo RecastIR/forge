@@ -1,0 +1,249 @@
+{
+  "blocking_findings": [],
+  "checkpoint_review": {
+    "checkpoint": {
+      "bytes": 22079,
+      "path": "exec2b2-sanitize-checkpoint.json",
+      "sha256": "ffb6ec60430dc7be8a28d9f536409556ee718d306a2306fe0ddb6dfd7fb6c74c"
+    },
+    "dev_in_progress_and_reference_pending_kept_explicit": true,
+    "full_job_failure_kept_explicit": true,
+    "historical_exec_success_separate": true
+  },
+  "classification": {
+    "current_implementation_native_qualification": false,
+    "fresh_current_implementation_native_execution": false,
+    "generated_guest_objects_sanitized": false,
+    "native_cpp_sanitizer_request_preserved": true,
+    "replays": "retrospective validation of historical native execution"
+  },
+  "descriptor_contracts": {
+    "release": {
+      "configuration": "Release",
+      "job": "macos-presets",
+      "preset": "release",
+      "sanitizers_cache_value": "OFF",
+      "sanitizers_requested": false
+    },
+    "sanitize": {
+      "configuration": "Debug",
+      "job": "macos-sanitize",
+      "preset": "sanitize",
+      "sanitizers_cache_value": "TRUE",
+      "sanitizers_requested": true
+    }
+  },
+  "historical_source_archive": {
+    "bytes": 78546,
+    "path": "exec2b2-historical-producer.zip",
+    "sha256": "c159c69ec27ee002c62ae01b68a360f01471527b8fe2f935db7e3cc8827af26e"
+  },
+  "inspected_repository_revision": "51ece4eda471a5a2b088df767cb04bd21bb8106f",
+  "native_workflow_actions_performed": [],
+  "no_broad_regression_tests_repeated": true,
+  "original_release_report_preservation": {
+    "byte_identical_to_git_HEAD": true,
+    "comparison": "Retained file bytes compared with git show HEAD:docs/research/managed-fault-retirement-qualification/exec2b2-native-replay.json; original report was not overwritten.",
+    "report": {
+      "bytes": 120482,
+      "path": "exec2b2-native-replay.json",
+      "sha256": "0b1eafd193a603d60a04c69643a76329031349f8684ec30e792560f36b7c2d22"
+    }
+  },
+  "rejection_controls": {
+    "controls": [
+      {
+        "diagnostic": "native run manifest does not belong to the selected retained historical artifact",
+        "native_directory_selection": "release",
+        "requested_selection": "sanitize",
+        "status": "rejected"
+      },
+      {
+        "diagnostic": "native run manifest does not belong to the selected retained historical artifact",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "release",
+        "status": "rejected"
+      },
+      {
+        "diagnostic": "unknown historical native artifact selection",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "unknown",
+        "status": "rejected"
+      },
+      {
+        "descriptor_field": "configuration",
+        "diagnostic": "native producer configuration differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": "Release",
+        "temporary_value_python_type": "str"
+      },
+      {
+        "descriptor_field": "preset",
+        "diagnostic": "native producer preset differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": "dev",
+        "temporary_value_python_type": "str"
+      },
+      {
+        "descriptor_field": "job",
+        "diagnostic": "native producer job differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": "macos-dev",
+        "temporary_value_python_type": "str"
+      },
+      {
+        "descriptor_field": "sanitizers_cache_value",
+        "diagnostic": "native producer sanitizers_cache_value differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": "OFF",
+        "temporary_value_python_type": "str"
+      },
+      {
+        "descriptor_field": "sanitizers_requested",
+        "diagnostic": "native producer sanitizers_requested differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": false,
+        "temporary_value_python_type": "bool"
+      },
+      {
+        "descriptor_field": "sanitizers_requested",
+        "diagnostic": "native producer sanitizers_requested differs from the selected historical artifact contract",
+        "native_directory_selection": "sanitize",
+        "requested_selection": "sanitize",
+        "status": "rejected",
+        "temporary_value": 1,
+        "temporary_value_python_type": "int"
+      }
+    ],
+    "count": 9,
+    "executed_via": "python -B heredoc importing replay_outcome_contracts.py with importlib.util; call replay(native_directory, evidence=selection); require ValueError and matching diagnostic.",
+    "mutation_scope": "Producer-setting controls modify one NATIVE_ARTIFACTS[sanitize] field in imported-module memory, restore it in finally, and never alter retained sources or artifacts."
+  },
+  "replays": [
+    {
+      "byte_identical": true,
+      "checked": {
+        "authority_retirement": "passed",
+        "contracts": 18,
+        "guest_effects": "passed",
+        "occurrences": 196,
+        "raw_instrumented_pairs": 18,
+        "records": 36,
+        "rep_stack_and_progress": "passed"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/release-native/forge/forge/build/release/exec-retirement/run-8sev8qbg",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/scenario-review-release-successor.json",
+        "--evidence",
+        "release"
+      ],
+      "comparison_command": [
+        "cmp",
+        "docs/research/managed-fault-retirement-qualification/exec2b2-release-replay-successor.json",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/scenario-review-release-successor.json"
+      ],
+      "comparison_exit_code": 0,
+      "exit_code": 0,
+      "report": {
+        "bytes": 120516,
+        "path": "exec2b2-release-replay-successor.json",
+        "sha256": "ba7e97a2038f1af8b23313d91cf7ca10c6750deeaa6e1608533197a50f456a5c"
+      },
+      "selection": "release"
+    },
+    {
+      "byte_identical": true,
+      "checked": {
+        "authority_retirement": "passed",
+        "contracts": 18,
+        "guest_effects": "passed",
+        "occurrences": 196,
+        "raw_instrumented_pairs": 18,
+        "records": 36,
+        "rep_stack_and_progress": "passed"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/exec2b2-sanitize-native-timings/exec-retirement/run-6zpwgmms",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/scenario-review-sanitize-replay.json",
+        "--evidence",
+        "sanitize"
+      ],
+      "comparison_command": [
+        "cmp",
+        "docs/research/managed-fault-retirement-qualification/exec2b2-sanitize-replay.json",
+        "/workspace/scratch/51296d302ab2/exec2b2-evidence/scenario-review-sanitize-replay.json"
+      ],
+      "comparison_exit_code": 0,
+      "exit_code": 0,
+      "report": {
+        "bytes": 120526,
+        "path": "exec2b2-sanitize-replay.json",
+        "sha256": "23596dd4e44501a5ca6a415f2c2ae8f5186d5751e9c000b0052ff58f703f6624"
+      },
+      "selection": "sanitize"
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "artifact_id": 16228672436,
+      "bytes": 900543,
+      "path": "exec2b2-release-native-diagnostics.zip",
+      "sha256": "3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524"
+    },
+    {
+      "artifact_id": 16229964548,
+      "bytes": 488489,
+      "path": "exec2b2-sanitize-native-timings.zip",
+      "sha256": "04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf"
+    },
+    {
+      "artifact_id": 16230807951,
+      "bytes": 124490,
+      "path": "exec2b2-sanitize-native-diagnostics.zip",
+      "sha256": "ba2d406fc1bf5cc16cb61f8c31781ae95b94320ce00d1966927e52fcf053a7fd"
+    }
+  ],
+  "reviewed_at": "2026-12-09T00:07:25.240956+00:00",
+  "reviewer": "scenario_review independent subagent",
+  "sanitizer_junit_review": {
+    "artifact_id": 16230807951,
+    "failed": 1,
+    "failed_ctest": "compilation_scalability_summary",
+    "failed_profile_validation_tests": 10,
+    "failure_waived": false,
+    "guest_process": {
+      "seconds": 61.4511,
+      "status": "passed"
+    },
+    "member": "sanitize/required-tests.xml",
+    "observed_diagnostic": "SIGKILL process group: PermissionError: [Errno 1] Operation not permitted",
+    "overall_sanitize_job_status": "failure",
+    "passed": 68,
+    "precise_underlying_cause": "Not established by this review.",
+    "tests": 69
+  },
+  "schema": "forge.exec2b2.sanitize-independent-review.v1",
+  "scope": "Bounded Release/Sanitize replay descriptor extension, provenance guards, report preservation and CI failure separation.",
+  "script": {
+    "bytes": 19269,
+    "path": "replay_outcome_contracts.py",
+    "sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,1754 @@
+Test project /workspace/scratch/68a2e37275c8/forge/build/tmp/core-debug
+      Start  1: runtime_contract
+ 1/38 Test  #1: runtime_contract .......................   Passed    0.79 sec
+      Start  2: runtime_process_admission
+ 2/38 Test  #2: runtime_process_admission ..............   Passed    0.01 sec
+      Start  3: runtime_memory_qualification
+ 3/38 Test  #3: runtime_memory_qualification ...........   Passed   15.44 sec
+      Start  4: runtime_sleep_adapter
+ 4/38 Test  #4: runtime_sleep_adapter ..................   Passed    0.00 sec
+      Start  5: runtime_c_smoke
+ 5/38 Test  #5: runtime_c_smoke ........................   Passed    0.00 sec
+      Start  6: integer_semantics
+ 6/38 Test  #6: integer_semantics ......................   Passed    0.03 sec
+      Start  7: asm_info_lifetime
+ 7/38 Test  #7: asm_info_lifetime ......................   Passed    0.01 sec
+      Start  8: execution_observation
+ 8/38 Test  #8: execution_observation ..................   Passed    0.15 sec
+      Start  9: compilation_scalability_harness
+ 9/38 Test  #9: compilation_scalability_harness ........   Passed    0.14 sec
+      Start 10: compilation_scalability_summary
+10/38 Test #10: compilation_scalability_summary ........   Passed    6.54 sec
+      Start 11: windows_fixture_manifests
+11/38 Test #11: windows_fixture_manifests ..............   Passed    0.08 sec
+      Start 12: windows_fixture_manifest_validation
+12/38 Test #12: windows_fixture_manifest_validation ....   Passed    0.09 sec
+      Start 13: windows_fixture_shape
+13/38 Test #13: windows_fixture_shape ..................   Passed    0.19 sec
+      Start 14: windows_reference_runner
+14/38 Test #14: windows_reference_runner ...............   Passed    0.59 sec
+      Start 15: windows_provider_pair_reference
+15/38 Test #15: windows_provider_pair_reference ........   Passed    0.50 sec
+      Start 16: windows_fatal_reference
+16/38 Test #16: windows_fatal_reference ................   Passed    0.20 sec
+      Start 17: windows_reference_lifecycle
+17/38 Test #17: windows_reference_lifecycle ............   Passed   11.31 sec
+      Start 18: windows_reference_reliability
+18/38 Test #18: windows_reference_reliability ..........   Passed    3.00 sec
+      Start 19: windows_reference_symbolize
+19/38 Test #19: windows_reference_symbolize ............   Passed    0.15 sec
+      Start 20: windows_differential_runner
+20/38 Test #20: windows_differential_runner ............   Passed    3.02 sec
+      Start 21: differential_coverage
+21/38 Test #21: differential_coverage ..................***Failed    3.44 sec
+...................................FFFFF.F.FDebug differential generator must be Xcode or Ninja.
+....
+======================================================================
+FAIL: test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 1044, in test_failed_owner_cannot_import_its_unrelated_passing_cases
+    self.assertTrue(all(row["status"] == "unavailable" for row in report["acceptance"]["claims"]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 1070, in test_hosted_acceptance_compares_the_reviewed_base
+    self.assertEqual(result, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 1034, in test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success
+    self.assertEqual(report["acceptance"]["claims"][0]["status"], status)
+AssertionError: 'stale' != 'unavailable'
+- stale
++ unavailable
+
+
+======================================================================
+FAIL: test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 1034, in test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success
+    self.assertEqual(report["acceptance"]["claims"][0]["status"], status)
+AssertionError: 'stale' != 'partial'
+- stale
++ partial
+
+
+======================================================================
+FAIL: test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 969, in test_multiple_selected_observations_consume_live_owner_and_default_report
+    self.assertEqual(result, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 992, in test_passing_observation_does_not_satisfy_enclosing_instruction_claim
+    self.assertEqual(observation["status"], "qualified")
+AssertionError: 'stale' != 'qualified'
+- stale
++ qualified
+
+
+======================================================================
+FAIL: test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_coverage.py", line 1012, in test_unknown_and_unsupported_selections_are_never_omitted
+    self.assertEqual(len(report["acceptance"]["failures"]), 2)
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 47 tests in 3.225s
+
+FAILED (failures=7)
+
+      Start 22: instruction_qualification
+22/38 Test #22: instruction_qualification ..............   Passed    0.17 sec
+      Start 23: instruction_qualification_validation
+23/38 Test #23: instruction_qualification_validation ...   Passed    4.31 sec
+      Start 24: instruction_qualification_evidence
+24/38 Test #24: instruction_qualification_evidence .....***Failed    2.10 sec
+.F..F.....................................
+======================================================================
+FAIL: test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_qualification_evidence.py", line 338, in test_complete_ordinary_projection_does_not_qualify_enclosing_instruction
+    self.assertEqual(forms[name]["status"], "qualified")
+AssertionError: 'stale' != 'qualified'
+- stale
++ qualified
+
+
+======================================================================
+FAIL: test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/differential/test_qualification_evidence.py", line 484, in test_hosted_report_option_emits_derived_observation_claims
+    self.assertEqual(len(qualified), 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 42 tests in 1.958s
+
+FAILED (failures=2)
+
+      Start 25: research_evidence
+25/38 Test #25: research_evidence ......................   Passed    0.57 sec
+      Start 26: provider_pair_evidence
+26/38 Test #26: provider_pair_evidence .................   Passed    0.15 sec
+      Start 27: reference_reliability_evidence
+27/38 Test #27: reference_reliability_evidence .........   Passed    1.72 sec
+      Start 30: fixtures
+28/38 Test #30: fixtures ...............................   Passed    4.48 sec
+      Start 28: build_config
+29/38 Test #28: build_config ...........................***Failed  119.05 sec
+s...F..s.s..s...s...
+======================================================================
+FAIL: test_core_and_harness_without_cli (__main__.BuildConfig.test_core_and_harness_without_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_build.py", line 329, in test_core_and_harness_without_cli
+    self.invoke(CMAKE, "--build", build, "--target", "forge_native_harness", "lift_command",
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_build.py", line 68, in invoke
+    self.assertEqual(p.returncode == 0, success, f"{command}\n{p.stdout}")
+AssertionError: False != True : (PosixPath('/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake'), '--build', PosixPath('/workspace/scratch/68a2e37275c8/forge/build/tmp/build checks 24nrhbkw/core'), '--target', 'forge_native_harness', 'lift_command', 'executable_contract')
+[100%] Building CXX object tests/CMakeFiles/forge_native_harness.dir/support/native_harness.cpp.o
+[100%] Built target forge_native_harness
+[  9%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/compilation_profile.cpp.o
+[  9%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/diagnostic.cpp.o
+/workspace/scratch/68a2e37275c8/forge/compiler/src/diagnostic.cpp: In constructor ‘forge::InspectionError::InspectionError(const std::string&, forge::FailureCode, std::string)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/diagnostic.cpp:16:78: warning: declaration of ‘kind’ shadows a member of ‘forge::InspectionError’ [-Wshadow]
+   16 |     InspectionError::InspectionError(const std::string &message, FailureCode kind,
+      |                                                                  ~~~~~~~~~~~~^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/diagnostic.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/diagnostic.h:57:21: note: shadowed declaration is here
+   57 |         FailureCode kind;
+      |                     ^~~~
+[  9%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/input.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/compilation_profile.cpp:4:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/input.cpp: In constructor ‘forge::InputFile::InputFile(const std::filesystem::__cxx11::path&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/input.cpp:24:42: warning: declaration of ‘path’ shadows a member of ‘forge::InputFile’ [-Wshadow]
+   24 |     InputFile::InputFile(const fs::path &path) : path(path) {
+      |                          ~~~~~~~~~~~~~~~~^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/pe/input.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/input.h:29:18: note: shadowed declaration is here
+   29 |         fs::path path, openedPath;
+      |                  ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/compilation_profile.cpp: In constructor ‘forge::CompilationPhase::CompilationPhase(forge::CompilationProfile*, forge::CompilationStage)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/compilation_profile.cpp:253:60: warning: declaration of ‘profile’ shadows a member of ‘forge::CompilationPhase’ [-Wshadow]
+  253 |     CompilationPhase::CompilationPhase(CompilationProfile *profile, CompilationStage stage)
+      |                                        ~~~~~~~~~~~~~~~~~~~~^~~~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/compilation_profile.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/compilation_profile.h:89:29: note: shadowed declaration is here
+   89 |         CompilationProfile *profile;
+      |                             ^~~~~~~
+[ 13%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/pe.cpp.o
+[ 18%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/pe/dependencies.cpp.o
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/pe.cpp: In constructor ‘forge::RelocationIndex::RelocationIndex(llvm::ArrayRef<forge::RelocationBlock>)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/pe.cpp:1036:70: warning: declaration of ‘blocks’ shadows a member of ‘forge::RelocationIndex’ [-Wshadow]
+ 1036 |     RelocationIndex::RelocationIndex(llvm::ArrayRef<RelocationBlock> blocks) : blocks(blocks) {
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/pe/pe.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/pe/image.h:151:41: note: shadowed declaration is here
+  151 |         llvm::ArrayRef<RelocationBlock> blocks;
+      |                                         ^~~~~~
+[ 18%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/analysis/analysis.cpp.o
+[ 22%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/analysis/exception_scope.cpp.o
+[ 22%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/branch_proof.cpp.o
+[ 27%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/call_inputs.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/guarded_call.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+[ 31%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/address_fact.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/guarded_call.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h: In constructor ‘forge::x86::CallInputAnalysis::CallInputAnalysis(uint32_t, std::map<unsigned int, forge::x86::RevokedBranch>&, bool)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:26:41: warning: declaration of ‘enabled’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   26 |                                    bool enabled)
+      |                                    ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:53:14: note: shadowed declaration is here
+   53 |         bool enabled;
+      |              ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:86: warning: declaration of ‘revoked’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:52:44: note: shadowed declaration is here
+   52 |         std::map<uint32_t, RevokedBranch> &revoked;
+      |                                            ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:45: warning: declaration of ‘root’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                    ~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:51:18: note: shadowed declaration is here
+   51 |         uint32_t root;
+      |                  ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+[ 31%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/cfg.cpp.o
+[ 36%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/jump_table.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h: In constructor ‘forge::x86::JumpTableReader::JumpTableReader(const forge::ParsedImage&, const llvm::MCRegisterInfo&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:10:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::JumpTableReader’ [-Wshadow]
+   10 |         JumpTableReader(const ParsedImage &image, const llvm::MCRegisterInfo &regs)
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:18:28: note: shadowed declaration is here
+   18 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.cpp: In constructor ‘forge::x86::{anonymous}::Prefix::Prefix(const std::map<unsigned int, forge::x86::Step>&, const forge::x86::Step&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.cpp:14:73: warning: declaration of ‘jump’ shadows a member of ‘forge::x86::{anonymous}::Prefix’ [-Wshadow]
+   14 |             Prefix(const std::map<uint32_t, Step> &decoded, const Step &jump)
+      |                                                             ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.cpp:27:25: note: shadowed declaration is here
+   27 |             const Step &jump;
+      |                         ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/bounded_table.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h: In constructor ‘forge::x86::CallInputAnalysis::CallInputAnalysis(uint32_t, std::map<unsigned int, forge::x86::RevokedBranch>&, bool)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:26:41: warning: declaration of ‘enabled’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   26 |                                    bool enabled)
+      |                                    ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:53:14: note: shadowed declaration is here
+   53 |         bool enabled;
+      |              ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:86: warning: declaration of ‘revoked’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:52:44: note: shadowed declaration is here
+   52 |         std::map<uint32_t, RevokedBranch> &revoked;
+      |                                            ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:45: warning: declaration of ‘root’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                    ~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:51:18: note: shadowed declaration is here
+   51 |         uint32_t root;
+      |                  ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:6:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h: In constructor ‘forge::x86::JumpTableReader::JumpTableReader(const forge::ParsedImage&, const llvm::MCRegisterInfo&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:10:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::JumpTableReader’ [-Wshadow]
+   10 |         JumpTableReader(const ParsedImage &image, const llvm::MCRegisterInfo &regs)
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:18:28: note: shadowed declaration is here
+   18 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp: In constructor ‘forge::x86::{anonymous}::Discovery::Discovery(llvm::StringRef, uint32_t, const llvm::MCDisassembler&, const llvm::MCInstrInfo&, forge::x86::LeafStepCheck, forge::x86::JumpTableReader*, bool, forge::x86::BranchEvaluator*, forge::x86::CallInputAnalysis*)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:226:91: warning: declaration of ‘inputs’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  226 |                       bool registerImports, BranchEvaluator *branches, CallInputAnalysis *inputs)
+      |                                                                        ~~~~~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:253:32: note: shadowed declaration is here
+  253 |             CallInputAnalysis *inputs;
+      |                                ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:226:62: warning: declaration of ‘branches’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  226 |                       bool registerImports, BranchEvaluator *branches, CallInputAnalysis *inputs)
+      |                                             ~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:252:30: note: shadowed declaration is here
+  252 |             BranchEvaluator *branches;
+      |                              ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:226:28: warning: declaration of ‘registerImports’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  226 |                       bool registerImports, BranchEvaluator *branches, CallInputAnalysis *inputs)
+      |                       ~~~~~^~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:251:18: note: shadowed declaration is here
+  251 |             bool registerImports;
+      |                  ^~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:225:93: warning: declaration of ‘tables’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  225 |                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
+      |                                                                            ~~~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:250:30: note: shadowed declaration is here
+  250 |             JumpTableReader *tables;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:225:62: warning: declaration of ‘validateLeaf’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  225 |                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
+      |                                                ~~~~~~~~~~~~~~^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:249:27: note: shadowed declaration is here
+  249 |             LeafStepCheck validateLeaf;
+      |                           ^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:225:42: warning: declaration of ‘info’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  225 |                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
+      |                       ~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:248:32: note: shadowed declaration is here
+  248 |             const MCInstrInfo &info;
+      |                                ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:224:78: warning: declaration of ‘dis’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  224 |             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
+      |                                                        ~~~~~~~~~~~~~~~~~~~~~~^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:247:35: note: shadowed declaration is here
+  247 |             const MCDisassembler &dis;
+      |                                   ^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:224:49: warning: declaration of ‘begin’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  224 |             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
+      |                                        ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:246:22: note: shadowed declaration is here
+  246 |             uint32_t begin, end;
+      |                      ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:224:33: warning: declaration of ‘bytes’ shadows a member of ‘forge::x86::{anonymous}::Discovery’ [-Wshadow]
+  224 |             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
+      |                       ~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.cpp:245:23: note: shadowed declaration is here
+  245 |             StringRef bytes;
+      |                       ^~~~~
+[ 40%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/guarded_call.cpp.o
+[ 40%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/initializer_table.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/guarded_call.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/guarded_call.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/initializer_table.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/initializer_table.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+[ 45%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/bounded_table.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/guarded_call.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/initializer_table.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+[ 50%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/recovery.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/bounded_table.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/bounded_table.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/bounded_table.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+[ 50%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/leaf_recovery.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/bounded_table.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h: In constructor ‘forge::x86::CallInputAnalysis::CallInputAnalysis(uint32_t, std::map<unsigned int, forge::x86::RevokedBranch>&, bool)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:26:41: warning: declaration of ‘enabled’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   26 |                                    bool enabled)
+      |                                    ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:53:14: note: shadowed declaration is here
+   53 |         bool enabled;
+      |              ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:86: warning: declaration of ‘revoked’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:52:44: note: shadowed declaration is here
+   52 |         std::map<uint32_t, RevokedBranch> &revoked;
+      |                                            ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:25:45: warning: declaration of ‘root’ shadows a member of ‘forge::x86::CallInputAnalysis’ [-Wshadow]
+   25 |         explicit CallInputAnalysis(uint32_t root, std::map<uint32_t, RevokedBranch> &revoked,
+      |                                    ~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_inputs.h:51:18: note: shadowed declaration is here
+   51 |         uint32_t root;
+      |                  ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:6:
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h: In constructor ‘constexpr forge::GuestRange::GuestRange(forge::GuestAddress, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:39:59: warning: declaration of ‘size’ shadows a member of ‘forge::GuestRange’ [-Wshadow]
+   39 |         constexpr GuestRange(GuestAddress start, uint64_t size) : start(start), size(size) {}
+      |                                                  ~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:42:18: note: shadowed declaration is here
+   42 |         uint64_t size;
+      |                  ^~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:39:43: warning: declaration of ‘start’ shadows a member of ‘forge::GuestRange’ [-Wshadow]
+   39 |         constexpr GuestRange(GuestAddress start, uint64_t size) : start(start), size(size) {}
+      |                              ~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:41:22: note: shadowed declaration is here
+   41 |         GuestAddress start;
+      |                      ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:10:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h: In constructor ‘forge::x86::JumpTableReader::JumpTableReader(const forge::ParsedImage&, const llvm::MCRegisterInfo&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:10:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::JumpTableReader’ [-Wshadow]
+   10 |         JumpTableReader(const ParsedImage &image, const llvm::MCRegisterInfo &regs)
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/jump_table.h:18:28: note: shadowed declaration is here
+   18 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp: In constructor ‘forge::x86::{anonymous}::FunctionDiscovery::FunctionDiscovery(uint32_t, forge::MappedRange, const llvm::MCDisassembler&, const llvm::MCInstrInfo&, forge::x86::JumpTableReader&, bool, forge::x86::BranchEvaluator&, forge::x86::CallInputAnalysis&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:190:57: warning: declaration of ‘code’ shadows a member of ‘forge::x86::{anonymous}::FunctionDiscovery’ [-Wshadow]
+  190 |             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
+      |                                             ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:197:25: note: shadowed declaration is here
+  197 |             MappedRange code;
+      |                         ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/leaf_recovery.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/leaf_recovery.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp: In constructor ‘forge::x86::{anonymous}::GroupDiscovery::GroupDiscovery(const forge::x86::ValidatedEntry&, std::span<const forge::win64::ServiceBinding>, std::map<unsigned int, forge::x86::RecoveredFunction>&, const llvm::MCDisassembler&, const llvm::MCInstrInfo&, const llvm::MCRegisterInfo&, forge::x86::RecoveryMode, forge::x86::ImportBindingObserver, forge::x86::CallInputAnalysis&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:250:86: warning: declaration of ‘inputs’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  250 |                            ImportBindingObserver onImportBinding, CallInputAnalysis &inputs)
+      |                                                                   ~~~~~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:277:32: note: shadowed declaration is here
+  277 |             CallInputAnalysis &inputs;
+      |                                ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:250:50: warning: declaration of ‘onImportBinding’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  250 |                            ImportBindingObserver onImportBinding, CallInputAnalysis &inputs)
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:276:35: note: shadowed declaration is here
+  276 |             ImportBindingObserver onImportBinding;
+      |                                   ^~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:249:69: warning: declaration of ‘mode’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  249 |                            const MCRegisterInfo &regs, RecoveryMode mode,
+      |                                                        ~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:275:26: note: shadowed declaration is here
+  275 |             RecoveryMode mode;
+      |                          ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:249:50: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  249 |                            const MCRegisterInfo &regs, RecoveryMode mode,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:264:35: note: shadowed declaration is here
+  264 |             const MCRegisterInfo &regs;
+      |                                   ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:248:74: warning: declaration of ‘instructions’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  248 |                            const MCDisassembler &dis, const MCInstrInfo &instructions,
+      |                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:263:32: note: shadowed declaration is here
+  263 |             const MCInstrInfo &instructions;
+      |                                ^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:248:50: warning: declaration of ‘dis’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  248 |                            const MCDisassembler &dis, const MCInstrInfo &instructions,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:262:35: note: shadowed declaration is here
+  262 |             const MCDisassembler &dis;
+      |                                   ^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:247:67: warning: declaration of ‘functions’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  247 |                            std::map<uint32_t, RecoveredFunction> &functions,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:258:52: note: shadowed declaration is here
+  258 |             std::map<uint32_t, RecoveredFunction> &functions;
+      |                                                    ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:246:67: warning: declaration of ‘services’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  246 |                            std::span<const win64::ServiceBinding> services,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:257:52: note: shadowed declaration is here
+  257 |             std::span<const win64::ServiceBinding> services;
+      |                                                    ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:245:50: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::{anonymous}::GroupDiscovery’ [-Wshadow]
+  245 |             GroupDiscovery(const ValidatedEntry &entry,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:256:35: note: shadowed declaration is here
+  256 |             const ValidatedEntry &entry;
+      |                                   ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp: In constructor ‘forge::x86::ValidatedEntry::ValidatedEntry(const forge::AnalyzedImage&, uint32_t, forge::MappedRange, forge::RelocationIndex&&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:1422:54: warning: declaration of ‘relocations’ shadows a member of ‘forge::x86::ValidatedEntry’ [-Wshadow]
+ 1422 |                                    RelocationIndex &&relocations)
+      |                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:27:31: note: shadowed declaration is here
+   27 |         const RelocationIndex relocations;
+      |                               ^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:1421:93: warning: declaration of ‘code’ shadows a member of ‘forge::x86::ValidatedEntry’ [-Wshadow]
+ 1421 |     ValidatedEntry::ValidatedEntry(const AnalyzedImage &analysis, uint32_t rva, MappedRange code,
+      |                                                                                 ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:26:27: note: shadowed declaration is here
+   26 |         const MappedRange code;
+      |                           ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:1421:76: warning: declaration of ‘rva’ shadows a member of ‘forge::x86::ValidatedEntry’ [-Wshadow]
+ 1421 |     ValidatedEntry::ValidatedEntry(const AnalyzedImage &analysis, uint32_t rva, MappedRange code,
+      |                                                                   ~~~~~~~~~^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:25:24: note: shadowed declaration is here
+   25 |         const uint32_t rva;
+      |                        ^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.cpp:1421:57: warning: declaration of ‘analysis’ shadows a member of ‘forge::x86::ValidatedEntry’ [-Wshadow]
+ 1421 |     ValidatedEntry::ValidatedEntry(const AnalyzedImage &analysis, uint32_t rva, MappedRange code,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:24:30: note: shadowed declaration is here
+   24 |         const AnalyzedImage &analysis;
+      |                              ^~~~~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/leaf_recovery.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+[ 54%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/call_flow.cpp.o
+[ 54%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/operands.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/call_flow.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+[ 59%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/group_analysis.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+[ 63%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/execution_context.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/image_memory.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:4:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp: In constructor ‘forge::x86::{anonymous}::CallInputs::CallInputs(forge::x86::AddressFact)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:56:45: warning: declaration of ‘frameRsp’ shadows a member of ‘forge::x86::{anonymous}::CallInputs’ [-Wshadow]
+   56 |             explicit CallInputs(AddressFact frameRsp) : frameRsp(std::move(frameRsp)) {
+      |                                 ~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:52:25: note: shadowed declaration is here
+   52 |             AddressFact frameRsp;
+      |                         ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp: In constructor ‘forge::x86::{anonymous}::FunctionAnalyzer::FunctionAnalyzer(const forge::x86::RecoveredFunctionGroup&, uint32_t, const forge::x86::InstructionOperands&, forge::x86::ImageMemory&, forge::x86::FunctionPlan&, const std::vector<unsigned int, std::allocator<unsigned int> >&, bool)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:177:35: warning: declaration of ‘managedProcess’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  177 |                              bool managedProcess)
+      |                              ~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:197:18: note: shadowed declaration is here
+  197 |             bool managedProcess;
+      |                  ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:176:79: warning: declaration of ‘terminationTargets’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  176 |                              FunctionPlan &plan, const std::vector<uint32_t> &terminationTargets,
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:196:42: note: shadowed declaration is here
+  196 |             const std::vector<uint32_t> &terminationTargets;
+      |                                          ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:176:44: warning: declaration of ‘plan’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  176 |                              FunctionPlan &plan, const std::vector<uint32_t> &terminationTargets,
+      |                              ~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:195:27: note: shadowed declaration is here
+  195 |             FunctionPlan &plan;
+      |                           ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:175:80: warning: declaration of ‘imageMemory’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  175 |                              const InstructionOperands &operands, ImageMemory &imageMemory,
+      |                                                                   ~~~~~~~~~~~~~^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:194:26: note: shadowed declaration is here
+  194 |             ImageMemory &imageMemory;
+      |                          ^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:175:57: warning: declaration of ‘operands’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  175 |                              const InstructionOperands &operands, ImageMemory &imageMemory,
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:193:40: note: shadowed declaration is here
+  193 |             const InstructionOperands &operands;
+      |                                        ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:174:76: warning: declaration of ‘rva’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  174 |             FunctionAnalyzer(const RecoveredFunctionGroup &group, uint32_t rva,
+      |                                                                   ~~~~~~~~~^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:192:22: note: shadowed declaration is here
+  192 |             uint32_t rva;
+      |                      ^~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:174:60: warning: declaration of ‘group’ shadows a member of ‘forge::x86::{anonymous}::FunctionAnalyzer’ [-Wshadow]
+  174 |             FunctionAnalyzer(const RecoveredFunctionGroup &group, uint32_t rva,
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/group_analysis.cpp:190:43: note: shadowed declaration is here
+  190 |             const RecoveredFunctionGroup &group;
+      |                                           ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp: In constructor ‘forge::x86::ContextLayout::ContextLayout(llvm::LLVMContext&, bool, bool, bool, bool, bool, bool)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:19:69: warning: declaration of ‘tailJumps’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   19 |                                  bool process, bool callbacks, bool tailJumps)
+      |                                                                ~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:19:25: note: shadowed declaration is here
+   19 |         bool callbacks, tailJumps;
+      |                         ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:19:53: warning: declaration of ‘callbacks’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   19 |                                  bool process, bool callbacks, bool tailJumps)
+      |                                                ~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:19:14: note: shadowed declaration is here
+   19 |         bool callbacks, tailJumps;
+      |              ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:19:39: warning: declaration of ‘process’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   19 |                                  bool process, bool callbacks, bool tailJumps)
+      |                                  ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:17:39: note: shadowed declaration is here
+   17 |         bool origins, stack, runtime, process;
+      |                                       ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:18:87: warning: declaration of ‘runtime’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   18 |     ContextLayout::ContextLayout(LLVMContext &context, bool origins, bool stack, bool runtime,
+      |                                                                                  ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:17:30: note: shadowed declaration is here
+   17 |         bool origins, stack, runtime, process;
+      |                              ^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:18:75: warning: declaration of ‘stack’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   18 |     ContextLayout::ContextLayout(LLVMContext &context, bool origins, bool stack, bool runtime,
+      |                                                                      ~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:17:23: note: shadowed declaration is here
+   17 |         bool origins, stack, runtime, process;
+      |                       ^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.cpp:18:61: warning: declaration of ‘origins’ shadows a member of ‘forge::x86::ContextLayout’ [-Wshadow]
+   18 |     ContextLayout::ContextLayout(LLVMContext &context, bool origins, bool stack, bool runtime,
+      |                                                        ~~~~~^~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/execution_context.h:17:14: note: shadowed declaration is here
+   17 |         bool origins, stack, runtime, process;
+      |              ^~~~~~~
+[ 63%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/execution_checks.cpp.o
+[ 68%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/integer.cpp.o
+[ 72%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/memory.cpp.o
+[ 72%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/image_memory.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/cfg.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/image_memory.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/image_memory.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/image_memory.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h: In constructor ‘constexpr forge::GuestRange::GuestRange(forge::GuestAddress, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:39:59: warning: declaration of ‘size’ shadows a member of ‘forge::GuestRange’ [-Wshadow]
+   39 |         constexpr GuestRange(GuestAddress start, uint64_t size) : start(start), size(size) {}
+      |                                                  ~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:42:18: note: shadowed declaration is here
+   42 |         uint64_t size;
+      |                  ^~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:39:43: warning: declaration of ‘start’ shadows a member of ‘forge::GuestRange’ [-Wshadow]
+   39 |         constexpr GuestRange(GuestAddress start, uint64_t size) : start(start), size(size) {}
+      |                              ~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/runtime/include/forge/guest_range.h:41:22: note: shadowed declaration is here
+   41 |         GuestAddress start;
+      |                      ^~~~~
+[ 77%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/lift.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/executable.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/image_memory.cpp:6:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/executable.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:5:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:8:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp: In constructor ‘forge::{anonymous}::Translator::Translator(uint32_t, const forge::x86::RecoveredFunction&, const forge::x86::GroupAnalysis&, const forge::{anonymous}::GuestBodies&, const forge::{anonymous}::GuestBodies&, const forge::x86::InstructionOperands&, const forge::x86::ContextLayout&, forge::{anonymous}::TerminationDispatch)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:112:78: warning: declaration of ‘termination’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  112 |                        const x86::ContextLayout &layout, TerminationDispatch termination)
+      |                                                          ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:133:33: note: shadowed declaration is here
+  133 |             TerminationDispatch termination;
+      |                                 ^~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:112:50: warning: declaration of ‘layout’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  112 |                        const x86::ContextLayout &layout, TerminationDispatch termination)
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:132:39: note: shadowed declaration is here
+  132 |             const x86::ContextLayout &layout;
+      |                                       ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:111:89: warning: declaration of ‘operands’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  111 |                        const GuestBodies &initializers, const x86::InstructionOperands &operands,
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:130:45: note: shadowed declaration is here
+  130 |             const x86::InstructionOperands &operands;
+      |                                             ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:111:43: warning: declaration of ‘initializers’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  111 |                        const GuestBodies &initializers, const x86::InstructionOperands &operands,
+      |                        ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:128:32: note: shadowed declaration is here
+  128 |             const GuestBodies &initializers;
+      |                                ^~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:110:79: warning: declaration of ‘bodies’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  110 |                        const x86::GroupAnalysis &analysis, const GuestBodies &bodies,
+      |                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:127:32: note: shadowed declaration is here
+  127 |             const GuestBodies &bodies;
+      |                                ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:110:50: warning: declaration of ‘analysis’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  110 |                        const x86::GroupAnalysis &analysis, const GuestBodies &bodies,
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:126:39: note: shadowed declaration is here
+  126 |             const x86::GroupAnalysis &analysis;
+      |                                       ^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:109:68: warning: declaration of ‘function’ shadows a member of ‘forge::{anonymous}::Translator’ [-Wshadow]
+  109 |             Translator(uint32_t rva, const x86::RecoveredFunction &function,
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.cpp:125:43: note: shadowed declaration is here
+  125 |             const x86::RecoveredFunction &function;
+      |                                           ^~~~~~~~
+[ 81%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/lift/executable.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/executable.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/executable.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/executable.h:4:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h: In constructor ‘forge::x86::RecoveredFunction::RecoveredFunction(uint32_t, forge::x86::RecoveryOrigin, forge::MappedRange)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:78: warning: declaration of ‘code’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                                                  ~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:217:21: note: shadowed declaration is here
+  217 |         MappedRange code;
+      |                     ^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:58: warning: declaration of ‘origin’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                                           ~~~~~~~~~~~~~~~^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:210:30: note: shadowed declaration is here
+  210 |         const RecoveryOrigin origin;
+      |                              ^~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:203:36: warning: declaration of ‘entry’ shadows a member of ‘forge::x86::RecoveredFunction’ [-Wshadow]
+  203 |         RecoveredFunction(uint32_t entry, RecoveryOrigin origin, MappedRange code)
+      |                           ~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/recovery.h:209:24: note: shadowed declaration is here
+  209 |         const uint32_t entry;
+      |                        ^~~~~
+[ 81%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/publication.cpp.o
+[ 86%] Building CXX object compiler/CMakeFiles/forge_core.dir/src/output/executable.cpp.o
+[ 86%] Linking CXX static library ../libforge_core.a
+[ 86%] Built target forge_core
+[ 90%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/commands/lift_execution.cpp.o
+[ 90%] Building CXX object tests/CMakeFiles/lift_command.dir/unit/lift_command.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/tests/../cli/src/commands/lift.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/cli/src/commands/lift_execution.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/tests/../cli/src/commands/lift.h:3,
+                 from /workspace/scratch/68a2e37275c8/forge/tests/unit/lift_command.cpp:1:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+[ 95%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/analysis_input.cpp.o
+[100%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/diagnostic.cpp.o
+In file included from /workspace/scratch/68a2e37275c8/forge/compiler/src/lift/lift.h:4,
+                 from /workspace/scratch/68a2e37275c8/forge/cli/src/diagnostic.cpp:2:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h: In constructor ‘forge::x86::BranchEvaluator::BranchEvaluator(const forge::ParsedImage&, std::optional<forge::ImageInitialization>&)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:51:61: warning: declaration of ‘initialization’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   51 |                         std::optional<ImageInitialization> &initialization)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:61:45: note: shadowed declaration is here
+   61 |         std::optional<ImageInitialization> &initialization;
+      |                                             ^~~~~~~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:50:44: warning: declaration of ‘image’ shadows a member of ‘forge::x86::BranchEvaluator’ [-Wshadow]
+   50 |         BranchEvaluator(const ParsedImage &image,
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/branch_proof.h:60:28: note: shadowed declaration is here
+   60 |         const ParsedImage &image;
+      |                            ^~~~~
+In file included from /workspace/scratch/68a2e37275c8/forge/cli/src/diagnostic.cpp:3:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h: In constructor ‘forge::x86::InstructionOperands::InstructionOperands(const llvm::MCRegisterInfo&, uint64_t)’:
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:72: warning: declaration of ‘guestBase’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                                                               ~~~~~~~~~^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:71:18: note: shadowed declaration is here
+   71 |         uint64_t guestBase;
+      |                  ^~~~~~~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:57:57: warning: declaration of ‘regs’ shadows a member of ‘forge::x86::InstructionOperands’ [-Wshadow]
+   57 |         InstructionOperands(const llvm::MCRegisterInfo &regs, uint64_t guestBase)
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/68a2e37275c8/forge/compiler/src/lift/operands.h:70:37: note: shadowed declaration is here
+   70 |         const llvm::MCRegisterInfo &regs;
+      |                                     ^~~~
+[100%] Linking CXX executable lift_command
+/usr/bin/ld: ../libforge_core.a(analysis.cpp.o):(.data.rel.ro._ZTIN4llvm9ErrorInfoINS_9ErrorListENS_13ErrorInfoBaseEEE[_ZTIN4llvm9ErrorInfoINS_9ErrorListENS_13ErrorInfoBaseEEE]+0x10): undefined reference to `typeinfo for llvm::ErrorInfoBase'
+collect2: error: ld returned 1 exit status
+gmake[3]: *** [tests/CMakeFiles/lift_command.dir/build.make:183: tests/lift_command] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:2095: tests/CMakeFiles/lift_command.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:2102: tests/CMakeFiles/lift_command.dir/rule] Error 2
+gmake: *** [Makefile:888: lift_command] Error 2
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 118.986s
+
+FAILED (failures=1, skipped=5)
+
+      Start 29: cpp_style
+30/38 Test #29: cpp_style ..............................***Failed    3.46 sec
+FFFFFFFFFFFFF..FFFFFFFFFFFFFFF.FEFE
+======================================================================
+ERROR: test_standalone_runtime_formatting (__main__.StyleChecks.test_standalone_runtime_formatting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 397, in test_standalone_runtime_formatting
+    self.run_command('cmake', '-S', '.', '-B', 'build/standalone',
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 53, in run_command
+    p = subprocess.run(args, cwd=self.root, env=env or self.env, text=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'cmake'
+
+======================================================================
+ERROR: test_whole_tree_formatting_and_entry_points (__main__.StyleChecks.test_whole_tree_formatting_and_entry_points)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 372, in test_whole_tree_formatting_and_entry_points
+    self.run_command('cmake', '-S', '.', '-B', 'build/dev', '-DFORGE_BUILD_CLI=OFF', '-DBUILD_TESTING=OFF')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 53, in run_command
+    p = subprocess.run(args, cwd=self.root, env=env or self.env, text=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'cmake'
+
+======================================================================
+FAIL: test_constant_naming (__main__.StyleChecks.test_constant_naming)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 321, in test_constant_naming
+    output = self.run_command(*self.fixture_lint_command())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks ib2beoi4/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_external_compile_command_forms (__main__.StyleChecks.test_external_compile_command_forms) (fields=['arguments'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 100, in test_external_compile_command_forms
+    self.run_command(*command)
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks enwngos7/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_external_compile_command_forms (__main__.StyleChecks.test_external_compile_command_forms) (fields=['command'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 100, in test_external_compile_command_forms
+    self.run_command(*command)
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks enwngos7/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_external_compile_command_forms (__main__.StyleChecks.test_external_compile_command_forms) (fields=['arguments', 'command'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 100, in test_external_compile_command_forms
+    self.run_command(*command)
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks enwngos7/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_external_compile_command_forms (__main__.StyleChecks.test_external_compile_command_forms) (fields=['command', 'arguments'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 100, in test_external_compile_command_forms
+    self.run_command(*command)
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks enwngos7/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_external_compile_command_forms (__main__.StyleChecks.test_external_compile_command_forms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 104, in test_external_compile_command_forms
+    self.assertIn('Invalid compile command', self.run_command(*command, success=False))
+AssertionError: 'Invalid compile command' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_file_selection (__main__.StyleChecks.test_file_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 462, in test_file_selection
+    self.run_command('make', 'format-check')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format-check')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format-check] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe) (body='if (N) ++N;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 515, in test_fixture_brace_probe
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe) (body='if (N) { ++N; } else --N;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 515, in test_fixture_brace_probe
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe) (body='for (; N;) --N;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 515, in test_fixture_brace_probe
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe) (body='while (N) --N;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 515, in test_fixture_brace_probe
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe) (body='do --N; while (N);')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 515, in test_fixture_brace_probe
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_fixture_brace_probe (__main__.StyleChecks.test_fixture_brace_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 520, in test_fixture_brace_probe
+    self.run_command('make', 'format-check')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format-check')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format-check] Error 127
+
+
+======================================================================
+FAIL: test_invalid_lint_configuration_fails (__main__.StyleChecks.test_invalid_lint_configuration_fails) (invalid='readability-misspelled-check')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 343, in test_invalid_lint_configuration_fails
+    self.assertIn(diagnostic, output)
+AssertionError: 'unknown check' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_lint_configuration_fails (__main__.StyleChecks.test_invalid_lint_configuration_fails) (invalid="LineThreshold: 'invalid'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 343, in test_invalid_lint_configuration_fails
+    self.assertIn(diagnostic, output)
+AssertionError: 'clang-tidy-config' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='１')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database) (count='9999999999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 134, in test_invalid_worker_count_and_compile_database
+    self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+AssertionError: 'FORGE_LINT_JOBS must be a decimal integer' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_invalid_worker_count_and_compile_database (__main__.StyleChecks.test_invalid_worker_count_and_compile_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 139, in test_invalid_worker_count_and_compile_database
+    self.assertIn('Invalid compile command', self.run_command(*command, success=False))
+AssertionError: 'Invalid compile command' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_lint_across_cli_move (__main__.StyleChecks.test_lint_across_cli_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 365, in test_lint_across_cli_move
+    output = self.run_command(*self.fixture_lint_command(), env=dict(self.env, FORGE_STYLE_BASE='HEAD'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks hv71rrd8/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_lint_across_compiler_move (__main__.StyleChecks.test_lint_across_compiler_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 352, in test_lint_across_compiler_move
+    output = self.run_command(*self.fixture_lint_command(), env=dict(self.env, FORGE_STYLE_BASE='HEAD'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks re9vxkis/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+======================================================================
+FAIL: test_namespace_indentation_and_paragraphs (__main__.StyleChecks.test_namespace_indentation_and_paragraphs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 448, in test_namespace_indentation_and_paragraphs
+    self.run_command('make', 'format')
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'format')
+make: cmake: No such file or directory
+make: *** [Makefile:15: format] Error 127
+
+
+======================================================================
+FAIL: test_owned_compile_variants (__main__.StyleChecks.test_owned_compile_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 125, in test_owned_compile_variants
+    self.assertIn('compile command', self.run_command(*command, env=env, success=False))
+AssertionError: 'compile command' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_parallel_preserves_independent_diagnostics (__main__.StyleChecks.test_parallel_preserves_independent_diagnostics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 81, in test_parallel_preserves_independent_diagnostics
+    self.assertIn('legacy.cpp:2:15: error: statement should be inside braces', serial)
+AssertionError: 'legacy.cpp:2:15: error: statement should be inside braces' not found in "Forge: [Errno 2] No such file or directory: 'cmake'\nmake: *** [Makefile:9: lint] Error 1\n"
+
+======================================================================
+FAIL: test_quality_commands_reject_wrong_tool_version (__main__.StyleChecks.test_quality_commands_reject_wrong_tool_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 494, in test_quality_commands_reject_wrong_tool_version
+    self.assertIn('23.1.5', output)
+AssertionError: '23.1.5' not found in 'make: cmake: No such file or directory\nmake: *** [Makefile:15: format-check] Error 127\n'
+
+======================================================================
+FAIL: test_whole_function_and_lifetime_advisories (__main__.StyleChecks.test_whole_function_and_lifetime_advisories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 284, in test_whole_function_and_lifetime_advisories
+    output = self.run_command(*command, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/68a2e37275c8/forge/tests/integration/test_style.py", line 55, in run_command
+    self.assertEqual(p.returncode == 0, success, f'{args}\n{p.stdout}')
+AssertionError: False != True : ('make', 'lint', 'LINT_DATABASE=/workspace/scratch/68a2e37275c8/forge/build/tmp/style checks ktukfc37/src/forge/compile_commands.json')
+Forge: [Errno 2] No such file or directory: 'cmake'
+make: *** [Makefile:9: lint] Error 1
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.393s
+
+FAILED (failures=30, errors=2)
+
+      Start 31: reference_process_exit
+31/38 Test #31: reference_process_exit .................   Passed    0.06 sec
+      Start 32: provider_pair_shape
+32/38 Test #32: provider_pair_shape ....................   Passed    0.36 sec
+      Start 33: input_lifetime
+33/38 Test #33: input_lifetime .........................   Passed    0.01 sec
+      Start 34: recovery_contract
+34/38 Test #34: recovery_contract ......................   Passed    0.09 sec
+      Start 35: lift_contract
+35/38 Test #35: lift_contract ..........................   Passed    0.14 sec
+      Start 36: lift_command
+36/38 Test #36: lift_command ...........................   Passed    0.04 sec
+      Start 37: executable_contract
+37/38 Test #37: executable_contract ....................   Passed    0.44 sec
+      Start 38: executable_object
+38/38 Test #38: executable_object ......................   Passed    0.50 sec
+
+89% tests passed, 4 tests failed out of 38
+
+Total Test time (real) = 183.40 sec
+
+The following tests FAILED:
+	 21 - differential_coverage (Failed)
+	 24 - instruction_qualification_evidence (Failed)
+	 28 - build_config (Failed)
+	 29 - cpp_style (Failed)
+Errors while running CTest

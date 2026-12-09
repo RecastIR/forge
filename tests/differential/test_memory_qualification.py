@@ -743,13 +743,16 @@ class ReferenceSourceBindings(unittest.TestCase):
 
 
 class HistoricalManagedContract(unittest.TestCase):
-    def pre_host_receipt(self):
+    def historical_receipt(self, version):
         # A source-applicability control with real committed producer identities;
         # no target or reference execution is fabricated by this empty capture.
-        revision = "ef713e1cfbe7e7e7955c39bf49c854380b83bac1"
+        revision, scope = {
+            "pre-host": ("ef713e1cfbe7e7e7955c39bf49c854380b83bac1", owner.PRE_HOST_SOURCE_PATHS),
+            "pre-exec": ("d7a3210111ad47937a67504e2ee68472e9f31f3b", owner.PRE_EXEC_SOURCE_PATHS),
+        }[version]
         history = evidence.History(evidence.ROOT)
         sources = {name: evidence.sha256(data) for name, data in
-                   history.read_many(revision, owner.PRE_HOST_SOURCE_PATHS).items()}
+                   history.read_many(revision, scope).items()}
         return {"schema": owner.SCHEMA, "source_revision": revision,
                 "source_files": sources, "source_files_after": dict(sources),
                 "production_source_objects": {name: history.object_id(revision, name)
@@ -759,7 +762,7 @@ class HistoricalManagedContract(unittest.TestCase):
                 "metadata": {}, "inputs": {}, "setup_commands": [], "families": {}}
 
     def test_pre_host_v2_scope_remains_readable_without_invented_native_sources(self):
-        receipt = self.pre_host_receipt()
+        receipt = self.historical_receipt("pre-host")
         self.assertEqual(len(receipt["source_files"]), 26)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic-empty-v2.json"
@@ -775,7 +778,7 @@ class HistoricalManagedContract(unittest.TestCase):
                             for value in family.values()))
 
     def test_pre_host_v2_cannot_supply_fresh_hosted_qualification(self):
-        receipt = self.pre_host_receipt()
+        receipt = self.historical_receipt("pre-host")
         receipt.update(configuration="dev", host={"system": "Darwin", "machine": "arm64"})
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic-empty-v2.json"
@@ -784,12 +787,49 @@ class HistoricalManagedContract(unittest.TestCase):
                 evidence.validate_memory_receipt(path, hosted=True)
 
     def test_pre_host_v2_rejects_invented_additional_source_identities(self):
-        receipt = self.pre_host_receipt()
+        receipt = self.historical_receipt("pre-host")
         for name in set(owner.SOURCE_PATHS) - set(owner.PRE_HOST_SOURCE_PATHS):
             receipt["source_files"][name] = evidence.sha256((evidence.ROOT / name).read_bytes())
         receipt["source_files_after"] = dict(receipt["source_files"])
         with self.assertRaisesRegex(ValueError, "source scope"):
             evidence.memory_source_applicability(receipt, receipt["source_revision"])
+
+    def test_pre_exec_v2_scope_remains_readable_without_invented_startup_source(self):
+        receipt = self.historical_receipt("pre-exec")
+        self.assertEqual(len(receipt["source_files"]), 30)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-empty-pre-exec-v2.json"
+            path.write_text(json.dumps(receipt))
+            with mock.patch.object(evidence, "memory_reference_result", return_value={"status": "missing"}):
+                result = evidence.validate_memory_receipt(path, target=receipt["source_revision"])
+        self.assertEqual(result["contract"], "v2")
+        self.assertFalse(result["legacy"])
+        self.assertEqual(result["receipt"]["source_files"], receipt["source_files"])
+        self.assertTrue(all(value[0] == "missing" for family in result["outcomes"].values()
+                            for value in family.values()))
+
+    def test_pre_exec_v2_cannot_supply_fresh_hosted_qualification(self):
+        receipt = self.historical_receipt("pre-exec")
+        receipt.update(configuration="dev", host={"system": "Darwin", "machine": "arm64"})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-empty-pre-exec-v2.json"
+            path.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "requires the current source scope"):
+                evidence.validate_memory_receipt(path, hosted=True)
+
+    def test_pre_exec_v2_rejects_invented_startup_source_identity(self):
+        receipt = self.historical_receipt("pre-exec")
+        name = "tests/integration/execution_observation.py"
+        receipt["source_files"][name] = evidence.sha256((evidence.ROOT / name).read_bytes())
+        receipt["source_files_after"] = dict(receipt["source_files"])
+        with self.assertRaisesRegex(ValueError, "source scope"):
+            evidence.memory_source_applicability(receipt, receipt["source_revision"])
+
+    def test_pre_exec_v2_source_cannot_be_downgraded_to_v1(self):
+        receipt = self.historical_receipt("pre-exec")
+        receipt["schema"] = owner.LEGACY_SCHEMA
+        with self.assertRaisesRegex(ValueError, "requires receipt schema.*v2"):
+            evidence.memory_producer_contract(receipt)
 
     def test_current_emitter_is_explicitly_recognized(self):
         self.assertEqual(evidence.memory_producer_contract(
@@ -797,7 +837,7 @@ class HistoricalManagedContract(unittest.TestCase):
 
     def test_current_v2_requires_each_native_recipe_identity(self):
         sources = owner.source_identities()
-        added = set(owner.SOURCE_PATHS) - set(owner.PRE_HOST_SOURCE_PATHS)
+        added = set(owner.PRE_EXEC_SOURCE_PATHS) - set(owner.PRE_HOST_SOURCE_PATHS)
         self.assertEqual(added, {"cmake/native_target.cmake", "cmake/native_target.h.in",
                                 "cmake/runtime_target.cmake", "cmake/native_archive.cmake"})
         for name in added:
@@ -806,6 +846,14 @@ class HistoricalManagedContract(unittest.TestCase):
                 receipt = {"schema": owner.SCHEMA, "source_files": missing, "source_files_after": dict(missing)}
                 with self.assertRaisesRegex(ValueError, "source scope"):
                     evidence.memory_source_applicability(receipt, "HEAD")
+
+    def test_current_v2_requires_execution_observer_startup_identity(self):
+        added = set(owner.SOURCE_PATHS) - set(owner.PRE_EXEC_SOURCE_PATHS)
+        self.assertEqual(added, {"tests/integration/execution_observation.py"})
+        sources = {name: value for name, value in owner.source_identities().items() if name not in added}
+        receipt = {"schema": owner.SCHEMA, "source_files": sources, "source_files_after": dict(sources)}
+        with self.assertRaisesRegex(ValueError, "source scope"):
+            evidence.memory_source_applicability(receipt, "HEAD")
 
     def test_original_v1_receipt_retains_rep_failures_and_limitations(self):
         with tempfile.TemporaryDirectory() as directory:

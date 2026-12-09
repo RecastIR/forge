@@ -59,6 +59,7 @@ namespace forge::test {
         virtualProtect,
         setLastError,
         getLastError,
+        exitProcess,
         stringLength,
         crtMemcpy,
         crtSetAppType,

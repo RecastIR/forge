@@ -1,0 +1,4 @@
+python3 -B -c 'import sys; sys.path.insert(0, "cmake"); import lint_scope; from pathlib import Path; units=lint_scope.first_party_units(); owners=lint_scope.ownership(units); print(len(units), "first-party units have declared analysis ownership"); print(owners[Path("tests/unit/runtime_retirement.cpp")])'
+139 first-party units have declared analysis ownership
+platform-sensitive
+Exit status: 0

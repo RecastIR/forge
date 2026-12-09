@@ -1,0 +1,22 @@
+test_each_original_outcome_field_is_preserved (__main__.LifecycleTraceControls.test_each_original_outcome_field_is_preserved) ... ok
+test_identity_parent_and_body_substitution_are_rejected (__main__.LifecycleTraceControls.test_identity_parent_and_body_substitution_are_rejected) ... ok
+test_late_admission_or_admission_after_boundary_is_rejected (__main__.LifecycleTraceControls.test_late_admission_or_admission_after_boundary_is_rejected) ... ok
+test_missing_duplicate_and_out_of_order_events_are_rejected (__main__.LifecycleTraceControls.test_missing_duplicate_and_out_of_order_events_are_rejected) ... ok
+test_native_root_must_enclose_the_entire_trace (__main__.LifecycleTraceControls.test_native_root_must_enclose_the_entire_trace) ... ok
+test_nonpositive_activation_identity_is_rejected (__main__.LifecycleTraceControls.test_nonpositive_activation_identity_is_rejected) ... ok
+test_normal_faulted_and_uninstrumented_runs_are_accepted (__main__.LifecycleTraceControls.test_normal_faulted_and_uninstrumented_runs_are_accepted) ... ok
+test_retirement_authorities_and_counts_cannot_be_fabricated (__main__.LifecycleTraceControls.test_retirement_authorities_and_counts_cannot_be_fabricated) ... ok
+test_return_classification_must_agree_with_the_outcome (__main__.LifecycleTraceControls.test_return_classification_must_agree_with_the_outcome) ... ok
+test_successful_sibling_invocations_remain_admissible (__main__.LifecycleTraceControls.test_successful_sibling_invocations_remain_admissible) ... ok
+test_terminal_outcome_cannot_disappear_at_a_void_boundary (__main__.LifecycleTraceControls.test_terminal_outcome_cannot_disappear_at_a_void_boundary) ... ok
+test_uninstrumented_trace_cannot_claim_frame_observations (__main__.LifecycleTraceControls.test_uninstrumented_trace_cannot_claim_frame_observations) ... ok
+test_initializer_dispatcher_and_thunk_are_observed (__main__.NativeObservationEdits.test_initializer_dispatcher_and_thunk_are_observed) ... ok
+test_inlined_module_observes_only_surviving_functions (__main__.NativeObservationEdits.test_inlined_module_observes_only_surviving_functions) ... ok
+test_only_hooks_conversions_and_reviewed_summary_are_changed (__main__.NativeObservationEdits.test_only_hooks_conversions_and_reviewed_summary_are_changed) ... ok
+test_ssa_return_is_observed_without_replacing_the_return (__main__.NativeObservationEdits.test_ssa_return_is_observed_without_replacing_the_return) ... ok
+test_unsupported_edits_fail_closed (__main__.NativeObservationEdits.test_unsupported_edits_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
