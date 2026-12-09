@@ -133,17 +133,22 @@ rules are rejected for every version.
 
 ## 7. Validation
 
-Commands ran from the repository root on macOS ARM64 with the pinned LLVM 23.1.5 tools.
+Commands ran from the repository root on macOS ARM64 with the pinned LLVM 23.1.5 tools, after
+merging `main` at `bcf919a`.
 
 | Command | Result |
 | --- | --- |
 | `make format-check` | Passed |
 | `make lint` | Passed. `AddressSpace::admit` now exceeds the 80-line function-size advisory (86 lines): the alias check must run at this one publication boundary before any claim. |
-| `ctest --preset dev -C Debug` | Passed: 63 tests. `build_provisioning` skipped by its own guard (exit 77). |
-| `make test PRESET=release CONFIG=Release` | Passed: 63 tests, same skip |
-| `make sanitize` (ASan and UBSan on Forge's native targets) | Passed: 63 tests, same skip |
+| `ctest --preset dev -C Debug` | 72 of 74 passed. `build_provisioning` skipped by its own guard (exit 77). `compilation_scalability_summary` failed: see below. |
+| `make test PRESET=release CONFIG=Release` | Same as Debug |
+| `make sanitize` (ASan and UBSan on Forge's native targets) | Same as Debug; `compilation_scalability_summary` timed out at 30 s |
 
-Windows reference execution and the hosted `regression-gate` were not run locally. They run in CI.
+`compilation_scalability_summary` fails in the local sandbox, and fails identically on unmodified
+`main` `bcf919a`. Ten BUILD.0c process-cleanup tests cannot signal a process group
+(`SIGKILL process group: Operation not permitted`). The other 232 tests in that suite pass. This
+change does not touch BUILD sources. Windows reference execution and the hosted `regression-gate`
+were not run locally. They run in CI.
 
 ## 8. PATCH.2 handoff
 
