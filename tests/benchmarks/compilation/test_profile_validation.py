@@ -36,6 +36,7 @@ class WorkerPipes:
         self.anchor = os.open(self.ready_path, os.O_WRONLY | os.O_NONBLOCK)
         self.control = os.open(self.control_path, os.O_RDWR | os.O_NONBLOCK)
         self.record = None
+        self.retired = False
         case.addCleanup(self.close)
 
     def source(self):
@@ -66,10 +67,15 @@ class WorkerPipes:
         return self.accept(json.loads(os.read(self.ready, 4096)))
 
     def await_retired(self):
+        # This fixture owns one worker. Darwin clears named-FIFO EOF readiness
+        # after the first read, so retain the observed proof for later cleanup.
+        if self.retired:
+            return
         if not select.select([self.ready], [], [], 2)[0]:
             raise AssertionError("worker remained active after owner cleanup")
         if os.read(self.ready, 4096):
             raise AssertionError("unexpected bytes after the readiness message")
+        self.retired = True
 
     def close(self):
         # A failed assertion also releases the fixture. The helper only reads
@@ -189,6 +195,72 @@ class ProfileValidationTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         return Path(temporary.name)
+
+    def test_worker_pipe_cleanup_keeps_consumed_eof_evidence(self):
+        pipes = WorkerPipes(self, self.temporary_root())
+        with os.fdopen(os.open(pipes.ready_path, os.O_WRONLY | os.O_NONBLOCK), "wb", buffering=0) as writer:
+            writer.write(b'{"fixture": true}\n')
+            pipes.await_ready()
+        descriptors = (pipes.ready, pipes.control)
+        # Darwin clears named-FIFO EOF readiness after its first read. The
+        # first observation still reads a real EOF from this retired writer.
+        with mock.patch.object(select, "select", side_effect=[([pipes.ready], [], []), ([], [], [])]) as ready:
+            pipes.await_retired()
+            pipes.close()
+            pipes.close()
+        ready.assert_called_once_with([descriptors[0]], [], [], 2)
+        for name in ("anchor", "control", "ready"):
+            self.assertIsNone(getattr(pipes, name))
+        for descriptor in descriptors:
+            with self.assertRaises(OSError):
+                os.fstat(descriptor)
+
+    def test_worker_pipe_retirement_requires_first_eof(self):
+        pipes = WorkerPipes(self, self.temporary_root())
+        with os.fdopen(os.open(pipes.ready_path, os.O_WRONLY | os.O_NONBLOCK), "wb", buffering=0) as writer:
+            writer.write(b'{"fixture": true}\n')
+            pipes.await_ready()
+            select_ready = select.select
+            with mock.patch.object(select, "select", side_effect=lambda r, w, x, timeout: select_ready(r, w, x, 0)):
+                with self.assertRaisesRegex(AssertionError, "worker remained active"):
+                    pipes.await_retired()
+            self.assertFalse(pipes.retired)
+        pipes.await_retired()
+        self.assertTrue(pipes.retired)
+
+    def test_worker_pipe_retirement_rejects_bytes_and_read_errors(self):
+        pipes = WorkerPipes(self, self.temporary_root())
+        with os.fdopen(os.open(pipes.ready_path, os.O_WRONLY | os.O_NONBLOCK), "wb", buffering=0) as writer:
+            writer.write(b'{"fixture": true}\n')
+            pipes.await_ready()
+            writer.write(b"unexpected")
+            with self.assertRaisesRegex(AssertionError, "unexpected bytes"):
+                pipes.await_retired()
+            self.assertFalse(pipes.retired)
+            writer.write(b"unread")
+            with mock.patch.object(os, "read", side_effect=OSError("injected FIFO read failure")):
+                with self.assertRaisesRegex(OSError, "injected FIFO read failure"):
+                    pipes.await_retired()
+            self.assertFalse(pipes.retired)
+            self.assertEqual(os.read(pipes.ready, 4096), b"unread")
+        pipes.await_retired()
+        self.assertTrue(pipes.retired)
+
+    def test_worker_pipe_cleanup_releases_descriptors_after_retirement_failure(self):
+        pipes = WorkerPipes(self, self.temporary_root())
+        with os.fdopen(os.open(pipes.ready_path, os.O_WRONLY | os.O_NONBLOCK), "wb", buffering=0) as writer:
+            writer.write(b'{"fixture": true}\n')
+            pipes.await_ready()
+            descriptors = (pipes.ready, pipes.control)
+            with mock.patch.object(select, "select", return_value=([], [], [])):
+                with self.assertRaisesRegex(AssertionError, "worker remained active"):
+                    pipes.close()
+            self.assertFalse(pipes.retired)
+        for name in ("anchor", "control", "ready"):
+            self.assertIsNone(getattr(pipes, name))
+        for descriptor in descriptors:
+            with self.assertRaises(OSError):
+                os.fstat(descriptor)
 
     def run_script(self, text, *, timeout=5, root=None):
         root = self.temporary_root() if root is None else root

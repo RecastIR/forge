@@ -629,3 +629,24 @@ The Windows test borrows its protected-file handle while its context remains
 open; the minidump implementation owns and closes its separate attempted output,
 and the test closes the process handle in `finally`. Linux controls verify the
 failure paths; platform execution remains a separate required observation.
+
+## 13. Sanitize test-fixture follow-up after Forge CI #506
+
+[Forge CI #506's sanitizer job](https://github.com/RecastIR/forge/actions/runs/48387392022/job/148603739831)
+completed 75 of 76 CTests successfully at PR head `29c15f4`, actual merge
+producer `7d4e21de91be9860ef3cfb46b3c86da8ec0f35c7`. The only failed CTest was
+the compilation summary. Its four Python failures came from test cleanup
+repeating a named-FIFO EOF observation that each test body had already
+completed successfully. The suite finished within its 30-second watchdog;
+the log contains no ASan/UBSan finding. `guest_indirect` and
+`native_executable` passed in this producer's CTest inventory, but the failed
+native action and skipped downstream comparisons do not qualify the full PR.
+
+The [BUILD follow-up](compilation-validation-reliability.md#pr-92-sanitizer-follow-up-fifo-retirement-observation)
+records the pinned Apple source, exact failed artifact and fixture correction.
+Only the test helper retains the already-proven EOF observation; production
+ownership and cleanup behavior are unchanged. Observation-contract dependency
+maps do not include this helper, so the 207 canonical contracts and 18 active
+selections from the preceding correction remain unchanged. No prior evidence
+or qualification result is relabeled. Native verification of the corrected
+fixture and the complete existing workflow remain required.

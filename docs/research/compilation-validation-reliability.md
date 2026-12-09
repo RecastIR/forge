@@ -742,6 +742,51 @@ API controls, not native Darwin execution. Hosted
 timing and native retirement results must be established by the corrected CI
 run; the baseline's timeout is not relabeled as a success.
 
+## PR #92 sanitizer follow-up: FIFO retirement observation
+
+The [sanitizer job in Forge CI #506](https://github.com/RecastIR/forge/actions/runs/48387392022/job/148603739831)
+executed PR head `29c15f45ed39ce441229f03372421dd221010b41` through merge producer
+`7d4e21de91be9860ef3cfb46b3c86da8ec0f35c7`. Its retained CTest XML reports
+75 passing tests and one failure, with no skipped tests. The only failing
+CTest was `compilation_scalability_summary`: 26.7468 seconds, within its
+unchanged 30-second deadline. Its Python suite ran 246 tests in 26.386 seconds
+and reported four failures, all in `WorkerPipes.close()` during test cleanup.
+The [native diagnostics artifact](https://github.com/RecastIR/forge/actions/runs/48387392022/artifacts/16330212164)
+has ZIP SHA-256 `9a2fff72952487b4ad0a7ab9f99a19c6ccf17ed1da68a8f362b93425957ab24a`.
+
+Each affected test had already observed a zero-byte read in its explicit
+`await_retired()` call. Cleanup then called the same observer again. Apple's
+[`fifo_read` and `fifo_select` implementations](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/miscfs/fifofs/fifo_vnops.c)
+explain the difference from Linux: the first EOF read clears the backing
+socket's `SS_CANTRCVMORE` state, and subsequent FIFO readiness comes from that
+socket. A second `select()` can therefore time out after retirement has
+already been established. These four teardown failures do not establish
+that the workers remained alive, and they are not sanitizer findings.
+
+The fixture now retains its successful retirement observation. It sets that
+state only after readiness and an actual zero-byte read; a timeout, unexpected
+data or read exception cannot set it. Repeated observations reuse that fact,
+and cleanup still releases the fixture's owned descriptors. This is a
+single-worker fixture whose ready writer remains open until process exit;
+the observation does not apply to a reopened FIFO or another worker.
+The production `AttemptOwner` already retains lifecycle EOF and is unchanged.
+Its independent reaping, group-absence and cleanup-error requirements remain
+in force, as do all existing timeouts and CTest scheduling rules.
+
+The new consumed-EOF regression fails against the helper at `29c15f4` in the
+same `close()` to `await_retired()` path. With the correction, all four new
+controls pass; they cover a real FIFO EOF with single-use readiness, an active
+writer without EOF, unexpected bytes/read errors, and descriptor release after
+a failed retirement check. On Linux x86-64 the focused module passes all 44
+tests in 1.961 seconds, and the full summary passes all 250 tests in 7.726
+seconds. One instrumented full-summary attempt also passes all 250 tests with
+zero skips in 7.969 seconds of measured suite time, with direct reaping,
+root-group absence and cleanup confirmed and no cleanup errors. These are
+local controls, not a native macOS rerun or a controlled performance comparison.
+`make format-check` remains blocked locally by missing CMake, and `make lint`
+by the unprovisioned lint preset. The existing hosted workflow must establish
+native verification of the corrected helper.
+
 ## Future BUILD experiments
 
 The source-read subprocess count is independent of source-file count; payload
