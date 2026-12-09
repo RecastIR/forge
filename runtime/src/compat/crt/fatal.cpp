@@ -69,7 +69,7 @@ namespace {
     }
 
     void writeFatalDiagnostic(const StandardHandles &handles, std::string_view message) noexcept {
-        const auto &output = handles.streams[2].descriptor;
+        const auto &output = handles.streams[2].resource;
 
         if (!output || !output->writable() ||
             !output->outputSignalsSafe(handles.hostHandlesOutputSignals)) {

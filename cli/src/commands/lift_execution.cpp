@@ -43,8 +43,8 @@ namespace forge::cli {
                 context.emplace();
 
                 if (options.executable) {
-                    module =
-                        generateExecutableIR(analysis, std::nullopt, *context, readiness, profile);
+                    module = generateExecutableIR(analysis, std::nullopt, *context, readiness,
+                                                  profile, options.request.target);
                 } else {
                     module = generateIR(analysis, options.request, *context, profile);
                 }

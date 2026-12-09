@@ -1,0 +1,228 @@
+{
+  "archive": {
+    "bytes": 86715,
+    "path": "before-corrections.zip",
+    "sha256": "d3844bb1fef12d06e9e4ada73fba8599e98775f8eb7802e1f6576f07b5e8886a"
+  },
+  "members": {
+    "F1/receipt.json": {
+      "bytes": 2010,
+      "sha256": "a2d77038a249489c9a40b2ef41f0301787b2e7108fcd43890b5f7336e354c02b"
+    },
+    "F1/reproduce.py": {
+      "bytes": 2959,
+      "sha256": "bd2b4fa680d3d69117caca1cd31c2d97f8914d6f2766f49b6180b7f804ae2fd0"
+    },
+    "F1/stderr.log": {
+      "bytes": 814,
+      "sha256": "88eb2f7ec9b9135e867b132fead2f4083413f229002d8ab3cd2d5ae7509b8961"
+    },
+    "F1/stdout.log": {
+      "bytes": 1139,
+      "sha256": "70b1d7a26b72be5436b9fc8128509b979a1ed4dff7e16d3434a1e4407012a09a"
+    },
+    "F2/generated.ll": {
+      "bytes": 15030,
+      "sha256": "9068d9479c1adca79f1362c66a282c25c3a7dff51796941600a309fc773f2971"
+    },
+    "F2/link-resource-failure.log": {
+      "bytes": 5635,
+      "sha256": "171e4e63cab60c17e1300a54a1332b763604d1191e42dc56be198c1b199ec6af"
+    },
+    "F2/missing-accessor.ll": {
+      "bytes": 15013,
+      "sha256": "bcfac80d4fc2cdf3136a33d7537fc57cc535fbd9b26ad3d866bdc728c7c90a54"
+    },
+    "F2/native_abi_ir.h": {
+      "bytes": 24085,
+      "sha256": "96379a2db3f35cb7f78e4449f22865bf126f093331aa3673b6d612c6787d9c2a"
+    },
+    "F2/positive.ll": {
+      "bytes": 15097,
+      "sha256": "d8e0e3e62fa10bba37da24d2dcf3ca154afaee3e666022a0b70200bdaaa3b225"
+    },
+    "F2/receipt.json": {
+      "bytes": 4610,
+      "sha256": "3ff2c2f46fdba9f870a7ff145ce17d25919b402108fb52723592005a2c7ee8a6"
+    },
+    "F2/reproduce.cpp": {
+      "bytes": 2504,
+      "sha256": "95bc555023c9a9c39bd4b3a46aabe104c20465fa406bdffc9ba72cc2b33f78dc"
+    },
+    "F2/reproduction.log": {
+      "bytes": 2305,
+      "sha256": "e9ba3e7d63087e1cdd55f6de84d52f3f8a0e3a09f826e2e363be83fc0a9a26a3"
+    },
+    "F2/source/compiler/probes/native_abi.c": {
+      "bytes": 4428,
+      "sha256": "822f1a4c8b72bad011693147d4eb98b2232457fc174cf079ae260a2f8858a888"
+    },
+    "F2/source/compiler/src/target/native_abi.cpp": {
+      "bytes": 13883,
+      "sha256": "c2d443f04ce56532083cad04c97ae4c7025d83932dbea315ebdd29224b36c9b5"
+    },
+    "F2/source/compiler/src/target/native_abi.h": {
+      "bytes": 1418,
+      "sha256": "1fe68fbc9b291722e7f1a7a710817d728f7ad9e45ebdd6c035c3c3b93f7278d2"
+    },
+    "F2/source/runtime/include/forge/msvcrt_process.h": {
+      "bytes": 5751,
+      "sha256": "0f48e3d4ece53702e528b8f5204e2263f0b15e4c22e031ce9bc20d2b489737ad"
+    },
+    "F2/source/runtime/include/forge/process.h": {
+      "bytes": 13529,
+      "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32"
+    },
+    "F2/wrong-accessor-return.ll": {
+      "bytes": 15073,
+      "sha256": "54ef7d0a47d6ab212ee6ca74cb703f01dd75a578cdcde70b531ebbadfa19981d"
+    },
+    "F2/wrong-bound-entry.ll": {
+      "bytes": 15192,
+      "sha256": "9cd8a1c63d4605e505c2aeca7c11b427d5a69b462adc12f87a9a822506a961e8"
+    },
+    "F3/admission-normal.txt": {
+      "bytes": 7,
+      "sha256": "ab273644c5d8c0c543c7321cfbb41e754bd97cdb60ac4964c2f65cbc8ce347c5"
+    },
+    "F3/admission-packed.txt": {
+      "bytes": 7,
+      "sha256": "ab273644c5d8c0c543c7321cfbb41e754bd97cdb60ac4964c2f65cbc8ce347c5"
+    },
+    "F3/archive-tool-version.txt": {
+      "bytes": 66,
+      "sha256": "978c308a7715e1572ae5222af11119a2e7d65cdec012c1807cd60a18c408785a"
+    },
+    "F3/commands.json": {
+      "bytes": 22547,
+      "sha256": "5a7e6168b4098c6cd6f5f831417c8d6968d8e98f2e0ef8e760f3d9bee2426fc5"
+    },
+    "F3/compatible-observation.o": {
+      "bytes": 3408,
+      "sha256": "575dd33c643cdfff226699fadd257ba731ddf75c5d638a9bc30c1635f4f4e5e5"
+    },
+    "F3/compiler-version.txt": {
+      "bytes": 211,
+      "sha256": "230643272af4e0d182cb3a29090bc36748fc20b292d1ba7cfde514854dcd3a53"
+    },
+    "F3/layout-normal.ll": {
+      "bytes": 660,
+      "sha256": "d712990766b3c30b1cf738c5a371bb15f1b5c8cff69aca5fe3f47171a17bb4ea"
+    },
+    "F3/layout-packed.ll": {
+      "bytes": 660,
+      "sha256": "b1cdfd8b219c126abff8759f9ae09251a8df6ef59fec7cd3081b5b087a9837bc"
+    },
+    "F3/layout.cpp": {
+      "bytes": 303,
+      "sha256": "6c3579637e66e65a61388f63b33126e205c0ef5f80b7a228664c53474670b54b"
+    },
+    "F3/manifest.json": {
+      "bytes": 3848,
+      "sha256": "12b4abc7730753c16a8c82727e373ce28c0cf766eb74b382be96b9bf7084a4fb"
+    },
+    "F3/native_target.h": {
+      "bytes": 838,
+      "sha256": "17fd5ff5ea75908dd4b5b42056b7887acf98fde1f1c754251eafc9ca4320006a"
+    },
+    "F3/ordinary.cpp": {
+      "bytes": 48,
+      "sha256": "ee37451731f63d7968dd76c890f0a0d0092bce92c7be8b7ca41bc07a3a1e8673"
+    },
+    "F3/ordinary.o": {
+      "bytes": 384,
+      "sha256": "38565814aed64399859ec05cec96d433cb699bad2deec404a5eca9266608c526"
+    },
+    "F3/reproduce.py": {
+      "bytes": 4908,
+      "sha256": "751866697454fb2f97335928ce474e253732a990fd73bbb6cb1ded0920807bdb"
+    },
+    "F3/source/cmake/native_target.cmake": {
+      "bytes": 2565,
+      "sha256": "0e516bbc44641679342258a9b681ccfc61bd6ae0d87f76b328cb3876bfcf52e5"
+    },
+    "F3/source/compiler/probes/native_abi.c": {
+      "bytes": 4428,
+      "sha256": "822f1a4c8b72bad011693147d4eb98b2232457fc174cf079ae260a2f8858a888"
+    },
+    "F3/source/compiler/src/output/darwin.cpp": {
+      "bytes": 14076,
+      "sha256": "88119b8cc7f332b737009c6a38ddd09b6d66fe066a03dab9b26843413073084a"
+    },
+    "F3/source/compiler/src/target/native_abi.cpp": {
+      "bytes": 13883,
+      "sha256": "c2d443f04ce56532083cad04c97ae4c7025d83932dbea315ebdd29224b36c9b5"
+    },
+    "F3/source/runtime/include/forge/msvcrt_process.h": {
+      "bytes": 5751,
+      "sha256": "0f48e3d4ece53702e528b8f5204e2263f0b15e4c22e031ce9bc20d2b489737ad"
+    },
+    "F3/source/runtime/include/forge/process.h": {
+      "bytes": 13529,
+      "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32"
+    },
+    "F3/source/runtime/include/forge/runtime.h": {
+      "bytes": 19198,
+      "sha256": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52"
+    },
+    "F3/source/runtime/include/forge/service_signature.h": {
+      "bytes": 27012,
+      "sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1"
+    },
+    "F3/source/runtime/src/native_abi_fields.def": {
+      "bytes": 6506,
+      "sha256": "4a809d117de18ad4e3f1384f98e3f9c4a9e8b3cd311c76f236ff5a419c7aa5a8"
+    },
+    "F3/source/runtime/src/native_contract.cpp": {
+      "bytes": 110,
+      "sha256": "de6c7dcfb2d41b9376d4fd8d5b6bc5a908f08c4877b7030130052b309f0aebb1"
+    },
+    "F3/source/runtime/src/native_contract.h": {
+      "bytes": 2596,
+      "sha256": "244c49e0a69350b52e3c7233580c1069ded0fac922d3a55400b921978bb7aa08"
+    },
+    "F3/source/runtime/src/startup.cpp": {
+      "bytes": 1757,
+      "sha256": "279f07a9b137ae69cbdc518b04e6bdf1adc5dcdb2bf1c160ca4d763f0ec2964b"
+    },
+    "F3/source/runtime/src/startup.h": {
+      "bytes": 890,
+      "sha256": "544d18fbf636f3606183a5fbe282687bd19a8bc2cf97863a10b2dade09dc540b"
+    },
+    "F3/source/tests/unit/target.cpp": {
+      "bytes": 10700,
+      "sha256": "65d743a79e5fe58d8deacec7bccb6d831cea6c55b4ef56c61d16836abed771c0"
+    },
+    "F3/startup-normal.a": {
+      "bytes": 5656,
+      "sha256": "f882968448fb5c1c38c7be0a5cdf4f07a8c98ad9648b472d8020e74ddbd3c407"
+    },
+    "F3/startup-normal.disassembly.txt": {
+      "bytes": 6722,
+      "sha256": "4cdbd432f368d362c475b35e283891c5fd4f1875241a3480b0a25e3a6330a5ab"
+    },
+    "F3/startup-normal.o": {
+      "bytes": 1328,
+      "sha256": "c1f16ebcc48679b6c9ec188c9efe890cd1de025b87c4670aad4ed00711520876"
+    },
+    "F3/startup-packed.a": {
+      "bytes": 5656,
+      "sha256": "2e663583e50f07c7486b2e2c3c420dc52967fd9595f5e00afa9b9a20b2f3e17e"
+    },
+    "F3/startup-packed.disassembly.txt": {
+      "bytes": 6647,
+      "sha256": "bd1d473bf8b568a5eba13ec1e6cf45c1cf8524f59ac69429d1c0a8a0415a537f"
+    },
+    "F3/startup-packed.o": {
+      "bytes": 1328,
+      "sha256": "ca5652e9efbf5099626f2bc0a84a8b6b70a3b6fac9cce2ad81f3ab7ff7024aac"
+    },
+    "retention.json": {
+      "bytes": 4630,
+      "sha256": "8a7bfb3db37fbcc7eda8239dd44ad0702baea043ce7feff764ca7b45c51a1380"
+    }
+  },
+  "purpose": "Pre-correction static F1/F2/F3 reproductions. No corrected-source qualification or native target execution.",
+  "schema": "forge.host-retained-files.v1",
+  "scope_limits": "F2 host reproduction executable and object files are represented by exact size/hash only; its LLVM mutant IRs, reproduction source, C observer header and logs are retained. All F3 Mach-O objects and archives are retained."
+}

@@ -121,6 +121,7 @@ function(configure_forge_output target property legacy_variable)
   endforeach()
 endfunction()
 
+include(cmake/native_target.cmake)
 add_subdirectory(runtime)
 if(NOT FORGE_RUNTIME_ONLY)
   add_subdirectory(compiler)
