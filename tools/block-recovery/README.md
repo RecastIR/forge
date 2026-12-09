@@ -1,4 +1,4 @@
-# REC.1 structural recovery experiment
+# REC.1 / REC.1a structural recovery experiment
 
 This opt-in Go command tests bounded Windows x64 code-recovery representations.
 It does not link into Forge, emit LLVM IR, execute guest bytes or change CPU
@@ -17,6 +17,12 @@ the [offline bundle instructions](../../docs/research/block-recovery/README.md#4
 The published review commit and the recorded experiment producers may have
 different histories. Missing producer objects are incomplete evidence, not a
 successful historical verification.
+
+The current fixture/build/capture contract is v2. The v1 reader remains explicit:
+historical `-verify` of the original capture succeeds, while current
+`-reproduce` rejects its superseded producer inputs. Use
+`docs/research/block-recovery/evidence/linux-amd64-v2` for the current capture.
+The new producer commit is retained directly in the published branch history.
 
 From the repository root:
 
@@ -62,3 +68,15 @@ no invented instruction length. New roots rerun the graph; stable instruction
 identities demonstrate identity behavior, not incremental work reuse. The actual
 production rejection is reproduced separately by the
 [specimen producer](../../docs/research/block-recovery/specimen.md).
+
+REC.1a permits externally supplied candidate inventories for reached indirect
+instructions. Each candidate retains independent provenance and a destination
+classification; the unresolved indirect edge remains present. Inventory
+completeness is always `unestablished`, including when an exhaustive assertion is
+supplied. The input bounds are 64 inventories, 256 candidate records, 1,024
+provenance records and 1,024 UTF-8 bytes per provenance field. Each evidence ID
+names one source/target assertion within the input. Repeated evidence for that
+assertion is canonicalized without losing independent origins. This is supplied
+recovery knowledge, not target discovery, completeness proof or execution policy.
+The [REC.1a record](../../docs/research/block-recovery/rec1a.md) describes the
+independent scenarios and negative verification controls.

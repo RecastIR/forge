@@ -15,8 +15,9 @@ type discoveryRequest struct {
 	provenance Entry
 }
 
-// Recover walks only explicit entries and byte-derived direct successors. It
-// does not sweep unclaimed bytes or use function ownership to deduplicate code.
+// Recover walks explicit entries, byte-derived successors and externally
+// evidenced candidates of recovered indirect transfers. It does not discover
+// indirect targets, sweep unclaimed bytes or deduplicate by function ownership.
 // Calls expose an unproven candidate continuation; RET/exception edges retain
 // their execution obligations even when static recovery is locally closed.
 func Recover(input Input) (Report, error) {
@@ -24,6 +25,12 @@ func Recover(input Input) (Report, error) {
 		return Report{}, err
 	}
 	sourceKey, recoveryKey, fragment := inputKeys(input)
+	indirectEvidence := canonicalIndirectEvidence(input.IndirectEvidence)
+	indirectBySource := map[uint64]IndirectEvidence{}
+	usedIndirectSources := map[uint64]bool{}
+	for _, group := range indirectEvidence {
+		indirectBySource[group.SourceRVA] = group
+	}
 	report := Report{
 		DecoderVersion: decoderVersion, SourceKey: sourceKey, RecoveryKey: recoveryKey,
 		FragmentSHA256: fragment, Entries: canonicalEntries(input.Entries),
@@ -75,7 +82,20 @@ func Recover(input Input) (Report, error) {
 		}
 		instructions[request.rva] = instruction
 		recordOverlaps(&report, owners, instruction)
-		for _, edge := range instructionEdges(*instruction, item.target) {
+		edges := instructionEdges(*instruction, item.target)
+		if group, supplied := indirectBySource[instruction.RVA]; supplied {
+			if instruction.Flow != "indirect-jump" && instruction.Flow != "indirect-call" {
+				return Report{}, fmt.Errorf("indirect evidence source %#x recovered as %s, not an indirect transfer", instruction.RVA, instruction.Flow)
+			}
+			usedIndirectSources[instruction.RVA] = true
+			report.IndirectInventories = append(report.IndirectInventories, IndirectInventory{
+				SourceRVA: instruction.RVA, SourceInstructionID: instruction.ID,
+				ClaimedExhaustive: group.ClaimedExhaustive, ClaimProvenance: group.ClaimProvenance,
+				Completeness: "unestablished", UnknownRemainder: true,
+			})
+			edges = append(edges, candidateEdges(group)...)
+		}
+		for _, edge := range edges {
 			report.Edges = append(report.Edges, edge)
 			if edge.TargetRVA == nil {
 				continue
@@ -85,8 +105,19 @@ func Recover(input Input) (Report, error) {
 			if *edge.TargetRVA < input.BaseRVA || *edge.TargetRVA >= end {
 				continue
 			}
+			if edge.Kind == "indirect-candidate" {
+				for _, origin := range edge.CandidateProvenance {
+					queue = append(queue, discoveryRequest{*edge.TargetRVA, candidateDiscoveryOrigin(instruction.RVA, origin)})
+				}
+				continue
+			}
 			queue = append(queue, discoveryRequest{*edge.TargetRVA,
 				Entry{RVA: instruction.RVA, Kind: "decoded-" + edge.Kind, Source: instruction.ID}})
+		}
+	}
+	for _, group := range indirectEvidence {
+		if !usedIndirectSources[group.SourceRVA] {
+			return Report{}, fmt.Errorf("indirect evidence source %#x was not recovered from the selected roots", group.SourceRVA)
 		}
 	}
 
@@ -95,6 +126,9 @@ func Recover(input Input) (Report, error) {
 	}
 	sort.Slice(report.Instructions, func(i, j int) bool { return report.Instructions[i].RVA < report.Instructions[j].RVA })
 	sort.Slice(report.Failures, func(i, j int) bool { return report.Failures[i].RVA < report.Failures[j].RVA })
+	sort.Slice(report.IndirectInventories, func(i, j int) bool {
+		return report.IndirectInventories[i].SourceRVA < report.IndirectInventories[j].SourceRVA
+	})
 	sort.Slice(report.Conflicts, func(i, j int) bool {
 		if report.Conflicts[i].FirstRVA != report.Conflicts[j].FirstRVA {
 			return report.Conflicts[i].FirstRVA < report.Conflicts[j].FirstRVA
@@ -129,7 +163,7 @@ func validateInput(input Input) error {
 			return fmt.Errorf("entry at %#x lacks provenance", entry.RVA)
 		}
 	}
-	return nil
+	return validateIndirectEvidence(input)
 }
 
 func instructionEdges(instruction Instruction, target *uint64) []Edge {
@@ -223,7 +257,13 @@ func resolveEdges(report *Report, instructions map[uint64]*Instruction, begin, e
 		if report.Edges[i].SourceRVA != report.Edges[j].SourceRVA {
 			return report.Edges[i].SourceRVA < report.Edges[j].SourceRVA
 		}
-		return report.Edges[i].Kind < report.Edges[j].Kind
+		if report.Edges[i].Kind != report.Edges[j].Kind {
+			return report.Edges[i].Kind < report.Edges[j].Kind
+		}
+		if report.Edges[i].TargetRVA == nil || report.Edges[j].TargetRVA == nil {
+			return report.Edges[i].TargetRVA == nil && report.Edges[j].TargetRVA != nil
+		}
+		return *report.Edges[i].TargetRVA < *report.Edges[j].TargetRVA
 	})
 }
 

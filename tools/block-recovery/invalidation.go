@@ -48,6 +48,10 @@ func inputKeys(input Input) (source, recovery, fragment string) {
 		input.Mode, input.BaseRVA, len(input.Bytes), fragment, decoderVersion)
 	recovery = identity("rec1-recovery-v1", source, input.AnnotationDigest,
 		canonicalEntries(input.Entries))
+	if len(input.IndirectEvidence) > 0 {
+		recovery = identity("rec1-recovery-v2", source, input.AnnotationDigest,
+			canonicalEntries(input.Entries), canonicalIndirectEvidence(input.IndirectEvidence))
+	}
 	return
 }
 
@@ -56,6 +60,9 @@ func inputKeys(input Input) (source, recovery, fragment string) {
 // proofs reusable: the recovery key changes. This function checks applicability
 // of this structural result, not CPU or EXEC qualification.
 func EvidenceApplicable(previous Report, input Input) bool {
+	if err := validateInput(input); err != nil {
+		return false
+	}
 	source, recovery, _ := inputKeys(input)
 	return previous.DecoderVersion == decoderVersion &&
 		previous.SourceKey == source && previous.RecoveryKey == recovery

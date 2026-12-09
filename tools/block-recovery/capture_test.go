@@ -69,7 +69,7 @@ func syntheticIntegrityFixture(t *testing.T) (string, string, receipt) {
 	}
 	digest := sourceDigest(sources)
 	flags := "-X main.producerDigest=" + digest + " -X main.producerRevision=" + revision
-	b := buildRecord{Schema: "rec1-build-v1", Revision: revision, SourceDigest: digest, Sources: sources, GoVersion: requiredGo, GoToolSHA256: strings.Repeat("1", 64), ExecutableSHA256: strings.Repeat("2", 64), Command: []string{"/test/go", "build", "-buildvcs=false", "-mod=readonly", "-ldflags", flags, "-o", "/test/rec1-pilot", "."}}
+	b := buildRecord{Schema: buildSchema, Revision: revision, SourceDigest: digest, Sources: sources, GoVersion: requiredGo, GoToolSHA256: strings.Repeat("1", 64), ExecutableSHA256: strings.Repeat("2", 64), Command: []string{"/test/go", "build", "-buildvcs=false", "-mod=readonly", "-ldflags", flags, "-o", "/test/rec1-pilot", "."}}
 	r := receipt{Schema: captureSchema, Baseline: baseline, Build: b, Host: "linux/amd64", BuildSettings: map[string]string{"-ldflags": flags, "GOOS": "linux", "GOARCH": "amd64"}, ReferenceToolPath: "/test/objdump", ReferenceToolVersion: "GNU objdump (GNU Binutils for Debian) 2.44\n", ReferenceToolSHA256: strings.Repeat("3", 64)}
 	for _, f := range m.Fixtures {
 		for _, c := range f.Cases {

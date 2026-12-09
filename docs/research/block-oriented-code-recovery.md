@@ -7,6 +7,12 @@ lowering, runtime or ABI change.** The implementation target remains Windows x64
 on macOS ARM64. The experimental decoder and graph below are deliberately isolated
 from Forge's production selectors and CPU qualification accounting.
 
+**REC.1a qualification correction:** the D1–D11 architectural direction is
+accepted for this follow-up; its decision text remains unchanged. The
+[correction record](block-recovery/rec1a.md) separates the original observations
+from the new indirect-candidate experiment and stronger validation of the retained
+production specimen. This does not begin REC.2 or adopt a production change.
+
 **Recommend a hybrid representation:** immutable, context-bound instruction
 identities underpin a shared block graph; function and region views organize that
 graph without owning each instruction exclusively. Keep a function's entry,
@@ -164,6 +170,13 @@ Its block identifier binds source, bounds and instruction sequence; a separate
 recovery key binds graph knowledge. An unchanged block identifier therefore does
 not authorize reuse of an old incoming-edge or effect analysis.
 
+REC.1a also binds externally supplied indirect-candidate inventories to that
+recovery key: the originating transfer, candidate locations, all evidence origins
+and unsupported completeness assertions are discovery inputs. Changing any of
+those facts invalidates dependent recovery evidence while unchanged source
+instructions retain their identities. This is knowledge invalidation, not a byte
+change or newly established CPU qualification.
+
 ### 4.2 Minimum provenance
 
 Each recovery result must retain the image/snapshot identity, guest mode,
@@ -248,6 +261,32 @@ terminal outcomes can satisfy their own contracts. This investigation adds no
 dispatcher, interpreter, JIT, speculation or trap-based substitute for a missing
 destination. An unresolved continuation therefore remains a blocker to a new
 execution claim, even if unrelated local blocks can be retained as valid facts.
+
+### 5.3 Partially resolved indirect inventories
+
+The original R06 observation contains an indirect transfer with **no known
+candidate destinations**. It demonstrates an explicit unresolved transfer and
+does not establish a partially resolved target inventory. REC.1a preserves that
+observation and adds independent R06a–R06g variants.
+
+The corrected research input may supply bounded candidate evidence for a
+particular recovered indirect instruction. A canonical candidate edge retains
+its originating transfer, destination and the union of its independent evidence
+origins. Destinations keep individual recovered, outside-region,
+decode-unavailable or ambiguous classifications. Supplying the same destination
+through several evidence records does not create several instruction identities.
+
+The unresolved indirect edge remains present alongside the candidate edges.
+Inventory metadata records an explicit unknown remainder and unestablished
+completeness. Decoding every supplied candidate does not prove that the set is
+exhaustive; an externally supplied exhaustive assertion is retained as an
+unsupported claim and cannot close the graph. Invalid evidence associations or
+contradictory evidence identities reject the research input explicitly.
+
+This is a representation of supplied recovery knowledge. No target discovery,
+jump-table analysis, symbolic execution or execution-admission mechanism is
+implemented. The [correction record](block-recovery/rec1a.md) identifies the
+independent fixtures, negative controls and evidence lifecycle.
 
 ## 6. Partial translation: necessary guarantees, not a new admission route
 
@@ -376,6 +415,15 @@ independent instruction-disassembly checks, negative controls, identity
 invalidation and measurements. The [fixture contracts](block-recovery/fixtures/README.md)
 explain expected graphs independently of the pilot. Tests distinguish a matching
 structural result from admitted translation and execution.
+
+The original production observer's success check covered status and diagnostic
+prose but did not enforce every structured observation reported here. REC.1a adds
+one independently specified contract used by fresh capture and retained-output
+validation, including the disjoint graph counts, wrapped CALL context and nested
+shared RET/overlap context. Revalidating the historical output is a separate
+verification event, not a new production execution or a retroactive claim about
+the original observer. Its production source baseline remains the original
+recorded revision despite subsequent integration of other tracks.
 
 The experiment compares canonical instructions, block partitions, edge kinds and
 targets, unknown destinations, conflict classification and evidence changes. It

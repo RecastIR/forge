@@ -160,3 +160,22 @@ func TestBoundedScaleAccounting(t *testing.T) {
 		}
 	}
 }
+
+func TestCurrentSourceInventoryBindsV2ContractAndObserver(t *testing.T) {
+	root, err := filepath.Abs("../..")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sources, err := currentSources(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{manifestPath, "tools/block-recovery/indirect_expectations.go", "tools/block-recovery/indirect_verification_test.go"} {
+		if sources[path] == "" {
+			t.Fatalf("current producer omitted %s", path)
+		}
+	}
+	if _, included := sources[historicalManifestPath]; included {
+		t.Fatal("historical manifest replaced current consumed-input identity")
+	}
+}

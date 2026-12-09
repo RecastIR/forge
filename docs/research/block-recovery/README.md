@@ -2,8 +2,14 @@
 
 **Scope:** bounded structural recovery research. The
 [architectural report](../block-oriented-code-recovery.md) recommends a hybrid
-representation and records D1–D11 for review. These results establish neither new
+representation and records D1–D11, whose direction is accepted for REC.1a. These results establish neither new
 production support nor semantic equivalence of translated execution.
+
+**REC.1a:** [the qualification correction](rec1a.md) adds partially resolved
+indirect inventories and one structured production-observation validator. The
+original results below remain historical observations. The current pilot uses a
+v2 contract; its fresh capture and the separate production revalidation event
+must not be attributed to the original producers. D1–D11 remain unchanged.
 
 ## 1. Evidence identities and claims
 
@@ -31,7 +37,7 @@ Every scenario has `cpu_qualification=not-established` and
 the specified rejection or unresolved state was observed. It never means that
 the input became eligible for production translation.
 
-## 2. Scenario outcomes
+## 2. Original REC.1 scenario outcomes
 
 Expected structure is independently specified in the
 [fixture manifest](fixtures/manifest.json) and
@@ -47,7 +53,7 @@ intraprocedural block successors.
 | R03 shared block | 3 / 3 / 3; two jumps share one RET | Valid; no conflicting interpretation | Not established; incoming state and return authority remain open |
 | R04 cross-label transfer | 3 / 2 / 3; direct jump crosses documentary function labels | Valid, closed static graph | No guest tail-contract or native `musttail` proof |
 | R05 unknown function boundary | 2 / 1 / 2; MOV/RET discovered from an evidenced entry | Valid without a function extent | Not established |
-| R06 partial indirect flow | 3 / 3 / 4; one unresolved indirect destination retained | Valid local facts, open graph | Blocked by unresolved control flow |
+| R06 completely unresolved indirect transfer | 3 / 3 / 4; one unresolved indirect destination, with no known candidate inventory | Valid local facts, open graph | Blocked by unresolved control flow; partial target inventory was not yet demonstrated |
 | R07 initial | 3 / 1 / 3 | Valid, closed static graph | Not established |
 | R07 additional entry | 3 / 2 / 3; unchanged instruction identities, changed recovery key and block partition | Valid, closed static graph | Old incoming-edge/effect evidence is not reusable |
 | R08 overlapping streams | 6 / 3 / 6; four exact overlap conflicts; three affected destination obligations | Ambiguous, open graph | Blocked as ambiguous; neither stream wins |
@@ -135,7 +141,7 @@ go -C tools run ./block-recovery -root .. \
   -reproduce build/tmp/rec1-capture
 ```
 
-The checked-in capture was generated using fresh paths
+The original checked-in capture was generated using fresh paths
 `build/tmp/rec1-producer-final` and
 `docs/research/block-recovery/evidence/linux-amd64`. Every action exited 0.
 Preparation embeds source-input identity and revision into the executable;
@@ -171,13 +177,32 @@ no fetch. [The producer-history check](checks/producer-history.json) records a
 replay using an isolated Git store containing only the baseline and these
 imported producer objects.
 
-To replay the retained capture after this import:
+To verify the original retained capture after this import:
 
 ```sh
 go -C tools run ./block-recovery -root .. \
   -verify docs/research/block-recovery/evidence/linux-amd64
+```
+
+The current reader retains the original v1 contract. Asking the current producer
+to reuse that capture must fail explicitly because the producer and fixture
+contract are superseded; the old observation remains historically valid:
+
+```sh
+# Expected nonzero exit: current reuse requires fresh v2 qualification.
 go -C tools run ./block-recovery -root .. \
   -reproduce docs/research/block-recovery/evidence/linux-amd64
+```
+
+The REC.1a producer is retained directly in the published branch's history.
+With that complete local history and the unchanged old bundle imported, replay
+the new evidence separately:
+
+```sh
+go -C tools run ./block-recovery -root .. \
+  -verify docs/research/block-recovery/evidence/linux-amd64-v2
+go -C tools run ./block-recovery -root .. \
+  -reproduce docs/research/block-recovery/evidence/linux-amd64-v2
 ```
 
 `-verify` reads the recorded revision's producer and fixture identities through
@@ -194,7 +219,11 @@ invalidate historical observations, but they do invalidate this current-reuse
 check. Future capture/decoder revisions must retain a versioned reader or report
 their historical schema explicitly unsupported.
 
-## 5. Verification and review
+## 5. Original REC.1 verification and review
+
+This table records checks at the original REC.1 producer, before the REC.1a
+source change. The [correction record](rec1a.md) records the new checks and the
+required rejection of current reuse of the superseded v1 capture.
 
 | Check | Outcome and scope |
 | --- | --- |
@@ -202,7 +231,7 @@ their historical schema explicitly unsupported.
 | `go -C tools vet ./block-recovery` | Passed |
 | Fresh committed-producer capture | Passed: 16 phases and 47 actual GNU objdump observations |
 | Historical `-verify` | Passed against the original producer Git objects and retained reference outputs |
-| Current `-reproduce` | Passed with unchanged consumed producer/fixture inputs and fresh engine reports |
+| Original current-source `-reproduce` | Passed at REC.1 completion with unchanged consumed producer/fixture inputs and fresh engine reports |
 | Corrected committed production probe | Passed: both required rejection observations and both disjoint controls; 42 commands succeeded, 79 source identities match the recorded producer Git objects, and regenerated fixtures match the frozen inputs |
 | `make format-check` with existing CMake binary and LLVM 23.1.5 explicitly selected | Passed; the first plain invocation had no `cmake` on PATH, then the existing runtime binary supplied it |
 | Pinned `clang-format --style=file --dry-run --Werror` on the research C++ driver | Passed separately; repository native source inventory does not include this research directory |
@@ -264,9 +293,11 @@ The failed receipt is retained in
 [the initial committed attempt](specimens/evidence-linux-final/receipt.json).
 The [corrected capture](specimens/evidence-linux-qualified/receipt.json) from
 `d82e9b4ee58310348c8a45172f9d40174c8fc782` passed all four observations. The
-production source baseline remains unchanged. The pilot's consumed source and
-PE inputs also remain unchanged, so its historical capture and current
-applicability/reproduction checks still pass independently of this correction.
+production source baseline remains unchanged. At REC.1 completion, the pilot's
+consumed source and PE inputs also remained unchanged, and both its historical
+and current checks passed. REC.1a subsequently changes the pilot and qualifies
+it through fresh v2 evidence; it revalidates this original production output
+as a separate event without rebuilding the native probe or changing its scope.
 
 | Production input | Observed result | Parse + analyze + recover time |
 | --- | --- | ---: |
@@ -293,11 +324,14 @@ go run docs/research/block-recovery/specimens/reproduce.go \
   -out docs/research/block-recovery/specimens/evidence-linux-qualified
 ```
 
-For a new execution, replace the absolute LLVM toolchain path with the matching
-23.1.5 distribution and choose a fresh output directory. The retained command
-ledger records every compiler, assembler, linker and probe invocation, its exit
-status and exact streams. It is a research build of the unchanged compiler, not
-an ordinary macOS preset run or execution of generated guest code.
+This is the original command at the original producer. The current shared
+validator requires the additional Go files listed in the
+[specimen reproduction instructions](specimen.md#reproduction-and-evidence-contract).
+Its old native baseline guard rejects the integrated current-main compiler;
+REC.1a uses the separate retained-validation path instead. The retained native
+command ledger records every compiler, assembler, linker and probe invocation,
+its exit status and exact streams. It is a research build of the pinned compiler,
+not an ordinary macOS preset run or execution of generated guest code.
 
 ## 7. Remaining qualification boundary and REC.2
 
@@ -313,4 +347,5 @@ body-scoped records and define a bounded shared-tail state/continuation contract
 Its execution observations must be specified independently, including variants
 that expose lost flags, wrong incoming state, changed return authority and stale
 discovery evidence. Native cloning and a shared qualified native body remain
-alternatives. Architectural acceptance of REC.1 precedes that work.
+alternatives. The D1–D11 direction is accepted for this correction; REC.2 and
+production implementation remain unstarted.

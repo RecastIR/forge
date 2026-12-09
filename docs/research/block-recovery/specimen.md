@@ -88,7 +88,7 @@ LIFT_UNSUPPORTED_CONTROL_FLOW
 Reversing call order keeps the same rejected shared instruction and target;
 the diagnostic correctly changes the source CALL and incoming provenance.
 Both disjoint variants recover 3 functions, 4 blocks and 9 instructions across
-the caller and two leaves. Those counts describe the whole recovered group,
+the caller and two leaves, with 1 intraprocedural CFG edge. Those counts describe the whole recovered group,
 not only the 9-byte experimental subspan.
 
 The rejection occurs in `LeafRecovery::decode`, after the first inferred leaf
@@ -124,6 +124,44 @@ rejected instruction bytes and entry provenance fixed.
 
 ## Reproduction and evidence contract
 
+REC.1a adds an [independent structured observation contract](specimens/expected-observations.json)
+and one Go validator shared by fresh capture and retained-output verification.
+The [validation derivation and replay instructions](specimens/production-validation.md)
+explain the exposed CALL context, nested RET context, independent count derivation
+and fields unavailable in the retained diagnostic schema. Original receipts and
+native producer sources remain unchanged. Stronger validation is recorded as a
+new event rather than attributed to the original producer.
+
+### Retained-observation validation
+
+The REC.1a verification path builds only a source-bound Go validator. It verifies
+the existing native output against the independent contract and records a fresh
+event without building or executing the native probe:
+
+```sh
+GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go run \
+  docs/research/block-recovery/specimens/reproduce.go \
+  docs/research/block-recovery/specimens/observations.go \
+  docs/research/block-recovery/specimens/verify_observations.go \
+  -root . \
+  -verify-observations docs/research/block-recovery/specimens/evidence-linux-qualified \
+  -verification-out build/tmp/rec1-production-observations-verification.json
+```
+
+Use a new output path. The validator checks the historical producer and baseline
+Git objects, so import the unchanged original producer bundle first if those
+objects are absent. This qualifies validation of the retained execution at
+`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`; it does not qualify the production
+compiler after current-main integration.
+
+### Pinned native capture recipe
+
+The native recipe below describes the original baseline. Its guard rejects
+production sources that differ from that baseline, including the integrated
+current-main tree. REC.1a uses retained-observation validation; a new native
+execution is unnecessary for this correction. The original recipe and producer
+remain recoverable at `d82e9b4ee58310348c8a45172f9d40174c8fc782`.
+
 Use **Go 1.27.4**, the exact **LLVM 23.1.5** distribution identified by the
 retained tool hashes, and a Linux x86-64 host with the LLVM distribution's
 system link dependencies. Run from a committed producer tree. The tool rejects
@@ -137,6 +175,8 @@ export GOTOOLCHAIN=local
 export GOPROXY=off
 export GOSUMDB=off
 go run docs/research/block-recovery/specimens/reproduce.go \
+  docs/research/block-recovery/specimens/observations.go \
+  docs/research/block-recovery/specimens/verify_observations.go \
   -root "$PWD" \
   -llvm-bin /absolute/path/to/llvm-23.1.5/bin \
   -out "$PWD/build/tmp/rec1-production-capture"
@@ -164,10 +204,10 @@ host assignments or CI allocation. The probe's purpose is exercising actual
 recovery policy before native code generation, where the APIs have no Darwin
 execution dependency.
 
-The producer checks four serialized outcomes after the C++ driver exits, not
-only its exit code. It checks both exact rejection classes and the shared-tail
-diagnostic, verifies both disjoint controls, rejects missing/duplicate cases,
-and compares all regenerated PE/source digests against the frozen inputs.
+The REC.1a capture entry point applies the shared structured validator to all
+four serialized outcomes after the C++ driver exits. It checks both exact
+rejections, all disjoint counts, required fields and case coverage, and compares
+all regenerated PE/source digests against the frozen inputs.
 The final capture also retains raw `production-recovery.stdout` and independent
 LLVM disassembly for review.
 
@@ -176,8 +216,9 @@ LLVM disassembly for review.
 [receipt](specimens/evidence-linux-qualified/receipt.json),
 SHA-256 `752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909`.
 All 42 commands completed successfully; all 79 recorded source identities match
-the producer's Git objects; both rejected cases and both disjoint controls matched
-their expectations. The [aggregate ledger](README.md) records the single-sample
+the producer's Git objects. Its original observer checked the serialized rejection
+messages and case statuses; the stronger field/count validation belongs to the
+separate REC.1a event. The [aggregate ledger](README.md) records the single-sample
 durations and separates this capture from failed/development history.
 
 ## Development history and limitations
@@ -209,8 +250,8 @@ successful control. No retained peak-RSS measurement is claimed for this
 production probe. The pilot's separate allocation measurements therefore must
 not be compared as a production memory ratio.
 
-The specimen proves a concrete representation/admission limit with current
-production code. It does not establish frequency in real games, arbitrary
+The specimen proves a concrete representation/admission limit at the recorded
+production baseline. It does not establish frequency in real games, arbitrary
 function discovery, safe general indirect control flow, callback/exception
 entry eligibility, translated semantic equivalence or native runtime behavior.
 Those remain explicit REC.2/CPU/EXEC follow-up obligations.

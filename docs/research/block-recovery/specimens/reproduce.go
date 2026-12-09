@@ -1,4 +1,4 @@
-// Standalone research producer: go run reproduce.go -root REPO -llvm-bin BIN -out NEW_DIRECTORY.
+// Standalone research producer: go run reproduce.go observations.go verify_observations.go ...
 // It compiles unchanged production compiler sources without altering supported CMake presets.
 package main
 
@@ -38,15 +38,22 @@ type fileIdentity struct {
 }
 
 type receipt struct {
-	Baseline string         `json:"baseline_revision"`
-	Producer string         `json:"producer_revision"`
-	Host     string         `json:"host"`
-	Go       string         `json:"go_version"`
-	Commands []command      `json:"commands"`
-	Sources  []fileIdentity `json:"sources"`
-	Tools    []fileIdentity `json:"tools"`
-	Outputs  []fileIdentity `json:"outputs"`
-	Status   string         `json:"status"`
+	Baseline              string                        `json:"baseline_revision"`
+	Producer              string                        `json:"producer_revision"`
+	Host                  string                        `json:"host"`
+	Go                    string                        `json:"go_version"`
+	Commands              []command                     `json:"commands"`
+	Sources               []fileIdentity                `json:"sources"`
+	Tools                 []fileIdentity                `json:"tools"`
+	Outputs               []fileIdentity                `json:"outputs"`
+	Status                string                        `json:"status"`
+	ObservationValidation *observationValidationBinding `json:"observation_validation,omitempty"`
+}
+
+type observationValidationBinding struct {
+	Schema         string `json:"schema"`
+	ContractSHA256 string `json:"contract_sha256"`
+	Specimens      int    `json:"specimens"`
 }
 
 func must(err error) {
@@ -73,9 +80,32 @@ func main() {
 	llvmArg := flag.String("llvm-bin", "", "LLVM 23.1.5 executable directory")
 	xmlArg := flag.String("xml-library", "", "explicit libxml2 file if the host lacks the development linker name")
 	outArg := flag.String("out", "", "fresh output directory; objects remain under build/tmp")
+	verifyArg := flag.String("verify-observations", "", "revalidate retained production observations without native execution")
+	verificationOut := flag.String("verification-out", "", "new verification-event JSON path; the original capture stays immutable")
+	validatorBuild := flag.String("observation-build-record", "", "prepared source-bound Go validator record")
 	flag.Parse()
 	root, err := filepath.Abs(*rootArg)
 	must(err)
+	if *verifyArg != "" {
+		if *llvmArg != "" || *xmlArg != "" || *outArg != "" {
+			panic("observation revalidation cannot select native capture options")
+		}
+		capture, err := filepath.Abs(*verifyArg)
+		must(err)
+		if *verificationOut == "" {
+			panic("-verification-out is required")
+		}
+		output, err := filepath.Abs(*verificationOut)
+		must(err)
+		if err := runProductionObservationVerification(root, capture, output, *validatorBuild); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
+	if *verificationOut != "" || *validatorBuild != "" {
+		panic("verification options require -verify-observations")
+	}
 	out, err := filepath.Abs(*outArg)
 	must(err)
 	llvm, err := filepath.Abs(*llvmArg)
@@ -86,6 +116,9 @@ func main() {
 	if runtime.Version() != "go1.27.4" {
 		panic("this retained experiment requires go1.27.4")
 	}
+	contract, err := loadProductionObservationContract(root)
+	must(err)
+	must(validateProductionExpectationInputs(root, contract))
 	if _, err := os.Stat(out); err == nil || !os.IsNotExist(err) {
 		panic("output directory must not exist")
 	}
@@ -128,8 +161,10 @@ func main() {
 		return string(stdout)
 	}
 	record.Producer = strings.TrimSpace(run("repository-head", "git", "rev-parse", "HEAD"))
-	run("producer-source-committed", "git", "diff", "--exit-code", "HEAD", "--", "docs/research/block-recovery/specimens/recover.cpp", "docs/research/block-recovery/specimens/reproduce.go", "docs/research/block-recovery/specimens/inputs")
-	run("producer-tracked", "git", "ls-files", "--error-unmatch", "docs/research/block-recovery/specimens/recover.cpp", "docs/research/block-recovery/specimens/reproduce.go", "docs/research/block-recovery/specimens/inputs/shared-forward.exe")
+	committedPaths := append([]string{specimenDirectory + "/recover.cpp", specimenDirectory + "/inputs"}, observationValidatorPaths...)
+	run("producer-source-committed", append([]string{"git", "diff", "--exit-code", "HEAD", "--"}, committedPaths...)...)
+	trackedPaths := append([]string{specimenDirectory + "/recover.cpp", specimenDirectory + "/inputs/shared-forward.exe"}, observationValidatorPaths...)
+	run("producer-tracked", append([]string{"git", "ls-files", "--error-unmatch"}, trackedPaths...)...)
 	run("production-source-unchanged", "git", "diff", "--exit-code", baseline, "--", "compiler", "runtime/include", "tests/fixtures/generate.py", "tests/differential/fixtures/functions/call_leaves.S", "tests/integration/test_functions.py")
 	version := strings.TrimSpace(run("llvm-version", filepath.Join(llvm, "llvm-config"), "--version"))
 	if version != "23.1.5" {
@@ -155,7 +190,8 @@ func main() {
 		}))
 	}
 	producer := "docs/research/block-recovery/specimens/"
-	for _, path := range []string{producer + "recover.cpp", producer + "reproduce.go", "tests/fixtures/generate.py", "tests/integration/test_functions.py", "tests/differential/fixtures/functions/call_leaves.S"} {
+	producerSources := append([]string{producer + "recover.cpp", "tests/fixtures/generate.py", "tests/integration/test_functions.py", "tests/differential/fixtures/functions/call_leaves.S"}, observationValidatorPaths...)
+	for _, path := range producerSources {
 		record.Sources = append(record.Sources, identity(filepath.Join(root, path), path))
 	}
 	sort.Slice(record.Sources, func(i, j int) bool { return record.Sources[i].Path < record.Sources[j].Path })
@@ -204,35 +240,10 @@ func main() {
 	image := filepath.Join(out, "leaves.exe")
 	run("link-existing-fixture", filepath.Join(llvm, "lld-link"), "/threads:1", "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console", "/out:"+image, object)
 	observed := run("production-recovery", executable, image, out)
-	var outcomes []struct {
-		Input   string `json:"input"`
-		Status  string `json:"status"`
-		Code    string `json:"code"`
-		Message string `json:"message"`
-	}
-	must(json.Unmarshal([]byte(observed), &outcomes))
-	if len(outcomes) != 4 {
-		panic("production observer did not retain all four cases")
-	}
-	seen := map[string]bool{}
-	for _, outcome := range outcomes {
-		if seen[outcome.Input] {
-			panic("production observer repeated a case")
-		}
-		seen[outcome.Input] = true
-		switch outcome.Input {
-		case "shared-forward.exe", "shared-reverse.exe":
-			if outcome.Status != "rejected" || outcome.Code != "LIFT_UNSUPPORTED_CONTROL_FLOW" || !strings.Contains(outcome.Message, "candidate overlaps decoded function 0x4000") {
-				panic("serialized rejection does not preserve the expected diagnostic")
-			}
-		case "disjoint-forward.exe", "disjoint-reverse.exe":
-			if outcome.Status != "recovered" {
-				panic("production disjoint control did not recover")
-			}
-		default:
-			panic("unexpected production observer case")
-		}
-	}
+	validated, err := validateProductionObservations([]byte(observed), contract)
+	must(err)
+	contractIdentity := identity(filepath.Join(root, observationContractPath), observationContractPath)
+	record.ObservationValidation = &observationValidationBinding{Schema: contract.Schema, ContractSHA256: contractIdentity.SHA256, Specimens: len(validated)}
 	parsed, err := pe.Open(image)
 	must(err)
 	optional, ok := parsed.OptionalHeader.(*pe.OptionalHeader64)

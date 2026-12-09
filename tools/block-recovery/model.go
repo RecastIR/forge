@@ -8,13 +8,14 @@ const decoderVersion = "rec1-bounded-x86_64-v1"
 // synchronous duration. ImageID identifies the supplying image; Bytes is not a
 // second executable-memory map. The pilot supports one bounded fragment only.
 type Input struct {
-	ImageID          string  `json:"image_id"`
-	Architecture     string  `json:"architecture"`
-	Mode             string  `json:"mode"`
-	BaseRVA          uint64  `json:"base_rva"`
-	Bytes            []byte  `json:"bytes"`
-	Entries          []Entry `json:"entries"`
-	AnnotationDigest string  `json:"annotation_digest"`
+	ImageID          string             `json:"image_id"`
+	Architecture     string             `json:"architecture"`
+	Mode             string             `json:"mode"`
+	BaseRVA          uint64             `json:"base_rva"`
+	Bytes            []byte             `json:"bytes"`
+	Entries          []Entry            `json:"entries"`
+	AnnotationDigest string             `json:"annotation_digest"`
+	IndirectEvidence []IndirectEvidence `json:"indirect_evidence,omitempty"`
 }
 
 // Entry records discovery evidence, not authorization to translate or execute.
@@ -23,6 +24,40 @@ type Entry struct {
 	RVA    uint64 `json:"rva"`
 	Kind   string `json:"kind"`
 	Source string `json:"source"`
+}
+
+// EvidenceOrigin identifies one externally supplied assertion, not a decoded
+// fact or a qualification. An ID cannot name different assertions in one input.
+type EvidenceOrigin struct {
+	ID     string `json:"id"`
+	Kind   string `json:"kind"`
+	Source string `json:"source"`
+}
+
+type IndirectCandidate struct {
+	TargetRVA  uint64           `json:"target_rva"`
+	Provenance []EvidenceOrigin `json:"provenance"`
+}
+
+// IndirectEvidence is consumed only if its source instruction is recovered as
+// an indirect transfer. Candidates do not create independent discovery roots.
+// ClaimedExhaustive is retained as an unsupported claim, never trusted as proof.
+type IndirectEvidence struct {
+	SourceRVA         uint64              `json:"source_rva"`
+	Candidates        []IndirectCandidate `json:"candidates"`
+	ClaimedExhaustive bool                `json:"claimed_exhaustive"`
+	ClaimProvenance   []EvidenceOrigin    `json:"claim_provenance,omitempty"`
+}
+
+// Candidate destinations and their individual evidence live on edges. This
+// record holds only the inventory's source and unresolved completeness claim.
+type IndirectInventory struct {
+	SourceRVA           uint64           `json:"source_rva"`
+	SourceInstructionID string           `json:"source_instruction_id"`
+	ClaimedExhaustive   bool             `json:"claimed_exhaustive"`
+	ClaimProvenance     []EvidenceOrigin `json:"claim_provenance,omitempty"`
+	Completeness        string           `json:"completeness"`
+	UnknownRemainder    bool             `json:"unknown_remainder"`
 }
 
 type Instruction struct {
@@ -48,10 +83,11 @@ type Block struct {
 }
 
 type Edge struct {
-	SourceRVA    uint64  `json:"source_rva"`
-	Kind         string  `json:"kind"`
-	TargetRVA    *uint64 `json:"target_rva"`
-	TargetStatus string  `json:"target_status"`
+	SourceRVA           uint64           `json:"source_rva"`
+	Kind                string           `json:"kind"`
+	TargetRVA           *uint64          `json:"target_rva"`
+	TargetStatus        string           `json:"target_status"`
+	CandidateProvenance []EvidenceOrigin `json:"candidate_provenance,omitempty"`
 }
 
 type Conflict struct {
@@ -74,23 +110,24 @@ type UnclaimedRange struct {
 }
 
 type Report struct {
-	DecoderVersion         string           `json:"decoder_version"`
-	SourceKey              string           `json:"source_key"`
-	RecoveryKey            string           `json:"recovery_key"`
-	FragmentSHA256         string           `json:"fragment_sha256"`
-	Entries                []Entry          `json:"entries"`
-	Instructions           []Instruction    `json:"instructions"`
-	Blocks                 []Block          `json:"blocks"`
-	Edges                  []Edge           `json:"edges"`
-	Conflicts              []Conflict       `json:"conflicts"`
-	Failures               []DecodeFailure  `json:"failures"`
-	Unclaimed              []UnclaimedRange `json:"unclaimed"`
-	LocalValidity          string           `json:"local_validity"`
-	Coverage               string           `json:"coverage"`
-	CPUQualification       string           `json:"cpu_qualification"`
-	TranslationEligibility string           `json:"translation_eligibility"`
-	ExecutionEligibility   string           `json:"execution_eligibility"`
-	DecodeAttempts         int              `json:"decode_attempts"`
-	RepeatedRequests       int              `json:"repeated_requests"`
-	UnresolvedDestinations int              `json:"unresolved_destinations"`
+	DecoderVersion         string              `json:"decoder_version"`
+	SourceKey              string              `json:"source_key"`
+	RecoveryKey            string              `json:"recovery_key"`
+	FragmentSHA256         string              `json:"fragment_sha256"`
+	Entries                []Entry             `json:"entries"`
+	Instructions           []Instruction       `json:"instructions"`
+	Blocks                 []Block             `json:"blocks"`
+	Edges                  []Edge              `json:"edges"`
+	IndirectInventories    []IndirectInventory `json:"indirect_inventories,omitempty"`
+	Conflicts              []Conflict          `json:"conflicts"`
+	Failures               []DecodeFailure     `json:"failures"`
+	Unclaimed              []UnclaimedRange    `json:"unclaimed"`
+	LocalValidity          string              `json:"local_validity"`
+	Coverage               string              `json:"coverage"`
+	CPUQualification       string              `json:"cpu_qualification"`
+	TranslationEligibility string              `json:"translation_eligibility"`
+	ExecutionEligibility   string              `json:"execution_eligibility"`
+	DecodeAttempts         int                 `json:"decode_attempts"`
+	RepeatedRequests       int                 `json:"repeated_requests"`
+	UnresolvedDestinations int                 `json:"unresolved_destinations"`
 }

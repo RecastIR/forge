@@ -22,8 +22,12 @@ import (
 	"github.com/RecastIR/forge/tools/internal/research"
 )
 
-const captureSchema = "rec1-capture-v1"
-const manifestPath = "docs/research/block-recovery/fixtures/manifest.json"
+const captureSchema = "rec1-capture-v2"
+const historicalCaptureSchema = "rec1-capture-v1"
+const buildSchema = "rec1-build-v2"
+const historicalBuildSchema = "rec1-build-v1"
+const manifestPath = "docs/research/block-recovery/fixtures/manifest-v2.json"
+const historicalManifestPath = "docs/research/block-recovery/fixtures/manifest.json"
 
 // prepare-build embeds the input snapshot before compilation. Capture cannot
 // bless an older executable by hashing whichever sources happen to be nearby.
@@ -218,7 +222,7 @@ func prepareBuild(root, output string, development bool) error {
 	if err != nil {
 		return err
 	}
-	record := buildRecord{Schema: "rec1-build-v1", Revision: revision, SourceDigest: sourceDigest(sources), Sources: sources, GoVersion: runtime.Version(), GoToolSHA256: goHash, Development: development}
+	record := buildRecord{Schema: buildSchema, Revision: revision, SourceDigest: sourceDigest(sources), Sources: sources, GoVersion: runtime.Version(), GoToolSHA256: goHash, Development: development}
 	executable := filepath.Join(output, "rec1-pilot")
 	flags := "-X main.producerDigest=" + record.SourceDigest + " -X main.producerRevision=" + revision
 	record.Command = []string{goTool, "build", "-buildvcs=false", "-mod=readonly", "-ldflags", flags, "-o", executable, "."}
@@ -248,7 +252,7 @@ func readBuild(root, buildPath string) (buildRecord, error) {
 	if err := strictJSON(raw, &b); err != nil {
 		return b, err
 	}
-	if b.Schema != "rec1-build-v1" || b.GoVersion != requiredGo || producerDigest == "" || producerDigest != b.SourceDigest || producerRevision != b.Revision {
+	if b.Schema != buildSchema || b.GoVersion != requiredGo || producerDigest == "" || producerDigest != b.SourceDigest || producerRevision != b.Revision {
 		return b, fmt.Errorf("producer is not bound to this build record")
 	}
 	self, err := os.Executable()
@@ -511,29 +515,40 @@ func measureScale(count int) (scaleRecord, error) {
 }
 
 func historicalManifest(root string, r receipt) (fixtureManifest, error) {
-	if r.Schema != captureSchema || r.Build.Schema != "rec1-build-v1" || r.Build.Development || r.Build.GoVersion != requiredGo || sourceDigest(r.Build.Sources) != r.Build.SourceDigest {
+	selectedManifest, selectedFixtureSchema, selectedBuildSchema := manifestPath, fixtureSchema, buildSchema
+	switch r.Schema {
+	case historicalCaptureSchema:
+		selectedManifest, selectedFixtureSchema, selectedBuildSchema = historicalManifestPath, historicalFixtureSchema, historicalBuildSchema
+	case captureSchema:
+	default:
+		return fixtureManifest{}, fmt.Errorf("unsupported historical capture schema %q", r.Schema)
+	}
+	if r.Build.Schema != selectedBuildSchema || r.Build.Development || r.Build.GoVersion != requiredGo || sourceDigest(r.Build.Sources) != r.Build.SourceDigest {
 		return fixtureManifest{}, fmt.Errorf("unsupported, development, or inconsistent receipt")
 	}
 	if matched, _ := regexp.MatchString(`^[0-9a-f]{40}$`, r.Build.Revision); !matched {
 		return fixtureManifest{}, fmt.Errorf("invalid producer revision")
 	}
-	listed, err := gitText(root, "ls-tree", "-r", "--name-only", r.Build.Revision, "--", "tools/go.mod", "tools/block-recovery", "tools/internal/research", manifestPath)
+	listed, err := gitText(root, "ls-tree", "-r", "--name-only", r.Build.Revision, "--", "tools/go.mod", "tools/block-recovery", "tools/internal/research", selectedManifest)
 	if err != nil {
 		return fixtureManifest{}, err
 	}
 	wanted := map[string]bool{}
 	for _, path := range strings.Split(listed, "\n") {
-		if path == "tools/go.mod" || path == manifestPath || strings.HasSuffix(path, ".go") {
+		if path == "tools/go.mod" || path == selectedManifest || strings.HasSuffix(path, ".go") {
 			wanted[path] = true
 		}
 	}
-	historicalRaw, err := exec.Command("git", "-C", root, "show", r.Build.Revision+":"+manifestPath).Output()
+	historicalRaw, err := exec.Command("git", "-C", root, "show", r.Build.Revision+":"+selectedManifest).Output()
 	if err != nil {
 		return fixtureManifest{}, err
 	}
 	historicalFixtures, err := parseManifest(historicalRaw)
 	if err != nil {
 		return fixtureManifest{}, err
+	}
+	if historicalFixtures.Schema != selectedFixtureSchema {
+		return fixtureManifest{}, fmt.Errorf("capture and fixture schemas disagree")
 	}
 	for _, f := range historicalFixtures.Fixtures {
 		if f.Specimen != nil {
@@ -570,7 +585,7 @@ func historicalManifest(root string, r receipt) (fixtureManifest, error) {
 		if shaBytes(raw) != digest {
 			return fixtureManifest{}, fmt.Errorf("historical producer hash mismatch: %s", path)
 		}
-		if path == manifestPath {
+		if path == selectedManifest {
 			manifest = raw
 		}
 	}
@@ -615,6 +630,9 @@ func verify(root, output string, reproduce bool) error {
 		return err
 	}
 	if reproduce {
+		if r.Schema != captureSchema {
+			return fmt.Errorf("superseded historical capture cannot satisfy current applicability; use -verify for historical validation")
+		}
 		current, err := currentSources(root)
 		if err != nil || !reflect.DeepEqual(current, r.Build.Sources) {
 			return fmt.Errorf("current applicability differs from historical producer; historical -verify remains available")
@@ -652,7 +670,7 @@ func verify(root, output string, reproduce bool) error {
 			if err := strictJSON(data, &report); err != nil {
 				return err
 			}
-			if err := checkReportIntegrity(input, report); err != nil {
+			if err := checkReportIntegrityVersion(input, report, manifest.Schema); err != nil {
 				return fmt.Errorf("%s/%s: %w", f.ID, c.Name, err)
 			}
 			if err := checkExpected(manifest, c, report); err != nil {
