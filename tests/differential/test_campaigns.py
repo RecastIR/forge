@@ -231,6 +231,40 @@ class BatchAccounting(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing"):
                 execution.validate_artifacts(root, artifacts)
 
+    def test_executed_setup_failure_remains_failed_without_attempted_guests(self):
+        value = campaign()
+        with tempfile.TemporaryDirectory() as folder:
+            cap = execution.Capture(Path(folder) / "capture")
+            cap.run("test-only-compiler-failure", [sys.executable, "-c", "import sys;sys.exit(23)"])
+            failure = execution.setup_process_failure(cap, 0, ValueError("actual failed build"))
+            record = execution.setup_failed(value, failure)
+            counts = execution.validate_outcomes(value, "forge-baseline", record)
+            self.assertEqual(record["status"], "failed")
+            self.assertEqual(record["setup_failure"]["commands"][0]["exit_code"], 23)
+            self.assertEqual(counts["attempted_at_least"], 0)
+            self.assertEqual(counts["missing"], 32)
+            self.assertIsNone(execution.setup_process_failure(cap, len(cap.commands), ValueError("missing dependency")))
+
+    def test_preparation_failure_retains_actual_commands_before_inputs_exist(self):
+        def failed_prepare(cap, llvm):
+            cap.checked("test-only-preparation-failure", [sys.executable, "-c", "import sys;sys.exit(23)"])
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "capture"
+            args = execution.argparse.Namespace(output=output, llvm_bin=Path(folder))
+            # Isolate only committed-source availability for this uncommitted
+            # unit fixture. The failed preparation process is actually executed.
+            with mock.patch("evidence_revisions.History") as history, \
+                    mock.patch.object(execution.Capture, "prepare", autospec=True, side_effect=failed_prepare):
+                history.return_value.read_many.return_value = {
+                    path: (model.ROOT / path).read_bytes() for path in model.SOURCES}
+                with self.assertRaisesRegex(ValueError, "test-only-preparation-failure"):
+                    execution.capture(args)
+            diagnostic = json.loads((output / "preparation-failure.json").read_bytes())
+            self.assertFalse(diagnostic["qualification_evidence"])
+            self.assertEqual(diagnostic["guest_inputs_attempted"], 0)
+            self.assertEqual(diagnostic["commands"][0]["exit_code"], 23)
+            self.assertEqual(diagnostic["source_sha256"], model.source_identity())
+
 
 class CompactFailures(unittest.TestCase):
     @unittest.skipUnless(os.name == "posix", "single-executable control uses a POSIX test script")

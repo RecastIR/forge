@@ -43,6 +43,13 @@ def setup_failed(campaign, failure):
                          for row in campaign["inputs"]]}
 
 
+def setup_process_failure(capture, start, error):
+    commands = capture.commands[start:]
+    if any(row["status"] != "completed" for row in commands):
+        return {"reason": str(error), "commands": commands}
+    return None
+
+
 def input_text(inputs):
     return "".join(f"{a:x} {b:x}\n" for a, b in map(operands, inputs))
 
@@ -881,7 +888,15 @@ def capture(args):
     require({path: hashlib.sha256(data).hexdigest() for path, data in committed.items()} == sources,
             "commit campaign and reference sources before retaining capture evidence")
     associations = json.loads((ROOT / "tests/differential/qualification-associations.json").read_bytes())
-    bodies = cap.prepare(args.llvm_bin.resolve())
+    try:
+        bodies = cap.prepare(args.llvm_bin.resolve())
+    except (ValueError, OSError, MissingEvidence) as error:
+        diagnostic = {"schema": "forge.cpu3f-preparation-failure.v1", "qualification_evidence": False,
+                      "source_revision": revision, "source_sha256": sources, "working_tree": working,
+                      "error": {"type": type(error).__name__, "message": str(error)},
+                      "commands": cap.commands, "guest_inputs_attempted": 0}
+        (cap.output / "preparation-failure.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+        raise
     record = {"schema": "forge.cpu3f-capture.v1", "qualification_evidence": False, "source_revision": revision,
               "source_sha256": sources, "working_tree": working, "source_root": str(ROOT), "output_directory": str(cap.output),
               "host": {"system": platform.system(), "machine": platform.machine(), "platform": platform.platform(),
@@ -899,33 +914,44 @@ def capture(args):
         row["configurations"]["unicorn"] = reference(campaign)
         record["campaigns"].append(row)
         checkpoint()
+    linux_failure, target_failure, historical_failure = None, None, None
+    start = len(cap.commands)
     try:
         linux, linux_reason = cap.linux_references() if args.linux_reference else ({}, "not requested")
     except (ValueError, OSError, MissingEvidence) as error:
         linux, linux_reason = {}, str(error)
+        linux_failure = setup_process_failure(cap, start, error)
+    start = len(cap.commands)
     try:
         targets, target_reason = cap.targets(args.forge, revision)
     except (ValueError, OSError, MissingEvidence) as error:
         targets, target_reason = {}, str(error)
+        target_failure = setup_process_failure(cap, start, error)
     record["native_target_provenance"] = getattr(cap, "native", None)
+    start = len(cap.commands)
     try:
         historical = cap.historical_targets() if args.historical_linux_targets else {}
         historical_reason = "not requested" if not args.historical_linux_targets else "no matching historical template"
         record["historical_target_provenance"] = getattr(cap, "historical", None)
     except (ValueError, OSError, MissingEvidence) as error:
         historical, historical_reason = {}, str(error)
+        historical_failure = setup_process_failure(cap, start, error)
     for row in record["campaigns"]:
         campaign, runs = row["definition"], row["configurations"]
         name = campaign["name"]
-        runs["native-linux-x64"] = cap.execute_batches(campaign, linux[name]) if name in linux else unavailable(linux_reason)
+        runs["native-linux-x64"] = cap.execute_batches(campaign, linux[name]) if name in linux else \
+            setup_failed(campaign, linux_failure) if linux_failure else unavailable(linux_reason)
         for variant in ("forge-baseline", "forge-o2"):
             exe = targets.get((name, variant))
             runs[variant] = cap.execute_batches(campaign, exe) if isinstance(exe, Path) else \
-                setup_failed(campaign, exe) if isinstance(exe, dict) else unavailable(exe or target_reason)
+                setup_failed(campaign, exe) if isinstance(exe, dict) else \
+                setup_failed(campaign, target_failure) if target_failure else unavailable(exe or target_reason)
         for variant in ("historical-linux-baseline", "historical-linux-o2"):
             exe = historical.get((name, variant))
             runs[variant] = cap.execute_batches(campaign, exe) if isinstance(exe, Path) else \
-                setup_failed(campaign, exe) if isinstance(exe, dict) else unavailable(exe or historical_reason)
+                setup_failed(campaign, exe) if isinstance(exe, dict) else \
+                setup_failed(campaign, historical_failure) if historical_failure and name in pilot.FUNCTIONS else \
+                unavailable(exe or historical_reason)
         # CPU.3c's Windows worker is intentionally scoped to its seven original
         # bodies. A new native Windows campaign producer is not invented here.
         runs["native-windows-x64"] = unavailable("existing Windows producer has not captured this generated input domain")
