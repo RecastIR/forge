@@ -393,3 +393,73 @@ PATCH's own qualification are complete. PATCH owns transformation identity and
 provenance; REC recovered code; MEM backing stability; EXEC execution lifetime;
 BUILD artifact compatibility. G10 is one PATCH prerequisite, not production
 transformation qualification.
+
+## 10. Retained MEM.G10a validation
+
+The published implementation producer is
+[`b8b7bdb779bdffa434c987e0202d6e9d807559d5`](https://github.com/RecastIR/forge/commit/b8b7bdb779bdffa434c987e0202d6e9d807559d5).
+The [command manifest](mem-g10-executable-coherence/validation-g10a.json) identifies
+actual revisions, commands, tool/binary/source identities, original failures and
+limitations. [Raw local capture](mem-g10-executable-coherence/local-g10a.tar.xz)
+retains the before/after source maps, logs, reproduction runners, dedicated PE
+fixtures, historical contract assessment and original native failure output.
+The subsequent evidence commit changes no production or observation dependency.
+
+The authenticated GitHub integration assigns new commit metadata. Its full source
+tree matches local implementation `73cad497bf20f77e6bb950b0f29ef721726a5bca` exactly.
+All 20 focused capture commands were executed again under the publication commit.
+The broader original CTest, lint, standalone sanitizer and BUILD observations
+remain unchanged inside `prepublication/local-g10a.tar.xz`; they are not relabeled
+as new executions. The [local Git history bundle](mem-g10-executable-coherence/local-source-history.bundle)
+preserves their actual local commits, with the two public prerequisite revisions
+and standard Git import command recorded in the manifest. Existing `History`
+readers can resolve those commits after import; no historical verifier is added.
+
+This environment is Linux x86-64. Portable runtime Debug/Release builds use GCC
+14.2; the core and ASan/UBSan builds use pinned LLVM 23.1.5. The supplemental
+compiler is built from unchanged production CLI/core sources and pinned CLI11
+2.7.2. Its receipt records every command and source/tool digest. It exercises
+inspection, recovery, admission and IR emission; it is not a newly supported
+native product profile or macOS execution evidence.
+
+| Check | Actual result |
+| --- | --- |
+| Runtime-only Debug and Release build + CTest | 8/8 pass in each configuration at the implementation producer |
+| Core Debug and Release build + complete CTest inventory | Initial runs: 49 pass, two fail, one optional Unicorn skip in each. The two failures are detailed below; focused retries pass, giving 51 passed and one skipped across each inventory |
+| Toolchain-corrected `build_config` and `cpp_style` retries | 3/3 pass per configuration, including their automatic fixture prerequisite |
+| Differential diagnostic oracle | 61 tests, one pre-existing skip; actual compiler writable-target class 8/8 pass |
+| Fixture shape | 31/31 pass |
+| Full function lifting | 27/27 pass |
+| Full executable readiness | 59/59 pass |
+| Process-artifact compiler contract | 16/16 pass |
+| Specialized target controls | Four test methods pass: 15 admitted IR configurations, 14 isolated writable rejections, two jump exclusions |
+| Qualification structural validator against accepted main | Pass; 18 source-only observation successors and 23 form projections, 26 forms unchanged |
+| Independent structural review | All 156 main contracts and all 156 original PR contracts preserved; 68 unique current dependency paths match committed blobs; exact transitions pass the existing validator |
+| Historical BUILD/evidence readers | Passed in the complete portable inventories; no frozen source fixture or historical producer changed |
+| `compilation_scalability_summary` | All 242 cases pass independently on reviewed PR, accepted main and the corrected producer |
+| `make format-check` | Pass with LLVM 23.1.5 |
+| `make lint` with core-only database | Rejected missing CLI/support entries. The existing Linux probe checked 142 units; three Darwin benchmark units fail on unavailable `mach/mach.h` / `pthread/qos.h`. A fresh focused run of all five changed C++ units passes both whole and changed phases |
+| Runtime ASan/UBSan | Seven focused CTest gates pass with `ASAN_OPTIONS=detect_leaks=0`; the same instrumented memory-qualification binary completes directly in 157.61 seconds without sanitizer findings |
+| Complete local sanitizer gate | Outstanding: default LeakSanitizer fails its container ptrace requirement, and the memory-qualification CTest exceeds its unchanged 120-second limit. Successful direct execution does not convert that timeout into a passing gate |
+| macOS native Debug/Release, differential/reference observations, fresh ordinary/managed successors, canonical lint/full sanitizer/regression gate | Require the existing workflow for the published correction; see PR #92 for the actual run and disposition. None is inferred from portable success |
+
+The original two core CTest failures were local toolchain setup: the nested build
+used RTTI against an LLVM distribution whose `llvm-config --has-rtti` reports
+`NO`, and the synthetic style fixture could not find libc++ headers. The retry
+supplies `CXXFLAGS=-fno-rtti` to those nested builds and installs the unchanged
+libc++ headers/configuration from the same checksum-verified LLVM archive. Both
+Debug and Release retries pass. No project build behavior, expectation, timeout
+or threshold was changed.
+
+`AddressSpace::admit` retains function-size (93 lines) and cognitive-complexity
+(27) advisories. Keeping the ordered checks at the single transaction boundary
+makes the before-publication guarantee reviewable. No diagnostic was suppressed.
+Independent F1 review found and corrected the missing-internal-layout
+classification edge; its regression is retained in `testInternalLayouts`.
+
+The archived older native failure is workflow `48288360152`, job `148251529737`,
+with PR head `9b929a7` but actual merge producer
+`a406764e6db98b16fa4f6ec4e669e77cd6c17025`. Its 30-second BUILD summary timeout
+belongs to that producer, not the corrected revision. It is not proof of the
+separate historical local macOS `EPERM` cause. Full native qualification and
+production merge readiness remain explicit outstanding gates.

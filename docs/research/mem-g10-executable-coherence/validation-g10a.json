@@ -1,0 +1,317 @@
+{
+  "purpose": "Retained local command observations; existing qualification owners decide applicability and acceptance. This is not a separate qualification ledger.",
+  "source_revision": "b8b7bdb779bdffa434c987e0202d6e9d807559d5",
+  "reviewed_pr_revision": "9b929a77ccfb188379aaa5b3058c0a03a50f877a",
+  "accepted_main_revision": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+  "archive": {
+    "path": "local-g10a.tar.xz",
+    "sha256": "9002e1c8c3f1d8c122b349fd8bad6988c6b053e9629af3ff035c05bc84296142",
+    "size": 301764
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "command_receipt": "final/receipt.json",
+  "source_binding": "Fresh final capture executed all20 commands under the authenticated publication implementation commit. Its complete source tree is exactly46b79b7a927a8e145c72e3fb34bc56e38b23ed44, identical to local implementation73cad497. The original local archive and manifest remain byte-for-byte inside prepublication/; their observations are not retagged.",
+  "backing_probe": {
+    "source": {
+      "path": "backing_probe.cpp",
+      "sha256": "47512defb650462bb21ffcd462485bc34f140b591b0fd9e5e93b7ceb23d3c348",
+      "size": 4736
+    },
+    "baseline_output": {
+      "path": "baseline-backing.jsonl",
+      "sha256": "13976d5390bc0b3d73ac444198e53e1451b89d10441c9b6377398349da4ab725",
+      "size": 826
+    },
+    "corrected_output": {
+      "path": "corrected-backing.jsonl",
+      "sha256": "931c3651b36d724572e57e40a21c0aa90b0de078a9b7c654ca4b97402274dac1",
+      "size": 826
+    },
+    "baseline_runtime": {
+      "sha256": "4ec3ec4182b4e5af9e6bc12bcd52c45e78e60a73c0f6f522b665833e86967ed3",
+      "size": 27650086,
+      "source_revision": "9b929a77ccfb188379aaa5b3058c0a03a50f877a"
+    },
+    "corrected_runtime": {
+      "sha256": "892cc821b7c7aed215e6527b40ff75c0df4b1c52fa33d138bc48c29e3cf844fb",
+      "size": 28714262,
+      "source_revision": "b8b7bdb779bdffa434c987e0202d6e9d807559d5"
+    },
+    "compile_argv": [
+      "g++",
+      "-std=c++20",
+      "-Iruntime/include",
+      "-Iruntime/src",
+      "<unchanged-probe-source>",
+      "build/tmp/runtime-only/libforge_runtime.a",
+      "-pthread",
+      "-o",
+      "<probe>"
+    ],
+    "claim": "Admission-contract inconsistency, not reproduced stale-code execution"
+  },
+  "portable_ctest": {
+    "initial_debug": {
+      "passed": 49,
+      "failed": [
+        "build_config",
+        "cpp_style"
+      ],
+      "skipped": [
+        "unicorn_reference_reset"
+      ],
+      "log": "prepublication/local-g10a.tar.xz!/preliminary/core-debug-ctest.log"
+    },
+    "initial_release": {
+      "passed": 49,
+      "failed": [
+        "build_config",
+        "cpp_style"
+      ],
+      "skipped": [
+        "unicorn_reference_reset"
+      ],
+      "log": "prepublication/local-g10a.tar.xz!/preliminary/core-release-ctest.log"
+    },
+    "toolchain_correction": {
+      "llvm_has_rtti": "NO",
+      "nested_build_environment": {
+        "CXXFLAGS": "-fno-rtti"
+      },
+      "headers": "Unchanged libc++ headers and __config_site from the already checksum-verified official LLVM23.1.5 archive; no project build/test changes",
+      "retry_command": [
+        "ctest",
+        "--test-dir",
+        "<core-or-core-release>",
+        "--output-on-failure",
+        "-R",
+        "^(build_config|cpp_style)$"
+      ],
+      "debug": "3/3 passed including automatic fixture prerequisite",
+      "release": "3/3 passed including automatic fixture prerequisite"
+    },
+    "combined_inventory": "51 passed, one optional Unicorn skip in each configuration, with initial failures and corrected-environment retries retained separately",
+    "source_context": "Original local implementation73cad497 and its prepublication working tree; initial failures and retries remain in the unchanged prepublication/local-g10a.tar.xz. Publication implementation has exactly the same full Git source tree. These broad results are not relabeled as new executions."
+  },
+  "runtime": {
+    "debug": "8/8 CTest passed",
+    "release": "8/8 CTest passed",
+    "versions": "Managed artifact versions1 through8; same-process rejection/correction/retry"
+  },
+  "sanitizers": {
+    "instrumented": "forge_runtime and standalone runtime test executables, Clang23.1.5 ASan+UBSan",
+    "default_ctest": "Seven LeakSanitizer ptrace fatal errors plus runtime_memory_qualification120-second timeout; no overall pass",
+    "without_lsan_ctest": "7/8 passed; runtime_memory_qualification120-second timeout remains",
+    "committed_focused_ctest": "7/7 passed with ASAN_OPTIONS=detect_leaks=0, excluding timed-out qualification binary",
+    "committed_direct_memory_run": "Original local producer73cad497: instrumented qualification binary completed in157.61seconds; raw result and binary digest remain at prepublication/local-g10a.tar.xz!/final/runtime-sanitize-memory-direct.log. This does not turn its failed CTest timeout into a pass.",
+    "native_full": "Outstanding",
+    "direct_memory_producer": "73cad497bf20f77e6bb950b0f29ef721726a5bca; original157.61-second direct execution retained unchanged in prepublication capture"
+  },
+  "lint": {
+    "make_lint": "Core-only compilation database lacks CLI/support entries; failed before analysis",
+    "linux_probe": "142 translation units;139 succeeded, three Darwin benchmark units failed on missing mach/mach.h or pthread/qos.h",
+    "committed_changed_units": "Five changed C++ units passed existing whole and changed lint phases",
+    "native_full": "Outstanding",
+    "advisories": "AddressSpace::admit93 lines and cognitive complexity27 remain advisory. The one shared transaction boundary makes validation order reviewable; no suppression or threshold change.",
+    "focused_producer": "73cad497bf20f77e6bb950b0f29ef721726a5bca; exact source tree matches publication implementation; no retagging"
+  },
+  "compiler_controls": {
+    "diagnostic_units": "61 tests, one pre-existing skip",
+    "fixture_shape": "31 passed",
+    "actual_writable_oracle": "8 passed",
+    "function_lifting": "27 passed",
+    "executable_readiness": "59 passed",
+    "process_artifact": "16 passed",
+    "specialized_gate_methods": "4 passed;15 admitted IR configurations,14 writable negatives,2 explicit jump exclusions",
+    "native_specialized_execution": "15 positive configurations added to existing native suite; outstanding"
+  },
+  "registry": {
+    "main_contracts_preserved": 156,
+    "original_pr_contracts_preserved": 156,
+    "canonical_records": 179,
+    "producer_bound_archived_collisions": 13,
+    "new_ordinary_successors": 13,
+    "new_managed_successors": 5,
+    "form_inventory": 26,
+    "changed_form_projections": 23,
+    "status": "Existing structural validator and independent structural review passed; execution qualification and code-owner acceptance remain separate"
+  },
+  "build_summary": {
+    "reviewed_pr": "242/242 passed on exact9b929a7",
+    "accepted_main": "242/242 passed on exactb06c66c",
+    "corrected": "242/242 passed on exact73cad497; original capture preserved; publication source tree identical",
+    "historical_eperm": "Not reproduced in this Linux environment; original macOS observation remains historical"
+  },
+  "historical_native": {
+    "run_id": 48288360152,
+    "job_id": 148251529737,
+    "workflow_head": "9b929a77ccfb188379aaa5b3058c0a03a50f877a",
+    "actual_merge_producer": "a406764e6db98b16fa4f6ec4e669e77cd6c17025",
+    "outcome": "compilation_scalability_summary timed out at30 seconds; not proof of the historical process-group EPERM cause",
+    "log": "prepublication/local-g10a.tar.xz!/recipes-and-history/old-run497-sanitize.log"
+  },
+  "native_qualification": "Fresh macOS Debug/Release, differential/reference, ordinary/managed contracts, full sanitizer/lint and regression-gate disposition remain outstanding until actual existing-workflow evidence. See PR92 for the run associated with the published revision.",
+  "files": {
+    "final/backing-probe-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "final/backing-probe.log": {
+      "sha256": "931c3651b36d724572e57e40a21c0aa90b0de078a9b7c654ca4b97402274dac1",
+      "size": 826
+    },
+    "final/differential-full.log": {
+      "sha256": "060214459aa2f14a2c8de6668159d8248cb716aa8f02859c1203f381a401d60b",
+      "size": 172
+    },
+    "final/executable-readiness-full.log": {
+      "sha256": "f0198e2f3bca2ff9761a5e0fbbe552d953cbeb6a5cafc35af13a2597804739a2",
+      "size": 10457
+    },
+    "final/fixture-generation.log": {
+      "sha256": "63c0e92b5f73f7e41a3c6ed7467822c32fae4b567a609a8581cda8d9bcdd56ea",
+      "size": 142
+    },
+    "final/fixture-shape.log": {
+      "sha256": "ce81609136aa3ac83eadf23ae86fc294c66f6946b7e919e4cbe8df0a4706e7cb",
+      "size": 130
+    },
+    "final/format-check.log": {
+      "sha256": "20d0c471be301f7560d8541565589321568e4fd52ef625dc9986811f8e260168",
+      "size": 214
+    },
+    "final/functions-full.log": {
+      "sha256": "a4951f3e68661f39cd255138973fd8400f9ff45c5f781a1b837bcdc7eb3575c6",
+      "size": 2854
+    },
+    "final/oracle-baseline.log": {
+      "sha256": "34215fdfb2d6474403d157638c0278dc50da3b976af0259d18df18407ef1b81d",
+      "size": 1688
+    },
+    "final/process-artifact-full.log": {
+      "sha256": "d0b1b12777b7fc782b896491da1a9274166d02ab711b574692f7086e5ed604c0",
+      "size": 1591
+    },
+    "final/qualification-structural.log": {
+      "sha256": "345938b80989cd46fd62112e1f4ce9df335af737d3e3b704ead3ef7f73d3e6d9",
+      "size": 2269622
+    },
+    "final/receipt.json": {
+      "sha256": "112f4fa39d100014c9ab6fe954bd57b347c9cf06f201f98872119edb4b44e331",
+      "size": 180726
+    },
+    "final/runtime-debug-build.log": {
+      "sha256": "00d233e440a0429ceb43283824a9b919956975b7a76e9733f7915ca302b0cbd6",
+      "size": 486
+    },
+    "final/runtime-debug-ctest.log": {
+      "sha256": "3ad3c3eeb5792dc933f7db1d1f40dc04b33ead7753a466b5a187d8ff61d7f399",
+      "size": 1087
+    },
+    "final/runtime-release-build.log": {
+      "sha256": "bc378ce8f131c88df14e5f273f2c8417b47eb90a8f65326414ff721ceac19556",
+      "size": 486
+    },
+    "final/runtime-release-ctest.log": {
+      "sha256": "efa32b210605d163d7a159ae5e0647324aba07590d4056875910e9240947e9a2",
+      "size": 1093
+    },
+    "final/runtime-sanitize-build.log": {
+      "sha256": "44dc7fe36339cbb7d48036b8474608153b84c73226eefc5e50e17cdfda948a2b",
+      "size": 486
+    },
+    "final/runtime-sanitize-focused.log": {
+      "sha256": "28db141e04e4af2a4a05486c655f27ffb3080b0629194852dbc4f4e148e44bbf",
+      "size": 984
+    },
+    "final/specialized-gates.log": {
+      "sha256": "4025b8c0e21ed0165bbd25ace5a5783a32a388e1f7e8d467ab3765c2a57ac428",
+      "size": 3395
+    },
+    "final/supplemental-compiler-build.json": {
+      "sha256": "b17a833cadd45dd1e275911c8f9e197867fbc3766fc17c7ae73d5563369b606a",
+      "size": 15511
+    },
+    "final/supplemental-compiler-build.log": {
+      "sha256": "f64ddbb131de28871a4aa1868bb79a937210ab00b6a16386e5bb52510a13669e",
+      "size": 69
+    },
+    "final/writable-final-class.log": {
+      "sha256": "d2fca292e7f3fb37b75ac92d5d67fff998c06b33c56d447540552a36c5cb3a9c",
+      "size": 1172
+    },
+    "prepublication/corrected-backing.jsonl": {
+      "sha256": "931c3651b36d724572e57e40a21c0aa90b0de078a9b7c654ca4b97402274dac1",
+      "size": 826
+    },
+    "prepublication/local-g10a.tar.xz": {
+      "sha256": "9b6057dd097c360463d88a869b3c2378bb7ff2601024be8dbb9f7609c73575c5",
+      "size": 202484
+    },
+    "prepublication/mem-g10-executable-coherence.md": {
+      "sha256": "25e04e446e4ec9991371ec03877399f0c71ea4939524f97f5ddca8d8964135ea",
+      "size": 36655
+    },
+    "prepublication/validation-g10a.json": {
+      "sha256": "df7dea178268f464669f987072cdc005c0b108d549af3c9115e2ea537802e5b2",
+      "size": 80059
+    },
+    "recipes/build_diagnostic_cli.py": {
+      "sha256": "63ae493654306bf26069b84149e20940f736f1672fc46e16d5829d601083f03c",
+      "size": 2570
+    },
+    "recipes/capture-publication.py": {
+      "sha256": "2de5c2814454424a95d8d1dd58e7b0693a2e247bf86fee9186c3862d7dee688d",
+      "size": 4221
+    },
+    "recipes/commands.json": {
+      "sha256": "c7131f6dcedab6f95f9e85ded0f447fddde638e16dae4228fd350fa63b715e5c",
+      "size": 10621
+    },
+    "recipes/package-publication.py": {
+      "sha256": "4b5960bfe3fe9bb91af3c32fec4f609260cab086bbf8beb4489acfc04f883d4e",
+      "size": 5949
+    },
+    "recipes/reproduce-oracle-baseline.py": {
+      "sha256": "7bec0c02ceafec846bb415fef6818b8191a4937a04031f5b5117c255603a36c3",
+      "size": 4519
+    },
+    "recipes/run-focused.py": {
+      "sha256": "d8be8ee155690d8ec5a78b9f22187598b45df9d3efe972ebb256bad07d748a0a",
+      "size": 2661
+    }
+  },
+  "toolchain": {
+    "llvm_release": "23.1.5",
+    "llvm_source_revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+    "official_archive": "LLVM-23.1.5-Linux-X64.tar.zst",
+    "official_archive_sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+    "CLI11_version": "2.7.2",
+    "CLI11_revision": "cbd58a3696887b34c70949aef21a71735a0c2ad5",
+    "cmake_version": "3.31.6",
+    "runtime_debug_release_compiler": "GCC14.2",
+    "core_and_sanitizer_compiler": "Clang23.1.5"
+  },
+  "publication": {
+    "method": "Authenticated GitHub Git-data API; ordinary shell Git push had no credential",
+    "implementation_commit": "b8b7bdb779bdffa434c987e0202d6e9d807559d5",
+    "implementation_tree": "46b79b7a927a8e145c72e3fb34bc56e38b23ed44",
+    "local_equivalent_implementation": "73cad497bf20f77e6bb950b0f29ef721726a5bca",
+    "preserved_local_evidence_commit": "3db95cbe2a779bd62129d2d78244f259c0c7fdcf",
+    "local_history": {
+      "path": "local-source-history.bundle",
+      "sha256": "e329b2d47b3e9a3dcfde18ba60a7e99e5dc0a2296e947f8d909b716eff73d84c",
+      "size": 360559
+    },
+    "history_prerequisites": [
+      "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+      "9b929a77ccfb188379aaa5b3058c0a03a50f877a"
+    ],
+    "history_import_command": "git fetch docs/research/mem-g10-executable-coherence/local-source-history.bundle refs/heads/claude/mem-g10-executable-immutability-bf8389:refs/research/mem-g10a-local-producer",
+    "branch_publication": "No branch moved during object preparation; one final compare-and-swap ref update is intended."
+  }
+}
