@@ -1,0 +1,1648 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+  "repository": "RecastIR/forge",
+  "audit": "INT.1b",
+  "date": "2026-12-09",
+  "production_profile": "Windows x64 → native macOS ARM64 AOT",
+  "authority": "Non-authoritative audit snapshot; canonical architecture, production admission and qualification systems retain authority.",
+  "provisional_inspections": [
+    {
+      "pr": 79,
+      "revision": "2412343fa01da3f052721af02fcefd1df05ff212",
+      "included_in_baseline": false,
+      "retained_runs": 0
+    }
+  ],
+  "severity_counts": {
+    "Critical": 0,
+    "High": 12,
+    "Medium": 7,
+    "Low": 1
+  },
+  "findings": [
+    {
+      "title": "Existing CPU qualification is a bounded claim system; historical support inventory and campaign success cannot establish current ISA coverage.",
+      "severity": "High",
+      "confidence": "High",
+      "affected_tracks": [
+        "CPU",
+        "MEM",
+        "EXEC",
+        "CI"
+      ],
+      "capability_category": "Qualification completeness",
+      "applicable_profile": "Current production subset and future instruction expansion",
+      "application_relevance": "Foundational",
+      "classification": "Demonstrated evidence-scope and applicability gap",
+      "existing_claims": [
+        "CPU-D9 is incremental and explicitly retains preexisting debt.",
+        "CPU.3f.1 contributes no qualified cells and reports outstanding native/hosted work."
+      ],
+      "actual_observed_state": [
+        "Baseline JSON: 26 claims, 139 obligations, 207 retained contracts, 18 active; six claims are instruction forms.",
+        "All 18 active contracts are source-applicable in the current structural check. CPU.3a support inventory fails current applicability in 11 scoped files.",
+        "Four CPU.3f.1 raw reports show zero macOS comparisons; their historical source set differs from baseline in 10 dependencies."
+      ],
+      "missing_capability_or_evidence": [
+        "Applicable execution evidence and reviewed full semantic obligations for the wider admitted form space; no complete encoding/context denominator."
+      ],
+      "consequences": [
+        "Calling the project broadly instruction-qualified from counts, merge state, Linux campaigns or fresh digests would overstate evidence.",
+        "This is not a finding that current hosted bounded claims fail: structural mode does not consume execution."
+      ],
+      "recommended_next_action": "Publish per-profile admission/claim/evidence distinctions; use fresh existing CI owner receipts to close selected claims, and refresh only the relevant source inventory when implementation changes.",
+      "proposed_owner": "CPU qualification with CI and affected semantic owners",
+      "prerequisites": [
+        "Exact current observation contracts",
+        "Required tested-native producer/reference environments",
+        "Application-demanded semantic scope"
+      ],
+      "required_validation": [
+        "Actual named claim acceptance with fresh independent v3 and ordinary/managed receipts; missing evidence remains explicit; native claims cannot be replaced by supplemental Linux counts."
+      ],
+      "estimated_complexity": "Medium for current bounded evidence closure; unknown for entire ISA",
+      "architectural_impact": [
+        "Applicable execution evidence and reviewed full semantic obligations for the wider admitted form space; no complete encoding/context denominator."
+      ],
+      "implementation_impact": [
+        "Calling the project broadly instruction-qualified from counts, merge state, Linux campaigns or fresh digests would overstate evidence.",
+        "This is not a finding that current hosted bounded claims fail: structural mode does not consume execution."
+      ],
+      "qualification_impact": [
+        "Actual named claim acceptance with fresh independent v3 and ordinary/managed receipts; missing evidence remains explicit; native claims cannot be replaced by supplemental Linux counts."
+      ],
+      "resolution_dependency": [
+        "Exact current observation contracts",
+        "Required tested-native producer/reference environments",
+        "Application-demanded semantic scope"
+      ],
+      "supporting_references": [
+        {
+          "path": "docs/instruction-qualification.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/differential/qualification-associations.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/differential/qualification-baseline.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-instruction-qualification/inventory.py",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/cpu3f-scalability/correction/captures.tar.xz",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "anchor": "L1119",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F001"
+    },
+    {
+      "title": "Production recovery still requires a much narrower closed world than ordinary binary composition.",
+      "severity": "High",
+      "confidence": "High",
+      "affected_tracks": [
+        "REC",
+        "RTP",
+        "CPU",
+        "EXEC",
+        "BUILD"
+      ],
+      "capability_category": "Code recovery and binary composition",
+      "applicable_profile": "Current single-image production profile; selected ordinary/complex application expansion",
+      "application_relevance": "Required for ordinary applications",
+      "classification": "Demonstrated current restriction and known deferred production mechanism",
+      "existing_claims": [
+        "REC.1a accepts the shared-instruction direction but explicitly changes no production recovery.",
+        "RTP multi-image guest binding is proposed; current instruction/entry proofs remain authoritative."
+      ],
+      "actual_observed_state": [
+        "validateEntry rejects DLLs. Top-level entries require eligible unwind ranges; inferred leaves are bounded; arbitrary indirect targets fail.",
+        "LeafRecovery rejects identical shared RET ownership across inferred functions. The REC pilot accepts external candidate evidence but retains unknown remainder and emits no LLVM."
+      ],
+      "missing_capability_or_evidence": [
+        "Production shared-block entry-state integration, cross-image binding/root closure and selected general indirect-dispatch policy."
+      ],
+      "consequences": [
+        "More CPU opcodes alone cannot make applications with these shapes executable.",
+        "Requiring static completeness for all arbitrary future binaries without a bounded supported-profile policy would be an unestablished feasibility assumption."
+      ],
+      "recommended_next_action": "Use the first source-available application to choose a closed-world REC slice, such as shared identical tails with entry/return proofs. Coordinate two-image binding through INT-B-F007; record unsupported indirect remainder rather than inferring completeness from traces.",
+      "proposed_owner": "REC with RTP/CPU/EXEC/BUILD",
+      "prerequisites": [
+        "Stable source/image identity",
+        "Chosen application root/import inventory",
+        "Incoming-state and continuation contract"
+      ],
+      "required_validation": [
+        "Retained real compiler-emitted specimen plus current production translation/execution, both call orders, outside-target negative controls, baseline/O2 and correct reference output."
+      ],
+      "estimated_complexity": "High for general capability; medium for a single shared-tail or two-image slice",
+      "architectural_impact": [
+        "Production shared-block entry-state integration, cross-image binding/root closure and selected general indirect-dispatch policy."
+      ],
+      "implementation_impact": [
+        "More CPU opcodes alone cannot make applications with these shapes executable.",
+        "Requiring static completeness for all arbitrary future binaries without a bounded supported-profile policy would be an unestablished feasibility assumption."
+      ],
+      "qualification_impact": [
+        "Retained real compiler-emitted specimen plus current production translation/execution, both call orders, outside-target negative controls, baseline/O2 and correct reference output."
+      ],
+      "resolution_dependency": [
+        "Stable source/image identity",
+        "Chosen application root/import inventory",
+        "Incoming-state and continuation contract"
+      ],
+      "supporting_references": [
+        {
+          "path": "compiler/src/lift/recovery.cpp",
+          "anchor": "L1430",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/leaf_recovery.cpp",
+          "anchor": "L246",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/cfg.h",
+          "anchor": "L115",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/block-recovery/rec1a.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "binding-and-dependency-resolution",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F002"
+    },
+    {
+      "title": "FP/vector/state and exception semantics remain a design and implementation prerequisite for broad application classes.",
+      "severity": "High",
+      "confidence": "High",
+      "affected_tracks": [
+        "CPU",
+        "EXEC",
+        "RTP",
+        "MEM"
+      ],
+      "capability_category": "CPU semantics and ABI",
+      "applicable_profile": "Future expansion of Windows x64 application profile",
+      "application_relevance": "Required for selected application classes",
+      "classification": "Known deferred capabilities requiring additional consumer-specific research",
+      "existing_claims": [
+        "CPU.0 explicitly excludes general x87/XMM/YMM/FP control state and proposes CPU.2/CPU.4 consumers.",
+        "Current service signatures reject broad float/vector/aggregate/unwind conventions."
+      ],
+      "actual_observed_state": [
+        "Production execution layout contains GPRs/origins/six flags/DF, not a complete architectural FP/vector or continuation state.",
+        "Lowering is bounded integer/scalar; no general FP/SIMD/x87 implementation. Retained musl fmax comparison documents same result bits with different exception flags."
+      ],
+      "missing_capability_or_evidence": [
+        "A selected FP/vector feature/state/ABI/effect contract; precise exception/unwind state and control-transfer contract when required."
+      ],
+      "consequences": [
+        "An imported provider with matching name/return values can still violate observable FP effects.",
+        "Adding individual vector/FP operations without state/feature/memory-fault rules risks incoherent future compatibility."
+      ],
+      "recommended_next_action": "Select the next real workload before designing all states; investigate minimal scalar FP or vector slice with effect-aware references. Leave x87/SEH excluded unless that workload requires them.",
+      "proposed_owner": "CPU.2/CPU semantics with EXEC/RTP",
+      "prerequisites": [
+        "Reachable workload requirements",
+        "Pinned ISA/LLVM semantics",
+        "Feature policy",
+        "Selected native or translated provider ownership"
+      ],
+      "required_validation": [
+        "Rounding, flags/status, NaNs/signed zero, lane/preservation/memory fault effects, strict baseline/O2 native target comparisons and independent reference."
+      ],
+      "estimated_complexity": "High for full profile; bounded research for chosen slice",
+      "architectural_impact": [
+        "A selected FP/vector feature/state/ABI/effect contract; precise exception/unwind state and control-transfer contract when required."
+      ],
+      "implementation_impact": [
+        "An imported provider with matching name/return values can still violate observable FP effects.",
+        "Adding individual vector/FP operations without state/feature/memory-fault rules risks incoherent future compatibility."
+      ],
+      "qualification_impact": [
+        "Rounding, flags/status, NaNs/signed zero, lane/preservation/memory fault effects, strict baseline/O2 native target comparisons and independent reference."
+      ],
+      "resolution_dependency": [
+        "Reachable workload requirements",
+        "Pinned ISA/LLVM semantics",
+        "Feature policy",
+        "Selected native or translated provider ownership"
+      ],
+      "supporting_references": [
+        {
+          "path": "compiler/src/lift/execution_context.h",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/integer.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-cpu-architecture.md",
+          "anchor": "L164",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/runtime-leaf-qualification/fp-findings.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F003"
+    },
+    {
+      "id": "INT-B-F004",
+      "severity": "High",
+      "title": "The ordinary-application memory profile is still blocked by stack and commitment mechanics.",
+      "classification": "Demonstrated bounded implementation gap, not a defect in the admitted fixture profile.",
+      "confidence": "High",
+      "affected_tracks": [
+        "MEM",
+        "EXEC",
+        "CPU",
+        "BUILD"
+      ],
+      "capability_category": "MEM",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for ordinary applications",
+      "implementation_impact": [
+        "Ordinary compiled-C workloads can fail before meaningful runtime/API testing; successful huge sparse reservation says nothing about accessible application memory."
+      ],
+      "qualification_impact": [
+        "Native Windows probe plus translated ARM64 baseline/O2/sanitizer evidence; deep stack and allocation-failure negatives."
+      ],
+      "resolution_dependency": [
+        "Reviewed commitment and bounded retry contracts"
+      ],
+      "estimated_complexity": "Medium to high; changes depend on already defined memory contracts.",
+      "supporting_references": [
+        {
+          "path": "runtime/include/forge/process.h",
+          "anchor": "L25",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/crt/process_heap.cpp",
+          "anchor": "L11",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "anchor": "L1967",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "anchor": "L2135",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/compilation-backend-lifetimes/followup-validation.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "Memory ownership migration and native sparse reservations are implemented; long-term Windows virtual memory and dynamic stacks are planned."
+      ],
+      "actual_observed_state": [
+        "Fixed 4 KiB guest stack; no reserved-page commit/decommit; no VirtualAlloc/VirtualFree; private CRT heap has a 64 MiB budget including a 256-byte accounting charge per allocation. BUILD records deep guest-stack failures."
+      ],
+      "missing_capability_or_evidence": [
+        "A guest-visible reservation/commit/decommit lifecycle and growable/probed stacks remain missing; bounded image, stack and CRT heap memory already exists."
+      ],
+      "consequences": [
+        "Ordinary compiled-C workloads can fail before meaningful runtime/API testing; successful huge sparse reservation says nothing about accessible application memory."
+      ],
+      "recommended_next_action": "Choose the smallest commitment/stack-growth consumer from the existing MEM roadmap, preserve current rejection and explicit bounds, and qualify it against the selected ordinary C workload.",
+      "proposed_owner": "MEM with CPU/EXEC",
+      "prerequisites": [
+        "Reviewed commitment and bounded retry contracts"
+      ],
+      "required_validation": [
+        "Native Windows probe plus translated ARM64 baseline/O2/sanitizer evidence; deep stack and allocation-failure negatives."
+      ],
+      "architectural_impact": [
+        "A guest-visible reservation/commit/decommit lifecycle and growable/probed stacks remain missing; bounded image, stack and CRT heap memory already exists."
+      ]
+    },
+    {
+      "id": "INT-B-F005",
+      "severity": "High",
+      "title": "Concurrent guest execution cannot be unlocked by the aligned scalar experiment alone.",
+      "classification": "Known deferred capability with an incompletely qualified mechanism.",
+      "confidence": "High",
+      "affected_tracks": [
+        "CONC",
+        "MEM",
+        "CPU",
+        "EXEC"
+      ],
+      "capability_category": "CONC",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for complex applications",
+      "implementation_impact": [
+        "Enabling guest threads prematurely risks LLVM race semantics, ordering divergence and stale memory authority even if scalar litmus tests pass."
+      ],
+      "qualification_impact": [
+        "Native ARM64 observations plus independent x64 references; mixed routes, revocation, shared metadata and long-loop progress."
+      ],
+      "resolution_dependency": [
+        "Native runner; explicit population and thread-state contracts"
+      ],
+      "estimated_complexity": "High; architectural cross-cutting work.",
+      "supporting_references": [
+        {
+          "path": "compiler/src/lift/memory.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/core/guest_memory.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/shared-scalar-memory/evidence/summary-v2.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/concurrent-guest-execution-research.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "CONC recommends a coherent event-preserving shared-access representation, conditional on qualification."
+      ],
+      "actual_observed_state": [
+        "All 21 experiment sources match baseline;153 artifact hashes and 96 raw atomicity traces verified; actual native execution is Linux, not Darwin. Production ordinary loads/stores and memcpy helpers remain unchanged."
+      ],
+      "missing_capability_or_evidence": [
+        "Native same-width qualification, mixed-width/unaligned/alias/helper/metadata integration and revocation rules remain missing."
+      ],
+      "consequences": [
+        "Enabling guest threads prematurely risks LLVM race semantics, ordering divergence and stale memory authority even if scalar litmus tests pass."
+      ],
+      "recommended_next_action": "Complete the narrow native CONC capture, retain admission restriction, then qualify each actual shared population and mutation owner.",
+      "proposed_owner": "CONC with MEM/CPU/EXEC",
+      "prerequisites": [
+        "Native runner; explicit population and thread-state contracts"
+      ],
+      "required_validation": [
+        "Native ARM64 observations plus independent x64 references; mixed routes, revocation, shared metadata and long-loop progress."
+      ],
+      "architectural_impact": [
+        "Native same-width qualification, mixed-width/unaligned/alias/helper/metadata integration and revocation rules remain missing."
+      ]
+    },
+    {
+      "id": "INT-B-F006",
+      "severity": "High",
+      "title": "SEH, unwinding and callback continuation need a complete consumer-specific execution architecture.",
+      "classification": "Known deferred mechanisms requiring additional research and implementation.",
+      "confidence": "High",
+      "affected_tracks": [
+        "EXEC",
+        "CPU",
+        "REC",
+        "RTP"
+      ],
+      "capability_category": "EXEC",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for selected application classes",
+      "implementation_impact": [
+        "Exception-using C++ programs, many runtimes and GUI/provider callbacks cannot be supported merely by expanding opcode or import counts."
+      ],
+      "qualification_impact": [
+        "Independent Windows handler order/state/effects and native ARM64 optimized execution; negative cleanup and fault-domain controls."
+      ],
+      "resolution_dependency": [
+        "A concrete exception/continuation workload"
+      ],
+      "estimated_complexity": "High.",
+      "supporting_references": [
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "anchor": "L205",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/executable.cpp",
+          "anchor": "L302",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/win32/services.cpp",
+          "anchor": "L58",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/process.h",
+          "anchor": "L48",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "EXEC separates reconstruction, dispatch and cleanup and explicitly does not claim resumability."
+      ],
+      "actual_observed_state": [
+        "Metadata can be parsed and a top-level filter VA stored, but reachable handlers reject executable publication; no exception dispatch, unwind bridge or general restart state exists."
+      ],
+      "missing_capability_or_evidence": [
+        "Mechanism mapping optimized guest/native frames, state, abandoned borrows, guest cleanup and continuation authority."
+      ],
+      "consequences": [
+        "Exception-using C++ programs, many runtimes and GUI/provider callbacks cannot be supported merely by expanding opcode or import counts."
+      ],
+      "recommended_next_action": "Research one minimal Windows SEH/unwind consumer end to end before general exception APIs; keep non-exception profiles useful meanwhile.",
+      "proposed_owner": "EXEC with CPU/REC/RTP",
+      "prerequisites": [
+        "A concrete exception/continuation workload"
+      ],
+      "required_validation": [
+        "Independent Windows handler order/state/effects and native ARM64 optimized execution; negative cleanup and fault-domain controls."
+      ],
+      "architectural_impact": [
+        "Mechanism mapping optimized guest/native frames, state, abandoned borrows, guest cleanup and continuation authority."
+      ]
+    },
+    {
+      "id": "INT-B-F007",
+      "severity": "High",
+      "title": "Provider composition and multi-image execution are still proposed despite completed reference work.",
+      "classification": "Demonstrated missing production capability with an established first reference fixture.",
+      "confidence": "High",
+      "affected_tracks": [
+        "RTP",
+        "REC",
+        "MEM",
+        "EXEC"
+      ],
+      "capability_category": "RTP",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for ordinary applications",
+      "implementation_impact": [
+        "Large CRT/DLL reuse cannot be credited as application readiness; loader TLS/DllMain/dynamic lookup exceed even the first proposed slice."
+      ],
+      "qualification_impact": [
+        "Translated ARM64 provider-pair matches independent Windows observations, rebasing/data identity/decoys and failed publication."
+      ],
+      "resolution_dependency": [
+        "Accepted first composition contract; existing reference fixture"
+      ],
+      "estimated_complexity": "Medium to high.",
+      "supporting_references": [
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "L41",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "L93",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/multi-image-reference-qualification.md",
+          "anchor": "L3",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "anchor": "L538",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "Provider architecture defines state and binding contracts; provider-pair reference qualification is complete for its bounded profile."
+      ],
+      "actual_observed_state": [
+        "Production binds43 native function services/four CRT data cells; provider-pair still rejects its cross-image call; DLL lifting rejects; dynamic loader absent."
+      ],
+      "missing_capability_or_evidence": [
+        "First immutable resolved two-image artifact, callable/data binding and occurrence initialization/retirement."
+      ],
+      "consequences": [
+        "Large CRT/DLL reuse cannot be credited as application readiness; loader TLS/DllMain/dynamic lookup exceed even the first proposed slice."
+      ],
+      "recommended_next_action": "Implement existing provider-pair as the smallest real composition; defer provider package/Blueprint generalization until demanded.",
+      "proposed_owner": "RTP with REC/MEM/EXEC",
+      "prerequisites": [
+        "Accepted first composition contract; existing reference fixture"
+      ],
+      "required_validation": [
+        "Translated ARM64 provider-pair matches independent Windows observations, rebasing/data identity/decoys and failed publication."
+      ],
+      "architectural_impact": [
+        "First immutable resolved two-image artifact, callable/data binding and occurrence initialization/retirement."
+      ]
+    },
+    {
+      "id": "INT-B-F008",
+      "severity": "High",
+      "title": "File and socket architecture is researched but has no production consumer.",
+      "classification": "Demonstrated production gap; architectural acceptance remains pending.",
+      "confidence": "High",
+      "affected_tracks": [
+        "IO",
+        "FS",
+        "NET",
+        "MEM",
+        "EXEC"
+      ],
+      "capability_category": "IO",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for ordinary applications",
+      "implementation_impact": [
+        "Filesystem-dependent utilities and networked applications remain unavailable; additional abstract models alone do not move that boundary."
+      ],
+      "qualification_impact": [
+        "Windows reference vs actual translated native file effects, error precedence, partial transfer, alias/output order and cleanup."
+      ],
+      "resolution_dependency": [
+        "IO.2a decision acceptance; MEM deferred-output contract"
+      ],
+      "estimated_complexity": "Medium per bounded slice.",
+      "supporting_references": [
+        {
+          "path": "docs/guest-io-architecture.md",
+          "anchor": "L5",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-io-architecture.md",
+          "anchor": "L18",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "anchor": "L538",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-io-qualification/captures.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "IO.2a recommends typed resources, scoped synchronous operations, first ordinary file then nonblocking TCP."
+      ],
+      "actual_observed_state": [
+        "Historical resource/operation validators pass their full retained inventories after exact history restoration; current runtime exposes standard outputs but no general file open/read/seek or Winsock service."
+      ],
+      "missing_capability_or_evidence": [
+        "Accepted bounded filesystem policy, typed resource implementation and original-binding memory behavior for one real call chain."
+      ],
+      "consequences": [
+        "Filesystem-dependent utilities and networked applications remain unavailable; additional abstract models alone do not move that boundary."
+      ],
+      "recommended_next_action": "After acceptance, implement the minimal owned-file and translated consumer; avoid making a general async engine prerequisite.",
+      "proposed_owner": "IO/FS then NET",
+      "prerequisites": [
+        "IO.2a decision acceptance; MEM deferred-output contract"
+      ],
+      "required_validation": [
+        "Windows reference vs actual translated native file effects, error precedence, partial transfer, alias/output order and cleanup."
+      ],
+      "architectural_impact": [
+        "Accepted bounded filesystem policy, typed resource implementation and original-binding memory behavior for one real call chain."
+      ]
+    },
+    {
+      "id": "INT-B-F009",
+      "severity": "High",
+      "title": "The application event/provider boundary is an underdeveloped fundamental mechanism.",
+      "classification": "Architecture completeness gap identified by source/catalogue search; optional for console-only profiles.",
+      "confidence": "High",
+      "affected_tracks": [
+        "RTP",
+        "EXEC",
+        "HOST",
+        "IO"
+      ],
+      "capability_category": "RTP",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for selected application classes",
+      "implementation_impact": [
+        "A graphics translation library alone cannot make small GUI apps or games runnable; callback and event lifecycle work is a prerequisite."
+      ],
+      "qualification_impact": [
+        "Deterministic input/event trace, render/readback or audio observation, callback identity/reentry, shutdown and resource-retirement negatives."
+      ],
+      "resolution_dependency": [
+        "Chosen application/API/provider and licensing/platform constraints"
+      ],
+      "estimated_complexity": "High for broad scope; bounded pilot may be medium.",
+      "supporting_references": [
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "anchor": "L274",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-io-architecture.md",
+          "anchor": "L360",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "L532",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "Existing provider/callback/retained-operation contracts preserve ownership but enable no application event subsystem."
+      ],
+      "actual_observed_state": [
+        "No window/input/graphics/audio/event-loop implementation; synchronous same-image CRT callbacks do not cover foreign native threads, guest window procedures or audio timing."
+      ],
+      "missing_capability_or_evidence": [
+        "Selected native event-loop/guest-callback thread policy, resource lifetime, pointer/handle translation and provider ABI boundary."
+      ],
+      "consequences": [
+        "A graphics translation library alone cannot make small GUI apps or games runnable; callback and event lifecycle work is a prerequisite."
+      ],
+      "recommended_next_action": "Choose one tiny graphics/window workload and provider; investigate that concrete bridge together with input and shutdown, without building a broad UI framework.",
+      "proposed_owner": "RTP/EXEC/HOST with an application owner assigned during INT.2; no new active task is opened here.",
+      "prerequisites": [
+        "Chosen application/API/provider and licensing/platform constraints"
+      ],
+      "required_validation": [
+        "Deterministic input/event trace, render/readback or audio observation, callback identity/reentry, shutdown and resource-retirement negatives."
+      ],
+      "architectural_impact": [
+        "Selected native event-loop/guest-callback thread policy, resource lifetime, pointer/handle translation and provider ABI boundary."
+      ]
+    },
+    {
+      "title": "Compilation remains monolithic and measured scaling does not establish large-application feasibility.",
+      "severity": "High",
+      "classification": "Demonstrated implementation frontier and measured cost; commercial-scale projection unresolved.",
+      "confidence": "High",
+      "affected_tracks": [
+        "BUILD",
+        "REC",
+        "CPU",
+        "HOST"
+      ],
+      "capability_category": "Compilation scalability",
+      "applicable_profile": "Current Windows x64 → macOS ARM64 implementation and larger selected immutable binaries",
+      "application_relevance": "Required for complex applications",
+      "existing_claims": [
+        "BUILD.1 proposes owned summaries, an artifact-wide ABI, unit planning and dependency-safe publication. BUILD.1a corrects LLVM owner lifetime before backend work."
+      ],
+      "actual_observed_state": [
+        "emitGroup still constructs one LLVM module for the recovered group; no production partition planner, partial recompilation cache or memory-budget scheduler exists.",
+        "Historical BUILD.0 reaches 99,995 synthetic connected instructions at O0 with a 1,189.7 MiB sampled aggregate RSS estimate; connected O2 cases near 10k hit the experimental cutoff.",
+        "All 60 Linux BUILD.1a retained cells replayed; native follow-up compiled 40 cells but deep guest-stack execution failures keep full completion failed."
+      ],
+      "missing_capability_or_evidence": [
+        "Owned semantic summaries and global-analysis attribution; a correct shared ABI/support boundary and measured unit planner; exact invalidation only when reuse is introduced."
+      ],
+      "consequences": [
+        "Lifetime cleanup cannot be represented as bounded total memory or ordinary-application execution readiness. Parallel backends may increase peak memory before the global frontend is bounded."
+      ],
+      "recommended_next_action": "Keep the ownership correction; measure the selected real workload and implement the smallest semantics-preserving unit boundary. Defer ThinLTO, persistent caches and broad parallelism until their bottleneck is measured.",
+      "proposed_owner": "BUILD with REC/CPU/HOST",
+      "prerequisites": [
+        "Selected workload and observable behavior",
+        "Owned summary and shared-state/ABI contract",
+        "Reproducible tools and dependency identity"
+      ],
+      "required_validation": [
+        "One-unit/two-unit native ARM64 equivalence for calls/tails/aliases/faults",
+        "Clean-versus-reused output and stale-dependency negatives if caching is added",
+        "Separate frontend/backend and native execution resource measurements"
+      ],
+      "estimated_complexity": "High for complete scalable pipeline; medium for a bounded owned-summary/unit experiment.",
+      "architectural_impact": [
+        "Global semantic convergence and cross-unit dependencies constrain decomposition."
+      ],
+      "implementation_impact": [
+        "Current monolithic code generation limits independent budgeting/rebuild."
+      ],
+      "qualification_impact": [
+        "Synthetic compilation and object equivalence do not certify application semantics or capacity."
+      ],
+      "resolution_dependency": [
+        "Selected workload and observable behavior",
+        "Owned summary and shared-state/ABI contract",
+        "Reproducible tools and dependency identity"
+      ],
+      "supporting_references": [
+        {
+          "path": "compiler/src/lift/lift.cpp",
+          "anchor": "L1148",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "cli/src/commands/lift_execution.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/output/executable.h",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/compilation-scalability.md",
+          "anchor": "largest-successful-connected-workloads",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/compilation-unit-architecture.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/compilation-backend-lifetimes/followup-validation.md",
+          "anchor": "completed-bounded-native-run--failed-deep-execution-applicability",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F010"
+    },
+    {
+      "title": "Whole-file observation scopes create material metadata and review churn despite faster accounting.",
+      "severity": "Medium",
+      "confidence": "High",
+      "affected_tracks": [
+        "CPU",
+        "CI",
+        "BUILD",
+        "EXEC",
+        "MEM"
+      ],
+      "capability_category": "Qualification sustainability",
+      "applicable_profile": "Current qualification infrastructure and larger inventories",
+      "application_relevance": "Foundational",
+      "classification": "Demonstrated maintenance coupling; future cost projection explicitly uncertain",
+      "existing_claims": [
+        "CPU.3f uses invocation-local source snapshots and batch historical reads; scopes remain deliberately conservative."
+      ],
+      "actual_observed_state": [
+        "Associations: 1, 549, 183 bytes; baseline: 944, 066 bytes.207 contracts repeat6, 685 source-digest entries over 68 unique source paths.",
+        "All 18 active contracts pin whole root/tests CMake and other shared files; scope size30–39 files. Baseline has 468 claim changes and 354 observation transitions.",
+        "Final memg10ci transition reasons include exclusive scheduling of a summary test alongside actual observer changes; all ordinary observers receive successors.",
+        "The EXEC.2b.2 historical replay also rejects a whole generate.py change that textually adds unrelated executable-stability fixtures; this is correct conservative invalidation, not a semantic failure."
+      ],
+      "missing_capability_or_evidence": [
+        "Measured reviewer/contract-recapture cost and a reviewed consumer dependency boundary that avoids unrelated invalidation without hiding a real observer/build dependency."
+      ],
+      "consequences": [
+        "Broader concurrency across tracks can amplify manual transitions and obscure meaningful semantic review.",
+        "Fast evaluator timing does not demonstrate sustainable metadata or runner demand at larger scope."
+      ],
+      "recommended_next_action": "Measure transition frequency, review effort and unnecessary recapture on several real changes; consider narrower stable owner recipes only with dependency-preservation controls. Do not simply remove hashes or add cached success.",
+      "proposed_owner": "CPU qualification with BUILD/CI",
+      "prerequisites": [
+        "Per-owner dependency analysis",
+        "Historical preservation",
+        "Same source-change controls and mandatory observations"
+      ],
+      "required_validation": [
+        "Relevant edits still invalidate; proven unrelated edits do not; all historical contracts replay; no change to semantic coverage or native obligations."
+      ],
+      "estimated_complexity": "Medium focused investigation; avoid general framework without data",
+      "architectural_impact": [
+        "Measured reviewer/contract-recapture cost and a reviewed consumer dependency boundary that avoids unrelated invalidation without hiding a real observer/build dependency."
+      ],
+      "implementation_impact": [
+        "Broader concurrency across tracks can amplify manual transitions and obscure meaningful semantic review.",
+        "Fast evaluator timing does not demonstrate sustainable metadata or runner demand at larger scope."
+      ],
+      "qualification_impact": [
+        "Relevant edits still invalidate; proven unrelated edits do not; all historical contracts replay; no change to semantic coverage or native obligations."
+      ],
+      "resolution_dependency": [
+        "Per-owner dependency analysis",
+        "Historical preservation",
+        "Same source-change controls and mandatory observations"
+      ],
+      "supporting_references": [
+        {
+          "path": "tests/differential/qualification-associations.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/differential/qualification-baseline.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/differential/qualification_observations.py",
+          "anchor": "L30",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/integration/memory_events.py",
+          "anchor": "L65",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/cpu3f-scalability/accounting/README.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/managed-fault-retirement-qualification.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Historical replay and applicability boundary."
+        }
+      ],
+      "id": "INT-B-F011"
+    },
+    {
+      "id": "INT-B-F012",
+      "severity": "Medium",
+      "title": "Runtime resource bounds and long-duration application correctness remain unmeasured at useful application scale.",
+      "classification": "Measured-source limits plus unmeasured scalability risk.",
+      "confidence": "High",
+      "affected_tracks": [
+        "MEM",
+        "EXEC",
+        "BUILD",
+        "IO"
+      ],
+      "capability_category": "MEM",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for complex applications",
+      "implementation_impact": [
+        "Commit/extent counters cannot predict host memory exhaustion; one-shot fixtures do not establish hours-long stability or cancellation of blocked operations."
+      ],
+      "qualification_impact": [
+        "Time/RSS/resource counts with independent correct output, controlled failure injection and cleanup to baseline."
+      ],
+      "resolution_dependency": [
+        "A runnable selected workload and precise correctness observations"
+      ],
+      "estimated_complexity": "Medium instrumentation; workload dependent.",
+      "supporting_references": [
+        {
+          "path": "runtime/src/compat/crt/process_heap.cpp",
+          "anchor": "L11",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/process_state.h",
+          "anchor": "L21",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/process_state.h",
+          "anchor": "L44",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/process_state.h",
+          "anchor": "L51",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "anchor": "L2030",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/daisy-comparative-investigation.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Application scenario proposals; no Forge application qualification."
+        }
+      ],
+      "existing_claims": [
+        "Current resources have explicit local bounds and memory accounting; long-term architecture targets larger applications."
+      ],
+      "actual_observed_state": [
+        "64 MiB CRT heap budget, 256-byte allocation charge, 4096 critical-section objects, 1088 dynamic TLS indices and 16 GiB commit ceiling; no production long-duration or real large-resource workload measured."
+      ],
+      "missing_capability_or_evidence": [
+        "Actual host RSS/metadata/fragmentation, transition cost, resource-count and sustained cleanup measurements.",
+        "Application checkpoint/input/save/restart observations with late failure controls and repeated resource cleanup."
+      ],
+      "consequences": [
+        "Commit/extent counters cannot predict host memory exhaustion; one-shot fixtures do not establish hours-long stability or cancellation of blocked operations."
+      ],
+      "recommended_next_action": "Measure the next real application at increasing input sizes/durations before choosing arenas, caches or global runtime frameworks.",
+      "proposed_owner": "MEM/EXEC/BUILD with application owner",
+      "prerequisites": [
+        "A runnable selected workload and precise correctness observations"
+      ],
+      "required_validation": [
+        "Time/RSS/resource counts with independent correct output, controlled failure injection and cleanup to baseline."
+      ],
+      "architectural_impact": [
+        "Actual host RSS/metadata/fragmentation, transition cost, resource-count and sustained cleanup measurements."
+      ]
+    },
+    {
+      "title": "Guest feature-query support has no implemented coherent capability promise.",
+      "severity": "Medium",
+      "confidence": "High",
+      "affected_tracks": [
+        "CPU",
+        "ARCH",
+        "RTP"
+      ],
+      "capability_category": "CPU feature advertisement",
+      "applicable_profile": "Expansion to runtime libraries that probe CPUID/XGETBV or OS processor facilities",
+      "application_relevance": "Required for selected application classes",
+      "classification": "Known deferred prerequisite, not a present misadvertisement defect",
+      "existing_claims": [
+        "CPU.0 separates recognition, admission, qualification and guest-visible capability; CPU.1 is the proposed owning work."
+      ],
+      "actual_observed_state": [
+        "Source search finds CPUID negative fixtures and no guest CPUID/XGETBV/query implementation.",
+        "LLVM generic decode/target features do not define a guest enabled-state policy."
+      ],
+      "missing_capability_or_evidence": [
+        "A profile that agrees across CPUID, OS feature queries, state enablement, supported instructions and every guest module."
+      ],
+      "consequences": [
+        "A library may reject startup or dispatch into an unsupported path even when its basic arithmetic is supported."
+      ],
+      "recommended_next_action": "Complete CPU.1 only for a selected library consumer, with conservative feature exposure and explicit refusal of unavailable selectors.",
+      "proposed_owner": "CPU.1 with ARCH/RTP",
+      "prerequisites": [
+        "Actual probing consumer",
+        "Admitted instruction/state semantics",
+        "Profile-compatible module composition"
+      ],
+      "required_validation": [
+        "Independent Windows query behavior, consistency across query APIs and positive/negative dispatch branches; no host capability passthrough."
+      ],
+      "estimated_complexity": "Medium bounded profile investigation; high broad compatibility",
+      "architectural_impact": [
+        "A profile that agrees across CPUID, OS feature queries, state enablement, supported instructions and every guest module."
+      ],
+      "implementation_impact": [
+        "A library may reject startup or dispatch into an unsupported path even when its basic arithmetic is supported."
+      ],
+      "qualification_impact": [
+        "Independent Windows query behavior, consistency across query APIs and positive/negative dispatch branches; no host capability passthrough."
+      ],
+      "resolution_dependency": [
+        "Actual probing consumer",
+        "Admitted instruction/state semantics",
+        "Profile-compatible module composition"
+      ],
+      "supporting_references": [
+        {
+          "path": "tests/integration/test_imports.py",
+          "anchor": "L241",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/integration/test_executable.py",
+          "anchor": "L2036",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-cpu-architecture.md",
+          "anchor": "L423",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/target/configuration.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F013"
+    },
+    {
+      "title": "PE-entry completion and full-width selected-root results need a profile-specific status contract.",
+      "severity": "Medium",
+      "classification": "Unresolved semantic question; no Windows process-status mismatch has been demonstrated.",
+      "confidence": "Medium",
+      "affected_tracks": [
+        "EXEC",
+        "RTP",
+        "CI"
+      ],
+      "capability_category": "Process entry and termination",
+      "applicable_profile": "Current selected-function embedding versus PE-entry standalone process behavior",
+      "application_relevance": "Required for ordinary applications",
+      "existing_claims": [
+        "The public result ABI deliberately returns full 64-bit guest RAX for RETURNED and a zero-extended DWORD for EXIT_PROCESS. Standalone Darwin status is separately narrowed.",
+        "Provisional CI.4c discusses PE-entry return width, but its inspected run ledger has no observations."
+      ],
+      "actual_observed_state": [
+        "emitProcessEntry completes with an i64 guest RAX. checkedResult range-checks the terminal service DWORD, not arbitrary RETURNED values.",
+        "Artifact entryRva may differ from PE entryRva; treating every full-width return as a process-status bug would discard valid selected-root behavior."
+      ],
+      "missing_capability_or_evidence": [
+        "An explicit distinction between selected-root result, raw PE-entry return and complete Windows process termination, with observed width and cleanup behavior."
+      ],
+      "consequences": [
+        "A CRT-dependent command-line support claim could otherwise conflate function results with process exit status; a global narrowing fix could break embedding."
+      ],
+      "recommended_next_action": "Preserve the existing selected-root ABI. Complete the bounded CI.4c Windows/Wine reference observations and decide the PE-entry/process-completion policy before changing production behavior.",
+      "proposed_owner": "EXEC with CI/RTP",
+      "prerequisites": [
+        "Exact reference wrapper and entry profile",
+        "Pinned fixtures/toolchains",
+        "Independent Windows environment"
+      ],
+      "required_validation": [
+        "Observe values with distinct upper/lower 32 bits, explicit ExitProcess, normal return, cleanup and faults",
+        "Compare full structured embedding result and separately normalized Darwin process status",
+        "Keep no-run/provisional evidence explicit"
+      ],
+      "estimated_complexity": "Medium bounded semantics investigation.",
+      "architectural_impact": [
+        "The API needs profile-specific result meaning."
+      ],
+      "implementation_impact": [
+        "No production change justified solely by full RAX source inspection."
+      ],
+      "qualification_impact": [
+        "No retained CI.4c execution closes the question."
+      ],
+      "resolution_dependency": [
+        "Exact reference wrapper and entry profile",
+        "Pinned fixtures/toolchains",
+        "Independent Windows environment"
+      ],
+      "supporting_references": [
+        {
+          "path": "runtime/include/forge/process.h",
+          "anchor": "L48",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/process.h",
+          "anchor": "L132",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/execution_context.cpp",
+          "anchor": "L339",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/core/process.cpp",
+          "anchor": "L107",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/startup.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/entry-lifecycle-semantics.md",
+          "anchor": null,
+          "revision": "2412343fa01da3f052721af02fcefd1df05ff212",
+          "scope": "Provisional PR79 outside the audit baseline; zero retained runs.",
+          "url": "https://github.com/RecastIR/forge/blob/2412343fa01da3f052721af02fcefd1df05ff212/docs/research/entry-lifecycle-semantics.md"
+        }
+      ],
+      "id": "INT-B-F014"
+    },
+    {
+      "title": "Proposed binary-transformation contracts have no production transformation or native equivalence pipeline.",
+      "severity": "Medium",
+      "classification": "Demonstrated optional-profile implementation and qualification gap.",
+      "confidence": "High",
+      "affected_tracks": [
+        "PATCH",
+        "REC",
+        "MEM",
+        "BUILD"
+      ],
+      "capability_category": "Precompilation binary modification",
+      "applicable_profile": "Selected reproducible data/whole-instruction precompile transformations; no runtime mutation",
+      "application_relevance": "Required for selected application classes",
+      "existing_claims": [
+        "PATCH proposes a bounded original/derived/plan/provenance contract and retains model evidence. The header remains proposed for adoption, while body adoption language is explicitly subject to review; this audit does not infer adoption from merge status. Runtime executable stability remains authoritative."
+      ],
+      "actual_observed_state": [
+        "PATCH.1/1a are research models and validators. There is no production PATCH.2 stage or native unchanged/changed guest comparison.",
+        "The baseline includes MEM.G10 admission corrections; an older PATCH table about writable-callee admission is not evidence of a still-unfixed defect."
+      ],
+      "missing_capability_or_evidence": [
+        "One production transformation consumer with exact original/derived identity, reanalysis, provenance and applicable native observations."
+      ],
+      "consequences": [
+        "Model success cannot be claimed as reproducible binary modification support. This gap need not block the first unmodified application."
+      ],
+      "recommended_next_action": "Reconcile explicit adoption during INT.2; wait for a specific transformation consumer, then implement the bounded contract and compare unmodified/modified behavior. Keep runtime executable mutation excluded.",
+      "proposed_owner": "PATCH with REC/MEM/BUILD",
+      "prerequisites": [
+        "Selected transformation and independent expected effect",
+        "Current immutable executable admission",
+        "Artifact invalidation identity"
+      ],
+      "required_validation": [
+        "Different plans yielding equal bytes remain distinguishable",
+        "Stale input/plan/dependency rejection",
+        "Native changed effect plus preserved unrelated effects and negative admission controls"
+      ],
+      "estimated_complexity": "Medium for an existing bounded consumer; high for arbitrary binary modification.",
+      "architectural_impact": [
+        "Adoption status needs explicit maintainer reconciliation; no new general transformation authority is needed."
+      ],
+      "implementation_impact": [
+        "Production transformation stage remains absent."
+      ],
+      "qualification_impact": [
+        "Model provenance/rejection checks are not native semantic equivalence."
+      ],
+      "resolution_dependency": [
+        "Selected transformation and independent expected effect",
+        "Current immutable executable admission",
+        "Artifact invalidation identity"
+      ],
+      "supporting_references": [
+        {
+          "path": "docs/binary-transformation.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/binary-modification/patch1/validation-patch1a.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/binary-modification/patch1/README.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/mem-g10-executable-coherence.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F015"
+    },
+    {
+      "id": "INT-B-F016",
+      "severity": "Low",
+      "title": "Historical producer restoration creates repeatable evidence-portability work in fresh clones.",
+      "classification": "Demonstrated operational friction with correct fail-closed behavior.",
+      "confidence": "High",
+      "affected_tracks": [
+        "CI",
+        "IO"
+      ],
+      "capability_category": "CI",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Foundational",
+      "implementation_impact": [
+        "Fresh review/CI environments can appear blocked despite intact receipts; repeated ad hoc restoration adds maintenance cost and depends on remote object retention."
+      ],
+      "qualification_impact": [
+        "Fresh-clone historical replay with missing-history negative and reproducible object restoration."
+      ],
+      "resolution_dependency": [
+        "No change to evidence acceptance predicates"
+      ],
+      "estimated_complexity": "Low; avoid a second evidence framework.",
+      "supporting_references": [
+        {
+          "path": "docs/research/guest-resource-qualification/captures.json",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/guest-io-qualification/README.md",
+          "anchor": "L98",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/evidence_revisions.py",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "Historical validation requires exact producer objects and never substitutes current sources."
+      ],
+      "actual_observed_state": [
+        "Resource replay initially lacks three historical producer objects; IO replay requires the committed local-producer.bundle. Restoring exact objects yields valid full historical checks."
+      ],
+      "missing_capability_or_evidence": [
+        "A reproducible documented minimal restoration inventory or retained bundles for otherwise non-reachable producer objects."
+      ],
+      "consequences": [
+        "Fresh review/CI environments can appear blocked despite intact receipts; repeated ad hoc restoration adds maintenance cost and depends on remote object retention."
+      ],
+      "recommended_next_action": "Retain explicit history prerequisites and consider a small derived restoration manifest using the existing evidence mechanism.",
+      "proposed_owner": "CI/evidence owners",
+      "prerequisites": [
+        "No change to evidence acceptance predicates"
+      ],
+      "required_validation": [
+        "Fresh-clone historical replay with missing-history negative and reproducible object restoration."
+      ],
+      "architectural_impact": [
+        "A reproducible documented minimal restoration inventory or retained bundles for otherwise non-reachable producer objects."
+      ]
+    },
+    {
+      "id": "INT-B-F017",
+      "severity": "High",
+      "title": "Current integrated terminal-execution acceptance remains open; historical replay is now conservatively invalidated.",
+      "classification": "Demonstrated qualification/applicability gap; no current production semantic failure inferred.",
+      "confidence": "High",
+      "affected_tracks": [
+        "EXEC",
+        "CPU",
+        "CI"
+      ],
+      "capability_category": "EXEC",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Foundational",
+      "implementation_impact": [
+        "A historical196-occurrence pass cannot be promoted to current readiness. Whole-generator scope can force unrelated evidence reassessment and consume scarce native capacity."
+      ],
+      "qualification_impact": [
+        "Same strengthened scenario obligations, paired observed/unobserved output, relevant configuration identities and real reference-to-native comparison."
+      ],
+      "resolution_dependency": [
+        "Preserved historical artifacts; owner-reviewed observation contracts"
+      ],
+      "estimated_complexity": "Medium for scoped applicability; native qualification remains resource-dependent.",
+      "supporting_references": [
+        {
+          "path": "docs/research/managed-fault-retirement-qualification.md",
+          "anchor": "L933",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+          "anchor": "L146",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "anchor": "L118",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "EXEC.2b.2 historical Release/sanitizer observations retrospectively satisfy stronger return obligations, but fresh integrated native/reference comparison is still required."
+      ],
+      "actual_observed_state": [
+        "At pinned baseline documented Release replay exits1 on changed tests/fixtures/generate.py before semantic replay. Diff adds writable-code/stable-target fixture generation; retirement emission is unchanged by textual comparison."
+      ],
+      "missing_capability_or_evidence": [
+        "Reviewed output/source applicability discharge or new integrated v3 observation; independent Windows/Wine comparison remains absent in retained acceptance report."
+      ],
+      "consequences": [
+        "A historical196-occurrence pass cannot be promoted to current readiness. Whole-generator scope can force unrelated evidence reassessment and consume scarce native capacity."
+      ],
+      "recommended_next_action": "Keep the rejection; separately review whether exact retirement fixture outputs and relevant owners can discharge this change, then close genuine missing integrated/reference evidence.",
+      "proposed_owner": "EXEC with CPU/CI",
+      "prerequisites": [
+        "Preserved historical artifacts; owner-reviewed observation contracts"
+      ],
+      "required_validation": [
+        "Same strengthened scenario obligations, paired observed/unobserved output, relevant configuration identities and real reference-to-native comparison."
+      ],
+      "architectural_impact": [
+        "Reviewed output/source applicability discharge or new integrated v3 observation; independent Windows/Wine comparison remains absent in retained acceptance report."
+      ]
+    },
+    {
+      "id": "INT-B-F018",
+      "severity": "Medium",
+      "title": "Cleanup-error reporting can discard the primary guest outcome.",
+      "classification": "Known architectural diagnostic boundary, not a reproduced ordinary successful-path defect.",
+      "confidence": "High",
+      "affected_tracks": [
+        "EXEC",
+        "HOST",
+        "IO"
+      ],
+      "capability_category": "EXEC",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Foundational",
+      "implementation_impact": [
+        "Future async/native failure paths could lose the diagnostic that explains earlier guest termination; swallowing cleanup failure would also be wrong."
+      ],
+      "qualification_impact": [
+        "Controlled cleanup failure, preserved original observation, explicit infrastructure failure and no resumed guest work."
+      ],
+      "resolution_dependency": [
+        "Decision on host-integrity and terminal publication semantics"
+      ],
+      "estimated_complexity": "Medium.",
+      "supporting_references": [
+        {
+          "path": "runtime/src/core/process.cpp",
+          "anchor": "L475",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/managed_process.cpp",
+          "anchor": "L392",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/research/managed-fault-retirement-qualification.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "Terminal outcome propagation and retirement are distinct; report already records unresolved primary-outcome/host-integrity policy."
+      ],
+      "actual_observed_state": [
+        "ProcessImage::run returns runtimeFailure(leave) when leave fails; stream finish failure replaces returned/exited result. Public result has one discriminant."
+      ],
+      "missing_capability_or_evidence": [
+        "A specified policy preserving guest outcome while separately reporting host cleanup failure or poisoning a carrier."
+      ],
+      "consequences": [
+        "Future async/native failure paths could lose the diagnostic that explains earlier guest termination; swallowing cleanup failure would also be wrong."
+      ],
+      "recommended_next_action": "Resolve result/lifecycle policy with named failing cleanup fixtures before broad reentry/async execution.",
+      "proposed_owner": "EXEC/HOST",
+      "prerequisites": [
+        "Decision on host-integrity and terminal publication semantics"
+      ],
+      "required_validation": [
+        "Controlled cleanup failure, preserved original observation, explicit infrastructure failure and no resumed guest work."
+      ],
+      "architectural_impact": [
+        "A specified policy preserving guest outcome while separately reporting host cleanup failure or poisoning a carrier."
+      ]
+    },
+    {
+      "id": "INT-B-F019",
+      "severity": "Medium",
+      "title": "Time, input/environment and selected OS services require workload-driven discovery beyond the current catalogue.",
+      "classification": "Missing prerequisites identified by inventory, not blanket obligations for every application.",
+      "confidence": "High",
+      "affected_tracks": [
+        "RTP",
+        "IO",
+        "HOST"
+      ],
+      "capability_category": "RTP",
+      "applicable_profile": "Windows x64 → native macOS ARM64",
+      "application_relevance": "Required for selected application classes",
+      "implementation_impact": [
+        "A nominally simple console or game workload may need prerequisites not visible in a top-level API plan; broad compatibility reimplementation would be expensive."
+      ],
+      "qualification_impact": [
+        "Independent Windows outputs/state/error/effects for each required API family; rejection for excluded neighbors."
+      ],
+      "resolution_dependency": [
+        "Pinned candidate binary/source/toolchain"
+      ],
+      "estimated_complexity": "Medium per selected service; unknown for broad compatibility.",
+      "supporting_references": [
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/include/forge/process.h",
+          "anchor": "L239",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/compat/win32/services.cpp",
+          "anchor": "L82",
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "existing_claims": [
+        "The current runtime documents a bounded legacy MSVCRT/Win32 profile."
+      ],
+      "actual_observed_state": [
+        "Sleep is implemented but guest clocks/timers/randomness/registry/COM/thread creation and general stdin/Unicode environment support are absent or uninvestigated."
+      ],
+      "missing_capability_or_evidence": [
+        "Dependency-led prioritization and explicit per-family observable contracts."
+      ],
+      "consequences": [
+        "A nominally simple console or game workload may need prerequisites not visible in a top-level API plan; broad compatibility reimplementation would be expensive."
+      ],
+      "recommended_next_action": "Extract imports plus reachable internal/runtime requirements for one pinned real workload and map them to bounded adapters or suitable providers.",
+      "proposed_owner": "RTP/IO/HOST with application owner",
+      "prerequisites": [
+        "Pinned candidate binary/source/toolchain"
+      ],
+      "required_validation": [
+        "Independent Windows outputs/state/error/effects for each required API family; rejection for excluded neighbors."
+      ],
+      "architectural_impact": [
+        "Dependency-led prioritization and explicit per-family observable contracts."
+      ]
+    },
+    {
+      "title": "Immutable executable admission is a deliberate compatibility boundary that some future applications may invalidate.",
+      "severity": "High",
+      "classification": "Conditional strategic risk, not a present admission defect or a demonstrated requirement of an inspected application.",
+      "confidence": "High",
+      "affected_tracks": [
+        "MEM",
+        "REC",
+        "EXEC",
+        "CPU",
+        "RTP"
+      ],
+      "capability_category": "Executable-content stability and application feasibility",
+      "applicable_profile": "Current immutable AOT profile versus future applications requiring JIT, unpacking or self-modification",
+      "application_relevance": "Required for selected application classes",
+      "existing_claims": [
+        "Every admitted compiled instruction depends on stable executable content for its applicable execution lifetime; unsupported mutable backing must reject."
+      ],
+      "actual_observed_state": [
+        "MEM.G10 enforces immutable executable backing and checked writable-alias restrictions within its supported ownership scope. Dynamic executable mutation/recompilation is not implemented.",
+        "No selected real application in this audit establishes whether it requires incompatible executable behavior. External physical alias control remains a trusted-host contract."
+      ],
+      "missing_capability_or_evidence": [
+        "Application-specific executable-content inventory and an explicit strategic decision if a priority binary cannot satisfy immutability."
+      ],
+      "consequences": [
+        "More instruction support or a permissive loader cannot make a mutation-dependent binary sound under the current contract. Compatibility expectations may need narrowing, a static build variant, or a separately authorized execution architecture."
+      ],
+      "recommended_next_action": "Keep rejection and qualify its existing scopes. Inventory executable behavior when selecting applications; treat any required expansion as an explicit architectural decision, not a local workaround.",
+      "proposed_owner": "Architecture maintainer with MEM/REC/EXEC/CPU/RTP",
+      "prerequisites": [
+        "Specific application and lawful reproducible artifact",
+        "Observed mutation/loading requirements",
+        "Agreed production profile"
+      ],
+      "required_validation": [
+        "Current admission negatives and specialized recovery paths on applicable native producers",
+        "For any proposed expansion, independent coherence, invalidation, fault and lifetime evidence across the complete execution interval"
+      ],
+      "estimated_complexity": "Low to retain the current restriction; potentially very high and strategically different to expand it.",
+      "architectural_impact": [
+        "The fundamental AOT content-stability premise may exclude selected applications."
+      ],
+      "implementation_impact": [
+        "No permissive patch or alternate execution mode is authorized by this audit."
+      ],
+      "qualification_impact": [
+        "A rejected incompatible profile is not qualified support; evidence must remain scope-specific."
+      ],
+      "resolution_dependency": [
+        "Specific application and lawful reproducible artifact",
+        "Observed mutation/loading requirements",
+        "Agreed production profile"
+      ],
+      "supporting_references": [
+        {
+          "path": "docs/research/mem-g10-executable-coherence.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "runtime/src/core/registration.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        },
+        {
+          "path": "compiler/src/lift/recovery.cpp",
+          "anchor": null,
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "scope": "Pinned repository source; historical producer scope is stated in the finding."
+        }
+      ],
+      "id": "INT-B-F020"
+    }
+  ]
+}
