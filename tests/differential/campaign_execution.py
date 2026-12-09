@@ -1,0 +1,234 @@
+"""Bounded batch transport and replay for CPU.3f's existing scalar harness.
+
+Execution uses the differential subprocess owner. No engine/state pooling,
+alternative native compiler, or qualification verdict is introduced here.
+"""
+
+from dataclasses import asdict
+import os
+from pathlib import Path
+import selectors
+import subprocess
+import sys
+import tempfile
+import time
+
+import campaign
+
+sys.path.insert(0, str(campaign.ROOT / "tests/differential/reference"))
+from native import supervised
+from unicorn_reference import ReferenceCode, execute
+
+
+def execute_batch(executable, inputs, *, timeout=10, limit=65536):
+    campaign.require(0 < len(inputs) <= campaign.MAX_BATCH, "invalid execution batch size")
+    campaign.require(type(timeout) in (int, float) and 0 < timeout <= 60, "invalid batch timeout")
+    campaign.require(type(limit) is int and 1024 <= limit <= 65536, "invalid batch output budget")
+    # A bounded temporary input file avoids pipe backpressure and preserves the
+    # exact ordered transport. The owner always kills/reaps its process group.
+    data = "".join(f"{campaign.u64(a):x} {campaign.u64(b):x}\n" for a, b in inputs).encode()
+    streams = {"stdout": bytearray(), "stderr": bytearray()}
+    started = time.monotonic()
+    status, exit_code, error = "not-started", None, None
+    before = after = None
+    try:
+        from memory_events import file_identity
+        before = file_identity(Path(executable))
+        with tempfile.TemporaryFile() as source:
+            source.write(data)
+            source.seek(0)
+            with supervised([str(executable)], stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+                status = "running"
+                deadline = time.monotonic() + timeout
+                with selectors.DefaultSelector() as selected:
+                    selected.register(process.stdout, selectors.EVENT_READ, "stdout")
+                    selected.register(process.stderr, selectors.EVENT_READ, "stderr")
+                    while selected.get_map():
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            status = "timeout"
+                            break
+                        for key, _ in selected.select(remaining):
+                            chunk = os.read(key.fd, 8192)
+                            if not chunk:
+                                selected.unregister(key.fd)
+                                continue
+                            stream = streams[key.data]
+                            available = limit - len(stream)
+                            stream.extend(chunk[:available])
+                            if len(chunk) > available:
+                                status = "output-limit"
+                                break
+                        if status == "output-limit":
+                            break
+                    if status == "running":
+                        try:
+                            exit_code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
+                            status = "completed" if exit_code >= 0 else "signaled"
+                        except subprocess.TimeoutExpired:
+                            status = "timeout"
+                # The supervising context kills on timeout/output-limit and
+                # waits; preserve that actual outcome after it has reaped.
+            exit_code = process.returncode
+        after = file_identity(Path(executable))
+        if before != after:
+            status = "executable-changed"
+    except OSError as failure:
+        status, error = "unavailable", str(failure)
+    row = campaign.parse_batch(inputs, bytes(streams["stdout"]), bytes(streams["stderr"]), exit_code, status)
+    row.update(stdin=data.decode(), elapsed_seconds=time.monotonic() - started,
+               executable=str(executable), executable_before=before, executable_after=after,
+               timeout_seconds=timeout, output_limit_bytes=limit)
+    if error is not None:
+        row["error"] = error
+    return row
+
+
+def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
+    campaign.require(type(batch_size) is int and 1 <= batch_size <= campaign.MAX_BATCH, "invalid batch size")
+    rows, batches = [], []
+    stop = False
+    inputs = definition["inputs"]
+    for first in range(0, len(inputs), batch_size):
+        if stop:
+            break
+        pairs = inputs[first:first + batch_size]
+        batch = execute_batch(executable, pairs)
+        batch["first_index"] = first
+        batches.append(batch)
+        for offset, pair in enumerate(pairs):
+            row = {"index": first + offset, "input": pair}
+            if offset < len(batch["observations"]):
+                row.update(status="completed", actual=batch["observations"][offset])
+            else:
+                row.update(status="unresolved")
+            rows.append(row)
+        stop = batch["status"] != "completed"
+    for index in range(len(rows), len(inputs)):
+        rows.append({"index": index, "input": inputs[index], "status": "not-attempted"})
+    summary = campaign.validate_matrix(definition, rows)
+    if any(row["status"] != "completed" for row in batches):
+        summary["status"] = "failed" if summary["failures"] else "incomplete"
+    return {"rows": rows, "batches": batches, "summary": summary}
+
+
+def observe_reference(definition, code):
+    """Call the existing fresh-instance owner once for every ordered input."""
+    rows = []
+    begin = time.monotonic()
+    for index, (a, b) in enumerate(definition["inputs"]):
+        row = {"index": index, "input": [a, b]}
+        try:
+            value = execute(code, a, b)
+            full = asdict(value)
+            full["stack_local"] = full["stack_local"].hex()
+            row.update(status="completed", actual=value.result, architectural_observation=full)
+        except (AssertionError, ValueError, OSError, ImportError) as error:
+            row.update(status="unavailable" if isinstance(error, ImportError) else "failed",
+                       error=str(error), error_type=type(error).__name__)
+            for field in ("outcome", "rip", "rsp"):
+                if hasattr(error, field):
+                    row[field] = getattr(error, field)
+        rows.append(row)
+    return {"rows": rows, "summary": campaign.validate_matrix(definition, rows),
+            "elapsed_seconds": time.monotonic() - begin,
+            "engine_ownership": "fresh Unicorn 2.1.4 instance for each input"}
+
+
+def missing(definition, reason):
+    rows = [{"index": index, "input": pair, "status": "unavailable"}
+            for index, pair in enumerate(definition["inputs"])]
+    return {"rows": rows, "summary": campaign.validate_matrix(definition, rows), "reason": reason}
+
+
+def validate_batch_evidence(definition, result):
+    """Bind retained streams, input ranges, per-input rows and summary."""
+    inputs, expected_rows = definition["inputs"], []
+    stopped = False
+    for batch in result["batches"]:
+        campaign.require(not stopped, "batch executed after the declared interrupted boundary")
+        first = len(expected_rows)
+        campaign.require(batch["first_index"] == first, "missing or reordered batch")
+        count = batch["submitted_inputs"]
+        campaign.require(type(count) is int and 0 < count <= campaign.MAX_BATCH, "invalid retained batch size")
+        pairs = inputs[first:first + count]
+        campaign.require(len(pairs) == count, "batch exceeds campaign inputs")
+        stdin = "".join(f"{a:x} {b:x}\n" for a, b in pairs)
+        campaign.require(batch["stdin"] == stdin, "batch input stream differs from ordered generated inputs")
+        parsed = campaign.parse_batch(pairs, bytes.fromhex(batch["stdout_hex"]), bytes.fromhex(batch["stderr_hex"]),
+                                      batch["exit_code"], batch["process_status"])
+        for key, value in parsed.items():
+            campaign.require(batch.get(key) == value, "batch outcome differs from retained streams: " + key)
+        for offset, pair in enumerate(pairs):
+            row = {"index": first + offset, "input": pair}
+            if offset < len(parsed["observations"]):
+                row.update(status="completed", actual=parsed["observations"][offset])
+            else:
+                row.update(status="unresolved")
+            expected_rows.append(row)
+        stopped = parsed["status"] != "completed"
+    for index in range(len(expected_rows), len(inputs)):
+        expected_rows.append({"index": index, "input": inputs[index], "status": "not-attempted"})
+    campaign.require(result["rows"] == expected_rows, "observations do not match retained batch streams")
+    summary = campaign.validate_matrix(definition, expected_rows)
+    if stopped:
+        summary["status"] = "failed" if summary["failures"] else "incomplete"
+    campaign.require(result["summary"] == summary, "invalid aggregate batch summary")
+    return summary
+
+
+def reproduce_reference(failure):
+    """A single retained failing input is runnable without its campaign prefix."""
+    body = bytes.fromhex(failure["specimen_hex"])
+    import hashlib
+    campaign.require(hashlib.sha256(body).hexdigest() == failure["specimen_sha256"], "failure specimen identity changed")
+    campaign.require(failure["initial_state"] == campaign.initial_state(), "failure state profile changed")
+    code = ReferenceCode(0x100000, body, len(body), 0x100000)
+    a, b = failure["input"]
+    return execute(code, campaign.u64(a), campaign.u64(b)).result
+
+
+def main():
+    """Replay a retained input or bounded interrupted batch, without its prefix."""
+    import argparse
+    import json
+    from pathlib import Path
+    from campaign_evidence import artifact
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("failure", type=Path)
+    parser.add_argument("--configuration", choices=("unicorn", "native-linux-x64", "forge-linux-baseline", "forge-linux-o2"), default="unicorn")
+    parser.add_argument("--reduced", action="store_true")
+    parser.add_argument("--batch", type=int, help="replay this retained interrupted batch; attribution remains unlocalized")
+    args = parser.parse_args()
+    failure = json.loads(args.failure.read_bytes())
+    campaign.require(failure.get("schema") == "forge.cpu3f-failure.v1", "unknown failure schema")
+    if args.batch is not None:
+        campaign.require(not args.reduced and args.configuration != "unicorn", "batch replay requires its native configuration")
+        batches = failure["interrupted_batches"]
+        campaign.require(0 <= args.batch < len(batches), "missing interrupted batch")
+        selected = batches[args.batch]
+        campaign.require(selected["configuration"] == args.configuration, "batch configuration differs")
+        pairs, expected = selected["ordered_inputs"], selected["expected"]
+    else:
+        campaign.require(failure["input"] is not None, "unlocalized process failure requires --batch")
+        if args.reduced:
+            campaign.require(failure.get("classification") == "deliberate-test-only-semantic-mutation", "unsupported reduction family")
+            failure["input"] = failure["reduction"]["reduced_input"]
+            failure["expected"] = campaign.pilot.expected(failure["name"], *failure["input"])
+        pairs, expected = [failure["input"]], [failure["expected"]]
+    if args.configuration == "unicorn":
+        result = {"actual": reproduce_reference(failure), "expected": expected[0],
+                  "configuration": "fresh-unicorn", "input": pairs[0]}
+        result["matches"] = result["actual"] == result["expected"]
+    else:
+        record = failure["execution_artifacts"][args.configuration]["executable"]
+        artifact(args.failure.parent, record)
+        result = execute_batch(args.failure.parent / record["path"], pairs)
+        result.update(expected=expected, configuration=args.configuration)
+        result["matches"] = result["status"] == "completed" and result["observations"] == expected
+    print(json.dumps(result, sort_keys=True))
+    return int(not result["matches"])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -98,6 +98,52 @@ class MechanismTests(unittest.TestCase):
         self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
         self.assertEqual(self.history.read(changed, "runtime/b.c"), b"b1")
 
+    def test_applicability_batches_file_reads_with_exact_revision_and_missing_path(self):
+        observed = Observation("batch", self.capture,
+                               files={"runtime/a.c": digest(b"a1"), "runtime/b.c": digest(b"b1")})
+        with mock.patch.object(self.history, "_git", wraps=self.history._git) as query:
+            self.assertEqual(compare(self.history, observed, self.later)["status"], UNCHANGED)
+        self.assertEqual(sum(call.args == ("cat-file", "--batch") for call in query.call_args_list), 1)
+        self.assertEqual(query.call_count, 4)
+        (self.repo.path / "runtime/a.c").unlink()
+        changed = self.repo.commit({"runtime/b.c": "b2"}, "delete and change")
+        self.assertEqual(compare(self.history, observed, changed)["changed_paths"],
+                         ["runtime/a.c", "runtime/b.c"])
+        self.assertEqual(compare(self.history, observed, self.capture)["status"], UNCHANGED)
+
+    def test_optional_batch_absence_is_not_reused_after_a_real_commit(self):
+        snapshot = self.history.read_many("HEAD", ["runtime/a.c", "new.c"], allow_missing=True)
+        self.assertEqual(dict(snapshot), {"runtime/a.c": b"a1", "new.c": None})
+        self.repo.commit({"runtime/a.c": "changed", "new.c": "new"}, "new contents")
+        fresh = self.history.read_many("HEAD", ["runtime/a.c", "new.c"], allow_missing=True)
+        self.assertEqual(dict(fresh), {"runtime/a.c": b"changed", "new.c": b"new"})
+        self.assertEqual(snapshot["runtime/a.c"], b"a1")
+        with self.assertRaisesRegex(ValueError, "not a file"):
+            self.history.read_many(self.capture, ["new.c"])
+
+    def test_optional_absence_does_not_hide_missing_blob_or_incomplete_batch(self):
+        request = f"{self.capture}:runtime/a.c".encode()
+        original = self.history._git
+
+        def missing_blob(*args, **kwargs):
+            if args == ("cat-file", "--batch"):
+                return subprocess.CompletedProcess(args, 0, request + b" missing\n", b"")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(self.history, "_git", side_effect=missing_blob):
+            with self.assertRaisesRegex(MissingHistory, "missing Git blob"):
+                self.history.read_many(self.capture, ["runtime/a.c"], allow_missing=True)
+        self.assertEqual(self.history.read_many(self.capture, ["runtime/a.c"])["runtime/a.c"], b"a1")
+
+        def truncated(*args, **kwargs):
+            if args == ("cat-file", "--batch"):
+                return subprocess.CompletedProcess(args, 0, b"", b"")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(self.history, "_git", side_effect=truncated):
+            with self.assertRaisesRegex(MissingHistory, "incomplete Git batch"):
+                self.history.read_many(self.capture, ["runtime/a.c"], allow_missing=True)
+
     def test_missing_commit_can_be_fetched_into_the_same_history_reader(self):
         clone = Path(self.temp.name) / "clone"
         git(self.repo.path, "clone", "-q", "--no-local", self.repo.path.as_uri(), str(clone))
