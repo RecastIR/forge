@@ -1,0 +1,1232 @@
+{
+  "schema": "forge.cpu3f-preservation.v1",
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "source_revision_at_end": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "working_tree_at_start": "?? docs/research/cpu3f-scalability/accounting/\n?? docs/research/cpu3f-scalability/validation/\n",
+  "tested_source_identities": {
+    "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+    "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+    "tests/differential/qualification-associations.json": "89d10107482bc89c64e52c01000408718d93b58017751bef5efd3d654f36a36c",
+    "tests/differential/qualification-baseline.json": "d0270cd89168f8e7ae1eaddf26d3dca75aaa70a25146609e05e3ecb6ead6419e",
+    "tests/differential/test_memory_dependencies.py": "5ef9e16b15b58f186c5bf2d36d98eeea4d6d085cb64c3f427132bfd5807fbf44",
+    ".github/workflows/ci.yml": "3d7948ef3d455097ee71353f237d11b50e59691296eb55ff6d607a707657b6ec",
+    "tests/CMakeLists.txt": "7863a3cfd851eb9f8436adb0d2523b36ee50e6dae64f5d9b4a37b258374378cd",
+    "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84"
+  },
+  "tested_source_identities_unchanged": true,
+  "implementation_baseline": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "accepted_main": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 161,
+    "active_contracts": 18,
+    "named_hosted_requirements": 18
+  },
+  "accepted_contract_bodies_preserved": 156,
+  "original_cpu3e1_contract_bodies_preserved": 138,
+  "accepted_transition_prefixes_preserved": true,
+  "changed_claim_projections_only": [
+    "x86-64.observation.managed-scalar-faults",
+    "x86-64.observation.managed-exact-width",
+    "x86-64.sequence.managed-prior-store",
+    "x86-64.observation.managed-rep-progress",
+    "x86-64.observation.managed-crossing-rejection"
+  ],
+  "production_changes_relative_to_accepted_main": [],
+  "hosted_job_identities_and_allocations": {
+    "runners": {
+      "runs-on": "ubuntu-24.04-arm"
+    },
+    "dynamic-tls-windows": {
+      "runs-on": "windows-2022"
+    },
+    "dynamic-tls-wine": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "dynamic-tls-windows"
+    },
+    "critical-section-windows": {
+      "runs-on": "windows-2022"
+    },
+    "critical-section-wine": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "critical-section-windows"
+    },
+    "matherr-windows": {
+      "runs-on": "windows-2022"
+    },
+    "macos-dev": {
+      "runs-on": "${{ needs.runners.outputs.dev }}",
+      "needs": [
+        "runners",
+        "windows-fixtures"
+      ],
+      "timeout-minutes": 55
+    },
+    "legacy-windows-capture": {
+      "runs-on": "windows-2022",
+      "needs": "macos-dev",
+      "timeout-minutes": 10
+    },
+    "wine-query-capture": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "macos-dev"
+    },
+    "macos-sanitize": {
+      "runs-on": "${{ needs.runners.outputs.sanitize }}",
+      "needs": [
+        "runners",
+        "windows-fixtures"
+      ],
+      "timeout-minutes": 65
+    },
+    "macos-presets": {
+      "runs-on": "${{ needs.runners.outputs.presets }}",
+      "needs": [
+        "runners",
+        "quality-linux"
+      ],
+      "timeout-minutes": 40
+    },
+    "quality-linux": {
+      "runs-on": "ubuntu-24.04-arm",
+      "timeout-minutes": 35
+    },
+    "windows-fixtures": {
+      "runs-on": "ubuntu-24.04"
+    },
+    "windows-integer-reference": {
+      "runs-on": "windows-2022",
+      "needs": [
+        "macos-dev",
+        "windows-fixtures"
+      ]
+    },
+    "windows-executable-reference": {
+      "runs-on": "ubuntu-24.04",
+      "needs": [
+        "macos-dev",
+        "matherr-windows"
+      ]
+    },
+    "regression-gate": {
+      "runs-on": "ubuntu-24.04",
+      "needs": [
+        "runners",
+        "dynamic-tls-windows",
+        "dynamic-tls-wine",
+        "critical-section-windows",
+        "critical-section-wine",
+        "matherr-windows",
+        "macos-dev",
+        "macos-sanitize",
+        "macos-presets",
+        "quality-linux",
+        "windows-fixtures",
+        "windows-executable-reference",
+        "windows-integer-reference",
+        "legacy-windows-capture",
+        "wine-query-capture"
+      ]
+    }
+  },
+  "hosted_requirements": [
+    "x86-64.observation.differential-flag-add",
+    "x86-64.observation.differential-shift-dword",
+    "x86-64.observation.differential-observe-add-byte",
+    "x86-64.observation.differential-observe-mov-ah",
+    "x86-64.observation.differential-observe-mov-ax",
+    "x86-64.observation.differential-observe-mov-eax",
+    "x86-64.observation.differential-observe-shr-dword",
+    "x86-64.sequence.differential-sequence-alias",
+    "x86-64.sequence.differential-sequence-carry-borrow",
+    "x86-64.sequence.differential-sequence-flag-preserve",
+    "x86-64.sequence.differential-sequence-shift",
+    "x86-64.sequence.differential-sequence-join",
+    "x86-64.sequence.differential-sequence-stack",
+    "x86-64.observation.managed-scalar-faults",
+    "x86-64.observation.managed-exact-width",
+    "x86-64.sequence.managed-prior-store",
+    "x86-64.observation.managed-rep-progress",
+    "x86-64.observation.managed-crossing-rejection"
+  ],
+  "existing_differential_ctest_definition_unchanged": true,
+  "fresh_cpu3c_v3_and_managed_hosted_requirements_preserved": true,
+  "historical_paths": [
+    {
+      "path": "docs/research/cpu-opaque-rdi-investigation.md",
+      "sha256": "75c1d41fff766ea04c6a7b53965e274d348053593ea84e02aa89cebbd5233d69",
+      "bytes": 4967
+    },
+    {
+      "path": "docs/research/cpu3c-architectural-observations-linux.json",
+      "sha256": "a8072c82925eb9ce5814b69a45d5b6bca284d4c38a64cf60142544ee01b53a0e",
+      "bytes": 46604
+    },
+    {
+      "path": "docs/research/cpu3c-architectural-observations.md",
+      "sha256": "7e61c32604655e39dfc704fd27734b99e1b0c9d51a43b5ed1ea01617b6f25a1d",
+      "bytes": 24035
+    },
+    {
+      "path": "docs/research/cpu3c-implementation.md",
+      "sha256": "7e3e19c87ab885fef2691fce746f5c4ce824fa69318456ddad26c136f88d0202",
+      "bytes": 74702
+    },
+    {
+      "path": "docs/research/cpu3c-reference-independence.md",
+      "sha256": "6ea54c0e7a36290251d3bcc2671ccfcef451cadd4c42b02bc38c0d035937edab",
+      "bytes": 31455
+    },
+    {
+      "path": "docs/research/cpu3c-reference-reset-followup-measurements.json",
+      "sha256": "82a764f442a4047ad54db63923ce4cf0f09fb4214a269ce5bc16f1e421d59b32",
+      "bytes": 9339
+    },
+    {
+      "path": "docs/research/cpu3c-reference-reset-measurements.json",
+      "sha256": "def75fbd7eb15a512a54f3d438086bfc99092d4e33b3b35ffa8bf9cdd506610c",
+      "bytes": 9347
+    },
+    {
+      "path": "docs/research/cpu3c-reference-reset.md",
+      "sha256": "0f2d7e7243f854bab3b1fb63ab39b8ac8871d5e2cadda50fe64b7ec1ddcaebf9",
+      "bytes": 15698
+    },
+    {
+      "path": "docs/research/cpu3d-implementation.md",
+      "sha256": "949baf0d0da78374b5dd38090c5afab48a95440b7d31e62fcceb7b80e425150e",
+      "bytes": 29512
+    },
+    {
+      "path": "docs/research/cpu3d-llvm-semantics.md",
+      "sha256": "78917c7cc78524dcc8ccfa5704880ed9fa0dbe6f3d9f8146a2a6ecf1fff93a8c",
+      "bytes": 31561
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/contract-costs.json",
+      "sha256": "b22639be0db530558239398ddf9bffecb7dba1995ab7ee35608c762689bdbcd2",
+      "bytes": 11103
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/cpu3c-native-comparison.json",
+      "sha256": "a2961f6613f203754449c7b142fb53dd20b4d5e646bd1936a34c4c9bd5a8b93d",
+      "bytes": 46608
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/evidence-linux.zip",
+      "sha256": "a9ad7a57c16dd17d427f7f540328a1dc584d38029d893bad84b61d0743bf73b2",
+      "bytes": 698589
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/inspect_ir.py",
+      "sha256": "2f673c042dd0fc5d0e4afd5ef3ff3acb1963b029fe01ebf06a3ab3da4577b9f1",
+      "bytes": 24342
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/lift_probe.cpp",
+      "sha256": "3a6b5ecc9df49a6ef966009581a993a840aae509c7daac4a2db4d648f830e8ac",
+      "bytes": 2985
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/native-controls.json",
+      "sha256": "ccdf0a56d97a900ba9760fd563a5a83c296c37313b2d0fcc2b049d954bc97fd4",
+      "bytes": 159431
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/report.json",
+      "sha256": "064523022ac0c3305e808de9ce0fd83a2f5f20f3b589527b3ec41c2b97f3bd78",
+      "bytes": 180857
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/test_inspect_ir.py",
+      "sha256": "faaac152067f32fd298e3782b676bcdf22b61cebc94220edc28674603974b352",
+      "bytes": 9253
+    },
+    {
+      "path": "docs/research/cpu3d-sequences/validation-logs.zip",
+      "sha256": "b77fdd60f7eacfe18fd6f0f7e2780bac2edf303e4737a373116c561007f6c994",
+      "bytes": 19866
+    },
+    {
+      "path": "docs/research/cpu3e-implementation.md",
+      "sha256": "659b51586e59171802f248af110ef235c021534c55282ed901b2dee22f3a533d",
+      "bytes": 25898
+    },
+    {
+      "path": "docs/research/cpu3e-llvm-memory-semantics.md",
+      "sha256": "9a974097d5bf57c4c84d7be06941680803778989bed71956253cb887968f9f0f",
+      "bytes": 20526
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/README.md",
+      "sha256": "b81bbc60546aa1b85ec2e149aaaf29a9e1ff0c83050ea74de6c62a64d7056d1c",
+      "bytes": 9742
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/capture_linux.py",
+      "sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+      "bytes": 26417
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/evidence-linux.zip.xz",
+      "sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a",
+      "bytes": 6676604
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/evidence-validation.json",
+      "sha256": "fcac363467dc5b3c809796c743d94e2c39ea32c40f96abcb6aaab119fbb47857",
+      "bytes": 21786
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/initial-divergence.zip",
+      "sha256": "cef63303c6a2c4925e6699bfe163899087e491620496aafc58bcc526d3a1467b",
+      "bytes": 1308909
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/inspect_probe.cpp",
+      "sha256": "bccdbab4a074d6f94bc99de99ae3eb3fbf5dcc9f958e399cb8554deb3ff864a8",
+      "bytes": 911
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/local-validation.json",
+      "sha256": "ba0acaed36a4fd6df1db6ae1757deff617e1d36ae0aa93d10ffbdc5c4acc9df3",
+      "bytes": 20770
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/qualification-local.zip",
+      "sha256": "c3ad47493e2f66e511879d180461d898f6a3376a9e0aa8e1d78d5ef5aa3c12d4",
+      "bytes": 233816
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/report.json",
+      "sha256": "ee51f7fed75b579a8485f248db4943d8ea9372d65e0c69ac4a1c492af490e51e",
+      "bytes": 375829
+    },
+    {
+      "path": "docs/research/cpu3e-memory-fault-readiness.md",
+      "sha256": "c0a06aa4c2dfcee1cc44462c75eda6f44819eb8d8ebc7e481592e338680f80f4",
+      "bytes": 21865
+    },
+    {
+      "path": "docs/research/cpu3e1-evidence-integrity.md",
+      "sha256": "f50c340d15882247c013bfa15624b56302222debb8c40f02b1e8d843901bf0d4",
+      "bytes": 15266
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/README.md",
+      "sha256": "bc8df475dff6610e6e110d71c47e93149f6759ef6ca8f30cc834010387d9f074",
+      "bytes": 6764
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/evidence-validation.json",
+      "sha256": "c3e8a6ce21491d6ace4c1d3e21f075129f0c694ffb4ea76332f29bcb982696d8",
+      "bytes": 90184
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2-validation.json",
+      "sha256": "21161ce0adcf21e25e301e1fd4c6acc08676e5a425b5083a931d6f2dc0d389d1",
+      "bytes": 10737
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2-validation.zip",
+      "sha256": "cf191f49efb5b265e1e1d33aefadf707f23f5fe06972f76136211b412159fb6e",
+      "bytes": 171385
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2.md",
+      "sha256": "8fd3589f4977ac2f85a933a821574fc48bfb997058daadaa427db6124e35d0c1",
+      "bytes": 4753
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/producer.bundle",
+      "sha256": "8656eb29d8888305b4905cf5344c462a1c48514f24f32044fff95e7625d762db",
+      "bytes": 21038
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/reference-mismatch.json",
+      "sha256": "a8571d480fb4dff4d1c57fd7d4dd80a355169d9bc5677c68a224fb6c49faa4ab",
+      "bytes": 93750
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/reference.json",
+      "sha256": "c618be38f3803ce285a3f3f11009b969527819748cdd2919fdc61bd5a04937d7",
+      "bytes": 93708
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation-logs.zip",
+      "sha256": "d82f36bb680b12f89485a6a85ceea6cf74bb6226b3e09e7ff6b7986c3d46c7f0",
+      "bytes": 827616
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation-tools.json",
+      "sha256": "5b4fe453c67977e9db7af913d63f1f958ec77a1ab48b791e65371b8f2bcd6ede",
+      "bytes": 1790
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation.json",
+      "sha256": "ac739839a1f2c135b364bdbe5349e4882fde889d733ce842ca48dc0cc7e2f7c9",
+      "bytes": 10214
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/.gitattributes",
+      "sha256": "bfc39a1ce18f72a873961adcba689573dbc6e90aea307e64717729323c0bed4b",
+      "bytes": 269
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/README.md",
+      "sha256": "93cc7aa4adb381751350bdaafe49818ae88d8de009274377950349e140ccf740",
+      "bytes": 40287
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/applicability.py",
+      "sha256": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729",
+      "bytes": 21182
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/captures.json",
+      "sha256": "2f89e87549e2ab82ee36cd7f50f51684b2b7bf51fba20bbddc84b68e5b022cb1",
+      "bytes": 5818
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/coverage-matrix.md",
+      "sha256": "9ac9adccd0e0e12af9907fe36bc9e83e95b6b7f3fc89a62a98afd46ad67c2c0e",
+      "bytes": 24555
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-control-unreached-a1.json",
+      "sha256": "a151a94b9b43d2048639e26ff7629b0b8313e8dbc7888b394bc550768e427fe8",
+      "bytes": 13168
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-darwin-a1.json",
+      "sha256": "4be7d65b6ad103a1e30eab09a478a21a87151b0ec2bf68ef822114c1ff03c5b9",
+      "bytes": 13138
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-diagnostics-sanitize-a1.zip",
+      "sha256": "d24a0a3134dbbef63b73f4115031fa9528de6889334f393702cf7549d9e0d990",
+      "bytes": 57524
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-inputs-a1.json",
+      "sha256": "ffc4543b4205c5c312a7e8abe6c1da0605949dbe188e3402beb20870bb3f6331",
+      "bytes": 54885
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-inputs-a1.zip",
+      "sha256": "aaaad767c4de21ef5b982bb70ec0960259a1ab7f1526b1c769766c0dabf938b3",
+      "bytes": 12608
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-native-diagnostics-dev-a1.zip",
+      "sha256": "23ac2ab15bfe45daedd2eeedbc0d79249e3c59bc13cf831646af1e8cf664fe3f",
+      "bytes": 56592
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-preparation-a1.json",
+      "sha256": "3f6745709149e1f19fd0b0223ca470b27009f11513eb2c030995936b891a35f6",
+      "bytes": 7688
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-regression-a1.zip",
+      "sha256": "b71386c9cac6666350604b2a2c846484e58fb6b35b4729e65722041035e885af",
+      "bytes": 137790
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-reset-a1.json",
+      "sha256": "0135e2bc2bc7a1b7b738aa66b60a523479fb6035360906b5e1ed3d601bba4fd8",
+      "bytes": 9357
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-target-a1.zip",
+      "sha256": "bd0b5a2126e041b461a62c43364ea8327f755b367222a7bdc288bcb7c56494a0",
+      "bytes": 8754
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-windows-a1.zip",
+      "sha256": "ca336a789810122049adba69d845e77d834ecdf7ff194e22b5dea504363eea45",
+      "bytes": 3515
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-control-unreached-a1.json",
+      "sha256": "97fbe453891e67fc986c7d490db013910499e588aea81661cd6254fa4c5c1671",
+      "bytes": 14967
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-darwin-a1.json",
+      "sha256": "c20676717ba74125138d3f324ccf0f63ce6c25338017090176bcf2c3a5cc168b",
+      "bytes": 14932
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-diagnostics-dev-a1.zip",
+      "sha256": "edfec097332c76a91b89437cbb3fd7bea7067e63f578c1f4b7f3cd0cd08f5b8e",
+      "bytes": 58971
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-diagnostics-sanitize-a1.zip",
+      "sha256": "65d997b037d09e86521282b7d068cca5348e927cb9e5292bcd6c85cfecc30393",
+      "bytes": 59912
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-inputs-a1.json",
+      "sha256": "debec3b7db940bb82e1e318602908313d51709c2c9d3d993bba2cfee45f7aee7",
+      "bytes": 54884
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-inputs-a1.zip",
+      "sha256": "75b8ff474d2d386a3da14aad24e2851d0a215873016e0a0b2aeb5de299f5d08e",
+      "bytes": 12611
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-preparation-a1.json",
+      "sha256": "d4553c8dbfdfaef72567c98af8799063bbf863d7a0b758d7bf5b0f9c6edf422e",
+      "bytes": 7687
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-quality-presets-a1.zip",
+      "sha256": "4e759f77d57bc9f8d12413dadfb388ccf297bba42a4f1cd09cbfe9f6dd83de14",
+      "bytes": 4480
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-regression-a1.zip",
+      "sha256": "b95589d442dc9f5670f9417802d9d387f038dbadd838a441362d82341a1e27dd",
+      "bytes": 258444
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-reset-a1.json",
+      "sha256": "6035d1b6ebf0c18e59fc11e21c19633f56655406ccde670b885bf3d933c1a61b",
+      "bytes": 9362
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-target-a1.zip",
+      "sha256": "a2e4c6c427462158690f163dc15ac29c975bc0d10be9958e89fa305d4249c1a7",
+      "bytes": 9076
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-timings-dev-a1.zip",
+      "sha256": "c21f54e6e256e5ea63d0a795cf409f2b514514727913993b6806fb3c3faaef7c",
+      "bytes": 19117
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-timings-sanitize-a1.zip",
+      "sha256": "ac107996f8ed85763228dc45ffaf6d6ae3c76ae51318b7f67483b481b1e4dfd3",
+      "bytes": 19144
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-windows-a1.zip",
+      "sha256": "6512d1d216f31626041da2449d0e5a575f6d047189aff5f647f11c10372bc185",
+      "bytes": 3492
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-control-a1.json",
+      "sha256": "e2454c7f30c176dc716b7d3473d233e730f1fc90e8a04de6dac1b799fbf8606a",
+      "bytes": 79991
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-darwin-a1.json",
+      "sha256": "f29c1b7a6c8e9c804bd355995c3c640c01aeaf303d4ea1742291b1236a87d90b",
+      "bytes": 83320
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-inputs-a1.json",
+      "sha256": "ab1937537587cb200ffdb857a6d2e997c938c7bf47e65261d4d058ffe952d1ce",
+      "bytes": 54883
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-inputs-a1.zip",
+      "sha256": "ae6d352ef12444bfd13b8e5f5e44103cbcc8224f3c8c2bb41ae84aee359839e4",
+      "bytes": 12602
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-ordinary-release-a1.zip",
+      "sha256": "e568d10eac5b84cb513134d7cafae71613375b9ed667cf2f39be5ff60c0b8363",
+      "bytes": 1815199
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-preparation-a1.json",
+      "sha256": "5d9dd9544a352855a505b823b4c430df9b0d7cbbb27ab35b25bd56c9ea0e16f7",
+      "bytes": 7686
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-regression-a1.zip",
+      "sha256": "15927f3d6ae478ae7e477f2bb5da4f15d2b28c89b3abb512369bf5c6b3d9051b",
+      "bytes": 262495
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-reset-a1.json",
+      "sha256": "1df53052e66959f322c0e57adf1c2245563f43d507d40519889573eaa2d593a4",
+      "bytes": 9347
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-selected-references-a1.zip",
+      "sha256": "81571b70ede9127f7a335a6e4024eb789240151cc0db962092cef10aafd710c7",
+      "bytes": 1480011
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-target-a1.zip",
+      "sha256": "1ad71d239a013f320b0ea8dc00cbba0ab0c80dd9dc4c4b3bc94ddc0cf5d0c212",
+      "bytes": 210910
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-timings-dev-a1.zip",
+      "sha256": "1f405b4746f0ca732f355f15bdab9e764a3546fc21938af0f7e0624f460c4bcc",
+      "bytes": 27951
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-windows-a1.zip",
+      "sha256": "f81874d2778c5f1c7ae03ae96a8a749de4914d70d75709b85c097160eee0d595",
+      "bytes": 3503
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-run440-dev-log.zip",
+      "sha256": "ca3c0fbedfc0315ea2e34e69b37e032febaea27c5c9aff7ef2e4520bc0c9066c",
+      "bytes": 38289
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-run440-native-diagnostics-dev-a1.zip",
+      "sha256": "eada0ac5ba797e1e91f8df39c5579b66fdb8e5658eb22c13ae5be89f282ce7e9",
+      "bytes": 68361
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-tool-identity-investigation.json",
+      "sha256": "8a76a6044bc50cd2aa0a9b9c3234123672680aa4c73455ca4a7c62b1f76c044b",
+      "bytes": 10910
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-tool-version-queries.json",
+      "sha256": "437d06f3b0699a7e62a678bb9a2a60d68f3958c39faca3e047597501e0f9371d",
+      "bytes": 14120
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/darwin-dll-rejected.json",
+      "sha256": "338d381ff94687bae585fdfff39dfcdc3e3d32bbe1bd7c195b4183a54fca1194",
+      "bytes": 62033
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/darwin-exe.json",
+      "sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3",
+      "bytes": 141130
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/linux-exe-producer.json",
+      "sha256": "b6c3abcbb74a2dce4e4ad6815d9b2cca15f54d0774071fb6fe783b8792818b29",
+      "bytes": 75051
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/linux-reference.json",
+      "sha256": "7c0eb90c29862d56d38db180316e0ffd3fd01b32bd85860761b0d98fb0f0d899",
+      "bytes": 74814
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run405-a1.json",
+      "sha256": "cf7266511b1d2de5371e5ce11716c4693491641b99e1d48e59d1f851d26f3ac9",
+      "bytes": 23582
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run410-a1.json",
+      "sha256": "421adba0d9e1ac8d2d54320105143e86406632c145254c1d474867c1ffaea65a",
+      "bytes": 23610
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run415-a1.json",
+      "sha256": "bbf99dc05eb483deb2dba0aada1b330bc285c96863b2540879c3ee9c7e655959",
+      "bytes": 23610
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/windows-dll.json",
+      "sha256": "0218b9c979e2ea345765a9d63bd4851e135692d8eae5334ff9aeb135db482eed",
+      "bytes": 70756
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/evidence/windows-prerequisite-rejected.json",
+      "sha256": "653a9469b0724ed0e11af5a38f676325beb57716b525fe121dde6d9784ab85d8",
+      "bytes": 46196
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/execution_evidence.py",
+      "sha256": "0e2a6b9238a170d76985a85481a27c6621e61507e76d040868b9d61b99fd9349",
+      "bytes": 62670
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/hosted-capture-steps.yml",
+      "sha256": "600752ecb08a92b3d89fc3069346b89c443233a8ad10acaf3b2844e03bb8ea38",
+      "bytes": 1847
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/inventory.py",
+      "sha256": "9c0555e7fa32d0c593cde83fa914c3f4b771981aba7c295b7b45cdcadfec216f",
+      "bytes": 4546
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/llvm-audit.md",
+      "sha256": "08388176d9bcf09106c7505b6981e857d991d6e5776f79b5f7eed7b08bfea494",
+      "bytes": 18052
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/main-update-applicability.md",
+      "sha256": "12ed051e15a8f5e6ee80ac2f427317ebc05b923e93ad7c95f8adf061701ebf7d",
+      "bytes": 12064
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/pilot.py",
+      "sha256": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f",
+      "bytes": 83672
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/pilot.s",
+      "sha256": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+      "bytes": 1897
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/supplemental-validation-v2.json",
+      "sha256": "46a59a5207db278cc889e64092684a66585f1038315b6a5c1964a389cee26888",
+      "bytes": 65052
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/supplemental_controls.py",
+      "sha256": "47047de1a6c47b4d34a18237f1154280823899696613897829587889eb8c4597",
+      "bytes": 13789
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/support-inventory.json",
+      "sha256": "beb3f8d42725d89f2c19bc02051d5e71e36bd394a90c61102a19ee37160e1c13",
+      "bytes": 62285
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/support-inventory.md",
+      "sha256": "654f4d4f98c0ae8be48390757d3d5f44633aa0f660fab4cdbca7f788286496e9",
+      "bytes": 13582
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/test_independent_history.py",
+      "sha256": "a50b7ca8c96a6a915c3301c106d0b619f673a005cb30f8657601ca3a754178ac",
+      "bytes": 10268
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/test_independent_linux.py",
+      "sha256": "1061db5b730ba0f4756999661fcdb6485118c3e1e2b3257a0cf0b8c573e02504",
+      "bytes": 13838
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/test_independent_reference.py",
+      "sha256": "efb371f147a2c6de5cb2a757bf58c1447e9aa36931f1b80e3f1604c25dc7a038",
+      "bytes": 79274
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/test_validate_evidence.py",
+      "sha256": "d83b526a66de4929a817167f2c70044f60125fe649835e67ba40e4def422cf7f",
+      "bytes": 20364
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/validate_evidence.py",
+      "sha256": "0c58515e2f61835f006ed9616803ca3ad9154ffc648e0052e454ca284c3e4799",
+      "bytes": 21781
+    },
+    {
+      "path": "docs/research/guest-instruction-qualification/validate_sources.py",
+      "sha256": "6442f428580477d77108b3eaee6b302048b594435d772e9f34ec92caae3af0b2",
+      "bytes": 7962
+    }
+  ],
+  "historical_bytes": 17748044,
+  "historical_script_exception": {
+    "path": "docs/research/cpu3d-sequences/capture_producer.py",
+    "reason": "Future fresh probe links accepted HOST.1 AArch64 components; original retained captures remain byte-for-byte preserved."
+  },
+  "original_cpu3e_archive": {
+    "path": "docs/research/cpu3e-memory-events/evidence-linux.zip.xz",
+    "sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a",
+    "raw_zip_sha256": "f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797",
+    "raw_zip_bytes": 17790167,
+    "files": 1071,
+    "payload_identity_list_sha256": "aa73891e1d2b4a11f0595dc3076c40ec896ddd0db2936525032b2cf48dc9f20b"
+  },
+  "original_cpu3e_replay": {
+    "receipt_sha256": "2e7acac1848bc7734518379ae8afdd1030069a2631cef4478a0d11001ac3d4a2",
+    "producer": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+    "target_revision": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+    "contract": "v1",
+    "stage_binding": "historical-unbound: original v1 does not establish the v2 stage/publication relationships",
+    "source_applicability_at_producer": {
+      "observation": "CPU.3e managed memory owner",
+      "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+      "status": "unchanged"
+    },
+    "source_applicability_at_accepted_main": {
+      "observation": "CPU.3e managed memory owner",
+      "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+      "status": "changed",
+      "changed_paths": [
+        ".github/actions/native-test/action.yml",
+        "CMakeLists.txt",
+        "compiler/CMakeLists.txt",
+        "compiler/probes/native_abi.c",
+        "compiler/probes/native_abi_ir.h.in",
+        "compiler/probes/native_contract.c",
+        "compiler/src/compilation_profile.cpp",
+        "compiler/src/compilation_profile.h",
+        "compiler/src/diagnostics.def",
+        "compiler/src/lift/execution_checks.cpp",
+        "compiler/src/lift/execution_context.cpp",
+        "compiler/src/lift/image_memory.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/lift.h",
+        "compiler/src/output/build_environment.cpp",
+        "compiler/src/output/build_environment.h",
+        "compiler/src/output/darwin.cpp",
+        "compiler/src/output/darwin.h",
+        "compiler/src/output/executable.cpp",
+        "compiler/src/output/executable.h",
+        "compiler/src/output/publication.cpp",
+        "compiler/src/output/publication.h",
+        "compiler/src/target/configuration.cpp",
+        "compiler/src/target/configuration.h",
+        "compiler/src/target/native_abi.cpp",
+        "compiler/src/target/native_abi.h",
+        "compiler/targets/darwin-arm64.json",
+        "runtime/CMakeLists.txt",
+        "runtime/README.md",
+        "runtime/include/forge/process.h",
+        "runtime/include/forge/runtime.h",
+        "runtime/src/compat/crt/fatal.cpp",
+        "runtime/src/compat/crt/standard_streams.cpp",
+        "runtime/src/compat/win32/console.cpp",
+        "runtime/src/compat/win32/services.cpp",
+        "runtime/src/compat/win32/standard_handles.cpp",
+        "runtime/src/compat/win32/standard_handles.h",
+        "runtime/src/compat/win32/virtual_memory.h",
+        "runtime/src/core/address_space.cpp",
+        "runtime/src/core/address_space.h",
+        "runtime/src/core/process.cpp",
+        "runtime/src/core/process_image.h",
+        "runtime/src/core/runtime.cpp",
+        "runtime/src/managed_process.cpp",
+        "runtime/src/native_abi_fields.def",
+        "runtime/src/native_archive.h",
+        "runtime/src/native_contract.cpp",
+        "runtime/src/native_contract.h",
+        "runtime/src/native_contract_values.def",
+        "runtime/src/native_member.h",
+        "runtime/src/native_target_observation.h",
+        "runtime/src/platform/darwin/host_memory.cpp",
+        "runtime/src/platform/darwin/io.h",
+        "runtime/src/platform/darwin/output.cpp",
+        "runtime/src/platform/darwin/output.h",
+        "runtime/src/platform/darwin/startup.cpp",
+        "runtime/src/platform/darwin/wait.cpp",
+        "runtime/src/platform/darwin/wait.h",
+        "runtime/src/platform/host/error.h",
+        "runtime/src/platform/host/memory.h",
+        "runtime/src/platform/host/output.h",
+        "runtime/src/platform/host/wait.h",
+        "runtime/src/startup.cpp",
+        "runtime/src/startup.h",
+        "tests/CMakeLists.txt",
+        "tests/fixtures/generate.py",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/test_process.py",
+        "tests/support/abi_services.h",
+        "tests/support/process.cpp"
+      ]
+    },
+    "samples": {
+      "baseline": {
+        "total": 38,
+        "matching": 34,
+        "mismatches": [
+          {
+            "family": "rep-progress",
+            "group": "up-observed",
+            "index": 1,
+            "input": {
+              "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+              "id": "zero-count",
+              "inputs": [
+                1,
+                0
+              ],
+              "profile": "P0+P2"
+            },
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "up-public-control",
+            "index": 1,
+            "input": {
+              "expected": "return 1311768467463790320",
+              "id": "zero-count",
+              "inputs": [
+                1,
+                0
+              ],
+              "profile": "P0"
+            },
+            "expected": "return 1311768467463790320",
+            "actual": "guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "down-observed",
+            "index": 1,
+            "input": {
+              "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+              "id": "zero-count",
+              "inputs": [
+                1,
+                0
+              ],
+              "profile": "P0+P2"
+            },
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "down-public-control",
+            "index": 1,
+            "input": {
+              "expected": "return 1311768467463790320",
+              "id": "zero-count",
+              "inputs": [
+                1,
+                0
+              ],
+              "profile": "P0"
+            },
+            "expected": "return 1311768467463790320",
+            "actual": "guard 3"
+          }
+        ]
+      },
+      "o2": {
+        "total": 38,
+        "matching": 38,
+        "mismatches": []
+      }
+    },
+    "reference": {
+      "status": "passed",
+      "cases": 17,
+      "executed_mutations": 5,
+      "families": {
+        "crossing-rejection": {
+          "status": "passed",
+          "formula_cases": 5,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 0,
+          "covered_fields": [
+            "contract accessible-cross-row rejection",
+            "first inaccessible byte"
+          ],
+          "excluded_fields": [
+            "positive crossing-load semantics",
+            "positive crossing-store semantics"
+          ],
+          "native_target_execution": false
+        },
+        "exact-width": {
+          "status": "passed",
+          "formula_cases": 8,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 8,
+          "covered_fields": [
+            "scalar result",
+            "selected retained bytes",
+            "contract initialization marks"
+          ],
+          "excluded_fields": [
+            "physical access composition",
+            "memory outside the declared observation window"
+          ],
+          "native_target_execution": false
+        },
+        "prior-store": {
+          "status": "passed",
+          "formula_cases": 8,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 4,
+          "covered_fields": [
+            "prior committed bytes",
+            "dependent sentinel suppression",
+            "contract protected/uninitialized faults"
+          ],
+          "excluded_fields": [
+            "target fault-time destination/flags",
+            "public continuation state"
+          ],
+          "native_target_execution": false
+        },
+        "rep-progress": {
+          "status": "passed",
+          "formula_cases": 4,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 0,
+          "covered_fields": [
+            "contract committed prefix",
+            "contract pending RCX/RDI/DF",
+            "contract zero-count suppression"
+          ],
+          "excluded_fields": [
+            "Unicorn equivalence for Forge return-slot protection",
+            "retry",
+            "restart",
+            "resumption"
+          ],
+          "native_target_execution": false
+        },
+        "scalar-faults": {
+          "status": "passed",
+          "formula_cases": 7,
+          "reference": "specified-managed-contract-independent-formula",
+          "executed_x86_cases": 5,
+          "covered_fields": [
+            "selected scalar result",
+            "unmapped/read-only model fault",
+            "contract extent overflow"
+          ],
+          "excluded_fields": [
+            "Windows exception",
+            "sub-page Unicorn protection",
+            "target fault-time registers/flags"
+          ],
+          "native_target_execution": false
+        }
+      },
+      "fixtures": {
+        "image": {
+          "sha256": "0e49ce838995858e43a6d370d1cc8648ffa75c53bee35bc9d137a6297668a68a",
+          "exports": {
+            "address_only": 4132,
+            "argument_return_slot": 5230,
+            "argument_to_image": 5030,
+            "bad_end": 4206,
+            "bad_write": 4192,
+            "caller_local": 4959,
+            "choose_local_or_image": 4542,
+            "conditional_saved": 5176,
+            "constant_sub_offset": 4897,
+            "different_offsets": 4367,
+            "direct32": 4140,
+            "direct_rx": 4147,
+            "displace_argument": 5049,
+            "escape_stack": 4395,
+            "exchange_byte": 4470,
+            "frame_join": 4233,
+            "high_byte": 4213,
+            "image_flags": 4167,
+            "implicit_leave": 4365,
+            "implicit_pop": 4363,
+            "implicit_push": 4360,
+            "incomplete_spill_join": 4652,
+            "increment_counter": 4455,
+            "increment_counter_reg": 4508,
+            "indirect_spill_store": 4629,
+            "inspect_saved": 5124,
+            "joined_stack_va": 4751,
+            "lea32": 4125,
+            "load32": 4097,
+            "load64": 4476,
+            "loop_pointer": 4295,
+            "lost_origin": 4334,
+            "low_image_offset": 4784,
+            "maybe_read": 4100,
+            "maybe_write": 4494,
+            "maybe_write_literal": 4522,
+            "mixed_argument": 4983,
+            "mixed_join": 4273,
+            "nested_join": 4931,
+            "nested_reload": 4945,
+            "new_rsp": 4321,
+            "opaque_store": 4480,
+            "partial_relocation": 4199,
+            "partial_spill": 4574,
+            "pointer_va": 4419,
+            "read_argument": 5026,
+            "read_argument_slot": 5249,
+            "recursive_argument": 5064,
+            "recursive_slot": 5200,
+            "reloaded_stack_va": 4724,
+            "return_saved": 5100,
+            "select_rx": 4155,
+            "spill_numeric_alias": 4599,
+            "stack_fault": 4353,
+            "store_middle": 4486,
+            "sub32_offset": 4864,
+            "sub_zero_offset": 4842,
+            "unknown_saved": 5156,
+            "unused_saved": 5142,
+            "update": 4186,
+            "update_alias": 4427,
+            "walk_image": 4682,
+            "wide_mask": 4708,
+            "widened_return": 5257,
+            "write32": 4111,
+            "xor_zero_offset": 4820
+          }
+        },
+        "stack": {
+          "sha256": "2521850fcc1ac850365afc9cdc461e8a32334f8c5f1230c6aa92e81a04acc828",
+          "exports": {
+            "access_b": 4097,
+            "access_l": 4119,
+            "access_q": 4129,
+            "access_w": 4107,
+            "alias_ax": 4262,
+            "alias_bp": 4587,
+            "alias_bx": 4627,
+            "alias_cx": 4301,
+            "alias_di": 4706,
+            "alias_dx": 4340,
+            "alias_r10": 4463,
+            "alias_r11": 4505,
+            "alias_r12": 4746,
+            "alias_r13": 4788,
+            "alias_r14": 4830,
+            "alias_r15": 4872,
+            "alias_r8": 4379,
+            "alias_r9": 4421,
+            "alias_si": 4666,
+            "alias_sp": 4547,
+            "atomic_lock": 6608,
+            "atomic_readonly": 6678,
+            "atomic_unaligned": 6694,
+            "bad_teardown": 5246,
+            "call_access_b": 5384,
+            "call_access_l": 5559,
+            "call_access_q": 5645,
+            "call_access_w": 5470,
+            "call_add_carry": 5901,
+            "call_bad_shadow": 5766,
+            "call_bad_teardown": 5752,
+            "call_bridge_b": 5370,
+            "call_bridge_l": 5545,
+            "call_bridge_q": 5631,
+            "call_bridge_w": 5456,
+            "call_byte": 5953,
+            "call_carry": 5878,
+            "call_clear_af": 5992,
+            "call_clobber": 5841,
+            "call_copy_slot": 6093,
+            "call_depth": 5794,
+            "call_fifth": 5872,
+            "call_fourth": 5970,
+            "call_join": 6006,
+            "call_join_helper": 6064,
+            "call_misaligned": 5780,
+            "call_missing_flag": 5974,
+            "call_missing_register": 5956,
+            "call_narrow": 5936,
+            "call_nonvolatile": 5822,
+            "call_pointer_alias": 6113,
+            "call_preserves_carry": 5908,
+            "call_redirect": 6160,
+            "call_released": 5706,
+            "call_result": 5748,
+            "call_return_copy": 6079,
+            "call_slot_b": 5356,
+            "call_slot_l": 5531,
+            "call_slot_q": 5617,
+            "call_slot_w": 5442,
+            "call_stack_argument": 5848,
+            "call_undefined_join": 6042,
+            "checked_read": 4141,
+            "conditional_read": 4150,
+            "corrupt_save": 5143,
+            "early_clobber": 5166,
+            "entry_memory_loop": 4222,
+            "frame_layout": 5030,
+            "frame_loop": 5199,
+            "high_bytes": 4914,
+            "implicit_extensions": 5342,
+            "leak_address": 5192,
+            "leak_return": 5185,
+            "moved_rsp_slot": 4194,
+            "opaque_arithmetic": 5121,
+            "opaque_return_rsp": 5999,
+            "opaque_scratch": 5114,
+            "parallel_memory_edges": 4243,
+            "partial_opaque_return": 5128,
+            "pop_uninitialized": 5240,
+            "push_boundary": 5254,
+            "push_pop_order": 4968,
+            "push_rsp_value": 5008,
+            "push_rsp_value_modrm": 5011,
+            "read_modify_uninitialized": 5322,
+            "recovery_cmov_source": 6316,
+            "recovery_cmp_input": 6274,
+            "recovery_extend_source": 6302,
+            "recovery_invalid_callee": 6232,
+            "recovery_invalid_entry": 6218,
+            "recovery_mov_source": 6260,
+            "recovery_mutual_a": 6167,
+            "recovery_mutual_b": 6181,
+            "recovery_no_base": 6204,
+            "recovery_saved_input": 6330,
+            "recovery_store_source": 6288,
+            "recovery_unrecorded": 6246,
+            "register_save": 5098,
+            "reordered_save": 5153,
+            "repeat_down_to_address": 7045,
+            "repeat_join": 6503,
+            "repeat_join_opaque": 6545,
+            "repeat_opaque_destination": 6488,
+            "repeat_qword": 6405,
+            "repeat_to_address": 6582,
+            "repeat_unconsumed": 6479,
+            "reserved_pop": 5251,
+            "restore_rsp": 4177,
+            "rsp_pop_destination": 5015,
+            "save_all_nonvolatiles": 5270,
+            "saved_registers": 5074,
+            "scalar_boundary_prefix": 6373,
+            "shifted_rsp": 4169,
+            "store_immediates": 4933,
+            "store_then_load": 7031,
+            "swapped_saves": 5135,
+            "tail_caller": 6713,
+            "tail_eight": 6739,
+            "tail_nine": 6856,
+            "tail_only": 6728,
+            "tail_reader": 6730,
+            "wrap_index": 4211
+          }
+        }
+      }
+    },
+    "outcome_statuses": {
+      "scalar-faults": {
+        "baseline": "passed",
+        "o2": "passed"
+      },
+      "exact-width": {
+        "baseline": "passed",
+        "o2": "passed"
+      },
+      "prior-store": {
+        "baseline": "passed",
+        "o2": "passed"
+      },
+      "rep-progress": {
+        "baseline": "failed",
+        "o2": "passed"
+      },
+      "crossing-rejection": {
+        "baseline": "passed",
+        "o2": "passed"
+      }
+    },
+    "supplemental": true
+  },
+  "elapsed_seconds": 1.4857645260003665,
+  "qualification_effect": "none; original four supplemental baseline failures remain unresolved and unavailable native/hosted evidence is not supplied",
+  "publication_relationship": {
+    "published_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+    "equivalent_local_revision": "e8e8de8b5e6a5bb5fb8dc9fed958e8ae499ee25a",
+    "complete_tree": "62fb50b32000908dc2f006da02ad5e65d33fc3da",
+    "scope": "Exact whole-tree equality independently checked. Prior recorded execution revisions and dirty snapshots remain unchanged; no premerge679-test run is relabeled as published-tree execution."
+  }
+}

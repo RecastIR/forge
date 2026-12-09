@@ -1,0 +1,73 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "checks": [
+    {
+      "name": "campaign-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_campaign.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.7950674399999116,
+      "log": "campaign-controls.log"
+    },
+    {
+      "name": "capture-mutation-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/test_campaign_evidence.py",
+        "--capture",
+        "build/tmp/cpu3f-final-smoke"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 4.193677340999784,
+      "log": "capture-mutation-controls.log"
+    },
+    {
+      "name": "original-mutation-replay",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_execution.py",
+        "build/tmp/cpu3f-final-smoke/semantic-mutation-reduction.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds": 0.07502714599968385,
+      "log": "original-mutation-replay.log"
+    },
+    {
+      "name": "reduced-mutation-replay",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_execution.py",
+        "build/tmp/cpu3f-final-smoke/semantic-mutation-reduction.json",
+        "--reduced"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds": 0.07765857899994444,
+      "log": "reduced-mutation-replay.log"
+    },
+    {
+      "name": "authoritative-accounting",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "build/tmp/cpu3f-final-smoke",
+        "--qualification-report",
+        "build/tmp/cpu3f-final-qualification.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 1.993447491999632,
+      "log": "authoritative-accounting.log"
+    }
+  ]
+}

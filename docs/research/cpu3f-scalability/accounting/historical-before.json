@@ -1,0 +1,254 @@
+{
+  "schema": "forge.cpu3f.accounting-profile.v1",
+  "semantic_evidence": false,
+  "workload": "historical",
+  "profiled": true,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "git": "git version 2.56.1"
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_tree": "?? tests/differential/campaign.py\n?? tests/differential/campaign_execution.py\n?? tests/differential/profile_qualification.py\n",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18,
+    "source_sha256": {
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+      "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+      "tests/differential/test_qualification.py": "97f523ef8fa001253505bbce7007aacdf3e8038be117ad02a28c8b04f485be4e",
+      "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "process_phase": "first-in-process",
+      "duration_seconds": 4.160712601,
+      "peak_rss_kib_process_high_water": 32440,
+      "outcome": {
+        "report_bytes": 2958426,
+        "incomplete": false,
+        "report_sha256": "f0efa5c07a9b2c9fb269f861b6fb3e6222a2c392f228dc891fdc45ee2e09736f"
+      },
+      "operations": {
+        "open_operations": 4100,
+        "sha256_constructions": 5728,
+        "sha256_constructor_input_bytes": 24655183,
+        "subprocesses": 995
+      },
+      "subprocess_commands": {
+        "git -C": 982,
+        "git diff": 5,
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I": 4,
+        "git ls-files": 4
+      },
+      "distinct_opened_paths": 273,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/docs/research/guest-instruction-qualification/pilot.s",
+          31
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/pe_layout.py",
+          20
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/cmake/llvm.cmake",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/fixtures/arithmetic/operand.h",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/comparison.py",
+          15
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/differential.py",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/build.py",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/caller_tables.py",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/lift_diagnostics.py",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/reference/artifacts.py",
+          14
+        ]
+      ],
+      "profile_cumulative": "         6250068 function calls (5668784 primitive calls) in 4.159 seconds\n\n   Ordered by: cumulative time\n   List reduced from 1006 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.002    0.002    4.160    4.160 profile_qualification.py:39(workload)\n        1    0.000    0.000    3.333    3.333 qualification_evidence.py:1258(load_cases)\n        1    0.001    0.001    2.594    2.594 qualification_evidence.py:229(load_pilot)\n        1    0.001    0.001    2.208    2.208 validate_evidence.py:213(validate)\n      995    0.006    0.000    2.116    0.002 subprocess.py:506(run)\n      982    0.004    0.000    1.757    0.002 evidence_revisions.py:60(_git)\n      995    0.003    0.000    1.735    0.002 subprocess.py:1165(communicate)\n      986    0.017    0.000    1.706    0.002 subprocess.py:2062(_communicate)\n     2102    0.006    0.000    1.632    0.001 selectors.py:402(select)\n     2102    1.624    0.001    1.624    0.001 {method 'poll' of 'select.poll' objects}\n        4    0.003    0.001    1.060    0.265 supplemental_controls.py:85(run_controls)\n      131    0.002    0.000    1.037    0.008 supplemental_controls.py:99(exercise)\n      249    0.001    0.000    0.876    0.004 evidence_revisions.py:101(read)\n        8    0.001    0.000    0.772    0.097 evidence_revisions.py:208(compare)\n        1    0.000    0.000    0.725    0.725 qualification.py:534(evaluate)\n      379    0.001    0.000    0.685    0.002 evidence_revisions.py:84(object_id)\n441599/138    0.274    0.000    0.679    0.005 copy.py:118(deepcopy)\n12651/136    0.035    0.000    0.678    0.005 copy.py:217(_deepcopy_dict)\n        1    0.000    0.000    0.651    0.651 qualification_evidence.py:177(audit_support)\n      139    0.001    0.000    0.634    0.005 validate_evidence.py:39(validate_completed_receipt)\n68385/614    0.086    0.000    0.583    0.001 copy.py:191(_deepcopy_list)\n       18    0.002    0.000    0.572    0.032 qualification_observations.py:70(assess)\n       18    0.001    0.000    0.570    0.032 qualification_observations.py:23(owner_identities)\n       14    0.012    0.001    0.563    0.040 manifests.py:64(load_catalog)\n        4    0.001    0.000    0.553    0.138 validate_evidence.py:66(validate_historical_contract)\n      318    0.001    0.000    0.545    0.002 evidence_revisions.py:71(commit)\n      128    0.013    0.000    0.512    0.004 pilot.py:142(validate_receipt)\n        1    0.001    0.001    0.419    0.419 inventory.py:29(validate)\n4221/4215    0.008    0.000    0.379    0.000 {built-in method builtins.all}\n        3    0.000    0.000    0.377    0.126 qualification_evidence.py:156(source_applicability)\n      135    0.000    0.000    0.374    0.003 validate_evidence.py:250(<lambda>)\n      995    0.006    0.000    0.371    0.000 subprocess.py:807(__init__)\n      995    0.013    0.000    0.336    0.000 subprocess.py:1791(_execute_child)\n      995    0.228    0.000    0.228    0.000 {built-in method _posixsubprocess.fork_exec}\n     1302    0.015    0.000    0.181    0.000 manifests.py:29(validate)\n\n\n"
+    },
+    {
+      "index": 1,
+      "process_phase": "repeat-in-process",
+      "duration_seconds": 4.031002136000097,
+      "peak_rss_kib_process_high_water": 32440,
+      "outcome": {
+        "report_bytes": 2958426,
+        "incomplete": false,
+        "report_sha256": "f0efa5c07a9b2c9fb269f861b6fb3e6222a2c392f228dc891fdc45ee2e09736f"
+      },
+      "operations": {
+        "open_operations": 4033,
+        "sha256_constructions": 5728,
+        "sha256_constructor_input_bytes": 24655183,
+        "subprocesses": 995
+      },
+      "subprocess_commands": {
+        "git -C": 982,
+        "git diff": 5,
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I": 4,
+        "git ls-files": 4
+      },
+      "distinct_opened_paths": 229,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/docs/research/guest-instruction-qualification/pilot.s",
+          31
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/pe_layout.py",
+          19
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/cmake/llvm.cmake",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/fixtures/arithmetic/operand.h",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_add_i64.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_basic.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_carry_chain.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_conditional_moves.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_extensions.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_adc.json",
+          14
+        ]
+      ],
+      "profile_cumulative": "         6223709 function calls (5643245 primitive calls) in 4.029 seconds\n\n   Ordered by: cumulative time\n   List reduced from 523 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    4.031    4.031 profile_qualification.py:39(workload)\n        1    0.000    0.000    3.275    3.275 qualification_evidence.py:1258(load_cases)\n        1    0.002    0.002    2.567    2.567 qualification_evidence.py:229(load_pilot)\n        1    0.001    0.001    2.191    2.191 validate_evidence.py:213(validate)\n      995    0.007    0.000    2.067    0.002 subprocess.py:506(run)\n      995    0.003    0.000    1.715    0.002 subprocess.py:1165(communicate)\n      982    0.004    0.000    1.686    0.002 evidence_revisions.py:60(_git)\n      986    0.020    0.000    1.681    0.002 subprocess.py:2062(_communicate)\n     2112    0.007    0.000    1.606    0.001 selectors.py:402(select)\n     2112    1.595    0.001    1.595    0.001 {method 'poll' of 'select.poll' objects}\n        4    0.003    0.001    1.087    0.272 supplemental_controls.py:85(run_controls)\n      131    0.002    0.000    1.063    0.008 supplemental_controls.py:99(exercise)\n      249    0.001    0.000    0.858    0.003 evidence_revisions.py:101(read)\n        8    0.001    0.000    0.746    0.093 evidence_revisions.py:208(compare)\n        1    0.000    0.000    0.727    0.727 qualification.py:534(evaluate)\n441599/138    0.280    0.000    0.695    0.005 copy.py:118(deepcopy)\n12651/136    0.037    0.000    0.694    0.005 copy.py:217(_deepcopy_dict)\n        1    0.000    0.000    0.650    0.650 qualification_evidence.py:177(audit_support)\n      379    0.001    0.000    0.642    0.002 evidence_revisions.py:84(object_id)\n      139    0.001    0.000    0.625    0.004 validate_evidence.py:39(validate_completed_receipt)\n68385/614    0.086    0.000    0.593    0.001 copy.py:191(_deepcopy_list)\n       18    0.002    0.000    0.569    0.032 qualification_observations.py:70(assess)\n       18    0.001    0.000    0.567    0.031 qualification_observations.py:23(owner_identities)\n       14    0.012    0.001    0.566    0.040 manifests.py:64(load_catalog)\n        4    0.001    0.000    0.544    0.136 validate_evidence.py:66(validate_historical_contract)\n      318    0.001    0.000    0.532    0.002 evidence_revisions.py:71(commit)\n      128    0.014    0.000    0.499    0.004 pilot.py:142(validate_receipt)\n        1    0.001    0.001    0.427    0.427 inventory.py:29(validate)\n      135    0.000    0.000    0.384    0.003 validate_evidence.py:250(<lambda>)\n        3    0.000    0.000    0.365    0.122 qualification_evidence.py:156(source_applicability)\n4221/4215    0.008    0.000    0.362    0.000 {built-in method builtins.all}\n      995    0.006    0.000    0.342    0.000 subprocess.py:807(__init__)\n      995    0.016    0.000    0.306    0.000 subprocess.py:1791(_execute_child)\n      995    0.192    0.000    0.192    0.000 {built-in method _posixsubprocess.fork_exec}\n     1302    0.016    0.000    0.179    0.000 manifests.py:29(validate)\n\n\n"
+    },
+    {
+      "index": 2,
+      "process_phase": "repeat-in-process",
+      "duration_seconds": 4.066137253999955,
+      "peak_rss_kib_process_high_water": 32440,
+      "outcome": {
+        "report_bytes": 2958426,
+        "incomplete": false,
+        "report_sha256": "f0efa5c07a9b2c9fb269f861b6fb3e6222a2c392f228dc891fdc45ee2e09736f"
+      },
+      "operations": {
+        "open_operations": 4033,
+        "sha256_constructions": 5728,
+        "sha256_constructor_input_bytes": 24655183,
+        "subprocesses": 995
+      },
+      "subprocess_commands": {
+        "git -C": 982,
+        "git diff": 5,
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I": 4,
+        "git ls-files": 4
+      },
+      "distinct_opened_paths": 229,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/docs/research/guest-instruction-qualification/pilot.s",
+          31
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/pe_layout.py",
+          19
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/cmake/llvm.cmake",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/CMakeLists.txt",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/fixtures/arithmetic/operand.h",
+          18
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_add_i64.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_basic.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_carry_chain.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_conditional_moves.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_extensions.json",
+          14
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_adc.json",
+          14
+        ]
+      ],
+      "profile_cumulative": "         6223674 function calls (5643210 primitive calls) in 4.064 seconds\n\n   Ordered by: cumulative time\n   List reduced from 523 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    4.066    4.066 profile_qualification.py:39(workload)\n        1    0.000    0.000    3.299    3.299 qualification_evidence.py:1258(load_cases)\n        1    0.002    0.002    2.611    2.611 qualification_evidence.py:229(load_pilot)\n        1    0.001    0.001    2.246    2.246 validate_evidence.py:213(validate)\n      995    0.006    0.000    2.050    0.002 subprocess.py:506(run)\n      995    0.003    0.000    1.700    0.002 subprocess.py:1165(communicate)\n      982    0.006    0.000    1.692    0.002 evidence_revisions.py:60(_git)\n      986    0.019    0.000    1.670    0.002 subprocess.py:2062(_communicate)\n     2107    0.008    0.000    1.594    0.001 selectors.py:402(select)\n     2107    1.585    0.001    1.585    0.001 {method 'poll' of 'select.poll' objects}\n        4    0.004    0.001    1.129    0.282 supplemental_controls.py:85(run_controls)\n      131    0.002    0.000    1.103    0.008 supplemental_controls.py:99(exercise)\n      249    0.001    0.000    0.872    0.004 evidence_revisions.py:101(read)\n        8    0.001    0.000    0.748    0.093 evidence_revisions.py:208(compare)\n        1    0.000    0.000    0.738    0.738 qualification.py:534(evaluate)\n441599/138    0.293    0.000    0.725    0.005 copy.py:118(deepcopy)\n12651/136    0.039    0.000    0.725    0.005 copy.py:217(_deepcopy_dict)\n      139    0.001    0.000    0.667    0.005 validate_evidence.py:39(validate_completed_receipt)\n      379    0.001    0.000    0.648    0.002 evidence_revisions.py:84(object_id)\n        1    0.000    0.000    0.640    0.640 qualification_evidence.py:177(audit_support)\n68385/614    0.092    0.000    0.626    0.001 copy.py:191(_deepcopy_list)\n       18    0.002    0.000    0.602    0.033 qualification_observations.py:70(assess)\n       14    0.014    0.001    0.601    0.043 manifests.py:64(load_catalog)\n       18    0.001    0.000    0.600    0.033 qualification_observations.py:23(owner_identities)\n        4    0.001    0.000    0.537    0.134 validate_evidence.py:66(validate_historical_contract)\n      318    0.001    0.000    0.535    0.002 evidence_revisions.py:71(commit)\n      128    0.014    0.000    0.535    0.004 pilot.py:142(validate_receipt)\n        1    0.001    0.001    0.410    0.410 inventory.py:29(validate)\n      135    0.000    0.000    0.395    0.003 validate_evidence.py:250(<lambda>)\n4221/4215    0.008    0.000    0.381    0.000 {built-in method builtins.all}\n        3    0.000    0.000    0.354    0.118 qualification_evidence.py:156(source_applicability)\n      995    0.006    0.000    0.339    0.000 subprocess.py:807(__init__)\n      995    0.015    0.000    0.302    0.000 subprocess.py:1791(_execute_child)\n     1302    0.016    0.000    0.193    0.000 manifests.py:29(validate)\n      995    0.188    0.000    0.188    0.000 {built-in method _posixsubprocess.fork_exec}\n\n\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+test_ancestry_and_shallow_boundaries (__main__.MechanismTests.test_ancestry_and_shallow_boundaries) ... ok
+test_applicability_batches_file_reads_with_exact_revision_and_missing_path (__main__.MechanismTests.test_applicability_batches_file_reads_with_exact_revision_and_missing_path) ... ok
+test_batch_snapshot_bounds_git_work_without_retaining_reader_sources (__main__.MechanismTests.test_batch_snapshot_bounds_git_work_without_retaining_reader_sources) ... ok
+test_committed_reads_do_not_freeze_named_refs_or_other_paths (__main__.MechanismTests.test_committed_reads_do_not_freeze_named_refs_or_other_paths) ... ok
+test_compare_distinguishes_unchanged_changed_and_unknown (__main__.MechanismTests.test_compare_distinguishes_unchanged_changed_and_unknown) ... ok
+test_missing_blob_is_not_cached_as_a_success (__main__.MechanismTests.test_missing_blob_is_not_cached_as_a_success) ... ok
+test_missing_commit_can_be_fetched_into_the_same_history_reader (__main__.MechanismTests.test_missing_commit_can_be_fetched_into_the_same_history_reader) ... ok
+test_missing_revision_is_missing_evidence_not_contradiction (__main__.MechanismTests.test_missing_revision_is_missing_evidence_not_contradiction) ... ok
+test_observation_requires_a_commit_and_a_scope (__main__.MechanismTests.test_observation_requires_a_commit_and_a_scope) ... ok
+test_optional_absence_does_not_hide_missing_blob_or_incomplete_batch (__main__.MechanismTests.test_optional_absence_does_not_hide_missing_blob_or_incomplete_batch) ... ok
+test_optional_batch_absence_is_not_reused_after_a_real_commit (__main__.MechanismTests.test_optional_batch_absence_is_not_reused_after_a_real_commit) ... ok
+test_reads_committed_objects_not_the_working_tree (__main__.MechanismTests.test_reads_committed_objects_not_the_working_tree) ... ok
+test_recorded_path_absent_at_its_revision_is_contradiction (__main__.MechanismTests.test_recorded_path_absent_at_its_revision_is_contradiction) ... ok
+test_requalification_requires_an_unchanged_later_observation (__main__.MechanismTests.test_requalification_requires_an_unchanged_later_observation) ... ok
+test_tree_scope_reports_changed_files (__main__.MechanismTests.test_tree_scope_reports_changed_files) ... ok
+test_applicability_reports_source_changes_without_invalidating (__main__.RetainedEvidenceTests.test_applicability_reports_source_changes_without_invalidating) ... ok
+test_follow_up_rejection_cannot_pass_as_success (__main__.RetainedEvidenceTests.test_follow_up_rejection_cannot_pass_as_success) ... ok
+test_follow_up_requalifies_only_where_its_sources_apply (__main__.RetainedEvidenceTests.test_follow_up_requalifies_only_where_its_sources_apply) ... ok
+test_historical_failure_stays_distinct_from_follow_up_success (__main__.RetainedEvidenceTests.test_historical_failure_stays_distinct_from_follow_up_success) ... ok
+test_historical_integrity_does_not_report_applicability (__main__.RetainedEvidenceTests.test_historical_integrity_does_not_report_applicability) ... ok
+test_incorrect_capture_revisions_are_rejected (__main__.RetainedEvidenceTests.test_incorrect_capture_revisions_are_rejected) ... ok
+test_incorrect_follow_up_pe_identity_cannot_succeed (__main__.RetainedEvidenceTests.test_incorrect_follow_up_pe_identity_cannot_succeed) ... ok
+test_missing_follow_up_stage_cannot_succeed (__main__.RetainedEvidenceTests.test_missing_follow_up_stage_cannot_succeed) ... ok
+test_missing_historical_objects_are_reported (__main__.RetainedEvidenceTests.test_missing_historical_objects_are_reported) ... ok
+test_modified_historical_source_digest_is_rejected (__main__.RetainedEvidenceTests.test_modified_historical_source_digest_is_rejected) ... ok
+test_modified_receipt_contents_are_rejected (__main__.RetainedEvidenceTests.test_modified_receipt_contents_are_rejected) ... ok
+test_unchanged_evidence_validates_against_recorded_revisions (__main__.RetainedEvidenceTests.test_unchanged_evidence_validates_against_recorded_revisions) ... ok
+test_working_tree_changes_do_not_affect_historical_integrity (__main__.RetainedEvidenceTests.test_working_tree_changes_do_not_affect_historical_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 14.672s
+
+OK

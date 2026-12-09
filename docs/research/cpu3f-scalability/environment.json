@@ -1,0 +1,118 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "source_tree": "62fb50b32000908dc2f006da02ad5e65d33fc3da",
+  "accepted_main": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "python": "3.12.16",
+  "git": "git version 2.56.1",
+  "available_cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "unicorn": "2.1.4",
+  "tools": {
+    "as": {
+      "bytes": 795184,
+      "path": "/usr/bin/as",
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+      "version": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n"
+    },
+    "clang++": {
+      "bytes": 282474496,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/clang++",
+      "sha256": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+      "version": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/55a0b194ac90/llvm-23.1.5/bin\n"
+    },
+    "g++": {
+      "bytes": 1166360,
+      "path": "/usr/bin/g++",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "version": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    "lift_probe": {
+      "bytes": 64828144,
+      "path": "/workspace/scratch/55a0b194ac90/forge/build/tmp/cpu3f-producer-final/lift_probe",
+      "sha256": "3a95e380ece18144a43e18a2b0c7e103efc749e26af972f0710d1cde8d842c90"
+    },
+    "llc": {
+      "bytes": 191075792,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/llc",
+      "sha256": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "lld-link": {
+      "bytes": 213113960,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/lld-link",
+      "sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+      "version": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n"
+    },
+    "llvm-mc": {
+      "bytes": 57766840,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/llvm-mc",
+      "sha256": "9abab613a9424c2f2e7ec64c48b4d051337bd232d6959bc9f71af3cf81b2627a",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "llvm-objdump": {
+      "bytes": 53217224,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/llvm-objdump",
+      "sha256": "7952ce3fa0f4648cf9abc75e0f587b294eaf7faf89b587ff862f789deda6a045",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "llvm-readobj": {
+      "bytes": 13104584,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/llvm-readobj",
+      "sha256": "cf0bcfc310992da94f3d64a50bf2587a10d3cee4bf1c349c084e9ab891a4755d",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n"
+    },
+    "nm": {
+      "bytes": 45160,
+      "path": "/usr/bin/nm",
+      "sha256": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1",
+      "version": "GNU nm (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n"
+    },
+    "objcopy": {
+      "bytes": 159568,
+      "path": "/usr/bin/objcopy",
+      "sha256": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580",
+      "version": "GNU objcopy (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n"
+    },
+    "opt": {
+      "bytes": 200036656,
+      "path": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/opt",
+      "sha256": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n"
+    }
+  },
+  "producer_build_seconds": 43.02724034999983,
+  "producer_build_status": "passed",
+  "producer_record": {
+    "bytes": 36658,
+    "path": "producer-build-record.json",
+    "sha256": "a7d47bc64d17c6083a2f08495d7ea4d0a9935d84becc13da91a1084617d44aad"
+  },
+  "llvm_download": {
+    "bytes": 1198896522,
+    "sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+    "release": "llvmorg-23.1.5",
+    "scope": "official release payload verified at download; per-executable identities are retained separately"
+  },
+  "producer_bundle": {
+    "path": "producer.bundle",
+    "bytes": 78816,
+    "sha256": "980c627487f4b1de48a89ef40a25d61acd635b5e097e8e3e1735beffce2dc98b",
+    "prerequisite": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+    "head": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd"
+  }
+}

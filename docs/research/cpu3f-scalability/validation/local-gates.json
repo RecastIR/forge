@@ -1,0 +1,63 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "environment": {
+    "LLVM_CONFIG": "/workspace/scratch/55a0b194ac90/llvm-23.1.5/bin/llvm-config",
+    "FORGE_STYLE_BASE": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0"
+  },
+  "checks": [
+    {
+      "check": "format",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "exit_code": 0,
+      "seconds": 2.1765192789998764,
+      "log": "local-format.log"
+    },
+    {
+      "check": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "exit_code": 2,
+      "seconds": 0.039783459000318544,
+      "log": "local-lint.log"
+    },
+    {
+      "check": "dev-test",
+      "argv": [
+        "make",
+        "test",
+        "CONFIG=Debug"
+      ],
+      "exit_code": 2,
+      "seconds": 0.037512777999836544,
+      "log": "local-dev-test.log"
+    },
+    {
+      "check": "sanitize",
+      "argv": [
+        "make",
+        "sanitize"
+      ],
+      "exit_code": 2,
+      "seconds": 0.03359077699997215,
+      "log": "local-sanitize.log"
+    },
+    {
+      "check": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0033751040000424837,
+      "log": "local-diff-check.log"
+    }
+  ],
+  "limitation": "This Linux host does not provision native macOS Dev/Sanitize or lint presets; unavailable gates remain required."
+}

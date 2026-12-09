@@ -1,0 +1,104 @@
+{
+  "schema": "forge.cpu3f.accounting-profile.v1",
+  "semantic_evidence": false,
+  "workload": "suite",
+  "profiled": true,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "git": "git version 2.56.1"
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_tree": " M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-scalability/\n?? tests/differential/campaign.py\n?? tests/differential/campaign_evidence.py\n?? tests/differential/campaign_execution.py\n?? tests/differential/profile_qualification.py\n?? tests/differential/test_campaign.py\n?? tests/differential/test_qualification_scalability.py\n",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18,
+    "source_sha256": {
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "tests/differential/test_qualification.py": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+      "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "process_phase": "first-in-process",
+      "duration_seconds": 15.155168261999961,
+      "peak_rss_kib_process_high_water": 33296,
+      "outcome": {
+        "tests": 76,
+        "skipped": 0
+      },
+      "operations": {
+        "open_operations": 34202,
+        "sha256_constructions": 52136,
+        "sha256_constructor_input_bytes": 214038879,
+        "subprocesses": 11
+      },
+      "subprocess_commands": {
+        "git init": 1,
+        "git -C": 4,
+        "git rev-parse": 3,
+        "git cat-file": 2,
+        "git show": 1
+      },
+      "distinct_opened_paths": 8837,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/qualification-associations.json",
+          59
+        ],
+        [
+          "runner",
+          56
+        ],
+        [
+          "startup",
+          56
+        ],
+        [
+          "fixtures",
+          56
+        ],
+        [
+          "termination",
+          56
+        ],
+        [
+          "amsg-exit",
+          56
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/cases.json",
+          33
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/manifests/functions_calls.json",
+          33
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/manifests/control_flow_entry_backedge.json",
+          33
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/manifests/control_flow_shift_loop.json",
+          33
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/manifests/image_direct.json",
+          33
+        ],
+        [
+          "/tmp/tmpesi8dqwr/tests/differential/manifests/arithmetic_joined_flags.json",
+          33
+        ]
+      ],
+      "profile_cumulative": "         39201664 function calls (38877495 primitive calls) in 15.155 seconds\n\n   Ordered by: cumulative time\n   List reduced from 1379 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000   15.155   15.155 profile_qualification.py:40(workload)\n        1    0.000    0.000   15.100   15.100 runner.py:224(run)\n      4/1    0.001    0.000   15.100   15.100 suite.py:83(__call__)\n      4/1    0.015    0.004   15.100   15.100 suite.py:102(run)\n       76    0.000    0.000   15.084    0.198 case.py:689(__call__)\n       76    0.002    0.000   15.084    0.198 case.py:599(run)\n       76    0.004    0.000   11.012    0.145 case.py:588(_callTestMethod)\n      118    0.003    0.000    9.556    0.081 qualification.py:534(evaluate)\n      118    0.063    0.001    6.669    0.057 qualification.py:114(validate_contract)\n      111    0.219    0.002    6.348    0.057 qualification.py:228(validate_observation_contracts)\n   258224    0.713    0.000    5.590    0.000 qualification.py:218(contract_path)\n        1    0.008    0.008    5.160    5.160 test_qualification.py:772(test_new_claims_require_reference_baseline_and_o2_separately)\n       24    0.000    0.000    4.651    0.194 test_qualification.py:511(evaluate)\n      113    0.095    0.001    4.156    0.037 manifests.py:64(load_catalog)\n       76    0.000    0.000    3.995    0.053 case.py:585(_callSetUp)\n       28    0.083    0.003    3.991    0.143 test_qualification.py:461(setUp)\n   802759    0.485    0.000    3.768    0.000 pathlib.py:551(drive)\n      123    0.040    0.000    3.706    0.030 qualification_observations.py:28(owner_identities_many)\n   630421    0.572    0.000    3.559    0.000 pathlib.py:437(__str__)\n   742324    0.505    0.000    3.283    0.000 pathlib.py:407(_load_parts)\n   742550    1.196    0.000    2.349    0.000 pathlib.py:387(_parse_path)\n       90    0.007    0.000    2.212    0.025 qualification_observations.py:100(assess_many)\n   273255    0.138    0.000    1.997    0.000 pathlib.py:450(as_posix)\n  1175238    0.515    0.000    1.834    0.000 pathlib.py:1157(__init__)\n       33    0.012    0.000    1.553    0.047 test_qualification.py:489(refresh_many)\n   169275    0.265    0.000    1.504    0.000 {built-in method posix.stat}\n   142291    0.037    0.000    1.481    0.000 pathlib.py:835(stat)\n   192530    0.066    0.000    1.391    0.000 pathlib.py:447(__fspath__)\n    10509    0.125    0.000    1.374    0.000 manifests.py:29(validate)\n   258224    0.150    0.000    1.342    0.000 pathlib.py:702(parts)\n  1175238    0.824    0.000    1.320    0.000 pathlib.py:358(__init__)\n   120736    0.046    0.000    1.317    0.000 pathlib.py:852(exists)\n    36049    0.052    0.000    1.231    0.000 pathlib.py:690(is_relative_to)\n    15031    0.069    0.000    1.130    0.000 pathlib.py:663(relative_to)\n   400524    0.237    0.000    1.123    0.000 pathlib.py:380(with_segments)\n\n\n"
+    }
+  ]
+}

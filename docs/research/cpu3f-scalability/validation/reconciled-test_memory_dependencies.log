@@ -1,0 +1,21 @@
+test_actual_fresh_capture_after_dependency_change_cannot_approve_old_contract (__main__.CommittedManagedDependencies.test_actual_fresh_capture_after_dependency_change_cannot_approve_old_contract) ... ok
+test_changed_initial_register_policy_requires_reassessment (__main__.CommittedManagedDependencies.test_changed_initial_register_policy_requires_reassessment) ... ok
+test_committed_execution_observer_requires_reassessment (__main__.CommittedManagedDependencies.test_committed_execution_observer_requires_reassessment) ... ok
+test_committed_native_build_helpers_require_reassessment (__main__.CommittedManagedDependencies.test_committed_native_build_helpers_require_reassessment) ... ok
+test_committed_reference_helpers_require_reassessment (__main__.CommittedManagedDependencies.test_committed_reference_helpers_require_reassessment) ... ok
+test_current_files_cannot_replace_unavailable_committed_sources (__main__.CommittedManagedDependencies.test_current_files_cannot_replace_unavailable_committed_sources) ... ok
+test_fresh_source_receipt_does_not_approve_old_observer (__main__.CommittedManagedDependencies.test_fresh_source_receipt_does_not_approve_old_observer) ... ok
+test_fresh_supplemental_capture_cannot_replace_committed_dependency (__main__.CommittedManagedDependencies.test_fresh_supplemental_capture_cannot_replace_committed_dependency) ... ok
+test_identical_dependencies_at_a_new_revision_remain_eligible (__main__.CommittedManagedDependencies.test_identical_dependencies_at_a_new_revision_remain_eligible) ... ok
+test_missing_helper_requires_observer_reassessment (__main__.CommittedManagedDependencies.test_missing_helper_requires_observer_reassessment) ... ok
+test_missing_reference_identity_is_not_unchanged (__main__.CommittedManagedDependencies.test_missing_reference_identity_is_not_unchanged) ... ok
+test_recomputed_digest_cannot_rebind_a_recorded_revision (__main__.CommittedManagedDependencies.test_recomputed_digest_cannot_rebind_a_recorded_revision) ... ok
+test_recomputing_reviewed_contract_without_successor_is_rejected (__main__.CommittedManagedDependencies.test_recomputing_reviewed_contract_without_successor_is_rejected) ... ok
+test_unrelated_source_commit_does_not_invalidate_scope (__main__.CommittedManagedDependencies.test_unrelated_source_commit_does_not_invalidate_scope) ... ok
+test_active_successors_cover_dependencies_without_rewriting_prior_versions (__main__.ReviewedManagedScope.test_active_successors_cover_dependencies_without_rewriting_prior_versions) ... ok
+test_capture_scope_covers_every_declared_reference_source (__main__.ReviewedManagedScope.test_capture_scope_covers_every_declared_reference_source) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.369s
+
+OK

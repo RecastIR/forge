@@ -1,0 +1,236 @@
+{
+  "schema": "forge.cpu3f.accounting-profile.v1",
+  "semantic_evidence": false,
+  "workload": "structural",
+  "profiled": true,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "git": "git version 2.56.1"
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_tree": " M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-scalability/\n?? tests/differential/campaign.py\n?? tests/differential/campaign_evidence.py\n?? tests/differential/campaign_execution.py\n?? tests/differential/profile_qualification.py\n?? tests/differential/test_campaign.py\n",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18,
+    "source_sha256": {
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "tests/differential/test_qualification.py": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+      "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "process_phase": "first-in-process",
+      "duration_seconds": 0.3520107219999318,
+      "peak_rss_kib_process_high_water": 29488,
+      "outcome": {
+        "report_bytes": 1730573,
+        "incomplete": false,
+        "report_sha256": "3b375fb0a9dddbc654bb54260a991443abab26dfc42a570da38a6be036519a7b"
+      },
+      "operations": {
+        "open_operations": 324,
+        "sha256_constructions": 600,
+        "sha256_constructor_input_bytes": 4202405
+      },
+      "subprocess_commands": {},
+      "distinct_opened_paths": 213,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/qualification_evidence.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/native_inputs.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/pe_layout.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/comparison.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/differential.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/build.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/caller_tables.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/lift_diagnostics.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/reference/artifacts.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/reference/protocol.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/reference/run.py",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/reference/docker_wine.py",
+          2
+        ]
+      ],
+      "profile_cumulative": "         630368 function calls (623343 primitive calls) in 0.352 seconds\n\n   Ordered by: cumulative time\n   List reduced from 688 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    0.352    0.352 profile_qualification.py:40(workload)\n        1    0.000    0.000    0.185    0.185 qualification.py:534(evaluate)\n        1    0.001    0.001    0.118    0.118 qualification.py:114(validate_contract)\n        1    0.004    0.004    0.113    0.113 qualification.py:228(validate_observation_contracts)\n     51/4    0.000    0.000    0.103    0.026 <frozen importlib._bootstrap>:1349(_find_and_load)\n     51/4    0.000    0.000    0.103    0.026 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)\n     51/4    0.000    0.000    0.103    0.026 <frozen importlib._bootstrap>:911(_load_unlocked)\n     41/4    0.000    0.000    0.103    0.026 <frozen importlib._bootstrap_external>:993(exec_module)\n   130/12    0.001    0.000    0.103    0.009 <frozen importlib._bootstrap>:480(_call_with_frames_removed)\n     4450    0.013    0.000    0.099    0.000 qualification.py:218(contract_path)\n       41    0.000    0.000    0.086    0.002 <frozen importlib._bootstrap_external>:1066(get_code)\n        2    0.002    0.001    0.084    0.042 manifests.py:64(load_catalog)\n       25    0.000    0.000    0.082    0.003 <frozen importlib._bootstrap_external>:1058(source_to_code)\n        1    0.000    0.000    0.082    0.082 qualification_evidence.py:1244(load_catalog)\n       25    0.082    0.003    0.082    0.003 {built-in method builtins.compile}\n        1    0.000    0.000    0.079    0.079 qualification_evidence.py:302(ordinary_cases)\n     72/4    0.002    0.000    0.069    0.017 {built-in method builtins.exec}\n    11808    0.007    0.000    0.054    0.000 pathlib.py:551(drive)\n        1    0.000    0.000    0.048    0.048 qualification_observations.py:100(assess_many)\n        1    0.000    0.000    0.047    0.047 qualification_observations.py:28(owner_identities_many)\n     8699    0.007    0.000    0.046    0.000 pathlib.py:437(__str__)\n    10743    0.007    0.000    0.046    0.000 pathlib.py:407(_load_parts)\n        1    0.000    0.000    0.038    0.038 qualification_evidence.py:1(<module>)\n    10747    0.019    0.000    0.036    0.000 pathlib.py:387(_parse_path)\n     4716    0.002    0.000    0.036    0.000 pathlib.py:450(as_posix)\n        1    0.000    0.000    0.031    0.031 differential.py:1(<module>)\n    18808    0.008    0.000    0.030    0.000 pathlib.py:1157(__init__)\n      186    0.002    0.000    0.027    0.000 manifests.py:29(validate)\n      638    0.001    0.000    0.024    0.000 pathlib.py:690(is_relative_to)\n      266    0.001    0.000    0.023    0.000 pathlib.py:663(relative_to)\n     4450    0.003    0.000    0.023    0.000 pathlib.py:702(parts)\n    18808    0.013    0.000    0.021    0.000 pathlib.py:358(__init__)\n      385    0.000    0.000    0.020    0.000 pathlib.py:1228(resolve)\n      385    0.000    0.000    0.019    0.000 <frozen posixpath>:420(realpath)\n      347    0.000    0.000    0.018    0.000 __init__.py:183(dumps)\n\n\n"
+    },
+    {
+      "index": 1,
+      "process_phase": "repeat-in-process",
+      "duration_seconds": 0.24299509799993757,
+      "peak_rss_kib_process_high_water": 29488,
+      "outcome": {
+        "report_bytes": 1730573,
+        "incomplete": false,
+        "report_sha256": "3b375fb0a9dddbc654bb54260a991443abab26dfc42a570da38a6be036519a7b"
+      },
+      "operations": {
+        "open_operations": 258,
+        "sha256_constructions": 600,
+        "sha256_constructor_input_bytes": 4202405
+      },
+      "subprocess_commands": {},
+      "distinct_opened_paths": 164,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_add_i64.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_basic.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_carry_chain.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_conditional_moves.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_extensions.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_adc.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_add.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_sbb.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_sub.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_integer_mix.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_joined_flags.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_logic_flags.json",
+          2
+        ]
+      ],
+      "profile_cumulative": "         605931 function calls (599671 primitive calls) in 0.243 seconds\n\n   Ordered by: cumulative time\n   List reduced from 196 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    0.243    0.243 profile_qualification.py:40(workload)\n        1    0.000    0.000    0.179    0.179 qualification.py:534(evaluate)\n        1    0.001    0.001    0.117    0.117 qualification.py:114(validate_contract)\n        1    0.004    0.004    0.111    0.111 qualification.py:228(validate_observation_contracts)\n     4450    0.012    0.000    0.098    0.000 qualification.py:218(contract_path)\n        2    0.002    0.001    0.080    0.040 manifests.py:64(load_catalog)\n    11761    0.007    0.000    0.053    0.000 pathlib.py:551(drive)\n    10711    0.007    0.000    0.046    0.000 pathlib.py:407(_load_parts)\n     8664    0.007    0.000    0.045    0.000 pathlib.py:437(__str__)\n        1    0.000    0.000    0.045    0.045 qualification_observations.py:100(assess_many)\n        1    0.000    0.000    0.044    0.044 qualification_observations.py:28(owner_identities_many)\n        1    0.000    0.000    0.043    0.043 qualification_evidence.py:1244(load_catalog)\n        1    0.000    0.000    0.043    0.043 qualification_evidence.py:302(ordinary_cases)\n     4716    0.003    0.000    0.035    0.000 pathlib.py:450(as_posix)\n    10715    0.018    0.000    0.035    0.000 pathlib.py:387(_parse_path)\n    18755    0.008    0.000    0.029    0.000 pathlib.py:1157(__init__)\n      186    0.002    0.000    0.026    0.000 manifests.py:29(validate)\n      266    0.001    0.000    0.023    0.000 pathlib.py:663(relative_to)\n     4450    0.003    0.000    0.023    0.000 pathlib.py:702(parts)\n      638    0.001    0.000    0.022    0.000 pathlib.py:690(is_relative_to)\n    18755    0.013    0.000    0.020    0.000 pathlib.py:358(__init__)\n      374    0.000    0.000    0.019    0.000 pathlib.py:1228(resolve)\n      374    0.000    0.000    0.018    0.000 <frozen posixpath>:420(realpath)\n      347    0.000    0.000    0.017    0.000 __init__.py:183(dumps)\n      347    0.000    0.000    0.017    0.000 encoder.py:183(encode)\n      347    0.016    0.000    0.016    0.000 encoder.py:205(iterencode)\n     3714    0.001    0.000    0.016    0.000 <frozen _collections_abc>:1022(__iter__)\n     3076    0.002    0.000    0.015    0.000 pathlib.py:277(__getitem__)\n     5405    0.003    0.000    0.014    0.000 pathlib.py:380(with_segments)\n      191    0.000    0.000    0.014    0.000 qualification.py:40(digest)\n      374    0.003    0.000    0.014    0.000 <frozen posixpath>:429(_joinrealpath)\n        1    0.000    0.000    0.013    0.013 qualification.py:371(check_baseline)\n     1852    0.001    0.000    0.011    0.000 pathlib.py:519(__eq__)\n      638    0.001    0.000    0.010    0.000 <frozen _collections_abc>:1032(__contains__)\n     3890    0.003    0.000    0.010    0.000 pathlib.py:484(_str_normcase)\n\n\n"
+    },
+    {
+      "index": 2,
+      "process_phase": "repeat-in-process",
+      "duration_seconds": 0.2396943269999383,
+      "peak_rss_kib_process_high_water": 29488,
+      "outcome": {
+        "report_bytes": 1730573,
+        "incomplete": false,
+        "report_sha256": "3b375fb0a9dddbc654bb54260a991443abab26dfc42a570da38a6be036519a7b"
+      },
+      "operations": {
+        "open_operations": 258,
+        "sha256_constructions": 600,
+        "sha256_constructor_input_bytes": 4202405
+      },
+      "subprocess_commands": {},
+      "distinct_opened_paths": 164,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_add_i64.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_basic.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_carry_chain.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_conditional_moves.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_extensions.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_adc.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_add.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_sbb.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_flag_sub.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_integer_mix.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_joined_flags.json",
+          2
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/manifests/arithmetic_logic_flags.json",
+          2
+        ]
+      ],
+      "profile_cumulative": "         605931 function calls (599671 primitive calls) in 0.240 seconds\n\n   Ordered by: cumulative time\n   List reduced from 196 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    0.239    0.239 profile_qualification.py:40(workload)\n        1    0.000    0.000    0.180    0.180 qualification.py:534(evaluate)\n        1    0.001    0.001    0.114    0.114 qualification.py:114(validate_contract)\n        1    0.004    0.004    0.108    0.108 qualification.py:228(validate_observation_contracts)\n     4450    0.012    0.000    0.095    0.000 qualification.py:218(contract_path)\n        2    0.002    0.001    0.079    0.039 manifests.py:64(load_catalog)\n    11761    0.007    0.000    0.051    0.000 pathlib.py:551(drive)\n        1    0.000    0.000    0.045    0.045 qualification_observations.py:100(assess_many)\n        1    0.000    0.000    0.044    0.044 qualification_observations.py:28(owner_identities_many)\n    10711    0.007    0.000    0.044    0.000 pathlib.py:407(_load_parts)\n     8664    0.007    0.000    0.044    0.000 pathlib.py:437(__str__)\n        1    0.000    0.000    0.041    0.041 qualification_evidence.py:1244(load_catalog)\n        1    0.000    0.000    0.041    0.041 qualification_evidence.py:302(ordinary_cases)\n     4716    0.002    0.000    0.034    0.000 pathlib.py:450(as_posix)\n    10715    0.018    0.000    0.034    0.000 pathlib.py:387(_parse_path)\n    18755    0.008    0.000    0.027    0.000 pathlib.py:1157(__init__)\n      186    0.002    0.000    0.026    0.000 manifests.py:29(validate)\n      266    0.001    0.000    0.023    0.000 pathlib.py:663(relative_to)\n     4450    0.003    0.000    0.022    0.000 pathlib.py:702(parts)\n      638    0.001    0.000    0.022    0.000 pathlib.py:690(is_relative_to)\n    18755    0.012    0.000    0.019    0.000 pathlib.py:358(__init__)\n      374    0.000    0.000    0.018    0.000 pathlib.py:1228(resolve)\n      347    0.000    0.000    0.018    0.000 __init__.py:183(dumps)\n      347    0.000    0.000    0.017    0.000 encoder.py:183(encode)\n        1    0.000    0.000    0.017    0.017 qualification.py:371(check_baseline)\n      374    0.000    0.000    0.017    0.000 <frozen posixpath>:420(realpath)\n      191    0.000    0.000    0.017    0.000 qualification.py:40(digest)\n      347    0.016    0.000    0.016    0.000 encoder.py:205(iterencode)\n     3714    0.001    0.000    0.016    0.000 <frozen _collections_abc>:1022(__iter__)\n     3076    0.002    0.000    0.015    0.000 pathlib.py:277(__getitem__)\n     5405    0.003    0.000    0.014    0.000 pathlib.py:380(with_segments)\n      374    0.003    0.000    0.013    0.000 <frozen posixpath>:429(_joinrealpath)\n     1852    0.001    0.000    0.011    0.000 pathlib.py:519(__eq__)\n        1    0.000    0.000    0.011    0.011 qualification.py:345(check_observation_baseline)\n     3890    0.002    0.000    0.010    0.000 pathlib.py:484(_str_normcase)\n\n\n"
+    }
+  ]
+}
