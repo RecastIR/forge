@@ -75,6 +75,12 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
             status = "executable-changed"
     except OSError as failure:
         status, error = "unavailable", str(failure)
+        # Launch failure does not imply that the linked file disappeared. Keep
+        # its actual post-attempt identity when available (e.g. EACCES).
+        try:
+            after = file_identity(Path(executable))
+        except OSError:
+            pass
     row = campaign.parse_batch(inputs, bytes(streams["stdout"]), bytes(streams["stderr"]), exit_code, status)
     row.update(stdin=data.decode(), elapsed_seconds=time.monotonic() - started,
                executable=str(executable), executable_before=before, executable_after=after,
@@ -135,10 +141,14 @@ def observe_reference(definition, code):
             "engine_ownership": "fresh Unicorn 2.1.4 instance for each input"}
 
 
-def missing(definition, reason):
-    rows = [{"index": index, "input": pair, "status": "unavailable"}
+def missing(definition, reason, *, preparation=None, status="unavailable"):
+    campaign.require(status in ("unavailable", "not-attempted"), "invalid unexecuted configuration status")
+    rows = [{"index": index, "input": pair, "status": status}
             for index, pair in enumerate(definition["inputs"])]
-    return {"rows": rows, "summary": campaign.validate_matrix(definition, rows), "reason": reason}
+    result = {"rows": rows, "summary": campaign.validate_matrix(definition, rows), "reason": reason}
+    if preparation is not None:
+        result["preparation"] = preparation
+    return result
 
 
 def validate_batch_evidence(definition, result):
@@ -155,6 +165,8 @@ def validate_batch_evidence(definition, result):
         campaign.require(len(pairs) == count, "batch exceeds campaign inputs")
         stdin = "".join(f"{a:x} {b:x}\n" for a, b in pairs)
         campaign.require(batch["stdin"] == stdin, "batch input stream differs from ordered generated inputs")
+        campaign.require(batch["process_status"] in ("completed", "signaled", "timeout", "output-limit",
+                         "executable-changed", "unavailable", "exited"), "invalid retained batch process status")
         parsed = campaign.parse_batch(pairs, bytes.fromhex(batch["stdout_hex"]), bytes.fromhex(batch["stderr_hex"]),
                                       batch["exit_code"], batch["process_status"])
         for key, value in parsed.items():
@@ -175,6 +187,20 @@ def validate_batch_evidence(definition, result):
         summary["status"] = "failed" if summary["failures"] else "incomplete"
     campaign.require(result["summary"] == summary, "invalid aggregate batch summary")
     return summary
+
+
+def validate_executable_identity(batch, expected):
+    """An unavailable launch supplies no observation, but retains its attempt."""
+    if batch["process_status"] == "unavailable":
+        campaign.require(batch["exit_code"] is None and batch["completed_observations"] == 0
+                         and not batch["stdout_hex"] and not batch["stderr_hex"]
+                         and type(batch.get("error")) is str and batch["error"],
+                         "unavailable batch launch cannot claim completed execution")
+        campaign.require(all(batch.get(field) in (None, expected) for field in ("executable_before", "executable_after")),
+                         "unavailable batch executable content binding differs")
+    else:
+        campaign.require(batch.get("executable_before") == expected and batch.get("executable_after") == expected,
+                         "batch executable content binding differs")
 
 
 def reproduce_reference(failure):

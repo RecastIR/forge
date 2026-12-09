@@ -1,0 +1,80 @@
+{
+  "schema": "forge.cpu3f1-publication-replay.v1",
+  "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "archive_sha256": "167d5373b9c444c94548db0e72314c8086a99f1bbedef98a737be85460276f52",
+  "check_sources": true,
+  "commands": [
+    {
+      "name": "complete",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-published-cxemuxon/complete",
+        "--report",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/published-complete-replay.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "wall_seconds": 2.1070921440000348,
+      "evidence_integrity": "valid",
+      "supplemental_complete": true,
+      "report": "published-complete-replay.json",
+      "log": "published-complete-replay.log"
+    },
+    {
+      "name": "no-producer",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-published-cxemuxon/no-producer",
+        "--report",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/published-no-producer-replay.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "wall_seconds": 0.48983107399999426,
+      "evidence_integrity": "valid",
+      "supplemental_complete": false,
+      "report": "published-no-producer-replay.json",
+      "log": "published-no-producer-replay.log"
+    },
+    {
+      "name": "no-unicorn",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-published-cxemuxon/no-unicorn",
+        "--report",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/published-no-unicorn-replay.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "wall_seconds": 1.7681873820001783,
+      "evidence_integrity": "valid",
+      "supplemental_complete": false,
+      "report": "published-no-unicorn-replay.json",
+      "log": "published-no-unicorn-replay.log"
+    },
+    {
+      "name": "no-as",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/campaign_evidence.py",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-published-cxemuxon/no-as",
+        "--report",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/published-no-as-replay.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "wall_seconds": 1.2657404640003733,
+      "evidence_integrity": "valid",
+      "supplemental_complete": false,
+      "report": "published-no-as-replay.json",
+      "log": "published-no-as-replay.log"
+    }
+  ]
+}

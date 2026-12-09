@@ -7,6 +7,11 @@ instruction semantics, or establish whole-ISA correctness. **Windows x64 →
 macOS ARM64 remains the sole production target.** Linux results below are
 supplemental; the native and hosted acceptance requirements remain outstanding.
 
+The [CPU.3f.1 correction report](correction/README.md) records independent
+preparation failures, incomplete-capture replay and exact native reference
+object provenance. Its captures and measurements are separate from the original
+CPU.3f results and retained artifacts below.
+
 ## Baseline, integration and authority
 
 The comparable accounting investigation began at merged CPU.3e.1 main,

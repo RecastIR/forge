@@ -1,0 +1,1275 @@
+{
+  "schema": "forge.cpu3f1-reviewed-file-preservation.v1",
+  "reviewed_revision": "99d28e6b99158b9f6bb2b03a561e2728364f893b",
+  "reader_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "checked_files": 140,
+  "unchanged_files": 139,
+  "changed_files": [
+    "docs/research/cpu3f-scalability/capture_campaign.py"
+  ],
+  "preserved_evidence_bytes": 15405585,
+  "files": [
+    {
+      "path": "docs/research/cpu3e-memory-events/README.md",
+      "reviewed_git_blob": "3e7e022cb3a590d82617df9b6ba15d9b141b7ed9",
+      "reviewed_sha256": "b81bbc60546aa1b85ec2e149aaaf29a9e1ff0c83050ea74de6c62a64d7056d1c",
+      "current_sha256": "b81bbc60546aa1b85ec2e149aaaf29a9e1ff0c83050ea74de6c62a64d7056d1c",
+      "reviewed_bytes": 9742,
+      "current_bytes": 9742,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/capture_linux.py",
+      "reviewed_git_blob": "39b79bae820777245e0c39fb779120ae1326bf6d",
+      "reviewed_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+      "current_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+      "reviewed_bytes": 26417,
+      "current_bytes": 26417,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/evidence-linux.zip.xz",
+      "reviewed_git_blob": "3e00c4fa30649e1b9931ff07e9d7fb601564ad7b",
+      "reviewed_sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a",
+      "current_sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a",
+      "reviewed_bytes": 6676604,
+      "current_bytes": 6676604,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/evidence-validation.json",
+      "reviewed_git_blob": "293c30c21ffe9f96d53f753d5b223a830ea27cfb",
+      "reviewed_sha256": "fcac363467dc5b3c809796c743d94e2c39ea32c40f96abcb6aaab119fbb47857",
+      "current_sha256": "fcac363467dc5b3c809796c743d94e2c39ea32c40f96abcb6aaab119fbb47857",
+      "reviewed_bytes": 21786,
+      "current_bytes": 21786,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/initial-divergence.zip",
+      "reviewed_git_blob": "2374ddb6db2b6d051e96841cd0be3656ed1551b5",
+      "reviewed_sha256": "cef63303c6a2c4925e6699bfe163899087e491620496aafc58bcc526d3a1467b",
+      "current_sha256": "cef63303c6a2c4925e6699bfe163899087e491620496aafc58bcc526d3a1467b",
+      "reviewed_bytes": 1308909,
+      "current_bytes": 1308909,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/inspect_probe.cpp",
+      "reviewed_git_blob": "74d37ab9a8b7b2d1a83c2430beade1794fe9f8cc",
+      "reviewed_sha256": "bccdbab4a074d6f94bc99de99ae3eb3fbf5dcc9f958e399cb8554deb3ff864a8",
+      "current_sha256": "bccdbab4a074d6f94bc99de99ae3eb3fbf5dcc9f958e399cb8554deb3ff864a8",
+      "reviewed_bytes": 911,
+      "current_bytes": 911,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/local-validation.json",
+      "reviewed_git_blob": "2ed8f0384e529ca6a620a3554d2192c5af74c220",
+      "reviewed_sha256": "ba0acaed36a4fd6df1db6ae1757deff617e1d36ae0aa93d10ffbdc5c4acc9df3",
+      "current_sha256": "ba0acaed36a4fd6df1db6ae1757deff617e1d36ae0aa93d10ffbdc5c4acc9df3",
+      "reviewed_bytes": 20770,
+      "current_bytes": 20770,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/qualification-local.zip",
+      "reviewed_git_blob": "52011e822a541db2f81db50dfff54944f2e1c272",
+      "reviewed_sha256": "c3ad47493e2f66e511879d180461d898f6a3376a9e0aa8e1d78d5ef5aa3c12d4",
+      "current_sha256": "c3ad47493e2f66e511879d180461d898f6a3376a9e0aa8e1d78d5ef5aa3c12d4",
+      "reviewed_bytes": 233816,
+      "current_bytes": 233816,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e-memory-events/report.json",
+      "reviewed_git_blob": "0aa31e93a778304a5e1b58f613bb723dd68b9e88",
+      "reviewed_sha256": "ee51f7fed75b579a8485f248db4943d8ea9372d65e0c69ac4a1c492af490e51e",
+      "current_sha256": "ee51f7fed75b579a8485f248db4943d8ea9372d65e0c69ac4a1c492af490e51e",
+      "reviewed_bytes": 375829,
+      "current_bytes": 375829,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/README.md",
+      "reviewed_git_blob": "164dd886f2da0257e2ec7542350d1ac21eeeb950",
+      "reviewed_sha256": "bc8df475dff6610e6e110d71c47e93149f6759ef6ca8f30cc834010387d9f074",
+      "current_sha256": "bc8df475dff6610e6e110d71c47e93149f6759ef6ca8f30cc834010387d9f074",
+      "reviewed_bytes": 6764,
+      "current_bytes": 6764,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/evidence-validation.json",
+      "reviewed_git_blob": "fc16f4110f6387c4f4ad833fbf898bb34dd3a3a6",
+      "reviewed_sha256": "c3e8a6ce21491d6ace4c1d3e21f075129f0c694ffb4ea76332f29bcb982696d8",
+      "current_sha256": "c3e8a6ce21491d6ace4c1d3e21f075129f0c694ffb4ea76332f29bcb982696d8",
+      "reviewed_bytes": 90184,
+      "current_bytes": 90184,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2-validation.json",
+      "reviewed_git_blob": "31c345905ca5af5a459dd9e5615ceda31b1fb4b8",
+      "reviewed_sha256": "21161ce0adcf21e25e301e1fd4c6acc08676e5a425b5083a931d6f2dc0d389d1",
+      "current_sha256": "21161ce0adcf21e25e301e1fd4c6acc08676e5a425b5083a931d6f2dc0d389d1",
+      "reviewed_bytes": 10737,
+      "current_bytes": 10737,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2-validation.zip",
+      "reviewed_git_blob": "ae8fc429fc499c429150367ec4524ec13548d75b",
+      "reviewed_sha256": "cf191f49efb5b265e1e1d33aefadf707f23f5fe06972f76136211b412159fb6e",
+      "current_sha256": "cf191f49efb5b265e1e1d33aefadf707f23f5fe06972f76136211b412159fb6e",
+      "reviewed_bytes": 171385,
+      "current_bytes": 171385,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/merge-exec2b2.md",
+      "reviewed_git_blob": "9b30954e2de20a5cb7e2775b2d50c876bfaaf6f6",
+      "reviewed_sha256": "8fd3589f4977ac2f85a933a821574fc48bfb997058daadaa427db6124e35d0c1",
+      "current_sha256": "8fd3589f4977ac2f85a933a821574fc48bfb997058daadaa427db6124e35d0c1",
+      "reviewed_bytes": 4753,
+      "current_bytes": 4753,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/producer.bundle",
+      "reviewed_git_blob": "29369a4156d9cd0c6b9ed21656e93bb42e43c3f3",
+      "reviewed_sha256": "8656eb29d8888305b4905cf5344c462a1c48514f24f32044fff95e7625d762db",
+      "current_sha256": "8656eb29d8888305b4905cf5344c462a1c48514f24f32044fff95e7625d762db",
+      "reviewed_bytes": 21038,
+      "current_bytes": 21038,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/reference-mismatch.json",
+      "reviewed_git_blob": "b26a07ed93f9bd82ff66170cf4ae56cb83258d71",
+      "reviewed_sha256": "a8571d480fb4dff4d1c57fd7d4dd80a355169d9bc5677c68a224fb6c49faa4ab",
+      "current_sha256": "a8571d480fb4dff4d1c57fd7d4dd80a355169d9bc5677c68a224fb6c49faa4ab",
+      "reviewed_bytes": 93750,
+      "current_bytes": 93750,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/reference.json",
+      "reviewed_git_blob": "7d809cb2af957727ba15282c848b4c008fe0825e",
+      "reviewed_sha256": "c618be38f3803ce285a3f3f11009b969527819748cdd2919fdc61bd5a04937d7",
+      "current_sha256": "c618be38f3803ce285a3f3f11009b969527819748cdd2919fdc61bd5a04937d7",
+      "reviewed_bytes": 93708,
+      "current_bytes": 93708,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation-logs.zip",
+      "reviewed_git_blob": "af40c0e3bf4923d429236cac402bfb16c3253aed",
+      "reviewed_sha256": "d82f36bb680b12f89485a6a85ceea6cf74bb6226b3e09e7ff6b7986c3d46c7f0",
+      "current_sha256": "d82f36bb680b12f89485a6a85ceea6cf74bb6226b3e09e7ff6b7986c3d46c7f0",
+      "reviewed_bytes": 827616,
+      "current_bytes": 827616,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation-tools.json",
+      "reviewed_git_blob": "02e5ceab8d99d3f1b468d9a978104740971a70d1",
+      "reviewed_sha256": "5b4fe453c67977e9db7af913d63f1f958ec77a1ab48b791e65371b8f2bcd6ede",
+      "current_sha256": "5b4fe453c67977e9db7af913d63f1f958ec77a1ab48b791e65371b8f2bcd6ede",
+      "reviewed_bytes": 1790,
+      "current_bytes": 1790,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3e1-memory-events/validation.json",
+      "reviewed_git_blob": "8ac014b7c349a149504b08ae3975c88a7fbd76fe",
+      "reviewed_sha256": "ac739839a1f2c135b364bdbe5349e4882fde889d733ce842ca48dc0cc7e2f7c9",
+      "current_sha256": "ac739839a1f2c135b364bdbe5349e4882fde889d733ce842ca48dc0cc7e2f7c9",
+      "reviewed_bytes": 10214,
+      "current_bytes": 10214,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/README.md",
+      "reviewed_git_blob": "78727c4e636b6bf0c30dac1e4f2af1c007a3b2d5",
+      "reviewed_sha256": "2b908c5eb4a1c6d9896c56cbba963fcc4fc100fcd1f7d60c339804ab9baadf9d",
+      "current_sha256": "2b908c5eb4a1c6d9896c56cbba963fcc4fc100fcd1f7d60c339804ab9baadf9d",
+      "reviewed_bytes": 37295,
+      "current_bytes": 37295,
+      "unchanged": true,
+      "permitted_implementation_or_documentation_change": "additive link/note to separate correction documentation"
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/README.md",
+      "reviewed_git_blob": "b553062b794813897d9b2220600b5671ff5e776d",
+      "reviewed_sha256": "10c12adda38ed2959ebfc6679cb9d1be66f89776b1b8af1cbc240f888f2caa0f",
+      "current_sha256": "10c12adda38ed2959ebfc6679cb9d1be66f89776b1b8af1cbc240f888f2caa0f",
+      "reviewed_bytes": 13418,
+      "current_bytes": 13418,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/final-structural-report.json.gz",
+      "reviewed_git_blob": "f6479cc16e1499a83ea368eac62bdb1345502bc9",
+      "reviewed_sha256": "3f372c61f231d517aa90c9786748697f981a60be6258684a56f2d5950e8405c8",
+      "current_sha256": "3f372c61f231d517aa90c9786748697f981a60be6258684a56f2d5950e8405c8",
+      "reviewed_bytes": 77348,
+      "current_bytes": 77348,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-after-independent-0.json",
+      "reviewed_git_blob": "833420bc1bb55e3f358c290ec68ef7e0098191cb",
+      "reviewed_sha256": "8ee98f55a9c8e6071ac61e66f898f495359ca0112a1c4fa2ff1275e33bd4a23f",
+      "current_sha256": "8ee98f55a9c8e6071ac61e66f898f495359ca0112a1c4fa2ff1275e33bd4a23f",
+      "reviewed_bytes": 3576,
+      "current_bytes": 3576,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-after-independent-1.json",
+      "reviewed_git_blob": "01f34f3d94fad8d403494d076e5f2a4166c14fcf",
+      "reviewed_sha256": "b6cfb7aa1a593ea92e024e15c8e25f7889a0f963ead1cb693cb8e32639f79b6c",
+      "current_sha256": "b6cfb7aa1a593ea92e024e15c8e25f7889a0f963ead1cb693cb8e32639f79b6c",
+      "reviewed_bytes": 3575,
+      "current_bytes": 3575,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-after-independent-2.json",
+      "reviewed_git_blob": "04333fc233920f9b63db3f5efa17cbde64c06442",
+      "reviewed_sha256": "5d94898f04667ecad0ba998f0e02c0060872bf1bb37f0298e92bb9858a0c411d",
+      "current_sha256": "5d94898f04667ecad0ba998f0e02c0060872bf1bb37f0298e92bb9858a0c411d",
+      "reviewed_bytes": 3576,
+      "current_bytes": 3576,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-after.json",
+      "reviewed_git_blob": "8e4941e2843d1469691f5356eddf0b527a242c67",
+      "reviewed_sha256": "fe088554d90938d3f88d506a21560d2e9e941470e34622bc6badf241912b164c",
+      "current_sha256": "fe088554d90938d3f88d506a21560d2e9e941470e34622bc6badf241912b164c",
+      "reviewed_bytes": 16640,
+      "current_bytes": 16640,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-before-independent-0.json",
+      "reviewed_git_blob": "165ecf48fd424ebf9ce7019dcfebfa5ae6440308",
+      "reviewed_sha256": "5dfe2d56fd7606d0130457193c556bb70c51086bfd9b041a80a107fb54b36b4d",
+      "current_sha256": "5dfe2d56fd7606d0130457193c556bb70c51086bfd9b041a80a107fb54b36b4d",
+      "reviewed_bytes": 3682,
+      "current_bytes": 3682,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-before-independent-1.json",
+      "reviewed_git_blob": "326ccbe201c17566b088d3448144f0ce2c6b43c7",
+      "reviewed_sha256": "feea4b26a8e75a398053591d558b41585e7f37076dd320507bb054741ddafa84",
+      "current_sha256": "feea4b26a8e75a398053591d558b41585e7f37076dd320507bb054741ddafa84",
+      "reviewed_bytes": 3682,
+      "current_bytes": 3682,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-before-independent-2.json",
+      "reviewed_git_blob": "a7bddf8161a2f49870b23848596a08aed34f41bd",
+      "reviewed_sha256": "42e0fc34ae592dbcc92488c42767e2869a825e3caa76cde1bb3737e0acc46273",
+      "current_sha256": "42e0fc34ae592dbcc92488c42767e2869a825e3caa76cde1bb3737e0acc46273",
+      "reviewed_bytes": 3682,
+      "current_bytes": 3682,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/historical-before.json",
+      "reviewed_git_blob": "b8c5e755ac2b69cdee00c3d9eb2636fbe1a87d89",
+      "reviewed_sha256": "404589c1d6c7063d6770862f1121015bacbdbb3c16fb2604795fc57fc55ef80d",
+      "current_sha256": "404589c1d6c7063d6770862f1121015bacbdbb3c16fb2604795fc57fc55ef80d",
+      "reviewed_bytes": 17852,
+      "current_bytes": 17852,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/independent-after.json",
+      "reviewed_git_blob": "4742935baf4ad703b61c33cad5f9e9b1fb2f49a9",
+      "reviewed_sha256": "22d797a8d15e6f10ded845ee4e1e66a489fbdcc54cd279d519e92d9e7d38a33a",
+      "current_sha256": "22d797a8d15e6f10ded845ee4e1e66a489fbdcc54cd279d519e92d9e7d38a33a",
+      "reviewed_bytes": 993,
+      "current_bytes": 993,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/independent-before.json",
+      "reviewed_git_blob": "758838c7edfd10506c00ebf66ffd9c7b4b0f8a4b",
+      "reviewed_sha256": "f77e4105e11d9237e8f6b899fd869f98017a168c41d3655d1a5187c05a67fe60",
+      "current_sha256": "f77e4105e11d9237e8f6b899fd869f98017a168c41d3655d1a5187c05a67fe60",
+      "reviewed_bytes": 997,
+      "current_bytes": 997,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/retention.json",
+      "reviewed_git_blob": "336e51abb743bdea7eddcf34f64596ec74f9eed7",
+      "reviewed_sha256": "8ced1f043d0179703fffb0b24a9bf75580ec483385397813a653fe1b36fdab04",
+      "current_sha256": "8ced1f043d0179703fffb0b24a9bf75580ec483385397813a653fe1b36fdab04",
+      "reviewed_bytes": 5963,
+      "current_bytes": 5963,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-after-independent-0.json",
+      "reviewed_git_blob": "391d92d5550fffaf85d3ef274ff8ab7b20b6284e",
+      "reviewed_sha256": "b31354592c7f1b6ffa7b8ba77b1fb462395cdfbfcdc697e2f0f341c77bfa6880",
+      "current_sha256": "b31354592c7f1b6ffa7b8ba77b1fb462395cdfbfcdc697e2f0f341c77bfa6880",
+      "reviewed_bytes": 3879,
+      "current_bytes": 3879,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-after-independent-1.json",
+      "reviewed_git_blob": "45784731021c0b809731973ea4b8195df6223a4b",
+      "reviewed_sha256": "dabe5a6bd50fe0f05dc20699e79af1521cf0058fb4ad9ff81fc1261abaadcfcd",
+      "current_sha256": "dabe5a6bd50fe0f05dc20699e79af1521cf0058fb4ad9ff81fc1261abaadcfcd",
+      "reviewed_bytes": 3878,
+      "current_bytes": 3878,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-after-independent-2.json",
+      "reviewed_git_blob": "c941d3119c91d851ba5f457656f205457f98afd9",
+      "reviewed_sha256": "8b242cccae7fc656a2dbf12ebf0eed7c9c75bc363094e3a95e4df362f0a347ab",
+      "current_sha256": "8b242cccae7fc656a2dbf12ebf0eed7c9c75bc363094e3a95e4df362f0a347ab",
+      "reviewed_bytes": 3879,
+      "current_bytes": 3879,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-after.json",
+      "reviewed_git_blob": "c6a85bf8a281a0926c9f23ddc3341e0057929545",
+      "reviewed_sha256": "66db8349781fde6f407da876b73296f0906206db662b2a7261496c5295fe01e4",
+      "current_sha256": "66db8349781fde6f407da876b73296f0906206db662b2a7261496c5295fe01e4",
+      "reviewed_bytes": 17736,
+      "current_bytes": 17736,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-before-independent-0.json",
+      "reviewed_git_blob": "3e350db889f2c7d809de91920a80888fa18c4357",
+      "reviewed_sha256": "e081d3de2da78724c427d455c98cb36c828cd25bf63c263761c6ac3cc2cb8183",
+      "current_sha256": "e081d3de2da78724c427d455c98cb36c828cd25bf63c263761c6ac3cc2cb8183",
+      "reviewed_bytes": 3471,
+      "current_bytes": 3471,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-before-independent-1.json",
+      "reviewed_git_blob": "52f6aea870abe378365c6ad5e1f4933bb24aad73",
+      "reviewed_sha256": "801785215d84217c91abe709e42ca86cb418091cc3b51f404e88845413c497dd",
+      "current_sha256": "801785215d84217c91abe709e42ca86cb418091cc3b51f404e88845413c497dd",
+      "reviewed_bytes": 3472,
+      "current_bytes": 3472,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-before-independent-2.json",
+      "reviewed_git_blob": "b26b8995c346810a9cf7a5a06999622de9440290",
+      "reviewed_sha256": "1de022162e6dc19bb602ad58e81714a62a20987dc4d9128c7d0dd67812ee7709",
+      "current_sha256": "1de022162e6dc19bb602ad58e81714a62a20987dc4d9128c7d0dd67812ee7709",
+      "reviewed_bytes": 3472,
+      "current_bytes": 3472,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/structural-before.json",
+      "reviewed_git_blob": "ff8c520a6d2ecdf9948a49d80d25c09906cb5f29",
+      "reviewed_sha256": "6390df76ac21deda40b937a00670e6ad5718b281b957fe8447ff3295bea4828b",
+      "current_sha256": "6390df76ac21deda40b937a00670e6ad5718b281b957fe8447ff3295bea4828b",
+      "reviewed_bytes": 17116,
+      "current_bytes": 17116,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/suite-after-profile.json",
+      "reviewed_git_blob": "f36f7d8fbd77d34eef02d1f0ac1a15a6356aa022",
+      "reviewed_sha256": "0cfab2429eefd771cf374ba72ac0e2ed471fd42dc7c1ec3d892cf9cf74b3ce83",
+      "current_sha256": "0cfab2429eefd771cf374ba72ac0e2ed471fd42dc7c1ec3d892cf9cf74b3ce83",
+      "reviewed_bytes": 6596,
+      "current_bytes": 6596,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/suite-after.json",
+      "reviewed_git_blob": "2d793675f9f84714f0af95505b0268c7a3649e12",
+      "reviewed_sha256": "1427362d0b019fe2d9d77ce15af44b2c5d6ec5f84335c7d6f37620a27ab4b890",
+      "current_sha256": "1427362d0b019fe2d9d77ce15af44b2c5d6ec5f84335c7d6f37620a27ab4b890",
+      "reviewed_bytes": 7000,
+      "current_bytes": 7000,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/suite-before-profile.json",
+      "reviewed_git_blob": "ef9757390f0871f3737c41f37ec31eaea8d8ffe0",
+      "reviewed_sha256": "70d84b10a3524fa46b2448d6b54a460f196af53b5ece26f54ebdda2a842d2a51",
+      "current_sha256": "70d84b10a3524fa46b2448d6b54a460f196af53b5ece26f54ebdda2a842d2a51",
+      "reviewed_bytes": 6331,
+      "current_bytes": 6331,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/suite-before.json",
+      "reviewed_git_blob": "90aa6e46e2054f9ba62003fc336a27fb256739d0",
+      "reviewed_sha256": "88a546ccdc58499a3c79994425b4726872523f81d4eea84d0c38ebd86bfee52c",
+      "current_sha256": "88a546ccdc58499a3c79994425b4726872523f81d4eea84d0c38ebd86bfee52c",
+      "reviewed_bytes": 7133,
+      "current_bytes": 7133,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/synthetic-after.json",
+      "reviewed_git_blob": "d27fa1a72ecd0baf659c590da04c8d817df1183e",
+      "reviewed_sha256": "f84b73641253dedc12f9110e8e0286873b1d08f4c2fe02bc57ee181b321cf93b",
+      "current_sha256": "f84b73641253dedc12f9110e8e0286873b1d08f4c2fe02bc57ee181b321cf93b",
+      "reviewed_bytes": 19255,
+      "current_bytes": 19255,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/accounting/synthetic-before.json",
+      "reviewed_git_blob": "ba4e93115c606cfa456e5077cfc6212a463132dc",
+      "reviewed_sha256": "b5efd0c748deb5d77e5b1553fad524e74ff8c293f4d0176e2b979087149ccea1",
+      "current_sha256": "b5efd0c748deb5d77e5b1553fad524e74ff8c293f4d0176e2b979087149ccea1",
+      "reviewed_bytes": 18632,
+      "current_bytes": 18632,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/archive-replay.json",
+      "reviewed_git_blob": "6d1c7717aab4c00013cd8efc23a0b2b37a36a140",
+      "reviewed_sha256": "c39fa7b6458c9963fa8faa517a2a3c41e7dbf1f212f7e7bcfcff763600bbc957",
+      "current_sha256": "c39fa7b6458c9963fa8faa517a2a3c41e7dbf1f212f7e7bcfcff763600bbc957",
+      "reviewed_bytes": 4926,
+      "current_bytes": 4926,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/campaign-costs.json",
+      "reviewed_git_blob": "787967ebc63e6b85612f5d7c8b573324f456cc9d",
+      "reviewed_sha256": "683d146d6192c939cea9597df061bb357476f9e00062d8bb15d32f5719226d4c",
+      "current_sha256": "683d146d6192c939cea9597df061bb357476f9e00062d8bb15d32f5719226d4c",
+      "reviewed_bytes": 10290,
+      "current_bytes": 10290,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/campaign-evidence.tar.xz",
+      "reviewed_git_blob": "45ef060ab5db46d544ac091f732e81035524f5da",
+      "reviewed_sha256": "98cdabc45e160d81eea0431506330271249b7df9c96fdbf6167c99b50654946f",
+      "current_sha256": "98cdabc45e160d81eea0431506330271249b7df9c96fdbf6167c99b50654946f",
+      "reviewed_bytes": 4187556,
+      "current_bytes": 4187556,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/campaign-retention.json",
+      "reviewed_git_blob": "405cd6c1582c18bd86ba56574fee06b837be132e",
+      "reviewed_sha256": "24c42e7bdfa2373e22d7f5f41183abf8debabeef904f167f86f5f023b425b471",
+      "current_sha256": "24c42e7bdfa2373e22d7f5f41183abf8debabeef904f167f86f5f023b425b471",
+      "reviewed_bytes": 206975,
+      "current_bytes": 206975,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/capture_campaign.py",
+      "reviewed_git_blob": "b77b16b81449e4335fdafd8ab67db55055293a12",
+      "reviewed_sha256": "24cbdc9cba672eed2c847d6fb3e46fbc9924445f25085a669492843eaa4c195a",
+      "current_sha256": "a4018272240f6885f6bcc74a1a9c0fff78cba7a4a8a97feb90054cd9621e4732",
+      "reviewed_bytes": 24111,
+      "current_bytes": 35221,
+      "unchanged": false,
+      "permitted_implementation_or_documentation_change": "CPU.3f.1 corrected producer; original source preserved in original bundle and captures"
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/environment.json",
+      "reviewed_git_blob": "a748835c78a1efe9f5ee0ec73edc63461024de5a",
+      "reviewed_sha256": "77b9ffe9afca1d9467bb1f12105849d06083014b54cb31c2936d4df8464f8ae0",
+      "current_sha256": "77b9ffe9afca1d9467bb1f12105849d06083014b54cb31c2936d4df8464f8ae0",
+      "reviewed_bytes": 11125,
+      "current_bytes": 11125,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/measure_campaign.py",
+      "reviewed_git_blob": "b0b7f65432048306565e598a5c60c0c257f603b0",
+      "reviewed_sha256": "bbabfa0768e82e990f337e54432c9e231379cbbbe69317b64903927221ebfd08",
+      "current_sha256": "bbabfa0768e82e990f337e54432c9e231379cbbbe69317b64903927221ebfd08",
+      "reviewed_bytes": 6628,
+      "current_bytes": 6628,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/producer.bundle",
+      "reviewed_git_blob": "a0c63a3b5e43993d989646ad0a1b78ee8e319f1d",
+      "reviewed_sha256": "980c627487f4b1de48a89ef40a25d61acd635b5e097e8e3e1735beffce2dc98b",
+      "current_sha256": "980c627487f4b1de48a89ef40a25d61acd635b5e097e8e3e1735beffce2dc98b",
+      "reviewed_bytes": 78816,
+      "current_bytes": 78816,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/qualification-current.json.gz",
+      "reviewed_git_blob": "182145d321dfc9c5fa1ff45dcb5c8ada27a82943",
+      "reviewed_sha256": "d4e6ea8d191be7eba523eb94ce1b0984d8bbd60032cbf3b34a8d80f2bdbd11ee",
+      "current_sha256": "d4e6ea8d191be7eba523eb94ce1b0984d8bbd60032cbf3b34a8d80f2bdbd11ee",
+      "reviewed_bytes": 81132,
+      "current_bytes": 81132,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/smoke-incremental-cost-concurrent.json",
+      "reviewed_git_blob": "e3ceba70156e23622a8bb3084bc33a078a6e822b",
+      "reviewed_sha256": "d246e741059e440704832d9a12a3b0a6d4a48eda6977ac4f5ffff91dda68151e",
+      "current_sha256": "d246e741059e440704832d9a12a3b0a6d4a48eda6977ac4f5ffff91dda68151e",
+      "reviewed_bytes": 2033,
+      "current_bytes": 2033,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/smoke-incremental-cost.json",
+      "reviewed_git_blob": "650133eee2a82f6fc9443a19f5507fd91cd11805",
+      "reviewed_sha256": "35ae51dc6d3b8412f7b42187ca5263e995b84c6e09a914f2be851661d3ba7fef",
+      "current_sha256": "35ae51dc6d3b8412f7b42187ca5263e995b84c6e09a914f2be851661d3ba7fef",
+      "reviewed_bytes": 1963,
+      "current_bytes": 1963,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/README.md",
+      "reviewed_git_blob": "d42eedd986e7ae5e9f1b87caca79f09cc156a26b",
+      "reviewed_sha256": "c6c7721c6872fc15b6e3ffc88883fd76be667eb8fa3c41f8aaaf8641e6004324",
+      "current_sha256": "c6c7721c6872fc15b6e3ffc88883fd76be667eb8fa3c41f8aaaf8641e6004324",
+      "reviewed_bytes": 9131,
+      "current_bytes": 9131,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/authoritative-accounting.log",
+      "reviewed_git_blob": "dceed2d5949df01846c45778507a6392499c82ce",
+      "reviewed_sha256": "cff7d74cd931492eedf597116b0b929bb951bd7f056e10eabf8ae0980bc41796",
+      "current_sha256": "cff7d74cd931492eedf597116b0b929bb951bd7f056e10eabf8ae0980bc41796",
+      "reviewed_bytes": 134,
+      "current_bytes": 134,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-checks.json",
+      "reviewed_git_blob": "0eccc67e0594e1831e2d1e719d82b2f9c21d072f",
+      "reviewed_sha256": "f628ed32502cab9f53c85e19ddded07b5e983c2ecbb3d13878560cfa4d1d1bb8",
+      "current_sha256": "f628ed32502cab9f53c85e19ddded07b5e983c2ecbb3d13878560cfa4d1d1bb8",
+      "reviewed_bytes": 1910,
+      "current_bytes": 1910,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-controls.log",
+      "reviewed_git_blob": "696dd5c392de1d8dc6f29692479664b35ef40175",
+      "reviewed_sha256": "e06675d7e6bfa639d758a5d48bffe1c898e832c4cd4a420419e8aa83c224ce5b",
+      "current_sha256": "e06675d7e6bfa639d758a5d48bffe1c898e832c4cd4a420419e8aa83c224ce5b",
+      "reviewed_bytes": 131,
+      "current_bytes": 131,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-extended.log",
+      "reviewed_git_blob": "bd424d814ebb2b36d89ffe2773bb003c7221fe07",
+      "reviewed_sha256": "1ca8c474e36519e111f6cc574fa6aa9996386710e3917d99b2e0c660c399886d",
+      "current_sha256": "1ca8c474e36519e111f6cc574fa6aa9996386710e3917d99b2e0c660c399886d",
+      "reviewed_bytes": 130,
+      "current_bytes": 130,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-invocations.json",
+      "reviewed_git_blob": "67ae97cc5bbbbf23b5c16ca22d1534cd96a6020a",
+      "reviewed_sha256": "96dc2ca7d463abafde6707b52e1475a890d700c5462a386ee62506fe2dcc8668",
+      "current_sha256": "96dc2ca7d463abafde6707b52e1475a890d700c5462a386ee62506fe2dcc8668",
+      "reviewed_bytes": 4393,
+      "current_bytes": 4393,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-randomized.log",
+      "reviewed_git_blob": "a0d27f6e909c6e173be029c04f17a05308c8a310",
+      "reviewed_sha256": "540573c7fdeb689de204915c9d48cfab2ad532106ba5df36b965a818f442da11",
+      "current_sha256": "540573c7fdeb689de204915c9d48cfab2ad532106ba5df36b965a818f442da11",
+      "reviewed_bytes": 132,
+      "current_bytes": 132,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-smoke.log",
+      "reviewed_git_blob": "d706084c0852e1d1d5971e6891da245ff7aa8b9a",
+      "reviewed_sha256": "5de8bf59e4ae51f594a0ea9459636bf875e7836047219d66d6553907c08b2022",
+      "current_sha256": "5de8bf59e4ae51f594a0ea9459636bf875e7836047219d66d6553907c08b2022",
+      "reviewed_bytes": 127,
+      "current_bytes": 127,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/campaign-standard.log",
+      "reviewed_git_blob": "deec0b63c02d6510961e82bc24eede3fb3e1d198",
+      "reviewed_sha256": "5af27b6ac0abb87e1a692b794b2d6b707dcb64b80466ff2d52f4f2df0f8a234e",
+      "current_sha256": "5af27b6ac0abb87e1a692b794b2d6b707dcb64b80466ff2d52f4f2df0f8a234e",
+      "reviewed_bytes": 130,
+      "current_bytes": 130,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/capture-mutation-controls.log",
+      "reviewed_git_blob": "0ce97cbb32bc20843af5c18ad6bec5f94be8d487",
+      "reviewed_sha256": "bd326dfa42a9bb1e99d3dee47973cc285841d6bf432ca72409e67039d8f793a0",
+      "current_sha256": "bd326dfa42a9bb1e99d3dee47973cc285841d6bf432ca72409e67039d8f793a0",
+      "reviewed_bytes": 122,
+      "current_bytes": 122,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/existing-suites.json",
+      "reviewed_git_blob": "ff36a54564b36f534b00219275051e2dbe9581f5",
+      "reviewed_sha256": "9db339b42d705166fb675598932d6b77df9759afbbadd0bb2e27b5f264bef14d",
+      "current_sha256": "9db339b42d705166fb675598932d6b77df9759afbbadd0bb2e27b5f264bef14d",
+      "reviewed_bytes": 28848,
+      "current_bytes": 28848,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/extended-replay.json",
+      "reviewed_git_blob": "ede00d395b6723dc7f3c4a8f07d8639263a9ef07",
+      "reviewed_sha256": "92deb09f827fc5b61ab11bffebe6319c23d705651016469ebb4ed7b762eb6907",
+      "current_sha256": "92deb09f827fc5b61ab11bffebe6319c23d705651016469ebb4ed7b762eb6907",
+      "reviewed_bytes": 16171,
+      "current_bytes": 16171,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/final-checks.json",
+      "reviewed_git_blob": "b2707b85ab57ee86bbc8018255243e5975ac770c",
+      "reviewed_sha256": "36e955a9b2cb61744b80c7de8440bdcdf135a0f32bfe9a23c2c322ae9d1c4100",
+      "current_sha256": "36e955a9b2cb61744b80c7de8440bdcdf135a0f32bfe9a23c2c322ae9d1c4100",
+      "reviewed_bytes": 3438,
+      "current_bytes": 3438,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/fresh-managed-reference.json.gz",
+      "reviewed_git_blob": "819ee5437a48e9bfeb0c85210895b15ffd68b8a7",
+      "reviewed_sha256": "9c536ad346410ddbef7b4b66d928d2b3657eeaddd346d71baeab5a924123a7b5",
+      "current_sha256": "9c536ad346410ddbef7b4b66d928d2b3657eeaddd346d71baeab5a924123a7b5",
+      "reviewed_bytes": 14597,
+      "current_bytes": 14597,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/fresh-managed-reference.log",
+      "reviewed_git_blob": "b1dbb952e788b1c68a8337e3b52fd732cb641808",
+      "reviewed_sha256": "f3c323a0b8133b0a2d9d534a539a00762b291308279dbe0ff6c6fc4952b903e2",
+      "current_sha256": "f3c323a0b8133b0a2d9d534a539a00762b291308279dbe0ff6c6fc4952b903e2",
+      "reviewed_bytes": 245,
+      "current_bytes": 245,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-dev-test.log",
+      "reviewed_git_blob": "d178bf051db128a3514704929f0d7174deb3eebb",
+      "reviewed_sha256": "19e0e5af4725ce7cc8e8b1e3b7386872c3f8502324e0ef5a9f104ee16db20056",
+      "current_sha256": "19e0e5af4725ce7cc8e8b1e3b7386872c3f8502324e0ef5a9f104ee16db20056",
+      "reviewed_bytes": 139,
+      "current_bytes": 139,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-diff-check.log",
+      "reviewed_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "reviewed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewed_bytes": 0,
+      "current_bytes": 0,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-format.log",
+      "reviewed_git_blob": "668df037999cb8db40adbacddd84840db4f3d250",
+      "reviewed_sha256": "71d8915a51788fd0417be56aa8cb8637f68240d004f7234df989bb9b2dfe346e",
+      "current_sha256": "71d8915a51788fd0417be56aa8cb8637f68240d004f7234df989bb9b2dfe346e",
+      "reviewed_bytes": 220,
+      "current_bytes": 220,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-gates.json",
+      "reviewed_git_blob": "f09548e6efe088decf6b9a91600ebbf5d04f4664",
+      "reviewed_sha256": "d481096fc649a23147d92a5f9647abcc802282ed5b7f41a9e5c5632381f5b88c",
+      "current_sha256": "d481096fc649a23147d92a5f9647abcc802282ed5b7f41a9e5c5632381f5b88c",
+      "reviewed_bytes": 1439,
+      "current_bytes": 1439,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-lint.log",
+      "reviewed_git_blob": "9b59651c7b63514a6db201ed2e38c322754ea129",
+      "reviewed_sha256": "159afce6ec950e57b300df5e6a5648025af2fd6b42cf30fa42b6d0edb4ae7a87",
+      "current_sha256": "159afce6ec950e57b300df5e6a5648025af2fd6b42cf30fa42b6d0edb4ae7a87",
+      "reviewed_bytes": 141,
+      "current_bytes": 141,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/local-sanitize.log",
+      "reviewed_git_blob": "5cb140f78db222292f1cb70e5f6ed86be7f8e68f",
+      "reviewed_sha256": "6a0d17329c4b9b64222e35d184669d56746309186828463d8dd7c313fa7ab456",
+      "current_sha256": "6a0d17329c4b9b64222e35d184669d56746309186828463d8dd7c313fa7ab456",
+      "reviewed_bytes": 153,
+      "current_bytes": 153,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/log-retention.json",
+      "reviewed_git_blob": "cef43b86c4d9a83d9814245c9189675e727d3a40",
+      "reviewed_sha256": "ff4cd7af784c9dc0c77e168d84e42e70ec941ea4ebedf2f99e7af3fada896963",
+      "current_sha256": "ff4cd7af784c9dc0c77e168d84e42e70ec941ea4ebedf2f99e7af3fada896963",
+      "reviewed_bytes": 961,
+      "current_bytes": 961,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/main-reconciliation.json",
+      "reviewed_git_blob": "41ebd8c13f4c2d3cebd0c1fb7fa4b605dee53f0a",
+      "reviewed_sha256": "a291ef0dd5a35ca9b3a7c3569efb1d60e0615c4cb0ea51eecf25516c4efaf07b",
+      "current_sha256": "a291ef0dd5a35ca9b3a7c3569efb1d60e0615c4cb0ea51eecf25516c4efaf07b",
+      "reviewed_bytes": 6548,
+      "current_bytes": 6548,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/main-structural-report.json.gz",
+      "reviewed_git_blob": "64dcd1017a59ab0a0a1f36c0ec2bd127c043913a",
+      "reviewed_sha256": "efff76f771bab3ab5032f3834620b6fdb08cd8ee1acb26baf12ca6ddf8a2d884",
+      "current_sha256": "efff76f771bab3ab5032f3834620b6fdb08cd8ee1acb26baf12ca6ddf8a2d884",
+      "reviewed_bytes": 77405,
+      "current_bytes": 77405,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/managed-dependencies-initial.log.gz",
+      "reviewed_git_blob": "6e81d09a2530687568d79210e3a8bfe4957a6d83",
+      "reviewed_sha256": "c0dc1d92c894ed6f93613350cb5b3a4a499609e834a0052e56a7a11136f90b96",
+      "current_sha256": "c0dc1d92c894ed6f93613350cb5b3a4a499609e834a0052e56a7a11136f90b96",
+      "reviewed_bytes": 1101,
+      "current_bytes": 1101,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/original-cpu3a-history-replay.log",
+      "reviewed_git_blob": "bafb806d91a9a2471b812138fe562166b3225237",
+      "reviewed_sha256": "9553aa99d0393f2fd2831daa3cf51152232863896bfb91434e5e967774dc6592",
+      "current_sha256": "9553aa99d0393f2fd2831daa3cf51152232863896bfb91434e5e967774dc6592",
+      "reviewed_bytes": 65649,
+      "current_bytes": 65649,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/original-mutation-replay.log",
+      "reviewed_git_blob": "22a319ca5bdc49667019f8b2e89023a9199da015",
+      "reviewed_sha256": "685f4ff26d7503db28e6fe565ed69a843d66b7a1ef39bfd0cd1be7c6300b58ad",
+      "current_sha256": "685f4ff26d7503db28e6fe565ed69a843d66b7a1ef39bfd0cd1be7c6300b58ad",
+      "reviewed_bytes": 154,
+      "current_bytes": 154,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/preservation.json",
+      "reviewed_git_blob": "7a88069b651c04d58787edd6676d46afabe01410",
+      "reviewed_sha256": "9e5ec0e879266c4251a2bf68a1b1a135a70cf11974f493e3e5b54248f26d6c54",
+      "current_sha256": "9e5ec0e879266c4251a2bf68a1b1a135a70cf11974f493e3e5b54248f26d6c54",
+      "reviewed_bytes": 47365,
+      "current_bytes": 47365,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-fresh-managed-reference.json.gz",
+      "reviewed_git_blob": "b234a90c1104c5f536410ea7d796466b3384e411",
+      "reviewed_sha256": "4dfc0a9eae3b00cc54882877b0a2fdd6bbbcc978420a3986de1b0aa18e40a136",
+      "current_sha256": "4dfc0a9eae3b00cc54882877b0a2fdd6bbbcc978420a3986de1b0aa18e40a136",
+      "reviewed_bytes": 14598,
+      "current_bytes": 14598,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-fresh-managed-reference.log",
+      "reviewed_git_blob": "04f80f894c46163495cd457d9cf2d6a9fcadd6c7",
+      "reviewed_sha256": "68624c743197c2336563722988a6459872c5d04aa0c169b31c83cca3ad1255ff",
+      "current_sha256": "68624c743197c2336563722988a6459872c5d04aa0c169b31c83cca3ad1255ff",
+      "reviewed_bytes": 254,
+      "current_bytes": 254,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-original-cpu3a-history-replay.log",
+      "reviewed_git_blob": "3ca94596d755f78c4d9ad346408932ddddc6398a",
+      "reviewed_sha256": "b296f2c2b1f08d0ef9b828e054f7843d19bc7bc8d34b081f7b9b314e498c5ffe",
+      "current_sha256": "b296f2c2b1f08d0ef9b828e054f7843d19bc7bc8d34b081f7b9b314e498c5ffe",
+      "reviewed_bytes": 65649,
+      "current_bytes": 65649,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-suites.json",
+      "reviewed_git_blob": "f4293135f80c00c2ba8e1102b7573d3e7d3b8833",
+      "reviewed_sha256": "6b4b1535e5519f2e9d96a068326e24a5c43fe0422e8fef19cf44b1b56f79dc41",
+      "current_sha256": "6b4b1535e5519f2e9d96a068326e24a5c43fe0422e8fef19cf44b1b56f79dc41",
+      "reviewed_bytes": 27974,
+      "current_bytes": 27974,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_architectural_observations.log",
+      "reviewed_git_blob": "790f4d6d8719b161334f2b6de36da974510ce479",
+      "reviewed_sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad",
+      "current_sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad",
+      "reviewed_bytes": 103,
+      "current_bytes": 103,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_coverage.log",
+      "reviewed_git_blob": "20519e3810d6e0afa91c9383974b10caf6f49a9a",
+      "reviewed_sha256": "3dc8b4eb61d7968e540d3a24425967ea93f7292ad2ab9397c42b66c5e89aa0d6",
+      "current_sha256": "3dc8b4eb61d7968e540d3a24425967ea93f7292ad2ab9397c42b66c5e89aa0d6",
+      "reviewed_bytes": 206,
+      "current_bytes": 206,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_evidence_revisions.log",
+      "reviewed_git_blob": "0805bfe80054037ab71907cb071091fb2be6b693",
+      "reviewed_sha256": "ce4a8a02b35bb603785cb6b870bbc8c33bc74d40ccaa856d545d5527ead98398",
+      "current_sha256": "ce4a8a02b35bb603785cb6b870bbc8c33bc74d40ccaa856d545d5527ead98398",
+      "reviewed_bytes": 4201,
+      "current_bytes": 4201,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_fixture_shape.log",
+      "reviewed_git_blob": "a29d5072cee10228e85218ab54133aaec7a8ea46",
+      "reviewed_sha256": "704b338f3c618df3607ed0426060f6e30c8da75b77dc1cd530b2fc60cbc2d82b",
+      "current_sha256": "704b338f3c618df3607ed0426060f6e30c8da75b77dc1cd530b2fc60cbc2d82b",
+      "reviewed_bytes": 130,
+      "current_bytes": 130,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_independent_reference.log",
+      "reviewed_git_blob": "2ae36b2dea0b9e0a08ec068d74ae28451ea80222",
+      "reviewed_sha256": "390c60ce994fff4ca81b249d8ae80b6d45be6650dcb4dbeb46630b5fc9995b02",
+      "current_sha256": "390c60ce994fff4ca81b249d8ae80b6d45be6650dcb4dbeb46630b5fc9995b02",
+      "reviewed_bytes": 224,
+      "current_bytes": 224,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_inspect_ir.log",
+      "reviewed_git_blob": "66d5c943ad9168e5f30bc0496fe9b921d77010cd",
+      "reviewed_sha256": "30ba643a0bed0a1b6575a0f30cc99df8d7c2a5a7b0c4f120bb9ee6edfffd89d0",
+      "current_sha256": "30ba643a0bed0a1b6575a0f30cc99df8d7c2a5a7b0c4f120bb9ee6edfffd89d0",
+      "reviewed_bytes": 107,
+      "current_bytes": 107,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_manifests.log",
+      "reviewed_git_blob": "25c41fdd93586d49c25289195d68582bceff8b11",
+      "reviewed_sha256": "a25b5619af971eae96a8c9d37ebc69133b4c28e990455e210be0507206df182c",
+      "current_sha256": "a25b5619af971eae96a8c9d37ebc69133b4c28e990455e210be0507206df182c",
+      "reviewed_bytes": 104,
+      "current_bytes": 104,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_memory_dependencies.log",
+      "reviewed_git_blob": "101b28e4a761916b765faf1454789c833116ad60",
+      "reviewed_sha256": "ef0e729b3fcebaa6e943275afd871716595bfd0a0da147a83cfaed636dc6ca1f",
+      "current_sha256": "ef0e729b3fcebaa6e943275afd871716595bfd0a0da147a83cfaed636dc6ca1f",
+      "reviewed_bytes": 2763,
+      "current_bytes": 2763,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_memory_event_reference.log",
+      "reviewed_git_blob": "12b32c4dbfd33d58d5d9dd3b10906d3a75e284f0",
+      "reviewed_sha256": "62f5e17bc8e71ab90ac079a1bee468dae1157010eb825470d1f82fc263daf3c2",
+      "current_sha256": "62f5e17bc8e71ab90ac079a1bee468dae1157010eb825470d1f82fc263daf3c2",
+      "reviewed_bytes": 5166,
+      "current_bytes": 5166,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_memory_events.log",
+      "reviewed_git_blob": "2bb3ed243977e0523f4b947770ca2a46b855ccee",
+      "reviewed_sha256": "2457906467b4567ab0348bfa6020036f2a8221a3ade4de3338431b8ad066585f",
+      "current_sha256": "2457906467b4567ab0348bfa6020036f2a8221a3ade4de3338431b8ad066585f",
+      "reviewed_bytes": 2682,
+      "current_bytes": 2682,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_memory_qualification.log",
+      "reviewed_git_blob": "044cdc95756e33280017da19a9e29833745bfdc4",
+      "reviewed_sha256": "1999490fc242eddf592322ab6494021c2d248b3eb65057f78e32579edaf7b59b",
+      "current_sha256": "1999490fc242eddf592322ab6494021c2d248b3eb65057f78e32579edaf7b59b",
+      "reviewed_bytes": 15968,
+      "current_bytes": 15968,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_memory_variants.log",
+      "reviewed_git_blob": "8443a8bd5214b95185ad7c170bb3d5098c8743df",
+      "reviewed_sha256": "4b35da990d64543e90ad58b9c041a2c5557b39d988b23741cfe69c37f8e04c16",
+      "current_sha256": "4b35da990d64543e90ad58b9c041a2c5557b39d988b23741cfe69c37f8e04c16",
+      "reviewed_bytes": 1489,
+      "current_bytes": 1489,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_qualification.log",
+      "reviewed_git_blob": "b56c3497725e756298901e433990952b1d901132",
+      "reviewed_sha256": "edcf55140038ae76d48dab21dab61263c353e1b0989669fea913f18303b06158",
+      "current_sha256": "edcf55140038ae76d48dab21dab61263c353e1b0989669fea913f18303b06158",
+      "reviewed_bytes": 175,
+      "current_bytes": 175,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_qualification_evidence.log",
+      "reviewed_git_blob": "e3aebfe06c0c8b503bbbca212178ac3d3aecba6f",
+      "reviewed_sha256": "38d7b2075abaaad77f57a42eb11a98b2adaf46cda1fd4fb86aa9d5d313e37f0e",
+      "current_sha256": "38d7b2075abaaad77f57a42eb11a98b2adaf46cda1fd4fb86aa9d5d313e37f0e",
+      "reviewed_bytes": 164,
+      "current_bytes": 164,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_qualification_scalability.log",
+      "reviewed_git_blob": "070d5b1d22a5eb4465232c83a6c2357a0e55a373",
+      "reviewed_sha256": "6ebfdfd4b3c00fc8d529c9d9843a65a06a2c956847a10a8789c0a9c804012d92",
+      "current_sha256": "6ebfdfd4b3c00fc8d529c9d9843a65a06a2c956847a10a8789c0a9c804012d92",
+      "reviewed_bytes": 109,
+      "current_bytes": 109,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_runner.log",
+      "reviewed_git_blob": "dd45acc8a15b642cde5b064abfc19574051cc9c1",
+      "reviewed_sha256": "fb307df3e93c199bf3b8945b4f38e8f742d9f26bab85a8e3d14a29eef949b7b9",
+      "current_sha256": "fb307df3e93c199bf3b8945b4f38e8f742d9f26bab85a8e3d14a29eef949b7b9",
+      "reviewed_bytes": 129,
+      "current_bytes": 129,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_sequence_observations.log",
+      "reviewed_git_blob": "89ed09be390e6028f529562989d71125a397c5f1",
+      "reviewed_sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76",
+      "current_sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76",
+      "reviewed_bytes": 107,
+      "current_bytes": 107,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_unicorn_reference.log",
+      "reviewed_git_blob": "24564f169ce34317b322dd9f6d55c877b5119332",
+      "reviewed_sha256": "3cd17720e54cf579a6fa3f31fb6ba332cbb08e247a4cabdb8d841f3e0d174a1e",
+      "current_sha256": "3cd17720e54cf579a6fa3f31fb6ba332cbb08e247a4cabdb8d841f3e0d174a1e",
+      "reviewed_bytes": 115,
+      "current_bytes": 115,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/published-test_validate_evidence.log",
+      "reviewed_git_blob": "406b5328acf899681ec8fd009cc606bbb54067e7",
+      "reviewed_sha256": "6cbf0681325dc68ff24bccdcb805f9cda3a881d856f6bd5ae9495be1c2d61893",
+      "current_sha256": "6cbf0681325dc68ff24bccdcb805f9cda3a881d856f6bd5ae9495be1c2d61893",
+      "reviewed_bytes": 4404,
+      "current_bytes": 4404,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/randomized-replay.json",
+      "reviewed_git_blob": "cb0e5bb61774832717760e90b3aa67c5df55f07b",
+      "reviewed_sha256": "5368c755a3bad38bab1c93d0dffca4bf2a5bea410f3b2427f8c44c0a43156cde",
+      "current_sha256": "5368c755a3bad38bab1c93d0dffca4bf2a5bea410f3b2427f8c44c0a43156cde",
+      "reviewed_bytes": 15965,
+      "current_bytes": 15965,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/reconciled-test_memory_dependencies.log",
+      "reviewed_git_blob": "0db5dd19a1fb31021fc6b8bec3e8bd606cfd9fe1",
+      "reviewed_sha256": "0ec11f14cb5b48841af2f4c04d6c8497229e148d1bb52bf7313a9d032286ef42",
+      "current_sha256": "0ec11f14cb5b48841af2f4c04d6c8497229e148d1bb52bf7313a9d032286ef42",
+      "reviewed_bytes": 2763,
+      "current_bytes": 2763,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/reconciled-test_qualification.log",
+      "reviewed_git_blob": "16480dbe9f3f7135c34a98d36b342173583b1565",
+      "reviewed_sha256": "3314f8661746102f65118195962028b9316422b214c461fb35ffcb956ca26482",
+      "current_sha256": "3314f8661746102f65118195962028b9316422b214c461fb35ffcb956ca26482",
+      "reviewed_bytes": 175,
+      "current_bytes": 175,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/reduced-mutation-replay.log",
+      "reviewed_git_blob": "05b432b5354b16ac9f319a6690149a95572379d8",
+      "reviewed_sha256": "80823e8c7baa8531e20f93fc73a88465dc1f9425cbb6fbffeab5c9bfad0c1956",
+      "current_sha256": "80823e8c7baa8531e20f93fc73a88465dc1f9425cbb6fbffeab5c9bfad0c1956",
+      "reviewed_bytes": 107,
+      "current_bytes": 107,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/replay-extended.log",
+      "reviewed_git_blob": "a4af0fd703244affd61c5fdbec891b1dc9277c45",
+      "reviewed_sha256": "9d82a0ff2fd4f066f99d053a6f1ea98a5428e54eebf413beb2c17d062bd79e19",
+      "current_sha256": "9d82a0ff2fd4f066f99d053a6f1ea98a5428e54eebf413beb2c17d062bd79e19",
+      "reviewed_bytes": 132,
+      "current_bytes": 132,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/replay-randomized.log",
+      "reviewed_git_blob": "44ee23cb01d3ae46f8127980e98d004004715abf",
+      "reviewed_sha256": "5131d19813eb09865a950dcb6276872564979e8ed21b5fe31dd763c0d05bab6f",
+      "current_sha256": "5131d19813eb09865a950dcb6276872564979e8ed21b5fe31dd763c0d05bab6f",
+      "reviewed_bytes": 133,
+      "current_bytes": 133,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/replay-smoke.log",
+      "reviewed_git_blob": "5e1f879d0b9e0a09d99a09c18c1805388eba770a",
+      "reviewed_sha256": "4b2d403bbb8dbce6e03b40c85fc0d2feb5601115c11d512f0388c72dca508c09",
+      "current_sha256": "4b2d403bbb8dbce6e03b40c85fc0d2feb5601115c11d512f0388c72dca508c09",
+      "reviewed_bytes": 134,
+      "current_bytes": 134,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/replay-standard.log",
+      "reviewed_git_blob": "eff3b5f80e0391f8fd330f581469295c3f9c7fe8",
+      "reviewed_sha256": "acfd61a41c9d3556b419e3d4e9659e8d89003077789808ac676cd7c9b8bdb87e",
+      "current_sha256": "acfd61a41c9d3556b419e3d4e9659e8d89003077789808ac676cd7c9b8bdb87e",
+      "reviewed_bytes": 134,
+      "current_bytes": 134,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/smoke-replay.json",
+      "reviewed_git_blob": "b3e62d24963dd056bfaa108f8a3b2cf99740dc62",
+      "reviewed_sha256": "3c16155a60f11a2b0310ebea97bf72cbf12b3cf6ac7a989af7a7605f702b5aee",
+      "current_sha256": "3c16155a60f11a2b0310ebea97bf72cbf12b3cf6ac7a989af7a7605f702b5aee",
+      "reviewed_bytes": 15239,
+      "current_bytes": 15239,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/standard-replay.json",
+      "reviewed_git_blob": "db55a74fc76db9b32c8f55645abe7ee71fd73bea",
+      "reviewed_sha256": "74ca32a8b57c0cbed7d901dff8a654508d9f876e42c2b359b6c48f44ecfec6bf",
+      "current_sha256": "74ca32a8b57c0cbed7d901dff8a654508d9f876e42c2b359b6c48f44ecfec6bf",
+      "reviewed_bytes": 15591,
+      "current_bytes": 15591,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_architectural_observations.log",
+      "reviewed_git_blob": "949db447766fd7a4cea74fef031c3a5add5f7bd8",
+      "reviewed_sha256": "6273232de4d3ef7acd4ecafa5c86beeeb974f56586b21089a2990b3f72facbe6",
+      "current_sha256": "6273232de4d3ef7acd4ecafa5c86beeeb974f56586b21089a2990b3f72facbe6",
+      "reviewed_bytes": 103,
+      "current_bytes": 103,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_coverage.log",
+      "reviewed_git_blob": "72b828ae10c7c0c37bfccc3da8dc033ae636da60",
+      "reviewed_sha256": "5e15282d9424a1b93953c7ea32ae0c2f807b5f0f15cd04f800bb89db8e5e699c",
+      "current_sha256": "5e15282d9424a1b93953c7ea32ae0c2f807b5f0f15cd04f800bb89db8e5e699c",
+      "reviewed_bytes": 205,
+      "current_bytes": 205,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_evidence_revisions.log",
+      "reviewed_git_blob": "071d0147f9e28e56ee8f62e656dcf0f8d21b458d",
+      "reviewed_sha256": "c478c8e286f954ef09ad9ac110fa39a1dcc9d10bbd16bc4a25f4437433f3c4d9",
+      "current_sha256": "c478c8e286f954ef09ad9ac110fa39a1dcc9d10bbd16bc4a25f4437433f3c4d9",
+      "reviewed_bytes": 4201,
+      "current_bytes": 4201,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_fixture_shape.log",
+      "reviewed_git_blob": "d3696eed2687c826502db3df110a89b50df15d0b",
+      "reviewed_sha256": "8ebba21bbc39b6036bcaecf66d5d4e1b2348996247c1f7d98ab98e6f05d436d8",
+      "current_sha256": "8ebba21bbc39b6036bcaecf66d5d4e1b2348996247c1f7d98ab98e6f05d436d8",
+      "reviewed_bytes": 130,
+      "current_bytes": 130,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_independent_reference.log",
+      "reviewed_git_blob": "9413ffb95e46a810f2dea18142b6d269e2d753fa",
+      "reviewed_sha256": "bce851b5414ba585abb19b1f3a4465447eb325a03736068c473a6249e9524ba4",
+      "current_sha256": "bce851b5414ba585abb19b1f3a4465447eb325a03736068c473a6249e9524ba4",
+      "reviewed_bytes": 224,
+      "current_bytes": 224,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_inspect_ir.log",
+      "reviewed_git_blob": "244a846e26cd98dda924c4eafe46567da49a76eb",
+      "reviewed_sha256": "5e20053429885b321412fba59395b63778b765d57c8453726a880f0d8216f040",
+      "current_sha256": "5e20053429885b321412fba59395b63778b765d57c8453726a880f0d8216f040",
+      "reviewed_bytes": 107,
+      "current_bytes": 107,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_manifests.log",
+      "reviewed_git_blob": "25c41fdd93586d49c25289195d68582bceff8b11",
+      "reviewed_sha256": "a25b5619af971eae96a8c9d37ebc69133b4c28e990455e210be0507206df182c",
+      "current_sha256": "a25b5619af971eae96a8c9d37ebc69133b4c28e990455e210be0507206df182c",
+      "reviewed_bytes": 104,
+      "current_bytes": 104,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_memory_dependencies.log.gz",
+      "reviewed_git_blob": "e2c788794e33d6cb5b6a994e498832283ff3c3cf",
+      "reviewed_sha256": "990755426ea88cf53b53f69d0c5dcf51d8989e9b9b8ff02a236d697f07787432",
+      "current_sha256": "990755426ea88cf53b53f69d0c5dcf51d8989e9b9b8ff02a236d697f07787432",
+      "reviewed_bytes": 578,
+      "current_bytes": 578,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_memory_event_reference.log",
+      "reviewed_git_blob": "56811772765d21fd58b7b629b383c245b94c8c4a",
+      "reviewed_sha256": "df94fe4f6b286a8378670d451b2d66531925bc905302df0a87d4da085d004851",
+      "current_sha256": "df94fe4f6b286a8378670d451b2d66531925bc905302df0a87d4da085d004851",
+      "reviewed_bytes": 5166,
+      "current_bytes": 5166,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_memory_events.log",
+      "reviewed_git_blob": "3349e15bd56f9a8b0458f6b9c1476b1053f905dc",
+      "reviewed_sha256": "cc5511cb53942216e4f528bff6cc3566a70da6f5bceaebd015567e21628cefc3",
+      "current_sha256": "cc5511cb53942216e4f528bff6cc3566a70da6f5bceaebd015567e21628cefc3",
+      "reviewed_bytes": 2682,
+      "current_bytes": 2682,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_memory_qualification.log",
+      "reviewed_git_blob": "edec3e47643429b9e55ff19e4460b538b34db11d",
+      "reviewed_sha256": "8e146ba60aee8838455b4f4a5fcc40426d3b67a560f928096baabc688035912f",
+      "current_sha256": "8e146ba60aee8838455b4f4a5fcc40426d3b67a560f928096baabc688035912f",
+      "reviewed_bytes": 15968,
+      "current_bytes": 15968,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_memory_variants.log",
+      "reviewed_git_blob": "e2a0831951a03d4d543260b08dc38f1658d20f52",
+      "reviewed_sha256": "5a8472bf64611a5d856a05d41b4caf492916fc22d67928b4025ad2b5571d0bd4",
+      "current_sha256": "5a8472bf64611a5d856a05d41b4caf492916fc22d67928b4025ad2b5571d0bd4",
+      "reviewed_bytes": 1489,
+      "current_bytes": 1489,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_qualification.log",
+      "reviewed_git_blob": "2435e23eff7df3d5491cf25890ccb5cf86a06c69",
+      "reviewed_sha256": "0df517e852375e2a62f3ae5630ea360cc6af966c431a68487d9ba2593be4bb8f",
+      "current_sha256": "0df517e852375e2a62f3ae5630ea360cc6af966c431a68487d9ba2593be4bb8f",
+      "reviewed_bytes": 175,
+      "current_bytes": 175,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_qualification_evidence.log",
+      "reviewed_git_blob": "9b1eddce20168b7bd38fa78822986541dfc94da3",
+      "reviewed_sha256": "6a4af7c9f476409e3f2d3b68146dd110f301ee8775269e2ba33770756dca9b3f",
+      "current_sha256": "6a4af7c9f476409e3f2d3b68146dd110f301ee8775269e2ba33770756dca9b3f",
+      "reviewed_bytes": 164,
+      "current_bytes": 164,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_qualification_scalability.log",
+      "reviewed_git_blob": "5057a93f73e29fd14676be6b4840be97e6ff059f",
+      "reviewed_sha256": "fe2a4d391c48bdc7e95df1f7d0137c7a495cf650b3bbe4052b6f0cbe2cbe84fb",
+      "current_sha256": "fe2a4d391c48bdc7e95df1f7d0137c7a495cf650b3bbe4052b6f0cbe2cbe84fb",
+      "reviewed_bytes": 109,
+      "current_bytes": 109,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_runner.log",
+      "reviewed_git_blob": "79335c90780683c2938b4b51a821d2521880b1a3",
+      "reviewed_sha256": "e975698f8079f32bd63fe94bc43cca90d42f11d64e56c37c138938f6199209e0",
+      "current_sha256": "e975698f8079f32bd63fe94bc43cca90d42f11d64e56c37c138938f6199209e0",
+      "reviewed_bytes": 129,
+      "current_bytes": 129,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_sequence_observations.log",
+      "reviewed_git_blob": "89ed09be390e6028f529562989d71125a397c5f1",
+      "reviewed_sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76",
+      "current_sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76",
+      "reviewed_bytes": 107,
+      "current_bytes": 107,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_unicorn_reference.log",
+      "reviewed_git_blob": "93f716055f49206f361393c12e2696be4b6e51ca",
+      "reviewed_sha256": "bc54fc712ccc753a7e63601e82db714fb263eeeba76a006daaef9567c7228065",
+      "current_sha256": "bc54fc712ccc753a7e63601e82db714fb263eeeba76a006daaef9567c7228065",
+      "reviewed_bytes": 115,
+      "current_bytes": 115,
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/cpu3f-scalability/validation/test_validate_evidence.log",
+      "reviewed_git_blob": "3aae789d2e5ea2ca19e87e8cf4bb6d83a908449a",
+      "reviewed_sha256": "b4fca4f7955530ef7d09138fecb1444f9c29a310100dfe44321adf5524ca2d5a",
+      "current_sha256": "b4fca4f7955530ef7d09138fecb1444f9c29a310100dfe44321adf5524ca2d5a",
+      "reviewed_bytes": 4404,
+      "current_bytes": 4404,
+      "unchanged": true
+    },
+    {
+      "path": "tests/differential/campaign.py",
+      "reviewed_git_blob": "6f7cd3e94f087a1053dec4d7ebdecc5ea4886937",
+      "reviewed_sha256": "94ca1b3a2bc56a6e54adb4690c76a6966d83e66b3b4729a15a74008fa88eafd3",
+      "current_sha256": "94ca1b3a2bc56a6e54adb4690c76a6966d83e66b3b4729a15a74008fa88eafd3",
+      "reviewed_bytes": 16316,
+      "current_bytes": 16316,
+      "unchanged": true
+    }
+  ]
+}
