@@ -1,0 +1,2484 @@
+{
+  "schema": "forge.cpu3e1-evidence-validation.v1",
+  "source_revision": "d7a3210111ad47937a67504e2ee68472e9f31f3b",
+  "source_publication": {
+    "tested_local_revision": "2181f5129dc4e49a10616432e7b5edbb9e84ec1a",
+    "published_revision": "d7a3210111ad47937a67504e2ee68472e9f31f3b",
+    "tree_sha": "1b2649d3ac5a52a1f0c6437d88a0b44d531b9b6d",
+    "trees_identical": true,
+    "local_source_bundle": "producer.bundle",
+    "local_source_bundle_sha256": "8656eb29d8888305b4905cf5344c462a1c48514f24f32044fff95e7625d762db",
+    "explanation": "GitHub API commit identity differs from local Git identity; both complete trees are exactly equal. The original test report identity and source commit are retained without relabeling."
+  },
+  "historical_preservation": {
+    "against": "bc5216cae6f6afcf9275e7eec6ee1a36d1332aea",
+    "files": 104,
+    "bytes": 16475776,
+    "all_unchanged": true,
+    "excluded_changed_source": "docs/research/cpu3e-memory-events/capture_linux.py",
+    "identities": [
+      {
+        "path": "docs/research/cpu3c-architectural-observations-linux.json",
+        "size": 46604,
+        "sha256": "a8072c82925eb9ce5814b69a45d5b6bca284d4c38a64cf60142544ee01b53a0e"
+      },
+      {
+        "path": "docs/research/cpu3c-architectural-observations.md",
+        "size": 24035,
+        "sha256": "7e61c32604655e39dfc704fd27734b99e1b0c9d51a43b5ed1ea01617b6f25a1d"
+      },
+      {
+        "path": "docs/research/cpu3c-implementation.md",
+        "size": 74702,
+        "sha256": "7e3e19c87ab885fef2691fce746f5c4ce824fa69318456ddad26c136f88d0202"
+      },
+      {
+        "path": "docs/research/cpu3c-reference-independence.md",
+        "size": 31455,
+        "sha256": "6ea54c0e7a36290251d3bcc2671ccfcef451cadd4c42b02bc38c0d035937edab"
+      },
+      {
+        "path": "docs/research/cpu3c-reference-reset-followup-measurements.json",
+        "size": 9339,
+        "sha256": "82a764f442a4047ad54db63923ce4cf0f09fb4214a269ce5bc16f1e421d59b32"
+      },
+      {
+        "path": "docs/research/cpu3c-reference-reset-measurements.json",
+        "size": 9347,
+        "sha256": "def75fbd7eb15a512a54f3d438086bfc99092d4e33b3b35ffa8bf9cdd506610c"
+      },
+      {
+        "path": "docs/research/cpu3c-reference-reset.md",
+        "size": 15698,
+        "sha256": "0f2d7e7243f854bab3b1fb63ab39b8ac8871d5e2cadda50fe64b7ec1ddcaebf9"
+      },
+      {
+        "path": "docs/research/cpu3d-implementation.md",
+        "size": 29512,
+        "sha256": "949baf0d0da78374b5dd38090c5afab48a95440b7d31e62fcceb7b80e425150e"
+      },
+      {
+        "path": "docs/research/cpu3d-llvm-semantics.md",
+        "size": 31561,
+        "sha256": "78917c7cc78524dcc8ccfa5704880ed9fa0dbe6f3d9f8146a2a6ecf1fff93a8c"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/capture_producer.py",
+        "size": 10241,
+        "sha256": "f3eb46727842fed32e96910ba6d26d97f05314970a1ba8666bf30f0cf650a84c"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/contract-costs.json",
+        "size": 11103,
+        "sha256": "b22639be0db530558239398ddf9bffecb7dba1995ab7ee35608c762689bdbcd2"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/cpu3c-native-comparison.json",
+        "size": 46608,
+        "sha256": "a2961f6613f203754449c7b142fb53dd20b4d5e646bd1936a34c4c9bd5a8b93d"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/evidence-linux.zip",
+        "size": 698589,
+        "sha256": "a9ad7a57c16dd17d427f7f540328a1dc584d38029d893bad84b61d0743bf73b2"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/inspect_ir.py",
+        "size": 24342,
+        "sha256": "2f673c042dd0fc5d0e4afd5ef3ff3acb1963b029fe01ebf06a3ab3da4577b9f1"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/lift_probe.cpp",
+        "size": 2985,
+        "sha256": "3a6b5ecc9df49a6ef966009581a993a840aae509c7daac4a2db4d648f830e8ac"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/native-controls.json",
+        "size": 159431,
+        "sha256": "ccdf0a56d97a900ba9760fd563a5a83c296c37313b2d0fcc2b049d954bc97fd4"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/report.json",
+        "size": 180857,
+        "sha256": "064523022ac0c3305e808de9ce0fd83a2f5f20f3b589527b3ec41c2b97f3bd78"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/test_inspect_ir.py",
+        "size": 9253,
+        "sha256": "faaac152067f32fd298e3782b676bcdf22b61cebc94220edc28674603974b352"
+      },
+      {
+        "path": "docs/research/cpu3d-sequences/validation-logs.zip",
+        "size": 19866,
+        "sha256": "b77fdd60f7eacfe18fd6f0f7e2780bac2edf303e4737a373116c561007f6c994"
+      },
+      {
+        "path": "docs/research/cpu3e-implementation.md",
+        "size": 25898,
+        "sha256": "659b51586e59171802f248af110ef235c021534c55282ed901b2dee22f3a533d"
+      },
+      {
+        "path": "docs/research/cpu3e-llvm-memory-semantics.md",
+        "size": 20526,
+        "sha256": "9a974097d5bf57c4c84d7be06941680803778989bed71956253cb887968f9f0f"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/README.md",
+        "size": 9742,
+        "sha256": "b81bbc60546aa1b85ec2e149aaaf29a9e1ff0c83050ea74de6c62a64d7056d1c"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/evidence-linux.zip.xz",
+        "size": 6676604,
+        "sha256": "3324795fe599f34134d1f9187924bf01611375982f2fc03794ad8d56f00e521a"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/evidence-validation.json",
+        "size": 21786,
+        "sha256": "fcac363467dc5b3c809796c743d94e2c39ea32c40f96abcb6aaab119fbb47857"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/initial-divergence.zip",
+        "size": 1308909,
+        "sha256": "cef63303c6a2c4925e6699bfe163899087e491620496aafc58bcc526d3a1467b"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/inspect_probe.cpp",
+        "size": 911,
+        "sha256": "bccdbab4a074d6f94bc99de99ae3eb3fbf5dcc9f958e399cb8554deb3ff864a8"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/local-validation.json",
+        "size": 20770,
+        "sha256": "ba0acaed36a4fd6df1db6ae1757deff617e1d36ae0aa93d10ffbdc5c4acc9df3"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/qualification-local.zip",
+        "size": 233816,
+        "sha256": "c3ad47493e2f66e511879d180461d898f6a3376a9e0aa8e1d78d5ef5aa3c12d4"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-events/report.json",
+        "size": 375829,
+        "sha256": "ee51f7fed75b579a8485f248db4943d8ea9372d65e0c69ac4a1c492af490e51e"
+      },
+      {
+        "path": "docs/research/cpu3e-memory-fault-readiness.md",
+        "size": 21865,
+        "sha256": "c0a06aa4c2dfcee1cc44462c75eda6f44819eb8d8ebc7e481592e338680f80f4"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification-sources.json",
+        "size": 36931,
+        "sha256": "b7c02e7a146bbe83765c2ddcfba1eec29a2dc10697bb86face5f464f45d758ce"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification.md",
+        "size": 59149,
+        "sha256": "a9f4afc2bad832ce5b5c5c329c3caa9721df5f0fad4880fb082439c0bbe5c071"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/.gitattributes",
+        "size": 269,
+        "sha256": "bfc39a1ce18f72a873961adcba689573dbc6e90aea307e64717729323c0bed4b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/README.md",
+        "size": 40287,
+        "sha256": "93cc7aa4adb381751350bdaafe49818ae88d8de009274377950349e140ccf740"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/applicability.py",
+        "size": 21182,
+        "sha256": "275e2252c7064c1c80e035402f0b276dcc1d9e6dc0e285372578c488a55d3729"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/captures.json",
+        "size": 5818,
+        "sha256": "2f89e87549e2ab82ee36cd7f50f51684b2b7bf51fba20bbddc84b68e5b022cb1"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/coverage-matrix.md",
+        "size": 24555,
+        "sha256": "9ac9adccd0e0e12af9907fe36bc9e83e95b6b7f3fc89a62a98afd46ad67c2c0e"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-control-unreached-a1.json",
+        "size": 13168,
+        "sha256": "a151a94b9b43d2048639e26ff7629b0b8313e8dbc7888b394bc550768e427fe8"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-darwin-a1.json",
+        "size": 13138,
+        "sha256": "4be7d65b6ad103a1e30eab09a478a21a87151b0ec2bf68ef822114c1ff03c5b9"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-diagnostics-sanitize-a1.zip",
+        "size": 57524,
+        "sha256": "d24a0a3134dbbef63b73f4115031fa9528de6889334f393702cf7549d9e0d990"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-inputs-a1.json",
+        "size": 54885,
+        "sha256": "ffc4543b4205c5c312a7e8abe6c1da0605949dbe188e3402beb20870bb3f6331"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-inputs-a1.zip",
+        "size": 12608,
+        "sha256": "aaaad767c4de21ef5b982bb70ec0960259a1ab7f1526b1c769766c0dabf938b3"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-native-diagnostics-dev-a1.zip",
+        "size": 56592,
+        "sha256": "23ac2ab15bfe45daedd2eeedbc0d79249e3c59bc13cf831646af1e8cf664fe3f"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-preparation-a1.json",
+        "size": 7688,
+        "sha256": "3f6745709149e1f19fd0b0223ca470b27009f11513eb2c030995936b891a35f6"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-regression-a1.zip",
+        "size": 137790,
+        "sha256": "b71386c9cac6666350604b2a2c846484e58fb6b35b4729e65722041035e885af"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-reset-a1.json",
+        "size": 9357,
+        "sha256": "0135e2bc2bc7a1b7b738aa66b60a523479fb6035360906b5e1ed3d601bba4fd8"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-target-a1.zip",
+        "size": 8754,
+        "sha256": "bd0b5a2126e041b461a62c43364ea8327f755b367222a7bdc288bcb7c56494a0"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run405-windows-a1.zip",
+        "size": 3515,
+        "sha256": "ca336a789810122049adba69d845e77d834ecdf7ff194e22b5dea504363eea45"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-control-unreached-a1.json",
+        "size": 14967,
+        "sha256": "97fbe453891e67fc986c7d490db013910499e588aea81661cd6254fa4c5c1671"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-darwin-a1.json",
+        "size": 14932,
+        "sha256": "c20676717ba74125138d3f324ccf0f63ce6c25338017090176bcf2c3a5cc168b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-diagnostics-dev-a1.zip",
+        "size": 58971,
+        "sha256": "edfec097332c76a91b89437cbb3fd7bea7067e63f578c1f4b7f3cd0cd08f5b8e"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-diagnostics-sanitize-a1.zip",
+        "size": 59912,
+        "sha256": "65d997b037d09e86521282b7d068cca5348e927cb9e5292bcd6c85cfecc30393"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-inputs-a1.json",
+        "size": 54884,
+        "sha256": "debec3b7db940bb82e1e318602908313d51709c2c9d3d993bba2cfee45f7aee7"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-inputs-a1.zip",
+        "size": 12611,
+        "sha256": "75b8ff474d2d386a3da14aad24e2851d0a215873016e0a0b2aeb5de299f5d08e"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-preparation-a1.json",
+        "size": 7687,
+        "sha256": "d4553c8dbfdfaef72567c98af8799063bbf863d7a0b758d7bf5b0f9c6edf422e"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-quality-presets-a1.zip",
+        "size": 4480,
+        "sha256": "4e759f77d57bc9f8d12413dadfb388ccf297bba42a4f1cd09cbfe9f6dd83de14"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-regression-a1.zip",
+        "size": 258444,
+        "sha256": "b95589d442dc9f5670f9417802d9d387f038dbadd838a441362d82341a1e27dd"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-reset-a1.json",
+        "size": 9362,
+        "sha256": "6035d1b6ebf0c18e59fc11e21c19633f56655406ccde670b885bf3d933c1a61b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-target-a1.zip",
+        "size": 9076,
+        "sha256": "a2e4c6c427462158690f163dc15ac29c975bc0d10be9958e89fa305d4249c1a7"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-timings-dev-a1.zip",
+        "size": 19117,
+        "sha256": "c21f54e6e256e5ea63d0a795cf409f2b514514727913993b6806fb3c3faaef7c"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-timings-sanitize-a1.zip",
+        "size": 19144,
+        "sha256": "ac107996f8ed85763228dc45ffaf6d6ae3c76ae51318b7f67483b481b1e4dfd3"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run410-windows-a1.zip",
+        "size": 3492,
+        "sha256": "6512d1d216f31626041da2449d0e5a575f6d047189aff5f647f11c10372bc185"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-control-a1.json",
+        "size": 79991,
+        "sha256": "e2454c7f30c176dc716b7d3473d233e730f1fc90e8a04de6dac1b799fbf8606a"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-darwin-a1.json",
+        "size": 83320,
+        "sha256": "f29c1b7a6c8e9c804bd355995c3c640c01aeaf303d4ea1742291b1236a87d90b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-inputs-a1.json",
+        "size": 54883,
+        "sha256": "ab1937537587cb200ffdb857a6d2e997c938c7bf47e65261d4d058ffe952d1ce"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-inputs-a1.zip",
+        "size": 12602,
+        "sha256": "ae6d352ef12444bfd13b8e5f5e44103cbcc8224f3c8c2bb41ae84aee359839e4"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-ordinary-release-a1.zip",
+        "size": 1815199,
+        "sha256": "e568d10eac5b84cb513134d7cafae71613375b9ed667cf2f39be5ff60c0b8363"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-preparation-a1.json",
+        "size": 7686,
+        "sha256": "5d9dd9544a352855a505b823b4c430df9b0d7cbbb27ab35b25bd56c9ea0e16f7"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-regression-a1.zip",
+        "size": 262495,
+        "sha256": "15927f3d6ae478ae7e477f2bb5da4f15d2b28c89b3abb512369bf5c6b3d9051b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-reset-a1.json",
+        "size": 9347,
+        "sha256": "1df53052e66959f322c0e57adf1c2245563f43d507d40519889573eaa2d593a4"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-selected-references-a1.zip",
+        "size": 1480011,
+        "sha256": "81571b70ede9127f7a335a6e4024eb789240151cc0db962092cef10aafd710c7"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-target-a1.zip",
+        "size": 210910,
+        "sha256": "1ad71d239a013f320b0ea8dc00cbba0ab0c80dd9dc4c4b3bc94ddc0cf5d0c212"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-timings-dev-a1.zip",
+        "size": 27951,
+        "sha256": "1f405b4746f0ca732f355f15bdab9e764a3546fc21938af0f7e0624f460c4bcc"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c-run415-windows-a1.zip",
+        "size": 3503,
+        "sha256": "f81874d2778c5f1c7ae03ae96a8a749de4914d70d75709b85c097160eee0d595"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-run440-dev-log.zip",
+        "size": 38289,
+        "sha256": "ca3c0fbedfc0315ea2e34e69b37e032febaea27c5c9aff7ef2e4520bc0c9066c"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-run440-native-diagnostics-dev-a1.zip",
+        "size": 68361,
+        "sha256": "eada0ac5ba797e1e91f8df39c5579b66fdb8e5658eb22c13ae5be89f282ce7e9"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-tool-identity-investigation.json",
+        "size": 10910,
+        "sha256": "8a76a6044bc50cd2aa0a9b9c3234123672680aa4c73455ca4a7c62b1f76c044b"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/cpu3c3-tool-version-queries.json",
+        "size": 14120,
+        "sha256": "437d06f3b0699a7e62a678bb9a2a60d68f3958c39faca3e047597501e0f9371d"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/darwin-dll-rejected.json",
+        "size": 62033,
+        "sha256": "338d381ff94687bae585fdfff39dfcdc3e3d32bbe1bd7c195b4183a54fca1194"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/darwin-exe.json",
+        "size": 141130,
+        "sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/linux-exe-producer.json",
+        "size": 75051,
+        "sha256": "b6c3abcbb74a2dce4e4ad6815d9b2cca15f54d0774071fb6fe783b8792818b29"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/linux-reference.json",
+        "size": 74814,
+        "sha256": "7c0eb90c29862d56d38db180316e0ffd3fd01b32bd85860761b0d98fb0f0d899"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run405-a1.json",
+        "size": 23582,
+        "sha256": "cf7266511b1d2de5371e5ce11716c4693491641b99e1d48e59d1f851d26f3ac9"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run410-a1.json",
+        "size": 23610,
+        "sha256": "421adba0d9e1ac8d2d54320105143e86406632c145254c1d474867c1ffaea65a"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/windows-cpu3c-run415-a1.json",
+        "size": 23610,
+        "sha256": "bbf99dc05eb483deb2dba0aada1b330bc285c96863b2540879c3ee9c7e655959"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/windows-dll.json",
+        "size": 70756,
+        "sha256": "0218b9c979e2ea345765a9d63bd4851e135692d8eae5334ff9aeb135db482eed"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/evidence/windows-prerequisite-rejected.json",
+        "size": 46196,
+        "sha256": "653a9469b0724ed0e11af5a38f676325beb57716b525fe121dde6d9784ab85d8"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/execution_evidence.py",
+        "size": 62670,
+        "sha256": "0e2a6b9238a170d76985a85481a27c6621e61507e76d040868b9d61b99fd9349"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/hosted-capture-steps.yml",
+        "size": 1847,
+        "sha256": "600752ecb08a92b3d89fc3069346b89c443233a8ad10acaf3b2844e03bb8ea38"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/inventory.py",
+        "size": 4546,
+        "sha256": "9c0555e7fa32d0c593cde83fa914c3f4b771981aba7c295b7b45cdcadfec216f"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/llvm-audit.md",
+        "size": 18052,
+        "sha256": "08388176d9bcf09106c7505b6981e857d991d6e5776f79b5f7eed7b08bfea494"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/main-update-applicability.md",
+        "size": 12064,
+        "sha256": "12ed051e15a8f5e6ee80ac2f427317ebc05b923e93ad7c95f8adf061701ebf7d"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/pilot.py",
+        "size": 83672,
+        "sha256": "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/pilot.s",
+        "size": 1897,
+        "sha256": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/supplemental-validation-v2.json",
+        "size": 65052,
+        "sha256": "46a59a5207db278cc889e64092684a66585f1038315b6a5c1964a389cee26888"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/supplemental_controls.py",
+        "size": 13789,
+        "sha256": "47047de1a6c47b4d34a18237f1154280823899696613897829587889eb8c4597"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/support-inventory.json",
+        "size": 62285,
+        "sha256": "beb3f8d42725d89f2c19bc02051d5e71e36bd394a90c61102a19ee37160e1c13"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/support-inventory.md",
+        "size": 13582,
+        "sha256": "654f4d4f98c0ae8be48390757d3d5f44633aa0f660fab4cdbca7f788286496e9"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/test_independent_history.py",
+        "size": 10268,
+        "sha256": "a50b7ca8c96a6a915c3301c106d0b619f673a005cb30f8657601ca3a754178ac"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/test_independent_linux.py",
+        "size": 13838,
+        "sha256": "1061db5b730ba0f4756999661fcdb6485118c3e1e2b3257a0cf0b8c573e02504"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/test_independent_reference.py",
+        "size": 79274,
+        "sha256": "efb371f147a2c6de5cb2a757bf58c1447e9aa36931f1b80e3f1604c25dc7a038"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/test_validate_evidence.py",
+        "size": 20364,
+        "sha256": "d83b526a66de4929a817167f2c70044f60125fe649835e67ba40e4def422cf7f"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/validate_evidence.py",
+        "size": 21781,
+        "sha256": "0c58515e2f61835f006ed9616803ca3ad9154ffc648e0052e454ca284c3e4799"
+      },
+      {
+        "path": "docs/research/guest-instruction-qualification/validate_sources.py",
+        "size": 7962,
+        "sha256": "6442f428580477d77108b3eaee6b302048b594435d772e9f34ec92caae3af0b2"
+      }
+    ]
+  },
+  "historical_capture": {
+    "source_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+    "receipt_sha256": "2e7acac1848bc7734518379ae8afdd1030069a2631cef4478a0d11001ac3d4a2",
+    "contract": "v1",
+    "stage_binding": "historical-unbound: original v1 does not establish the v2 stage/publication relationships",
+    "source_applicability_at_producer": {
+      "observation": "CPU.3e managed memory owner",
+      "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+      "status": "unchanged"
+    },
+    "source_applicability_current": {
+      "observation": "CPU.3e managed memory owner",
+      "recorded_revision": "b43a7c661fe509e428a76e63d3a5f15f6c14b603",
+      "status": "changed",
+      "changed_paths": [
+        "CMakeLists.txt",
+        "compiler/CMakeLists.txt",
+        "compiler/probes/native_abi.c",
+        "compiler/probes/native_abi_ir.h.in",
+        "compiler/probes/native_contract.c",
+        "compiler/src/compilation_profile.cpp",
+        "compiler/src/compilation_profile.h",
+        "compiler/src/diagnostics.def",
+        "compiler/src/lift/execution_checks.cpp",
+        "compiler/src/lift/execution_context.cpp",
+        "compiler/src/lift/image_memory.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/lift.h",
+        "compiler/src/output/build_environment.cpp",
+        "compiler/src/output/build_environment.h",
+        "compiler/src/output/darwin.cpp",
+        "compiler/src/output/darwin.h",
+        "compiler/src/output/executable.cpp",
+        "compiler/src/output/executable.h",
+        "compiler/src/output/publication.cpp",
+        "compiler/src/output/publication.h",
+        "compiler/src/target/configuration.cpp",
+        "compiler/src/target/configuration.h",
+        "compiler/src/target/native_abi.cpp",
+        "compiler/src/target/native_abi.h",
+        "compiler/targets/darwin-arm64.json",
+        "runtime/CMakeLists.txt",
+        "runtime/README.md",
+        "runtime/include/forge/runtime.h",
+        "runtime/src/compat/crt/fatal.cpp",
+        "runtime/src/compat/crt/standard_streams.cpp",
+        "runtime/src/compat/win32/console.cpp",
+        "runtime/src/compat/win32/services.cpp",
+        "runtime/src/compat/win32/standard_handles.cpp",
+        "runtime/src/compat/win32/standard_handles.h",
+        "runtime/src/native_abi_fields.def",
+        "runtime/src/native_archive.h",
+        "runtime/src/native_contract.cpp",
+        "runtime/src/native_contract.h",
+        "runtime/src/native_contract_values.def",
+        "runtime/src/native_member.h",
+        "runtime/src/native_target_observation.h",
+        "runtime/src/platform/darwin/io.h",
+        "runtime/src/platform/darwin/output.cpp",
+        "runtime/src/platform/darwin/output.h",
+        "runtime/src/platform/darwin/startup.cpp",
+        "runtime/src/platform/darwin/wait.cpp",
+        "runtime/src/platform/darwin/wait.h",
+        "runtime/src/platform/host/error.h",
+        "runtime/src/platform/host/output.h",
+        "runtime/src/platform/host/wait.h",
+        "runtime/src/startup.cpp",
+        "runtime/src/startup.h",
+        "tests/CMakeLists.txt",
+        "tests/integration/memory_event_reference.py",
+        "tests/integration/memory_events.py",
+        "tests/integration/test_process.py"
+      ]
+    },
+    "reference_status": "passed",
+    "samples": {
+      "baseline": {
+        "total": 38,
+        "matching": 34,
+        "mismatches": [
+          {
+            "family": "rep-progress",
+            "group": "up-observed",
+            "index": 1,
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "up-public-control",
+            "index": 1,
+            "expected": "return 1311768467463790320",
+            "actual": "guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "down-observed",
+            "index": 1,
+            "expected": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320",
+            "actual": "retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3"
+          },
+          {
+            "family": "rep-progress",
+            "group": "down-public-control",
+            "index": 1,
+            "expected": "return 1311768467463790320",
+            "actual": "guard 3"
+          }
+        ]
+      },
+      "o2": {
+        "total": 38,
+        "matching": 38,
+        "mismatches": []
+      }
+    },
+    "outcomes": {
+      "scalar-faults": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "exact-width": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "prior-store": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "rep-progress": {
+        "baseline": [
+          "failed",
+          [
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 6582 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320\n",
+              "actual": "entry 5368709120 6582 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+              "actual": "entry 5368709120 6582 4096\nmemory 1879052248 2 4\nguard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 7045 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320\n",
+              "actual": "entry 5368709120 7045 4096\nedge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4\nretired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3\n",
+              "stderr": ""
+            },
+            {
+              "kind": "semantic-mismatch",
+              "expected": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nreturn 1311768467463790320\n",
+              "actual": "entry 5368709120 7045 4096\nmemory 1879052248 2 4\nguard 3\n",
+              "stderr": ""
+            }
+          ]
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      },
+      "crossing-rejection": {
+        "baseline": [
+          "passed",
+          []
+        ],
+        "o2": [
+          "passed",
+          []
+        ]
+      }
+    },
+    "payload_files_verified": 1070,
+    "source_files_verified": 266,
+    "supplemental": true
+  },
+  "published_reference_captures": [
+    {
+      "source_revision": "d7a3210111ad47937a67504e2ee68472e9f31f3b",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/memory_event_reference.py",
+        "--fixtures",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/fixtures",
+        "--readobj",
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+        "--output",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/reference-published.json"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "seconds": 0.5203399110000646,
+      "sha256": "c618be38f3803ce285a3f3f11009b969527819748cdd2919fdc61bd5a04937d7",
+      "cases": 17,
+      "mutations": 5,
+      "outcomes": {
+        "exact-width-1-0": {
+          "id": "exact-width-1-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_b",
+            "entry_rva": 4097,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 68,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044000000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-1-1": {
+          "id": "exact-width-1-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_b",
+            "entry_rva": 4097,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 68,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000440000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-2-0": {
+          "id": "exact-width-2-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_w",
+            "entry_rva": 4107,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713227,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044330000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-2-1": {
+          "id": "exact-width-2-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_w",
+            "entry_rva": 4107,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713227,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443300000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-4-0": {
+          "id": "exact-width-4-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_l",
+            "entry_rva": 4119,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713239,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 287454020,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-4-1": {
+          "id": "exact-width-4-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_l",
+            "entry_rva": 4119,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713239,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 287454020,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443322110000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-8-0": {
+          "id": "exact-width-8-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_q",
+            "entry_rva": 4129,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713249,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-8-1": {
+          "id": "exact-width-8-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_q",
+            "entry_rva": 4129,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713249,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443322110200000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-0-1879052256": {
+          "id": "prior-store-0-1879052256",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1879052256,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 0,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-0-1": {
+          "id": "prior-store-0-1",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "prior-store-8877388612-1879052256": {
+          "id": "prior-store-8877388612-1879052256",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000004433221102000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-8877388612-1": {
+          "id": "prior-store-8877388612-1",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "scalar-first": {
+          "id": "scalar-first",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725504,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 2018915346,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725504,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-second": {
+          "id": "scalar-second",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725508,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 4041129114,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725508,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-last-permitted": {
+          "id": "scalar-last-permitted",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725516,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 1,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725516,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-unmapped": {
+          "id": "scalar-unmapped",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              1,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368713217,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 4,
+              "instruction": 5368713217
+            }
+          },
+          "failure": null
+        },
+        "scalar-readonly": {
+          "id": "scalar-readonly",
+          "definition": {
+            "image": "image",
+            "entry": "write32",
+            "entry_rva": 4111,
+            "inputs": [
+              5368725504,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713231,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368713237,
+            "rsp": 1879052248,
+            "rcx": 5368725504,
+            "rdi": 16045690984833335023,
+            "rflags": 19,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": {
+              "access": "write",
+              "reason": "permission",
+              "address": 5368725504,
+              "size": 4,
+              "instruction": 5368713237
+            }
+          },
+          "failure": null
+        },
+        "missing-prior-write": {
+          "id": "missing-prior-write",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "9090909090488b014889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "incorrect-access-width": {
+          "id": "incorrect-access-width",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "48895424088b01904889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 4,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "removed-terminal-fault": {
+          "id": "removed-terminal-fault",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "48895424089090904889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 16045690984833335023,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "000000000000000000009000000000004433221102000000efbeaddeefbeadde",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "incorrect-fault-site": {
+          "id": "incorrect-fault-site",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "904889542408488b014889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716157,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716157
+            }
+          },
+          "failure": null
+        },
+        "access-beyond-extent": {
+          "id": "access-beyond-extent",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "668911b800000000668b01c3",
+            "inputs": [
+              1879052256,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044330000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        }
+      },
+      "stdout": "reference-published.stdout",
+      "stderr": "reference-published.stderr"
+    },
+    {
+      "source_revision": "d7a3210111ad47937a67504e2ee68472e9f31f3b",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/integration/memory_event_reference.py",
+        "--fixtures",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/fixtures",
+        "--readobj",
+        "/workspace/scratch/16dcfb584b1a/validation-tools/llvm-23.1.5/bin/llvm-readobj",
+        "--output",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/reference-mismatch-published.json",
+        "--testing-control",
+        "prior-store-missing-prior-write"
+      ],
+      "returncode": 1,
+      "status": "failed",
+      "seconds": 0.44780932399999074,
+      "sha256": "a8571d480fb4dff4d1c57fd7d4dd80a355169d9bc5677c68a224fb6c49faa4ab",
+      "cases": 17,
+      "mutations": 5,
+      "outcomes": {
+        "exact-width-1-0": {
+          "id": "exact-width-1-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_b",
+            "entry_rva": 4097,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 68,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044000000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-1-1": {
+          "id": "exact-width-1-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_b",
+            "entry_rva": 4097,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 68,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000440000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-2-0": {
+          "id": "exact-width-2-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_w",
+            "entry_rva": 4107,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713227,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044330000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-2-1": {
+          "id": "exact-width-2-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_w",
+            "entry_rva": 4107,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713227,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443300000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-4-0": {
+          "id": "exact-width-4-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_l",
+            "entry_rva": 4119,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713239,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 287454020,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-4-1": {
+          "id": "exact-width-4-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_l",
+            "entry_rva": 4119,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713239,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 287454020,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443322110000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-8-0": {
+          "id": "exact-width-8-0",
+          "definition": {
+            "image": "stack",
+            "entry": "access_q",
+            "entry_rva": 4129,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713249,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "exact-width-8-1": {
+          "id": "exact-width-8-1",
+          "definition": {
+            "image": "stack",
+            "entry": "access_q",
+            "entry_rva": 4129,
+            "inputs": [
+              1879052257,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713249,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052257,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000443322110200000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-0-1879052256": {
+          "id": "prior-store-0-1879052256",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1879052256,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 0,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-0-1": {
+          "id": "prior-store-0-1",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "prior-store-8877388612-1879052256": {
+          "id": "prior-store-8877388612-1879052256",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1879052256,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "5aa5613a9afba42fae5eeeae0ae1c3190e8e8882e836d022ca0bd63e22f97237"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 8877388612,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000004433221102000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "prior-store-8877388612-1": {
+          "id": "prior-store-8877388612-1",
+          "definition": {
+            "image": "stack",
+            "entry": "store_then_load",
+            "entry_rva": 7031,
+            "inputs": [
+              1,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368716151,
+              "section_sha256": "df12619479d4e286842ccfb4cd6275b6042d09207ce47578a176941e769226fc"
+            }
+          },
+          "status": "semantic-mismatch",
+          "stage": "comparison",
+          "reason": "actual observation contradicts the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "scalar-first": {
+          "id": "scalar-first",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725504,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 2018915346,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725504,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-second": {
+          "id": "scalar-second",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725508,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 4041129114,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725508,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-last-permitted": {
+          "id": "scalar-last-permitted",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              5368725516,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 1,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 5368725516,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": null
+          },
+          "failure": null
+        },
+        "scalar-unmapped": {
+          "id": "scalar-unmapped",
+          "definition": {
+            "image": "image",
+            "entry": "load32",
+            "entry_rva": 4097,
+            "inputs": [
+              1,
+              0
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713217,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368713217,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 4,
+              "instruction": 5368713217
+            }
+          },
+          "failure": null
+        },
+        "scalar-readonly": {
+          "id": "scalar-readonly",
+          "definition": {
+            "image": "image",
+            "entry": "write32",
+            "entry_rva": 4111,
+            "inputs": [
+              5368725504,
+              8877388612
+            ],
+            "code": {
+              "address": 5368713216,
+              "entry": 5368713231,
+              "section_sha256": "e2e04966c32f5b6e38d1df783a65d6bd93711c1cfd2543be0329c3854a6824da"
+            }
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368713237,
+            "rsp": 1879052248,
+            "rcx": 5368725504,
+            "rdi": 16045690984833335023,
+            "rflags": 19,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [
+              "123456789abcdef00040004001000000"
+            ],
+            "fault": {
+              "access": "write",
+              "reason": "permission",
+              "address": 5368725504,
+              "size": 4,
+              "instruction": 5368713237
+            }
+          },
+          "failure": null
+        },
+        "missing-prior-write": {
+          "id": "missing-prior-write",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "9090909090488b014889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000000000000000000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "incorrect-access-width": {
+          "id": "incorrect-access-width",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "48895424088b01904889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716156,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 4,
+              "instruction": 5368716156
+            }
+          },
+          "failure": null
+        },
+        "removed-terminal-fault": {
+          "id": "removed-terminal-fault",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "48895424089090904889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 16045690984833335023,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "000000000000000000009000000000004433221102000000efbeaddeefbeadde",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        },
+        "incorrect-fault-site": {
+          "id": "incorrect-fault-site",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "904889542408488b014889442410c3",
+            "inputs": [
+              1,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "memory-fault",
+            "result": 16045690984833335023,
+            "rip": 5368716157,
+            "rsp": 1879052248,
+            "rcx": 1,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044332211020000000000000000000000",
+            "data_regions": [],
+            "fault": {
+              "access": "read",
+              "reason": "unmapped",
+              "address": 1,
+              "size": 8,
+              "instruction": 5368716157
+            }
+          },
+          "failure": null
+        },
+        "access-beyond-extent": {
+          "id": "access-beyond-extent",
+          "definition": {
+            "original_entry": "store_then_load",
+            "entry_address": 5368716151,
+            "mutated_body_hex": "668911b800000000668b01c3",
+            "inputs": [
+              1879052256,
+              8877388612
+            ]
+          },
+          "status": "completed",
+          "stage": "comparison",
+          "reason": "actual observation matches the independent expectation",
+          "observation": {
+            "outcome": "returned",
+            "result": 13124,
+            "rip": 9437184,
+            "rsp": 1879052256,
+            "rcx": 1879052256,
+            "rdi": 16045690984833335023,
+            "rflags": 2,
+            "stack_window": "0000000000000000000090000000000044330000000000000000000000000000",
+            "data_regions": [],
+            "fault": null
+          },
+          "failure": null
+        }
+      },
+      "stdout": "reference-mismatch-published.stdout",
+      "stderr": "reference-mismatch-published.stderr"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--structural-only",
+        "--base-ref",
+        "bc5216cae6f6afcf9275e7eec6ee1a36d1332aea"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.6942709779998495,
+      "stdout": "structural-bc5216c.json",
+      "stderr": "structural-bc5216c.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--structural-only",
+        "--base-ref",
+        "b7d7f1df419007e71dcba120c72f6df3c8301b34"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.7361342200001673,
+      "stdout": "structural-b7d7f1d.json",
+      "stderr": "structural-b7d7f1d.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--structural-only",
+        "--base-ref",
+        "ceed7fee20c645d8aeece248975974538b4447d6"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.7976530519999869,
+      "stdout": "structural-ceed7fe.json",
+      "stderr": "structural-ceed7fe.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--structural-only",
+        "--base-ref",
+        "ef713e1cfbe7e7e7955c39bf49c854380b83bac1"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.6803051130000313,
+      "stdout": "structural-ef713e1.json",
+      "stderr": "structural-ef713e1.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--structural-only",
+        "--base-ref",
+        "bcf919aa1ada8b0bf2d7a351b4733ba2110ad061"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 0.6761295119999886,
+      "stdout": "structural-bcf919a.json",
+      "stderr": "structural-bcf919a.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "seconds": 50.960320824000064,
+      "stdout": "historical-cpu-accounting.json",
+      "stderr": "historical-cpu-accounting.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--memory-event-receipt",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/historical/managed-observations.json",
+        "--require-qualified",
+        "x86-64.observation.managed-scalar-faults",
+        "--require-qualified",
+        "x86-64.observation.managed-exact-width",
+        "--require-qualified",
+        "x86-64.sequence.managed-prior-store",
+        "--require-qualified",
+        "x86-64.observation.managed-rep-progress",
+        "--require-qualified",
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "returncode": 2,
+      "expected_returncode": 2,
+      "seconds": 1.111560972999996,
+      "stdout": "supplemental-named-acceptance.json",
+      "stderr": "supplemental-named-acceptance.stderr"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--format",
+        "json",
+        "--memory-event-receipt",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/absent-dev.json",
+        "--memory-event-receipt",
+        "/workspace/scratch/16dcfb584b1a/forge/build/tmp/cpu3e1-final/absent-sanitize.json",
+        "--require-memory-event-hosted",
+        "--require-qualified",
+        "x86-64.observation.managed-scalar-faults",
+        "--require-qualified",
+        "x86-64.observation.managed-exact-width",
+        "--require-qualified",
+        "x86-64.sequence.managed-prior-store",
+        "--require-qualified",
+        "x86-64.observation.managed-rep-progress",
+        "--require-qualified",
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "returncode": 2,
+      "expected_returncode": 2,
+      "seconds": 0.5525025660001575,
+      "stdout": "missing-native-named-acceptance.json",
+      "stderr": "missing-native-named-acceptance.stderr"
+    }
+  ],
+  "python_39_grammar": {
+    "paths": [
+      "cmake/lint.py",
+      "cmake/style.py",
+      "docs/research/cpu3e-memory-events/capture_linux.py",
+      "tests/benchmarks/compilation/contracts.py",
+      "tests/benchmarks/compilation/evidence_fixtures.py",
+      "tests/benchmarks/compilation/test_profile_compatibility.py",
+      "tests/benchmarks/compilation/test_summary.py",
+      "tests/benchmarks/compilation/test_verification.py",
+      "tests/differential/differential.py",
+      "tests/differential/lift_diagnostics.py",
+      "tests/differential/qualification_evidence.py",
+      "tests/differential/startup.py",
+      "tests/differential/test_differential.py",
+      "tests/differential/test_memory_dependencies.py",
+      "tests/differential/test_memory_qualification.py",
+      "tests/integration/memory_event_reference.py",
+      "tests/integration/memory_events.py",
+      "tests/integration/test_build.py",
+      "tests/integration/test_executable.py",
+      "tests/integration/test_memory_event_reference.py",
+      "tests/integration/test_native_target.py",
+      "tests/integration/test_runtime_target.py",
+      "tests/integration/test_style.py"
+    ],
+    "passed": true
+  },
+  "diff_check": true,
+  "active_observers_applicable": 18,
+  "native_execution": false
+}
