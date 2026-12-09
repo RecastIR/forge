@@ -9,12 +9,21 @@ from execution_observation import native_returns, scenario_contract, validate_tr
 
 FAULT = [2, 9, 0, 1, 1, 1, 2]
 RETURNED = [1, 0, 42, 0, 0, 0, 0]
+EXITED = [5, 0, 57, 0, 0, 0, 0]
 PENDING = [0] * 7
 BODIES = {1: "forge_process_entry", 2: "forge_guest_1020", 3: "forge_guest_1030"}
 CHAIN = [dict(event="enter", activation=frame, parent=frame - 1, body=BODIES[frame], target=0)
-         for frame in (1, 2, 3)] + [dict(event="return", activation=frame, body=BODIES[frame]) for frame in (3, 2, 1)]
-CONTRACT = dict(root="direct", surviving={name: "entry" if body == 1 else "guest" for body, name in BODIES.items()},
-                paths=dict(returned=CHAIN, terminal=CHAIN))
+         for frame in (1, 2, 3)]
+CONTRACT = dict(
+    schema="forge.execution-retirement-scenario.v3", root="direct",
+    surviving={name: "entry" if body == 1 else "guest" for body, name in BODIES.items()},
+    terminal_observation=dict(operation_body=BODIES[3], body=BODIES[3], activation=3, target=0),
+    paths=dict(
+        returned=CHAIN + [dict(event="return", activation=frame, body=BODIES[frame],
+                               normal=2 if frame == 1 else 1,
+                               result="expected" if frame == 1 else "pending") for frame in (3, 2, 1)],
+        terminal=CHAIN + [dict(event="return", activation=frame, body=BODIES[frame],
+                               normal=2 if frame == 1 else 0, result="expected") for frame in (3, 2, 1)]))
 MODULE = """target triple = "arm64-apple-macosx11.0.0"
 
 define internal i1 @forge_guest_1000(ptr %context, i1 %ok) {
@@ -82,7 +91,7 @@ def guest(symbol):
     return f"forge_guest_{EXPORTS[symbol]:x}"
 
 
-def fixture_module(root, *, optimized=False):
+def fixture_module(root, *, optimized=False, survivors=None):
     entry = "forge_process_entry"
     dispatcher = f"forge_initterm_{EXPORTS['callback_b'] + 8:x}"
     if root == "callback":
@@ -91,7 +100,11 @@ def fixture_module(root, *, optimized=False):
     else:
         chains = [[entry, *(guest(symbol) for symbol in FIXTURE_ROLES[root])]]
     surviving = set().union(*map(set, chains))
-    if optimized:
+    if survivors is not None:
+        if not optimized or not set(survivors) <= surviving:
+            raise ValueError("test projection must select existing fixture bodies")
+        surviving = set(survivors)
+    elif optimized:
         surviving = {entry}
         if root == "callback":
             surviving.add(dispatcher)
@@ -131,8 +144,8 @@ def fixture_module(root, *, optimized=False):
     return "\n".join(lines)
 
 
-def fixture_contract(root, *, optimized=False):
-    ir = fixture_module(root, optimized=optimized)
+def fixture_contract(root, *, optimized=False, survivors=None):
+    ir = fixture_module(root, optimized=optimized, survivors=survivors)
     _, bodies = native_returns(ir)
     contract = scenario_contract(root, EXPORTS, ir, bodies, optimized=optimized, image_base=IMAGE_BASE)
     return ir, bodies, contract
@@ -152,6 +165,8 @@ def scenario_trace(bodies, contract, result, *, plan=None):
             count += 1
         else:
             depth -= 1
+            # Observed outcomes come from this test's fixture semantics, never
+            # from the contract's result selector or return discriminator.
             boolean = bool(re.fullmatch(r"forge_guest_[0-9a-f]+", record["body"]))
             fields["normal"] = int(result == RETURNED) if boolean else 2
             fields["result"] = (PENDING if result == RETURNED and record["body"] != "forge_process_entry" else result).copy()
@@ -536,6 +551,227 @@ class FixtureScenarioControls(unittest.TestCase):
         missing_call = "\n".join(line for line in repeat.splitlines() if "call i1 @" not in line)
         with self.assertRaisesRegex(ValueError, "native calls"):
             scenario_contract("repeat", EXPORTS, missing_call, repeat_bodies, optimized=True, image_base=IMAGE_BASE)
+
+
+class ScenarioOutcomeControls(unittest.TestCase):
+    def reject_outcome(self, bodies, contract, result, original, changed):
+        self.assertIs(validate_trace(original, bodies, result, traced=True, contract=contract), original[-1])
+
+        def structure(events):
+            return [{key: value for key, value in record.items()
+                     if record["event"] != "return" or key not in ("normal", "result")}
+                    for record in events]
+
+        # These controls retain every identity, admission, parent, target, count,
+        # event order and final outcome. Only return observations are corrupted.
+        self.assertEqual(structure(changed), structure(original))
+        self.assertEqual(changed[-1], original[-1])
+        with self.assertRaisesRegex(ValueError, "scenario-specific outcome obligation"):
+            validate_trace(changed, bodies, result, traced=True, contract=contract)
+
+    def test_baseline_and_optimized_terminal_boundaries_follow_fixture_operations(self):
+        operations = {
+            "direct": "scalar_c", "before_call": "before_call", "indirect": "scalar_c",
+            "runtime": "runtime_c", "runtime_then_fault": "runtime_then_fault_c",
+            "callback": "scalar_c", "repeat": "repeat_c", "repeat_down": "repeat_down_c",
+            "exit_root": "exit_c",
+        }
+        for root, operation in operations.items():
+            for optimized in (False, True):
+                with self.subTest(root=root, optimized=optimized):
+                    _, bodies, contract = fixture_contract(root, optimized=optimized)
+                    self.assertEqual(contract["schema"], "forge.execution-retirement-scenario.v3")
+                    body, activation, target = guest(operation), 4, 0
+                    if root == "before_call":
+                        activation = 2
+                    elif root == "callback":
+                        activation = 6
+                    if optimized:
+                        body, activation = "forge_process_entry", 1
+                        if root in ("repeat", "repeat_down"):
+                            body, activation = guest(root + "_b"), 2
+                        elif root == "callback":
+                            body, activation = f"forge_initterm_{EXPORTS['callback_b'] + 8:x}", 2
+                            target = IMAGE_BASE + EXPORTS["scalar_c"]
+                    self.assertEqual(contract["terminal_observation"], dict(
+                        operation_body=guest(operation), body=body, activation=activation, target=target))
+                    for path, result in (("terminal", EXITED if root == "exit_root" else FAULT),
+                                         ("returned", RETURNED)):
+                        if root == "exit_root" and path == "returned":
+                            self.assertIsNone(contract["paths"][path])
+                            continue
+                        returns = [record for record in contract["paths"][path] if record["event"] == "return"]
+                        for record in returns:
+                            is_guest = record["body"] in {guest(symbol) for symbol in FIXTURE_ROLES[root]}
+                            normal = int(path == "returned") if is_guest else 2
+                            outcome = "expected" if path == "terminal" or record["body"] == "forge_process_entry" else "pending"
+                            self.assertEqual((record["normal"], record["result"]), (normal, outcome))
+                        events = scenario_trace(bodies, contract, result)
+                        self.assertIs(validate_trace(events, bodies, result, traced=True, contract=contract), events[-1])
+
+    def test_successful_callback_bodies_thunks_and_dispatchers_remain_pending(self):
+        _, bodies, contract = fixture_contract("callback")
+        dispatcher = f"forge_initterm_{EXPORTS['callback_b'] + 8:x}"
+        returns = [(record["body"], record["activation"], record["normal"], record["result"])
+                   for record in contract["paths"]["returned"] if record["event"] == "return"]
+        self.assertEqual(returns, [
+            (guest("scalar_c"), 6, 1, "pending"),
+            (guest("scalar_c") + "_initializer", 5, 2, "pending"),
+            (dispatcher, 4, 2, "pending"),
+            (guest("later_initializer"), 9, 1, "pending"),
+            (guest("later_initializer") + "_initializer", 8, 2, "pending"),
+            (dispatcher, 7, 2, "pending"),
+            (guest("callback_b"), 3, 1, "pending"),
+            (guest("callback"), 2, 1, "pending"),
+            ("forge_process_entry", 1, 2, "expected"),
+        ])
+        events = scenario_trace(bodies, contract, RETURNED)
+        self.assertIs(validate_trace(events, bodies, RETURNED, traced=True, contract=contract), events[-1])
+
+    def test_terminal_observation_cannot_shift_from_the_faulting_activation_to_its_caller(self):
+        for root in FIXTURE_ROLES:
+            with self.subTest(root=root):
+                _, bodies, contract = fixture_contract(root)
+                result = EXITED if root == "exit_root" else FAULT
+                original = scenario_trace(bodies, contract, result)
+                changed = copy.deepcopy(original)
+                first = next(record for record in changed if record["event"] == "return")
+                first.update(normal=1, result=PENDING.copy())
+                self.reject_outcome(bodies, contract, result, original, changed)
+
+    def test_terminal_observation_cannot_shift_across_multiple_enclosing_activations(self):
+        _, bodies, contract = fixture_contract("direct")
+        original = scenario_trace(bodies, contract, FAULT)
+        for count in (2, 3):
+            with self.subTest(successful_return_count=count):
+                changed = copy.deepcopy(original)
+                returns = [record for record in changed if record["event"] == "return"]
+                for record in returns[:count]:
+                    record.update(normal=1, result=PENDING.copy())
+                self.reject_outcome(bodies, contract, FAULT, original, changed)
+
+    def test_success_discriminator_cannot_replace_the_required_failed_guest_return(self):
+        _, bodies, contract = fixture_contract("direct")
+        original = scenario_trace(bodies, contract, FAULT)
+        changed = copy.deepcopy(original)
+        next(record for record in changed if record["event"] == "return")["normal"] = 1
+        self.reject_outcome(bodies, contract, FAULT, original, changed)
+
+    def test_premature_success_completion_at_callback_void_boundaries_is_rejected(self):
+        # No terminal fixture admits a successful selected sibling before its
+        # fault. Use the actual successful callback path: the last thunk or
+        # dispatcher must still be pending, even when enclosing false returns
+        # and the final successful outcome satisfy the old general rules.
+        for optimized, activation in ((False, 8), (False, 7), (True, 3)):
+            with self.subTest(optimized=optimized, premature_activation=activation):
+                _, bodies, contract = fixture_contract("callback", optimized=optimized)
+                original = scenario_trace(bodies, contract, RETURNED)
+                changed = copy.deepcopy(original)
+                position = next(index for index, record in enumerate(changed)
+                                if record["event"] == "return" and record["activation"] == activation)
+                for record in changed[position:]:
+                    if record["event"] == "return":
+                        record["result"] = RETURNED.copy()
+                        name = bodies[record["body"]]
+                        record["normal"] = 0 if name in (guest("callback"), guest("callback_b")) else 2
+                self.reject_outcome(bodies, contract, RETURNED, original, changed)
+
+    def test_callback_thunk_and_dispatcher_must_preserve_the_terminal_outcome(self):
+        for activation in (5, 4):
+            with self.subTest(activation=activation):
+                _, bodies, contract = fixture_contract("callback")
+                original = scenario_trace(bodies, contract, FAULT)
+                changed = copy.deepcopy(original)
+                record = next(record for record in changed
+                              if record["event"] == "return" and record["activation"] == activation)
+                self.assertEqual(record["normal"], 2)
+                record["result"] = PENDING.copy()
+                self.reject_outcome(bodies, contract, FAULT, original, changed)
+
+    def test_inlined_terminal_observation_cannot_be_delayed(self):
+        for root in FIXTURE_ROLES:
+            with self.subTest(root=root):
+                _, bodies, contract = fixture_contract(root, optimized=True)
+                result = EXITED if root == "exit_root" else FAULT
+                original = scenario_trace(bodies, contract, result)
+                changed = copy.deepcopy(original)
+                record = next(record for record in changed if record["event"] == "return")
+                record["normal"] = 1 if root in ("repeat", "repeat_down") else 2
+                record["result"] = PENDING.copy()
+                self.reject_outcome(bodies, contract, result, original, changed)
+
+    def test_partial_inlining_preserves_the_original_operation_and_nearest_survivor(self):
+        entry = "forge_process_entry"
+        dispatcher = f"forge_initterm_{EXPORTS['callback_b'] + 8:x}"
+        thunk = guest("scalar_c") + "_initializer"
+        cases = (
+            ("direct", {entry, guest("direct"), guest("direct_b")}, guest("direct_b"), 3, 0),
+            ("direct", {entry, guest("direct")}, guest("direct"), 2, 0),
+            ("callback", {entry, dispatcher, thunk}, thunk, 3, 0),
+            ("callback", {entry, dispatcher}, dispatcher, 2, IMAGE_BASE + EXPORTS["scalar_c"]),
+        )
+        for root, survivors, boundary, activation, target in cases:
+            with self.subTest(root=root, survivors=sorted(survivors)):
+                _, bodies, contract = fixture_contract(root, optimized=True, survivors=survivors)
+                self.assertEqual(contract["terminal_observation"], dict(
+                    operation_body=guest("scalar_c"), body=boundary, activation=activation, target=target))
+                for result in (FAULT, RETURNED):
+                    original = scenario_trace(bodies, contract, result)
+                    self.assertIs(validate_trace(original, bodies, result, traced=True, contract=contract), original[-1])
+                original = scenario_trace(bodies, contract, FAULT)
+                changed = copy.deepcopy(original)
+                record = next(record for record in changed if record["event"] == "return")
+                record.update(normal=2 if root == "callback" else 1, result=PENDING.copy())
+                self.reject_outcome(bodies, contract, FAULT, original, changed)
+
+    def test_explicit_exit_is_preserved_without_fault_or_success_reclassification(self):
+        for optimized in (False, True):
+            _, bodies, contract = fixture_contract("exit_root", optimized=optimized)
+            original = scenario_trace(bodies, contract, EXITED)
+            for replacement in (FAULT, RETURNED, PENDING, [5, 0, 0, 0, 0, 0, 0]):
+                with self.subTest(optimized=optimized, replacement=replacement):
+                    changed = copy.deepcopy(original)
+                    record = next(record for record in changed if record["event"] == "return")
+                    record["result"] = replacement.copy()
+                    self.reject_outcome(bodies, contract, EXITED, original, changed)
+
+    def test_every_terminal_result_field_survives_each_enclosing_retirement(self):
+        for root in ("direct", "callback"):
+            _, bodies, contract = fixture_contract(root)
+            original = scenario_trace(bodies, contract, FAULT)
+            indexes = [index for index, record in enumerate(original) if record["event"] == "return"]
+            for index in indexes[1:]:
+                for field in range(len(FAULT)):
+                    with self.subTest(root=root, return_index=index, field=field):
+                        changed = copy.deepcopy(original)
+                        changed[index]["result"][field] += 1
+                        self.reject_outcome(bodies, contract, FAULT, original, changed)
+                changed = copy.deepcopy(original)
+                changed[index]["result"] = PENDING.copy()
+                self.reject_outcome(bodies, contract, FAULT, original, changed)
+
+    def test_managed_return_requires_final_success_even_after_pending_guest_returns(self):
+        for optimized in (False, True):
+            with self.subTest(optimized=optimized):
+                _, bodies, contract = fixture_contract("direct", optimized=optimized)
+                original = scenario_trace(bodies, contract, RETURNED)
+                changed = copy.deepcopy(original)
+                next(record for record in changed
+                     if record["event"] == "return" and record["activation"] == 1)["result"] = PENDING.copy()
+                self.reject_outcome(bodies, contract, RETURNED, original, changed)
+
+    def test_historical_scenario_contracts_cannot_establish_strengthened_outcomes(self):
+        _, bodies, contract = fixture_contract("direct")
+        original = scenario_trace(bodies, contract, FAULT)
+        for schema in (None, "forge.execution-retirement-scenario.v2"):
+            with self.subTest(schema=schema):
+                historical = copy.deepcopy(contract)
+                if schema is None:
+                    del historical["schema"]
+                else:
+                    historical["schema"] = schema
+                with self.assertRaises(ValueError):
+                    validate_trace(original, bodies, FAULT, traced=True, contract=historical)
 
 
 if __name__ == "__main__":

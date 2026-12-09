@@ -143,6 +143,8 @@ def native_run(directory):
     successful, source-bound receipt and actual streams must survive intact before
     a reference comparator can reuse the observations. The inventory is deliberately
     specific to the nine retirement roots, two IR variants and paired observer runs.
+    Historical v2 receipts retain their original interpretation and cannot satisfy
+    the v3 scenario-specific return obligations through this current comparator.
     """
     directory = Path(directory)
 
@@ -157,7 +159,7 @@ def native_run(directory):
     require((directory / "manifest.json").is_file(), "native run manifest is absent")
     manifest_bytes = (directory / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
-    require(isinstance(manifest, dict) and manifest.get("schema") == "forge.execution-retirement-manifest.v2"
+    require(isinstance(manifest, dict) and manifest.get("schema") == "forge.execution-retirement-manifest.v3"
             and manifest.get("complete") is True, "native owner manifest is incomplete or unsupported")
 
     names = {"producer.json", "fixture.exe", "fixture.json"}
@@ -199,7 +201,7 @@ def native_run(directory):
         contents[name] = data
     require(identical(manifest.get("producer"), files["producer.json"]), "native producer identity differs")
     producer = json.loads(contents["producer.json"])
-    require(type(producer) is dict and producer.get("schema") == "forge.execution-retirement-producer.v2"
+    require(type(producer) is dict and producer.get("schema") == "forge.execution-retirement-producer.v3"
             and producer.get("dirty") is False, "native producer is unsupported or has unbound local changes")
     configuration = producer.get("configuration")
     require(configuration in ("Debug", "Release", "RelWithDebInfo", "MinSizeRel")
@@ -223,7 +225,7 @@ def native_run(directory):
     records = []
     for path, (root, variant, traced, prefix, record_name) in expected.items():
         record = json.loads(contents[path])
-        require(type(record) is dict and record.get("schema") == "forge.execution-retirement.v2"
+        require(type(record) is dict and record.get("schema") == "forge.execution-retirement.v3"
                 and record.get("root") == root and record.get("variant") == variant
                 and type(record.get("traced")) is bool and record["traced"] is traced
                 and record.get("record_path") == path, "native record does not match its declared scenario")
@@ -242,6 +244,8 @@ def native_run(directory):
                 "native selected IR or product identity differs")
         require(identical(record.get("contract"), json.loads(contents[prefix + ".contract.json"])),
                 "native scenario contract differs from retained contract")
+        require(record["contract"].get("schema") == "forge.execution-retirement-scenario.v3",
+                "native scenario contract lacks v3 return outcome obligations")
         events = [json.loads(line) for line in contents[record_name + ".stdout"].decode().splitlines()
                   if line.startswith("{")]
         require(events and identical(record.get("events"), events) and not contents[record_name + ".stderr"],
@@ -282,7 +286,7 @@ def native_run(directory):
 def compare(native, reference):
     """Compare actual successful-input observations, independently of Forge expectations.
 
-    native is the exact directory containing one complete v2 owner manifest. The
+    native is the exact directory containing one complete v3 owner manifest. The
     native owner validates scenario/lifecycle semantics; native_run authenticates
     its completion, provenance, paired observations and retained byte identities.
     """
@@ -311,7 +315,7 @@ def compare(native, reference):
                 for variant in VARIANTS for traced in (False, True)}
     selected = {}
     for record in records:
-        if record.get("schema") != "forge.execution-retirement.v2":
+        if record.get("schema") != "forge.execution-retirement.v3":
             raise ValueError("native record is not the corrected retirement observation schema")
         root = record["root"]
         if root not in ROOTS:

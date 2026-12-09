@@ -33,8 +33,13 @@ OPERAND_ACCESS = {
         ": OperandTraits<U>::op_begin(const_cast<U*>(that))[Idx];",
         "return *(reinterpret_cast<const Use *const *>(this) - 1);",
         "Use *&getHungOffOperands() { return *(reinterpret_cast<Use **>(this) - 1); }",
+        "getOperandList()[i] = Val;",
     },
-    "InstrTypes.h": {"DEFINE_TRANSPARENT_OPERAND_ACCESSORS(CmpInst, Value)"},
+    "InstrTypes.h": {
+        "DEFINE_TRANSPARENT_OPERAND_ACCESSORS(CmpInst, Value)",
+        "DEFINE_TRANSPARENT_OPERAND_ACCESSORS(UnaryInstruction, Value)",
+    },
+    "Operator.h": {"DEFINE_TRANSPARENT_OPERAND_ACCESSORS(GEPOperator, Value)"},
 }
 
 

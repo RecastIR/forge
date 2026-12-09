@@ -15,6 +15,7 @@ RETURN = re.compile(r"^  ret (?:i1 (true|false|%[-\w.]+)|(void))(?:\s*;.*)?$")
 DECLARATIONS = ("\ndeclare void @probe_native_enter(ptr, i64, i64)\n"
                 "declare void @probe_native_return(ptr, i64, i32)\n")
 PENDING = [0] * 7
+SCENARIO_SCHEMA = "forge.execution-retirement-scenario.v3"
 
 # These roles come from executable-execution-retirement.s, independently of the
 # generated call graph and the observed trace. PE exports bind them to guest RVAs.
@@ -173,24 +174,40 @@ def _functions(ir):
     return functions
 
 
-def _projected_events(tree, surviving):
+def _projected_events(tree, surviving, *, terminal_body=None):
     events, admitted = [], 0
+    active = []
+    terminal_observation = None
 
     def visit(node, parent):
-        nonlocal admitted
+        nonlocal admitted, terminal_observation
         name, target, children = node
         activation = parent
         if name in surviving:
             admitted += 1
             activation = admitted
             events.append(dict(event="enter", body=name, activation=activation, parent=parent, target=target))
+            active.append(dict(body=name, activation=activation, target=target))
         for child in children:
             visit(child, activation)
+        if name == terminal_body:
+            # The reviewed operation belongs to this fixture body, even when it
+            # has inlined. Its nearest surviving ancestor must expose the outcome
+            # at return. This identifies an observation boundary, not a store.
+            if terminal_observation is not None or children or not active:
+                raise ValueError("unreviewed terminal operation projection")
+            terminal_observation = dict(operation_body=name, **active[-1])
         if name in surviving:
-            events.append(dict(event="return", body=name, activation=activation))
+            terminal = terminal_observation is not None
+            normal = (0 if terminal else 1) if _body_kind(name) == "guest" else 2
+            outcome = "expected" if terminal or name == "forge_process_entry" else "pending"
+            events.append(dict(event="return", body=name, activation=activation, normal=normal, result=outcome))
+            active.pop()
 
     visit(tree, 0)
-    return events
+    if terminal_body is not None and terminal_observation is None:
+        raise ValueError("terminal operation is absent from the reviewed scenario")
+    return events, terminal_observation
 
 
 def scenario_contract(root, exports, ir, bodies, *, optimized, image_base):
@@ -265,9 +282,18 @@ def scenario_contract(root, exports, ir, bodies, *, optimized, image_base):
     intended = inventory(successful)
     if not surviving <= intended or (not optimized and surviving != intended):
         raise ValueError("native body inventory differs from the reviewed fixture roles")
-    paths = dict(returned=None if root == "exit_root" else _projected_events(successful, surviving),
-                 terminal=_projected_events(terminal, surviving))
-    complete = _projected_events(successful, surviving)
+    complete, _ = _projected_events(successful, surviving)
+    # Each admitted terminal schedule reaches the operation in C, except the
+    # before-call schedule which faults in A before admitting B. Callback C is
+    # the first initializer; a terminal completion suppresses the later one.
+    if root == "before_call":
+        terminal_body = names[root]
+    elif root == "callback":
+        terminal_body = names["scalar_c"]
+    else:
+        terminal_body = names[symbols[-1]]
+    terminal_events, terminal_observation = _projected_events(terminal, surviving, terminal_body=terminal_body)
+    paths = dict(returned=None if root == "exit_root" else complete, terminal=terminal_events)
     parents = {event["activation"]: event["body"] for event in complete if event["event"] == "enter"}
     expected_edges = {(parents[event["parent"]], event["body"]) for event in complete
                       if event["event"] == "enter" and event["parent"]}
@@ -282,9 +308,10 @@ def scenario_contract(root, exports, ir, bodies, *, optimized, image_base):
                 actual_edges.append((caller, callee))
     if len(actual_edges) != len(set(actual_edges)) or set(actual_edges) != expected_edges:
         raise ValueError("selected native calls do not match projected fixture relationships")
-    return dict(root=root, optimized=optimized, image_base=image_base,
+    return dict(schema=SCENARIO_SCHEMA, root=root, optimized=optimized, image_base=image_base,
                 surviving={name: _body_kind(name) for name in sorted(surviving)},
-                edges=[list(edge) for edge in sorted(expected_edges)], paths=paths)
+                edges=[list(edge) for edge in sorted(expected_edges)], paths=paths,
+                terminal_observation=terminal_observation)
 
 
 def _result(event):
@@ -305,6 +332,8 @@ def _integer(event, field, *, positive=False):
 
 def validate_trace(events, bodies, expected_result, *, traced, contract):
     """Replay actual admissions/returns; reject missing, duplicate or stale events."""
+    if contract.get("schema") != SCENARIO_SCHEMA:
+        raise ValueError("scenario contract lacks the required v3 return outcome obligations")
     if not events or events[0]["event"] != "admitted" or events[-1]["event"] != "retired":
         raise ValueError("trace must begin at admission and end after retirement")
     identity = tuple(_integer(events[0], key, positive=True) for key in ("execution", "invocation"))
@@ -318,6 +347,17 @@ def validate_trace(events, bodies, expected_result, *, traced, contract):
     expected = contract["paths"][path]
     if expected is None or expected_result[0] not in (1, terminal_kind):
         raise ValueError("execution outcome is outside the selected fixture scenario")
+    expected_sequence = []
+    for obligation in expected:
+        resolved = dict(obligation)
+        if obligation["event"] == "return":
+            if (obligation.get("result") not in ("pending", "expected") or
+                    type(obligation.get("normal")) is not int or obligation["normal"] not in (0, 1, 2)):
+                raise ValueError("scenario contract has malformed return outcome obligations")
+            # Select the existing seven-field result; these selectors describe
+            # obligations and do not create another execution-outcome model.
+            resolved["result"] = PENDING if obligation["result"] == "pending" else expected_result
+        expected_sequence.append(resolved)
     stack, admitted, returned = [], set(), set()
     ordinals, sequence = {}, []
     observed_terminal, boundary, maximum = False, False, 0
@@ -355,8 +395,17 @@ def validate_trace(events, bodies, expected_result, *, traced, contract):
                 raise ValueError("missing, duplicate or out-of-order native return")
             returned.add(frame)
             result = _result(event)
-            sequence.append(dict(event="return", body=bodies[body], activation=ordinals[frame]))
             normal = _integer(event, "normal")
+            observed = dict(event="return", body=bodies[body], activation=ordinals[frame], normal=normal, result=result)
+            obligation = expected_sequence[len(sequence)] if len(sequence) < len(expected_sequence) else None
+            if (obligation is not None and
+                    all(observed[key] == obligation.get(key) for key in ("event", "body", "activation")) and
+                    observed != obligation):
+                raise ValueError(f"native return violates scenario-specific outcome obligation: "
+                                 f"{bodies[body]} activation {ordinals[frame]} "
+                                 f"requires normal={obligation['normal']} result={obligation['result']}, "
+                                 f"observed normal={normal} result={result}")
+            sequence.append(observed)
             if (normal not in (0, 1, 2) or
                     (observed_terminal and result != expected_result)):
                 raise ValueError("invalid return discriminator or lost terminal outcome")
@@ -386,6 +435,6 @@ def validate_trace(events, bodies, expected_result, *, traced, contract):
             _integer(final, "depth") != maximum or
             any(_integer(final, key) != 0 for key in ("active", "routing", "callback", "stacks"))):
         raise ValueError("incomplete terminal retirement")
-    if traced and sequence != expected:
+    if traced and sequence != expected_sequence:
         raise ValueError("native activation sequence does not match the selected fixture scenario")
     return final

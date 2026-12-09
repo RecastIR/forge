@@ -1,4 +1,5 @@
 #include "lift/execution_checks.h"
+#include "target/native_abi.h"
 
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Module.h"
@@ -8,13 +9,15 @@ namespace forge::x86 {
 
     StructType *memoryFaultType(LLVMContext &context) {
         auto *word = Type::getInt32Ty(context);
-        return StructType::get(Type::getInt64Ty(context), word, word);
+        return nativeStruct(context, "forge_rt_memory_fault",
+                            {Type::getInt64Ty(context), word, word});
     }
 
     StructType *processResultType(LLVMContext &context) {
         auto *word = Type::getInt32Ty(context);
-        return StructType::get(word, word, Type::getInt64Ty(context), memoryFaultType(context),
-                               word);
+        return nativeStruct(
+            context, "forge_rt_process_result",
+            {word, word, Type::getInt64Ty(context), memoryFaultType(context), word});
     }
 
     Value *ExecutionChecks::field(unsigned index) {

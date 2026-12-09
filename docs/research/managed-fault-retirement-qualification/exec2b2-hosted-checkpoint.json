@@ -1,0 +1,812 @@
+{
+  "checked_at": "2026-12-08T23:56:49.969Z",
+  "run_id": 48181347300,
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "id": 147884831637,
+      "name": "runners",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run python3 -B cmake/ci_host.py select",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": 147884832001,
+      "name": "quality-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Validate instruction qualification associations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Verify retained BUILD compilation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check whole-tree formatting",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Determine whether Linux owns static analysis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Provision Linux lint dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Analyze Linux-owned sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 147884832062,
+      "name": "matherr-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Build the explicit-entry AMD64 legacy math oracle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run echo \"sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Observe the loaded legacy MSVCRT",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 147884832084,
+      "name": "critical-section-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Build and inspect the AMD64 SDK critical-section oracle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run echo \"sha256=$(sha256sum critical-section/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 147884832147,
+      "name": "dynamic-tls-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Build and inspect the AMD64 SDK dynamic TLS oracle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run echo \"sha256=$(sha256sum dynamic-tls/oracle.exe | cut -d' ' -f1)\" >> \"$GITHUB_OUTPUT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 147884832153,
+      "name": "windows-fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify host and runner contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare the pinned MinGW and Wine images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build reproducible PEs, capture references, and verify Wine boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build the fatal CRT observer with the pinned MinGW toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Transfer matching validated inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve incomplete producer diagnostics",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 147885167790,
+      "name": "dynamic-tls-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run make provision-fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 147885256567,
+      "name": "critical-section-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run make provision-fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run image=$(python3 -B tests/differential/fixture_images.py --id reference)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 147886087272,
+      "name": "macos-presets",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/presets-quality",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Post Run ./.github/actions/presets-quality",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": 147886720012,
+      "name": "macos-dev",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 147886720141,
+      "name": "macos-sanitize",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 48181347300,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/native-test",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 3
+        },
+        {
+          "name": "Download validated Windows fixture inputs",
+          "status": "pending",
+          "conclusion": null,
+          "number": 4
+        },
+        {
+          "name": "Compare Debug fixtures",
+          "status": "pending",
+          "conclusion": null,
+          "number": 5
+        },
+        {
+          "name": "Post Run ./.github/actions/native-test",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16229400886,
+      "name": "quality-presets-a1",
+      "size_in_bytes": 5556,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229400886",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16229400886/zip",
+      "expired": false,
+      "created_at": "2026-12-08T23:18:19Z",
+      "expires_at": "2026-12-15T23:18:18Z",
+      "updated_at": "2026-12-08T23:18:19Z",
+      "digest": "sha256:33fbc18a335344c3e780ced1cdbca4173e9b794bf90e872d7e4a9ee03e6fa619",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16228672436,
+      "name": "diagnostics-presets-a1",
+      "size_in_bytes": 900543,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228672436",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228672436/zip",
+      "expired": false,
+      "created_at": "2026-12-08T23:18:21Z",
+      "expires_at": "2026-12-15T23:18:19Z",
+      "updated_at": "2026-12-08T23:18:21Z",
+      "digest": "sha256:3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16228235297,
+      "name": "critical-section-windows-a1",
+      "size_in_bytes": 7020,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228235297",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228235297/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:55:22Z",
+      "expires_at": "2027-03-08T22:54:43Z",
+      "updated_at": "2026-12-08T22:55:22Z",
+      "digest": "sha256:97b6ff528ed928165e0a952f44e7978c4ede0ea10c48dde4b7add2209ea05a2c",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16228085659,
+      "name": "matherr-reference-a1",
+      "size_in_bytes": 7855,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228085659",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16228085659/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:55:14Z",
+      "expires_at": "2027-03-08T22:54:43Z",
+      "updated_at": "2026-12-08T22:55:14Z",
+      "digest": "sha256:905e2cb614e95b862362742e07e8829c20dced65c84f3ae18440c297da88e975",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16227442052,
+      "name": "windows-x64-inputs",
+      "size_in_bytes": 18482808,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227442052",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227442052/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:57:52Z",
+      "expires_at": "2026-12-15T22:57:49Z",
+      "updated_at": "2026-12-08T22:57:52Z",
+      "digest": "sha256:4098636cbc5c167cc1730d7cad9ab6777897537f096378366ed2d98544c2bde0",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16227046288,
+      "name": "critical-section-wine-a1",
+      "size_in_bytes": 942,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227046288",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16227046288/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:56:20Z",
+      "expires_at": "2027-03-08T22:54:43Z",
+      "updated_at": "2026-12-08T22:56:20Z",
+      "digest": "sha256:565c534b0424c7a678f7f7c9c264590f192c79c56fa79c5a364c94ddbf69576c",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16226876492,
+      "name": "dynamic-tls-wine-a1",
+      "size_in_bytes": 12042,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16226876492",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16226876492/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:56:08Z",
+      "expires_at": "2027-03-08T22:54:43Z",
+      "updated_at": "2026-12-08T22:56:08Z",
+      "digest": "sha256:031cae6594ed2b8452dc01388cebe94b066d5552abab96be0ff08b2358bf6b4f",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16225689033,
+      "name": "dynamic-tls-windows-a1",
+      "size_in_bytes": 19715,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225689033",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225689033/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:55:13Z",
+      "expires_at": "2027-03-08T22:54:43Z",
+      "updated_at": "2026-12-08T22:55:13Z",
+      "digest": "sha256:dacf2f21ecba14e03b2356532f2c1212b1b056970e7076161540b41fa7cbe2b8",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16225539494,
+      "name": "amsg-observer",
+      "size_in_bytes": 106954,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225539494",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225539494/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:57:49Z",
+      "expires_at": "2026-12-15T22:57:47Z",
+      "updated_at": "2026-12-08T22:57:49Z",
+      "digest": "sha256:48dcf4be4842c8c9cd1b4f5f1f89bf8d3d4cb6176864679c51eb4163f57a41d8",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    },
+    {
+      "id": 16225469395,
+      "name": "quality-diagnostics-linux",
+      "size_in_bytes": 3379,
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225469395",
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16225469395/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:56:47Z",
+      "expires_at": "2026-12-15T22:56:46Z",
+      "updated_at": "2026-12-08T22:56:47Z",
+      "digest": "sha256:9a555f016da540689d97e5f0d446646bc965a812e2b083ee73535a672ca3a4bd",
+      "workflow_run": {
+        "id": 48181347300,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "exec/terminal-fault-retirement",
+        "head_sha": "c81cebd69eabfe90c376b473d1753f729a9ee175"
+      }
+    }
+  ]
+}

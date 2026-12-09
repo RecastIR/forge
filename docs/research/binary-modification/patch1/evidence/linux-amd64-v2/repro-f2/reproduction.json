@@ -1,0 +1,33 @@
+{
+  "applicable_limits": {
+    "image_bytes": 1048576,
+    "inventory_operations": 32,
+    "target_bytes": 64,
+    "total_target_bytes": 1024,
+    "canonical_plan_bytes": 65536,
+    "diagnostic_bytes": 4096
+  },
+  "candidate_observation": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "case": "F2.legacy-v1-oversized-rejection",
+  "content_hash_bytes": 1048577,
+  "content_hash_extents": [
+    0,
+    1048577
+  ],
+  "content_hash_operations": 2,
+  "derived_published": false,
+  "failure": "resource-limit-image",
+  "observed_input_bytes": 1048577,
+  "original_after": {
+    "sha256": "2cb74edba754a81d121c9db6833704a8e7d417e5b13d1a19f4a52f007d644264",
+    "length": 1048577
+  },
+  "schema": "PATCH.1a/reproduction-f2-v1",
+  "scope": "Historical Go model with entry-only content-hash length instrumentation; no native execution.",
+  "source_revision": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+  "successful_receipt": false,
+  "weakness_reproduced": true
+}

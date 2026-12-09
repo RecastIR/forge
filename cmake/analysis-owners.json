@@ -96,11 +96,15 @@
   "compiler/src/lift/memory.cpp": "platform-sensitive",
   "compiler/src/lift/operands.cpp": "platform-sensitive",
   "compiler/src/lift/recovery.cpp": "platform-sensitive",
+  "compiler/src/output/build_environment.cpp": "platform-sensitive",
+  "compiler/src/output/darwin.cpp": "platform-sensitive",
   "compiler/src/output/executable.cpp": "platform-sensitive",
   "compiler/src/output/publication.cpp": "platform-sensitive",
   "compiler/src/pe/dependencies.cpp": "unqualified",
   "compiler/src/pe/input.cpp": "platform-sensitive",
   "compiler/src/pe/pe.cpp": "platform-sensitive",
+  "compiler/src/target/configuration.cpp": "platform-sensitive",
+  "compiler/src/target/native_abi.cpp": "platform-sensitive",
   "runtime/src/compat/crt/crt_parameters.cpp": "platform-sensitive",
   "runtime/src/compat/crt/fatal.cpp": "platform-sensitive",
   "runtime/src/compat/crt/format.cpp": "platform-sensitive",
@@ -160,7 +164,24 @@
   "runtime/src/core/registration.cpp": "platform-sensitive",
   "runtime/src/core/runtime.cpp": "platform-sensitive",
   "runtime/src/managed_process.cpp": "platform-sensitive",
+  "runtime/src/native_contract.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "forge_runtime": [
+        "FORGE_NATIVE_CONTRACT_SYMBOL=forge_runtime_native_contract"
+      ],
+      "forge_startup": [
+        "FORGE_NATIVE_CONTRACT_SYMBOL=forge_startup_native_contract"
+      ],
+      "native_abi_contract": [
+        "FORGE_NATIVE_CONTRACT_SYMBOL=forge_test_native_contract",
+        "FORGE_TEST_NATIVE_ABI=1"
+      ]
+    }
+  },
   "runtime/src/platform/darwin/io.cpp": "Darwin-specific",
+  "runtime/src/platform/darwin/output.cpp": "Darwin-specific",
+  "runtime/src/platform/darwin/startup.cpp": "Darwin-specific",
   "runtime/src/platform/darwin/wait.cpp": {
     "classification": "Darwin-specific",
     "variants": {
@@ -172,7 +193,13 @@
       ]
     }
   },
-  "runtime/src/startup.cpp": "platform-sensitive",
+  "runtime/src/startup.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "forge_startup": [],
+      "runtime_startup_contract": []
+    }
+  },
   "tests/benchmarks/backing_storage/allocation_failure.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/arena_store.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/candidates.cpp": "platform-sensitive",
@@ -278,6 +305,7 @@
     "classification": "platform-sensitive",
     "variants": {
       "backend_lifetime": [],
+      "runtime_host_output": [],
       "runtime_memory_qualification": [],
       "runtime_process_admission": []
     }
@@ -313,6 +341,7 @@
   "tests/unit/integer.cpp": "platform-sensitive",
   "tests/unit/lift.cpp": "platform-sensitive",
   "tests/unit/lift_command.cpp": "unqualified",
+  "tests/unit/native_abi.cpp": "platform-sensitive",
   "tests/unit/recovery.cpp": "platform-sensitive",
   "tests/unit/runtime.cpp": "platform-sensitive",
   "tests/unit/runtime_address_space.cpp": "platform-sensitive",
@@ -320,6 +349,7 @@
   "tests/unit/runtime_console_process.cpp": "platform-sensitive",
   "tests/unit/runtime_critical_section.cpp": "platform-sensitive",
   "tests/unit/runtime_dynamic_tls.cpp": "platform-sensitive",
+  "tests/unit/runtime_host_output.cpp": "platform-sensitive",
   "tests/unit/runtime_math_error.cpp": "platform-sensitive",
   "tests/unit/runtime_memory.cpp": "platform-sensitive",
   "tests/unit/runtime_memory_qualification.cpp": "platform-sensitive",
@@ -333,6 +363,8 @@
   "tests/unit/runtime_retirement.cpp": "platform-sensitive",
   "tests/unit/runtime_service_state.cpp": "platform-sensitive",
   "tests/unit/runtime_sleep_adapter.cpp": "platform-sensitive",
+  "tests/unit/runtime_startup_contract.cpp": "platform-sensitive",
   "tests/unit/runtime_startup_info.cpp": "platform-sensitive",
-  "tests/unit/runtime_write.cpp": "platform-sensitive"
+  "tests/unit/runtime_write.cpp": "platform-sensitive",
+  "tests/unit/target.cpp": "platform-sensitive"
 }

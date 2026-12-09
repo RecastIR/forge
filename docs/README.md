@@ -16,6 +16,8 @@ for Apple Silicon.
 ## Develop or embed Forge
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
+- [Host platform contracts](host-architecture.md) separates guest interpretation, native target and build-machine responsibilities, native ABI/product validation, and runtime host mechanisms while retaining the macOS ARM64 production target.
+- [Binary transformation contracts](binary-transformation.md) defines PATCH.1's exact input/plan/stage identities, finite precompilation edit profile, provenance, rollback and qualification requirements. Its bounded model is research only; production integration and executable-content enforcement remain PATCH.2 owner gates.
 - [Guest machine, platform and ABI composition](guest-architecture.md) records the accepted ARCH.1/ARCH.2 boundaries and proposed ARCH.3 reconciliation, configuration freeze model and ARCH.4 implementation specification. Its [current inventory](research/guest-composition-inventory.md), [integration handoffs](research/guest-composition-integration.md), [walkthroughs and rejection matrix](research/guest-composition-current-walkthroughs.md) and [decision ledger](research/guest-composition-decisions.md) distinguish maintainer acceptance, pending work and implemented behavior.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
@@ -63,6 +65,9 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
+- [HOST.1 dependency disposition](research/host-contracts-inventory.md) and [cross-host qualification handoff](research/host-contracts-qualification.md)
+- [HOST.1 implementation validation](research/host-portability/host1-validation.md) records exact local producers, command outcomes and native qualification gaps.
+- [HOST.1a corrections and native qualification](research/host-portability/host1a-validation.md) preserves the original hosted native results and separates corrected-source qualification from historical evidence.
 - [Binary modification, community mods and software preservation (PATCH.0)](research/binary-modification-preservation.md)
 - [Historical PATCH evidence and native artifact validation (PATCH.0a)](research/binary-modification-replay-validation.md)
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)

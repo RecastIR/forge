@@ -2,7 +2,18 @@
 
 ## Status and scope
 
-**EXEC.2b.1 qualification correction:** the reviewed PR head
+**EXEC.2b.2 qualification correction:** the reviewed implementation
+`c81cebd69eabfe90c376b473d1753f729a9ee175` is reconciled with main
+`bcf919aa1ada8b0bf2d7a351b4733ba2110ad061`, including accepted HOST and PATCH work.
+Scenario contracts now bind each selected activation's return discriminator and
+complete outcome to its reviewed fixture role. Terminal observation is required
+at the faulting body's nearest surviving activation after inlining and preserved
+through every enclosing return. The native observers and production propagation
+mechanism are unchanged. The [EXEC.2b.2 ledger](#exec2b2-scenario-specific-return-obligations)
+separates portable controls, retrospective validation of retained native execution,
+and outstanding fresh native/reference qualification. PR #84 remains unmerged.
+
+**Historical EXEC.2b.1 qualification correction:** the reviewed PR head
 [`8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2`](https://github.com/RecastIR/forge/commit/8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2)
 was first reconciled with main
 [`49405676941d95289b7e6fd7d3993eed2519ae0f`](https://github.com/RecastIR/forge/commit/49405676941d95289b7e6fd7d3993eed2519ae0f),
@@ -15,7 +26,7 @@ every native admission and validates exact scenario-specific activation paths.
 Local controls and selected-module checks pass. Corrected macOS Dev, Release and
 Sanitize execution, and independent reference execution/comparison, remain
 separate qualification gates until actual attributable records are retained.
-The [current correction ledger](#exec2b1-correction-evidence) distinguishes them
+The [EXEC.2b.1 correction ledger](#exec2b1-correction-evidence) distinguishes them
 from the reviewed revision's successful historical Dev/Release observations.
 PR #84 remains unmerged; no production mechanism or admission restriction changes.
 
@@ -707,6 +718,201 @@ structural result supplies the missing Darwin or independent reference run.
 Incoming BUILD evidence/log whitespace is retained byte-for-byte; the scoped
 diff against integrated main passes its whitespace check.
 
+## EXEC.2b.2 scenario-specific return obligations
+
+### Reproduced qualification defect
+
+The original v2 scenario paths bound identities, parents, order, multiplicity and
+retirement, but their return events contained only body and activation identities.
+General return consistency allowed a successful, pending C return followed by B
+first exposing the correct fault. The final result and complete activation
+structure could therefore pass without demonstrating the required C boundary.
+
+The defect is reproduced from the actual `direct-baseline-traced` record in
+[Release run 48181347300](https://github.com/RecastIR/forge/actions/runs/48181347300),
+artifact `16228672436`. The control changes only C's first return discriminator
+from `0` to `1` and its seven-field result from the expected fault to pending.
+B, A, managed entry, completion, retirement, effects, counts and identities remain
+unchanged. The exact reviewed v2 validator accepts that trace. This is a synthetic
+negative control derived from retained native observations, not an observed
+production propagation failure.
+[Original trace and reproduced mutation](managed-fault-retirement-qualification/exec2b2-delayed-terminal-reproduction.json)
+
+### Contract and projection
+
+Every projected return now specifies its existing discriminator and a result
+binding. `pending` selects the existing seven-zero result; `expected` selects the
+complete seven-field outcome already supplied by the fixture case. These are
+validation obligations, not additional execution outcomes or lifecycle states.
+
+| Selected boundary | Successful schedule | Terminal schedule at and after the required observation |
+| --- | --- | --- |
+| Guest body | `normal=1`, pending result | `normal=0`, complete expected terminal result |
+| Initializer thunk | `normal=2`, pending result | `normal=2`, complete expected terminal result |
+| Initializer dispatcher | `normal=2`, pending result | `normal=2`, complete expected terminal result |
+| Managed entry | `normal=2`, final successful result | `normal=2`, complete expected terminal result |
+| Managed completion and retirement | Final successful result | Complete expected terminal result |
+
+The reviewed assembly identifies the operation's original guest body before the
+existing activation tree is projected onto the selected module. The nearest
+surviving enclosing activation becomes `terminal_observation`. Its body, ordinal,
+target and original operation body remain explicit in the contract. Nothing is
+inferred from the observed trace. This marks the first required return observation;
+it does not identify or instrument the production publication store.
+
+| Fixture root | Baseline first required observation | Surviving boundary in retained O2 modules |
+| --- | --- | --- |
+| `direct` | Faulting `scalar_c` | Managed entry |
+| `before_call` | Faulting A, before B admission | Managed entry |
+| `indirect` | Faulting `scalar_c` | Managed entry |
+| `runtime` | `runtime_c`, receiving the terminal provider outcome | Managed entry |
+| `runtime_then_fault` | `runtime_then_fault_c`, executing the fault after the runtime effect | Managed entry |
+| `callback` | `scalar_c`, then its thunk and dispatcher | C-target initializer dispatcher |
+| `repeat` | `repeat_c`, containing the faulting REP | Surviving B (`forge_guest_1326`) |
+| `repeat_down` | `repeat_down_c`, containing the faulting REP | Surviving B (`forge_guest_13cb`) |
+| `exit_root` | `exit_c`, receiving explicit process termination | Managed entry |
+
+The optimized callback still distinguishes C and later-initializer targets. Both
+successful dispatcher returns must remain pending; a terminal C dispatcher return
+must preserve the fault and suppress later admission. A fully inlined call chain
+has only the managed-entry obligation. Existing clone, outlining, musttail,
+unsupported wrapper, inventory and call-edge rejections remain unchanged.
+
+The validator checks the applicable return obligation before general consistency
+rules, while retaining the full structural sequence comparison. This makes the
+new negative controls attributable to scenario-specific outcomes rather than a
+different malformed-trace check.
+
+### Positive and negative controls
+
+The observer suite has 44 passing test groups. The added controls cover all nine
+baseline and optimized roots, successful callback bodies/thunks/dispatchers,
+one-level and multi-level delay, successful return at a fault boundary, callback
+outcome loss, delay after inlining, explicit process-exit reclassification, and
+replacement of each outcome field or disappearance at enclosing returns.
+Four additional ordinary-inlining projections retain B, A, a callback thunk or
+the dispatcher as the operation's nearest surviving ancestor.
+
+Each outcome-negative control first validates its positive trace, proves that
+event structure and final retirement remain unchanged, and requires the specific
+scenario-outcome diagnostic. Observed test outcomes are generated independently
+from fixture semantics rather than copied from the contract's result selectors.
+
+The premature-observation control uses successful callback execution: it exposes
+final `RETURNED` at the last thunk or dispatcher while that boundary must remain
+pending. Consistently changing enclosing guest returns to `false` makes this
+trace pass the old general rules. The new contract rejects it at the first wrong
+void return. The admitted terminal fixtures have no earlier successful selected
+activation return before their fault; the control does not invent such a path.
+
+### Evidence succession and retained interpretation
+
+The strengthened scenario schema is `forge.execution-retirement-scenario.v3`.
+Fresh records, producer and manifest use their corresponding
+`forge.execution-retirement*.v3` schemas. The current reference comparator accepts
+only the v3 owner receipt and scenario schema, still requiring exact current
+source identities, complete records and intact stream/pairing evidence. Thirty
+collector/comparator control groups pass, including explicit rejection of v2
+manifest, producer, record and scenario substitutions.
+
+Historical v2 bytes, producer identities, selected modules and contracts retain
+their original interpretation. The exact historical observer, owner-receipt
+validator and dependencies are retained in a digest-bound source archive. A
+separate research replay invokes that historical validator first, reconstructs
+v3 obligations from the retained fixture and selected modules, and invokes the
+same current `validate_trace` used by native qualification. It does not replace
+historical records or set their schema to v3.
+
+The known Release evidence contains 36 records, 196 occurrences and 18 matching
+raw/instrumented pairs. Its reviewed implementation is `c81cebd69eabfe90c376b473d1753f729a9ee175`;
+the actual tested merge is `6a05d5df2babbef12ba3d03bc1c01e3182c9358d`, with the
+same tree `0f085fb757e7018a69a065c51ecee6a09488f625`. All 165 retained files match
+the native manifest. All six mandatory Release CTests passed;
+`guest_process` took 28.6081 seconds. These identities remain historical even
+when their observations pass a stronger retrospective check.
+[Native evidence review](managed-fault-retirement-qualification/exec2b2-release-review.json)
+
+**Retrospective replay passed:** all 36 records / 196 occurrences and all 18
+reconstructed v3 contracts pass. All 18 observed IR modules are byte-identical to
+the retained instrumented modules; removing only the explicit new contract
+fields reproduces each original activation projection exactly. Original effects,
+last-error state, applicable REP stack/progress, authority retirement and all 18
+raw/instrumented pairs still agree. The native-derived delayed-C-return control
+passes the unchanged v2 validator and fails v3 specifically at C's outcome
+obligation. Passing the unchanged v2 contract to the current validator is rejected.
+[Complete replay and original identities](managed-fault-retirement-qualification/exec2b2-native-replay.json)
+
+An independent review reran the replay and produced a byte-identical report.
+The source archive and original Release artifact are pinned before historical
+code is loaded or observations reused. The replay also requires the extracted
+manifest to be byte-identical to that original artifact. The original record
+schema and producer are never rewritten.
+
+To reproduce without any native execution or hosted allocation, extract
+`exec2b2-release-native-diagnostics.zip` to a temporary directory and run:
+
+```sh
+python3 -B docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py \
+  EXTRACTED/forge/forge/build/release/exec-retirement/run-8sev8qbg \
+  REPLAY.json
+```
+
+The [replay tool](managed-fault-retirement-qualification/replay_outcome_contracts.py)
+uses the adjacent preserved historical source archive and is deliberately scoped
+to this reviewed Release artifact. Additional native artifacts require their own
+source, integrity and configuration assessment.
+
+### Integration, qualification and readiness
+
+The main integration retains the accepted HOST/PATCH changes and both CTest
+registrations. It preserves 105 distinct predecessor observation contracts and
+adds 13 `exec2b2.v1` successors, with 31 explicit transitions against each parent.
+All existing form semantics, inputs, expectations, comparison policies and
+qualification requirements remain unchanged.
+[Exact reassessment and retained checks](managed-fault-retirement-qualification/exec2b2-observation-reassessment.json)
+
+Portable governance checks pass: 76 qualification tests, 53 coverage tests, and
+64 evidence tests with one unavailable pinned-Unicorn case explicitly skipped.
+The local `make format-check` attempt is blocked because CMake/LLVM tools are
+absent in this session; `make lint` is blocked by the unprovisioned lint preset.
+Neither is reported as passed. No C++ observer, runtime or compiler source is
+modified by EXEC.2b.2 relative to the accepted integration.
+[Commands, source identities and final qualification ledger](managed-fault-retirement-qualification/exec2b2-validation.json)
+
+The [hosted checkpoint](managed-fault-retirement-qualification/exec2b2-hosted-checkpoint.json)
+at **December 8, 2026, 6:56:49 p.m. EST** records:
+
+| Evidence | Actual status |
+| --- | --- |
+| Historical EXEC.2b.1 Release | Passed six mandatory CTests; complete artifact reviewed and all 196 occurrences retrospectively pass v3 obligations. |
+| Historical EXEC.2b.1 Dev | Queued; no native result available. |
+| Historical EXEC.2b.1 Sanitize | In progress; no completed sanitizer receipt available. |
+| Fresh EXEC.2b.2 Dev / Release / Sanitize | Not run; no additional hosted allocation introduced. |
+| Independent EXEC Windows/Wine captures | Not obtained; no EXEC capture artifact in this run's inventory. |
+| Actual reference-to-native comparison | Not run; capture and applicable native prerequisites remain outstanding. |
+
+The six retained replay-integrity controls also pass: altered source/native
+archives, a different manifest, changed stdout, rewritten producer metadata with
+recomputed manifest hashes, and changed preserved fixture source are rejected.
+[Replay integrity controls](managed-fault-retirement-qualification/exec2b2-replay-integrity-controls.json)
+
+Fresh v3 Dev, Release and sanitizer receipts, independent Windows/Wine captures
+and actual reference-to-native comparisons remain separate requirements. The
+existing v2 run continues independently; no useful job is cancelled or rerun.
+Publication uses a CI-skip commit directive to avoid allocating another macOS cycle
+for this portable correction. Workflow definitions, job budgets, mandatory tests
+and acceptance gates are unchanged; the next normal qualification cycle must
+exercise the integrated v3 implementation.
+
+**EXEC.2b is not yet ready for complete acceptance, and EXEC.2c's qualified-native
+dependency remains open.** Retrospective validation establishes only the observed
+historical executions under the strengthened validator. It does not execute the
+new integrated HOST/compiler sources. Source-level EXEC.2c planning may proceed
+with that dependency explicit. The accepted cleanup-error finding is unchanged:
+retirement failure can replace the primary result while environment integrity
+remains uncertain. Dedicated EXEC/HOST work must address that limitation before
+resumable or selective-abandonment capabilities are admitted.
+
 ## Cross-track reconciliation
 
 | Track | Consequence and required handoff |
@@ -734,19 +940,20 @@ Inputs: [EXEC.1](guest-execution-state-research.md),
 
 | Priority | Finding / disposition | Next work |
 | --- | --- | --- |
-| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. Historical Dev/Release execution passes under the original observer; corrected admission and scenario controls pass locally. | Complete attributable corrected Dev/Release/Sanitize paired execution and independent ordinary-success comparisons before accepting the corrected qualification. |
+| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. EXEC.2b.1 Release observations retrospectively pass the EXEC.2b.2 return obligations; portable admission, scenario and outcome controls pass. | Complete fresh integrated v3 Dev/Release/Sanitize paired execution and independent ordinary-success comparisons before accepting the corrected qualification. |
 | P0 | Cleanup error can replace primary result and leave integrity uncertain; explicitly unresolved. | Dedicated EXEC/HOST design for primary/secondary observation and unsafe-environment handling; then deterministic safe failure qualification. |
 | P1 | Public result lacks general IP, width, execution identity and complete architectural state. | EXEC.2c chooses concrete consumers/publication points with MEM fault attribution; no in-place ABI growth. |
 | P1 | Terminal return leaves guest protections that cannot support a continuing ancestor. | MEM.3/EXEC must distinguish surviving and abandoned frame/stack incarnations before selective unwind/retry. |
 | P1 | Optimized native activations differ from guest call depth. | Publication contracts stay independent of native frame geometry; inspect actual generated variants. |
 | P2 | Arbitrary exceptions/signals, foreign-thread callbacks and async work lack qualified cleanup bridges. | Defer to named EXEC/CONC/IO/HOST consumers; no speculative machinery here. |
 
-**EXEC.2b acceptance and EXEC.2c readiness remain blocked pending corrected native
-qualification.** The old observer's Dev/Release results cannot discharge the
-strengthened admission/scenario requirements. Source-only
-planning of publication/reconstruction boundaries can proceed, but the generated
-paths still require the native rows above before their architectural dependency
-is accepted. Runtime retirement tests do not authorize
+**EXEC.2b acceptance and EXEC.2c readiness remain blocked pending fresh integrated
+v3 native qualification and independent reference comparison.** Original v1
+observations lack the corrected admission/scenario fields. The retained v2
+Release observations are sufficient for the separately recorded retrospective
+return-obligation replay, but do not execute the newly integrated producer.
+Source-only planning of publication/reconstruction boundaries can proceed with
+that dependency explicit. Runtime retirement tests do not authorize
 resumption, guest handler dispatch, cleanup-error recovery or reuse of a faulted
 occurrence. EXEC.2c should distinguish diagnostic inspection from permission to
 edit state or execute a continuation and keep blocked dependencies visible.

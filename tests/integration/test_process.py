@@ -109,7 +109,7 @@ def retirement_evidence():
                "tests/support/process.cpp", "tests/support/abi_services.h",
                "tests/fixtures/executable-execution-retirement.s", "tests/fixtures/generate.py")
     producer = dict(
-        schema="forge.execution-retirement-producer.v2",
+        schema="forge.execution-retirement-producer.v3",
         revision=run("git", "-C", root, "rev-parse", "HEAD").strip(),
         tree=run("git", "-C", root, "rev-parse", "HEAD^{tree}").strip(),
         dirty=bool(run("git", "-C", root, "status", "--porcelain", "--untracked-files=no").strip()),
@@ -202,7 +202,7 @@ class ProcessExecution(unittest.TestCase):
         evidence["complete"] = True
 
     def finish_retirement_evidence(self, evidence):
-        manifest = dict(schema="forge.execution-retirement-manifest.v2",
+        manifest = dict(schema="forge.execution-retirement-manifest.v3",
                         complete=evidence.get("complete", False), configuration=evidence["configuration"],
                         producer=evidence["producer"], records=[row["record_path"] for row in evidence["records"]],
                         files=sorted(evidence["files"].values(), key=lambda row: row["path"]))
@@ -245,7 +245,7 @@ class ProcessExecution(unittest.TestCase):
                         args = [str(value) for case in cases for value in (case["address"], case["count"])]
                         record_name = prefix + ("-traced" if traced else "-raw")
                         record = dict(
-                            schema="forge.execution-retirement.v2", root=root, variant=variant.name,
+                            schema="forge.execution-retirement.v3", root=root, variant=variant.name,
                             traced=traced, producer_sha256=evidence["producer"]["sha256"],
                             configuration=evidence["configuration"], record_path=record_name + ".record.json",
                             pe_sha256=hashlib.sha256(pe_bytes).hexdigest(), selected_ir=selected,

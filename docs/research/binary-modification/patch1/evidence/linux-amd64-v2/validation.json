@@ -1,0 +1,711 @@
+{
+  "artifacts": {
+    "authored-whitespace.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "authored-whitespace.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bundle-verification.stderr": {
+      "length": 81,
+      "sha256": "5a93f03d55904ce6060eecbf8922b584dbfb60a0f074878c43fa4abfd4c67bdf"
+    },
+    "bundle-verification.stdout": {
+      "length": 233,
+      "sha256": "62236f9e18a940bde0c05739f2e9f12b097dc5d82984af74a37e47b8754b4d40"
+    },
+    "documentation-checker.py": {
+      "length": 2337,
+      "sha256": "a191c5e7bb51f7376114df54a0a3236547925e4c94c3734f45156b0377720292"
+    },
+    "documentation-links.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "documentation-links.stdout": {
+      "length": 129,
+      "sha256": "59cc7bc24f72251cc98919967cfaa33d19ba2e68162343251de1518be94d4d93"
+    },
+    "earlier-research-preservation.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "earlier-research-preservation.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format-check.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format-check.stdout": {
+      "length": 205,
+      "sha256": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12"
+    },
+    "go-build.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-build.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-test-f1.jsonl": {
+      "length": 24027,
+      "sha256": "04eddb0227b989b727b76a369e17c31d37feffc61da85e56886dae62a7ac6eb8"
+    },
+    "go-test-f1.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-test-f2.jsonl": {
+      "length": 26190,
+      "sha256": "8a400b16a1764771e59cea302b489670c804a976dd3c441b7e48a1550519da7b"
+    },
+    "go-test-f2.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-test.jsonl": {
+      "length": 270843,
+      "sha256": "3f9e43f0fd88c1b2af0650798dd75b738199e2882911f2b3bbbf2c6a298f2c49"
+    },
+    "go-test.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-vet.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-vet.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gofmt.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gofmt.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-preservation.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-preservation.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-tests.stderr": {
+      "length": 4377,
+      "sha256": "b89855de63e88042727a27597da7b3e309076d55b8ff834298503dfd4b0da5e8"
+    },
+    "history-tests.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint.stderr": {
+      "length": 141,
+      "sha256": "89e4b44bc93cbc116b9cb15f63c343733fa766d3888eaf53fa338c495726741f"
+    },
+    "lint.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-replay.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-replay.stdout": {
+      "length": 1589,
+      "sha256": "ae23a5d7ebe71b4c439f701d73c64fa7dbedcc534df144f3d2cdb1ee3cd67797"
+    },
+    "report.json": {
+      "length": 1155036,
+      "sha256": "82c1addf92a06493cff621fadc473950741ec5ca503b3b4b96febf8d9e14a889"
+    },
+    "repro-f1/command.json": {
+      "length": 980,
+      "sha256": "6c7b04c95cb3205ffe2c492c8efce733cf7d8cb4bd28673e2af11f1afcb96d4d"
+    },
+    "repro-f1/go-test.jsonl": {
+      "length": 1655,
+      "sha256": "3f397183e1ec2ad8bb8f420e7f58c730601fd4e78f29af00fa1e166dee313cca"
+    },
+    "repro-f1/go-test.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repro-f1/producer-source-identities.json": {
+      "length": 1997,
+      "sha256": "62f0de84c7bdc62af285e34b0db782fe8b8d9c18fdb32fab303adab1d1315262"
+    },
+    "repro-f1/reproduction.json": {
+      "length": 23426,
+      "sha256": "8e18942a18c0acaf96ff790db91e1740bec43d80bdc008fa69b12a393584552a"
+    },
+    "repro-f1/source/experiments.go": {
+      "length": 18068,
+      "sha256": "728d6c38eaba6636b6c4304f1d750971d0efed96731ed5fa59035f468a597bce"
+    },
+    "repro-f1/source/fixture.go": {
+      "length": 5684,
+      "sha256": "af2626254b2e0b1a7836ee96518d96cc0d83fc7e166ffdd87e6af5fe27fbf891"
+    },
+    "repro-f1/source/identity.go": {
+      "length": 4627,
+      "sha256": "845ea8aa52343e4fe7213ca9158ccd159e31c6b3d42113d7bc28267104ec536b"
+    },
+    "repro-f1/source/main.go": {
+      "length": 4143,
+      "sha256": "ef77ed3c8c646dc12aa648006deb742fcf6146de14f3bb3d12ece5f9deb5148b"
+    },
+    "repro-f1/source/model_test.go": {
+      "length": 13581,
+      "sha256": "da196c7c44681f1d820120ee27d078a685ccddb89d9e4d1f4bb7818593bed028"
+    },
+    "repro-f1/source/plan.go": {
+      "length": 20120,
+      "sha256": "8fc5167af3cf84aa19a3552e5b81bf32fe4379fe01b3bcf4c34baba4c7b8989b"
+    },
+    "repro-f1/source/qualification.go": {
+      "length": 12971,
+      "sha256": "99788afbe992e3b08af798d2a5b9cf9d0f4c0bb963f963416c7d104867b38d49"
+    },
+    "repro-f1/source/qualification_test.go": {
+      "length": 8119,
+      "sha256": "e154c2804aba01d8d3c7b8446c27d8e85a88dd44e25b835afcde132f1eed971f"
+    },
+    "repro-f1/source/reproduction_f1_test.go": {
+      "length": 2710,
+      "sha256": "ac680fd797e643eb18de8d18573cf729b63a606162a4762bcef61acbdf26e52d"
+    },
+    "repro-f2/command.json": {
+      "length": 912,
+      "sha256": "0ef627afc26124c65a41faafd3897436a2e1837510cdccb77a25de81af13ddbf"
+    },
+    "repro-f2/go-test.jsonl": {
+      "length": 1729,
+      "sha256": "37809f4d4d04968a5062071f34a98d8026bbba45fcf410889662ca32af3e1d44"
+    },
+    "repro-f2/go-test.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repro-f2/producer-source-identities.json": {
+      "length": 3963,
+      "sha256": "dee2dcc7e4f9ac4a6e57cf9f597ba8b80192d9b26bd0f59d934e40e5f165edd9"
+    },
+    "repro-f2/reproduction.json": {
+      "length": 1019,
+      "sha256": "4e776b5d1845380c8b87ba2d9ba6be85f1e9a1838fc6a1ca08a23c120391a14d"
+    },
+    "repro-f2/source/experiments.go": {
+      "length": 18068,
+      "sha256": "728d6c38eaba6636b6c4304f1d750971d0efed96731ed5fa59035f468a597bce"
+    },
+    "repro-f2/source/fixture.go": {
+      "length": 5684,
+      "sha256": "af2626254b2e0b1a7836ee96518d96cc0d83fc7e166ffdd87e6af5fe27fbf891"
+    },
+    "repro-f2/source/historical_f2_test.go": {
+      "length": 2091,
+      "sha256": "6a7d65e5c46b44032496068f1c319ce32bb988e3460a3ae09a49592ab08e2d12"
+    },
+    "repro-f2/source/identity.go": {
+      "length": 4708,
+      "sha256": "5e6028be999256ec26ef9c92333f0346691fe49ce80d73eb3c49a90023d79a57"
+    },
+    "repro-f2/source/main.go": {
+      "length": 4143,
+      "sha256": "ef77ed3c8c646dc12aa648006deb742fcf6146de14f3bb3d12ece5f9deb5148b"
+    },
+    "repro-f2/source/model_test.go": {
+      "length": 13581,
+      "sha256": "da196c7c44681f1d820120ee27d078a685ccddb89d9e4d1f4bb7818593bed028"
+    },
+    "repro-f2/source/plan.go": {
+      "length": 20120,
+      "sha256": "8fc5167af3cf84aa19a3552e5b81bf32fe4379fe01b3bcf4c34baba4c7b8989b"
+    },
+    "repro-f2/source/qualification.go": {
+      "length": 12971,
+      "sha256": "99788afbe992e3b08af798d2a5b9cf9d0f4c0bb963f963416c7d104867b38d49"
+    },
+    "repro-f2/source/qualification_test.go": {
+      "length": 8119,
+      "sha256": "e154c2804aba01d8d3c7b8446c27d8e85a88dd44e25b835afcde132f1eed971f"
+    }
+  },
+  "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "captured_utc": "2026-12-08T22:09:34.928485+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "test",
+        "-count=1",
+        "-json",
+        "."
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.351722,
+      "exit_code": 0,
+      "id": "go-test",
+      "stderr": "go-test.stderr",
+      "stdout": "go-test.jsonl"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "test",
+        "-count=1",
+        "-json",
+        "-run",
+        "^TestProvenanceFiniteInventory$",
+        "."
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.199805,
+      "exit_code": 0,
+      "id": "go-test-f1",
+      "stderr": "go-test-f1.stderr",
+      "stdout": "go-test-f1.jsonl"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "test",
+        "-count=1",
+        "-json",
+        "-run",
+        "^TestBoundedWorkFiniteInventory$",
+        "."
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.180079,
+      "exit_code": 0,
+      "id": "go-test-f2",
+      "stderr": "go-test-f2.stderr",
+      "stdout": "go-test-f2.jsonl"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "vet",
+        "."
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.11171,
+      "exit_code": 0,
+      "id": "go-vet",
+      "stderr": "go-vet.stderr",
+      "stdout": "go-vet.stdout"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "build",
+        "-o",
+        "/tmp/patch1a-model",
+        "."
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.372814,
+      "exit_code": 0,
+      "id": "go-build",
+      "stderr": "go-build.stderr",
+      "stdout": "go-build.stdout"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/gofmt",
+        "-l",
+        "bounded_work.go",
+        "bounded_work_experiments.go",
+        "bounded_work_test.go",
+        "experiments.go",
+        "fixture.go",
+        "identity.go",
+        "main.go",
+        "model_test.go",
+        "plan.go",
+        "provenance.go",
+        "provenance_experiments.go",
+        "provenance_legacy.go",
+        "provenance_test.go",
+        "qualification.go",
+        "qualification_test.go"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.013987,
+      "exit_code": 0,
+      "id": "gofmt",
+      "stderr": "gofmt.stderr",
+      "stdout": "gofmt.stdout"
+    },
+    {
+      "argv": [
+        "/tmp/patch1a-model"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 0.047809,
+      "exit_code": 0,
+      "id": "model",
+      "stderr": "model.stderr",
+      "stdout": "report.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "test_history.py"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1",
+      "elapsed_seconds": 26.127103,
+      "exit_code": 0,
+      "id": "history-tests",
+      "stderr": "history-tests.stderr",
+      "stdout": "history-tests.stdout"
+    },
+    {
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 2.177731,
+      "exit_code": 0,
+      "id": "format-check",
+      "stderr": "format-check.stderr",
+      "stdout": "format-check.stdout"
+    },
+    {
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.03792,
+      "exit_code": 2,
+      "id": "lint",
+      "stderr": "lint.stderr",
+      "stdout": "lint.stdout"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/c887b3668e9c/forge/docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/workspace/scratch/c887b3668e9c/forge",
+        "--producer",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "--capture",
+        "77327eff401cc129d09e692cc413d66849a65e80",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "--applicability",
+        "09bb6df109dc975fda34092dbb67e635f4282b59"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.379771,
+      "exit_code": 0,
+      "id": "original-replay",
+      "stderr": "original-replay.stderr",
+      "stdout": "original-replay.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.006187,
+      "exit_code": 0,
+      "id": "bundle-verification",
+      "stderr": "bundle-verification.stderr",
+      "stdout": "bundle-verification.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+        "--",
+        "docs/research/binary-modification/patch1/inventory-v1.json",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/validation/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/history",
+        "docs/research/binary-modification/patch1/validation.md"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.004858,
+      "exit_code": 0,
+      "id": "historical-preservation",
+      "stderr": "historical-preservation.stderr",
+      "stdout": "historical-preservation.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "--",
+        "docs/research/binary-modification",
+        ":!docs/research/binary-modification/patch1",
+        "docs/research/binary-modification-preservation.md",
+        "docs/research/binary-modification-contracts.md",
+        "docs/research/binary-modification-ecosystem.md",
+        "docs/research/binary-modification-validation.md",
+        "docs/research/binary-modification-replay-validation.md"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.0044,
+      "exit_code": 0,
+      "id": "earlier-research-preservation",
+      "stderr": "earlier-research-preservation.stderr",
+      "stdout": "earlier-research-preservation.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "49405676941d95289b7e6fd7d3993eed2519ae0f"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.021183,
+      "exit_code": 0,
+      "id": "authored-whitespace",
+      "stderr": "authored-whitespace.stderr",
+      "stdout": "authored-whitespace.stdout"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/c887b3668e9c/patch1a-work/check_documentation.py",
+        "/workspace/scratch/c887b3668e9c/forge"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "elapsed_seconds": 0.316416,
+      "exit_code": 0,
+      "id": "documentation-links",
+      "stderr": "documentation-links.stderr",
+      "stdout": "documentation-links.stdout"
+    }
+  ],
+  "correction_review": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+  "environment": {
+    "CGO_ENABLED": "0",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GO111MODULE": "off",
+    "GOCACHE": "/tmp/patch1a-go-cache",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTMPDIR": "/tmp/patch1a-go-tmp",
+    "GOTOOLCHAIN": "local",
+    "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": {
+    "git_version": "git version 2.56.1",
+    "go_binary": {
+      "length": 17256487,
+      "path": "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+      "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+    },
+    "go_version": "go version go1.27.4 linux/amd64",
+    "gofmt_binary": {
+      "length": 3144728,
+      "path": "/workspace/scratch/70f382e54468/toolchains/go/bin/gofmt",
+      "sha256": "96d48ae3c8754e4a10e8f5ec2472d1344767d276e0ba6e94948c00cf8558e378"
+    },
+    "machine": "x86_64",
+    "model_binary": {
+      "length": 4965730,
+      "path": "/tmp/patch1a-model",
+      "retained": false,
+      "sha256": "d12f2b75c1e95dd7f9e5eb7d5a92f358a053a959e22dcba17e1a5c43b21f5054"
+    },
+    "python_version": "3.12.16",
+    "release": "6.18.64",
+    "system": "Linux"
+  },
+  "lanes": [
+    {
+      "id": "forge-original",
+      "reason": "Research model only; ordinary Forge PE admission and recovery not invoked.",
+      "status": "not-executed"
+    },
+    {
+      "id": "forge-derived",
+      "reason": "Production immutable derived-input integration does not exist at the audited baseline.",
+      "status": "not-executed"
+    },
+    {
+      "id": "windows-reference",
+      "reason": "No Windows reference execution is performed by this research specification.",
+      "status": "not-executed"
+    },
+    {
+      "id": "darwin-original",
+      "reason": "No unmodified Forge-produced macOS ARM64 artifact is executed.",
+      "status": "not-executed"
+    },
+    {
+      "id": "darwin-derived",
+      "reason": "No modified Forge-produced macOS ARM64 artifact is executed.",
+      "status": "not-executed"
+    },
+    {
+      "id": "publication-failure",
+      "reason": "Private-buffer atomicity does not exercise filesystem output replacement or crash durability.",
+      "status": "not-executed"
+    },
+    {
+      "id": "sealed-code",
+      "reason": "MEM.G10 enforcement and runtime access-path qualification remain owning-track obligations.",
+      "status": "not-executed"
+    }
+  ],
+  "limitations": [
+    "All instruction, transaction and qualification observations are bounded Go models, not native guest execution.",
+    "The independent synthetic PE specimen and finite metadata inventory do not establish general PE parsing or ordinary-data classification.",
+    "Original and modified modeled observations remain separate; no CPU support ledger or production admission is updated.",
+    "Transformation identity and reproducible bytes do not establish reproducible native compilation, execution attestation or distribution rights.",
+    "No production compiler/runtime, workflow, public manifest, cache, dynamic mutation or new target support is introduced.",
+    "Legacy reproductions describe the original observer and failure-path defects; corrected v2 observations do not reinterpret v1 evidence.",
+    "Deterministic work counters cover the finite model processing path; they do not qualify general PE parser complexity or native resource enforcement.",
+    "The native Go model executable is identified but not retained; historical replay never executes it.",
+    "Tool identities and retained outcomes do not establish a hermetic toolchain or execution attestation.",
+    "C++ lint lacks the provisioned lint preset; no production C++ source changes are included.",
+    "Host paths, timings and diagnostic counters are not semantic transformation identities."
+  ],
+  "producer": "09bb6df109dc975fda34092dbb67e635f4282b59",
+  "producer_files": {
+    "docs/binary-transformation.md": {
+      "length": 58262,
+      "sha256": "3eaadba88aeb01b8202bee3f31461b7eb67dcd6c52bdf5d4789c405b8af9b90a"
+    },
+    "docs/research/binary-modification/historical_history.py": {
+      "length": 7452,
+      "sha256": "dde406f231115949de174ce485bbd6401e8aeeab2189115c20cee4b9d6602a72"
+    },
+    "docs/research/binary-modification/patch1/bounded_work.go": {
+      "length": 11683,
+      "sha256": "bdd5f2802661a9135ddb1acbdd2cab55ba5e743934a78a7f1191a323515dd0e0"
+    },
+    "docs/research/binary-modification/patch1/bounded_work_experiments.go": {
+      "length": 8926,
+      "sha256": "af5110e2da6a419f43fb8bbf9237077c464763eec6c2a8b85707f8a3b9e1fa1a"
+    },
+    "docs/research/binary-modification/patch1/bounded_work_test.go": {
+      "length": 7776,
+      "sha256": "1262d96b399b65d56542e3d4833ad02cf7ec778c7db92e8a12d51dd66e02c95c"
+    },
+    "docs/research/binary-modification/patch1/experiments.go": {
+      "length": 19159,
+      "sha256": "53900af1b5b53169610110b98f1fc540574a5f64331d8b66c4a2eb01ef4db4d7"
+    },
+    "docs/research/binary-modification/patch1/fixture.go": {
+      "length": 5936,
+      "sha256": "502e63d5b2b6d91b8537744af79ff063d3360903263688f59624497d422fea5b"
+    },
+    "docs/research/binary-modification/patch1/identity.go": {
+      "length": 4743,
+      "sha256": "608165da5970a5882ce823277b882943d5ab6a4f5d6e1ca331b98693b8901e01"
+    },
+    "docs/research/binary-modification/patch1/inventory-v1.json": {
+      "length": 4077,
+      "sha256": "b3e53a107222b096948a109380722c6d3ecfc22694e7fee2a7314f2aef24d4fe"
+    },
+    "docs/research/binary-modification/patch1/inventory-v2.json": {
+      "length": 6841,
+      "sha256": "57a4fe8b80891fa1376a983c944f017df51b3dfda65b63622a22270eb6bf5f89"
+    },
+    "docs/research/binary-modification/patch1/main.go": {
+      "length": 5542,
+      "sha256": "f7f5cb73c06b4984a45f320a997f5f69f41e9d9a3984db750ad11ccbfb2c11fa"
+    },
+    "docs/research/binary-modification/patch1/model_test.go": {
+      "length": 14338,
+      "sha256": "bd87959be92ba6896e74383cc4acfef43579ba94b08770e91b0e8efac3e39b76"
+    },
+    "docs/research/binary-modification/patch1/plan.go": {
+      "length": 20325,
+      "sha256": "e55a9726c50804440abfcff8a776054f52ca2dddb6e3772df14e22d357832119"
+    },
+    "docs/research/binary-modification/patch1/provenance.go": {
+      "length": 6067,
+      "sha256": "705c1743f0d7eb19bffe9c9567b01c7d1e83e97adea05b68715529308d0f43f3"
+    },
+    "docs/research/binary-modification/patch1/provenance_experiments.go": {
+      "length": 8054,
+      "sha256": "75b3246ab72c93d3d950c9dac1732477377d81b9853cc5b31178eec5a219678f"
+    },
+    "docs/research/binary-modification/patch1/provenance_legacy.go": {
+      "length": 5468,
+      "sha256": "ab5b90995d63fafb747598841f62991861e8ced7edf80ed031f84789d8b388a8"
+    },
+    "docs/research/binary-modification/patch1/provenance_test.go": {
+      "length": 8080,
+      "sha256": "029e70eab83430686fac9b1fd725d9b5c927fd397231abeb8cc53d8b199d6aa4"
+    },
+    "docs/research/binary-modification/patch1/qualification.go": {
+      "length": 18100,
+      "sha256": "cd791301f8c3edeea19972ae7292dac0d8dbc4ea57347104f1de11f31d0644f6"
+    },
+    "docs/research/binary-modification/patch1/qualification_test.go": {
+      "length": 8337,
+      "sha256": "be309c72e739c9cc82ff9d2e01bd42b6e4392d686077cd39f1a17882ed1525b9"
+    },
+    "docs/research/binary-modification/patch1/test_history.py": {
+      "length": 56427,
+      "sha256": "1ce00ae95f581e0da14222b1ed840f073b7992c3b1fcd5b8187d4b7435ce05f6"
+    },
+    "docs/research/binary-modification/patch1/verify_history.py": {
+      "length": 68818,
+      "sha256": "9e87bed0e459d972c854dd97c468212c6f1ca79809d9d717542f4780283d94b7"
+    },
+    "docs/research/evidence_revisions.py": {
+      "length": 8263,
+      "sha256": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    }
+  },
+  "reconciled_main": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+  "reproductions": {
+    "f1": {
+      "directory": "repro-f1",
+      "source_revision": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67"
+    },
+    "f2": {
+      "directory": "repro-f2",
+      "source_revision": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67"
+    }
+  },
+  "schema": "PATCH.1a/evidence-v2",
+  "summary": {
+    "bounded_work_cases": 22,
+    "core_cases": 62,
+    "go_failures_or_skips": 0,
+    "go_subtests": 219,
+    "provenance_cases": 20,
+    "qualification_cases": 8,
+    "top_level_go_tests": 30
+  }
+}

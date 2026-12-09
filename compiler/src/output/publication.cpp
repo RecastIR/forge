@@ -4,6 +4,8 @@
 
 #include "diagnostic.h"
 #include "pe/image.h"
+#include "target/configuration.h"
+#include "target/native_abi.h"
 
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/ADT/SmallString.h"
@@ -154,7 +156,11 @@ namespace forge {
                    const fs::path &output, CompilationProfile *profile) {
         CompilationPhase phase(profile, CompilationStage::IRSerialization);
         try {
-            writeAndReplace(module, checkedOutputDestination(input, output));
+            const auto destination = checkedOutputDestination(input, output);
+            const auto target = resolveNativeTarget();
+            target.validateModule(module);
+            validateNativeABI(module);
+            writeAndReplace(module, destination);
 
             if (profile) {
                 profile->recordArtifact(CompilationArtifact::SerializedIR, output);

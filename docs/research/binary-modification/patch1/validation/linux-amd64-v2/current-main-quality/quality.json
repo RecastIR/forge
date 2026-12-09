@@ -1,0 +1,39 @@
+{
+  "schema": "PATCH.1a/post-reconciliation-quality-v1",
+  "checked_commit": "192dba43a347735aa2d706a488228a1c7410daca",
+  "checked_tree": "85fb2530ad714ee59fb1403f488b8114c5454e77",
+  "reconciled_main": "7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf",
+  "finished_at_utc": "2026-12-08T22:23:24.217949+00:00",
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "commands": [
+    {
+      "id": "format-check",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "exit_code": 0,
+      "elapsed_seconds": 2.348,
+      "stdout": "format-check.stdout",
+      "stderr": "format-check.stderr"
+    },
+    {
+      "id": "lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "exit_code": 2,
+      "elapsed_seconds": 0.052,
+      "stdout": "lint.stdout",
+      "stderr": "lint.stderr"
+    }
+  ],
+  "scope": "Repository formatting and lint availability after main reconciliation. No native execution or production qualification."
+}

@@ -301,7 +301,7 @@ class RetirementReferenceTests(unittest.TestCase):
             return identity
 
         producer = retain("producer.json", dict(
-            schema="forge.execution-retirement-producer.v2", revision="a" * 40, tree="b" * 40,
+            schema="forge.execution-retirement-producer.v3", revision="a" * 40, tree="b" * 40,
             dirty=False, host=dict(system="Darwin", machine="arm64"), configuration="Debug",
             sanitizers_cache_value="OFF", sanitizers_requested=False, generated_objects_sanitized=False,
             sources_sha256=self.sources, cmake_cache_sha256="c" * 64,
@@ -313,7 +313,7 @@ class RetirementReferenceTests(unittest.TestCase):
                 prefix = f"{root}-{'baseline' if variant == 'retirement.ll' else 'optimized'}"
                 selected = retain(prefix + ".selected.ll", b"synthetic selected IR\n")
                 observed = retain(prefix + ".observed.ll", b"synthetic observed IR\n")
-                contract = dict(root=root, synthetic=True)
+                contract = dict(schema="forge.execution-retirement-scenario.v3", root=root, synthetic=True)
                 contract_identity = retain(prefix + ".contract.json", contract)
                 for traced in (False, True):
                     name = prefix + ("-traced" if traced else "-raw")
@@ -321,7 +321,7 @@ class RetirementReferenceTests(unittest.TestCase):
                                  effects=list(range(8)), last_error=81, stack=[[0, 0]] * 4,
                                  active=0, routing=0, callback=0, stacks=0, progress=[0, 0, 0])
                     record = dict(
-                        schema="forge.execution-retirement.v2", root=root, variant=variant, traced=traced,
+                        schema="forge.execution-retirement.v3", root=root, variant=variant, traced=traced,
                         producer_sha256=producer["sha256"], configuration="Debug",
                         record_path=name + ".record.json", pe_sha256=run.sha256(self.fixture),
                         selected_ir=selected, ir_sha256=(observed if traced else selected)["sha256"],
@@ -335,7 +335,7 @@ class RetirementReferenceTests(unittest.TestCase):
                         stderr=retain(name + ".stderr", b""))
                     records.append(record["record_path"])
                     retain(record["record_path"], record)
-        manifest = dict(schema="forge.execution-retirement-manifest.v2", complete=True,
+        manifest = dict(schema="forge.execution-retirement-manifest.v3", complete=True,
                         configuration="Debug", producer=producer, records=records,
                         files=sorted(files.values(), key=lambda row: row["path"]))
         (native / "manifest.json").write_text(json.dumps(manifest))
@@ -423,8 +423,32 @@ class RetirementReferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             execution_retirement.compare(native, reference)
 
+    def test_historical_schemas_cannot_supply_current_return_obligations(self):
+        native, reference = self.paired_observations()
+        manifest = json.loads((native / "manifest.json").read_bytes())
+        manifest["schema"] = "forge.execution-retirement-manifest.v2"
+        (native / "manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "manifest is incomplete or unsupported"):
+            execution_retirement.compare(native, reference)
+
+        native, reference = self.paired_observations()
+        self.record_change(native, "direct-baseline-raw.record.json",
+                           lambda record: record.update(schema="forge.execution-retirement.v2"))
+        with self.assertRaisesRegex(ValueError, "declared scenario"):
+            execution_retirement.compare(native, reference)
+
+        native, reference = self.paired_observations()
+        contract = dict(root="direct", synthetic=True)
+        identity = self.replace_retained(native, "direct-baseline.contract.json", contract)
+        for variant in ("raw", "traced"):
+            self.record_change(native, f"direct-baseline-{variant}.record.json",
+                               lambda record: record.update(contract=contract, contract_identity=identity))
+        with self.assertRaisesRegex(ValueError, "lacks v3 return outcome obligations"):
+            execution_retirement.compare(native, reference)
+
     def test_comparison_binds_source_revision_and_producer_configuration(self):
         for key, value in (("revision", "not-a-commit"), ("dirty", True),
+                           ("schema", "forge.execution-retirement-producer.v2"),
                            ("configuration", "Release"), ("sanitizers_requested", True),
                            ("sources_sha256", self.sources | {"tests/support/process.cpp": "0" * 64})):
             native, reference = self.paired_observations()
