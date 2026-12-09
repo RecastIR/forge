@@ -445,7 +445,7 @@ namespace {
                 sizeAt(space, base + page) == 2 * page);
         REQUIRE(space.realizedRanges().size() == 1 && space.omittedRealizations().empty());
 
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.pageRuns().empty() && space.realizedRanges().empty() &&
                 space.omittedRealizations().empty());
     }

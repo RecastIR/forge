@@ -54,10 +54,11 @@ namespace forge::test {
             uint64_t imageOffset(const Trace &trace);
             TraceAddress address(const Trace &trace, uint64_t room);
             TraceOp op(const Trace &trace);
+            TraceOp reservationOp(const Trace &trace);
 
             research::SplitMix random;
             uint64_t seed;
-            std::vector<std::pair<std::string, uint64_t>> blocks;
+            std::vector<std::pair<std::string, uint64_t>> blocks, reservations;
             unsigned names = 0;
         };
 
@@ -191,6 +192,15 @@ namespace forge::test {
         // An address with at least room bytes before the end of its image or heap block,
         // often inside a heap block or a row, whose bytes are lent.
         TraceAddress Generator::address(const Trace &trace, uint64_t room) {
+            // A reservation's bytes are reserved without access, so every access there faults.
+            if (!reservations.empty() && chance(10)) {
+                const auto &[name, size] = reservations[below(reservations.size())];
+
+                if (size >= room) {
+                    return {name, static_cast<int64_t>(below(size - room + 1))};
+                }
+            }
+
             if (!blocks.empty() && chance(25)) {
                 const auto &[name, size] = blocks[below(blocks.size())];
 
@@ -213,8 +223,63 @@ namespace forge::test {
             return {"image", static_cast<int64_t>(offset)};
         }
 
+        // A bounded reservation, mostly at a chosen base, or a release of one.
+        TraceOp Generator::reservationOp(const Trace &trace) {
+            TraceOp next;
+
+            if (!reservations.empty() && chance(35)) {
+                const auto index = below(reservations.size());
+                next.operation = TraceOperation::Release;
+                // An interior address or the image base names no reservation.
+                next.address =
+                    chance(85)
+                        ? TraceAddress{reservations[index].first, 0}
+                        : (chance(50) ? TraceAddress{reservations[index].first, INT64_C(0x10000)}
+                                      : TraceAddress{"image", 0});
+
+                // A later release of the same reservation is invalid.
+                if (chance(80)) {
+                    reservations.erase(reservations.begin() + static_cast<std::ptrdiff_t>(index));
+                }
+
+                return next;
+            }
+
+            next.operation = TraceOperation::Reserve;
+            next.name = "v" + std::to_string(names++);
+            next.size = (1 + (chance(80) ? below(16) : below(64))) * modelPage;
+
+            // Rarely a size that is not whole pages, which validation refuses.
+            if (chance(3)) {
+                next.size = chance(50) ? 0 : next.size - 1;
+            }
+
+            if (chance(30)) {
+                // Explicit bases: the image's own range, the lowest user granule, a high
+                // granule, an unaligned address and the last granules of the envelope.
+                const TraceAddress bases[]{
+                    {"image", 0},
+                    {"image", static_cast<int64_t>((trace.image.size + 0xffff) & ~0xffffULL)},
+                    {"", INT64_C(0x10000)},
+                    {"", INT64_C(0x7ff000000000)},
+                    {"", INT64_C(0x20001000)},
+                    {"", INT64_C(0x7ffffffe0000)},
+                    {"", INT64_C(0x7fffffff0000)}};
+                next.placed = true;
+                next.address = bases[below(std::size(bases))];
+            }
+
+            reservations.emplace_back(next.name, std::max<uint64_t>(next.size, 1));
+            return next;
+        }
+
         TraceOp Generator::op(const Trace &trace) {
             TraceOp next;
+
+            if (chance(8)) {
+                return reservationOp(trace);
+            }
+
             const auto roll = below(100);
 
             if (roll < 25) {
@@ -295,8 +360,10 @@ namespace forge::test {
                     }
                 }
             } else if (roll < 95) {
-                next.operation = TraceOperation::Inject;
-                next.number = 1 + below(6);
+                // Most injections target allocations; some target the host mapping of a
+                // reservation, which only a reserve reaches.
+                next.operation = chance(80) ? TraceOperation::Inject : TraceOperation::InjectNative;
+                next.number = next.operation == TraceOperation::Inject ? 1 + below(6) : 1;
             } else if (roll < 99) {
                 next.operation = TraceOperation::Limit;
                 next.relative = chance(70);
@@ -322,7 +389,8 @@ namespace forge::test {
             }
 
             // An injection applies to the next operation, so none ends the sequence.
-            if (trace.ops.back().operation == TraceOperation::Inject) {
+            if (trace.ops.back().operation == TraceOperation::Inject ||
+                trace.ops.back().operation == TraceOperation::InjectNative) {
                 trace.ops.pop_back();
             }
 
@@ -379,6 +447,13 @@ namespace forge::test {
 
                     if (smaller.bytes.size() > 1) {
                         smaller.bytes.resize(smaller.bytes.size() / 2);
+                    } else if (smaller.operation == TraceOperation::Reserve) {
+                        // Whole pages, so that the smaller reservation stays valid.
+                        if (smaller.size <= modelPage || (smaller.size & modelPageMask) != 0) {
+                            break;
+                        }
+
+                        smaller.size = std::max(modelPage, (smaller.size / 2) & ~modelPageMask);
                     } else if (smaller.operation != TraceOperation::Malloc &&
                                smaller.operation != TraceOperation::Resolve && smaller.size > 1) {
                         smaller.size /= 2;
@@ -414,8 +489,9 @@ namespace forge::test {
             return seeds;
         }
 
-        // A counted sweep of one operation: every allocation it makes, in turn, in a fresh
-        // occurrence, then the retry. Returns an empty string when the sweep qualifies.
+        // A counted sweep of one operation: every allocation it makes, or every host mapping it
+        // acquires, in turn, in a fresh occurrence, then the retry. Returns an empty string when
+        // the sweep qualifies.
         struct Sweep {
             std::string failure;
             uint64_t points = 0;
@@ -423,7 +499,7 @@ namespace forge::test {
             TraceOutcome reference; // The outcome of the uninjected run.
         };
 
-        Sweep sweep(const Trace &trace, size_t index, bool infallible) {
+        Sweep sweep(const Trace &trace, size_t index, bool infallible, bool hostMappings = false) {
             Sweep outcome;
             const auto base = replayBases(trace)[1];
             // A discarded first run initializes function-local statics, which allocate once.
@@ -436,13 +512,18 @@ namespace forge::test {
             }
 
             const auto &target = reference.ops[index];
-            outcome.points = target.attempts;
+            outcome.points = hostMappings ? target.nativeAttempts : target.attempts;
             outcome.native = target.native;
             outcome.reference = target.outcome;
 
             if (infallible != (outcome.points == 0)) {
                 outcome.failure = infallible ? "an infallible operation allocated"
                                              : "the sweep found nothing to inject";
+                return outcome;
+            }
+
+            if (infallible && target.nativeAttempts != 0) {
+                outcome.failure = "an infallible operation acquired a host mapping";
                 return outcome;
             }
 
@@ -462,7 +543,8 @@ namespace forge::test {
                 }
 
                 TraceOp inject;
-                inject.operation = TraceOperation::Inject;
+                inject.operation =
+                    hostMappings ? TraceOperation::InjectNative : TraceOperation::Inject;
                 inject.number = ordinal;
                 injected.ops.insert(injected.ops.begin() + static_cast<std::ptrdiff_t>(index),
                                     inject);
@@ -589,9 +671,9 @@ row 0x1000 0xf000 0 0 rw
         std::map<std::string, unsigned> reached;
         unsigned injections = 0;
         constexpr const char *operations[]{
-            "write",  "read", "resolve", "protect",    "query",
-            "malloc", "free", "limit",   "identities", "backing-identities",
-            "inject"};
+            "write",  "read",         "resolve", "protect", "query",      "malloc",
+            "free",   "reserve",      "release", "limit",   "identities", "backing-identities",
+            "inject", "inject-native"};
 
         const bool chosen = std::getenv("FORGE_MEMORY_PROPERTY_SEED") != nullptr;
 
@@ -684,6 +766,8 @@ row 0x1000 0xf000 0 0 rw
             // Sweep the first operation that allocates, rather than the last operation. Record
             // capacity grows geometrically, so only some insertions acquire storage.
             bool firstAllocating = false;
+            // Also sweep every host mapping acquisition, which must reach at least one.
+            bool hostMappings = false;
             const char *image = sweepImage;
         };
 
@@ -697,11 +781,15 @@ row 0x1000 0xf000 0 0 rw
              "protect image+0x6000 0x1000 2 h0\nprotect image+0x8000 0x1000 2 h0\n"
              "protect image+0xa000 0x1000 2 h0\nprotect image+0xc000 0x1000 2 h0\n"
              "protect image+0xe000 0x1000 2 h0\n",
-             false, Kind::Changed, true, growthImage},
+             false, Kind::Changed, true, false, growthImage},
             {"VirtualQuery, mixed omitted probe", "query image+0x3000 image+0x3fd0 0x49\n", false,
              Kind::Described},
             {"heap allocation", "malloc h1 24\n", false, Kind::Ok},
             {"heap free", "free h0\n", true, Kind::Ok},
+            {"sparse reservation", "reserve v0 0x5000\n", false, Kind::Ok, false, true},
+            {"placed sparse reservation", "reserve v0 0x3000 at 0x7ff000000000\n", false, Kind::Ok,
+             false, true},
+            {"reservation release", "reserve v0 0x5000\nrelease v0\n", true, Kind::Ok},
             {"checked read", "read image+0x1000 8\n", true, Kind::Ok},
         };
 
@@ -744,11 +832,26 @@ row 0x1000 0xf000 0 0 rw
             }
 
             std::printf("%s\n", result.native.empty() ? " none" : "");
+
+            if (!transaction.hostMappings) {
+                continue;
+            }
+
+            const auto mapped = sweep(trace, index, false, true);
+
+            if (!mapped.failure.empty()) {
+                abortWith(std::string("sweep ") + transaction.name +
+                          ", host mappings: " + mapped.failure);
+            }
+
+            std::printf("sweep %s (op %zu): %" PRIu64 " host mapping points\n", transaction.name,
+                        index, mapped.points);
         }
 
         // A sweep of an operation that allocates nothing, declared fallible, must fail.
         const auto empty =
             sweepFixture((std::string(sweepImage) + "read image+0x1000 8\n").c_str());
         REQUIRE(sweep(empty, 0, false).failure == "the sweep found nothing to inject");
+        REQUIRE(sweep(empty, 0, false, true).failure == "the sweep found nothing to inject");
     }
 } // namespace forge::test

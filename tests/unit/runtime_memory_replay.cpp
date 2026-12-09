@@ -3,6 +3,7 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
 #include "../support/address_space_test_access.h"
+#include "../support/native_injection.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 #include <forge/runtime.h>
@@ -73,6 +74,8 @@ namespace forge::test {
                 return ModelKind::Stack;
             case AllocationKind::HeapBlock:
                 return ModelKind::Heap;
+            case AllocationKind::PrivateReservation:
+                return ModelKind::Reservation;
             default:
                 return {};
             }
@@ -157,12 +160,16 @@ namespace forge::test {
         class Replayer {
           public:
             Replayer(const Trace &trace, uint64_t base, const ReplayOptions &options)
-                : trace(trace), base(base), options(options) {
+                : trace(trace), base(base), options(options), nativeBaseline(liveNativeMappings()) {
                 symbols["image"] = base;
                 result.ops.resize(trace.ops.size());
             }
 
             void run(forge_rt_execution *active);
+
+            // Whether every host mapping that the occurrence acquired has been returned.
+            bool nativeBalanced() const { return liveNativeMappings() == nativeBaseline; }
+
             ReplayResult result;
 
           private:
@@ -212,7 +219,9 @@ namespace forge::test {
             forge_rt_instance *instance = nullptr;
             forge_rt_thread_token thread = 0;
             forge_rt_invocation_token invocation = 0;
-            std::optional<uint64_t> pendingInjection;
+            std::optional<uint64_t> pendingInjection, pendingNativeInjection;
+            // Live host mappings before the occurrence, which other occurrences own.
+            uint64_t nativeBaseline;
             std::vector<uint8_t> readBuffer;
             // The first contract rule the last call broke, which fails the replay whatever the
             // model predicts.
@@ -343,6 +352,18 @@ namespace forge::test {
                 }
             }
 
+            // Every live host mapping that the occurrence acquired backs a reservation that the
+            // model holds: a failed or released reservation returned its mapping.
+            const auto reservations = std::ranges::count(
+                model.allocationRecords(), ModelKind::Reservation, &ModelAllocation::kind);
+            const auto live = liveNativeMappings() - nativeBaseline;
+
+            if (live != static_cast<uint64_t>(reservations)) {
+                return fail(index, std::string(phase) + ": " + std::to_string(live) +
+                                       " live host mappings for " + std::to_string(reservations) +
+                                       " reservations");
+            }
+
             const auto expected = model.records();
 
             if (expected == runtime) {
@@ -396,6 +417,20 @@ namespace forge::test {
                 break;
             case TraceOperation::Free:
                 raw.status = forge_rt_msvcrt_free(instance, thread, address);
+                break;
+            case TraceOperation::Reserve: {
+                // Reservation has no guest-facing service yet. The replay calls core as a
+                // service would: under the instance lock, with allocation failure mapped.
+                const auto requested = op.placed ? std::optional(address) : std::nullopt;
+                raw.status = withInstance(instance, [&](forge_rt_instance &locked) {
+                    return locked.addressSpace.reserve({requested, op.size}, raw.value);
+                });
+                break;
+            }
+            case TraceOperation::Release:
+                raw.status = withInstance(instance, [&](forge_rt_instance &locked) {
+                    return locked.addressSpace.releaseReservation(address);
+                });
                 break;
             default:
                 invalid = true;
@@ -496,6 +531,29 @@ namespace forge::test {
                 return absolute(Kind::Ok, raw.value);
             case TraceOperation::Free:
                 return absolute(status == FORGE_RT_OK ? Kind::Ok : Kind::Invalid);
+            case TraceOperation::Reserve:
+                // A refused reservation names address zero, as a refused heap block does.
+                symbols[op.name] = status == FORGE_RT_OK ? raw.value : 0;
+
+                switch (status) {
+                case FORGE_RT_OK:
+                    return absolute(Kind::Ok, raw.value);
+                case FORGE_RT_INVALID_ARGUMENT:
+                    return absolute(Kind::Invalid);
+                case FORGE_RT_MAPPING_CONFLICT:
+                    return absolute(Kind::Conflict);
+                default:
+                    return faulted();
+                }
+            case TraceOperation::Release:
+                switch (status) {
+                case FORGE_RT_OK:
+                    return absolute(Kind::Ok);
+                case FORGE_RT_INVALID_ARGUMENT:
+                    return absolute(Kind::Invalid);
+                default:
+                    return faulted();
+                }
             default:
                 return {};
             }
@@ -660,6 +718,23 @@ namespace forge::test {
             case TraceOperation::Free:
                 return absolute(address == 0 || target.freeHeap(address) ? Kind::Ok
                                                                          : Kind::Invalid);
+            case TraceOperation::Reserve: {
+                uint64_t reservation = 0;
+                const auto requested = op.placed ? std::optional(address) : std::nullopt;
+
+                switch (target.reserve(requested, op.size, reservation)) {
+                case ModelReservation::Reserved:
+                    return absolute(Kind::Ok, reservation);
+                case ModelReservation::Invalid:
+                    return absolute(Kind::Invalid);
+                case ModelReservation::Conflict:
+                    return absolute(Kind::Conflict);
+                default:
+                    return absolute(Kind::Exhausted);
+                }
+            }
+            case TraceOperation::Release:
+                return absolute(target.release(address) ? Kind::Ok : Kind::Invalid);
             default:
                 return {};
             }
@@ -672,6 +747,13 @@ namespace forge::test {
                                                     uint64_t output) {
             auto trial = model;
             const auto predicted = predict(trial, op, address, output);
+
+            // The heap acquires block storage before preparation checks identities, so a failure
+            // reached under identity exhaustion is the storage refusal.
+            if (op.operation == TraceOperation::Malloc && predicted.kind == Kind::Exhausted) {
+                return injected(op);
+            }
+
             bool publishes = trial.records() != model.records();
             const auto &before = model.backingRecords();
             const auto &after = trial.backingRecords();
@@ -739,13 +821,19 @@ namespace forge::test {
             }
 
             resetAllocationCount();
-            record.injected = pendingInjection.has_value();
+            resetNativeCount();
+            record.injected = pendingInjection.has_value() || pendingNativeInjection.has_value();
             failAllocation(pendingInjection.value_or(0));
+            failNativeAcquisition(pendingNativeInjection.value_or(0));
             const auto raw = perform(op, address, output, invalid);
-            record.consumed = record.injected && !injectionPending();
+            record.consumed = (pendingInjection && !injectionPending()) ||
+                              (pendingNativeInjection && !nativeInjectionPending());
             failAllocation(0);
+            failNativeAcquisition(0);
             record.attempts = allocationCount();
+            record.nativeAttempts = nativeAcquisitionCount();
             pendingInjection.reset();
+            pendingNativeInjection.reset();
 
             if (recording) {
                 pauseRecording();
@@ -810,7 +898,12 @@ namespace forge::test {
                 declared = actual;
             }
 
-            if (op.operation == TraceOperation::Malloc && declared.kind == Kind::Ok) {
+            // A declared ok names no block or reservation base: placement is compared with the
+            // model through the records.
+            const bool places =
+                op.operation == TraceOperation::Malloc || op.operation == TraceOperation::Reserve;
+
+            if (places && declared.kind == Kind::Ok) {
                 declared.address = actual.address;
             }
 
@@ -886,6 +979,11 @@ namespace forge::test {
 
                 if (op.operation == TraceOperation::Inject) {
                     pendingInjection = op.number;
+                    continue;
+                }
+
+                if (op.operation == TraceOperation::InjectNative) {
+                    pendingNativeInjection = op.number;
                     continue;
                 }
 
@@ -1011,7 +1109,15 @@ namespace forge::test {
         forge_rt_process_result outcome{};
         const auto ran = forge_rt_process_run(process, nullptr, &outcome);
         activeReplay = nullptr;
-        forge_rt_process_destroy(process);
+        const auto destroyed = forge_rt_process_destroy(process);
+
+        // Process retirement returns every host mapping that a reservation still owned.
+        if ((destroyed != FORGE_RT_OK || !replayer.nativeBalanced()) && replayer.result.passed) {
+            replayer.result.passed = false;
+            replayer.result.failure =
+                "trace " + trace.name + ": destroy returned " + std::to_string(destroyed) +
+                (replayer.nativeBalanced() ? "" : " and a host mapping outlived the occurrence");
+        }
 
         if (options.recordedOp) {
             // Every block the recorded operation acquired is released by teardown.

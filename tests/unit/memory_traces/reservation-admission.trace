@@ -1,0 +1,35 @@
+forge-memory-trace 1
+name reservation-admission
+# Validation refuses a zero or partial-page size, a base that is not allocation-granularity
+# aligned and a range outside the user envelope before anything is claimed. An explicit range
+# that overlaps a live allocation is a conflict, and a range adjacent to one is not. Automatic
+# placement is first fit, independent of the host address of any mapping. Outcomes at the
+# image's own base and at the envelope's end depend on the replay base: the model decides them.
+image 6 0x3000
+section 0x1000 0x2000 rw
+template 0x2000 writable
+row 0x1000 0x2000 0 0 rw
+reserve a 0 -> invalid
+reserve a 0xfff -> invalid
+reserve a 0x1001 -> invalid
+reserve a 0x1000 at 0x7ff000001000 -> invalid
+reserve a 0x1000 at 0x7ff000008000 -> invalid
+reserve a 0x10000 at 0 -> invalid
+reserve a 0x10000 at 0x7fffffff0000 -> invalid
+reserve a 0x20000 at 0x7ffffffe0000 -> invalid
+reserve a 0xfffffffffffff000 at 0x10000 -> invalid
+reserve a 0x800000000000 -> exhausted
+reserve inside 0x1000 at image
+reserve last 0x10000 at 0x7ffffffe0000
+reserve r 0x10000 at 0x7ff000000000 -> ok
+reserve s 0x1000 at 0x7ff000000000 -> conflict
+reserve s 0x20000 at 0x7fefffff0000 -> conflict
+reserve s 0x10000 at 0x7fefffff0000 -> ok
+reserve t 0x10000 at 0x7ff000010000 -> ok
+reserve u 0x1000 -> ok
+reserve v 0x1000 -> ok
+release u -> ok
+reserve w 0x2000 -> ok
+read w 1 -> fault w permission
+release r -> ok
+reserve r2 0x1000 at 0x7ff000000000 -> ok

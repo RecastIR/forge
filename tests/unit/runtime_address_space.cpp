@@ -336,7 +336,7 @@ namespace {
         issued.push_back(registered);
 
         // Retirement ends the records, not the identity sequence.
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.allocations().empty() && !space.find(image));
         REQUIRE(space.publish(external(image)) == FORGE_RT_OK);
         const auto afterRetirement = space.find(image)->id;
@@ -510,7 +510,7 @@ namespace {
         // Neither removal nor retirement returns an identity or resets the claim.
         REQUIRE(space.release(writable.image, ReleaseRule::Detach));
         REQUIRE(space.publish(external(next)) == FORGE_RT_RESOURCE_EXHAUSTED);
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.publish(external(next)) == FORGE_RT_RESOURCE_EXHAUSTED);
         REQUIRE(space.allocations().empty() && writable.claim == held);
     }
@@ -681,7 +681,7 @@ namespace {
         fresh(row.start);
 
         // Retirement ends the records, not the identity sequence.
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.views().empty() && space.backings().empty());
         REQUIRE(space.publish(external(image)) == FORGE_RT_OK);
         fresh(row.start);
@@ -990,7 +990,7 @@ namespace {
         // Neither removal nor retirement returns a backing identity.
         REQUIRE(space.release(single.image, ReleaseRule::Detach));
         REQUIRE(space.publish(external(attached), activation) == FORGE_RT_RESOURCE_EXHAUSTED);
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.publish(external(twoRows)) == FORGE_RT_RESOURCE_EXHAUSTED && claim == 0);
         REQUIRE(space.allocations().empty() && space.backings().empty());
     }
@@ -1357,7 +1357,7 @@ namespace {
 
         // Rollback and close empty the index while the occurrence still owns every
         // descriptor, stack and claim word that the records borrowed.
-        image.retire();
+        REQUIRE(image.retire() == FORGE_RT_OK);
         REQUIRE(space.allocations().empty() && !space.find(image.functionAddresses));
         REQUIRE(space.backings().empty() && space.views().empty());
         REQUIRE(image.backings[0].claim == claims[0] && image.backings[1].claim == claims[1]);
@@ -1465,8 +1465,8 @@ namespace {
         const auto contender = createInstance();
         const forge_rt_image borrowed{aliasBase, 16, first.execution.view.regions + 1, 1};
         REQUIRE(forge_rt_register_image(contender.get(), &borrowed) == FORGE_RT_MAPPING_CONFLICT);
-        first.retire();
-        second.retire();
+        REQUIRE(first.retire() == FORGE_RT_OK);
+        REQUIRE(second.retire() == FORGE_RT_OK);
     }
 
     // Three immutable templates borrow ranges of one artifact array: the first two lend the
@@ -1581,7 +1581,7 @@ namespace {
         REQUIRE(std::ranges::all_of(image.backings, [](const WritableBacking &backing) {
             return backing.bytes.empty() && backing.claim == 0;
         }));
-        image.retire();
+        REQUIRE(image.retire() == FORGE_RT_OK);
         const auto &space = image.instance.addressSpace;
         REQUIRE(space.allocations().empty() && space.backings().empty() && space.views().empty());
         REQUIRE(overlapBytes == snapshot);

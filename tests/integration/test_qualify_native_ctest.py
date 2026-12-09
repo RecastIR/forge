@@ -37,7 +37,7 @@ class QualificationEvidence(unittest.TestCase):
 
     def write_trial(self, round_id, workers, *, exits=0, samples=100, sample_errors=(), survivors=(),
                     fixture_hash="stable fixture", binary_hash="built executable", sanitizer="", failed=None,
-                    skipped=None, omitted=None, output="stable output"):
+                    skipped=None, omitted=None, duplicated=None, output="stable output"):
         trial = qualification.trial_dir(self.evidence, round_id, workers)
         trial.mkdir(parents=True, exist_ok=True)
         report = ElementTree.Element("testsuite")
@@ -52,6 +52,8 @@ class QualificationEvidence(unittest.TestCase):
             if name == skipped:
                 case.set("status", "notrun")
                 ElementTree.SubElement(case, "skipped")
+            if name == duplicated:
+                ElementTree.SubElement(report, "testcase", name=name, status="run")
         junit = trial / "required-tests.xml"
         ElementTree.ElementTree(report).write(junit)
         behavior = qualification.junit_evidence(junit)
@@ -104,6 +106,25 @@ class QualificationEvidence(unittest.TestCase):
                     self.assertTrue(all(candidate["checks"].values()))
                 else:
                     self.assertFalse(candidate["checks"][failure])
+
+    def test_reservation_oracle_requires_one_successful_execution(self):
+        # A configured runtime_reservation target is not evidence. The oracle check rejects a
+        # missing, skipped, repeated or failed record; the outcome check also rejects a failed run.
+        name = "runtime_reservation"
+        junit = qualification.trial_dir(self.evidence, 2, 3) / "required-tests.xml"
+        self.assertEqual(qualification.junit_evidence(junit)["missing_oracles"], [])
+        for kwargs, checks in (({"omitted": name}, ("oracles",)), ({"skipped": name}, ("oracles",)),
+                               ({"duplicated": name}, ("oracles",)),
+                               ({"exits": 8, "failed": name}, ("oracles", "outcomes"))):
+            with self.subTest(kwargs=kwargs):
+                self.write_trial(2, 3, **kwargs)
+                self.assertEqual(qualification.junit_evidence(junit)["missing_oracles"], [name])
+                comparison = self.result(success=False)
+                candidate = next(row for row in comparison["runs"] if row["round"] == 2 and row["workers"] == 3)
+                for check in checks:
+                    self.assertFalse(candidate["checks"][check])
+                self.assertFalse(comparison["levels"][1]["qualified"])
+                self.write_trial(2, 3)
 
     def test_missing_trial_and_invalid_baseline(self):
         missing = qualification.trial_dir(self.evidence, 2, 3)

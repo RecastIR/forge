@@ -50,7 +50,9 @@ namespace forge::runtime {
         forge_rt_status reserveImportAddresses(uint64_t size, uint64_t alignment);
         forge_rt_status reservePrimaryStackSlot();
         forge_rt_process_result run() noexcept;
-        void retire() noexcept;
+        // Retire every record and owned native mapping. A mapping that the host refuses to
+        // return is abandoned and reported as an internal error. A repeated call finds nothing.
+        [[nodiscard]] forge_rt_status retire() noexcept;
 
         const forge_rt_artifact &artifact;
         std::vector<WritableBacking> backings;

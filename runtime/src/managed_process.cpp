@@ -3,6 +3,7 @@
 #include "forge/service_signature.h"
 
 #include <algorithm>
+#include <cassert>
 #include <cstring>
 #include <map>
 #include <memory>
@@ -63,7 +64,12 @@ namespace {
     struct LoadedProcess {
         explicit LoadedProcess(const forge_rt_artifact &artifact) : image(artifact) {}
 
-        ~LoadedProcess() { image.retire(); }
+        // Close has already retired the occurrence and reported any native failure. Registration
+        // rollback retires an occurrence that owns no native mapping.
+        ~LoadedProcess() {
+            [[maybe_unused]] const auto status = image.retire();
+            assert(status == FORGE_RT_OK);
+        }
 
         forge_rt_status initialize(const forge_rt_process_startup &startup);
 
@@ -410,9 +416,12 @@ extern "C" forge_rt_status forge_rt_process_close(forge_rt_process *process) noe
             return FORGE_RT_BUSY;
         }
 
+        // Retire explicitly so that a native mapping the host refuses to return is reported. The
+        // payload is released and the process closed either way.
+        const auto retired = owner.loaded ? owner.loaded->image.retire() : FORGE_RT_OK;
         owner.loaded.reset();
         owner.state = FORGE_RT_PROCESS_CLOSED;
-        return FORGE_RT_OK;
+        return retired;
     });
 }
 

@@ -126,9 +126,9 @@ The model separates ten categories of state. Each has one authoritative owner. E
 | Allocation identity and ownership | Core address space | Query results, placement hints | Commitment or backing ownership | **Current (MEM.2a.1):** the [address space](../runtime/src/core/address_space.h) is the only writer of the allocation index. Each record has a non-recycled ID, a type, an owner and a release rule. [Tests](../tests/unit/runtime_address_space.cpp) |
 | Commitment | Core page-state runs inside an allocation | Query coalescing, caches | Host residency | **Current (MEM.2a.3):** the address space's page-state runs record commitment. Registered bytes are committed, measured image-header padding is reserved, and bytes that no source describes are unknown. [Page-state boundary](#implemented-page-state-boundary) |
 | Guest permissions and modifiers | Core page-state runs, per view | Effective access runs, row ceilings in generated tables | Host protection | **Current (MEM.2a.3):** page-state runs hold each byte's guest permission, and each view keeps its ceiling. Effective access is their intersection. Stack marks stay execution-safety metadata. No modifier exists yet. |
-| Backing objects and contents | Core address space for identity and lifetime. The host backend provides native storage. | Canonical host byte view | That a guest VA is unique | **Current (MEM.2a.2):** the address space records each backing's identity, kind, storage owner, canonical byte view, guaranteed alignment and claim word. The storage stays where it was: writable vectors per occurrence, heap block vectors, linked artifact constants, Windows-state storage and host buffers. [Inventory](#implemented-backing-and-view-boundary) Since MEM.2a.3 the address space also records which backing-relative bytes writes have realized. |
+| Backing objects and contents | Core address space for identity and lifetime. The host backend provides native storage. | Canonical host byte view | That a guest VA is unique | **Current (MEM.2a.2):** the address space records each backing's identity, kind, storage owner, canonical byte view, guaranteed alignment and claim word. The storage stays where it was: writable vectors per occurrence, heap block vectors, linked artifact constants, Windows-state storage and host buffers. [Inventory](#implemented-backing-and-view-boundary) Since MEM.2a.3 the address space also records which backing-relative bytes writes have realized. **Current (MEM.2b.1):** a sparse private reservation's backing is the first storage that core owns: one anonymous host mapping, returned exactly once. [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing) |
 | Backing views and aliases | Core address space | Descriptor rows, kept as ABI projections | Identical permissions for every alias | **Current (MEM.2a.2):** the address space records every published row as a view, and core readers resolve through views. Writable section aliases are views of one backing and share its claim word. |
-| Host mappings | Host backend | None | Guest allocation or commitment | **Current:** none. All backing is ordinary C++ storage or linked constants. |
+| Host mappings | Host backend | None | Guest allocation or commitment | **Current (MEM.2b.1):** one anonymous private `mmap` per sparse private reservation, owned by the address space through a move-only backend owner and returned with `munmap`. All other backing is ordinary C++ storage or linked constants. [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing) |
 | Host residency | Host OS | Statistics only | Any guest state | **Current:** never observed. |
 | Execution-safety metadata | Core stack context | Inline checks in generated code | Page protection | **Current:** per-byte stack marks in the execution context. |
 
@@ -286,7 +286,7 @@ Production transactions are qualified with deterministic failure injection for b
 - A planted partial-publication defect is detected, as a negative control.
 - The seam exists only in test executables and changes no production behavior.
 - The [admission tests](../tests/unit/runtime_process_admission.cpp) reject allocations through replaced allocation functions. MEM.2a.1 to MEM.2a.3 use that technique for each mutation they add.
-- **Current (MEM.2a.4):** shared test support replaces the global allocation functions and fails one counted ordinal. No host backend exists yet, so a native acquisition is an owner allocation, classified by the backing bytes its block holds. The sweeps fail every ordinal, not only the first, a middle and the last native acquisition. The host-backend seam arrives with MEM.2b. [Failure injection](#failure-injection-and-native-acquisitions)
+- **Current (MEM.2a.4):** shared test support replaces the global allocation functions and fails one counted ordinal. No host backend exists yet, so a native acquisition is an owner allocation, classified by the backing bytes its block holds. The sweeps fail every ordinal, not only the first, a middle and the last native acquisition. **Current (MEM.2b.1):** a test-only seam at the host backend fails one counted `mmap`, refuses one `munmap` or reports another host page size, and the sweeps of reservation fail every host-mapping ordinal as well. [Failure injection](#failure-injection-and-native-acquisitions) · [Native seam](#native-acquisition-seam)
 
 #### Commit during outstanding ownership
 
@@ -307,7 +307,7 @@ These quantities are distinct even when they happen to be equal on one machine.
 | Quantity | Owner | Value |
 | --- | --- | --- |
 | Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). Since MEM.2a.3 core enforces it through one definition, `guestPageSize` in the [address space](../runtime/src/core/address_space.h), which is never derived from the host page size. |
-| Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current:** literals only. |
+| Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current (MEM.2b.1):** one core definition, `guestAllocationGranularity`, which reserve enforces. Other uses of the literal remain ([G3](#current-implementation-gaps)). |
 | Host page and remap granularity | Host backend, discovered at launch | Typically 16 KiB on Apple Silicon. Never assumed. |
 | Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The initial strategy is no chunking: an ordinary private anonymous allocation's backing spans its reservation ([D-P5](#initial-backing-strategy)). |
 | Cache line | Performance only | Never a semantic unit. |
@@ -336,7 +336,7 @@ A 4 KiB guest page must stay meaningful on a 16 KiB host. Four problems follow. 
 
 The runtime boundary already requires core to stay independent of Win32 and CRT. The guest policy therefore cannot be a core call into Win32. **Accepted with a limitation ([D-P1](#reconciled-decisions)):** core receives enforcement parameters as data and applies transitions and stack growth mechanically from them. Win32 keeps API flag translation, rounding, errors and query coalescing.
 
-- **Planned (MEM.2a):** the immediate enforcement parameters have one definition in core, starting with the guest page size that page-state runs enforce. The allocation granularity and the valid VA range join that definition when MEM.2b's reserve operation first enforces them. This replaces the scattered constants of [G3](#current-implementation-gaps). No policy type and no platform abstraction is added, because one guest platform exists.
+- **Planned (MEM.2a):** the immediate enforcement parameters have one definition in core, starting with the guest page size that page-state runs enforce. The allocation granularity and the valid VA range join that definition when MEM.2b's reserve operation first enforces them. **Current (MEM.2b.1):** they have joined it, as `guestAllocationGranularity`, `guestUserFirst` and `guestUserLast`, and Win32's user-range constants are those values. This replaces the scattered constants of [G3](#current-implementation-gaps). No policy type and no platform abstraction is added, because one guest platform exists.
 - **Planned (MEM.3):** stack reserve, commit and guard geometry reach core as an immutable typed value that managed process composition selects. PE stack geometry is the first parameter that varies per artifact, so it is the first consumer of a typed value ([Q5](#questions-for-maintainers)).
 
 The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses was a MEM.1b question.
@@ -351,12 +351,12 @@ Avoid destructive fixed host mappings as an address-collision workaround: guest 
 
 ### Initial backing strategy
 
-**Accepted ([D-P5 to D-P7](#reconciled-decisions)).** These are the backing decisions for the first implementation. None is implemented, and none is a measured property of production.
+**Accepted ([D-P5 to D-P7](#reconciled-decisions)).** These are the backing decisions for the first implementation. None is a measured property of production. **Current (MEM.2b.1):** D-P5 and D-P6 are implemented for sparse private reservations, whose pages all stay reserved until commit exists. D-P7 is not implemented. [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing)
 
 | Decision | Initial strategy | Introduced by |
 | --- | --- | --- |
-| **D-P5.** Contiguous private anonymous backing | An ordinary private anonymous allocation has one contiguous canonical native backing range that covers its reservation. Commitment and permission stay sparse logical state in core. | [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) for the ownership model. MEM.2b for the first sparse reservation. |
-| **D-P6.** Native backing mechanism | Storage that is committed in full when created keeps ordinary native allocation. A sparse private reservation takes its range with anonymous private `mmap` and returns it with `munmap`. | MEM.2b, with the first actual sparse-reservation consumer. |
+| **D-P5.** Contiguous private anonymous backing | An ordinary private anonymous allocation has one contiguous canonical native backing range that covers its reservation. Commitment and permission stay sparse logical state in core. | [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) for the ownership model. MEM.2b for the first sparse reservation, implemented by [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing). |
+| **D-P6.** Native backing mechanism | Storage that is committed in full when created keeps ordinary native allocation. A sparse private reservation takes its range with anonymous private `mmap` and returns it with `munmap`. | MEM.2b, with the first actual sparse-reservation consumer. Implemented by [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing) for the core reservation operation. |
 | **D-P7.** Logical decommit with retained backing | Decommit removes guest accessibility and keeps the native storage. | MEM.2b, with the first decommit. |
 
 **D-P5 is a policy for one allocation class.** The general distinction is unchanged:
@@ -1396,7 +1396,7 @@ MEM.2a.2 moves backing ownership into core. Moving ownership does not by itself 
 
 **Records.** The address space keeps three sorted vectors and is the only writer of each: allocations by base, backing records by identity and views by guest start. A `Backing` holds its identity, kind, storage owner, canonical byte view, guaranteed alignment, exclusive-ownership mark and the allocation whose publication introduced it. A `View` holds its guest range, backing identity, backing-relative offset, permission ceiling and native start, which is the backing's canonical start plus the offset. Views are disjoint and each lies inside one allocation, so the views of an allocation form one contiguous block. Every record is trivially copyable, so insertion within prepared capacity neither allocates nor throws.
 
-**Ownership inventory.** Core borrows every backing. It never allocates or destroys backing storage, and no bytes moved.
+**Ownership inventory.** Core borrows every backing. It never allocates or destroys backing storage, and no bytes moved. **Current (MEM.2b.1):** the one exception is a sparse private reservation, whose mapping the address space acquires, owns and returns ([MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing)).
 
 | Storage | Native object | Kind | Storage owner | Views | Claim word | Published by / retired by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1410,6 +1410,7 @@ MEM.2a.2 moves backing ownership into core. Moving ownership does not by itself 
 | CRT streams | The `FILE` array, the stdin bytes and each later buffer | Anonymous private | Occurrence | One each | None | `CrtStandardStreams::initialize` and `prepareBuffer` / retirement |
 | Host registration | Each lent row | Borrowed external | Host, under its stop-and-drain obligation | One | The row's claim word | `forge_rt_register_image` or a host entry / detach or instance destruction |
 | Imported-function addresses | None | — | — | None | None | An address-only allocation |
+| Sparse private reservation, since MEM.2b.1 | One anonymous private host mapping | Anonymous private | Address space | One, at offset 0, unrestricted | None | `AddressSpace::reserve` / `releaseReservation` or retirement |
 
 Stack marks are not backing. They remain execution-safety metadata of the thread's stack.
 
@@ -1659,7 +1660,9 @@ Each row is one transaction that changes authoritative memory state. Validation 
 | `VirtualProtect` | Arguments, output admission, the zero-size and range checks, then `queryProtection` with the output's pending realization: every unsupported result | The output's realization and two run slots | Output realization, the old-protection store, `assignPages` | `FORGE_RT_RESOURCE_EXHAUSTED`, publishing nothing | None. Assignment keeps commitment, which it asserts. | 2, and 1 for run growth |
 | `VirtualQuery` | The classifying probe, the target, its description with the pending probe, and the result bytes | Probe and result realization and their capacity | Realization, then the 48 result bytes | `FORGE_RT_RESOURCE_EXHAUSTED`, publishing nothing | None | 7 for a mixed omitted probe |
 | CRT stream buffer, at the first write to a stream | Stream state and the guest bytes | Buffer storage and record capacity | CRT stream storage allocation | `FORGE_RT_RESOURCE_EXHAUSTED`, with last error unchanged | Charges the buffer | 1 (1) |
-| Retirement, `forge_rt_process_destroy` | None | None | Every record cleared | Infallible | Returns to zero | 0 |
+| Sparse reservation, core `reserve`, since MEM.2b.1 | Size, base alignment, envelope, occupancy or first fit, then the host page | Record capacity and identities, an owner slot, then one host mapping | Allocation, backing, view and run, then the owner | `FORGE_RT_RESOURCE_EXHAUSTED` for bookkeeping, identity and host-mapping exhaustion, `FORGE_RT_INTERNAL_ERROR` for another host refusal. Nothing is published and the mapping is returned. | None | 2 (1 host mapping) |
+| Reservation release, core `releaseReservation`, since MEM.2b.1 | The exact base of a reservation | None | Removal, then the mapping's return | Infallible after admission, except that a refused `munmap` reports `FORGE_RT_INTERNAL_ERROR` with the records removed and the range abandoned | None | 0 |
+| Retirement, `forge_rt_process_destroy` | None | None | Every record cleared, then every owned mapping returned | Infallible, except that a refused return is reported by close and destroy ([MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing)) | Returns to zero | 0 |
 
 Failures fall into three classes.
 
@@ -1768,7 +1771,7 @@ The test-only [allocation injection](../tests/support/allocation_injection.h) re
 - A block that grows and is freed within the call is bookkeeping.
 - Registration makes 10 native acquisitions: the occurrence block, two writable template copies, five parameter strings, the CRT parameter block and the CRT stream block. The heap makes one per block, the first stream write one, and `__getmainargs` one for its argument vector.
 
-The host-backend seam for native acquisition belongs to MEM.2b, when the first `mmap` arrives.
+The host-backend seam for native acquisition belongs to MEM.2b, when the first `mmap` arrives. **Current (MEM.2b.1):** the [native seam](#native-acquisition-seam) counts host mappings separately from allocations, and the reservation sweeps fail each in turn.
 
 **Acquisition inventory.** Every acquisition a qualified transaction can make, by class. The qualification adds no production injection hook.
 
@@ -1782,7 +1785,7 @@ The host-backend seam for native acquisition belongs to MEM.2b, when the first `
 | Bookkeeping | Every other ordinal: record capacity, staging, vectors and maps | Counted sweeps |
 | Borrowed | Host descriptors 0 to 2, artifact templates and host-lent rows | The runtime never releases them |
 | At run time | The Darwin `kqueue` that inspects pipe space | `checkPipeInspectionBudget` in the [write tests](../tests/unit/runtime_write.cpp) |
-| Outside MEM.2a | Host VM `mmap` | MEM.2b |
+| Host mappings, since MEM.2b.1 | One anonymous private `mmap` per sparse reservation, returned by `munmap` | The reservation sweeps over host-mapping ordinals, the reservation rollback sweep, the direct-destroy check, the `reservation-failure` trace and `runtime_reservation` |
 
 **Sweeps.** Each sweep runs one discarded warm-up, which initializes function-local statics, then an uninjected reference call that counts N ordinals and classifies them. The reference must itself succeed by the transaction's independent check, so a failing reference cannot qualify a retry that fails the same way. For each k from 1 to N, a fresh equivalent occurrence runs the transaction with ordinal k failing. The sweep requires:
 
@@ -1833,7 +1836,7 @@ The [reference model](../tests/support/memory_model.h) is deliberately simple. I
 
 - Runtime records are read through `AddressSpace` accessors and normalized to semantics: per-allocation runs, per-backing realized ranges, omitted pages, tracked contents and the account. Identities compare exactly. Only native pointers and the token-dependent CRT stream lane are normalized.
 - **Domain.** Each allocation is at most 1 MiB. Parameters, CRT streams and the imported-function range enter the model as observed records after registration, because Win32 and CRT policy place them. The model charges them itself. It models `VirtualQuery` and `VirtualProtect` results only where the Windows rule is unambiguous in its domain: it treats a region that ends at an `Unknown` page as unsupported, and it admits an unlent probe point only beyond the 48 result bytes. A v7 trace whose header padding is reserved declares the section alignment that registration checks.
-- **Precedence rule.** When an injected failure is reached, the expected outcome is the documented failure only if the model's prediction publishes a record or changes tracked contents. Otherwise the prediction stands.
+- **Precedence rule.** When an injected failure is reached, the expected outcome is the documented failure only if the model's prediction publishes a record or changes tracked contents. Otherwise the prediction stands. A heap allocation is the exception under identity exhaustion: it acquires block storage before preparation checks identities, so a reached failure is the storage refusal, `ENOMEM`. MEM.2b.1 added that exception ([qualification](#qualification)).
 - **Outcomes.** The replay reads each result in full. A scalar resolution is a pointer only with the execution result still pending, and the pointer must be the canonical byte. Otherwise it is a fault, unsupported or exhausted, by the complete diagnostic. A fault carries its address, the access the operation implies, and its reason. A described `VirtualQuery` returns exactly 48 and writes the model's 48 bytes. `VirtualProtect` is changed only for result 1 and failed only for result 0. Every other combination, and any change to the fault, host outputs, last error or `errno` that the result does not document, is a contract violation, reported with the operation. The [testing guide](testing.md#guest-memory-qualification) states the rules.
 
 **Traces.** The `forge-memory-trace 1` format declares images and their rows, then operations with expected outcomes and symbolic addresses, so a trace means the same at every base. Every trace replays at four bases: the lowest Windows user address, `0x140000000`, a high base that is not 64 KiB aligned, and the window that ends at the highest user address. After every operation the replay compares the outcome and every record with the model. The [testing guide](testing.md#guest-memory-qualification) describes the format and reproduction.
@@ -1897,19 +1900,191 @@ MEM.2a.4a planted seven more against the strengthened checks, and against the ch
 8. **Sanitizers.** The completion report lists the components both instrumented and exercised.
 9. **Validation precedence.** The `9f19919` results hold under allocation failure: see [validation precedence](#validation-precedence).
 
-**Limits.** Native-acquisition injection fails owner allocations, not host VM calls. The model covers the memory core's domain. It does not classify `VirtualQuery` and `VirtualProtect` results beyond its stated rules, which the existing tests and Windows evidence classify. No reserve, commit, decommit or release operation exists, so the account changes only at publication, removal and retirement.
+**Limits.** Native-acquisition injection fails owner allocations, not host VM calls. The model covers the memory core's domain. It does not classify `VirtualQuery` and `VirtualProtect` results beyond its stated rules, which the existing tests and Windows evidence classify. No reserve, commit, decommit or release operation exists, so the account changes only at publication, removal and retirement. **Since MEM.2b.1:** the host-mapping seam fails host VM calls, and reserve and release exist without charging the account ([MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing)).
 
 ### What MEM.2b starts from
 
 After MEM.2a.4, MEM.2b has authoritative identities, backing objects and views, page-state runs, a commitment account with a named ceiling, qualified transactions, shared allocation injection, a reference model and versioned traces. It adds, in its own staged tasks:
 
-- the first sparse reservation, and with it the host backend's `mmap` and `munmap` (D-P6), and a test seam at that backend for native-acquisition injection;
+- the first sparse reservation, and with it the host backend's `mmap` and `munmap` (D-P6), and a test seam at that backend for native-acquisition injection. **Implemented by [MEM.2b.1](#mem2b1--sparse-reservations-and-native-backing)**;
 - reserve, commit, decommit and release in core, with retained backing, explicit zeroing and the needs-clear record (D-P7). Commit and decommit charge and release the [commitment account](#commitment-account), and retained backing gets its own account;
 - those operations in the reference model and the trace format, so that the counted sweeps and traces cover them;
 - the [bounded refusal](#commit-during-outstanding-ownership) for a commit during outstanding ownership;
 - the general checked access path, crossing scalar loads and [fault attribution](#fault-attribution-in-mem2b);
 - scoped borrows and service summaries;
 - Win32 VM adapters only where a concrete consumer needs one.
+
+### MEM.2b.1 — Sparse reservations and native backing
+
+**Status: implemented.** It started from `main` at [`7cfd438`](https://github.com/RecastIR/forge/commit/7cfd438fa77baa7feff14261b03a206b8738ffe5). Core gains one new allocation class, the sparse private reservation, and its first native backing: one anonymous private `mmap` per reservation, which core owns and returns with `munmap` exactly once. Reserve and release are internal core operations. No guest service, Win32 adapter, public ABI symbol, status or result kind is added, and commit, decommit, host protection and partial release remain [MEM.2b's later tasks](#what-mem2b2-starts-from). [Address space](../runtime/src/core/address_space.h) · [Host memory contract](../runtime/src/platform/host/memory.h) · [Darwin implementation](../runtime/src/platform/darwin/host_memory.cpp) · [Structural tests](../tests/unit/runtime_reservation.cpp) · [Native seam](../tests/support/native_injection.h)
+
+#### Host memory backend
+
+Core reaches native memory only through the private [host memory declarations](../runtime/src/platform/host/memory.h), following the [HOST.1 mechanism boundary](host-architecture.md#runtime-mechanisms-and-ownership). The Darwin backend's [`host_memory.cpp`](../runtime/src/platform/darwin/host_memory.cpp) implements them. Both know host pages and mappings only. They know nothing about guest addresses, commitment, protection, identities or Windows errors.
+
+- `hostPageSize()` returns `sysconf(_SC_PAGESIZE)` when it is positive and a power of two, and 0 otherwise. Core asks for it during each reservation's validation, so no geometry is cached or assumed.
+- `AnonymousMapping::acquire` makes one `mmap(nullptr, extent, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0)`: no fixed address, no `MAP_NORESERVE`, no `mprotect`, `madvise` or Mach VM call. `ENOMEM` and `EAGAIN` are exhaustion and carry the `host::Error` category `ResourceExhausted`. Any other error is a native failure with the category `Other`. Both keep the raw `errno` as the native code. Core branches only on the acquisition status: exhaustion becomes `FORGE_RT_RESOURCE_EXHAUSTED` and a native failure `FORGE_RT_INTERNAL_ERROR`.
+- `AnonymousMapping` is a move-only owner of exactly the range that `mmap` returned. `retire()` makes one `munmap` of that range and gives up ownership whatever the result. A refusal returns a `host::Error` of category `Other` with the raw `errno`. On a refusal the range is abandoned: it is neither unmapped again nor lent again. The destructor retires a mapping that is still owned, as a fallback. The address space always retires explicitly, while a failure can still be reported.
+- The mapping is readable and writable from the start, because no host protection call is made. Page state in core governs guest access ([D-P6](#initial-backing-strategy)). No guest access to a reserved page is ever admitted, so nothing touches the mapping's bytes.
+
+#### Geometry
+
+| Quantity | Owner | Value |
+| --- | --- | --- |
+| Guest page | Core, `guestPageSize` | 4 KiB |
+| Guest allocation granularity | Core, `guestAllocationGranularity` | 64 KiB. Win32 policy, enforced by core for reservations ([D-P1](#guest-platform-memory-core-and-host-backend)) |
+| Guest user envelope | Core, `guestUserFirst` and `guestUserLast` | `0x10000` to `0x7ffffffeffff`. Win32's `lowestUser` and `highestUser` are now the core values. |
+| Host page | Darwin backend, discovered per reservation | 16 KiB on the qualification host, an Apple M2 Max with macOS 26.7.3 |
+| Native extent | Core | The guest size rounded up to the host page, with checked arithmetic, at most `SIZE_MAX` |
+
+The guest base is chosen by guest policy alone. The native address never influences placement, so a trace places reservations at the same guest bases on every host page size. A backing's guaranteed alignment is the host page, which the `mmap` contract establishes, and its view starts at offset 0, so [congruence](#congruence-compatibility-boundary) holds by contract. The host-page tail of the mapping beyond the guest size is owner padding: no view lends it and no account charges it.
+
+#### Admission and placement
+
+`AddressSpace::reserve({base?, size}, outBase)` follows the [mutation transaction contract](#mutation-transaction-contract):
+
+1. **Validation, which allocates nothing.** A zero size, or one that is not whole guest pages, is `FORGE_RT_INVALID_ARGUMENT`. So is an explicit base that is not 64 KiB aligned, or a range that leaves the user envelope, checked without overflow. An explicit range that overlaps a live allocation is `FORGE_RT_MAPPING_CONFLICT`. Without a base, the lowest vacant 64 KiB-aligned base at or above `0x10000` is chosen. When that first fit lies outside the envelope, no fit exists, and the result is `FORGE_RT_RESOURCE_EXHAUSTED`. An unusable host page size is `FORGE_RT_HOST_CONFIGURATION`. A native extent beyond `SIZE_MAX` is `FORGE_RT_RESOURCE_EXHAUSTED`. A reservation charges nothing, so the commit ceiling is not consulted.
+2. **Preparation.** Identities and capacity for one allocation, backing, view and run, then one owner slot. Identity exhaustion is `FORGE_RT_RESOURCE_EXHAUSTED`. Record growth may throw, and a service maps that to `FORGE_RT_RESOURCE_EXHAUSTED`, as for every publication.
+3. **Acquisition.** One mapping. Exhaustion is `FORGE_RT_RESOURCE_EXHAUSTED`. Any other refusal is `FORGE_RT_INTERNAL_ERROR`. A start that is not aligned to the declared host page disproves the record's alignment: the unpublished mapping is returned and the result is `FORGE_RT_INTERNAL_ERROR`.
+4. **Publication, `noexcept`, within prepared capacity.** Allocation, backing, view and run, then the owner moves into the address space.
+
+Every refusal leaves the records, identities, account and owned mappings unchanged, and every mapping acquired by the attempt has been returned before the call returns.
+
+#### Representation and ownership
+
+A published reservation is exactly four records, whatever its extent:
+
+| Record | Content |
+| --- | --- |
+| Allocation | `PrivateReservation`, owner `AddressSpace`, release rule `Release`, no image, stack owner or page facts |
+| Backing | `AnonymousPrivate`, storage owner `AddressSpace`, canonical bytes at the mapping's start, size equal to the guest size, alignment equal to the host page, no claim word |
+| View | The whole reservation at offset 0, with a ceiling that restricts nothing. Page state alone governs access. |
+| Page-state run | One `Reserved` run with no permissions |
+
+`StorageOwner::AddressSpace` is the first storage that core itself owns: the ownership inventory's [borrowed backings](#implemented-backing-and-view-boundary) are unchanged. The owner registry is one vector of `{backing identity, AnonymousMapping}` in ascending identity order, so it is keyed by the existing backing identity and holds no second index of guest ranges. `mappedExtent()` derives the total native extent from it. `committed()` is unchanged by a reservation.
+
+**Release.** `releaseReservation(base)` accepts only the exact base of a `PrivateReservation` allocation whose rule is `Release`. Any other address, including an interior address, a heap block, an image or a released reservation, is `FORGE_RT_INVALID_ARGUMENT` with nothing changed. The mapping leaves its slot first, then the records are removed and the slot erased, then the mapping is returned. No borrow of a reserved page can exist, because no access to one is ever admitted. MEM.2b.2 must add the borrow check when commit makes a reservation's pages accessible. A refused `munmap` leaves the records removed and the range abandoned, and reports `FORGE_RT_INTERNAL_ERROR`, never success. Release consumes no identity and returns none, so the next reservation at the same guest base has new identities.
+
+**Retirement.** `AddressSpace::retire()` clears the records, then returns every owned mapping exactly once, continuing after a refusal. It reports `FORGE_RT_INTERNAL_ERROR` when any return was refused, and a second call finds nothing to return. An explicit release followed by retirement cannot return a mapping twice, because release erased its slot.
+
+| Retirement path | Report of a refused return |
+| --- | --- |
+| `forge_rt_process_close`, including the close inside `forge_rt_process_destroy` | `FORGE_RT_INTERNAL_ERROR`. The occurrence is retired and its payload released, and the state becomes `CLOSED`. A repeated close succeeds. Destroy keeps its handle on failure, so a repeated destroy frees it. |
+| `forge_rt_destroy` of a function-level instance | `FORGE_RT_INTERNAL_ERROR` without deleting the instance. A repeated destroy succeeds and deletes it. |
+| `~LoadedProcess` and `~AddressSpace` | Reached only after explicit retirement or during registration rollback, where no reservation exists. They assert success in debug and sanitizer builds. |
+
+#### Access to reserved pages
+
+The existing readers need no change. Each checked read, write, guest validation and scalar resolution reaches the reservation's view and is refused at the first reserved byte with `FORGE_RT_FAULT_PERMISSION`, the classification that reserved header padding already has. Nothing is realized and no byte is written. `VirtualQuery` of a reservation reports `FORGE_RT_UNSUPPORTED_MEMORY_QUERY`, and `VirtualProtect` reports unsupported page protection, because neither describes an allocation without page facts. A query or protection output inside a reservation fails with `ERROR_NOACCESS`. `free` of a reservation's base is an invalid free.
+
+#### Accounting
+
+| Account | Change at reserve | Change at release and retirement |
+| --- | --- | --- |
+| Commitment, `committed()` | None: every page is `Reserved` | None |
+| Native extent, `mappedExtent()` | Plus the host-page-rounded extent | Minus that extent, including for a refused return |
+| Retained backing | Does not exist until decommit ([D-P7](#initial-backing-strategy)) | — |
+| Host residency | Not observed by production. The tests print a resident-size delta for information only. | — |
+
+#### Native-acquisition seam
+
+[`native_injection`](../tests/support/native_injection.h) is test-only. A test executable compiles its own copy of the backend source with `mmap`, `munmap` and `sysconf` renamed to the seam's functions, as the sleep adapter test already does for `nanosleep`. The archive member holds only the backend's symbols, so the archive's copy is then never linked. The production archive has no seam, hook or mutable control.
+
+- The substitutes pass through to the host. A control fails exactly one acquisition ordinal with a chosen `errno`, refuses exactly one release without unmapping, or reports a different host page size: a smaller power of two, 0, -1 or a value that is not a power of two.
+- The seam records every mapping in fixed storage, so it never allocates and never shifts an allocation-injection ordinal. Unmapping a range it did not issue, or unmapping one twice, aborts the test. A refused range is abandoned and the test returns it afterwards, so balances stay exact.
+
+#### Qualification
+
+**Structural tests.** `runtime_reservation` publishes reservations of one, two and five guest pages, 64 MiB, 1 GiB and 8 GiB, each at the lowest user base. Each yields exactly one more record of each kind, a zero account, one `mmap` of the rounded extent and no other native call, a host-page-aligned start, congruence, denial of read, write and execute at the first, middle and last byte, no realization, canonical bytes that stay stable while unrelated allocations come and go, and release to a zero native balance. A 64 GiB reservation is attempted, and either outcome is checked for rollback. Geometry, every validation refusal, release refusal and retirement at instance destruction are tested separately. `runtime_reservation` is a mandatory native oracle (`tools/native_oracles.py`). The dev and sanitize evidence and the `regression-gate` reject a build whose record of it is missing, skipped, failed, errored or duplicated, and `differential_coverage` and the native qualification-round test check each case.
+
+| Extent | Native extent | Resident delta (informational) |
+| --- | --- | --- |
+| 4 KiB | 16 KiB | +144 KiB. It is the process's first sample, and nothing touches the mapping, so the reservation's pages cannot account for it. It is not otherwise attributed. |
+| 8 KiB | 16 KiB | 0 |
+| 20 KiB | 32 KiB | 0 |
+| 64 MiB, 1 GiB and 8 GiB | Equal | 0 |
+| 64 GiB | Equal | Admitted on the qualification host. Not a supported limit. |
+
+**Counted sweeps.** `reserve` is swept over every allocation ordinal and, separately, every host-mapping ordinal: 2 allocation points and 1 host-mapping point in the sweep fixture, for automatic and explicit placement alike. Each reached failure publishes nothing and leaves no live mapping, its retry succeeds with the next identities, and ordinal N + 1 succeeds unreached. A host-mapping sweep of an operation that acquires no mapping fails. `releaseReservation` is declared infallible: it makes no allocation and no acquisition.
+
+**Model and traces.** The [reference model](#reference-model-and-traces) gains `reserve` and `release` with their own validation, first fit at 64 KiB from `0x10000`, conflict and identity rules. A reservation is per-byte `Reserved` without permissions, has an untracked, unclaimed backing and an unrestricted view, and charges nothing. The trace format stays `forge-memory-trace 1` with additive syntax: `reserve`, `release`, the control `inject-native` and the outcome `conflict` ([testing guide](testing.md#guest-memory-qualification)). After every operation the replay requires that the occurrence's live host mappings equal the reservations the model holds, and after destruction that none survives. The replay calls core under the instance lock, mapping allocation failure as a service does, because no guest service exists yet.
+
+| Trace | Covers |
+| --- | --- |
+| `reservation` | Automatic and explicit placement, several reservations, refusal of every access, query, protection and free, release, reuse with new identities, and retirement of a live reservation |
+| `reservation-admission` | Zero and partial-page sizes, unaligned bases, envelope edges, wrap-around, no vacancy, conflicts and adjacency with images and reservations, and placement independent of the native address |
+| `reservation-failure` | Failure at the first allocation and at the host mapping, an unreached injection, success under an exhausted commit ceiling, and allocation and backing identity exhaustion |
+
+The property generator now also reserves 1 to 64 pages, mostly at a chosen base and sometimes at explicit bases, releases valid and invalid addresses, and injects host-mapping failures. The recorded seed list is unchanged, so the qualified sequences change. Development of this generator found one error in the replay, and no runtime defect. The [precedence rule](#reference-model-and-traces) kept a heap allocation's identity-exhaustion prediction when an injected failure reached the heap's block storage. The heap acquires block storage before preparation checks identities, as the [transaction inventory](#transaction-inventory) documents, so the reached failure is `ENOMEM`. The rule now states that order, and [`regressions/heap-identity-precedence`](../tests/unit/memory_traces/regressions/heap-identity-precedence.trace) keeps the minimized case.
+
+**Rollback and retry.** `runtime_memory_qualification` sweeps every bookkeeping allocation of one configuration. A standalone address space already holds one automatic one-page reservation, and the operation is an automatic two-page reservation. The configuration reached 5 allocation ordinals on the qualification host, against 2 in the model sweep's fixture. The count is observed, never assumed, because container growth decides which insertions allocate.
+
+- An uninjected reference in an independent space records the placement, the allocation and backing identities, the records, the native extent and the live mapping extents. It also requires one acquisition and no release.
+- Each ordinal fails in a fresh equivalent space. The snapshot compares the semantic records (`observeRecords`) together with the native extent, each backing's canonical bytes and the live host mappings, exactly. The output keeps its sentinel, and nothing is acquired.
+- A retry in the same space then matches the reference, with native addresses removed: the same placement, records and extents, and the identities the failure did not consume. This is the evidence that a failed preparation consumes no identity, so no private counter is read.
+- Ordinal 6 succeeds without consuming the injection.
+- Native `ENOMEM` and `EAGAIN` (`FORGE_RT_RESOURCE_EXHAUSTED`) and `EINVAL` (`FORGE_RT_INTERNAL_ERROR`) roll back the same way and are retried.
+- Zero and partial-page sizes, an unaligned base, a conflicting base and allocation or backing identity exhaustion change nothing and acquire nothing. They are not retried while their condition holds.
+- Retirement returns both mappings, and the live mapping count returns to its baseline after every case.
+
+| Outcome | Cases | Retried |
+| --- | --- | --- |
+| Bookkeeping allocation reached (`FORGE_RT_RESOURCE_EXHAUSTED`) | Ordinals 1 to 5 | Yes, matching the reference |
+| Injection not reached | Ordinal 6 | Not needed: the operation itself matches the reference |
+| Native refusal | `ENOMEM`, `EAGAIN`, `EINVAL` | Yes, matching the reference |
+| Invalid, conflicting or identity-exhausted request | 6 | No |
+
+**Managed retirement.** Two managed occurrences each reserve the same guest range and release a second, automatic reservation before returning. Their mappings are distinct and disjoint. Closing the first with its return refused reports `FORGE_RT_INTERNAL_ERROR`, reaches `CLOSED` and leaves the second's mapping live. A repeated close succeeds, and destroying the second returns its mapping.
+
+**Direct destruction failure.** Each case uses a fresh managed occurrence that still owns three reservations when its entry returns. It is destroyed directly, with no earlier close, and the return of its first, middle or last mapping is refused. Retirement returns mappings in identity order, so the refused release ordinal selects the position.
+
+- `forge_rt_process_destroy` reports `FORGE_RT_INTERNAL_ERROR` and consumes the refusal.
+- The handle stays valid. `forge_rt_process_get_state` reports `CLOSED`, and `forge_rt_process_run` reports `FORGE_RT_INVALID_STATE`, because the payload is retired.
+- Retirement continues after the refusal: three releases are attempted, the other two mappings are returned and the refused one is abandoned.
+- A repeated destroy succeeds and releases the handle. It attempts no further release, and the abandoned range is not retried.
+- The live mapping and heap allocation counts then match their values before the occurrence, so only the abandoned range outlives it. The test returns that range.
+- A bystander occurrence keeps its mapping throughout, and its own destroy returns all three mappings.
+
+Across the qualification run every mapping is returned or abandoned exactly once. The seam aborts on any second return.
+
+#### Reservation negative controls
+
+Each defect was planted in the runtime, detected by both `runtime_memory_qualification` and `runtime_reservation`, then removed. None is in the published history. The rollback test named below was then still in `runtime_reservation`.
+
+| Planted defect | Detected by |
+| --- | --- |
+| Partial publication: an exhausted host mapping still publishes the allocation record | The reservation host-mapping sweep at ordinal 1, where the runtime keeps an allocation the model does not have, and the rollback test's snapshot comparison |
+| A leaked mapping: acquisition moves before preparation, and a preparation failure drops the owner without returning it | The reservation allocation sweep at ordinal 1, which finds one live host mapping for no reservation, and the rollback test's acquisition count |
+| A forgotten return: release drops the mapping without `munmap` | The managed retirement check's release count, and the release test's native extent |
+| A duplicate return: `retire` keeps the range it unmapped, so the owner unmaps it again | The seam, which aborts on a release of a range it did not issue, in both executables |
+| A charged reservation: publication adds the size to the account | The reservation sweep's reference, whose account differs from the model's, and the structural test's zero account |
+| A committed initial run: the reservation starts committed and writable | The reservation sweep's reference, whose run differs from the model's, and the structural test's run state |
+| A recycled identity: release returns its allocation and backing identities | The `reservation-admission` trace at its first reuse, where the model expects allocation 10 and the runtime publishes 9, and the structural reuse test |
+
+MEM.2b.1a planted further defects against the moved rollback sweep, the direct-destroy check and the oracle inventory. Each run rebuilt every planted source, and the restored sources were checked against their recorded digests.
+
+| Planted defect | Detected by |
+| --- | --- |
+| `runtime_reservation` removed from the mandatory oracles | `differential_coverage`, where the gate accepts evidence without the test in the dev and sanitize builds, and the qualification-round test's oracle check |
+| A failed preparation consumes a backing identity | The rollback sweep's retry, whose backing identity differs from the reference's |
+| The output is written before preparation | The rollback sweep's sentinel check |
+| An existing view's permissions change without a change in record count | The rollback sweep's record comparison |
+| Retirement stops at the first refusal and drops the remaining owners | The direct-destroy check's release count, at the first mapping |
+| A refused return is reported as success | The direct-destroy check's status |
+| A refused range stays owned, and the closed occurrence keeps its payload, so a repeated destroy returns it again | The seam, which aborts on the second return, during the direct-destroy check |
+
+A plain `break` after the first refusal is not observable. `mappings.clear()` destroys the remaining owners, and each destructor returns its mapping, so every mapping is still returned exactly once and the refusal is still reported. The owner's destructor provides this guarantee, so the planted defect also drops the remaining owners.
+
+#### Supported limits
+
+- Reservations are supported in the user envelope at 64 KiB-aligned bases, with whole-page sizes. A larger reservation is limited by the host's willingness to map it, and exhaustion is reported cleanly. The structural tests qualify up to 8 GiB. The reference model qualifies reservations of up to 1 MiB.
+- Only whole-reservation release exists. Every page stays `Reserved` until MEM.2b.2 adds commit.
+- No guest code can reserve yet: the operations have no service, and `VirtualAlloc` and `VirtualFree` stay unbound ([G2](#current-implementation-gaps)).
+- Linux is not a qualified target. The backend uses only POSIX calls, so the runtime-only build still compiles there. As a portability check at MEM.2b.1a, the runtime-only Debug build and its six CTests passed in an Ubuntu 24.04 aarch64 container (GCC 13.3, 4 KiB host page, no network), including `runtime_reservation` and the rollback and direct-destroy checks. The resident-size probe is Darwin-only and prints 0 there.
+
+### What MEM.2b.2 starts from
+
+After MEM.2b.1, the address space owns native storage for one allocation class, returns it exactly once on every path, and has a test seam at the host backend. MEM.2b.2 adds commit and decommit to reservations, retained backing with its own account, explicit zeroing and the needs-clear record ([D-P7](#initial-backing-strategy)), the borrow check that release and decommit then need, and the [bounded refusal](#commit-during-outstanding-ownership) for a commit during outstanding ownership. The other items of [What MEM.2b starts from](#what-mem2b-starts-from) are unchanged.
 
 ## Current implementation gaps
 
@@ -1919,16 +2094,16 @@ These gaps were found at the reviewed revision, `cf96dde`. The runtime sources, 
 | --- | --- | --- |
 | G1 | **Closed by MEM.2a.1.** No allocation identity or type. Registration kinds were implicit in which pointers a `Reservation` set. | `instance.h:29-35` at the reviewed revision. Now [`Allocation`](../runtime/src/core/address_space.h). |
 | G2 | No reservation, commitment or decommit state. `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` have no bindings. | Service catalogue. `test_executable.py:3305-3307` asserts their absence. |
-| G3 | Guest policy is scattered. The page size and stack geometry are public header constants mirrored by the compiler and Win32 process state. MEM.2a.3 gave core one guest page definition, which the `VirtualProtect` adapter shares. The compiler's mirror and the stack geometry remain. The literal `0x10000` (65536) means a placement hint, a TEB layout offset and PE allocation granularity in different places. | `process.h:22,25-28`, `memory.h:18-22`, `process_state.cpp:49,60-62`, `instance.h:53,77`, `pe.cpp:405-409`, `virtual_memory.h` |
+| G3 | Guest policy is scattered. The page size and stack geometry are public header constants mirrored by the compiler and Win32 process state. MEM.2a.3 gave core one guest page definition, which the `VirtualProtect` adapter shares. The compiler's mirror and the stack geometry remain. The literal `0x10000` (65536) means a placement hint, a TEB layout offset and PE allocation granularity in different places. MEM.2b.1 gave core the allocation granularity and the user envelope, which Win32's user-range constants share. The other uses remain. | `process.h:22,25-28`, `memory.h:18-22`, `process_state.cpp:49,60-62`, `instance.h:53,77`, `pe.cpp:405-409`, `virtual_memory.h` |
 | G4 | **Closed by MEM.2a.3.** Permission state lived in three places: row ceilings, image-only `PageProtections` overlays owned by `ProcessImage`, and stack marks. Realization state was keyed by guest VA, so aliases of the same bytes could report different private state. The address space now owns page-state runs and backing-relative realization, row ceilings stay per view, and stack marks stay execution-safety metadata. | `page_protection.h:20-37` at the reviewed revision. Now the [implemented page-state boundary](#implemented-page-state-boundary) and the [alias contract change](#alias-realization-contract-change). |
 | G5 | No complete instruction-level general path. The runtime resolver handles at most eight bytes in one row, excludes the stack and records writes. Fully accessible cross-row scalars report unsupported. | `guest_memory.cpp:382-475` |
 | G6 | Fixed 4 KiB stack at a compile-time VA, one stack per process, PE stack fields unused, compiler stack recognition by constant compare. | `memory.cpp:108-125`, `process.h:25-28` |
 | G7 | The strict stack profile conflates machine-defined and application-initialized bytes, and a read-modify-write needs every byte concrete, so a stack probe of fresh stack faults. | `memory.cpp:79-81` |
 | G8 | Each heap block is its own registration, so object bounds define accessibility, and freed guest VAs are reused. | `heap.cpp` |
-| G9 | Backing congruence is not guaranteed. Heap blocks align only their guest addresses, and the atomic lowering reports unsupported on native misalignment. Admitted descriptors can also hold aliases of one backing that no canonical start makes congruent. MEM.2a.2 records each backing's guaranteed alignment and derives congruence per view. No existing storage contract guarantees 16 bytes, heap blocks included, so no existing view is congruent by contract and the gap stays open for all of them. Closing it needs a separately reviewed and qualified change to placement or admission. [Compatibility boundary](#congruence-compatibility-boundary) | `heap.cpp:8`, `memory.cpp:190-192`, `tests/unit/runtime_process.cpp:26-31`. The outcomes that the native check preserves: `test_atomic_backing_alignment` in `tests/integration/test_process.py` |
+| G9 | Backing congruence is not guaranteed. Heap blocks align only their guest addresses, and the atomic lowering reports unsupported on native misalignment. Admitted descriptors can also hold aliases of one backing that no canonical start makes congruent. MEM.2a.2 records each backing's guaranteed alignment and derives congruence per view. No existing storage contract guarantees 16 bytes, heap blocks included, so no existing view is congruent by contract and the gap stays open for all of them. A sparse reservation's view, added by MEM.2b.1, is congruent by contract: its backing is host-page aligned and viewed from offset 0 at a 64 KiB-aligned base. Closing it needs a separately reviewed and qualified change to placement or admission. [Compatibility boundary](#congruence-compatibility-boundary) | `heap.cpp:8`, `memory.cpp:190-192`, `tests/unit/runtime_process.cpp:26-31`. The outcomes that the native check preserves: `test_atomic_backing_alignment` in `tests/integration/test_process.py` |
 | G10 | Writable executable sections are rejected only when lifting a PE-entry executable. Function lifts and embedded process artifacts accept a recorded entry or direct callee in a writable executable section, checking only execute permission, and translate its file snapshot, so guest writes to that code are not reflected. The [lifting guide](lifting.md#supported-x86-64-forms) lists writable executable sections as unsupported, but this path does not enforce it. **This is a soundness gap outside the PE-entry path.** | `pe.cpp:438-441` via `lift/executable.cpp:325`, `recovery.cpp:162` |
 | G11 | Fault descriptors carry no general guest instruction address or progress state. | `forge_rt_memory_fault` in `runtime.h` |
-| G12 | No host backend. Writable image backing is materialized eagerly as zero-filled vectors, and there is no lazy commit. | `process.cpp:236-301` |
+| G12 | No host backend. Writable image backing is materialized eagerly as zero-filled vectors, and there is no lazy commit. **Partly closed by MEM.2b.1:** a private host memory contract with a Darwin implementation exists, and sparse reservations use it. Image backing is unchanged, and no commit exists. | `process.cpp:236-301`. Now [`platform/host/memory.h`](../runtime/src/platform/host/memory.h). |
 | G13 | Service bindings declare buffer direction and extent but not mapping mutation, callbacks, blocking or retained borrows. | [Service catalogue](../runtime/include/forge/service_signature.h) |
 
 ## Reconciliation with the research

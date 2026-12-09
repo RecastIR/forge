@@ -464,7 +464,13 @@ a failed prerequisite observation from a write error. The
 mechanism classification with an optional raw native code; Win32 and CRT map
 it independently to their guest contracts. The private
 [host wait declarations](../runtime/src/platform/host/wait.h) are implemented
-by the current Darwin backend.
+by the current Darwin backend, and so are the private
+[host memory declarations](../runtime/src/platform/host/memory.h).
+`host::AnonymousMapping` owns one anonymous private mapping; its
+`MappingAcquisition` distinguishes acquired, exhausted and other failed
+acquisition and carries a classified `host::Error`, and `retire()` reports a
+refused return the same way. `host::hostPageSize()` discovers the native page
+on each call.
 
 | Boundary | Native owner, borrowed values and operation contract | Guest responsibility |
 | --- | --- | --- |
@@ -473,10 +479,11 @@ by the current Darwin backend.
 | Output signal policy | The Darwin backend reports safety requirements and checks current policy. The native executable or embedding host owns signal dispositions and shared native descriptor flags throughout a borrow. | Services retain their existing refusal behavior when the host cannot safely report an output failure. |
 | Yield and wait | Host operations implement the already selected yield/finite/infinite wait, including native interruption handling. They run outside the instance lock where the existing service requires it. | Win32 selects `Sleep` semantics and preserves guest last-error state. HOST does not introduce cancellation or guest scheduling. |
 | Invocation routing | Existing portable C++ `thread_local` routes native callers to the active managed invocation. | Core retains guest thread token, invocation, continuation and retirement authority; Win32 owns guest dynamic TLS slots. |
-| Ordinary backing | Existing vectors/arrays own bytes; address-space records borrow them under MEM publication and teardown rules. | MEM alone owns allocations, backing identity, views, guest protection/page state and commitment. No sparse VM boundary is added without its consumer. |
+| Ordinary backing | Existing vectors/arrays own bytes; address-space records borrow them under MEM publication and teardown rules. | MEM alone owns allocations, backing identity, views, guest protection/page state and commitment. |
+| Sparse reservation mapping | A move-only `host::AnonymousMapping` owns exactly the range the native mapping call returned, readable and writable from acquisition, and returns it once. A refused return is reported and the range is abandoned, never returned again. The host page is discovered on every use. Native pointers and page sizes never become guest values. | MEM.2b.1 is the consumer: core decides placement, guest pages, identities, accounting and the guest status for each outcome, and owns every mapping for the address space's lifetime. [Sparse reservations](guest-memory-architecture.md#mem2b1--sparse-reservations-and-native-backing) |
 
-Darwin's descriptor duplication, pipe/regular-file/socket mechanics and wait
-implementation remain concrete backend code. Linux conditional branches and
+Darwin's descriptor duplication, pipe/regular-file/socket mechanics, wait
+and anonymous-mapping implementations remain concrete backend code. Linux conditional branches and
 portable mechanism tests are not Linux production-host admission. Standard C++
 mutexes, arrays, vectors and native TLS remain directly used where they already
 provide the required semantics.

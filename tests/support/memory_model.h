@@ -32,6 +32,7 @@ namespace forge::test {
         Imports,
         Stack,
         Heap,
+        Reservation,
     };
 
     struct ModelSection {
@@ -130,6 +131,14 @@ namespace forge::test {
 
     enum class ModelHeapResult : uint8_t { Allocated, Exhausted, IdentitiesExhausted };
 
+    enum class ModelReservation : uint8_t {
+        Reserved,
+        Invalid,  // A zero or partial-page size, or an unaligned or out-of-envelope base.
+        Conflict, // An explicit range that overlaps a live allocation.
+        Exhausted,
+        IdentitiesExhausted,
+    };
+
     // The expected effects and result class of a VirtualProtect call inside the domain.
     struct ModelProtection {
         enum class Result : uint8_t { Changed, Failed, Unsupported, OutputFault };
@@ -166,6 +175,11 @@ namespace forge::test {
 
         ModelHeapResult allocateHeap(uint64_t size, uint64_t &address);
         bool freeHeap(uint64_t address);
+
+        // A sparse private reservation, at the requested base or at the lowest vacant
+        // allocation-granularity base of the user envelope. It charges nothing.
+        ModelReservation reserve(std::optional<uint64_t> base, uint64_t size, uint64_t &address);
+        bool release(uint64_t base);
 
         ModelProtection protect(uint64_t address, uint64_t size, uint32_t protection,
                                 uint64_t output);

@@ -1,0 +1,36 @@
+forge-memory-trace 1
+name reservation-failure
+# A reservation that cannot prepare its records or acquire its host mapping publishes nothing
+# and keeps no mapping, and its retry succeeds with the next identities. An injection that the
+# reservation does not reach leaves it successful. A reservation charges no commitment, so it
+# succeeds when the ceiling admits nothing more. Identities are never reused, so a release does
+# not make an exhausted counter admit a reservation.
+image 6 0x3000
+section 0x1000 0x2000 rw
+template 0x2000 writable
+row 0x1000 0x2000 0 0 rw
+inject 1
+reserve a 0x4000 -> exhausted
+reserve a 0x4000 -> ok
+inject-native 1
+reserve b 0x4000 -> exhausted
+reserve b 0x4000 -> ok
+inject-native 2
+reserve c 0x1000 -> ok
+inject-native 1
+reserve d 0x1000 at 0x7ff000000000 -> exhausted
+reserve d 0x1000 at 0x7ff000000000 -> ok
+limit +0
+malloc h 16 -> enomem
+reserve e 0x10000 -> ok
+release e -> ok
+identities 0
+reserve f 0x1000 -> exhausted
+release d -> ok
+reserve f 0x1000 -> exhausted
+identities 2
+backing-identities 0
+reserve g 0x1000 -> exhausted
+backing-identities 1
+reserve g 0x1000 -> ok
+reserve i 0x1000 -> exhausted
