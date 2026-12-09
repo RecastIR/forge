@@ -1,0 +1,696 @@
+{
+  "scope": "Isolated merge preparation only; shared checkout untouched; governance reassessment is not execution qualification.",
+  "previous_exec": "01f33091dfb5887838b498c31ca22ee1b76bdcbc",
+  "new_main": "9922c203d352dc5d20288d81103f142a4a7515ce",
+  "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7",
+  "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence.",
+  "contracts": {
+    "new_main_preserved": 46,
+    "previous_exec_preserved": 46,
+    "union_predecessors": 59,
+    "successors": 13,
+    "total": 72,
+    "active": 13
+  },
+  "immutable_parents_preserved": true,
+  "forms_semantics_unchanged": true,
+  "source_changes": [
+    "tests/CMakeLists.txt"
+  ],
+  "observation_mappings": [
+    {
+      "case": "differential/arithmetic/flag_add",
+      "new_main": {
+        "id": "ordinary.arithmetic.flag_add.v7",
+        "sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+        "sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.flag_add.exec2b1.v2",
+        "sha256": "5870fbb557e51b8ba7d737d031d9535d504e5af178c2857e856e88c7b6e6a51f",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "new_main": {
+        "id": "ordinary.arithmetic.observe_add_byte.v4",
+        "sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+        "sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v2",
+        "sha256": "797c8f9425e26977369b364cd1211f6552230289fc276fddfcbd048df187ae70",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "new_main": {
+        "id": "ordinary.arithmetic.observe_mov_ah.v4",
+        "sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+        "sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v2",
+        "sha256": "2b131b423f3872e6a3b759797d982dff85a170422d01c85c5b8f04f52f654ccd",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "new_main": {
+        "id": "ordinary.arithmetic.observe_mov_ax.v4",
+        "sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+        "sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v2",
+        "sha256": "e444570f9527ff6c22bd6e8f3ece3aa588e2707c34f681ca6fee0817091c5027",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "new_main": {
+        "id": "ordinary.arithmetic.observe_mov_eax.v4",
+        "sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+        "sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v2",
+        "sha256": "25791700321b9d6bfa99f5a5cc3741b342ed5272ea3f14d40fab223acf612142",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "new_main": {
+        "id": "ordinary.arithmetic.observe_shr_dword.v4",
+        "sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+        "sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v2",
+        "sha256": "7cc67239870c59bd357e6364d959970175e2f215596a2c1e5a1943e7606eb0ca",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_alias.v2",
+        "sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
+        "sha256": "1c17c218c071fa6292714e90dc5f56982006ff254a3d4101597c862e3c296865",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_alias.exec2b1.v2",
+        "sha256": "4946a37fc63c44c6560fb7eee8d26a3aaa8d01e82849fd72bc952215d9a69424",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+        "sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
+        "sha256": "fbdbc0006b59005719d0051f110d0598b567540b594d631c90e6753a40aba221",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v2",
+        "sha256": "4448936bedf9546541249905cd23f2ea93094e4d14320f3aea7c684329c2a1d6",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+        "sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
+        "sha256": "b99a5864a0d611dee5646db5837f9f2713b0c7959e7c31f0ff52f89f603e35b9",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v2",
+        "sha256": "a829f725f5eee040d7671de31d2234a3c90642f9112bc9da38a92432dcdc136d",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_join.v2",
+        "sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
+        "sha256": "79f6e99fee90c5d43e85d48789f80d690a91e4bf2cc3c79aa1b972dd870432ab",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_join.exec2b1.v2",
+        "sha256": "f7ecc7423d68e00481a8dec9ebb061cb79a0947bcb520e32022d0450352d7858",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_shift.v2",
+        "sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
+        "sha256": "eab896cc54037bbf79878136a170c490724335f32def59bdb9b527c7f699ddf5",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_shift.exec2b1.v2",
+        "sha256": "06803439d5c4bcd569bdc334b0e04c2ce9a76e8805f841de034c31b9ae650ba4",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "new_main": {
+        "id": "ordinary.arithmetic.sequence_stack.v2",
+        "sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
+        "sha256": "5530e5a9f3185e1c16a240b1d9f422ebf5a0ffcfb2ea038371f76d5713d58827",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.sequence_stack.exec2b1.v2",
+        "sha256": "0f7824562d46636042c534fbfb9bb5896bdf5a71e394b93d5e794fdb17a2a190",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "new_main": {
+        "id": "ordinary.arithmetic.shift_dword.v7",
+        "sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+        "cmake_sha256": "c7e5e68a41e2cd1484647e9f78176fb872ab7c99996d7ab852da824f3691f48f"
+      },
+      "previous_exec": {
+        "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+        "sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
+        "cmake_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7"
+      },
+      "successor": {
+        "id": "ordinary.arithmetic.shift_dword.exec2b1.v2",
+        "sha256": "c8de1bc537e65f208475cd114b93fc4a03fe6f631e5f7ebedb4c5c80e661b811",
+        "cmake_sha256": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+      },
+      "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+    }
+  ],
+  "transition_counts": {
+    "new_main": {
+      "forms": 18,
+      "observations": 13,
+      "forms_changed": [
+        {
+          "id": "x86-64.add.r8-r8.low-byte.leaf",
+          "from_sha256": "037b3b727e0731b00cddb6b015c4335bffa06d897ad197584efb01d92f9f256c",
+          "to_sha256": "4274625b53a6d157b26b97de2f5999ad4f04aa5a1b46bd38a343ef3fe06b2f4f",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.ah-dl.leaf",
+          "from_sha256": "6c624bdaf89bd41bff5dc1b694cbc24dd2ad6439848f9bf34669339e995218eb",
+          "to_sha256": "a2d85656dbcd5d985e73c9cebf582ff14de612386e59e6d0b113ac16cab01c1a",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.ax-dx.leaf",
+          "from_sha256": "4d463338422f768895299ec6ad042989990a24c4cab02c4b650c69876bd4fbc3",
+          "to_sha256": "dfc4ccc8b0d9e1c54d1d8be683ff99491bb853c4a8fdee3845926cab92549ff7",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.eax-edx.leaf",
+          "from_sha256": "3ff20e2213da26c00a4ac74adda06de0c3ac14150de0a829f84514393265eb38",
+          "to_sha256": "f66ba79679b2602a7952299cd9780ff317e8942b542ae7fc3c40627b964e4546",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-flag-add",
+          "from_sha256": "f7053ea39cc140fc723e8fecd6addcb05ab59efa91a7bb724131e3f5b998e64b",
+          "to_sha256": "789897bfc81ee36231b64d4b864837b2eeaf759ddc39c4fb93fee26edde1616c",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-add-byte",
+          "from_sha256": "89c0ad0746eddb994c0c35fbf329de48ab1c990ab0594df0493dc215e7b5c8fe",
+          "to_sha256": "ce57b592e9812c15fda0444e617db90000979cc4e19658d45fb0c80a1e293b57",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-ah",
+          "from_sha256": "05223ea1d2f86fabaedc3575aa8f42c7633103c3f36c2bb462e984e387d8b81a",
+          "to_sha256": "bd4cf008e3797cc584fc69d29350b8acb15fc2abe7057e961301b0e3877c7ad4",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-ax",
+          "from_sha256": "cf6bb16a348a9b3b25519d1f8292a0b7d4583db47319217ea2c510d11ac98753",
+          "to_sha256": "6276ceb4a506503d6b99332475d302748e4f71722024dffa71c29574e6b30a61",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-eax",
+          "from_sha256": "e32ab58770cd0fd1d7236d0ff05f97c7d4a97c29ad05c276d565d5c0a14f7fb9",
+          "to_sha256": "8d71ac3d6b41c5a94043ca315f748cccc38f06b1d12ee0caa38bae4c102b2188",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-shr-dword",
+          "from_sha256": "13ad0dc98fac9a78af911c879929e8bb8d8b62ed046333d1666595f64b847c7a",
+          "to_sha256": "c805ce0b1ea1cbd8c765aba67a97f2f7d95113e7406c68db6e8202cebe2d0a8e",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-shift-dword",
+          "from_sha256": "636713da741ef13e2a0de9a75de57bcec8311d95ef6b91e0fcb6321477f45340",
+          "to_sha256": "16e3e5b3732cdcb23a6113ae3792dc3dbd2f6edc31ff391b6af7872bf82b906f",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-alias",
+          "from_sha256": "acb523d6e6042d1d1ed063fff4ef43689d81ecac1e1c3efeccdfa5e0813b7d83",
+          "to_sha256": "eba3a1fb186e36701de83bebb1105c52ed909ff45620f53bbcf2d2682f1b0413",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-carry-borrow",
+          "from_sha256": "0fe101af72fc4397e512a6a31e68578b8ed7d30f789d17e70b9bd76464bc7917",
+          "to_sha256": "0711e189dcaca798bed48f458a26b983ef67cec4bbf7ba80baca763ed2b9c1b9",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-flag-preserve",
+          "from_sha256": "1de2fff21d2a5a3e77896d4abea5fced313ba5c4a3c6bf7541d0cd5f58e66a49",
+          "to_sha256": "8adc0602140df0780f697bd6b70de47c642e242c914b8c5d6348c4cc5f6ab831",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-join",
+          "from_sha256": "37496084696b29840c545982b7ed827bfe0509bd966d990b91f08cc44eceeab7",
+          "to_sha256": "8e4e05289192902b677820cdd5f33ed39bc76038b04724093b4f45699dd4da6e",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-shift",
+          "from_sha256": "e14c2136b9ff58d9cf2ecb58ed1f4374aaeb2ed9ebefbd47816fd092835bc6eb",
+          "to_sha256": "276bc9115250a7dd5b33de7283ba4d8f2510f1dc4fd340ab2d4e793fe4eca2bd",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-stack",
+          "from_sha256": "ad82db8bd04ccd123deed5730e1f14af42fe22bd014155d0f72d8f989fbcc38f",
+          "to_sha256": "2867fec352b0a07565c5739ba45bf40e5b62337310c92efe6c916ee19fed7ce2",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.shr.r32-cl.leaf",
+          "from_sha256": "c1cec2174ca9c5f2388de28df794ffcfda6875a8d090db9baac8ea930c3e1a7d",
+          "to_sha256": "61dc1a93c74c74fc2b4500dcd2cea3967bce000a18f68a71145e3736e8f43282",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        }
+      ]
+    },
+    "previous_exec": {
+      "forms": 18,
+      "observations": 13,
+      "forms_changed": [
+        {
+          "id": "x86-64.add.r8-r8.low-byte.leaf",
+          "from_sha256": "26cc2df7755681915a278bf7f0acc87e8b7290a9eeff7f65aa5e8aa4f8d032c7",
+          "to_sha256": "4274625b53a6d157b26b97de2f5999ad4f04aa5a1b46bd38a343ef3fe06b2f4f",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.ah-dl.leaf",
+          "from_sha256": "bb41a2963632c13056d2ba1f189889743f5115502a5a55c677d04dc69f8d8db3",
+          "to_sha256": "a2d85656dbcd5d985e73c9cebf582ff14de612386e59e6d0b113ac16cab01c1a",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.ax-dx.leaf",
+          "from_sha256": "a03df85119621bb113b799d2a63ec35f21ab4706b4cbc33a470cba6aed72b1d6",
+          "to_sha256": "dfc4ccc8b0d9e1c54d1d8be683ff99491bb853c4a8fdee3845926cab92549ff7",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.mov.eax-edx.leaf",
+          "from_sha256": "12ebff7f9318b70faec4db933e5c7d207a838c631ebc7c2a88bacbd9684d14c4",
+          "to_sha256": "f66ba79679b2602a7952299cd9780ff317e8942b542ae7fc3c40627b964e4546",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-flag-add",
+          "from_sha256": "249aba8e1301aaf5d5f82f448e58b20864a83a64f30bbc22de341d288456e304",
+          "to_sha256": "789897bfc81ee36231b64d4b864837b2eeaf759ddc39c4fb93fee26edde1616c",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-add-byte",
+          "from_sha256": "c83bf44c3651a96674c8676458aba638bbff6bf4ed00d942cc0a1d004e316c32",
+          "to_sha256": "ce57b592e9812c15fda0444e617db90000979cc4e19658d45fb0c80a1e293b57",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-ah",
+          "from_sha256": "df1b98157b6e09e554ca3a49164b25cdcb0364cc5b8e51fe5b553653d6bdc26c",
+          "to_sha256": "bd4cf008e3797cc584fc69d29350b8acb15fc2abe7057e961301b0e3877c7ad4",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-ax",
+          "from_sha256": "86c6627e0283fde1786b52f4289b5a43d80c74f6e5cbeeb745ad3f969954ec8c",
+          "to_sha256": "6276ceb4a506503d6b99332475d302748e4f71722024dffa71c29574e6b30a61",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-mov-eax",
+          "from_sha256": "a0d49f875f5d92df95d34c5e913d17d82a0c268dc00e0404912641bcb63db2b2",
+          "to_sha256": "8d71ac3d6b41c5a94043ca315f748cccc38f06b1d12ee0caa38bae4c102b2188",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-observe-shr-dword",
+          "from_sha256": "744773bfc420edf2f58f3de1ddaa24bbd67b52a9f671d7236865c6b8c0624398",
+          "to_sha256": "c805ce0b1ea1cbd8c765aba67a97f2f7d95113e7406c68db6e8202cebe2d0a8e",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.observation.differential-shift-dword",
+          "from_sha256": "08c8daddab9df2de4a958e2cf8d94afc60bc33b247e254cadb6118a1f0a81a02",
+          "to_sha256": "16e3e5b3732cdcb23a6113ae3792dc3dbd2f6edc31ff391b6af7872bf82b906f",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-alias",
+          "from_sha256": "2f4382f7a4351c89c09510d7122c9897220439bd6292ba7d9ed6d2b972d70db3",
+          "to_sha256": "eba3a1fb186e36701de83bebb1105c52ed909ff45620f53bbcf2d2682f1b0413",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-carry-borrow",
+          "from_sha256": "ab6dfd854eab5b8bfad05d739eeed53390e7e45e8c3f6f940a0a0b30e6778896",
+          "to_sha256": "0711e189dcaca798bed48f458a26b983ef67cec4bbf7ba80baca763ed2b9c1b9",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-flag-preserve",
+          "from_sha256": "65431c581bdf3f7c729d704c9378589e1f5a0ef8eeda46b0ca7c21b780d70ad7",
+          "to_sha256": "8adc0602140df0780f697bd6b70de47c642e242c914b8c5d6348c4cc5f6ab831",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-join",
+          "from_sha256": "b0cbd102b4b2d5fa44f06aae8bbee4de26cd8a284d7edd7f39ef93c0e327bde8",
+          "to_sha256": "8e4e05289192902b677820cdd5f33ed39bc76038b04724093b4f45699dd4da6e",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-shift",
+          "from_sha256": "2e446aa9c51c9423b04e72b86dca30337c59d2aacdba3e1b91ab94b276a91a08",
+          "to_sha256": "276bc9115250a7dd5b33de7283ba4d8f2510f1dc4fd340ab2d4e793fe4eca2bd",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.sequence.differential-sequence-stack",
+          "from_sha256": "d826ee8f300b943202fc0f56f17abc1f8b2e4ef5f2c909ab357fa49b2a59311c",
+          "to_sha256": "2867fec352b0a07565c5739ba45bf40e5b62337310c92efe6c916ee19fed7ce2",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        },
+        {
+          "id": "x86-64.shr.r32-cl.leaf",
+          "from_sha256": "d8e68d76890bc1b3d9ca3aec190875b428c164d932b366cd0bb682fdcb4b0cc5",
+          "to_sha256": "61dc1a93c74c74fc2b4500dcd2cea3967bce000a18f68a71145e3736e8f43282",
+          "reason": "EXEC.2b.1 reconciliation with main 9922c203 (BUILD.0c, ARCH reconciliation and BUILD.1a): test_registration reassessment retains both parents' immutable observation contracts and all existing forms, obligations, fixture inputs, expected observations, configurations, comparison policies and unresolved effects. The merged tests/CMakeLists.txt retains both BUILD.1a backend-lifetime/evidence registrations and the EXEC runtime-retirement/observer registrations. Only that conservative test-build source digest and the explicit successor ID change in each observation contract; ordinary arithmetic behavior is unchanged. This is an explicit request for review and fresh applicable execution, not native qualification or a replacement of historical evidence."
+        }
+      ]
+    }
+  },
+  "file_sha256": {
+    "tests/differential/qualification-associations.json": "58ce11567de1a2f24945d219eb9e2349da2ff395165ab2fcc0b71fef29c1c615",
+    "tests/differential/qualification-baseline.json": "c497a1b32278a7761b4fd7105c2131b176959f207f1ce838ee90f62059338eee",
+    "tests/CMakeLists.txt": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7"
+  },
+  "inherited_exec_metadata": {
+    "docs/research/managed-fault-retirement-qualification/exec2b1-reviewed-contracts.zip": {
+      "sha256": "f18f9a4a51b0373bbe1fa88ee3eb3776d6522e0bca8cb42201f6b94f3d536143",
+      "unchanged": true
+    },
+    "docs/research/managed-fault-retirement-qualification/exec2b1-observation-reassessment.json": {
+      "sha256": "293a8d0035185e9fc21c3d5ed9482796f3b7b95f7bae0c571bb2ad81c4f26b01",
+      "unchanged": true
+    }
+  },
+  "validation": [
+    {
+      "name": "qualification-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "seconds": 43.121,
+      "stdout": {
+        "path": "/tmp/exec2b1-reconcile-evidence/qualification-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/tmp/exec2b1-reconcile-evidence/qualification-tests.stderr",
+        "sha256": "faa02f620dde84be964e1ea5aa54e87ca0ca7593f201ef3fcbcc58f57c2cab10",
+        "bytes": 176
+      },
+      "summary": "............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 42.951s\n\nOK\n"
+    },
+    {
+      "name": "qualification-evidence-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.177,
+      "stdout": {
+        "path": "/tmp/exec2b1-reconcile-evidence/qualification-evidence-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/tmp/exec2b1-reconcile-evidence/qualification-evidence-tests.stderr",
+        "sha256": "5a520d7ea20e67a8630dde6e96c7e6c39fbffed7e2e81eaa6ad0623af4a4b8fc",
+        "bytes": 176
+      },
+      "summary": ".................................s...............................\n----------------------------------------------------------------------\nRan 65 tests in 4.963s\n\nOK (skipped=1)\n"
+    },
+    {
+      "name": "coverage-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "exit_code": 0,
+      "seconds": 11.255,
+      "stdout": {
+        "path": "/tmp/exec2b1-reconcile-evidence/coverage-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "/tmp/exec2b1-reconcile-evidence/coverage-tests.stderr",
+        "sha256": "d8dc9a0c2e97e938530c6b25400504cacfa43eb781cc13c938865af459b16042",
+        "bytes": 205
+      },
+      "summary": "..............................................Debug differential generator must be Xcode or Ninja.\n......\n----------------------------------------------------------------------\nRan 52 tests in 10.950s\n\nOK\n"
+    },
+    {
+      "name": "structural-new-main",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.459,
+      "stdout": {
+        "path": "/tmp/exec2b1-reconcile-evidence/structural-new-main.stdout",
+        "sha256": "b561a9db4c677222ef7d9a47241e5a707899223b7fab9d62845fb8399db5d61a",
+        "bytes": 2025734
+      },
+      "stderr": {
+        "path": "/tmp/exec2b1-reconcile-evidence/structural-new-main.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "summary": {
+        "mode": "structural-only",
+        "contract_changes_requiring_review": 31,
+        "validation_failures": []
+      }
+    },
+    {
+      "name": "structural-previous-exec",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "01f33091dfb5887838b498c31ca22ee1b76bdcbc",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.482,
+      "stdout": {
+        "path": "/tmp/exec2b1-reconcile-evidence/structural-previous-exec.stdout",
+        "sha256": "6c30cda1cfad1d32a89f0be57da031fb1eed50ee75781b9856c12a5a942dd148",
+        "bytes": 2025838
+      },
+      "stderr": {
+        "path": "/tmp/exec2b1-reconcile-evidence/structural-previous-exec.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "summary": {
+        "mode": "structural-only",
+        "contract_changes_requiring_review": 31,
+        "validation_failures": []
+      }
+    }
+  ],
+  "review_note": "The isolated worktree starts at01f3309; its52 coverage tests do not include the shared checkout's uncommitted53rd truncation-control test. This result validates the reconciliation; root must retain its final corrected-tree validation separately.",
+  "resolution_files": {
+    "tests/differential/qualification-associations.json": {
+      "path": "/tmp/exec2b1-reconcile-evidence/qualification-associations.json",
+      "sha256": "58ce11567de1a2f24945d219eb9e2349da2ff395165ab2fcc0b71fef29c1c615"
+    },
+    "tests/differential/qualification-baseline.json": {
+      "path": "/tmp/exec2b1-reconcile-evidence/qualification-baseline.json",
+      "sha256": "c497a1b32278a7761b4fd7105c2131b176959f207f1ce838ee90f62059338eee"
+    }
+  },
+  "diff_check": [
+    {
+      "scope": "governance",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "tests/differential/qualification-associations.json",
+        "tests/differential/qualification-baseline.json"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/exec2b1-reconcile-evidence/diff-check-governance.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "whole-merge",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 2,
+      "log": "/tmp/exec2b1-reconcile-evidence/diff-check-whole-merge.log",
+      "sha256": "a7e240f533df5ca01d50d91f7bafad6e36ff9333a5008bf1180a66aecbc78bbe",
+      "inherited_evidence_files": [
+        "docs/research/compilation-backend-lifetimes/followup-validation/ci-initial.json",
+        "docs/research/compilation-backend-lifetimes/followup-validation/ci-progress.json",
+        "docs/research/compilation-backend-lifetimes/followup-validation/current-fixtures-log.log",
+        "docs/research/compilation-backend-lifetimes/followup-validation/current-quality-log.log",
+        "docs/research/compilation-backend-lifetimes/followup-validation/current-runners-log.log",
+        "docs/research/compilation-backend-lifetimes/followup-validation/reviewed-presets-log.log",
+        "docs/research/compilation-backend-lifetimes/validation/default-sanitizer-environment-failure.log"
+      ],
+      "interpretation": "All reported whitespace occurs in byte-identical incoming main evidence/log files; preserved without normalization."
+    }
+  ],
+  "isolated_merge_commit": "4784463ebac6ab4526099e9feb6f953b7339d92c",
+  "isolated_tree": "f8dca8af72a24c459ce5ea29bece513f70b0a78c",
+  "isolated_parents": [
+    "01f33091dfb5887838b498c31ca22ee1b76bdcbc",
+    "9922c203d352dc5d20288d81103f142a4a7515ce"
+  ],
+  "worktree_clean": true
+}

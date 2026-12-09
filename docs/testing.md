@@ -23,6 +23,16 @@ and follows the same validation rules. For example, run
 The gate writes `build/<preset>/stages.tsv` and
 `build/<preset>/required-tests.xml`. Hosted CI retains both when produced.
 
+The combined presets allocation also runs the Release `guest_process`,
+`runtime_process_admission`, `runtime_contract` and `execution_observation`
+suites alongside `cli` and their fixture setup. Its `release` stage checks the
+fresh `build/release/required-tests.xml` for every selected test; missing,
+duplicate, skipped, failed or errored results fail the stage. The Release
+selection and validation share the list in `tools/native_oracles.py`.
+`./tools/test-forge.sh --native-presets` runs this selection locally after
+provisioning. Hosted diagnostics retain its JUnit and CTest log. Xcode Debug
+and Release continue to check their existing CLI preset behavior.
+
 `CMAKE_BUILD_PARALLEL_LEVEL` controls the top-level build separately. Hosted CI
 sets it to three. CTest's `PROCESSORS` property reserves slots in CTest's own
 scheduler. `build_config` reserves two slots. `build_provisioning` and

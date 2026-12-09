@@ -50,6 +50,7 @@ runs:
           build/${{ inputs.preset }}/stages.tsv
           build/${{ inputs.preset }}/inventory.json
           build/${{ inputs.preset }}/producer.json
+          build/${{ inputs.preset }}/exec-retirement/**
         if-no-files-found: warn
         retention-days: 7
     - name: Package the tested executable and contract helpers

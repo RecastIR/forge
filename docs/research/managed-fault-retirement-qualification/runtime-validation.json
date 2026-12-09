@@ -1,0 +1,25 @@
+{
+  "scope": "runtime boundary retirement and 64 independent occurrences; host C++ entries, no translated guest frame qualification",
+  "base": "d506ded76d20c8575bbf78373a9eb147659e0770",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "files": {
+    "tests/unit/runtime_retirement.cpp": "f27cd044af6d1a162fd03c8b23ae1f153a0fb579f000dc64bf9fee32f9e0e14a",
+    "tests/unit/runtime_process_admission.cpp": "63b8705f9b709b8f2b9e25ebfd954897ccdc4a8ac92cd0092685b12a5991ac43",
+    "tests/CMakeLists.txt": "efceef2db4de9e4f6f6d9cf55eed0193d3bfbad6746d68e892da46d0cedcb2da",
+    "build/tmp/runtime-debug/tests/runtime_process_admission": "6455cc7d831848627166893f5e0bed8450cca47ff764c4877a5399f90a230db6",
+    "build/tmp/runtime-sanitize/tests/runtime_process_admission": "85fd742404451259aa9f6a919407c54da449fb211858aab9ff743fd279df4ae1"
+  },
+  "debug": "5/5 runtime-only CTests passed; runtime_process_admission includes all 64 retirement occurrences",
+  "sanitize": "target runtime_process_admission built; first run blocked at LeakSanitizer ptrace restriction; rerun with ASAN_OPTIONS=detect_leaks=0 passed 1/1; runtime and test instrumented with ASan+UBSan",
+  "build_limitation": "Full runtime-sanitize build failed with no space left on device in unrelated test compilation; no full sanitizer suite claimed",
+  "compiler": "Clang 23.1.5",
+  "commands": [
+    "cmake -S . -B build/tmp/runtime-debug -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang -DCMAKE_CXX_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang++ -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "cmake --build build/tmp/runtime-debug --parallel 4",
+    "ctest --test-dir build/tmp/runtime-debug --output-on-failure",
+    "cmake -S . -B build/tmp/runtime-sanitize -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DFORGE_ENABLE_SANITIZERS=ON -DCMAKE_C_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang -DCMAKE_CXX_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang++ -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "cmake --build build/tmp/runtime-sanitize --parallel 4",
+    "ctest --test-dir build/tmp/runtime-sanitize -R ^runtime_process_admission$ --output-on-failure",
+    "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/tmp/runtime-sanitize -R ^runtime_process_admission$ --output-on-failure"
+  ]
+}

@@ -1,0 +1,14 @@
+Excerpt from GitHub Actions run 48160986772, job 147813112337 (quality-linux).
+Head: ab6c4044417ba17ab522553cbf5c40d0058f9213; tested merge: c73a86102ce5660d20b6d8bc2b43f7cf04f7ab7e.
+Full log: https://github.com/RecastIR/forge/actions/runs/48160986772/job/147813112337
+This file is an explicitly bounded excerpt, not the full job log.
+
+2026-12-08T21:05:50.1498189Z ##[endgroup]
+2026-12-08T21:05:50.3087692Z Traceback (most recent call last):
+2026-12-08T21:05:50.3088175Z   File "/home/runner/work/forge/forge/cmake/lint_scope.py", line 182, in <module>
+2026-12-08T21:05:50.3088687Z     print(len(qualified_portable(ownership(first_party_units()))) if eligible else 0)
+2026-12-08T21:05:50.3089217Z                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T21:05:50.3089612Z   File "/home/runner/work/forge/forge/cmake/lint_scope.py", line 44, in ownership
+2026-12-08T21:05:50.3090170Z     raise ValueError(f"{MANIFEST}: missing analysis ownership {missing}, unexpected entries {extra}")
+2026-12-08T21:05:50.3090897Z ValueError: cmake/analysis-owners.json: missing analysis ownership ['tests/unit/runtime_retirement.cpp'], unexpected entries []
+2026-12-08T21:05:50.3273726Z ##[error]Process completed with exit code 1.

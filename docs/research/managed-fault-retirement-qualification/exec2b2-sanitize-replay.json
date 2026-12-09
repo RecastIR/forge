@@ -1,0 +1,3779 @@
+{
+  "checked": {
+    "applicable_rep_stack_and_progress": "passed",
+    "authority_retirement": "passed",
+    "contracts": 18,
+    "historical_owner_receipt": "passed",
+    "occurrences": 196,
+    "original_guest_visible_effects": "passed",
+    "raw_instrumented_pairs": 18,
+    "records": 36
+  },
+  "classification": "retrospective validation of historical native execution",
+  "contracts": {
+    "before_call-baseline": {
+      "bodies": {
+        "1": "forge_guest_1039",
+        "2": "forge_guest_1073",
+        "3": "forge_guest_109c",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_1039",
+            "forge_guest_1073"
+          ],
+          [
+            "forge_guest_1073",
+            "forge_guest_109c"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_1039"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1039",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1039",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1039",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1039",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "before_call",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_1039": "guest",
+          "forge_guest_1073": "guest",
+          "forge_guest_109c": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 2,
+          "body": "forge_guest_1039",
+          "operation_body": "forge_guest_1039",
+          "target": 0
+        }
+      },
+      "contract_sha256": "f98280dd0e848da50167f05fae806d544619d96463fe0039be6fadceb1a538b0",
+      "historical_contract": {
+        "bytes": 2017,
+        "path": "before_call-baseline.contract.json",
+        "sha256": "cddaf62430b131bb503ce950a867d9cb36ea7da5bd4588ae913504c3b293354a"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 77265,
+        "path": "before_call-baseline.observed.ll",
+        "sha256": "9d1d3d286733918a7165be27de2807e3da26213da34723d04130c9a173561c27"
+      },
+      "selected_ir": {
+        "bytes": 73907,
+        "path": "before_call-baseline.selected.ll",
+        "sha256": "a7d5bf515758224221f47cd0548e65cf33c1fc1e7d625099cca9840a6795b471"
+      }
+    },
+    "before_call-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "before_call",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_1039",
+          "target": 0
+        }
+      },
+      "contract_sha256": "378f19a95bc0089607c0ae79db294241f9fe064f550b7fda6657e28b7461ce88",
+      "historical_contract": {
+        "bytes": 724,
+        "path": "before_call-optimized.contract.json",
+        "sha256": "5041507fbfbc671442419eb8ef0a7029c54b97660e16a9d835e45c245dfb027f"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 49434,
+        "path": "before_call-optimized.observed.ll",
+        "sha256": "1bc2c2b5ce5258a70261eba4bf30993749e73c1ebb89478c8b65e602b394820d"
+      },
+      "selected_ir": {
+        "bytes": 49261,
+        "path": "before_call-optimized.selected.ll",
+        "sha256": "078689b3479dbbd37ef5d5c7f52a6b8a7c1e69eeffac314d0c11616f78d24f01"
+      }
+    },
+    "callback-baseline": {
+      "bodies": {
+        "1": "forge_guest_109c",
+        "2": "forge_guest_1267",
+        "3": "forge_guest_129e",
+        "4": "forge_guest_12d6",
+        "5": "forge_process_entry",
+        "6": "forge_guest_109c_initializer",
+        "7": "forge_guest_12d6_initializer",
+        "8": "forge_initterm_12bb"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_109c_initializer",
+            "forge_guest_109c"
+          ],
+          [
+            "forge_guest_1267",
+            "forge_guest_129e"
+          ],
+          [
+            "forge_guest_129e",
+            "forge_initterm_12bb"
+          ],
+          [
+            "forge_guest_12d6_initializer",
+            "forge_guest_12d6"
+          ],
+          [
+            "forge_initterm_12bb",
+            "forge_guest_109c_initializer"
+          ],
+          [
+            "forge_initterm_12bb",
+            "forge_guest_12d6_initializer"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_1267"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1267",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_129e",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 3,
+              "target": 5368713372
+            },
+            {
+              "activation": 5,
+              "body": "forge_guest_109c_initializer",
+              "event": "enter",
+              "parent": 4,
+              "target": 0
+            },
+            {
+              "activation": 6,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 5,
+              "target": 0
+            },
+            {
+              "activation": 6,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 5,
+              "body": "forge_guest_109c_initializer",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 4,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 7,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 3,
+              "target": 5368713942
+            },
+            {
+              "activation": 8,
+              "body": "forge_guest_12d6_initializer",
+              "event": "enter",
+              "parent": 7,
+              "target": 0
+            },
+            {
+              "activation": 9,
+              "body": "forge_guest_12d6",
+              "event": "enter",
+              "parent": 8,
+              "target": 0
+            },
+            {
+              "activation": 9,
+              "body": "forge_guest_12d6",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 8,
+              "body": "forge_guest_12d6_initializer",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 7,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_129e",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1267",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1267",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_129e",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 3,
+              "target": 5368713372
+            },
+            {
+              "activation": 5,
+              "body": "forge_guest_109c_initializer",
+              "event": "enter",
+              "parent": 4,
+              "target": 0
+            },
+            {
+              "activation": 6,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 5,
+              "target": 0
+            },
+            {
+              "activation": 6,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 5,
+              "body": "forge_guest_109c_initializer",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            },
+            {
+              "activation": 4,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_129e",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1267",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "callback",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_109c": "guest",
+          "forge_guest_109c_initializer": "initializer",
+          "forge_guest_1267": "guest",
+          "forge_guest_129e": "guest",
+          "forge_guest_12d6": "guest",
+          "forge_guest_12d6_initializer": "initializer",
+          "forge_initterm_12bb": "dispatcher",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 6,
+          "body": "forge_guest_109c",
+          "operation_body": "forge_guest_109c",
+          "target": 0
+        }
+      },
+      "contract_sha256": "aa84d12d6c8c48d4376ee0eac028c2def309a21fb516b427157d87d59bdc362b",
+      "historical_contract": {
+        "bytes": 4861,
+        "path": "callback-baseline.contract.json",
+        "sha256": "dcab9f2d885dcd4a3a951d27a828e99970760ba83118f8162bd453eee52daedc"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 102256,
+        "path": "callback-baseline.observed.ll",
+        "sha256": "2ccafd6ae2e5ff58d8ffeb17be09218d740d20513740fa98d8f5a6054faf4580"
+      },
+      "selected_ir": {
+        "bytes": 96935,
+        "path": "callback-baseline.selected.ll",
+        "sha256": "1d6c69fe85498728eeaa85a27d7dacfef6e773a182d23d948714cbf88c0ee22d"
+      }
+    },
+    "callback-optimized": {
+      "bodies": {
+        "1": "forge_process_entry",
+        "2": "forge_initterm_12bb"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_process_entry",
+            "forge_initterm_12bb"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 1,
+              "target": 5368713372
+            },
+            {
+              "activation": 2,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 1,
+              "target": 5368713942
+            },
+            {
+              "activation": 3,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_initterm_12bb",
+              "event": "enter",
+              "parent": 1,
+              "target": 5368713372
+            },
+            {
+              "activation": 2,
+              "body": "forge_initterm_12bb",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "callback",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_initterm_12bb": "dispatcher",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 2,
+          "body": "forge_initterm_12bb",
+          "operation_body": "forge_guest_109c",
+          "target": 5368713372
+        }
+      },
+      "contract_sha256": "8fa6584b958ac915a53d0dc1e593254f5b0d22dc7685b0354831bc6aab9c2b08",
+      "historical_contract": {
+        "bytes": 1626,
+        "path": "callback-optimized.contract.json",
+        "sha256": "1792c2ac9813cb0f64f10fc98cd7f0598d4fdfcd39789737c61d952994c936f6"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 55432,
+        "path": "callback-optimized.observed.ll",
+        "sha256": "9d060bb3ff7c01443b3fa49743b3c556bc41e299ab89ddc789b63af1183b84c1"
+      },
+      "selected_ir": {
+        "bytes": 55149,
+        "path": "callback-optimized.selected.ll",
+        "sha256": "ba4d965282cbf6b16ca0708ac3ecf477862ea02bb7516635f69325acef4f871c"
+      }
+    },
+    "direct-baseline": {
+      "bodies": {
+        "1": "forge_guest_1002",
+        "2": "forge_guest_1073",
+        "3": "forge_guest_109c",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_1002",
+            "forge_guest_1073"
+          ],
+          [
+            "forge_guest_1073",
+            "forge_guest_109c"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_1002"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1002",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1002",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1002",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1073",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1002",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "direct",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_1002": "guest",
+          "forge_guest_1073": "guest",
+          "forge_guest_109c": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "operation_body": "forge_guest_109c",
+          "target": 0
+        }
+      },
+      "contract_sha256": "b7a8e094b6d8b8e94997ce6f354e08d871fc164ab944ee0b8b49d662aaa60145",
+      "historical_contract": {
+        "bytes": 2510,
+        "path": "direct-baseline.contract.json",
+        "sha256": "890a0ade720ea7143944ff973a9c1a68e27d5d50b5ad5390e4be9129372a9f2c"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 73342,
+        "path": "direct-baseline.observed.ll",
+        "sha256": "a97f424441b80da3e91682a65bdd215e94475355a4e57334c63b55ceedc39308"
+      },
+      "selected_ir": {
+        "bytes": 70167,
+        "path": "direct-baseline.selected.ll",
+        "sha256": "c7e2dcc5d63b4c76d800f6afab7da76028bd5bd74083a08bbe1456ef17253f70"
+      }
+    },
+    "direct-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "direct",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_109c",
+          "target": 0
+        }
+      },
+      "contract_sha256": "9fa015893ebd4aff13c3e010d8b8adc279837da043a5c85c8df710265d9fe7ae",
+      "historical_contract": {
+        "bytes": 719,
+        "path": "direct-optimized.contract.json",
+        "sha256": "cbdf426c6d334a77252cd7347d4c15b632686b865161f541f2d8cba43b0025af"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 44786,
+        "path": "direct-optimized.observed.ll",
+        "sha256": "2465cec9e6c02f47d7222435ba5807b9ad81916152fc18d05a4f6d180bce49c1"
+      },
+      "selected_ir": {
+        "bytes": 44613,
+        "path": "direct-optimized.selected.ll",
+        "sha256": "d3e96e9560ee68d3f9beeaa7674f4dbd7c2b8ca908d3a4bab6db8eb9cb6d3f2b"
+      }
+    },
+    "exit_root-baseline": {
+      "bodies": {
+        "1": "forge_guest_143b",
+        "2": "forge_guest_1472",
+        "3": "forge_guest_149b",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_143b",
+            "forge_guest_1472"
+          ],
+          [
+            "forge_guest_1472",
+            "forge_guest_149b"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_143b"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": null,
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_143b",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1472",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_149b",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_149b",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1472",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_143b",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "exit_root",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_143b": "guest",
+          "forge_guest_1472": "guest",
+          "forge_guest_149b": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_149b",
+          "operation_body": "forge_guest_149b",
+          "target": 0
+        }
+      },
+      "contract_sha256": "79f99f8fd07e30613ceb5fd17ac8f168a78b89cb26a6fdfc6aa169c494f0badd",
+      "historical_contract": {
+        "bytes": 1509,
+        "path": "exit_root-baseline.contract.json",
+        "sha256": "71bea13075c1b10a847095b97cdf6fee8aeaf07c1ce1100152e4a0cffc481cec"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 45880,
+        "path": "exit_root-baseline.observed.ll",
+        "sha256": "07b501d38dd8e7001cd5b9513a1de27f622700b023bd3f6c1a9ed5d3dcdfaab0"
+      },
+      "selected_ir": {
+        "bytes": 43803,
+        "path": "exit_root-baseline.selected.ll",
+        "sha256": "75c5f46ffde8c7c8f401c4516de2205eadb197328e8bf6a1a048fe12b43610d1"
+      }
+    },
+    "exit_root-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": null,
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "exit_root",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_149b",
+          "target": 0
+        }
+      },
+      "contract_sha256": "f4a62a979da5848bb6c6622913c4cc4feded6188f4b46ad65806ac7784b4d750",
+      "historical_contract": {
+        "bytes": 465,
+        "path": "exit_root-optimized.contract.json",
+        "sha256": "6c4dfff47cb96e9335b155a10a32193215a0551b6d41372a9ef58a41aecbb6e5"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 14508,
+        "path": "exit_root-optimized.observed.ll",
+        "sha256": "262b3f24aa5bdc7874268a0bfe2a06c6143eecaa48cc2973614a5e43e2ba64b1"
+      },
+      "selected_ir": {
+        "bytes": 14335,
+        "path": "exit_root-optimized.selected.ll",
+        "sha256": "32ba41da57a9dcaf6952557903d74cc2147c5ab4c5af9b19d83afa400e0738c2"
+      }
+    },
+    "indirect-baseline": {
+      "bodies": {
+        "1": "forge_guest_109c",
+        "2": "forge_guest_10ca",
+        "3": "forge_guest_1105",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_10ca",
+            "forge_guest_1105"
+          ],
+          [
+            "forge_guest_1105",
+            "forge_guest_109c"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_10ca"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_10ca",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1105",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1105",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_10ca",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_10ca",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1105",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_109c",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1105",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_10ca",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "indirect",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_109c": "guest",
+          "forge_guest_10ca": "guest",
+          "forge_guest_1105": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_109c",
+          "operation_body": "forge_guest_109c",
+          "target": 0
+        }
+      },
+      "contract_sha256": "19dd47bcaf58817973205b2b608a9caa2be76a75efc7af78066237780d2e56da",
+      "historical_contract": {
+        "bytes": 2512,
+        "path": "indirect-baseline.contract.json",
+        "sha256": "9468f2d346fb9af6adcd75f63ac3b8b320e942b45363bdc120297933c267a4f5"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 78641,
+        "path": "indirect-baseline.observed.ll",
+        "sha256": "a6f5f76300faa573e9b51054a78c31542bea0ea920b4dba9b303adee7d3e2331"
+      },
+      "selected_ir": {
+        "bytes": 75344,
+        "path": "indirect-baseline.selected.ll",
+        "sha256": "b9f83c97193d2e7562b6c51fc6c90d1d1ca1cb122d34c4d772b5eba50a6a782c"
+      }
+    },
+    "indirect-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "indirect",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_109c",
+          "target": 0
+        }
+      },
+      "contract_sha256": "4b0cb6f4d964c052ec454eb405619b1cb77313998186f4e4a1da32624c0b16f2",
+      "historical_contract": {
+        "bytes": 721,
+        "path": "indirect-optimized.contract.json",
+        "sha256": "a07edc7c6928925e849584558993aa9c0ecfabdb717bc8f68edd050b9f6eec3f"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 48282,
+        "path": "indirect-optimized.observed.ll",
+        "sha256": "0072533924d7979f7e1ee35bca4617a9b9972897af506cd8915e82bb20a3ab92"
+      },
+      "selected_ir": {
+        "bytes": 48109,
+        "path": "indirect-optimized.selected.ll",
+        "sha256": "6a6d39c4bf971125802fbf3f14a994aded4175b278d6ed4cecddcce8d9abcde0"
+      }
+    },
+    "repeat-baseline": {
+      "bodies": {
+        "1": "forge_guest_12ef",
+        "2": "forge_guest_1326",
+        "3": "forge_guest_134f",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_12ef",
+            "forge_guest_1326"
+          ],
+          [
+            "forge_guest_1326",
+            "forge_guest_134f"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_12ef"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_12ef",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1326",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_134f",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_134f",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1326",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_12ef",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_12ef",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1326",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_134f",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_134f",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1326",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_12ef",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "repeat",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_12ef": "guest",
+          "forge_guest_1326": "guest",
+          "forge_guest_134f": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_134f",
+          "operation_body": "forge_guest_134f",
+          "target": 0
+        }
+      },
+      "contract_sha256": "24053a9707baebb5f844391a3e262a890e96736dc8723fa64b674d7911cbed46",
+      "historical_contract": {
+        "bytes": 2510,
+        "path": "repeat-baseline.contract.json",
+        "sha256": "6e048bdb149314156c1a6b6d822e2a09b97c9400d801d6c3eaf5e4737d912e41"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 94937,
+        "path": "repeat-baseline.observed.ll",
+        "sha256": "2189462094ce8be42d96705b560bfb562e2f4a8be98f74dc1e7fed925bc8afc9"
+      },
+      "selected_ir": {
+        "bytes": 90493,
+        "path": "repeat-baseline.selected.ll",
+        "sha256": "32c24520397df78bdc99b2e649ac81f2c0fb9f1e012d6c16a8324aee8bac72ca"
+      }
+    },
+    "repeat-optimized": {
+      "bodies": {
+        "1": "forge_guest_1326",
+        "2": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_process_entry",
+            "forge_guest_1326"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1326",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1326",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1326",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1326",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "repeat",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_1326": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 2,
+          "body": "forge_guest_1326",
+          "operation_body": "forge_guest_134f",
+          "target": 0
+        }
+      },
+      "contract_sha256": "456054a319d692f8a075d5e1306d21d74664ea5cb5941720941d860d7088ee73",
+      "historical_contract": {
+        "bytes": 1319,
+        "path": "repeat-optimized.contract.json",
+        "sha256": "fa4521b7dd0a9cee063197de4fb2634eb28715640e6010eef2f3a852d0fb9a9d"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 29158,
+        "path": "repeat-optimized.observed.ll",
+        "sha256": "1a1c0e949f1ca43e4db34e813feaf8a0603964dd1509be4f3b4c625e9c834a85"
+      },
+      "selected_ir": {
+        "bytes": 28782,
+        "path": "repeat-optimized.selected.ll",
+        "sha256": "948db50173f87e409f7fb283c8c5f82c155b8ff28013a9b54708698c7d23ffe5"
+      }
+    },
+    "repeat_down-baseline": {
+      "bodies": {
+        "1": "forge_guest_1394",
+        "2": "forge_guest_13cb",
+        "3": "forge_guest_13f4",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_1394",
+            "forge_guest_13cb"
+          ],
+          [
+            "forge_guest_13cb",
+            "forge_guest_13f4"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_1394"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1394",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_13cb",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_13f4",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_13f4",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_13cb",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1394",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1394",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_13cb",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_13f4",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_13f4",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_13cb",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1394",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "repeat_down",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_1394": "guest",
+          "forge_guest_13cb": "guest",
+          "forge_guest_13f4": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_13f4",
+          "operation_body": "forge_guest_13f4",
+          "target": 0
+        }
+      },
+      "contract_sha256": "556e8ce7c2b81b01398c391af2c1f0c8614e3c7da29add3a8007b53f1b8702a6",
+      "historical_contract": {
+        "bytes": 2515,
+        "path": "repeat_down-baseline.contract.json",
+        "sha256": "43bbac158efed6718e07318c3859c2e6c275d68068861212e0e4feae04e56c8f"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 97329,
+        "path": "repeat_down-baseline.observed.ll",
+        "sha256": "fd930215d712fd7518a44b4c9a5f051b6542f9c1b2ca7d2d3a564e608dec225f"
+      },
+      "selected_ir": {
+        "bytes": 92702,
+        "path": "repeat_down-baseline.selected.ll",
+        "sha256": "c8eb78cf144115412a9fdc9aa357243ffbc52f2ec49766efd40b21456fdb6be3"
+      }
+    },
+    "repeat_down-optimized": {
+      "bodies": {
+        "1": "forge_guest_13cb",
+        "2": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_process_entry",
+            "forge_guest_13cb"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_13cb",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_13cb",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_13cb",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_13cb",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "repeat_down",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_13cb": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 2,
+          "body": "forge_guest_13cb",
+          "operation_body": "forge_guest_13f4",
+          "target": 0
+        }
+      },
+      "contract_sha256": "641a614db2cc7bf5dff7c39c020b0653ba344623c004f904ce0305caabfd132d",
+      "historical_contract": {
+        "bytes": 1324,
+        "path": "repeat_down-optimized.contract.json",
+        "sha256": "31d9749cf20d711bb08effca4879c453cc561c781cf8b8f383ae73651f8bf73b"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 30490,
+        "path": "repeat_down-optimized.observed.ll",
+        "sha256": "083c77784a25a481dd60c0feec47216267b21d0601cfbc9daed00cd7fd1e04f4"
+      },
+      "selected_ir": {
+        "bytes": 30114,
+        "path": "repeat_down-optimized.selected.ll",
+        "sha256": "db8a6192f36e3be04d07dbaef103bc124497d235c71ea8c6127979a12a8b4fa0"
+      }
+    },
+    "runtime-baseline": {
+      "bodies": {
+        "1": "forge_guest_1132",
+        "2": "forge_guest_1169",
+        "3": "forge_guest_1192",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_1132",
+            "forge_guest_1169"
+          ],
+          [
+            "forge_guest_1169",
+            "forge_guest_1192"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_1132"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1132",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1169",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_1192",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_1192",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1169",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1132",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1132",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1169",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_1192",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_1192",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1169",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_1132",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "runtime",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_1132": "guest",
+          "forge_guest_1169": "guest",
+          "forge_guest_1192": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_1192",
+          "operation_body": "forge_guest_1192",
+          "target": 0
+        }
+      },
+      "contract_sha256": "8aacac4cd59ffb27804f8ea4bba38941bd82473e5410ca26c85048a5bdfe0f18",
+      "historical_contract": {
+        "bytes": 2511,
+        "path": "runtime-baseline.contract.json",
+        "sha256": "d1fa2a1437e98ab50eef5ecb09c30ec7aecb3d2d8bcfac232b51f6df6d290e9f"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 81205,
+        "path": "runtime-baseline.observed.ll",
+        "sha256": "e9d4b9a18b8ed4b9406a9ec6d75223bf303d7d192ecab404385ed78c46ce325f"
+      },
+      "selected_ir": {
+        "bytes": 77542,
+        "path": "runtime-baseline.selected.ll",
+        "sha256": "6c50fb3b2fa9ea9e43d2c322cfcdf325b013dd76799e15663c74088021df840d"
+      }
+    },
+    "runtime-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "runtime",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_1192",
+          "target": 0
+        }
+      },
+      "contract_sha256": "66871c0e6fa57681880b5e4e3f2a2489877c0013478411b43dcfbe193e0b0c7a",
+      "historical_contract": {
+        "bytes": 720,
+        "path": "runtime-optimized.contract.json",
+        "sha256": "64758e6cea825a9e962c937b356a04162bacae80a81bda47baed02106f37001e"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 47710,
+        "path": "runtime-optimized.observed.ll",
+        "sha256": "098115660a86c39d15daee0e9b700cbf371c5dbd7b2e6a1a4b4af87e4921c964"
+      },
+      "selected_ir": {
+        "bytes": 47537,
+        "path": "runtime-optimized.selected.ll",
+        "sha256": "214b42808a5ab6f7e97ed3a46021374c845c32d3b99c591a1597c3c614b8ae48"
+      }
+    },
+    "runtime_then_fault-baseline": {
+      "bodies": {
+        "1": "forge_guest_11ce",
+        "2": "forge_guest_1205",
+        "3": "forge_guest_122e",
+        "4": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [
+          [
+            "forge_guest_11ce",
+            "forge_guest_1205"
+          ],
+          [
+            "forge_guest_1205",
+            "forge_guest_122e"
+          ],
+          [
+            "forge_process_entry",
+            "forge_guest_11ce"
+          ]
+        ],
+        "image_base": 5368709120,
+        "optimized": false,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_11ce",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1205",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_122e",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_122e",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1205",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_11ce",
+              "event": "return",
+              "normal": 1,
+              "result": "pending"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_11ce",
+              "event": "enter",
+              "parent": 1,
+              "target": 0
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1205",
+              "event": "enter",
+              "parent": 2,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_122e",
+              "event": "enter",
+              "parent": 3,
+              "target": 0
+            },
+            {
+              "activation": 4,
+              "body": "forge_guest_122e",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 3,
+              "body": "forge_guest_1205",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 2,
+              "body": "forge_guest_11ce",
+              "event": "return",
+              "normal": 0,
+              "result": "expected"
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "runtime_then_fault",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_guest_11ce": "guest",
+          "forge_guest_1205": "guest",
+          "forge_guest_122e": "guest",
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 4,
+          "body": "forge_guest_122e",
+          "operation_body": "forge_guest_122e",
+          "target": 0
+        }
+      },
+      "contract_sha256": "b4c661747b249df17301f619f7d4ac2fc33699e1f58b79608411e8d5e961d4a7",
+      "historical_contract": {
+        "bytes": 2522,
+        "path": "runtime_then_fault-baseline.contract.json",
+        "sha256": "aab59def8f484f5c73a9c19ff0443f4d99c12e1c4dfc76f64e72c56a976793db"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 78698,
+        "path": "runtime_then_fault-baseline.observed.ll",
+        "sha256": "180df2428071abdea236e6e145c6832ad45d7a9cd7b080f938d466dbdc720073"
+      },
+      "selected_ir": {
+        "bytes": 75218,
+        "path": "runtime_then_fault-baseline.selected.ll",
+        "sha256": "4beb89deb38181c010c192006d974c1ab406907cd830032f05a2602099542ff8"
+      }
+    },
+    "runtime_then_fault-optimized": {
+      "bodies": {
+        "1": "forge_process_entry"
+      },
+      "contract": {
+        "edges": [],
+        "image_base": 5368709120,
+        "optimized": true,
+        "paths": {
+          "returned": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ],
+          "terminal": [
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "enter",
+              "parent": 0,
+              "target": 0
+            },
+            {
+              "activation": 1,
+              "body": "forge_process_entry",
+              "event": "return",
+              "normal": 2,
+              "result": "expected"
+            }
+          ]
+        },
+        "root": "runtime_then_fault",
+        "schema": "forge.execution-retirement-scenario.v3",
+        "surviving": {
+          "forge_process_entry": "entry"
+        },
+        "terminal_observation": {
+          "activation": 1,
+          "body": "forge_process_entry",
+          "operation_body": "forge_guest_122e",
+          "target": 0
+        }
+      },
+      "contract_sha256": "ff777fbd6d2462746960c9ea36e97afb2fbbefc243b96b86e9d62a5ada78f481",
+      "historical_contract": {
+        "bytes": 731,
+        "path": "runtime_then_fault-optimized.contract.json",
+        "sha256": "86de76623c0496a29f9268b12b2f5a1c9bdc11a8381f917625986a915c0e77d8"
+      },
+      "historical_projection_identical": true,
+      "instrumentation_byte_identical": true,
+      "observed_ir": {
+        "bytes": 44612,
+        "path": "runtime_then_fault-optimized.observed.ll",
+        "sha256": "e9d6fdbabefb191889c5ac3ed341bf7b223b274a87bb945a4933bcba7595737f"
+      },
+      "selected_ir": {
+        "bytes": 44439,
+        "path": "runtime_then_fault-optimized.selected.ll",
+        "sha256": "e75a74f88473554cbb0ae4dd71bd3aa7a42ebf03715dd17011ca052173dabd93"
+      }
+    }
+  },
+  "current_validation_sources": {
+    "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py": {
+      "bytes": 19269,
+      "sha256": "1ed0ca2377ca71f7c6cc301e98b3790f45998bb918ff99581dedd0793ac23d20"
+    },
+    "tests/differential/reference/execution_retirement.py": {
+      "bytes": 23359,
+      "sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9"
+    },
+    "tests/integration/execution_observation.py": {
+      "bytes": 24806,
+      "sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
+    },
+    "tests/integration/test_process.py": {
+      "bytes": 42293,
+      "sha256": "d1c743270300f426239a54170819f8291f3d1a3b359def28d99fd35ae374d51d"
+    }
+  },
+  "fresh_native_execution": false,
+  "historical_native_artifact": {
+    "artifact_id": 16229964548,
+    "native_directory": "exec-retirement/run-6zpwgmms",
+    "path": "exec2b2-sanitize-native-timings.zip",
+    "selection": "sanitize",
+    "sha256": "04b4edffd8f28b75a491157c1771c8f4847ffef451855bc4729585850c531fdf"
+  },
+  "historical_source_archive": {
+    "path": "exec2b2-historical-producer.zip",
+    "revision": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+    "sha256": "c159c69ec27ee002c62ae01b68a360f01471527b8fe2f935db7e3cc8827af26e",
+    "tree": "0f085fb757e7018a69a065c51ecee6a09488f625"
+  },
+  "limitations": [
+    "Does not execute regenerated native code or qualify the current merged producer.",
+    "Only the selected historical configuration; other native and reference gates remain separate.",
+    "First required terminal observation is not the production result-publication store.",
+    "Cleanup-error architecture and existing managed-execution restrictions are unchanged."
+  ],
+  "native_qualification_of_current_implementation": false,
+  "native_receipt_rewritten": false,
+  "negative_controls": {
+    "changes": [
+      "C return normal: 0 -> 1",
+      "C return result: expected fault -> pending"
+    ],
+    "classification": "synthetic negative control derived from retained native observations",
+    "expected_result": [
+      2,
+      9,
+      0,
+      1,
+      1,
+      1,
+      2
+    ],
+    "historical_validator_accepts": true,
+    "negative_control_events": [
+      {
+        "event": "admitted",
+        "execution": 1,
+        "invocation": 25,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activation": 1,
+        "body": 4,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 0,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 2,
+        "body": 1,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 1,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 3,
+        "body": 2,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 2,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 4,
+        "body": 3,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 3,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 4,
+        "body": 3,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 1,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activation": 3,
+        "body": 2,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 0,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "activation": 2,
+        "body": 1,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 0,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "activation": 1,
+        "body": 4,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 2,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "event": "boundary",
+        "execution": 1,
+        "invocation": 25,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "active": 0,
+        "callback": 0,
+        "depth": 4,
+        "effects": [
+          161,
+          177,
+          193,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "entered": 4,
+        "event": "retired",
+        "execution": 1,
+        "invocation": 25,
+        "last_error": 0,
+        "progress": [
+          1,
+          0,
+          0
+        ],
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "returned": 4,
+        "routing": 0,
+        "stack": [
+          [
+            0,
+            0
+          ],
+          [
+            5067190893803820033,
+            18374403900871474942
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "stacks": 0
+      }
+    ],
+    "original_events": [
+      {
+        "event": "admitted",
+        "execution": 1,
+        "invocation": 25,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activation": 1,
+        "body": 4,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 0,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 2,
+        "body": 1,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 1,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 3,
+        "body": 2,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 2,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 4,
+        "body": 3,
+        "event": "enter",
+        "execution": 1,
+        "invocation": 25,
+        "parent": 3,
+        "result": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": 0
+      },
+      {
+        "activation": 4,
+        "body": 3,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 0,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "activation": 3,
+        "body": 2,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 0,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "activation": 2,
+        "body": 1,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 0,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "activation": 1,
+        "body": 4,
+        "event": "return",
+        "execution": 1,
+        "invocation": 25,
+        "normal": 2,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "event": "boundary",
+        "execution": 1,
+        "invocation": 25,
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "active": 0,
+        "callback": 0,
+        "depth": 4,
+        "effects": [
+          161,
+          177,
+          193,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "entered": 4,
+        "event": "retired",
+        "execution": 1,
+        "invocation": 25,
+        "last_error": 0,
+        "progress": [
+          1,
+          0,
+          0
+        ],
+        "result": [
+          2,
+          9,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "returned": 4,
+        "routing": 0,
+        "stack": [
+          [
+            0,
+            0
+          ],
+          [
+            5067190893803820033,
+            18374403900871474942
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "stacks": 0
+      }
+    ],
+    "source_execution": 1,
+    "source_record": "direct-baseline-traced.record.json",
+    "strengthened_validator_rejects": "native return violates scenario-specific outcome obligation: forge_guest_109c activation 4 requires normal=0 result=[2, 9, 0, 1, 1, 1, 2], observed normal=1 result=[0, 0, 0, 0, 0, 0, 0]",
+    "unchanged_historical_contract_rejected": "scenario contract lacks the required v3 return outcome obligations"
+  },
+  "original_manifest_sha256": "026a4bf1f255465a8b1c2a13b4dde79209f6bae2793f3e59cf4652fc1669bbe8",
+  "original_producer": {
+    "cmake_cache_sha256": "901d2038b3cb12c6e2950fce18eb7d04b7888c18877a7d83d75df09f91c3426e",
+    "configuration": "Debug",
+    "dirty": false,
+    "generated_objects_sanitized": false,
+    "host": {
+      "machine": "arm64",
+      "release": "25.6.0",
+      "system": "Darwin"
+    },
+    "host_inventory": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261130.0538.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.2",
+      "os_build": "25G332",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "host_inventory_sha256": "1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2",
+    "job": "macos-sanitize",
+    "linker": [
+      "xcrun",
+      "--sdk",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "/usr/bin/c++",
+      "-fsanitize=address,undefined",
+      "-arch",
+      "arm64"
+    ],
+    "preset": "sanitize",
+    "products_sha256": {
+      "adapters": "76c847fcf30d8f92851455f52f27b5e1af663d34ca2cb6648ad3f9440ddaedbd",
+      "forge": "52a74f0fad9675aab4c75803f2e459ba403d89065ce415457c008aee2c1be48a",
+      "harness": "87141fa365240737e3fcb1d776d1477cb8801e614cbb699390826d8468f0f3f7",
+      "lift_contract": "ca56da61743bea43421d44185c47017db38b3c92e2ca2cd590d6b250fcf57d96",
+      "llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+      "opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+      "runtime": "944c47924d1b3c99729a4a4fa09e6f300341ca5686d51cb4f2d229badf2692ff"
+    },
+    "reviewed_head": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+    "revision": "6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+    "run_attempt": "1",
+    "run_id": "48181347300",
+    "sanitizers_cache_value": "TRUE",
+    "sanitizers_requested": true,
+    "schema": "forge.execution-retirement-producer.v2",
+    "sources_sha256": {
+      "tests/fixtures/executable-execution-retirement.s": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "tests/fixtures/generate.py": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "tests/integration/execution_observation.py": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "tests/integration/test_process.py": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2"
+    },
+    "test_run_id": "48181347300-1-6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+    "tree": "0f085fb757e7018a69a065c51ecee6a09488f625"
+  },
+  "original_producer_sha256": "0b0231a41784e2a1082c9eeb5994520b492b8a786d1babc6ff510746c452da93",
+  "original_schema": "forge.execution-retirement.v2",
+  "records": [
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "ec244dfea3623b8c6d0d98f84b930197f27df642d497079b42a3984ced684219",
+      "original_ir_sha256": "c7e2dcc5d63b4c76d800f6afab7da76028bd5bd74083a08bbe1456ef17253f70",
+      "original_object_sha256": "6f2d8ee5adef4ad4cd32dfd65c39549bcd5bd290d2308ca8125de21a31d3c261",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "direct-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3829,
+        "path": "direct-baseline-raw.stdout",
+        "sha256": "bd3299e161323ce34956e906ec8b66a1b2233b2b290f641155a47fa1973d962f"
+      },
+      "path": "direct-baseline-raw.record.json",
+      "sha256": "df99b52641145e840fc4aeea042d152904a5f3896a59c4b1ed2ffc971504769a",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "9ddb3c9d937efb3e0665d4f49302a35fae2575462726786617894957ac366ba0",
+      "original_ir_sha256": "a97f424441b80da3e91682a65bdd215e94475355a4e57334c63b55ceedc39308",
+      "original_object_sha256": "5caa8eac9db3d9a96501c850215fdcf2f7775508bbff502bb326f678b1388ddf",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "direct-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 11200,
+        "path": "direct-baseline-traced.stdout",
+        "sha256": "86dfdc52d53c03c0b00cae3453e395d67dd983e10fca1d398c6ea4a4019d9557"
+      },
+      "path": "direct-baseline-traced.record.json",
+      "sha256": "41b173068422deb5a7c04060e6bbb5e89e595298cc4eb82825f3938d6c1ecbec",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "80c6d0d52ac97700a17f5597a955bf5f380418c39d2023033c2037341204819a",
+      "original_ir_sha256": "d3e96e9560ee68d3f9beeaa7674f4dbd7c2b8ca908d3a4bab6db8eb9cb6d3f2b",
+      "original_object_sha256": "63ef1797cd5efdb978dfa1493fea28a536592fa98e2cd8da36774d6eb9be86e9",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "direct-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3829,
+        "path": "direct-optimized-raw.stdout",
+        "sha256": "bd3299e161323ce34956e906ec8b66a1b2233b2b290f641155a47fa1973d962f"
+      },
+      "path": "direct-optimized-raw.record.json",
+      "sha256": "f3c6e30d63e84f7b78ef11bfed71e95434404e3c4626fc85a52a02a2178b28b1",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "7e5fb9b97181a837d5ef6b2417d2667b7621e760814360d1c1932f7228afadf0",
+      "original_ir_sha256": "2465cec9e6c02f47d7222435ba5807b9ad81916152fc18d05a4f6d180bce49c1",
+      "original_object_sha256": "cf1e12e6a555d7b87e6118c7f226dcd24a730e41cad8d5f71dcdd4d6b8d08575",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "direct-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 5674,
+        "path": "direct-optimized-traced.stdout",
+        "sha256": "b806f02a5bd3b1db2030401b65eb507d094b7a39873f5365315fe1a6ca051bfc"
+      },
+      "path": "direct-optimized-traced.record.json",
+      "sha256": "edaefa6784a2c23c831e9ac7bbbada026ab3cc97ed4ec600710e23a97e8ed99d",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "90bdca625d92ba05f83f011dc168801622b8095e92a9d610ca83e7a25df819e7",
+      "original_ir_sha256": "a7d5bf515758224221f47cd0548e65cf33c1fc1e7d625099cca9840a6795b471",
+      "original_object_sha256": "e98382d3b99a4236a33580e4a468925b6ac4a9c8726dc2ae7f440864a1ae894f",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "before_call-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2348,
+        "path": "before_call-baseline-raw.stdout",
+        "sha256": "f0184c7c82920a1b095d434cda3d6b7e37e9cb42c6b43afc4ada53ef50b55237"
+      },
+      "path": "before_call-baseline-raw.record.json",
+      "sha256": "2c2f21540ca8f96c2f0db3c3be3f43a3ec60ab4fc39608aa80feaa35a4176583",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "6fb481eb8edebe935c32a48abacff372e6ec125d2cc0cd197ca34ba722ddfdd1",
+      "original_ir_sha256": "9d1d3d286733918a7165be27de2807e3da26213da34723d04130c9a173561c27",
+      "original_object_sha256": "e316872e7fb8f05e0a77e7dc1c108d4d7f96de569eab59d4245dc7b306c3c5ff",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "before_call-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 5542,
+        "path": "before_call-baseline-traced.stdout",
+        "sha256": "cd78c635743a0278fc3089f6b49a22962884951e060caad7553706167e9cc86b"
+      },
+      "path": "before_call-baseline-traced.record.json",
+      "sha256": "f3cff698941078da4b57726176abeba143efa3d553336efcc2b302c566bb6d7e",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "595e6eafb4ab7734fc0ff17131ab702c54a0da80f2a84ad16651af01e8b116da",
+      "original_ir_sha256": "078689b3479dbbd37ef5d5c7f52a6b8a7c1e69eeffac314d0c11616f78d24f01",
+      "original_object_sha256": "452f66969bad83c091a2eaf18494c7d8bcf6da5b2340201778b35562d4688665",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "before_call-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2348,
+        "path": "before_call-optimized-raw.stdout",
+        "sha256": "f0184c7c82920a1b095d434cda3d6b7e37e9cb42c6b43afc4ada53ef50b55237"
+      },
+      "path": "before_call-optimized-raw.record.json",
+      "sha256": "0165210cbb6d8cba447a0b7136a736572727db305e3b0e0c723edd260284c178",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "17e17b6737677bc26e4053c3e39bf3125b33e8567b5fdc6d41f9c657eedc38af",
+      "original_ir_sha256": "1bc2c2b5ce5258a70261eba4bf30993749e73c1ebb89478c8b65e602b394820d",
+      "original_object_sha256": "e3df97f4ab2496d505bccb02a11f441ca02e962ce2b90fa4920b8a16a0870446",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "before_call-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3490,
+        "path": "before_call-optimized-traced.stdout",
+        "sha256": "4ae5ce2a04e767957b39f732eb0f22670b1a9de961022aba1ca383bc54a48482"
+      },
+      "path": "before_call-optimized-traced.record.json",
+      "sha256": "1a6f3bd8d473f5a596e932a774abbe409c8c5c4bd4e1dab0583aecbecd339cde",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "9698d4e687237815e12731abe9d70d98a4b6921a2a06e868a28afb499476ed63",
+      "original_ir_sha256": "b9f83c97193d2e7562b6c51fc6c90d1d1ca1cb122d34c4d772b5eba50a6a782c",
+      "original_object_sha256": "3690dd0aacfdeb18895b86a120a4db91350dd6e7b4389fe3c9b9f158c1913330",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "indirect-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3829,
+        "path": "indirect-baseline-raw.stdout",
+        "sha256": "685a22f5169f22f2f93251ff46c8f0ac6185ce3154b934c7a9de0d2ab929e5f7"
+      },
+      "path": "indirect-baseline-raw.record.json",
+      "sha256": "705a0731b5a940d05db918659746955fc65c29b27b187aebf7489038cec1864e",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "84cb5c102e0534b280751889ac0c0d896e599b05c9f8ba96e06f782c42e85a3d",
+      "original_ir_sha256": "a6f5f76300faa573e9b51054a78c31542bea0ea920b4dba9b303adee7d3e2331",
+      "original_object_sha256": "dea23e036fecfab16018004a87c698822d94989eec223015bee1477772172c0e",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "indirect-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 11200,
+        "path": "indirect-baseline-traced.stdout",
+        "sha256": "254a850bb5509f32f8f751f30da289f6f45fa2447fce7ff09cc38f5a03d1793e"
+      },
+      "path": "indirect-baseline-traced.record.json",
+      "sha256": "2c4355b4d6126be2f0b422f6d8f8928aab18fd846c663cac61b860f1efd64228",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "889053535ab1370d7d563a865c8568acc382cb831fae2817d055059a7e3be23b",
+      "original_ir_sha256": "6a6d39c4bf971125802fbf3f14a994aded4175b278d6ed4cecddcce8d9abcde0",
+      "original_object_sha256": "09ddfd621bb14fd5ae965d6fadb2f66e586b015ec0c0d29336439f60b8b06462",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "indirect-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3829,
+        "path": "indirect-optimized-raw.stdout",
+        "sha256": "685a22f5169f22f2f93251ff46c8f0ac6185ce3154b934c7a9de0d2ab929e5f7"
+      },
+      "path": "indirect-optimized-raw.record.json",
+      "sha256": "5c4a87847db510ee478ed0e950a2c6a181cd0657027b908e8641e49c6646d925",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 8,
+      "original_executable_sha256": "82f9ad993a81789ae61ec0765d5583dae11159c8b43e1d535b84e3ef21b15acb",
+      "original_ir_sha256": "0072533924d7979f7e1ee35bca4617a9b9972897af506cd8915e82bb20a3ab92",
+      "original_object_sha256": "9efbd7ed384b16d0ec284d4a44a2e3342e9e0dfbc833486e7ad825b9aea2bd5b",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "indirect-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 5674,
+        "path": "indirect-optimized-traced.stdout",
+        "sha256": "b114b6b1484507cca865d09edc11c0c8eb97733da24abf2ca8850b0d4fc47794"
+      },
+      "path": "indirect-optimized-traced.record.json",
+      "sha256": "ac806bf658f696c9f853a758c7cc71f714c1da2eadfeb8944929b9b1a1a247a0",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "e1453eb85ba919d8c8dbd8669ebe9713dccc610f3a3ba21435c39862da62f975",
+      "original_ir_sha256": "6c50fb3b2fa9ea9e43d2c322cfcdf325b013dd76799e15663c74088021df840d",
+      "original_object_sha256": "0dec08e78d6ab24f5a628b880cd7d4a77caa3cc935b3b0f2692372fc233b26a1",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2427,
+        "path": "runtime-baseline-raw.stdout",
+        "sha256": "a4a65915680878fad33f03c7e1c6c48ff76ebc179454e5ccc942b7cfbf2613a6"
+      },
+      "path": "runtime-baseline-raw.record.json",
+      "sha256": "b7c2341896ec2d759f4c1c2fd5ac71ebeda0f056fc477a0c4e904633a502db07",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "6f1c8ef42e4869949f7a8e7e696f6b4a108646721a158548e8a5151437fda2a1",
+      "original_ir_sha256": "e9d4b9a18b8ed4b9406a9ec6d75223bf303d7d192ecab404385ed78c46ce325f",
+      "original_object_sha256": "4c8b3988a71da6b1672e7446d02f0b22da7cf89e73a3d196c9e823921e5c9bc2",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 6989,
+        "path": "runtime-baseline-traced.stdout",
+        "sha256": "b29935fcbba89c6e9ee8efd9f80f11e08369261e258a53dc7f5b8ef357899301"
+      },
+      "path": "runtime-baseline-traced.record.json",
+      "sha256": "334c44a3a919d75ed49b9be0dcc5ba10e36c767a6382aa084da2a2a52b74800d",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "e6664a91d187d1095fdcb21daf56caeff9e011be4f7498ca9ceec6420d0a4e02",
+      "original_ir_sha256": "214b42808a5ab6f7e97ed3a46021374c845c32d3b99c591a1597c3c614b8ae48",
+      "original_object_sha256": "7f38804c44619f579541c8d0c6aac138362e2db67093e7683af8b3fec9569e0d",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2427,
+        "path": "runtime-optimized-raw.stdout",
+        "sha256": "a4a65915680878fad33f03c7e1c6c48ff76ebc179454e5ccc942b7cfbf2613a6"
+      },
+      "path": "runtime-optimized-raw.record.json",
+      "sha256": "5d3adeffee1b33098671d8049fed6611b3e3a78a1ef59bcb2d6f4c269a3c1ffb",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "74bc978f46678acacf9a77363e90feee81314542a328f59285fb7cc598c54bd0",
+      "original_ir_sha256": "098115660a86c39d15daee0e9b700cbf371c5dbd7b2e6a1a4b4af87e4921c964",
+      "original_object_sha256": "7986382c2632f0daec0f9e3c95f13359ce68957c4bf88eae4c975b375add1e76",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3569,
+        "path": "runtime-optimized-traced.stdout",
+        "sha256": "1b9e3a2f4a71aec532d858b0591c3b7acffdc7abd636064a970fd314deac6d49"
+      },
+      "path": "runtime-optimized-traced.record.json",
+      "sha256": "701f70842a1f632ed9fa052392d6c936ba527452f19e69f7cf91703c0063e2a7",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "ed81cd83ec8fd2411fddf03517101ab2434ea183c50b6d1c8bcc91cf1dfc4676",
+      "original_ir_sha256": "4beb89deb38181c010c192006d974c1ab406907cd830032f05a2602099542ff8",
+      "original_object_sha256": "41e0c240f4c2d3ef2616ddd2710b284d1d871fa03ec6c0cd7951bb3c6e41168e",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime_then_fault-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2398,
+        "path": "runtime_then_fault-baseline-raw.stdout",
+        "sha256": "ba92dcb462c9f6e03bee5eba46847e6860943cc402af2655678114801550b4dd"
+      },
+      "path": "runtime_then_fault-baseline-raw.record.json",
+      "sha256": "47ffecacf6e7f96bcd787249e16c608e7d5ca09ebadf9e3ff5c9519fcc10ba38",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "fb24750239129015a4a997bb1cd372701fa1bf1c9434401c7bc5f04d725d3bff",
+      "original_ir_sha256": "180df2428071abdea236e6e145c6832ad45d7a9cd7b080f938d466dbdc720073",
+      "original_object_sha256": "884fc3f0c049ebc95035c059ab7f9e51a703464d521a1015e91c3643fc9809b5",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime_then_fault-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 6960,
+        "path": "runtime_then_fault-baseline-traced.stdout",
+        "sha256": "ff97a3f7eed2403a113d3e8a4329196afc73d9e8fb2d4680266d813ad0353b8d"
+      },
+      "path": "runtime_then_fault-baseline-traced.record.json",
+      "sha256": "6efca8bff8f568cdd0d5f268c01b538e22b1f6ce357bb2ab056fdc80bcf06968",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "b65a4c14c49a026b9ca90b3704a54b1e70fce7c1036de833b82be412f42871c9",
+      "original_ir_sha256": "e75a74f88473554cbb0ae4dd71bd3aa7a42ebf03715dd17011ca052173dabd93",
+      "original_object_sha256": "83e0fe0997f5c90f504865bbd68c314a8554849034142f6b2382dcdfd5215544",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime_then_fault-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2398,
+        "path": "runtime_then_fault-optimized-raw.stdout",
+        "sha256": "ba92dcb462c9f6e03bee5eba46847e6860943cc402af2655678114801550b4dd"
+      },
+      "path": "runtime_then_fault-optimized-raw.record.json",
+      "sha256": "bcf0f68660fe73acef98d8c664574c97c5d6728e4bc20468603bdcb3c0990bbb",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "fc3ae5aafe1b9a5807e18994a17a1490ceb278aa2b905f2d177a78fc12951993",
+      "original_ir_sha256": "e9d6fdbabefb191889c5ac3ed341bf7b223b274a87bb945a4933bcba7595737f",
+      "original_object_sha256": "70f596292d6091a0c4b035f7c042e2d7e6381e8b1137df4057cd026f98aa9ff5",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "runtime_then_fault-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 3540,
+        "path": "runtime_then_fault-optimized-traced.stdout",
+        "sha256": "5661d026f2b545d0a63d415e9c0257c1f77667f0fda1dbd911b020a0d3ba6e1f"
+      },
+      "path": "runtime_then_fault-optimized-traced.record.json",
+      "sha256": "587227e58628028b457f9e118d60456d3aa6389f7ef8b87b4d4b2b3b59b518b9",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "d95e246a56ea96118acc15f33580553795b73e2b13e5986219d9735805cdbaa0",
+      "original_ir_sha256": "1d6c69fe85498728eeaa85a27d7dacfef6e773a182d23d948714cbf88c0ee22d",
+      "original_object_sha256": "f3fb39b9ca15e7e3e3255e5ed7ca6a157239963edad68ffcf50e5e17a0175a3e",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "callback-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2392,
+        "path": "callback-baseline-raw.stdout",
+        "sha256": "95a9253a9ebb8b48121bf53b4d728c92a21e2b68982e0dd99053de036581b22c"
+      },
+      "path": "callback-baseline-raw.record.json",
+      "sha256": "3b413146e44a5510724a3aa437908fb382e544d77e923473f84ff6e0b1bd4094",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "d5435ced77ebfadc50a51809ac6bd76eec9f7cbd99c06a6461d526012aa6a746",
+      "original_ir_sha256": "2ccafd6ae2e5ff58d8ffeb17be09218d740d20513740fa98d8f5a6054faf4580",
+      "original_object_sha256": "17bc90c2c3afb9f23c92786a4da2777240c50d0e62842b16bbe5dc352a9cff73",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "callback-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 10665,
+        "path": "callback-baseline-traced.stdout",
+        "sha256": "e8d4e0e7ad2d49cf4dbac472716fddb394dc9d4ca7c926a5c4819e8f57edc8c6"
+      },
+      "path": "callback-baseline-traced.record.json",
+      "sha256": "47c35bcf1c7187ce02cdadbe6a8d57774a6522bb81fb33e6276c2dc1712ff2be",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "e3a4db427528a15289287928c5726ce35de5ba9bccafe277646cbee5b21e6244",
+      "original_ir_sha256": "ba4d965282cbf6b16ca0708ac3ecf477862ea02bb7516635f69325acef4f871c",
+      "original_object_sha256": "c90407c1d9af8d5beb01998d0ba6898b89dd8ee82058787ccec6e340034accc1",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "callback-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2392,
+        "path": "callback-optimized-raw.stdout",
+        "sha256": "95a9253a9ebb8b48121bf53b4d728c92a21e2b68982e0dd99053de036581b22c"
+      },
+      "path": "callback-optimized-raw.record.json",
+      "sha256": "dd29a04ad4452e8aa2444fbebdabda3a82b7bfb7d6a7315fbdd511b19ba7ee46",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "9cf4ba02d4d6844d52cd748c31950bd41d9e24fb7f56997d62580e77fbb111c5",
+      "original_ir_sha256": "9d060bb3ff7c01443b3fa49743b3c556bc41e299ab89ddc789b63af1183b84c1",
+      "original_object_sha256": "16c77aca9ad752ec2f3ee6ad10f339e9bfb989ec1ef915eb4c7a2aed8b361f9d",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "callback-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 5193,
+        "path": "callback-optimized-traced.stdout",
+        "sha256": "8073b8027641962aff623ba2cef8eccf7b2e8e72e7cbd53caec95431d5318403"
+      },
+      "path": "callback-optimized-traced.record.json",
+      "sha256": "a9bc42540ba5e4e642a7f23896862496a0d8bbbf990dd070c87f0e96eceffc01",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "aca593d07e37c06fc938fcd3a1d29a7b01553e8cd091d67698a1368f9b65ff0d",
+      "original_ir_sha256": "32c24520397df78bdc99b2e649ac81f2c0fb9f1e012d6c16a8324aee8bac72ca",
+      "original_object_sha256": "ebe9e22b2ee9f72890838026964d1f2021936480257f5b640d0477d1a38e731c",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2597,
+        "path": "repeat-baseline-raw.stdout",
+        "sha256": "59dfb95b32504fab820b4eb48a7ba7e1a3297ae007b574d170b03fbf33f219a1"
+      },
+      "path": "repeat-baseline-raw.record.json",
+      "sha256": "53049065975273e03da5df5114d5b8a93fc0fdff0ec131f0966f98c20a07f22a",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "951cb619acccdf122fe60c7448fe89c9616904c6d54da305773013db5d9ef5c0",
+      "original_ir_sha256": "2189462094ce8be42d96705b560bfb562e2f4a8be98f74dc1e7fed925bc8afc9",
+      "original_object_sha256": "c3d99a362729cbada3807a6f4f7667b1db91b3eb3118aa456d9f48a88b3fef24",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 7267,
+        "path": "repeat-baseline-traced.stdout",
+        "sha256": "f2042c3588544980cb3df6179f4b87f0b95bfae0097b2203d4af71407c631fb9"
+      },
+      "path": "repeat-baseline-traced.record.json",
+      "sha256": "3ab667fac26a55ed8a2aae577f5be1eea8601c75b26d7e3975b599f926b70666",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "5ec77f61a7d3c9c4d4cbdba29c62a773b9c92bbc8d1e68ae181cdb716eb7c302",
+      "original_ir_sha256": "948db50173f87e409f7fb283c8c5f82c155b8ff28013a9b54708698c7d23ffe5",
+      "original_object_sha256": "18b721abbc363e0df6c579adbb1bf0c652ba5623d0e82359c61490dbc43b3c75",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2561,
+        "path": "repeat-optimized-raw.stdout",
+        "sha256": "5b6a6ea0ce7d0b33b08cf27846843983edc6672feef660dff90998232a1af0be"
+      },
+      "path": "repeat-optimized-raw.record.json",
+      "sha256": "deba3964c4c124e98df6efde6c258bdefa7a2113802e0253511d6da2bb836778",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "3612dc320dc6cdf17476e6bbf18a1030a14de10f9751d2c21c6a05075f9b79c7",
+      "original_ir_sha256": "1a1c0e949f1ca43e4db34e813feaf8a0603964dd1509be4f3b4c625e9c834a85",
+      "original_object_sha256": "c2c2ad179e4d55eaa2b73d36326617f41c890ca93c5d82e6bb16e502ee8253e9",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 4897,
+        "path": "repeat-optimized-traced.stdout",
+        "sha256": "2a274512f11b95fa7c9cb3fe6d8efa86317f651da2dc0ef317e5b0044476e777"
+      },
+      "path": "repeat-optimized-traced.record.json",
+      "sha256": "a91ac97e2a311557e5a3b3e37162707b9842c3bbd23525555618f188075f2e31",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "7b7921adc605777897e9022aec0b25dbe9003026f50326e6736eb80174dd0991",
+      "original_ir_sha256": "c8eb78cf144115412a9fdc9aa357243ffbc52f2ec49766efd40b21456fdb6be3",
+      "original_object_sha256": "eabd719e60a0638b87f9b8d7b477b59acf0fc37bd699291a1e283f2ea9f47b9e",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat_down-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2708,
+        "path": "repeat_down-baseline-raw.stdout",
+        "sha256": "8c3f2d785b327dfbc5b2d52ac52e71442b7e0a23afb929cad16847f9c172f129"
+      },
+      "path": "repeat_down-baseline-raw.record.json",
+      "sha256": "f9ddf1faa9234b6acfc41424ba59a27bdaf1543c132e620a9f6b3da0884d1743",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "f875ade1a4811c9f5805d1fbd2bd3280bda6644fea0cef24d64cd96bfa2eae8b",
+      "original_ir_sha256": "fd930215d712fd7518a44b4c9a5f051b6542f9c1b2ca7d2d3a564e608dec225f",
+      "original_object_sha256": "ba7e584b723c9ad13c0eb6a9c5f4047c36b02e3b8387039cad347d116e563fee",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat_down-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 7378,
+        "path": "repeat_down-baseline-traced.stdout",
+        "sha256": "d97389489983e5570a39a977adf8417cabad1260da9c356d40bc185ae96fc7d9"
+      },
+      "path": "repeat_down-baseline-traced.record.json",
+      "sha256": "ec66004b5c46218bef2c1a77ed903a0b0076a423ec7d4d5c31c859838c8dfb60",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "89e3b9eb04a9006d62b7fd3cb40aa10e0522d4121e964aeb31d6a3989adad0aa",
+      "original_ir_sha256": "db8a6192f36e3be04d07dbaef103bc124497d235c71ea8c6127979a12a8b4fa0",
+      "original_object_sha256": "0e6bcc44b8d0ff6709d4d8185a2bbcf767b1bbda0318fe1488cd92a7efa84dae",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat_down-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2672,
+        "path": "repeat_down-optimized-raw.stdout",
+        "sha256": "c0ed7540aaeb2f0ca0e24c7376743c19dfe1678ab92e4f3dd49112672bfc3ed4"
+      },
+      "path": "repeat_down-optimized-raw.record.json",
+      "sha256": "f11d486053f25b55fdd4e12b4ad90eb5e997e300dc0f87ca5c63e748e5852f11",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 5,
+      "original_executable_sha256": "1ed702df8f64948a86ea04aec90f2cb64c324c1ac785c2e265ca7a4bf9656bfd",
+      "original_ir_sha256": "083c77784a25a481dd60c0feec47216267b21d0601cfbc9daed00cd7fd1e04f4",
+      "original_object_sha256": "6d5d8a9cdfc807b3bee4e27be3d1412326bc3e56474a5102b1f658b8f1e80ddd",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "repeat_down-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 5008,
+        "path": "repeat_down-optimized-traced.stdout",
+        "sha256": "24473290d0576dc348a70cd1ae3290c19836e62c71bb4b88d1a307c8b28d96f2"
+      },
+      "path": "repeat_down-optimized-traced.record.json",
+      "sha256": "6a04162be8392de40388f1dbc57f94d4a2ebdcfcff3ea0319309528d04ca34de",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 3,
+      "original_executable_sha256": "2a8f6591c705e312422911223ce9f049fc5845f76cc00b792723a47faa824368",
+      "original_ir_sha256": "75c5f46ffde8c7c8f401c4516de2205eadb197328e8bf6a1a048fe12b43610d1",
+      "original_object_sha256": "9dd927f1f978dc8a04f7c98c8700965d4a60d3aebd4d5a50e45114bb0d693bbe",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "exit_root-baseline-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 1436,
+        "path": "exit_root-baseline-raw.stdout",
+        "sha256": "b15fe07934cd833d3583170bfb4d4979e0960fb7b85b4be35340088a82f98191"
+      },
+      "path": "exit_root-baseline-raw.record.json",
+      "sha256": "f491e9273bb0fbcc551f689468af3b0d7343ed85553208e102db41afb030e3e0",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 3,
+      "original_executable_sha256": "ce9b7753cc62743fb8465abad88978805a9d4f924a84cdedfe94e9ad30a89d3e",
+      "original_ir_sha256": "07b501d38dd8e7001cd5b9513a1de27f622700b023bd3f6c1a9ed5d3dcdfaab0",
+      "original_object_sha256": "65b52b2978bb3cf72b5e26eaeb1d2383e450ee9d100dc27ed6bfd665fa91f0f7",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "exit_root-baseline-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 4184,
+        "path": "exit_root-baseline-traced.stdout",
+        "sha256": "9873ec755c0627766476bbcdc133bb619805ad1697ee62177ca8c9b38a0f07fd"
+      },
+      "path": "exit_root-baseline-traced.record.json",
+      "sha256": "d0622fa6191b91527a0176adc982a93fc32e938eecc1a9b3abd42d0ae2589910",
+      "strengthened_validation": "passed",
+      "traced": true
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 3,
+      "original_executable_sha256": "a440cfb74c1792c122e3c74974096d3736265903b3e8bcff601cf4a16867d975",
+      "original_ir_sha256": "32ba41da57a9dcaf6952557903d74cc2147c5ab4c5af9b19d83afa400e0738c2",
+      "original_object_sha256": "d4be2a89dd22f27b64590e751158bb5848bb71cc8a23d424eaa9eeb0a0054827",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "exit_root-optimized-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 1436,
+        "path": "exit_root-optimized-raw.stdout",
+        "sha256": "b15fe07934cd833d3583170bfb4d4979e0960fb7b85b4be35340088a82f98191"
+      },
+      "path": "exit_root-optimized-raw.record.json",
+      "sha256": "99d75b9c41755b5f6f680b042b5c1de564d49e94c4afdc25651853b085ce2410",
+      "strengthened_validation": "passed",
+      "traced": false
+    },
+    {
+      "historical_validation": "passed",
+      "occurrences": 3,
+      "original_executable_sha256": "e5e4b1d5213c48a5528d19c36c43d04634cd09304e355658b5eb7240ab9c187a",
+      "original_ir_sha256": "262b3f24aa5bdc7874268a0bfe2a06c6143eecaa48cc2973614a5e43e2ba64b1",
+      "original_object_sha256": "d851718b041aab1daa80e7925561928667f7569f58273b464da12096173a8bf7",
+      "original_stderr": {
+        "bytes": 0,
+        "path": "exit_root-optimized-traced.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stdout": {
+        "bytes": 2123,
+        "path": "exit_root-optimized-traced.stdout",
+        "sha256": "c7c233576663d1b753932ccafccef181824ef24e784724a02d2ffed30e990728"
+      },
+      "path": "exit_root-optimized-traced.record.json",
+      "sha256": "476c1ef2da0995bbf38aaa7586a754531d4ca167d0a1cfa512a1d49880afda5f",
+      "strengthened_validation": "passed",
+      "traced": true
+    }
+  ],
+  "schema": "forge.execution-retirement-outcome-replay.v1",
+  "source_compatibility": [
+    {
+      "current_sha256": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "historical_sha256": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "interpretation": "unchanged observation/fixture source",
+      "path": "tests/fixtures/executable-execution-retirement.s"
+    },
+    {
+      "current_sha256": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "historical_sha256": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "interpretation": "unchanged observation/fixture source",
+      "path": "tests/fixtures/generate.py"
+    },
+    {
+      "current_sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+      "historical_sha256": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "interpretation": "explicitly corrected qualification owner; historical implementation remains frozen",
+      "path": "tests/integration/execution_observation.py"
+    },
+    {
+      "current_sha256": "d1c743270300f426239a54170819f8291f3d1a3b359def28d99fd35ae374d51d",
+      "historical_sha256": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "interpretation": "explicitly corrected qualification owner; historical implementation remains frozen",
+      "path": "tests/integration/test_process.py"
+    },
+    {
+      "current_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "historical_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "interpretation": "unchanged observation/fixture source",
+      "path": "tests/support/abi_services.h"
+    },
+    {
+      "current_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "historical_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "interpretation": "unchanged observation/fixture source",
+      "path": "tests/support/process.cpp"
+    }
+  ],
+  "status": "passed"
+}

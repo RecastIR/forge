@@ -1,5 +1,8 @@
 """Run the single compiled process artifact against fresh, simultaneously registered instances."""
 from pathlib import Path
+import hashlib
+import json
+import os
 import platform
 import struct
 import subprocess
@@ -8,6 +11,7 @@ import tempfile
 import unittest
 
 from native_inputs import FixtureMetadata, verified_variants
+from execution_observation import native_returns, scenario_contract, validate_trace
 
 from pe_layout import Layout
 
@@ -62,7 +66,258 @@ def retired(window):
     return f"retired invocation 0 routing 0 stacks 0 {window} "
 
 
+def file_digest(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def retain(evidence, name, data):
+    """Retain exact bytes independently of CTest's diagnostic output limit."""
+    if isinstance(data, str):
+        data = data.encode()
+    (evidence["folder"] / name).write_bytes(data)
+    identity = dict(path=name, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+    evidence["files"][name] = identity
+    return identity
+
+
+def retirement_evidence():
+    """Bind this test's products to the actual checkout and configured native build."""
+    binary = Path(FORGE).resolve()
+    build = next((folder for folder in (binary.parent, binary.parent.parent)
+                  if (folder / "CMakeCache.txt").is_file()), None)
+    if build is None:
+        raise ValueError("native retirement evidence requires its actual CMake build")
+    cache = {}
+    for line in (build / "CMakeCache.txt").read_text().splitlines():
+        if line and not line.startswith(("//", "#")) and "=" in line:
+            key, value = line.split("=", 1)
+            cache[key.split(":", 1)[0]] = value
+    configuration = (binary.parent.name if cache.get("CMAKE_CONFIGURATION_TYPES")
+                     else cache.get("CMAKE_BUILD_TYPE"))
+    if configuration not in ("Debug", "Release", "RelWithDebInfo", "MinSizeRel"):
+        raise ValueError("unidentified native build configuration")
+    root = Path(__file__).resolve().parents[2]
+    if not cache.get("CMAKE_HOME_DIRECTORY") or Path(cache["CMAKE_HOME_DIRECTORY"]).resolve() != root:
+        raise ValueError("native retirement build belongs to a different source checkout")
+    event_file = os.environ.get("GITHUB_EVENT_PATH")
+    event = json.loads(Path(event_file).read_text()) if event_file else {}
+    sources = ("tests/integration/test_process.py", "tests/integration/execution_observation.py",
+               "tests/support/process.cpp", "tests/support/abi_services.h",
+               "tests/fixtures/executable-execution-retirement.s", "tests/fixtures/generate.py")
+    producer = dict(
+        schema="forge.execution-retirement-producer.v3",
+        revision=run("git", "-C", root, "rev-parse", "HEAD").strip(),
+        tree=run("git", "-C", root, "rev-parse", "HEAD^{tree}").strip(),
+        dirty=bool(run("git", "-C", root, "status", "--porcelain", "--untracked-files=no").strip()),
+        reviewed_head=event.get("pull_request", {}).get("head", {}).get("sha"),
+        run_id=os.environ.get("GITHUB_RUN_ID"), run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"),
+        test_run_id=os.environ.get("FORGE_TEST_RUN_ID"), job=os.environ.get("GITHUB_JOB"),
+        host=dict(system=platform.system(), machine=platform.machine(), release=platform.release()),
+        configuration=configuration, preset=cache.get("FORGE_PRESET"),
+        sanitizers_cache_value=cache.get("FORGE_ENABLE_SANITIZERS", "OFF"),
+        sanitizers_requested=cache.get("FORGE_ENABLE_SANITIZERS", "OFF").upper() in ("ON", "TRUE", "YES", "Y", "1"),
+        generated_objects_sanitized=False, cmake_cache_sha256=file_digest(build / "CMakeCache.txt"),
+        sources_sha256={name: file_digest(root / name) for name in sources},
+        products_sha256={name: file_digest(path) for name, path in
+                        (("forge", FORGE), ("lift_contract", LIFT), ("harness", DRIVER),
+                         ("adapters", ADAPTERS), ("runtime", RUNTIME), ("opt", OPT), ("llc", LLC))},
+        linker=list(LINKER))
+    host = Path(os.environ.get("RUNNER_TEMP", str(build))) / "forge-host.json"
+    if host.is_file():
+        producer["host_inventory"] = json.loads(host.read_text())
+        producer["host_inventory_sha256"] = file_digest(host)
+    parent = build / "exec-retirement"
+    parent.mkdir(exist_ok=True)
+    evidence = dict(folder=Path(tempfile.mkdtemp(prefix="run-", dir=parent)), files={}, records=[])
+    evidence["producer"] = retain(evidence, "producer.json", json.dumps(producer, sort_keys=True, indent=2) + "\n")
+    evidence["configuration"] = configuration
+    return evidence
+
+
 class ProcessExecution(unittest.TestCase):
+    def test_native_fault_retirement(self):
+        pe = Path(FIXTURES) / "executable-execution-retirement.exe"
+        pe_bytes, module = METADATA.read(pe)
+        evidence = retirement_evidence()
+        retain(evidence, "fixture.exe", pe_bytes)
+        retain(evidence, "fixture.json", json.dumps(module, sort_keys=True, indent=2) + "\n")
+        self.addCleanup(self.finish_retirement_evidence, evidence)
+        base = int(module["image_base_va"], 16)
+        exports = {n: int(e["rva"], 16) for e in module["exports"] for n in e["names"]}
+        payload, effects = (base + exports[name] for name in ("payload", "effects"))
+        success = [1, 0, 42, 0, 0, 0, 0]
+        committed, completed = [0xa1, 0xb1, 0xc1, 0, 0, 0, 0, 0], [0xa1, 0xb1, 0xc1, 0xa2, 0xb2, 0xc2, 0, 0]
+
+        def fault(address=1, access=READ, reason=UNMAPPED):
+            return [EXECUTION_FAULT, GUEST_FAULT, 0, MEMORY_FAULT, address, access, reason]
+
+        def case(address, result, sentinels, *, count=0, last_error=0, window=None, pending=None):
+            return dict(address=address, count=count, result=result, effects=sentinels,
+                        last_error=last_error, window=window, pending=pending)
+
+        for root in ("direct", "before_call", "indirect", "runtime", "runtime_then_fault",
+                     "callback", "repeat", "repeat_down", "exit_root"):
+            with self.subTest(root=root):
+                last_error = 81 if root.startswith("runtime") else 0
+                fault_effects = [0xa1, 0, 0, 0, 0, 0, 0, 0] if root == "before_call" else committed
+                normal_effects = completed[:]
+                if root == "callback":
+                    normal_effects[6] = 0xd1
+                good = case(payload, success, normal_effects, last_error=last_error)
+                bad = case(1, fault(), fault_effects, last_error=last_error)
+                # Independent, pre-registered occurrences include consecutive faults and
+                # alternating success/failure. No attempt resumes a terminal occurrence.
+                cases = [bad, good, bad, bad, good]
+                if root in ("direct", "indirect"):
+                    cases += [case(ENTRY_RSP, fault(ENTRY_RSP, READ, STACK), committed),
+                              case(ENTRY_RSP + 24, fault(ENTRY_RSP + 24, READ, STACK), committed), good]
+                if root in ("repeat", "repeat_down"):
+                    down = root == "repeat_down"
+                    pending = [1 if down else 2, ENTRY_RSP, int(down)]
+                    window = [list(FRESH if down else (PATTERN, CONCRETE)), list(RETURN_SLOT),
+                              list((PATTERN, CONCRETE) if down else FRESH),
+                              list((PATTERN, CONCRETE) if down else FRESH)]
+                    bad = case(ENTRY_RSP + 16 if down else ENTRY_RSP - 8,
+                               fault(ENTRY_RSP, WRITE, STACK), committed, count=3,
+                               window=window, pending=pending)
+                    # The zero-count control must not dereference its unmapped address.
+                    good = case(1, success, completed)
+                    cases = [bad, good, bad, bad, good]
+                elif root == "exit_root":
+                    cases = [case(0, [5, 0, 57, 0, 0, 0, 0], committed)] * 3
+                self.exercise_retirement(pe, pe_bytes, module, exports, effects, cases, root, evidence)
+
+        expected = {(root, variant, traced)
+                    for root in ("direct", "before_call", "indirect", "runtime", "runtime_then_fault",
+                                 "callback", "repeat", "repeat_down", "exit_root")
+                    for variant in ("retirement.ll", "retirement.o2.ll") for traced in (False, True)}
+        self.assertEqual({(row["root"], row["variant"], row["traced"]) for row in evidence["records"]}, expected)
+        self.assertEqual(len(evidence["records"]), 36)
+        self.assertTrue(all(row.get("validated") and row.get("raw_instrumented_match")
+                            for row in evidence["records"]))
+        evidence["complete"] = True
+
+    def finish_retirement_evidence(self, evidence):
+        manifest = dict(schema="forge.execution-retirement-manifest.v3",
+                        complete=evidence.get("complete", False), configuration=evidence["configuration"],
+                        producer=evidence["producer"], records=[row["record_path"] for row in evidence["records"]],
+                        files=sorted(evidence["files"].values(), key=lambda row: row["path"]))
+        (evidence["folder"] / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+        print("EXEC_RETIREMENT_MANIFEST " + json.dumps(dict(
+            path=str(evidence["folder"] / "manifest.json"), complete=manifest["complete"],
+            records=len(manifest["records"]), sha256=file_digest(evidence["folder"] / "manifest.json")), sort_keys=True))
+
+    def exercise_retirement(self, pe, pe_bytes, module, exports, effects, cases, root, evidence):
+        base = int(module["image_base_va"], 16)
+        rva = exports[root]
+        expected_imports = {
+            "runtime": [("kernel32.dll", "SetLastError"), ("kernel32.dll", "lstrlenA")],
+            "runtime_then_fault": [("kernel32.dll", "SetLastError")],
+            "callback": [("msvcrt.dll", "_initterm")],
+            "exit_root": [("kernel32.dll", "ExitProcess")],
+        }.get(root, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "retirement.ll"
+            source.write_text(run(LIFT, "--emit-process", pe, hex(rva), hex(base)))
+            self.assertNotIn("llvm.trap", source.read_text())
+            for variant in verified_variants(OPT, source):
+                observed, bodies = native_returns(variant.read_text())
+                contract = scenario_contract(root, exports, variant.read_text(), bodies,
+                                             optimized=variant != source, image_base=base)
+                prefix = f"{root}-{'optimized' if variant != source else 'baseline'}"
+                selected = retain(evidence, prefix + ".selected.ll", variant.read_bytes())
+                contract_identity = retain(evidence, prefix + ".contract.json",
+                                           json.dumps(contract, sort_keys=True, indent=2) + "\n")
+                traced_source = variant.with_suffix(".trace.ll")
+                traced_source.write_text(observed)
+                retain(evidence, prefix + ".observed.ll", traced_source.read_bytes())
+                run(OPT, "-passes=verify", "-disable-output", traced_source)
+                snapshots, paired = [], []
+                for traced, native_source in ((False, variant), (True, traced_source)):
+                    with self.subTest(root=root, variant=variant.name, traced=traced):
+                        obj, exe = native_source.with_suffix(".o"), native_source.with_suffix(".exe")
+                        run(LLC, "-filetype=obj", native_source, "-o", obj)
+                        run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
+                        args = [str(value) for case in cases for value in (case["address"], case["count"])]
+                        record_name = prefix + ("-traced" if traced else "-raw")
+                        record = dict(
+                            schema="forge.execution-retirement.v3", root=root, variant=variant.name,
+                            traced=traced, producer_sha256=evidence["producer"]["sha256"],
+                            configuration=evidence["configuration"], record_path=record_name + ".record.json",
+                            pe_sha256=hashlib.sha256(pe_bytes).hexdigest(), selected_ir=selected,
+                            ir_sha256=file_digest(native_source), object_sha256=file_digest(obj),
+                            executable_sha256=file_digest(exe), contract_identity=contract_identity,
+                            inputs=cases, bodies=bodies, contract=contract, validated=False,
+                            raw_instrumented_match=False, native_returncode=None)
+                        evidence["records"].append(record)
+                        paired.append(record)
+                        command = [str(exe), f"retirement:{effects}", *args]
+                        try:
+                            completed = subprocess.run(command, capture_output=True, timeout=30, check=False)
+                        except subprocess.TimeoutExpired as error:
+                            record["stdout"] = retain(evidence, record_name + ".stdout", error.stdout or b"")
+                            record["stderr"] = retain(evidence, record_name + ".stderr", error.stderr or b"")
+                            record["native_timeout"] = True
+                            retain(evidence, record["record_path"], json.dumps(record, sort_keys=True) + "\n")
+                            raise
+                        record["native_returncode"] = completed.returncode
+                        record["stdout"] = retain(evidence, record_name + ".stdout", completed.stdout)
+                        record["stderr"] = retain(evidence, record_name + ".stderr", completed.stderr)
+                        retain(evidence, record["record_path"], json.dumps(record, sort_keys=True) + "\n")
+                        self.assertEqual(completed.returncode, 0, completed.stderr.decode(errors="replace"))
+                        self.assertEqual(completed.stderr, b"", "unexpected native or sanitizer diagnostic")
+                        lines = completed.stdout.decode().splitlines()
+                        self.assertEqual(lines[0], f"entry {base} {rva} {int(module['entry_point_rva'], 16)}")
+                        imports = [tuple(line.split()[1:]) for line in lines[1:] if line.startswith("import ")]
+                        self.assertCountEqual([(dll.lower(), name) for dll, name in imports], expected_imports)
+                        events = [json.loads(line) for line in lines if line.startswith("{")]
+                        record["events"] = events
+                        retain(evidence, record["record_path"], json.dumps(record, sort_keys=True) + "\n")
+                        other = [line for line in lines[1:] if not line.startswith(("{", "import "))]
+                        expected_lines = ["return 42" if case["result"][0] == 1 else
+                                          "exit 57" if case["result"][0] == 5 else
+                                          memory(*case["result"][4:]) for case in cases]
+                        self.assertEqual(other, expected_lines)
+                        self.assertEqual(sorted({event["execution"] for event in events}),
+                                         list(range(1, len(cases) + 1)))
+                        self.assertEqual([event["execution"] for event in events],
+                                         sorted(event["execution"] for event in events),
+                                         "a later execution began before its predecessor retired")
+                        final = []
+                        tokens = set()
+                        for execution, case in enumerate(cases, 1):
+                            current = [event for event in events if event["execution"] == execution]
+                            actual = validate_trace(current, bodies, case["result"], traced=traced,
+                                                    contract=contract)
+                            self.assertNotIn(actual["invocation"], tokens)
+                            tokens.add(actual["invocation"])
+                            self.assertEqual(actual["effects"], case["effects"])
+                            self.assertEqual(actual["last_error"], case["last_error"])
+                            if case["window"] is not None:
+                                self.assertEqual(actual["stack"], case["window"])
+                                self.assertEqual(actual["progress"], case["pending"])
+                            snapshot = {key: actual[key] for key in
+                                        ("result", "effects", "last_error", "stack", "active",
+                                         "routing", "callback", "stacks")}
+                            # Only the faulted REP boundary publishes this progress contract.
+                            snapshot["progress"] = actual["progress"] if case["pending"] is not None else None
+                            final.append(snapshot)
+                        record.update(observations=final, validated=True)
+                        snapshots.append(final)
+                self.assertEqual(len(snapshots), 2, "both native variants must produce observations")
+                self.assertEqual(snapshots[0], snapshots[1],
+                                 "observer changed committed effects or terminal outcome")
+                for record in paired:
+                    record["raw_instrumented_match"] = True
+                    retain(evidence, record["record_path"], json.dumps(record, sort_keys=True) + "\n")
+                    # Complete bytes also live in the retained files; the existing
+                    # JUnit validator independently rejects diagnostic truncation.
+                    print("EXEC_RETIREMENT " + json.dumps(record, sort_keys=True, separators=(",", ":")))
+
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
                  observe=None, probe_app_type=False, section_mode=None, expected_stderr=None,
                  atomic_backing=False):

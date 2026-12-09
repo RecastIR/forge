@@ -1,0 +1,344 @@
+{
+  "schema": "forge.exec2b2.retained-native-review.v1",
+  "reviewed_at": "2026-12-08T23:48:02.102907+00:00",
+  "run_id": 48181347300,
+  "run_attempt": 1,
+  "job_id": 147886087272,
+  "artifact_id": 16228672436,
+  "artifact_sha256": "3ae1678a424f8636b06cf05de310dbfe0672e08d1c5bbca6a500c378dfa2c524",
+  "manifest_sha256": "b9cc61572f13136e4e49ba28b62fecbf7097b760eec9d2de03bdbe8b9d5a7302",
+  "manifest_files_verified": 165,
+  "record_count": 36,
+  "occurrences": 196,
+  "raw_instrumented_pairs": 18,
+  "historical_schema": "forge.execution-retirement.v2",
+  "historical_sources_verified": [
+    {
+      "path": "tests/fixtures/executable-execution-retirement.s",
+      "expected": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "actual": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "matched": true
+    },
+    {
+      "path": "tests/fixtures/generate.py",
+      "expected": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "actual": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "matched": true
+    },
+    {
+      "path": "tests/integration/execution_observation.py",
+      "expected": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "actual": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "matched": true
+    },
+    {
+      "path": "tests/integration/test_process.py",
+      "expected": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "actual": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "matched": true
+    },
+    {
+      "path": "tests/support/abi_services.h",
+      "expected": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "actual": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "matched": true
+    },
+    {
+      "path": "tests/support/process.cpp",
+      "expected": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "actual": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "matched": true
+    }
+  ],
+  "producer": {
+    "cmake_cache_sha256": "d242536a6f1daafbe057782f5b3b9f1989637fc315d58fc23e3c0ceab156f3bf",
+    "configuration": "Release",
+    "dirty": false,
+    "generated_objects_sanitized": false,
+    "host": {
+      "machine": "arm64",
+      "release": "25.6.0",
+      "system": "Darwin"
+    },
+    "host_inventory": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261130.0538.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.2",
+      "os_build": "25G332",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "host_inventory_sha256": "1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2",
+    "job": "macos-presets",
+    "linker": [
+      "xcrun",
+      "--sdk",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "/usr/bin/c++",
+      "-arch",
+      "arm64"
+    ],
+    "preset": "release",
+    "products_sha256": {
+      "adapters": "8c4f06e6895517e28cd50e32ea6d44005c699ff37a03fb679157e5454d774b30",
+      "forge": "e5003891d255c830d82b4492b9e3984e40b796f38a55a567a7976f0bd5ec770d",
+      "harness": "0b0b23dd22e3ca9d5207c9899fac21bfed10bb4dac09705938e7307eb84718f7",
+      "lift_contract": "e4040a3158452162517323eeaaeadf3092d4d113fb6f109189b841f7180e584f",
+      "llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+      "opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+      "runtime": "d8a4fd1bb524a57bbf36cabd03ffe67e61c0515c79c78aeeda7866004ef116f6"
+    },
+    "reviewed_head": "c81cebd69eabfe90c376b473d1753f729a9ee175",
+    "revision": "6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+    "run_attempt": "1",
+    "run_id": "48181347300",
+    "sanitizers_cache_value": "OFF",
+    "sanitizers_requested": false,
+    "schema": "forge.execution-retirement-producer.v2",
+    "sources_sha256": {
+      "tests/fixtures/executable-execution-retirement.s": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "tests/fixtures/generate.py": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "tests/integration/execution_observation.py": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "tests/integration/test_process.py": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+      "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2"
+    },
+    "test_run_id": "48181347300-1-6a05d5df2babbef12ba3d03bc1c01e3182c9358d",
+    "tree": "0f085fb757e7018a69a065c51ecee6a09488f625"
+  },
+  "mandatory_ctests": [
+    {
+      "name": "runtime_contract",
+      "classname": "runtime_contract",
+      "time": "0.678614",
+      "status": "passed"
+    },
+    {
+      "name": "runtime_process_admission",
+      "classname": "runtime_process_admission",
+      "time": "0.23744",
+      "status": "passed"
+    },
+    {
+      "name": "execution_observation",
+      "classname": "execution_observation",
+      "time": "0.0880933",
+      "status": "passed"
+    },
+    {
+      "name": "fixtures",
+      "classname": "fixtures",
+      "time": "8.28539",
+      "status": "passed"
+    },
+    {
+      "name": "cli",
+      "classname": "cli",
+      "time": "0.955266",
+      "status": "passed"
+    },
+    {
+      "name": "guest_process",
+      "classname": "guest_process",
+      "time": "28.6081",
+      "status": "passed"
+    }
+  ],
+  "historical_validator_replay": [
+    {
+      "record": "before_call-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "before_call-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "before_call-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "before_call-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "callback-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "callback-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "callback-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "callback-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "direct-baseline-raw.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "direct-baseline-traced.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "direct-optimized-raw.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "direct-optimized-traced.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "exit_root-baseline-raw.record.json",
+      "occurrences": 3,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "exit_root-baseline-traced.record.json",
+      "occurrences": 3,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "exit_root-optimized-raw.record.json",
+      "occurrences": 3,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "exit_root-optimized-traced.record.json",
+      "occurrences": 3,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "indirect-baseline-raw.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "indirect-baseline-traced.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "indirect-optimized-raw.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "indirect-optimized-traced.record.json",
+      "occurrences": 8,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat_down-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat_down-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat_down-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "repeat_down-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime_then_fault-baseline-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime_then_fault-baseline-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime_then_fault-optimized-raw.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    },
+    {
+      "record": "runtime_then_fault-optimized-traced.record.json",
+      "occurrences": 5,
+      "historical_validator": "passed"
+    }
+  ],
+  "negative_control_reproduced": true,
+  "qualification": "Historical EXEC.2b.1 native execution and retrospective unchanged v2 validator replay; strengthened EXEC.2b.2 validation not performed by this script."
+}

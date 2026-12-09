@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "task": "EXEC.2b.1 final-main integration",
+  "recorded_at_utc": "2026-12-08T22:52:05.520543+00:00",
+  "reviewed_head": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+  "initial_corrected_commit": "1355cfb55839fb382094d342d2d932332aa05399",
+  "main": "9922c203d352dc5d20288d81103f142a4a7515ce",
+  "local_qualification_state": {
+    "head": "56a1ba80066997f7e6e59fd54e8aea968c8075cb",
+    "merge_head": "9922c203d352dc5d20288d81103f142a4a7515ce",
+    "tracked_sources_sha256": {
+      ".github/actions/native-test/action.yml": "12f04d43cd2932f1daf35baf52334fbd70b88eaca0b4e923896c37fdbcb7352c",
+      ".github/actions/presets-quality/action.yml": "5274c3aef0efb6bf543e17c1d1e327b17f2b5154152830b8bb68acae22ab881f",
+      ".github/workflows/ci.yml": "bbce70eb2345fd3ed00a9b475ad9eb0c796abe221f94309869a6faa4712a5aec",
+      "tests/differential/reference/executable-inputs.txt": "9df3749ecde2667bf282be46d8a4e56363b3a2b4e1aee9a08c0ef4f449270734",
+      "tests/differential/reference/execution_retirement.py": "76f47d9cd70a73f063a7aacb33b0e1bdc937e8a342e621d7473b4ca56f4b9929",
+      "tests/differential/reference/test_runner.py": "74858619fcc691a3d20200f6e3c245c6d2157718cd85fe22d61c3dd386601e60",
+      "tests/differential/test_coverage.py": "100425b379d182a111e274a3d0a9af0101e5bb7a49ee6157a06822ac1751954c",
+      "tests/fixtures/execution-retirement-reference.s": "ebe46b0167d56d10df5a550fd4706e05a035e35f2e7c885493f3fa9ca0e29987",
+      "tests/fixtures/generate.py": "e1f2456b401278043eb8f9b10f76b7fcedb1a6d9bd3489013c86b700dd7456a2",
+      "tests/integration/execution_observation.py": "c77a50b298b2ebe91de2f841f4cb22cabb9fe1a9b549a553d74be4f700ce84fd",
+      "tests/integration/test_executable.py": "306663c00afd847175032465754c275164440beb9cf0d9759990160950d8cdb5",
+      "tests/integration/test_execution_observation.py": "b8ce6ca8f7da8d859495b6c0ceaea7acf6bd66b682de6fdfecbd4362957f8a66",
+      "tests/integration/test_process.py": "0d632cac68060f17e09a37d7948babf507465715566ad982a2ff84c11e2c6d6b",
+      "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+      "tools/native_oracles.py": "aefdcdf682c54d8c4baf7171ab564d04374bd564703f5b4da379306e3348b060",
+      "tests/CMakeLists.txt": "6c4ef1de1442bc80eab4524c91e70a606d71024b8e2e2e055b80a58f2e7693c7",
+      "tests/differential/qualification-associations.json": "58ce11567de1a2f24945d219eb9e2349da2ff395165ab2fcc0b71fef29c1c615",
+      "tests/differential/qualification-baseline.json": "c497a1b32278a7761b4fd7105c2131b176959f207f1ce838ee90f62059338eee",
+      "tests/fixtures/executable-execution-retirement.s": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+      "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
+    }
+  },
+  "scope": "Final source hashes, explicit two-parent governance and fresh structural generation. Source-specific initial and historical evidence remains unchanged; this record does not assert native execution.",
+  "production_delta_from_main": false,
+  "source_applicability": {
+    "runtime_and_instruction_lowering": "unchanged from prior checkpoint",
+    "compiler_output_and_cli": "accepted BUILD.1a changes incorporated; selected target rebuilt against merged sources"
+  },
+  "retained_evidence": {
+    "path": "exec2b1-current-evidence.zip",
+    "bytes": 731201,
+    "sha256": "17bba878a7107cbef1de3d1bfb0dfcd4ef712624b33c39971964b13fa5f140e6",
+    "files": 110
+  },
+  "governance": {
+    "predecessors_preserved": 59,
+    "new_main_contracts_preserved": 46,
+    "exec_v1_contracts_preserved": 13,
+    "exec_v2_successors": 13,
+    "total_contracts": 72,
+    "active_cases": 13,
+    "rebound_forms": 18,
+    "explicit_transitions_per_parent": 31,
+    "semantics_and_requirements_unchanged": true,
+    "reassessment": "exec2b1-current-main-reassessment.json"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "exit_code": 0,
+      "seconds": 11.998,
+      "log": "build/tmp/exec2b1-current/current-coverage.log",
+      "bytes": 268,
+      "sha256": "ab86291dff7c7bef36d483ac1be6fbdac69e63997c0ed804244e9fe672de8b5c"
+    },
+    {
+      "command": [
+        "make",
+        "format-check"
+      ],
+      "exit_code": 0,
+      "seconds": 2.763,
+      "log": "build/tmp/exec2b1-current/current-format.log",
+      "bytes": 238,
+      "sha256": "e5bae2fba69d0f9552b545b9be5c32e6a70d81faa6a99493d7287ba59594cc9f"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 6.251,
+      "log": "build/tmp/exec2b1-current/current-qualification-evidence.log",
+      "bytes": 252,
+      "sha256": "a03dd635740f20dc1d0a8d46d5ec53e748f9329ec96d8b96df3b384bb520d4e2"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "seconds": 44.132,
+      "log": "build/tmp/exec2b1-current/current-qualification.log",
+      "bytes": 243,
+      "sha256": "b4805d37170649332e0ebd6d3de9442c2baba50e67475749e0e7a4f910e6bec6"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/reference/test_runner.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.191,
+      "log": "build/tmp/exec2b1-current/current-reference.log",
+      "bytes": 198,
+      "sha256": "26d51b10f13d09811668a74f7412d88697bfae16371675720e8ec67e5196194c"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.631,
+      "log": "build/tmp/exec2b1-current/current-structural.log",
+      "bytes": 2025880,
+      "sha256": "e9049fe855a90294771d1bed24726b3eb756fd7faa8e4ce4880683d79dfb6686",
+      "compressed": {
+        "path": "build/tmp/exec2b1-current/current-structural.log.gz",
+        "bytes": 71237,
+        "sha256": "06f0dc29441ad9bf76b91579791e7579682c40c7c4b771ed2b43e8f4bb46d3a9"
+      }
+    }
+  ],
+  "counts": {
+    "coverage": 53,
+    "qualification": 76,
+    "qualification_evidence_passed": 64,
+    "qualification_evidence_skipped": 1,
+    "reference_controls": 29
+  },
+  "fresh_generation": {
+    "lifts": 9,
+    "contracts": 18,
+    "observed_verifies": 18,
+    "arm64_objects": 18,
+    "subprocesses_passed": 57,
+    "retained_files_verified": 81,
+    "contracts_match_initial": 18,
+    "body_inventories_match_initial": 18,
+    "object_bytes_match_initial": 18,
+    "selected_ir_normalization": "Only the O2 ModuleID input-path comment differs; original bytes/hashes retained.",
+    "producer_sha256": "b4a01db4f1bb8593373dd23f05e5f700507ed81b7b287c1af75abbce91eb682e",
+    "manifest_sha256": "ae8741501790fc2d835970a5f64d9160abce4581003ddf69311ae7c18f93c902"
+  },
+  "checks_not_relabelled": {
+    "make_lint": "still blocked by unprovisioned lint preset",
+    "sanitizers": "no new sanitizer execution; previous scoped runtime evidence remains historical",
+    "windows_wine": "no local execution runtime available; existing hosted capture jobs wired; no differential pass"
+  },
+  "native_gates": {
+    "dev": "pending hosted corrected-observer execution",
+    "release": "pending hosted corrected-observer execution",
+    "sanitize": "pending hosted corrected-observer execution",
+    "reference_comparison": "requires actual reference capture plus complete source-bound v2 native records"
+  },
+  "acceptance": "Retain draft/unmerged status. Acceptance and EXEC.2c dependency remain blocked until corrected native gates are reviewed; no cleanup-error or resumable-execution policy is introduced."
+}
