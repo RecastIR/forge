@@ -22,6 +22,9 @@ runs:
       with:
         presets: release xcode lint
         compiler-cache: ${{ inputs.compiler-cache == 'true' && 'optional' || 'false' }}
+    - name: Qualify changed shared-scalar research fixtures
+      if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+      uses: ./.github/actions/shared-scalar-qualification
     - name: Verify Release and Xcode presets offline
       id: verify
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
