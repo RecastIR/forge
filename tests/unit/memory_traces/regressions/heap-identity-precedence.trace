@@ -1,0 +1,17 @@
+forge-memory-trace 1
+name heap-identity-precedence
+# Property seed 0x4d454d32a4000052, minimized. With no allocation identity left, malloc still
+# acquires its block storage before preparation finds the counter exhausted, so a failure
+# injected at that acquisition is the storage refusal, ENOMEM, rather than exhaustion. The
+# replay's precedence rule had kept the identity-exhaustion prediction.
+image 6 0x7000
+section 0x1000 0x1000 r
+section 0x3000 0x1000 r
+section 0x4000 0x1000 rw
+template 0x1000 writable fill 0xda
+template 0x1ff0 writable fill 0xa9
+identities 1
+malloc h1 0xac -> ok
+inject 1
+malloc h3 0x47 -> enomem
+malloc h4 0x47 -> exhausted

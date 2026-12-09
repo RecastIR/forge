@@ -58,6 +58,13 @@ The memory sequence stays **MEM.1a contract/audit → MEM.1b experiments → MEM
 
 ## 1. Evidence rules and relationship to the memory investigation
 
+The subsequent [CONC.2a investigation](shared-scalar-memory/README.md) evaluates
+the shared-scalar representation using exact LLVM 23.1.5 documentation, isolated
+optimization fixtures, ARM64 lowering and bounded native concurrency fixtures.
+Its evidence record separates native macOS qualification from cross-target and
+supplemental host results. It does not enable concurrent production execution
+or retroactively qualify this report's proposed protocols.
+
 | Classification | Meaning in this report |
 | --- | --- |
 | **Source-observed** | A fact established by inspected source at the recorded revision; a test assertion is evidence of intended coverage, not a passing run. |

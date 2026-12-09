@@ -1,0 +1,101 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "41e9f31d9df1b8c67d59859bb0dfea918e90a7efbc2911232971b2cdbdb6b64a",
+  "recovery_key": "9d0e8f5101f787298ee6706b8e4bfe3685b73c858dac3f1f9d688052fb35200e",
+  "fragment_sha256": "e99f1e9d15d8b1808e08c6f5efaa99a1582bd512202867b01de20d44d4564992",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "98d9a607614b8254cb02b39123d78f379cf76ea8a1ae806f2195b35ef42a82b3",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "08a6db40640b66c8c876c972c98c6dba015e9111c7300304a33cad640e661eef",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4100,
+      "target_status": "decode-unavailable",
+      "candidate_provenance": [
+        {
+          "id": "r06e-unavailable",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    }
+  ],
+  "indirect_inventories": [
+    {
+      "source_rva": 4096,
+      "source_instruction_id": "98d9a607614b8254cb02b39123d78f379cf76ea8a1ae806f2195b35ef42a82b3",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    }
+  ],
+  "conflicts": [],
+  "failures": [
+    {
+      "rva": 4100,
+      "reason": "form is outside the bounded decoder at byte 0x0f",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06e-unavailable"
+        }
+      ]
+    }
+  ],
+  "unclaimed": [
+    {
+      "start_rva": 4098,
+      "end_rva": 4101
+    }
+  ],
+  "local_validity": "partial",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-incomplete",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 2,
+  "repeated_requests": 0,
+  "unresolved_destinations": 2
+}

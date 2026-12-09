@@ -1,6 +1,9 @@
 #include "runtime_memory_replay.h"
 #include "runtime_service_state.h"
 
+#include "../support/address_space_test_access.h"
+#include "../support/native_injection.h"
+
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
 #include <forge/msvcrt_process.h>
@@ -16,12 +19,15 @@
 #include <cstring>
 #include <fcntl.h>
 #include <iterator>
+#include <new>
+#include <optional>
 #include <set>
 #include <span>
 #include <string>
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <utility>
 
 // Independent qualification of guest-memory transactions: counted allocation-failure sweeps,
 // versioned traces replayed on the reference model and the runtime, and seeded property
@@ -1249,6 +1255,384 @@ namespace {
 
         std::printf("repeated occurrences: 3 started fresh\n");
     }
+
+    constexpr uint64_t reservationBase = 0x7ff000000000, reservationSize = 0x10000;
+
+    // A reservation at the same guest base in every occurrence, and one automatic reservation
+    // that the entry releases before it returns.
+    void reserveAndRelease(forge_rt_execution *execution) {
+        const auto status = forge::runtime::withInstance(execution->instance, [](auto &instance) {
+            auto &space = instance.addressSpace;
+            uint64_t placed = 0, released = 0;
+            REQUIRE(space.reserve({reservationBase, reservationSize}, placed) == FORGE_RT_OK);
+            REQUIRE(placed == reservationBase);
+            REQUIRE(space.reserve({std::nullopt, page}, released) == FORGE_RT_OK);
+            return space.releaseReservation(released);
+        });
+
+        REQUIRE(status == FORGE_RT_OK);
+        returnToHost(execution);
+    }
+
+    // Managed retirement returns each reservation's host mapping exactly once. Occurrences own
+    // disjoint mappings for the same guest range, and a refused return is reported by the close
+    // that retires the occurrence, which still closes it.
+    void checkReservationRetirement() {
+        const Fixture fixture(reserveAndRelease);
+        const auto baseline = liveNativeMappings();
+        std::array<forge_rt_process *, 2> processes{};
+        std::array<const void *, 2> starts{};
+        resetNativeCount();
+
+        for (size_t i = 0; i < processes.size(); ++i) {
+            REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &processes[i]) == FORGE_RT_OK);
+            REQUIRE(registerQuietly(processes[i], fixture) == FORGE_RT_OK);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(processes[i], nullptr, &result) == FORGE_RT_OK);
+            REQUIRE(result.kind == FORGE_RT_RETURNED && result.value == 42);
+
+            const auto mappings = nativeMappings();
+            REQUIRE(mappings.size() >= 2 && !mappings[mappings.size() - 2].released);
+            starts[i] = mappings[mappings.size() - 2].start;
+        }
+
+        // Each run acquired two mappings and returned the released one.
+        REQUIRE(nativeAcquisitionCount() == 4 && nativeReleaseCount() == 2);
+        REQUIRE(liveNativeMappings() == baseline + 2);
+        const auto *first = static_cast<const uint8_t *>(starts[0]);
+        const auto *second = static_cast<const uint8_t *>(starts[1]);
+        REQUIRE(first + reservationSize <= second || second + reservationSize <= first);
+
+        // The first close is refused at its only mapping, and still closes the occurrence.
+        failNativeRelease(1);
+        REQUIRE(forge_rt_process_close(processes[0]) == FORGE_RT_INTERNAL_ERROR);
+        REQUIRE(stateOf(processes[0]) == FORGE_RT_PROCESS_CLOSED);
+        REQUIRE(abandonedNativeMappings() == 1 && liveNativeMappings() == baseline + 1);
+        REQUIRE(forge_rt_process_close(processes[0]) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_destroy(processes[0]) == FORGE_RT_OK);
+        REQUIRE(nativeReleaseCount() == 3);
+
+        // The other occurrence's reservation is unaffected, and its destroy returns it.
+        REQUIRE(forge_rt_process_destroy(processes[1]) == FORGE_RT_OK);
+        REQUIRE(nativeReleaseCount() == 4 && liveNativeMappings() == baseline);
+        releaseAbandonedMappings();
+        REQUIRE(abandonedNativeMappings() == 0);
+        std::printf("reservation retirement: 4 mappings, 1 refused return reported by close\n");
+    }
+
+    // Three reservations that the occurrence still owns when its entry returns. Retirement
+    // returns them in identity order, so release ordinals 1, 2 and 3 are the first, middle and
+    // last mapping.
+    void reserveThree(forge_rt_execution *execution) {
+        const auto status = forge::runtime::withInstance(execution->instance, [](auto &instance) {
+            for (uint64_t i = 0; i < 3; ++i) {
+                uint64_t placed = 0;
+                const auto base = reservationBase + i * reservationSize;
+                const auto reserved =
+                    instance.addressSpace.reserve({base, reservationSize}, placed);
+
+                if (reserved != FORGE_RT_OK || placed != base) {
+                    return FORGE_RT_INTERNAL_ERROR;
+                }
+            }
+
+            return FORGE_RT_OK;
+        });
+
+        REQUIRE(status == FORGE_RT_OK);
+        returnToHost(execution);
+    }
+
+    // Runs one occurrence of the fixture and returns the starts of the three mappings it holds.
+    std::array<const void *, 3> runReservingOccurrence(forge_rt_process *&process,
+                                                       const Fixture &fixture) {
+        REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        REQUIRE(registerQuietly(process, fixture) == FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK);
+        REQUIRE(result.kind == FORGE_RT_RETURNED && result.value == 42);
+
+        const auto mappings = nativeMappings();
+        REQUIRE(mappings.size() >= 3);
+        std::array<const void *, 3> starts{};
+
+        for (size_t i = 0; i < starts.size(); ++i) {
+            const auto &mapping = mappings[mappings.size() - 3 + i];
+            REQUIRE(!mapping.released && !mapping.abandoned);
+            starts[i] = mapping.start;
+        }
+
+        return starts;
+    }
+
+    const NativeMappingRecord &mappingAt(const std::vector<NativeMappingRecord> &mappings,
+                                         const void *start) {
+        const auto found =
+            std::find_if(mappings.rbegin(), mappings.rend(),
+                         [&](const auto &mapping) { return mapping.start == start; });
+        REQUIRE(found != mappings.rend());
+        return *found;
+    }
+
+    // A destroy that retires a managed occurrence and meets a refused mapping return, with no
+    // earlier close. The refusal at the first, middle or last mapping is reported, every other
+    // mapping is still returned, and the handle stays valid and closed. The repeated destroy
+    // releases the handle without touching the abandoned range again. A bystander occurrence
+    // keeps its mapping throughout.
+    void checkReservationDestroyFailure() {
+        const Fixture fixture(reserveThree);
+        const auto baseline = liveNativeMappings();
+        forge_rt_process *bystander = nullptr;
+        const auto kept = runReservingOccurrence(bystander, fixture);
+
+        for (uint64_t refused = 1; refused <= 3; ++refused) {
+            const auto allocations = liveAllocations();
+            const auto live = liveNativeMappings();
+            forge_rt_process *process = nullptr;
+            const auto starts = runReservingOccurrence(process, fixture);
+            REQUIRE(liveNativeMappings() == live + 3);
+
+            resetNativeCount();
+            failNativeRelease(refused);
+            REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_INTERNAL_ERROR);
+            REQUIRE(!nativeReleaseFailurePending());
+
+            // The handle is valid and closed, its payload retired: it cannot run again.
+            REQUIRE(stateOf(process) == FORGE_RT_PROCESS_CLOSED);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_INVALID_STATE);
+
+            // Retirement continued past the refusal and abandoned only the refused mapping.
+            REQUIRE(nativeReleaseCount() == 3);
+            REQUIRE(abandonedNativeMappings() == 1 && liveNativeMappings() == live);
+
+            {
+                const auto mappings = nativeMappings();
+
+                for (size_t i = 0; i < starts.size(); ++i) {
+                    const auto &mapping = mappingAt(mappings, starts[i]);
+                    const bool abandoned = i + 1 == refused;
+                    REQUIRE(mapping.abandoned == abandoned && mapping.released == !abandoned);
+                }
+
+                for (const auto *start : kept) {
+                    const auto &mapping = mappingAt(mappings, start);
+                    REQUIRE(!mapping.released && !mapping.abandoned);
+                }
+            }
+
+            // The repeated destroy releases the handle and retries nothing. Only the abandoned
+            // range outlives it, until the test returns it.
+            REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+            REQUIRE(nativeReleaseCount() == 3 && abandonedNativeMappings() == 1);
+            REQUIRE(liveNativeMappings() == live && liveAllocations() == allocations);
+            releaseAbandonedMappings();
+            REQUIRE(abandonedNativeMappings() == 0);
+        }
+
+        resetNativeCount();
+        REQUIRE(forge_rt_process_destroy(bystander) == FORGE_RT_OK);
+        REQUIRE(nativeReleaseCount() == 3 && liveNativeMappings() == baseline);
+        std::printf("reservation destroy: refusals at mappings 1, 2 and 3 reported by destroy, "
+                    "6 other mappings returned once, 3 handles released by a repeated destroy\n");
+    }
+
+    // What a refused reservation must leave unchanged in a standalone address space: its
+    // authoritative records and native ownership, the canonical bytes of its backings and the
+    // host mappings that hold them. Reserved bytes are never read.
+    struct ReservationState {
+        ModelRecords records;
+        uint64_t mapped = 0;
+        std::vector<std::pair<uint64_t, const void *>> backings; // Identity, canonical bytes.
+        std::vector<std::pair<const void *, size_t>> mappings;   // Live start and extent.
+
+        bool operator==(const ReservationState &) const = default;
+    };
+
+    ReservationState observeReservations(const AddressSpace &space) {
+        ReservationState state{observeRecords(space), space.mappedExtent(), {}, {}};
+
+        for (const auto &backing : space.backings()) {
+            state.backings.emplace_back(backing.id.value, backing.bytes);
+        }
+
+        for (const auto &mapping : nativeMappings()) {
+            if (!mapping.released && !mapping.abandoned) {
+                state.mappings.emplace_back(mapping.start, mapping.extent);
+            }
+        }
+
+        return state;
+    }
+
+    // Independent address spaces own different host bytes, so they compare with every native
+    // address removed and the extents kept.
+    ReservationState withoutNativeAddresses(ReservationState state) {
+        for (auto &backing : state.backings) {
+            backing.second = nullptr;
+        }
+
+        for (auto &mapping : state.mappings) {
+            mapping.first = nullptr;
+        }
+
+        return state;
+    }
+
+    constexpr uint64_t placementSentinel = 0xfeedfacecafebeef;
+    constexpr forge::runtime::ReservationRequest rollbackRequest{std::nullopt, 2 * page};
+
+    // The configuration that the rollback sweep repeats: one existing automatic reservation.
+    void establishReservation(AddressSpace &space) {
+        uint64_t placed = 0;
+        REQUIRE(space.reserve({std::nullopt, page}, placed) == FORGE_RT_OK);
+    }
+
+    // A bookkeeping allocation that throws reaches the embedder as withInstance reports it.
+    forge_rt_status attemptReservation(AddressSpace &space,
+                                       const forge::runtime::ReservationRequest &request,
+                                       uint64_t &placed) {
+        try {
+            return space.reserve(request, placed);
+        } catch (const std::bad_alloc &) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
+        }
+    }
+
+    // The uninjected reservation in an independent space, and its observable result.
+    struct ReservationReference {
+        uint64_t base = 0, allocation = 0, backing = 0;
+        ReservationState state;
+    };
+
+    // A reservation that just succeeded in this space matches the reference, with its
+    // identities and placement. Retirement then returns both mappings exactly once.
+    void requireReference(AddressSpace &space, uint64_t placed,
+                          const ReservationReference &reference, uint64_t baseline) {
+        const auto *allocation = space.allocationAt(placed);
+        REQUIRE(placed == reference.base && allocation);
+        REQUIRE(allocation->id.value == reference.allocation);
+        REQUIRE(space.backings().back().id.value == reference.backing);
+        REQUIRE(withoutNativeAddresses(observeReservations(space)) == reference.state);
+
+        resetNativeCount();
+        REQUIRE(space.retire() == FORGE_RT_OK && nativeReleaseCount() == 2);
+        REQUIRE(liveNativeMappings() == baseline);
+    }
+
+    // The refused operation repeated against the same space, with nothing armed.
+    void requireRetry(AddressSpace &space, const ReservationReference &reference,
+                      uint64_t baseline) {
+        uint64_t placed = placementSentinel;
+        resetNativeCount();
+        REQUIRE(space.reserve(rollbackRequest, placed) == FORGE_RT_OK);
+        REQUIRE(nativeAcquisitionCount() == 1);
+        requireReference(space, placed, reference, baseline);
+    }
+
+    // Every bookkeeping allocation a reservation reaches, with one existing reservation, fails
+    // in a fresh space. The failure publishes nothing, writes no output, acquires no mapping
+    // and consumes no identity, so a retry in the same space reaches the reference exactly.
+    // Native refusals roll back the same way; invalid, conflicting and identity-exhausted
+    // requests change nothing and are not retried while their condition holds.
+    void checkReservationRollback() {
+        const auto baseline = liveNativeMappings();
+        ReservationReference reference;
+        uint64_t points = 0;
+
+        {
+            AddressSpace space;
+            establishReservation(space);
+            uint64_t placed = placementSentinel;
+            resetNativeCount();
+            resetAllocationCount();
+            REQUIRE(space.reserve(rollbackRequest, placed) == FORGE_RT_OK);
+            points = allocationCount();
+            REQUIRE(nativeAcquisitionCount() == 1 && nativeReleaseCount() == 0);
+
+            const auto *allocation = space.allocationAt(placed);
+            REQUIRE(allocation);
+            reference = {placed, allocation->id.value, space.backings().back().id.value,
+                         withoutNativeAddresses(observeReservations(space))};
+            REQUIRE(space.retire() == FORGE_RT_OK && liveNativeMappings() == baseline);
+        }
+
+        // The count is observed, not assumed: container growth decides which insertions
+        // allocate.
+        REQUIRE(points > 0);
+        uint64_t retried = 0;
+
+        for (uint64_t ordinal = 1; ordinal <= points + 1; ++ordinal) {
+            AddressSpace space;
+            establishReservation(space);
+            const auto before = observeReservations(space);
+            uint64_t placed = placementSentinel;
+            resetNativeCount();
+            failAllocation(ordinal);
+            const auto status = attemptReservation(space, rollbackRequest, placed);
+            const bool reached = !injectionPending();
+            failAllocation(0);
+            REQUIRE(reached == (ordinal <= points));
+
+            if (!reached) {
+                REQUIRE(status == FORGE_RT_OK && nativeAcquisitionCount() == 1);
+                requireReference(space, placed, reference, baseline);
+                continue;
+            }
+
+            REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED);
+            REQUIRE(placed == placementSentinel && nativeAcquisitionCount() == 0);
+            REQUIRE(observeReservations(space) == before);
+            requireRetry(space, reference, baseline);
+            ++retried;
+        }
+
+        for (const int error : {ENOMEM, EAGAIN, EINVAL}) {
+            AddressSpace space;
+            establishReservation(space);
+            const auto before = observeReservations(space);
+            uint64_t placed = placementSentinel;
+            resetNativeCount();
+            failNativeAcquisition(1, error);
+            const auto status = space.reserve(rollbackRequest, placed);
+            REQUIRE(!nativeInjectionPending() && nativeAcquisitionCount() == 1);
+            REQUIRE(status ==
+                    (error == EINVAL ? FORGE_RT_INTERNAL_ERROR : FORGE_RT_RESOURCE_EXHAUSTED));
+            REQUIRE(placed == placementSentinel && observeReservations(space) == before);
+            requireRetry(space, reference, baseline);
+        }
+
+        AddressSpace space;
+        establishReservation(space);
+        const auto existing = space.allocations().front().base;
+        const auto before = observeReservations(space);
+
+        const auto requireRefused = [&](const forge::runtime::ReservationRequest &request,
+                                        forge_rt_status expected) {
+            uint64_t placed = placementSentinel;
+            resetNativeCount();
+            REQUIRE(space.reserve(request, placed) == expected);
+            REQUIRE(placed == placementSentinel && nativeAcquisitionCount() == 0);
+            REQUIRE(observeReservations(space) == before);
+        };
+
+        requireRefused({std::nullopt, 0}, FORGE_RT_INVALID_ARGUMENT);
+        requireRefused({std::nullopt, page + 1}, FORGE_RT_INVALID_ARGUMENT);
+        requireRefused({existing + page, page}, FORGE_RT_INVALID_ARGUMENT);
+        requireRefused({existing, page}, FORGE_RT_MAPPING_CONFLICT);
+
+        forge::runtime::AddressSpaceTestAccess::leaveIdentities(space, 0);
+        requireRefused(rollbackRequest, FORGE_RT_RESOURCE_EXHAUSTED);
+        forge::runtime::AddressSpaceTestAccess::leaveIdentities(space, 1);
+        forge::runtime::AddressSpaceTestAccess::leaveBackingIdentities(space, 0);
+        requireRefused(rollbackRequest, FORGE_RT_RESOURCE_EXHAUSTED);
+        REQUIRE(space.retire() == FORGE_RT_OK && liveNativeMappings() == baseline);
+
+        std::printf("reservation rollback: %" PRIu64 " bookkeeping ordinals refused and retried, "
+                    "ordinal %" PRIu64 " unconsumed, 3 native refusals retried, 6 refusals "
+                    "unchanged\n",
+                    retried, points + 1);
+    }
 } // namespace
 
 int main(int argc, char **argv) {
@@ -1271,6 +1655,9 @@ int main(int argc, char **argv) {
     sweepHost();
     sweepEntryAndRetirement();
     checkRepeatedOccurrences();
+    checkReservationDestroyFailure();
+    checkReservationRetirement();
+    checkReservationRollback();
     forge::test::sweepModeledTransactions();
     forge::test::replayCorpus(argv[1]);
     forge::test::runProperties();

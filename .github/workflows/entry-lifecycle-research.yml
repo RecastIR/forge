@@ -98,6 +98,10 @@ jobs:
     env:
       FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
     steps:
+      - name: Preserve committed producer bytes in Windows checkout
+        shell: bash
+        # Admission binds exact experiment-source bytes from the macOS producer.
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v6
         with:
           persist-credentials: false

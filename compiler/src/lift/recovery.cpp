@@ -150,6 +150,13 @@ namespace forge::x86 {
                             "function bytes overlap base relocation at " + hex(rel->rva));
             }
 
+            // Roots and callees share this check. Compiled code must not outlive its bytes.
+            if (code->section.writableCode()) {
+                throw atRva(FailureCode::WritableCode, rva,
+                            "function bytes are in writable executable section " +
+                                code->section.name);
+            }
+
             return RecordedCode{*it, *code};
         }
 

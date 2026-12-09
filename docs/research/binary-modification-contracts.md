@@ -114,6 +114,10 @@ and is visible in [`validateEntry` / `validateCallee`](../../compiler/src/lift/r
 Some specific tail/indirect paths impose stronger immutability checks; those do
 not close the broader gap. PATCH.0 changes no enforcement.
 
+**Later status:** MEM.G10 closed this gap after the PATCH.0 review, for every current
+artifact and registration mode. The findings above describe the PATCH.0 revision.
+[Executable-content stability contract](../guest-memory-architecture.md#executable-content-stability-contract)
+
 Consequently the proposed initial immutable-code/pre-lifting policy must be
 described as **aligned with the adopted contract**, not as proof that every
 current entry mode enforces it. Initial production patch admission should use a

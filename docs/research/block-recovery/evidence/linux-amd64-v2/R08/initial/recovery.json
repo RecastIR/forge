@@ -1,0 +1,234 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "79f707c34517f7c5129e975b136ddf49b25a884e78b3c7ccd00fc88dab0a0c6b",
+  "recovery_key": "74a41969b5bf1e1f7efe568799f428db85f6d0e6ac8ed7409688b592964f609e",
+  "fragment_sha256": "ba15b38b8a4fd611c97d6e8e0268f3254dda035546222080ee1e695eb5627d64",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    },
+    {
+      "rva": 4097,
+      "kind": "alternate-entry",
+      "source": "deliberate overlap control"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "5b8d4adb4f932473a03818fca0da9aadf7d528c32c5e0fb2e4c7e2458c3cd98b",
+      "rva": 4096,
+      "size": 5,
+      "bytes_hex": "b890909090",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "e4dd2bc7bc65dbe102a07c31ee8b2ee6132b5fabd1ae65d80aeac2b865a0df79",
+      "rva": 4097,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4097,
+          "kind": "alternate-entry",
+          "source": "deliberate overlap control"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "f5d551ef63e2b9951166bdbb2fe396e42bdd6202bd89e59c35d14d3efa61aa4d",
+      "rva": 4098,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4097,
+          "kind": "decoded-sequential",
+          "source": "e4dd2bc7bc65dbe102a07c31ee8b2ee6132b5fabd1ae65d80aeac2b865a0df79"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "67372b4f189b28b92fac02e4802e053c30b7fabe5ba02f6ecf4db78148a15008",
+      "rva": 4099,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4098,
+          "kind": "decoded-sequential",
+          "source": "f5d551ef63e2b9951166bdbb2fe396e42bdd6202bd89e59c35d14d3efa61aa4d"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "487edd85a683db0470a3b87800471b808ad3901d4cfeb663fe8071a87f4f8d44",
+      "rva": 4100,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4099,
+          "kind": "decoded-sequential",
+          "source": "67372b4f189b28b92fac02e4802e053c30b7fabe5ba02f6ecf4db78148a15008"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "905b202595910e21caa0eecfb9e08a1186766a22ad650cb6ee34ac3089f28846",
+      "rva": 4101,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-sequential",
+          "source": "5b8d4adb4f932473a03818fca0da9aadf7d528c32c5e0fb2e4c7e2458c3cd98b"
+        },
+        {
+          "rva": 4100,
+          "kind": "decoded-sequential",
+          "source": "487edd85a683db0470a3b87800471b808ad3901d4cfeb663fe8071a87f4f8d44"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "a3f255a199d2e665f83f89320c2ad37c194ea81d988754e3e72cd55093b14308",
+      "start_rva": 4096,
+      "end_rva": 4101,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "ambiguous",
+      "translation_eligibility": "blocked-ambiguous"
+    },
+    {
+      "id": "46822e381045235932fdab53d0010bfa424db2b0ea323af2afee568119910e54",
+      "start_rva": 4097,
+      "end_rva": 4101,
+      "instruction_rvas": [
+        4097,
+        4098,
+        4099,
+        4100
+      ],
+      "local_validity": "ambiguous",
+      "translation_eligibility": "blocked-ambiguous"
+    },
+    {
+      "id": "0a7bfe4e70c611c0c7ea8d899a07c302c39c8117b93b79e24eaa220d0a95661a",
+      "start_rva": 4101,
+      "end_rva": 4102,
+      "instruction_rvas": [
+        4101
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "sequential",
+      "target_rva": 4101,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4097,
+      "kind": "sequential",
+      "target_rva": 4098,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4098,
+      "kind": "sequential",
+      "target_rva": 4099,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4099,
+      "kind": "sequential",
+      "target_rva": 4100,
+      "target_status": "ambiguous"
+    },
+    {
+      "source_rva": 4100,
+      "kind": "sequential",
+      "target_rva": 4101,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [
+    {
+      "first_rva": 4096,
+      "second_rva": 4097,
+      "start_rva": 4097,
+      "end_rva": 4098,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4096,
+      "second_rva": 4098,
+      "start_rva": 4098,
+      "end_rva": 4099,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4096,
+      "second_rva": 4099,
+      "start_rva": 4099,
+      "end_rva": 4100,
+      "reason": "overlapping instruction interpretations"
+    },
+    {
+      "first_rva": 4096,
+      "second_rva": 4100,
+      "start_rva": 4100,
+      "end_rva": 4101,
+      "reason": "overlapping instruction interpretations"
+    }
+  ],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "ambiguous",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-ambiguous",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 6,
+  "repeated_requests": 1,
+  "unresolved_destinations": 3
+}

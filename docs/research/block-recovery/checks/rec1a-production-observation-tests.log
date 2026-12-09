@@ -1,0 +1,222 @@
+=== RUN   TestIndependentProductionExpectations
+--- PASS: TestIndependentProductionExpectations (0.03s)
+=== RUN   TestLegacyProductionObservations
+--- PASS: TestLegacyProductionObservations (0.00s)
+=== RUN   TestProductionObservationMissingFields
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/probe_file_offset
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/probe_rva
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/source_test
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/status
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/blocks
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/entry_rva
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/functions
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/input
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/intraprocedural_edges
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/parse_analyze_recover_nanoseconds
+=== RUN   TestProductionObservationMissingFields/disjoint-forward.exe/instructions
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/instructions
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/parse_analyze_recover_nanoseconds
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/probe_file_offset
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/entry_rva
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/functions
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/input
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/intraprocedural_edges
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/probe_rva
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/source_test
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/status
+=== RUN   TestProductionObservationMissingFields/disjoint-reverse.exe/blocks
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/status
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/bytes
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/code
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/input
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/opcode
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/parse_analyze_recover_nanoseconds
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/source_test
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/branch_target
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/entry_rva
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/instruction_rva
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/message
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/probe_file_offset
+=== RUN   TestProductionObservationMissingFields/shared-forward.exe/probe_rva
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/branch_target
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/code
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/entry_rva
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/message
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/parse_analyze_recover_nanoseconds
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/probe_file_offset
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/probe_rva
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/source_test
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/bytes
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/input
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/instruction_rva
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/opcode
+=== RUN   TestProductionObservationMissingFields/shared-reverse.exe/status
+--- PASS: TestProductionObservationMissingFields (0.01s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/probe_file_offset (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/probe_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/source_test (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/status (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/blocks (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/entry_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/functions (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/input (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/intraprocedural_edges (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/parse_analyze_recover_nanoseconds (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-forward.exe/instructions (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/instructions (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/parse_analyze_recover_nanoseconds (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/probe_file_offset (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/entry_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/functions (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/input (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/intraprocedural_edges (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/probe_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/source_test (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/status (0.00s)
+    --- PASS: TestProductionObservationMissingFields/disjoint-reverse.exe/blocks (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/status (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/bytes (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/code (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/input (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/opcode (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/parse_analyze_recover_nanoseconds (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/source_test (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/branch_target (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/entry_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/instruction_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/message (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/probe_file_offset (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-forward.exe/probe_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/branch_target (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/code (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/entry_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/message (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/parse_analyze_recover_nanoseconds (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/probe_file_offset (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/probe_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/source_test (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/bytes (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/input (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/instruction_rva (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/opcode (0.00s)
+    --- PASS: TestProductionObservationMissingFields/shared-reverse.exe/status (0.00s)
+=== RUN   TestProductionObservationCounts
+--- PASS: TestProductionObservationCounts (0.00s)
+=== RUN   TestProductionObservationSharedStructuredContext
+=== RUN   TestProductionObservationSharedStructuredContext/code/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/opcode/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/bytes/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/branch_target/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/entry_rva/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/category/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/stage/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/instruction_rva/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/caller_rva/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/call_site_rva/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/probe_rva/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/probe_file_offset/shared-forward.exe
+=== RUN   TestProductionObservationSharedStructuredContext/probe_file_offset/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/opcode/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/bytes/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/branch_target/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/entry_rva/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/stage/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/caller_rva/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/call_site_rva/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/probe_rva/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/code/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/instruction_rva/shared-reverse.exe
+=== RUN   TestProductionObservationSharedStructuredContext/category/shared-reverse.exe
+--- PASS: TestProductionObservationSharedStructuredContext (0.01s)
+    --- PASS: TestProductionObservationSharedStructuredContext/code/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/opcode/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/bytes/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/branch_target/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/entry_rva/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/category/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/stage/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/instruction_rva/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/caller_rva/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/call_site_rva/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/probe_rva/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/probe_file_offset/shared-forward.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/probe_file_offset/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/opcode/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/bytes/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/branch_target/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/entry_rva/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/stage/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/caller_rva/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/call_site_rva/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/probe_rva/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/code/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/instruction_rva/shared-reverse.exe (0.00s)
+    --- PASS: TestProductionObservationSharedStructuredContext/category/shared-reverse.exe (0.00s)
+=== RUN   TestProductionObservationNestedRejection
+--- PASS: TestProductionObservationNestedRejection (0.00s)
+=== RUN   TestProductionObservationOptionalFields
+--- PASS: TestProductionObservationOptionalFields (0.00s)
+=== RUN   TestProductionObservationInventory
+=== RUN   TestProductionObservationInventory/missing
+=== RUN   TestProductionObservationInventory/duplicate
+=== RUN   TestProductionObservationInventory/unexpected
+=== RUN   TestProductionObservationInventory/null
+=== RUN   TestProductionObservationInventory/extra
+--- PASS: TestProductionObservationInventory (0.00s)
+    --- PASS: TestProductionObservationInventory/missing (0.00s)
+    --- PASS: TestProductionObservationInventory/duplicate (0.00s)
+    --- PASS: TestProductionObservationInventory/unexpected (0.00s)
+    --- PASS: TestProductionObservationInventory/null (0.00s)
+    --- PASS: TestProductionObservationInventory/extra (0.00s)
+=== RUN   TestProductionObservationContradictoryPayload
+--- PASS: TestProductionObservationContradictoryPayload (0.00s)
+=== RUN   TestProductionObservationDuplicateJSONKeys
+--- PASS: TestProductionObservationDuplicateJSONKeys (0.00s)
+=== RUN   TestRetainedProductionObservationRevalidation
+--- PASS: TestRetainedProductionObservationRevalidation (0.59s)
+=== RUN   TestRetainedProductionContradictoryRewrittenOutput
+=== RUN   TestRetainedProductionContradictoryRewrittenOutput/functions
+=== RUN   TestRetainedProductionContradictoryRewrittenOutput/blocks
+=== RUN   TestRetainedProductionContradictoryRewrittenOutput/instructions
+=== RUN   TestRetainedProductionContradictoryRewrittenOutput/intraprocedural_edges
+--- PASS: TestRetainedProductionContradictoryRewrittenOutput (1.87s)
+    --- PASS: TestRetainedProductionContradictoryRewrittenOutput/functions (0.46s)
+    --- PASS: TestRetainedProductionContradictoryRewrittenOutput/blocks (0.47s)
+    --- PASS: TestRetainedProductionContradictoryRewrittenOutput/instructions (0.50s)
+    --- PASS: TestRetainedProductionContradictoryRewrittenOutput/intraprocedural_edges (0.44s)
+=== RUN   TestRetainedProductionRehashedSpecimen
+--- PASS: TestRetainedProductionRehashedSpecimen (0.40s)
+=== RUN   TestRetainedProductionMissingSource
+--- PASS: TestRetainedProductionMissingSource (0.36s)
+=== RUN   TestObservationValidatorBuildProfile
+--- PASS: TestObservationValidatorBuildProfile (0.00s)
+=== RUN   TestFreshObservationValidationBinding
+--- PASS: TestFreshObservationValidationBinding (0.00s)
+=== RUN   TestRetainedProductionMissingCommandFields
+=== RUN   TestRetainedProductionMissingCommandFields/name
+=== RUN   TestRetainedProductionMissingCommandFields/arguments
+=== RUN   TestRetainedProductionMissingCommandFields/directory
+=== RUN   TestRetainedProductionMissingCommandFields/exit
+=== RUN   TestRetainedProductionMissingCommandFields/duration_nanoseconds
+=== RUN   TestRetainedProductionMissingCommandFields/stdout
+=== RUN   TestRetainedProductionMissingCommandFields/stderr
+--- PASS: TestRetainedProductionMissingCommandFields (0.03s)
+    --- PASS: TestRetainedProductionMissingCommandFields/name (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/arguments (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/directory (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/exit (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/duration_nanoseconds (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/stdout (0.00s)
+    --- PASS: TestRetainedProductionMissingCommandFields/stderr (0.00s)
+=== RUN   TestRetainedProductionContradictoryRepositoryHead
+=== RUN   TestRetainedProductionContradictoryRepositoryHead/absent
+=== RUN   TestRetainedProductionContradictoryRepositoryHead/arguments
+=== RUN   TestRetainedProductionContradictoryRepositoryHead/stdout
+=== RUN   TestRetainedProductionContradictoryRepositoryHead/stderr
+--- PASS: TestRetainedProductionContradictoryRepositoryHead (1.59s)
+    --- PASS: TestRetainedProductionContradictoryRepositoryHead/absent (0.39s)
+    --- PASS: TestRetainedProductionContradictoryRepositoryHead/arguments (0.39s)
+    --- PASS: TestRetainedProductionContradictoryRepositoryHead/stdout (0.41s)
+    --- PASS: TestRetainedProductionContradictoryRepositoryHead/stderr (0.39s)
+PASS
+ok  	command-line-arguments	4.889s

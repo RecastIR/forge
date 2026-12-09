@@ -97,7 +97,15 @@ include other prefixed string and atomic updates, memory-operand and 16-bit
 PUSH/POP, writable executable sections, unmanaged heap access, other
 memory-indirect calls, virtual dispatch, other indirect branches, indirect and
 recursive inter-function tail jumps, division, other multiply forms, rotates, and
-SIMD. [Called leaf recovery
+SIMD. Every lift mode rejects code recovered from a writable executable section: a
+selected function reports `ENTRY_WRITABLE_CODE`, and an ordinary callee or inferred
+leaf reports `LIFT_UNSUPPORTED_CONTROL_FLOW` at its call site. Specialized table
+and callback paths retain their `LIFT_INVALID_CALL_TARGET` diagnostics. The
+[independent target observer](diagnostics.md#independent-writable-target-observations)
+checks the destination separately from the eligible diagnostic-owning caller.
+Function and embedded-process admission remain region-specific; PE-entry also
+rejects otherwise unused writable executable sections. [Executable-content
+stability](guest-memory-architecture.md#executable-content-stability-contract) · [Called leaf recovery
 rules](program-architecture.md#recovering-a-called-leaf-without-unwind-metadata) ·
 [Intel instruction
 reference](https://cdrdv2-public.intel.com/671110/325383-sdm-vol-2abcd.pdf)

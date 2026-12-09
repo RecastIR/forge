@@ -5,7 +5,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
   set(runtime_host_sources
     src/platform/darwin/io.cpp
     src/platform/darwin/output.cpp
-    src/platform/darwin/wait.cpp)
+    src/platform/darwin/wait.cpp
+    src/platform/darwin/host_memory.cpp)
   set(runtime_startup_source src/platform/darwin/startup.cpp)
 else()
   message(FATAL_ERROR "No Forge runtime mechanism implementation for ${CMAKE_SYSTEM_NAME}. "
@@ -47,8 +48,10 @@ add_library(forge_runtime STATIC
   src/managed_process.cpp
   src/core/process.cpp
   src/compat/win32/process_parameters.cpp)
-# The sleep adapter test links its own copy of wait.cpp with controlled host calls.
-set_source_files_properties(src/platform/darwin/wait.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+# The sleep adapter and reservation tests link their own copies of these sources with controlled
+# host calls, so each archive member must hold only its own definitions.
+set_source_files_properties(src/platform/darwin/wait.cpp src/platform/darwin/host_memory.cpp
+  PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
 target_include_directories(forge_runtime PUBLIC include)
 target_include_directories(forge_runtime PRIVATE "${FORGE_NATIVE_GENERATED_INCLUDE}")
 target_compile_definitions(forge_runtime PRIVATE

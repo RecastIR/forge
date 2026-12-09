@@ -6,9 +6,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,6 +19,7 @@ from xml.etree import ElementTree
 import compare_hosts
 import coverage_report as coverage
 import differential as diff
+import native_oracles
 from evidence import native_tools
 from test_differential import ArtifactSetup
 from test_native_differential import mandatory_tests, run_mandatory
@@ -436,12 +439,81 @@ class CoverageTests(ArtifactSetup):
             suite.write(junit)
             self.assertEqual(self.hosted(valid)["gate"], "failed")
         stream.text = "complete output"
+        suite.write(junit)
+        self.assertEqual(self.hosted(valid)["gate"], "passed")
+        guest = suite.find(".//testcase[@name='guest_process']")
+        for element in ("system-out", "system-err"):
+            with self.subTest(truncated_guest_stream=element):
+                diagnostic = ElementTree.SubElement(guest, element)
+                diagnostic.text = "[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]"
+                suite.write(junit)
+                rejected = self.hosted(valid)
+                self.assertEqual(rejected["gate"], "failed")
+                self.assertIn(f"macos-dev: guest_process: truncated CTest {element}", rejected["errors"])
+                guest.remove(diagnostic)
         suite.getroot().remove(suite.find(".//testcase[@name='cli']"))
         suite.write(junit)
         self.assertEqual(self.hosted(valid)["gate"], "failed")
         manifest = self.quality / "dev/inventory.json"
         diff.write_json(manifest, {"tests": [t for t in diff.read_json(manifest)["tests"] if t["name"] != "cli"]})
         self.assertEqual(self.hosted(valid)["gate"], "failed")
+
+    def test_reservation_oracle_must_execute_successfully(self):
+        # MEM.2b.1 qualifies sparse reservations in runtime_reservation. A configured target is not
+        # evidence: the gate requires one successful execution in each tested native build.
+        valid = self.needs()
+        name = "runtime_reservation"
+
+        # Each tested build reports one successful execution, whatever the oracle list says, so
+        # an unregistered oracle shows up as an accepted omission below.
+        for role in ("dev", "sanitize"):
+            junit = self.quality / role / "required-tests.xml"
+            manifest = self.quality / role / "inventory.json"
+            suite = ElementTree.parse(junit)
+            tests = diff.read_json(manifest)["tests"]
+            if {"name": name} not in tests:
+                ElementTree.SubElement(suite.getroot(), "testcase", name=name, status="run")
+                suite.write(junit)
+                diff.write_json(manifest, {"tests": [*tests, {"name": name}]})
+
+        report = self.hosted(valid)
+        self.assertEqual(report["gate"], "passed", report["errors"])
+
+        def omit(suite, tests):
+            suite.getroot().remove(suite.find(f".//testcase[@name='{name}']"))
+            tests.remove({"name": name})
+
+        def skip(suite, tests):
+            case = suite.find(f".//testcase[@name='{name}']")
+            case.set("status", "notrun")
+            ElementTree.SubElement(case, "skipped")
+
+        def child(tag):
+            return lambda suite, tests: ElementTree.SubElement(
+                suite.find(f".//testcase[@name='{name}']"), tag)
+
+        def duplicate(suite, tests):
+            ElementTree.SubElement(suite.getroot(), "testcase", name=name, status="run")
+            tests.append({"name": name})
+
+        for role in ("dev", "sanitize"):
+            junit = self.quality / role / "required-tests.xml"
+            manifest = self.quality / role / "inventory.json"
+            original_junit, original_manifest = junit.read_bytes(), manifest.read_bytes()
+            for label, mutate in (("omitted", omit), ("skipped", skip), ("failed", child("failure")),
+                                  ("error", child("error")), ("duplicate", duplicate)):
+                with self.subTest(role=role, evidence=label):
+                    suite = ElementTree.parse(junit)
+                    tests = diff.read_json(manifest)["tests"]
+                    mutate(suite, tests)
+                    suite.write(junit)
+                    diff.write_json(manifest, {"tests": tests})
+                    try:
+                        self.assertEqual(self.hosted(valid)["gate"], "failed")
+                    finally:
+                        junit.write_bytes(original_junit)
+                        manifest.write_bytes(original_manifest)
+                    self.assertEqual(self.hosted(valid)["gate"], "passed")
 
     def test_combined_job_requires_both_outcomes_from_its_producing_attempt(self):
         valid = self.needs()
@@ -797,37 +869,158 @@ class CoverageTests(ArtifactSetup):
 
 
 class StageOrchestrationTests(unittest.TestCase):
+    def preset_environment(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        repo = Path(tmp.name)
+        tools = repo / "tools"
+        tools.mkdir()
+        for name in ("test-forge.sh", "native_oracles.py"):
+            shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
+        for name, command in (
+                ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
+                ("make", '''printf "%s|%s\\n" "$2" "$CMAKE_ARGS"
+if test "$2" = PRESET=release; then
+    printf '%s\\n' "$@" > "$PRESET_CALL"
+    test ! -e "$BUILD_ROOT/release/required-tests.xml" || exit 43
+    test "$FAIL_RELEASE" != yes || exit 42
+    if test "$OMIT_RELEASE_REPORT" != yes; then
+        cp "$JUNIT_FIXTURE" "$BUILD_ROOT/release/required-tests.xml"
+    fi
+fi''')):
+            path = tools / name
+            path.write_text(f"#!/bin/sh\n{command}\n")
+            path.chmod(0o755)
+        for configuration in ("Debug", "Release"):
+            binary = repo / "build" / "xcode" / configuration / "forge"
+            binary.parent.mkdir(parents=True)
+            binary.touch(mode=0o755)
+        suite = ElementTree.Element("testsuite")
+        for name in native_oracles.RELEASE_REQUIRED:
+            ElementTree.SubElement(suite, "testcase", name=name, status="run")
+        fixture = repo / "junit.xml"
+        ElementTree.ElementTree(suite).write(fixture)
+        env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
+                   FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS="-DPython3_EXECUTABLE=/bin/python3",
+                   FORGE_CI_TIMING_FILE="", GITHUB_OUTPUT=str(repo / "outcomes"), GITHUB_STEP_SUMMARY="",
+                   FORGE_RELEASE_PROVISION="success", FORGE_XCODE_PROVISION="success", FORGE_PRESET_CCACHE="",
+                   CTEST_PARALLEL_LEVEL="1", PRESET_CALL=str(repo / "make-call"), JUNIT_FIXTURE=str(fixture),
+                   FAIL_RELEASE="no", OMIT_RELEASE_REPORT="no")
+        return repo, tools / "test-forge.sh", env
+
     def test_preset_launcher_scope(self):
+        repo, script, env = self.preset_environment()
+        base = env["CMAKE_ARGS"]
+        for path in ("", str(repo / "tools/pinned cache")):
+            with self.subTest(path=path):
+                result = subprocess.run([script, "--native-presets"], check=True, text=True,
+                                        capture_output=True, env=dict(env, FORGE_PRESET_CCACHE=path))
+                release = f' -DCMAKE_CXX_COMPILER_LAUNCHER="{path}"' if path else ""
+                xcode = f' -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER="{path}"' if path else ""
+                self.assertEqual(result.stdout.splitlines(), [f"PRESET=release|{base}{release}",
+                                                              f"PRESET=xcode|{base}{xcode}"])
+                call = (repo / "make-call").read_text().splitlines()
+                self.assertEqual(call[:3], ["test", "PRESET=release", "BUILD_TESTING=ON"])
+                self.assertEqual(shlex.split(call[3].removeprefix("CTEST_ARGS=")), [
+                    "--test-output-size-passed", "1048576", "--output-junit",
+                    str(repo / "build/release/required-tests.xml"), "-R",
+                    "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$",
+                ])
+
+    def test_release_stage_requires_fresh_passing_oracles(self):
+        repo, script, env = self.preset_environment()
+        fixture = Path(env["JUNIT_FIXTURE"])
+        valid = fixture.read_bytes()
+        report = repo / "build/release/required-tests.xml"
+        report.parent.mkdir(parents=True)
+        for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun", "invalid", "no_report", "make",
+                        "truncated_out", "truncated_err"):
+            with self.subTest(failure=failure):
+                suite = ElementTree.fromstring(valid)
+                case = next(case for case in suite if case.get("name") == "guest_process")
+                if failure == "missing":
+                    suite.remove(case)
+                elif failure == "duplicate":
+                    suite.append(copy.deepcopy(case))
+                elif failure in ("skipped", "failure", "error"):
+                    ElementTree.SubElement(case, failure)
+                elif failure == "notrun":
+                    case.set("status", "notrun")
+                elif failure.startswith("truncated_"):
+                    element = "system-out" if failure == "truncated_out" else "system-err"
+                    ElementTree.SubElement(case, element).text = (
+                        "prefix\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\nsuffix")
+                fixture.write_bytes(b"invalid XML" if failure == "invalid" else ElementTree.tostring(suite))
+                report.write_bytes(valid)
+                Path(env["GITHUB_OUTPUT"]).write_text("")
+                result = subprocess.run([script, "--native-presets"], check=False, text=True, capture_output=True,
+                                        env=dict(env, FAIL_RELEASE="yes" if failure == "make" else "no",
+                                                 OMIT_RELEASE_REPORT="yes" if failure == "no_report" else "no"))
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(Path(env["GITHUB_OUTPUT"]).read_text().splitlines(), [
+                    "release=failure", "xcode_debug=success", "xcode_release_build=success",
+                    "xcode_release_ctest=success", "layout=success",
+                ])
+                if failure != "make":
+                    self.assertIn("CTest", result.stderr)
+                if failure.startswith("truncated_"):
+                    self.assertIn(f"guest_process: truncated CTest {element}", result.stderr)
+                if failure in ("make", "no_report"):
+                    self.assertFalse(report.exists())
+
+    def test_native_and_release_cli_reject_truncated_guest_diagnostics(self):
+        script = diff.SUITE.parents[1] / "tools/native_oracles.py"
+        self.assertNotIn("guest_process", native_oracles.BEHAVIOR_TESTS)
         with tempfile.TemporaryDirectory() as tmp:
-            repo = Path(tmp)
-            tools = repo / "tools"
-            tools.mkdir()
-            script = tools / "test-forge.sh"
-            shutil.copy2(diff.SUITE.parents[1] / "tools/test-forge.sh", script)
-            for name, command in (
-                    ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
-                    ("make", 'printf "%s|%s\\n" "$2" "$CMAKE_ARGS"')):
-                path = tools / name
-                path.write_text(f"#!/bin/sh\n{command}\n")
-                path.chmod(0o755)
-            for configuration in ("Debug", "Release"):
-                binary = repo / "build" / "xcode" / configuration / "forge"
-                binary.parent.mkdir(parents=True)
-                binary.touch(mode=0o755)
-            base = "-DPython3_EXECUTABLE=/bin/python3"
-            launcher = str(tools / "pinned cache")
-            env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
-                       FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS=base, FORGE_CI_TIMING_FILE="",
-                       GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_RELEASE_PROVISION="success",
-                       FORGE_XCODE_PROVISION="success")
-            for path in ("", launcher):
-                with self.subTest(path=path):
-                    result = subprocess.run([script, "--native-presets"], check=True, text=True,
-                                            capture_output=True, env=dict(env, FORGE_PRESET_CCACHE=path))
-                    release = f' -DCMAKE_CXX_COMPILER_LAUNCHER="{path}"' if path else ""
-                    xcode = f' -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER="{path}"' if path else ""
-                    self.assertEqual(result.stdout.splitlines(), [f"PRESET=release|{base}{release}",
-                                                                  f"PRESET=xcode|{base}{xcode}"])
+            report = Path(tmp) / "required-tests.xml"
+            for suite, required in (("native", native_oracles.REQUIRED),
+                                    ("release", native_oracles.RELEASE_REQUIRED)):
+                cases = ElementTree.Element("testsuite")
+                for name in required:
+                    ElementTree.SubElement(cases, "testcase", name=name, status="run")
+                guest = cases.find("testcase[@name='guest_process']")
+                for element in ("system-out", "system-err"):
+                    ElementTree.SubElement(guest, element).text = "complete execution diagnostics"
+                ElementTree.ElementTree(cases).write(report)
+                command = [sys.executable, "-B", str(script), "--suite", suite, str(report)]
+                accepted = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(accepted.returncode, 0, accepted.stderr)
+                evidence = native_oracles.junit_evidence(report)
+                self.assertNotIn("guest_process", evidence["behavior"])
+                self.assertNotIn("guest_process", evidence["stderr"])
+                for element in ("system-out", "system-err"):
+                    with self.subTest(suite=suite, element=element):
+                        guest.find(element).text = (
+                            "prefix\n[This part of the test output was removed since it exceeds the threshold of 1048576 bytes.]\nsuffix")
+                        ElementTree.ElementTree(cases).write(report)
+                        rejected = subprocess.run(command, capture_output=True, text=True)
+                        self.assertNotEqual(rejected.returncode, 0)
+                        self.assertIn(f"guest_process: truncated CTest {element}", rejected.stderr)
+                        with self.assertRaisesRegex(ValueError, f"guest_process: truncated CTest {element}"):
+                            native_oracles.junit_evidence(report)
+                        guest.find(element).text = "complete execution diagnostics"
+
+    def test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results(self):
+        self.assertIn("execution_observation", native_oracles.REQUIRED)
+        self.assertIn("native_executable", native_oracles.RELEASE_REQUIRED)
+        self.assertTrue(set(native_oracles.RELEASE_REQUIRED).issubset(native_oracles.REQUIRED))
+        for required in (native_oracles.REQUIRED, native_oracles.RELEASE_REQUIRED):
+            cases = [ElementTree.Element("testcase", name=name, status="run") for name in required]
+            self.assertEqual(native_oracles.missing_oracles(cases, required), [])
+            for name in required:
+                for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun"):
+                    with self.subTest(suite=required, name=name, failure=failure):
+                        changed = copy.deepcopy(cases)
+                        case = next(case for case in changed if case.get("name") == name)
+                        if failure == "missing":
+                            changed.remove(case)
+                        elif failure == "duplicate":
+                            changed.append(copy.deepcopy(case))
+                        elif failure == "notrun":
+                            case.set("status", "notrun")
+                        else:
+                            ElementTree.SubElement(case, failure)
+                        self.assertEqual(native_oracles.missing_oracles(changed, required), [name])
 
     def test_full_and_individual_stage_commands(self):
         with tempfile.TemporaryDirectory() as tmp:

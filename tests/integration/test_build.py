@@ -251,8 +251,8 @@ class BuildConfig(BuildCase):
         self.invoke(CMAKE, "--build", build, env=env)
         self.assertTrue((build / "libforge_runtime.a").is_file())
         native_tests = {"runtime_contract", "runtime_process_admission", "runtime_memory_qualification",
-                        "runtime_sleep_adapter", "runtime_host_output", "runtime_startup_contract",
-                        "runtime_c_smoke"}
+                        "runtime_reservation", "runtime_sleep_adapter", "runtime_host_output",
+                        "runtime_startup_contract", "runtime_c_smoke"}
         self.assertEqual(self.configured_tests(build, env), native_tests)
         self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
 

@@ -1,0 +1,8 @@
+
+R06/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001002 <.data+0x2>:
+    1002:	ff e0                                           	jmp    rax

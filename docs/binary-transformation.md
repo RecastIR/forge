@@ -403,6 +403,41 @@ does not grant write permission, prove current mapping, or authorize an entry.
 | Embedder/native retained pointers | Host authority and lifetime are separate from a guest page's label. | Exclude unqualified mutable backing/borrow paths or qualify sealing through MEM/embedding ownership. |
 | Active invocation/continuation | EXEC holds protected frame/return authority. | Do not swap code versions under active execution. No runtime mutation, recompilation, quiescence or continuation manufacture. |
 
+**MEM.G10a status.** The baseline column above records the PATCH.1 revision. The correction
+implements shared immutable-backing admission and completes focused diagnostic and target-gate
+controls. Required fresh native qualification remains outstanding; G10 is not globally closed. Its
+[contract](guest-memory-architecture.md#executable-content-stability-contract) and
+[per-path evidence](research/mem-g10-executable-coherence.md) record the exact revision,
+tests and limitations:
+
+- **Roots and callees.** Recorded and embedded-process roots, direct and register-call
+  callees, and inferred leaves reject writable executable code.
+- **Rows and aliases.** Executable borrowed rows require a null writable claim. Internal
+  sources must establish immutable artifact-template backing. An RX view over mutable backing
+  is insufficient. No writable row, view or stack may overlap executable native byte ranges in
+  one instance; unrelated writable data remains valid.
+- **Process artifacts.** Executable artifact rows must view the immutable template.
+- **Existing behaviour that already met the contract.** Code-as-data reads use immutable
+  relocated bytes, and `VirtualProtect` changes only exact read-write data.
+
+The trusted host must prevent external mutation, incompatible aliases across instances and
+distinct native mappings of one storage object, and keep descriptors/backing stable until all
+borrows are drained. Address comparisons cannot discover all physical-storage aliases.
+
+| Artifact mode | Owner guarantee consumed by PATCH.2 | Current production disposition |
+| --- | --- | --- |
+| Runtime-free or plain-runtime function | Region-specific REC admission, compiler-owned immutable code and image content for the module lifetime | Exclude until fresh applicable G10a native qualification; then still require PATCH original/derived evidence |
+| Checked function, explicit or lazy registration | Same REC policy plus shared MEM backing/alias admission and EXEC activation lifetime | Same qualification exclusion; no separate PATCH registration checker |
+| Embedded process artifact | Region-specific REC policy plus immutable managed templates, shared MEM admission and managed EXEC lifetime | Same qualification exclusion; v1–v8 descriptors share the backing contract |
+| Managed PE-entry executable | Same guarantees plus stricter whole-image startup rejection | Candidate PATCH.2 mode remains conditional on the complete native sealing matrix |
+| Writable/self-modifying code, runtime replacement, new execution modes | No applicable admitted execution guarantee | Explicitly excluded |
+
+Validated derived images enter the original image's admission path. PATCH.2 adds no executable
+stability tracker, writable-code rejection mechanism, alias checker, code invalidation or
+replacement of compiled instructions. PATCH.1 owns transformation identity and provenance;
+REC owns recovered code identity, MEM backing stability, EXEC lifetime and BUILD compatibility.
+Closing G10 supplies one prerequisite and never independently qualifies transformation support.
+
 The derived image identity must be retained with the admitted image template and
 all owner proofs that depend on executable content. Any loaded initialization
 dependency (relocation/loader writes or placement) belongs to the loader/MEM

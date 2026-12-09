@@ -1,0 +1,173 @@
+{
+  "schema": "forge.cpu3f.accounting-retention.v1",
+  "semantic_evidence": false,
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_count": 9,
+    "affinity_cpu_count": 9
+  },
+  "records": [
+    {
+      "path": "historical-after-independent-0.json",
+      "bytes": 3576,
+      "sha256": "8ee98f55a9c8e6071ac61e66f898f495359ca0112a1c4fa2ff1275e33bd4a23f",
+      "gzip_bytes": 1293
+    },
+    {
+      "path": "historical-after-independent-1.json",
+      "bytes": 3575,
+      "sha256": "b6cfb7aa1a593ea92e024e15c8e25f7889a0f963ead1cb693cb8e32639f79b6c",
+      "gzip_bytes": 1293
+    },
+    {
+      "path": "historical-after-independent-2.json",
+      "bytes": 3576,
+      "sha256": "5d94898f04667ecad0ba998f0e02c0060872bf1bb37f0298e92bb9858a0c411d",
+      "gzip_bytes": 1292
+    },
+    {
+      "path": "historical-after.json",
+      "bytes": 16640,
+      "sha256": "fe088554d90938d3f88d506a21560d2e9e941470e34622bc6badf241912b164c",
+      "gzip_bytes": 2941
+    },
+    {
+      "path": "historical-before-independent-0.json",
+      "bytes": 3682,
+      "sha256": "5dfe2d56fd7606d0130457193c556bb70c51086bfd9b041a80a107fb54b36b4d",
+      "gzip_bytes": 1306
+    },
+    {
+      "path": "historical-before-independent-1.json",
+      "bytes": 3682,
+      "sha256": "feea4b26a8e75a398053591d558b41585e7f37076dd320507bb054741ddafa84",
+      "gzip_bytes": 1307
+    },
+    {
+      "path": "historical-before-independent-2.json",
+      "bytes": 3682,
+      "sha256": "42e0fc34ae592dbcc92488c42767e2869a825e3caa76cde1bb3737e0acc46273",
+      "gzip_bytes": 1306
+    },
+    {
+      "path": "historical-before.json",
+      "bytes": 17852,
+      "sha256": "404589c1d6c7063d6770862f1121015bacbdbb3c16fb2604795fc57fc55ef80d",
+      "gzip_bytes": 2980
+    },
+    {
+      "path": "independent-after.json",
+      "bytes": 993,
+      "sha256": "22d797a8d15e6f10ded845ee4e1e66a489fbdcc54cd279d519e92d9e7d38a33a",
+      "gzip_bytes": 249
+    },
+    {
+      "path": "independent-before.json",
+      "bytes": 997,
+      "sha256": "f77e4105e11d9237e8f6b899fd869f98017a168c41d3655d1a5187c05a67fe60",
+      "gzip_bytes": 249
+    },
+    {
+      "path": "structural-after-independent-0.json",
+      "bytes": 3879,
+      "sha256": "b31354592c7f1b6ffa7b8ba77b1fb462395cdfbfcdc697e2f0f341c77bfa6880",
+      "gzip_bytes": 1223
+    },
+    {
+      "path": "structural-after-independent-1.json",
+      "bytes": 3878,
+      "sha256": "dabe5a6bd50fe0f05dc20699e79af1521cf0058fb4ad9ff81fc1261abaadcfcd",
+      "gzip_bytes": 1221
+    },
+    {
+      "path": "structural-after-independent-2.json",
+      "bytes": 3879,
+      "sha256": "8b242cccae7fc656a2dbf12ebf0eed7c9c75bc363094e3a95e4df362f0a347ab",
+      "gzip_bytes": 1222
+    },
+    {
+      "path": "structural-after.json",
+      "bytes": 17736,
+      "sha256": "66db8349781fde6f407da876b73296f0906206db662b2a7261496c5295fe01e4",
+      "gzip_bytes": 2819
+    },
+    {
+      "path": "structural-before-independent-0.json",
+      "bytes": 3471,
+      "sha256": "e081d3de2da78724c427d455c98cb36c828cd25bf63c263761c6ac3cc2cb8183",
+      "gzip_bytes": 1207
+    },
+    {
+      "path": "structural-before-independent-1.json",
+      "bytes": 3472,
+      "sha256": "801785215d84217c91abe709e42ca86cb418091cc3b51f404e88845413c497dd",
+      "gzip_bytes": 1207
+    },
+    {
+      "path": "structural-before-independent-2.json",
+      "bytes": 3472,
+      "sha256": "1de022162e6dc19bb602ad58e81714a62a20987dc4d9128c7d0dd67812ee7709",
+      "gzip_bytes": 1206
+    },
+    {
+      "path": "structural-before.json",
+      "bytes": 17116,
+      "sha256": "6390df76ac21deda40b937a00670e6ad5718b281b957fe8447ff3295bea4828b",
+      "gzip_bytes": 2946
+    },
+    {
+      "path": "suite-after-profile.json",
+      "bytes": 6596,
+      "sha256": "0cfab2429eefd771cf374ba72ac0e2ed471fd42dc7c1ec3d892cf9cf74b3ce83",
+      "gzip_bytes": 2182
+    },
+    {
+      "path": "suite-after.json",
+      "bytes": 7000,
+      "sha256": "1427362d0b019fe2d9d77ce15af44b2c5d6ec5f84335c7d6f37620a27ab4b890",
+      "gzip_bytes": 1378
+    },
+    {
+      "path": "suite-before-profile.json",
+      "bytes": 6331,
+      "sha256": "70d84b10a3524fa46b2448d6b54a460f196af53b5ece26f54ebdda2a842d2a51",
+      "gzip_bytes": 2224
+    },
+    {
+      "path": "suite-before.json",
+      "bytes": 7133,
+      "sha256": "88a546ccdc58499a3c79994425b4726872523f81d4eea84d0c38ebd86bfee52c",
+      "gzip_bytes": 1388
+    },
+    {
+      "path": "synthetic-after.json",
+      "bytes": 19255,
+      "sha256": "f84b73641253dedc12f9110e8e0286873b1d08f4c2fe02bc57ee181b321cf93b",
+      "gzip_bytes": 2124
+    },
+    {
+      "path": "synthetic-before.json",
+      "bytes": 18632,
+      "sha256": "b5efd0c748deb5d77e5b1553fad524e74ff8c293f4d0176e2b979087149ccea1",
+      "gzip_bytes": 2117
+    },
+    {
+      "path": "final-structural-report.json.gz",
+      "uncompressed_bytes": 2246665,
+      "uncompressed_sha256": "7f7eae057a6783010c4469051eb3c1453f84c4fe94ed73be372de32e8ab1874c",
+      "bytes": 77348,
+      "sha256": "3f372c61f231d517aa90c9786748697f981a60be6258684a56f2d5950e8405c8"
+    }
+  ],
+  "total_uncompressed_json_bytes": 2426770,
+  "notes": [
+    "Metrics instrument opens, subprocess starts and hashlib.sha256 constructor inputs; incremental hasher.update bytes and descendant process I/O are not counted.",
+    "Process ru_maxrss is a cumulative high-water value within repeated runs; it is not a simultaneous process-tree RSS total.",
+    "Independent samples record complete subprocess wall time including startup; in-process samples exclude interpreter startup.",
+    "No OS page-cache flush was attempted; cold denotes a fresh interpreter, not cold filesystem cache.",
+    "Baseline and matched after inventories both retain 138 contracts, 18 active, 26 claims and 139 obligations. Five source-bound successors were appended after comparable timing."
+  ],
+  "total_individually_gzipped_bytes": 116028
+}

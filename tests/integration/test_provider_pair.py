@@ -175,6 +175,19 @@ class Shape(unittest.TestCase):
                 self.setUp()
                 self.rejects(expected, name, change)
 
+    def test_rejects_program_entry_as_reported_address(self):
+        def original_entry(data, layout):
+            program = layout.process_exit_entry()
+            self.assertIsNotNone(program)
+            self.assertNotEqual(program, layout.u32(layout.opt + 16))
+            start = layout.file_offset(program)
+            # Recreate the former fixture: report the original function entry while
+            # the facts and reference observer correctly use the PE process entry.
+            at = data.index(bytes.fromhex("4c8d2d"), start)
+            struct.pack_into("<i", data, at + 3, -(at - start + 7))
+
+        self.rejects("reported address is not the process entry", pair.APPLICATION, original_entry)
+
     def test_rejects_swapped_controls(self):
         for expected, target, source in (
                 ("provider_total_ref holds", pair.PROVIDER, "provider-decoy-pointer.dll"),

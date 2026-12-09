@@ -1,0 +1,48 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "scope": "three independent interpreters without optional Unicorn, modeling existing early quality-linux step; no filesystem cache eviction; capture mutation validation was running concurrently, so these are not isolated timing samples",
+  "rows": [
+    {
+      "script": "test_campaign.py",
+      "samples": [
+        {
+          "seconds": 0.7006987660001869,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.515s\n\nOK (skipped=2)\n"
+        },
+        {
+          "seconds": 0.668577366000136,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.528s\n\nOK (skipped=2)\n"
+        },
+        {
+          "seconds": 0.5730033020004157,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.446s\n\nOK (skipped=2)\n"
+        }
+      ],
+      "median_seconds": 0.668577366000136
+    },
+    {
+      "script": "test_qualification_scalability.py",
+      "samples": [
+        {
+          "seconds": 0.11329782399980104,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.023s\n\nOK\n"
+        },
+        {
+          "seconds": 0.11404421899987938,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.023s\n\nOK\n"
+        },
+        {
+          "seconds": 0.13478950500029896,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.024s\n\nOK\n"
+        }
+      ],
+      "median_seconds": 0.11404421899987938
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "forge.cpu3f1-history-retry.v1",
+  "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "reason": "Fetched the exact historical commits reported unavailable in the first checkout; no source substitution.",
+  "initial_skips": 14,
+  "initial_failed_commands": [
+    "original-cpu3a-history-replay"
+  ],
+  "commands": [
+    {
+      "name": "test_validate_evidence",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_validate_evidence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.496991952999906,
+      "log": {
+        "path": "history-retry-test_validate_evidence.log",
+        "sha256": "beb2d98520228c2b4fd57e83a00d00f76ceb8bc9ac85330de2d9eee522f0a2c4",
+        "bytes": 4405
+      },
+      "tests": 27,
+      "unittest_seconds": 11.328,
+      "skipped": 0
+    },
+    {
+      "name": "test_evidence_revisions",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/test_evidence_revisions.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.527971407999758,
+      "log": {
+        "path": "history-retry-test_evidence_revisions.log",
+        "sha256": "ed4e8eaff0fe589a8eb5610046f77aa83a99c026263c865e9060d3c678d65ca1",
+        "bytes": 4201
+      },
+      "tests": 28,
+      "unittest_seconds": 16.279,
+      "skipped": 0
+    },
+    {
+      "name": "original-cpu3a-history-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/guest-instruction-qualification/validate_evidence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.8395669179999459,
+      "log": {
+        "path": "history-retry-original-cpu3a-history-replay.log",
+        "sha256": "703c987302afa168c53d4b0ffa165a3704bbc5d70d7e5101c24905e3993272c6",
+        "bytes": 65649
+      }
+    }
+  ]
+}

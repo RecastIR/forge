@@ -1,0 +1,58 @@
+[
+  {
+    "blocks": 4,
+    "entry_rva": 4097,
+    "functions": 3,
+    "input": "disjoint-forward.exe",
+    "instructions": 9,
+    "intraprocedural_edges": 1,
+    "parse_analyze_recover_nanoseconds": 382487,
+    "probe_file_offset": 2560,
+    "probe_rva": 16384,
+    "source_test": "test_inferred_leaf_boundaries_and_effects",
+    "status": "recovered"
+  },
+  {
+    "blocks": 4,
+    "entry_rva": 4097,
+    "functions": 3,
+    "input": "disjoint-reverse.exe",
+    "instructions": 9,
+    "intraprocedural_edges": 1,
+    "parse_analyze_recover_nanoseconds": 163933,
+    "probe_file_offset": 2560,
+    "probe_rva": 16384,
+    "source_test": "test_inferred_leaf_boundaries_and_effects",
+    "status": "recovered"
+  },
+  {
+    "branch_target": 16388,
+    "bytes": "e8f32f0000",
+    "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "entry_rva": 4097,
+    "input": "shared-forward.exe",
+    "instruction_rva": 4108,
+    "message": "0x100c: CALL64pcrel32 [e8f32f0000]: cannot recover leaf at 0x4004: 0x4008: RET64 [c3]: candidate overlaps decoded function 0x4000 called at 0x1007",
+    "opcode": "CALL64pcrel32",
+    "parse_analyze_recover_nanoseconds": 296279,
+    "probe_file_offset": 2560,
+    "probe_rva": 16384,
+    "source_test": "test_inferred_leaf_boundaries_and_effects",
+    "status": "rejected"
+  },
+  {
+    "branch_target": 16388,
+    "bytes": "e8f82f0000",
+    "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+    "entry_rva": 4097,
+    "input": "shared-reverse.exe",
+    "instruction_rva": 4103,
+    "message": "0x1007: CALL64pcrel32 [e8f82f0000]: cannot recover leaf at 0x4004: 0x4008: RET64 [c3]: candidate overlaps decoded function 0x4000 called at 0x100c",
+    "opcode": "CALL64pcrel32",
+    "parse_analyze_recover_nanoseconds": 200477,
+    "probe_file_offset": 2560,
+    "probe_rva": 16384,
+    "source_test": "test_inferred_leaf_boundaries_and_effects",
+    "status": "rejected"
+  }
+]

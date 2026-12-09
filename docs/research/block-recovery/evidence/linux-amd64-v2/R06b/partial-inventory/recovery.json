@@ -1,0 +1,228 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "5cd7ef52e5693503c4767baea3d4ce62a36438bee205143e95ad06b989813350",
+  "recovery_key": "05d8cc94fda545a07ad000fcbbd4ac982c15ab1f6a2af6fb27f2818346b201c7",
+  "fragment_sha256": "dbf5e5061411d2d2ed0c8c943e6be34e3572cc8d285e779098a9f553811ea356",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    },
+    {
+      "rva": 4098,
+      "kind": "fixture-entry",
+      "source": "authored REC.1a byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "c7fc50f3d9fc59cd44cb92b974e5a59161f5a9ace0119d7653c151bff8b8e930",
+      "rva": 4096,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "62bceec87337da435a4061bfe98e746168c0fde01f0f857987bd4c690c5b1e9b",
+      "rva": 4098,
+      "size": 2,
+      "bytes_hex": "ffe0",
+      "mnemonic": "jmp",
+      "flow": "indirect-jump",
+      "provenance": [
+        {
+          "rva": 4098,
+          "kind": "fixture-entry",
+          "source": "authored REC.1a byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "6fef8f6b6ae745d6043cc00c4d68649a8269c4d19011b6d4b089297482d8bd84",
+      "rva": 4100,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06b-0-to-4"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "e1d8e79570f2442921b0b00b552d3afcdd87551ea468aee443a0d0cd336a57af",
+      "rva": 4101,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "indirect-candidate:controlled-candidate",
+          "source": "r06b-0-to-5"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "81f0fb30c30142b57acdfb087deb8ec083770c0f359759240216f145ef88447e",
+      "rva": 4102,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4101,
+          "kind": "decoded-sequential",
+          "source": "e1d8e79570f2442921b0b00b552d3afcdd87551ea468aee443a0d0cd336a57af"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "8da33ca64edb7315d95adf52ebe0039571bdd915dc6172504d291028dad6efca",
+      "start_rva": 4096,
+      "end_rva": 4098,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "de875ba3fbd618e7428b9e7ede35425df004f00b363c748b8df2339e1bc855af",
+      "start_rva": 4098,
+      "end_rva": 4100,
+      "instruction_rvas": [
+        4098
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "0a95e0e7a7ab202ba1e19c055f5384ddfd98ebc6674675852a80f34e5061ef17",
+      "start_rva": 4100,
+      "end_rva": 4101,
+      "instruction_rvas": [
+        4100
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "de9fae16ac47e5b0ff74b3bfe0d1c20da1ee120d371451f036f76e530742a1b1",
+      "start_rva": 4101,
+      "end_rva": 4103,
+      "instruction_rvas": [
+        4101,
+        4102
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4100,
+      "target_status": "recovered",
+      "candidate_provenance": [
+        {
+          "id": "r06b-0-to-4",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-candidate",
+      "target_rva": 4101,
+      "target_status": "recovered",
+      "candidate_provenance": [
+        {
+          "id": "r06b-0-to-5",
+          "kind": "controlled-candidate",
+          "source": "original REC.1a hand-authored target assertion"
+        }
+      ]
+    },
+    {
+      "source_rva": 4096,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    },
+    {
+      "source_rva": 4098,
+      "kind": "indirect-jump",
+      "target_rva": null,
+      "target_status": "unresolved"
+    },
+    {
+      "source_rva": 4100,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "sequential",
+      "target_rva": 4102,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4102,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "indirect_inventories": [
+    {
+      "source_rva": 4096,
+      "source_instruction_id": "c7fc50f3d9fc59cd44cb92b974e5a59161f5a9ace0119d7653c151bff8b8e930",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    },
+    {
+      "source_rva": 4098,
+      "source_instruction_id": "62bceec87337da435a4061bfe98e746168c0fde01f0f857987bd4c690c5b1e9b",
+      "claimed_exhaustive": false,
+      "completeness": "unestablished",
+      "unknown_remainder": true
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-unresolved-control-flow",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 5,
+  "repeated_requests": 0,
+  "unresolved_destinations": 2
+}

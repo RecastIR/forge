@@ -328,7 +328,7 @@ namespace {
             image.execution.view.rcx = tag;
         }
 
-        ~PopulatedProcess() { image.retire(); }
+        ~PopulatedProcess() { REQUIRE(image.retire() == FORGE_RT_OK); }
 
         WindowsProcessState windows;
         ProcessImage image;

@@ -9,12 +9,14 @@
 
 // Version 1 of the guest-memory operation trace, a line-oriented text format for qualification
 // only. docs/testing.md describes it. Addresses are symbolic, relative to the image base or to
-// a heap block that an earlier malloc named, so a trace replays unchanged at any guest base.
+// a heap block or reservation that an earlier operation named, so a trace replays unchanged at
+// any guest base.
 namespace forge::test {
     inline constexpr int traceFormatVersion = 1;
 
     struct TraceAddress {
-        std::string symbol; // "image", a heap block name, or empty for an absolute address.
+        // "image", a heap block or reservation name, or empty for an absolute address.
+        std::string symbol;
         int64_t offset = 0;
 
         bool operator==(const TraceAddress &) const = default;
@@ -34,6 +36,7 @@ namespace forge::test {
             Changed,
             Lost, // A successful protection change that made its own output inaccessible.
             Described,
+            Conflict, // A reservation whose explicit range overlaps a live allocation.
         };
 
         Kind kind = Kind::Ok;
@@ -53,22 +56,28 @@ namespace forge::test {
         Query,
         Malloc,
         Free,
-        Limit,
+        Reserve,
+        Release,
+        Limit, // Controls follow: they apply to later operations and have no outcome.
         Identities,
         BackingIdentities,
         Inject,
+        InjectNative,
     };
 
     struct TraceOp {
         TraceOperation operation = TraceOperation::Read;
-        TraceAddress address; // Accessed bytes, protected range or query target.
-        TraceAddress output;  // Protection or query output.
-        uint64_t size = 0;    // Read, resolve or protection size, query length, malloc size.
-        uint32_t value = 0;   // Protection flags, or resolve access.
+        // Accessed bytes, protected range, query target, released base or requested base.
+        TraceAddress address;
+        TraceAddress output; // Protection or query output.
+        // Read, resolve or protection size, query length, malloc or reservation size.
+        uint64_t size = 0;
+        uint32_t value = 0; // Protection flags, or resolve access.
         std::vector<uint8_t> bytes;
-        std::string name;      // The heap block a malloc names.
+        std::string name;      // The heap block a malloc or the reservation a reserve names.
         uint64_t number = 0;   // Ceiling, remaining identities or injected ordinal.
         bool relative = false; // A ceiling above the current account.
+        bool placed = false;   // A reservation at the requested base rather than a chosen one.
         std::optional<TraceOutcome> expected;
     };
 

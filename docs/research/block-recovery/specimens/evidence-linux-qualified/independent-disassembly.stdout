@@ -1,0 +1,13 @@
+
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/evidence-linux-qualified/shared-forward.exe:	file format coff-x86-64
+
+Disassembly of section .probe:
+
+0000000140004000 <.probe>:
+140004000: eb 06                       	jmp	0x140004008 <.probe+0x8>
+140004002: cc                          	int3
+140004003: cc                          	int3
+140004004: eb 02                       	jmp	0x140004008 <.probe+0x8>
+140004006: cc                          	int3
+140004007: cc                          	int3
+140004008: c3                          	retq

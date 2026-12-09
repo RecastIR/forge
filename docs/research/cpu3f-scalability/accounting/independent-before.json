@@ -1,0 +1,38 @@
+[
+  {
+    "workload": "structural",
+    "index": 0,
+    "wall_seconds_including_startup": 0.552543304999972,
+    "record": "structural-before-independent-0.json"
+  },
+  {
+    "workload": "structural",
+    "index": 1,
+    "wall_seconds_including_startup": 0.5287624829999231,
+    "record": "structural-before-independent-1.json"
+  },
+  {
+    "workload": "structural",
+    "index": 2,
+    "wall_seconds_including_startup": 0.5274600359999795,
+    "record": "structural-before-independent-2.json"
+  },
+  {
+    "workload": "historical",
+    "index": 0,
+    "wall_seconds_including_startup": 2.9087277959999938,
+    "record": "historical-before-independent-0.json"
+  },
+  {
+    "workload": "historical",
+    "index": 1,
+    "wall_seconds_including_startup": 2.9256139049999774,
+    "record": "historical-before-independent-1.json"
+  },
+  {
+    "workload": "historical",
+    "index": 2,
+    "wall_seconds_including_startup": 2.796735938999973,
+    "record": "historical-before-independent-2.json"
+  }
+]

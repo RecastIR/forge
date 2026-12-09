@@ -151,7 +151,7 @@ namespace {
         thread.stack = storage.stack;
         REQUIRE(space.releaseStack(thread) && space.committed() == 16 && balanced(space));
 
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.committed() == 0 && space.allocations().empty());
     }
 
@@ -170,7 +170,7 @@ namespace {
         REQUIRE(space.publish(external(shorter.image)) == FORGE_RT_OK);
         REQUIRE(space.committed() == UINT64_MAX && balanced(space));
         REQUIRE(space.release(low.image, ReleaseRule::Detach) && space.committed() == half - 1);
-        space.retire();
+        REQUIRE(space.retire() == FORGE_RT_OK);
         REQUIRE(space.committed() == 0);
     }
 
@@ -210,7 +210,7 @@ namespace {
         AddressSpaceTestAccess::limitCommitment(space, space.committed() + FORGE_RT_STACK_SIZE);
         REQUIRE(image.reservePrimaryStackSlot() == FORGE_RT_OK);
 
-        image.retire();
+        REQUIRE(image.retire() == FORGE_RT_OK);
         REQUIRE(space.committed() == 0 && space.allocations().empty());
     }
 

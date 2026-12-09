@@ -1,0 +1,8 @@
+
+R12/changed-annotation/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	b8 01 00 00 00                                  	mov    eax,0x1

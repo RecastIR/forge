@@ -1,0 +1,127 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "6a4f61e2b6ecbac902649fad769266123d1aee1f270ba8fd48abda0862c4015b",
+  "recovery_key": "4177a644ef14579c5f82a119651f15cbf0a44666ecb49a363e0318695afc2ed1",
+  "fragment_sha256": "39be667df5c9e6069f69c26d1d7923c4939ad24c9fe2a1b10037b322be4421b3",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    },
+    {
+      "rva": 4097,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "b203a94149e30bf82286c3eed764fa64939eaf8b37e5db1c5b74a96a825d4527",
+      "rva": 4096,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "14d7449ba8000ead8677e65538dc0ad8916e2404ec5b680ccee7e577346790bb",
+      "rva": 4097,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-sequential",
+          "source": "b203a94149e30bf82286c3eed764fa64939eaf8b37e5db1c5b74a96a825d4527"
+        },
+        {
+          "rva": 4097,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "ed3b7f646afec3703a620f12ea531a88241abf61998a3f5d46420a381ef23b04",
+      "rva": 4098,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4097,
+          "kind": "decoded-sequential",
+          "source": "14d7449ba8000ead8677e65538dc0ad8916e2404ec5b680ccee7e577346790bb"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "18ebddd965ab99671241bf7f46b0ba5fa6f3c62925a65f753a5327387b0894a7",
+      "start_rva": 4096,
+      "end_rva": 4097,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "300973817d12750dcbe3415693ea9c1408f2502e750ae4e5aa04b97ec4ea7f0f",
+      "start_rva": 4097,
+      "end_rva": 4099,
+      "instruction_rvas": [
+        4097,
+        4098
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "sequential",
+      "target_rva": 4097,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4097,
+      "kind": "sequential",
+      "target_rva": 4098,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4098,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 3,
+  "repeated_requests": 1,
+  "unresolved_destinations": 0
+}

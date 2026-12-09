@@ -1,0 +1,29 @@
+{
+  "status": "frozen-input-binding-not-semantic-qualification",
+  "origin": "Existing tests/integration/test_functions.py::test_inferred_leaf_boundaries_and_effects shared-tail negative case at baseline 9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "source_image": "shared-forward.exe",
+  "image_sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+  "image_bytes": 69120,
+  "image_base": 5368709120,
+  "machine": "amd64",
+  "decode_mode": "long64",
+  "caller_rva": 4097,
+  "caller_call_sites": [
+    4103,
+    4108
+  ],
+  "section": ".probe",
+  "section_rva": 16384,
+  "section_virtual_bytes": 65590,
+  "region_rva": 16384,
+  "region_file_offset": 2560,
+  "region_size": 9,
+  "region_hex": "eb06cccceb02ccccc3",
+  "region_sha256": "9a1fadb576e67507a31c7d2c9247eb47a80916e0c1afbf1d531294ad8e534d37",
+  "entry_rvas": [
+    16384,
+    16388
+  ],
+  "shared_return_rva": 16392,
+  "entry_provenance": "Two rel32 CALL operands in the exact patched existing fixture; S01 borrows the same 9-byte .probe subspan. The unselected .probe gap bytes are not inferred code."
+}

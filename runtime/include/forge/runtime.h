@@ -82,11 +82,24 @@ typedef uint64_t forge_rt_invocation_token;
 /* Generated module descriptors use native C layout. Each row borrows size bytes starting
  * at bytes. The owner provides one initially zero, naturally aligned claim word for each
  * initialized writable backing. All its aliases, including read-only rows, use that word.
- * A row's permissions govern access through its guest address. Immutable backing has a
- * null claim. The owner keeps descriptors, row tables and claim words outside guest-accessible
+ * A row's permissions govern access through its guest address, independently of backing
+ * mutability. Immutable backing has a null claim. An executable row requires that immutable
+ * representation even if no writable view is published. A read-only view of mutable backing
+ * still uses its writable claim and may not be executable.
+ * The owner keeps descriptors, row tables and claim words outside guest-accessible
  * storage. Only the runtime may access the claim word once registration begins. Keep the
  * descriptor and its ordered, disjoint rows immutable and their backing live at stable
- * addresses while borrowed. */
+ * addresses while borrowed. Compiled guest code depends on executable bytes: a row may not
+ * combine FORGE_RT_WRITE with FORGE_RT_EXECUTE, and the bytes of an executable row may not
+ * overlap those of any writable row or stack in the same instance. Registration rejects
+ * incompatible rows before acquiring claims, charging commitment or publishing records.
+ * A null claim is the trusted host's guarantee, not native memory protection. Throughout every
+ * applicable registration and execution borrow, the host must not mutate immutable executable
+ * bytes or expose an incompatible writable alias through another instance or another native
+ * mapping of the same storage. Forge compares overlapping native byte ranges in one instance;
+ * it cannot discover every alias of underlying storage or prevent arbitrary native writes.
+ * Keep backing and descriptor addresses stable, honor stack/mark separation below, and stop
+ * new users and drain existing borrows before retirement as described at detach. */
 typedef struct forge_rt_image_region {
     uint64_t start;
     uint64_t size;
@@ -134,7 +147,9 @@ forge_rt_status forge_rt_create(uint32_t expectedVersion,
 
 /* Before destruction the caller must stop new uses and wait for all runtime calls and lifted
  * invocations using the instance to finish. Destroy releases all remaining guest thread records.
- * The instance pointer expires on successful destruction. */
+ * The instance pointer expires on successful destruction. INTERNAL_ERROR reports that the host
+ * refused to return native storage. The instance then holds nothing, and a repeated destroy
+ * releases it. */
 forge_rt_status forge_rt_destroy(forge_rt_instance *instance) FORGE_RT_NOEXCEPT;
 
 /* Thread operations on a live instance may be called concurrently. A token identifies one guest

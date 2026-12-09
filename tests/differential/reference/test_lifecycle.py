@@ -574,6 +574,29 @@ class CleanupPostconditions(unittest.TestCase):
         self.assertIn("could not retain", "".join(call.args[0] for call in stderr.write.call_args_list))
 
 
+class MinidumpFiles(unittest.TestCase):
+    def test_failed_dump_removes_empty_and_partial_files(self):
+        import lifecycle_windows
+
+        win32 = lifecycle_windows.Win32.__new__(lifecycle_windows.Win32)
+        for payload in (b"", b"partial dump"):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as directory:
+                def fail_write(process, pid, descriptor, *options):
+                    os.write(descriptor, payload)
+                    return 0
+
+                writer = mock.Mock(side_effect=fail_write)
+                dbghelp = mock.Mock(MiniDumpWriteDump=writer)
+                msvcrt = mock.Mock(get_osfhandle=lambda descriptor: descriptor)
+                with (mock.patch.object(lifecycle_windows.ctypes, "WinDLL", return_value=dbghelp, create=True),
+                      mock.patch.object(lifecycle_windows.ctypes, "get_last_error", return_value=0x80070005,
+                                        create=True), mock.patch.dict(sys.modules, {"msvcrt": msvcrt})):
+                    result = win32.minidump(1, 4242, Path(directory))
+                writer.assert_called_once()
+                self.assertEqual(result, {"error": 0x80070005})
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+
 @unittest.skipUnless(sys.platform == "win32", "Windows snapshot mechanism")
 class WindowsSnapshot(unittest.TestCase):
     def test_stalled_guest_threads_are_located(self):
@@ -612,15 +635,26 @@ class WindowsSnapshot(unittest.TestCase):
 
     def test_failed_dump_leaves_no_file(self):
         import lifecycle_windows
+        import msvcrt
+
         win32 = lifecycle_windows.Win32()
-        # A SYNCHRONIZE-only handle cannot be read, so the dump must fail.
-        handle = win32.kernel32.OpenProcess(0x00100000, False, os.getpid())
+        handle = win32.kernel32.OpenProcess(lifecycle_windows.PROCESS_INSPECT, False, os.getpid())
         self.assertTrue(handle)
         try:
             with tempfile.TemporaryDirectory() as directory:
-                result = win32.minidump(handle, os.getpid(), Path(directory))
+                root = Path(directory)
+                protected = root / "read-only.dmp"
+                protected.write_bytes(b"existing file")
+                # DbgHelp can dump the current process despite a restricted process handle.
+                # Instead force a real write failure with a valid read-only file handle.
+                with protected.open("rb") as source:
+                    destination = msvcrt.get_osfhandle(source.fileno())
+                    with mock.patch.object(msvcrt, "get_osfhandle", return_value=destination):
+                        result = win32.minidump(handle, os.getpid(), root / "dumps")
                 self.assertIn("error", result)
-                self.assertEqual(list(Path(directory).iterdir()), [])
+                self.assertNotEqual(result["error"], 0)
+                self.assertEqual(protected.read_bytes(), b"existing file")
+                self.assertEqual(list((root / "dumps").iterdir()), [])
         finally:
             win32.close(handle)
 

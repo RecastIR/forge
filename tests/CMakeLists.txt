@@ -52,16 +52,29 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   configure_forge_cxx(runtime_contract)
 
   # Keep the replacement allocation functions local to the executables that link them.
-  add_executable(runtime_process_admission unit/runtime_process_admission.cpp
+  add_executable(runtime_process_admission unit/runtime_process_admission.cpp unit/runtime_retirement.cpp
     support/allocation_injection.cpp)
   target_link_libraries(runtime_process_admission PRIVATE forge_runtime)
   configure_forge_cxx(runtime_process_admission)
 
+  # These executables also link their own copy of the host memory backend, whose native calls go
+  # to the counted substitutes in native_injection.cpp. The archive's copy is then never linked.
+  set(host_memory_source ../runtime/src/platform/darwin/host_memory.cpp)
+  # These source properties apply only to the copies built in this directory.
+  set_property(SOURCE ${host_memory_source} PROPERTY COMPILE_DEFINITIONS
+    mmap=forgeTestMap munmap=forgeTestUnmap sysconf=forgeTestSysconf)
+
   add_executable(runtime_memory_qualification unit/runtime_memory_qualification.cpp
     unit/runtime_memory_replay.cpp unit/runtime_memory_traces.cpp unit/runtime_service_state.cpp
-    support/allocation_injection.cpp support/memory_model.cpp support/memory_trace.cpp)
+    support/allocation_injection.cpp support/memory_model.cpp support/memory_trace.cpp
+    support/native_injection.cpp ${host_memory_source})
   target_link_libraries(runtime_memory_qualification PRIVATE forge_runtime)
   configure_forge_cxx(runtime_memory_qualification)
+
+  add_executable(runtime_reservation unit/runtime_reservation.cpp support/allocation_injection.cpp
+    support/native_injection.cpp ${host_memory_source})
+  target_link_libraries(runtime_reservation PRIVATE forge_runtime)
+  configure_forge_cxx(runtime_reservation)
 
   set(wait_source ../runtime/src/platform/darwin/wait.cpp)
   add_executable(runtime_sleep_adapter unit/runtime_sleep_adapter.cpp ${wait_source})
@@ -145,16 +158,18 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
     add_test(NAME runtime_memory_qualification COMMAND runtime_memory_qualification
       "${CMAKE_CURRENT_SOURCE_DIR}/unit/memory_traces")
     add_test(NAME runtime_sleep_adapter COMMAND runtime_sleep_adapter)
+    add_test(NAME runtime_reservation COMMAND runtime_reservation)
     add_test(NAME runtime_host_output COMMAND runtime_host_output)
     add_test(NAME runtime_startup_contract COMMAND runtime_startup_contract)
     set_tests_properties(runtime_contract runtime_process_admission runtime_sleep_adapter
-      runtime_host_output runtime_startup_contract PROPERTIES TIMEOUT 60)
+      runtime_reservation runtime_host_output runtime_startup_contract PROPERTIES TIMEOUT 60)
     # Measured at 7 s in Debug and 28 s with ASan and UBSan on an Apple M2 Max host.
     set_tests_properties(runtime_memory_qualification PROPERTIES TIMEOUT 120)
     add_test(NAME runtime_c_smoke COMMAND runtime_c_smoke)
   else()
     set_target_properties(runtime_contract runtime_process_admission runtime_memory_qualification
-      runtime_sleep_adapter runtime_host_output runtime_startup_contract runtime_c_smoke PROPERTIES EXCLUDE_FROM_ALL ON)
+      runtime_sleep_adapter runtime_reservation runtime_host_output runtime_startup_contract
+      runtime_c_smoke PROPERTIES EXCLUDE_FROM_ALL ON)
   endif()
 
   # Core-only and standalone runtime builds can use a reduced LLVM tool package.
@@ -420,6 +435,9 @@ if(NOT BUILD_TESTING)
 endif()
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME execution_observation COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_execution_observation.py")
+set_tests_properties(execution_observation PROPERTIES TIMEOUT 30)
 add_test(NAME runtime_target_profile COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_runtime_target.py"
   "${PROJECT_SOURCE_DIR}" "${CMAKE_COMMAND}")
@@ -434,6 +452,9 @@ add_test(NAME compilation_ir_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/compilation-backend-lifetimes/followup-validation/test_ir_replay.py")
 set_tests_properties(compilation_scalability_harness compilation_scalability_summary
   compilation_lifetime_evidence compilation_ir_evidence PROPERTIES TIMEOUT 30)
+# The summary includes hundreds of evidence mutations and short-lived Git/Python
+# children. Keep its unchanged watchdog independent of native build/ASan load.
+set_tests_properties(compilation_scalability_summary PROPERTIES RUN_SERIAL TRUE)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
 add_test(NAME windows_fixture_manifest_validation COMMAND "${Python3_EXECUTABLE}" -B

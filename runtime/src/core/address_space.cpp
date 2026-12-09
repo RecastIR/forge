@@ -46,6 +46,12 @@ namespace forge::runtime {
                     return false;
                 }
 
+                // Compiled guest code depends on executable bytes, so no row may also write them.
+                if ((row.permissions & FORGE_RT_WRITE) != 0 &&
+                    (row.permissions & FORGE_RT_EXECUTE) != 0) {
+                    return false;
+                }
+
                 const auto last = row.start + (row.size - 1);
 
                 if (!extent->contains({row.start}) || !extent->contains({last}) ||
@@ -120,6 +126,82 @@ namespace forge::runtime {
             return {image.regions, static_cast<size_t>(image.count)};
         }
 
+        // The inclusive native byte range that a row or view lends. Host pointers are not
+        // validated against the native address space, so the end saturates instead of wrapping.
+        struct LentBytes {
+            uintptr_t first;
+            uintptr_t last;
+            uint32_t permissions;
+        };
+
+        template <typename Lent> LentBytes lentBytes(const Lent &lent) {
+            const auto first = reinterpret_cast<uintptr_t>(lent.bytes);
+            const auto span = static_cast<uintptr_t>(lent.size - 1);
+            const auto last = span > UINTPTR_MAX - first ? UINTPTR_MAX : first + span;
+            return {first, last, lent.permissions};
+        }
+
+        // Compiled guest code depends on the bytes behind every executable view. These native
+        // ranges detect overlapping byte views, including borrowed ranges. Distinct native
+        // mappings of the same underlying storage remain the trusted host's responsibility.
+        bool executableAlias(const LentBytes &left, const LentBytes &right) {
+            const auto writesCode = [](const LentBytes &code, const LentBytes &data) {
+                return (code.permissions & FORGE_RT_EXECUTE) != 0 &&
+                       (data.permissions & FORGE_RT_WRITE) != 0;
+            };
+
+            if (!writesCode(left, right) && !writesCode(right, left)) {
+                return false;
+            }
+
+            return left.first <= right.last && right.first <= left.last;
+        }
+
+        template <typename Lent>
+        bool aliasesAny(const LentBytes &added, std::span<const Lent> others) {
+            return std::ranges::any_of(others, [&](const Lent &other) {
+                return executableAlias(added, lentBytes(other));
+            });
+        }
+
+        // Check the ranges a publication adds before anything is claimed or recorded. A conflict
+        // within the request is a malformed descriptor. A conflict with a live view contradicts
+        // an existing mapping. The check allocates nothing, so a refusal leaves no trace.
+        forge_rt_status checkExecutableAliases(std::span<const View> live,
+                                               std::span<const forge_rt_image_region> rows,
+                                               const StackPublication *stack) {
+            // A lent stack is guest-writable data.
+            std::array<forge_rt_image_region, 1> stackRow{};
+            std::span<const forge_rt_image_region> lentStack;
+
+            if (stack) {
+                stackRow[0].size = stack->stack.size;
+                stackRow[0].bytes = stack->stack.bytes;
+                stackRow[0].permissions = FORGE_RT_READ | FORGE_RT_WRITE;
+                lentStack = stackRow;
+            }
+
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const auto row = lentBytes(rows[i]);
+
+                if (aliasesAny(row, rows.subspan(i + 1)) || aliasesAny(row, lentStack)) {
+                    return FORGE_RT_INVALID_ARGUMENT;
+                }
+
+                if (aliasesAny(row, live)) {
+                    return FORGE_RT_MAPPING_CONFLICT;
+                }
+            }
+
+            for (const auto &lent : lentStack) {
+                if (aliasesAny(lentBytes(lent), live)) {
+                    return FORGE_RT_MAPPING_CONFLICT;
+                }
+            }
+
+            return FORGE_RT_OK;
+        }
+
         // A host's descriptor lends each row as its own borrowed external range.
         bool borrowsRows(const ImagePublication &request) {
             return request.layout.sources.empty() && request.layout.placements.empty();
@@ -164,6 +246,15 @@ namespace forge::runtime {
                 const auto *start = static_cast<const uint8_t *>(source.bytes) + offset;
 
                 if (row.bytes != start || row.claim != source.claim) {
+                    return false;
+                }
+
+                // Only the artifact's immutable template establishes stable internal code.
+                // A read-only view or a missing claim never makes occurrence-owned storage
+                // immutable, even when no writable view of that storage is currently published.
+                if ((row.permissions & FORGE_RT_EXECUTE) != 0 &&
+                    (source.kind != BackingKind::ImageTemplate ||
+                     source.owner != StorageOwner::Artifact || source.claim != nullptr)) {
                     return false;
                 }
             }
@@ -244,6 +335,30 @@ namespace forge::runtime {
             }
 
             return base <= maximum && size && size - 1 <= maximum - base ? base : 0;
+        }
+
+        // Whether every byte of [base, base + size) lies in the Windows user envelope.
+        bool userRange(uint64_t base, uint64_t size) {
+            return base >= guestUserFirst && base <= guestUserLast &&
+                   size - 1 <= guestUserLast - base;
+        }
+
+        // The host bytes that cover size guest bytes: whole host pages, checked so that a
+        // rounding that would wrap or exceed the host's object size is refused.
+        std::optional<uint64_t> mappingExtent(uint64_t size, uint64_t hostPage) {
+            const auto mask = hostPage - 1;
+
+            if (size > std::numeric_limits<uint64_t>::max() - mask) {
+                return std::nullopt;
+            }
+
+            const auto extent = (size + mask) & ~mask;
+
+            if (extent > std::numeric_limits<size_t>::max()) {
+                return std::nullopt;
+            }
+
+            return extent;
         }
 
         // The bytes of this run that the commitment account charges.
@@ -373,6 +488,12 @@ namespace forge::runtime {
         const auto first = std::ranges::lower_bound(viewRecords, allocation.base, {}, &View::start);
         const auto end = std::ranges::upper_bound(viewRecords, last, {}, &View::start);
         return {first, end};
+    }
+
+    AddressSpace::~AddressSpace() {
+        // An owner that can report a native failure has already retired the address space.
+        [[maybe_unused]] const auto status = retire();
+        assert(status == FORGE_RT_OK);
     }
 
     const Backing *AddressSpace::backing(BackingId id) const noexcept {
@@ -548,6 +669,150 @@ namespace forge::runtime {
                                 {Commitment::Committed, unrestrictedPermissions}});
     }
 
+    void AddressSpace::publishReservation(uint64_t base, uint64_t size, uint64_t alignment,
+                                          host::AnonymousMapping &&mapping) noexcept {
+        const auto allocation = insert({.base = base,
+                                        .size = size,
+                                        .image = nullptr,
+                                        .stackOwner = nullptr,
+                                        .kind = AllocationKind::PrivateReservation,
+                                        .owner = AllocationOwner::AddressSpace,
+                                        .release = ReleaseRule::Release});
+
+        // The backing covers the guest extent. The mapping's tail beyond it is host-page padding
+        // that no view lends and no account charges.
+        const BackingSource source{mapping.bytes(), size, BackingKind::AnonymousPrivate,
+                                   StorageOwner::AddressSpace, alignment};
+        const auto id = insertBacking(source, allocation);
+
+        // The view's ceiling adds no restriction. The page state alone governs access.
+        assert(viewRecords.size() < viewRecords.capacity());
+        const auto at = std::ranges::lower_bound(viewRecords, base, {}, &View::start);
+        viewRecords.insert(at, {base, size, id, 0, unrestrictedPermissions, mapping.bytes()});
+
+        // One reserved run covers the reservation, whatever its extent.
+        assert(runRecords.size() < runRecords.capacity());
+        const auto run = std::ranges::lower_bound(runRecords, base, {}, &PageRun::first);
+        runRecords.insert(run, {base, base + (size - 1), allocation, {Commitment::Reserved, 0}});
+
+        // Backing identities ascend, so appending keeps the owners sorted.
+        assert(mappings.size() < mappings.capacity());
+        mappings.push_back({id, std::move(mapping)});
+    }
+
+    forge_rt_status AddressSpace::reserve(const ReservationRequest &request, uint64_t &outBase) {
+        const auto size = request.size;
+
+        if (size == 0 || (size & guestPageMask) != 0) {
+            return FORGE_RT_INVALID_ARGUMENT;
+        }
+
+        uint64_t base = 0;
+
+        if (request.base) {
+            base = *request.base;
+
+            if ((base & (guestAllocationGranularity - 1)) != 0 || !userRange(base, size)) {
+                return FORGE_RT_INVALID_ARGUMENT;
+            }
+
+            if (occupied(index, PlannedRange{base, size})) {
+                return FORGE_RT_MAPPING_CONFLICT;
+            }
+        } else {
+            // First fit is the lowest vacant granule, so a fit outside the envelope means none.
+            base = findVacant(size, guestAllocationGranularity, guestUserFirst);
+
+            if (!base || !userRange(base, size)) {
+                return FORGE_RT_RESOURCE_EXHAUSTED;
+            }
+        }
+
+        // The host page is discovered, never assumed. The mapping's start is aligned to it.
+        const auto hostPage = host::hostPageSize();
+
+        if (!hostPage) {
+            return FORGE_RT_HOST_CONFIGURATION;
+        }
+
+        const auto extent = mappingExtent(size, hostPage);
+
+        if (!extent) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
+        }
+
+        // Nothing is committed, so the commitment ceiling admits every reservation. Bookkeeping
+        // is prepared before the mapping exists, so its failure has nothing native to return.
+        const auto prepared = prepare({1, 1, 1, 1});
+
+        if (prepared != FORGE_RT_OK) {
+            return prepared;
+        }
+
+        if (!reserveFor(mappings, 1)) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
+        }
+
+        std::optional<host::AnonymousMapping> mapping;
+        const auto acquired = host::AnonymousMapping::acquire(*extent, mapping);
+
+        if (acquired.status == host::MappingAcquisition::Status::Exhausted) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
+        }
+
+        if (acquired.status != host::MappingAcquisition::Status::Acquired) {
+            return FORGE_RT_INTERNAL_ERROR;
+        }
+
+        // The record declares the host page as its alignment. A start that disproves it is a
+        // host defect, and the unpublished mapping is returned before anything is recorded.
+        if (reinterpret_cast<uintptr_t>(mapping->bytes()) % hostPage != 0) {
+            [[maybe_unused]] const auto error = mapping->retire();
+            return FORGE_RT_INTERNAL_ERROR;
+        }
+
+        publishReservation(base, size, hostPage, std::move(*mapping));
+        outBase = base;
+        return FORGE_RT_OK;
+    }
+
+    forge_rt_status AddressSpace::releaseReservation(uint64_t base) noexcept {
+        const auto found = position(index, base);
+
+        if (found == index.end() || found->base != base ||
+            found->kind != AllocationKind::PrivateReservation ||
+            found->release != ReleaseRule::Release) {
+            return FORGE_RT_INVALID_ARGUMENT;
+        }
+
+        // A reservation has exactly one view, of the backing that its mapping holds. No access
+        // to a reserved page is ever admitted, so no borrow of its bytes can be outstanding.
+        const auto lent = views(*found);
+        assert(lent.size() == 1);
+        const auto id = lent.front().backing;
+        const auto owner = std::ranges::lower_bound(
+            mappings, id.value, {}, [](const OwnedMapping &entry) { return entry.backing.value; });
+        assert(owner != mappings.end() && owner->backing == id);
+
+        // Take the mapping out first, so that no record can lend it once it is returned and the
+        // erased slot moves nothing that is still owned.
+        auto mapping = std::move(owner->mapping);
+        remove(found);
+        mappings.erase(owner);
+
+        return mapping.retire() ? FORGE_RT_INTERNAL_ERROR : FORGE_RT_OK;
+    }
+
+    uint64_t AddressSpace::mappedExtent() const noexcept {
+        uint64_t total = 0;
+
+        for (const auto &owned : mappings) {
+            total += owned.mapping.extent();
+        }
+
+        return total;
+    }
+
     forge_rt_status AddressSpace::publish(const ImagePublication &image) {
         return admit(image, nullptr);
     }
@@ -568,6 +833,15 @@ namespace forge::runtime {
             return FORGE_RT_INVALID_ARGUMENT;
         }
 
+        // In the borrowed ABI a null claim represents the host's immutable-backing guarantee.
+        // Internal layouts additionally validate their authoritative storage owner below.
+        if (!attached && request.owner == AllocationOwner::Host && borrowsRows(request) &&
+            std::ranges::any_of(rowsOf(image), [](const auto &row) {
+                return (row.permissions & FORGE_RT_EXECUTE) != 0 && row.claim != nullptr;
+            })) {
+            return FORGE_RT_INVALID_ARGUMENT;
+        }
+
         // An internal owner's inconsistent layout is a runtime defect, not a host error.
         if (!attached && !describesStorage(request)) {
             return FORGE_RT_INTERNAL_ERROR;
@@ -579,6 +853,14 @@ namespace forge::runtime {
 
         if (stack && (occupied(index, stack->stack) || overlaps(stack->stack, image))) {
             return FORGE_RT_MAPPING_CONFLICT;
+        }
+
+        // An attached image's rows are live views already checked at their own admission.
+        const auto added = attached ? std::span<const forge_rt_image_region>{} : rowsOf(image);
+        const auto aliases = checkExecutableAliases(viewRecords, added, stack);
+
+        if (aliases != FORGE_RT_OK) {
+            return aliases;
         }
 
         // No allocation or potentially throwing operation may follow the exclusive claim.
@@ -700,7 +982,7 @@ namespace forge::runtime {
         return true;
     }
 
-    void AddressSpace::retire() noexcept {
+    forge_rt_status AddressSpace::retire() noexcept {
         omitted.clear();
         realized.clear();
         runRecords.clear();
@@ -708,6 +990,19 @@ namespace forge::runtime {
         backingRecords.clear();
         index.clear();
         committedBytes = 0;
+
+        // No record lends an owned mapping any longer. Every one is returned, even after a
+        // failure, and a refused one is abandoned.
+        forge_rt_status status = FORGE_RT_OK;
+
+        for (auto &owned : mappings) {
+            if (owned.mapping.retire()) {
+                status = FORGE_RT_INTERNAL_ERROR;
+            }
+        }
+
+        mappings.clear();
+        return status;
     }
 
     const Allocation *AddressSpace::allocationAt(uint64_t address) const noexcept {

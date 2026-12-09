@@ -1,0 +1,85 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "e9cae060d2b055f1404492034192fb39b942e1070f0acb29162f43d6c7615f9c",
+  "recovery_key": "6cd4ff12b8e31d25be26e3c52c2c75392ade3f840b1be7e8d512c8973aa7544c",
+  "fragment_sha256": "7140f35dee6220b79b12aecc27acf5105bf3b77d1588e89fce345de7c16c72b7",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "c628e6b5faf215b06e98283b3031014a990bbe44c505b3ff28354bf815641439",
+      "rva": 4096,
+      "size": 5,
+      "bytes_hex": "b802000000",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "c45860d9d3ef4fcc780886c41ca4bde1a90e7770c4b59786165656a507a6af76",
+      "rva": 4101,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-sequential",
+          "source": "c628e6b5faf215b06e98283b3031014a990bbe44c505b3ff28354bf815641439"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "bf825717023f2be87ee2afef4f9707044bf05a507dc66feb21e00465f5bdc09a",
+      "start_rva": 4096,
+      "end_rva": 4102,
+      "instruction_rvas": [
+        4096,
+        4101
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "sequential",
+      "target_rva": 4101,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 2,
+  "repeated_requests": 0,
+  "unresolved_destinations": 0
+}

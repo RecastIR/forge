@@ -435,7 +435,7 @@ namespace forge {
                 nextRva =
                     llvm::alignTo(uint64_t(section.rva) + section.virtualSize, sectionAlignment);
 
-                if (section.permissions[1] == 'w' && section.permissions[2] == 'x') {
+                if (section.writableCode()) {
                     unsupportedStartup("writable executable section " + section.name +
                                        " is unsupported");
                 }

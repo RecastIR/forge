@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "fetch",
+    "origin",
+    "201b06c1ec80319f66cbe53f87746c676b4471e2",
+    "3208f7dc577832e926859eddbbc4d194c8906471",
+    "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+    "739317360b467ab867bfc66e6315d80637b33b00",
+    "969e0cd0d7c79149a04904da04ae337d6fc43312",
+    "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+    "d348c54c19a6338cb6e644e839487b1f881af1dd",
+    "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+    "f7ec58865cad3f25041d1421a034e3ed77d4c001"
+  ],
+  "exit_code": 0,
+  "earlier_successful_fetch": [
+    "git",
+    "fetch",
+    "origin",
+    "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+    "01621140a4d6a30aeb546656389457ddf51ca5d1"
+  ]
+}

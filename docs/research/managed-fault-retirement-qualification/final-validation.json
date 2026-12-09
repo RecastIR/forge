@@ -1,0 +1,275 @@
+{
+  "record_kind": "validation checkpoint; later results append without erasing initial failures",
+  "initial_audit_base": "d506ded76d20c8575bbf78373a9eb147659e0770",
+  "integration_base": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "implementation_revision": "cfbd855b5df69f14428b7f09d105160007fe5b47",
+  "implementation_tree": "099ee9340d4d098607137c7d17b775b54ca6fc34",
+  "production_subtrees": {
+    "initial": {
+      "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+      "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4"
+    },
+    "integration_base": {
+      "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+      "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4"
+    },
+    "implementation": {
+      "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+      "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4"
+    }
+  },
+  "checks": [
+    {
+      "id": "core-build",
+      "status": "passed",
+      "scope": "complete configured local Linux core/runtime/test build",
+      "evidence": "core-build.log"
+    },
+    {
+      "id": "core-ctest-initial",
+      "status": "failed",
+      "passed": 34,
+      "total": 38,
+      "failed_tests": [
+        "differential_coverage",
+        "instruction_qualification_evidence",
+        "build_config",
+        "cpp_style"
+      ],
+      "evidence": "core-ctest.log",
+      "classification": {
+        "differential_coverage": "reviewed observation contracts correctly stale after new CMake test registration",
+        "instruction_qualification_evidence": "same observation-contract change; successor and reassessment required without changing expected observations",
+        "build_config": "nested configure selected GCC against LLVM built without RTTI; linker rejected typeinfo references",
+        "cpp_style": "test subprocess PATH could not locate cmake"
+      }
+    },
+    {
+      "id": "format-check",
+      "status": "passed",
+      "evidence": "format-check.log"
+    },
+    {
+      "id": "make-lint",
+      "status": "blocked",
+      "reason": "lint preset unprovisioned",
+      "evidence": "make-lint.log"
+    },
+    {
+      "id": "targeted-clang-tidy",
+      "status": "passed-with-advisories",
+      "scope": "changed C++ harness and runtime retirement test; not repository make lint",
+      "evidence": "changed-cpp-tidy.log",
+      "advisories": [
+        "harness main cognitive complexity 28",
+        "existing included-header style/naming diagnostics"
+      ]
+    },
+    {
+      "id": "targeted-build-style-rerun",
+      "status": "passed",
+      "passed": 3,
+      "total": 3,
+      "tests": [
+        "fixtures",
+        "build_config",
+        "cpp_style"
+      ],
+      "evidence": "build-style-recheck.log",
+      "duration_seconds": 124.85,
+      "scope": "corrected local toolchain environment; no all-core-suite rerun or native guest claim"
+    },
+    {
+      "id": "observation-contract-rerun",
+      "status": "passed-with-reference-skip",
+      "evidence": "observation-reassessment.json",
+      "checks": [
+        {
+          "test": "test_coverage.py",
+          "total": 48,
+          "passed": 48
+        },
+        {
+          "test": "test_qualification_evidence.py",
+          "total": 64,
+          "passed": 63,
+          "skipped": 1,
+          "skip_reason": "pinned Unicorn unavailable"
+        },
+        {
+          "test": "test_qualification.py",
+          "total": 74,
+          "passed": 74
+        },
+        {
+          "test": "qualification.py --structural-only --base-ref 9860bc2 --format json",
+          "review_transitions": 19,
+          "active_observations": 7,
+          "status": "passed"
+        }
+      ],
+      "scope": "reviewed source-contract succession and structural applicability; not fresh independent reference or native execution"
+    },
+    {
+      "id": "native-macos-arm64",
+      "status": "blocked",
+      "reason": "local environment Linux; dedicated PR native CI not created at this checkpoint"
+    }
+  ],
+  "evidence_sha256": {
+    "build-style-recheck.log": "5740ca085f7f0bef6b425c0e61fda38796e75b057d576501398b674f5fbb25b0",
+    "core-ctest.log": "745938caabb95dfdbe60856ed6db4078d9454bb9231620e5fee68a7914503727",
+    "reassessment-coverage.log": "8f164f5ae34042d33c9c4d67157656d5b2d1a652863e0937552b078e958358f6",
+    "observer-controls.log": "36bf5ed2d7793e2bed639525d65c5a202a6af9ecb0f20af9bf57cef5ffa3233a",
+    "format-check.log": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12",
+    "runtime-sanitize-lsan-blocked.log": "0e98afac4656d5abbfeb0dda8dc42bdcbee7f8455517f8354a5339d5d43846d9",
+    "core-build.log": "00238a864774aa7df3fb2786b1a1fbcebbcc502233497a96b6d78c801932653e",
+    "changed-cpp-tidy.log": "6c149b8c9c1f44d4c976a6e8de8d6b768dc952f1fcc0b0f5608a74bcbfbc42e4",
+    "reassessment-qualification-validation.log": "61a4d2a9458cb16b6301c5c1c5231df9b893f8cdd9d937383f2c8a719275a511",
+    "observer-ctest.log": "ce2ea4d556bb0aca2bc3ae2b9a45d4e37140f642a17f027aeebc00e62d2d0afb",
+    "runtime-debug-ctest.log": "8c36411019bdb2716d2c8a7dccad34cfdc0db31d5474c6453b6268966648bc2a",
+    "runtime-sanitize-asan-ubsan.log": "8fb9e5b3d949452e6f7b4c6a3d788ca211718b094220fec188b251d0b66bfd46",
+    "make-lint.log": "284fdc5f3e4a7576a1dc78eaf55437dcdfdf8ccc7ac31c10dbe75afdbde2dbd9",
+    "reassessment-qualification-evidence.log": "efadc61f2bc270d0294c704a5463992e74dc8316dcecbc7368ba7cf5307adb0e",
+    "reassessment-qualification-structural.log.gz": "2118a638234ba35a794d4efb3160ebf53a260be5695d74ca15947d817e60ea8a",
+    "ci-initial-analysis-ownership.log": "1ceaa9a1d2c6839fe6a89eadfe45ecdbc40f0e9fc89a7415cd66109eec9e077f",
+    "analysis-ownership-recheck.log": "c01f80f661225bce288b413f06d78b7ab0d079c7cf4fbe447ea48d67caad4395",
+    "ci-wiring-validation.log": "06e90e9f2f81e19fe4f33ad2b440f428079cf36c8d0b9087df58323d4b11f811",
+    "ci-followup-format.log": "ba82b01c3561be2e870ba90e14eb5a8e3aaa9be27cd76698b438b43f7319da6b"
+  },
+  "commands_note": "Commands supplied by the executing root agent; initial runtime and fixture commands remain in their historical producer manifests. Exact later results and any additional commands must be recorded separately.",
+  "commands": {
+    "initial_core_configure": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake -S . -B build/tmp/core-debug -DFORGE_BUILD_CLI=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang -DCMAKE_CXX_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang++ -DLLVM_DIR=/workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "subsequent_local_configuration": {
+      "CMAKE_CXX_FLAGS": "-fno-rtti",
+      "reason": "match the available no-RTTI LLVM distribution after link failure"
+    },
+    "full_core_build": "cmake --build build/tmp/core-debug --parallel 3",
+    "initial_full_ctest": "ctest --test-dir build/tmp/core-debug --output-on-failure",
+    "targeted_clang_tidy": "/workspace/scratch/bd13824c319e/llvm23/bin/clang-tidy tests/support/process.cpp tests/unit/runtime_retirement.cpp -- -std=c++20 -Iruntime/include",
+    "format_check": "make format-check",
+    "repository_lint": "make lint",
+    "quality_environment": {
+      "PATH_additions": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin",
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin"
+      ],
+      "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config"
+    },
+    "build_style_rerun_environment": {
+      "PATH_additions": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin",
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin"
+      ],
+      "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+      "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+      "CXXFLAGS": "-fno-rtti"
+    },
+    "observation_reassessment": [
+      "python3 -B tests/differential/test_coverage.py",
+      "python3 -B tests/differential/test_qualification_evidence.py",
+      "python3 -B tests/differential/test_qualification.py",
+      "python3 -B tests/differential/qualification.py --structural-only --base-ref 9860bc2 --format json"
+    ],
+    "targeted_build_style_selection": [
+      "build_config",
+      "cpp_style"
+    ],
+    "targeted_build_style_fixture_dependency": "fixtures"
+  },
+  "post_checkpoint_qualification_files_sha256": {
+    "tests/differential/qualification-associations.json": "1c0212101910300de83c4866488605277d09639b88ebacd111409daba2f412da",
+    "tests/differential/qualification-baseline.json": "83c35f4018d317c413d641594f5da1b620bb71f9ffc89f0440f6a6b46dd99b38"
+  },
+  "reassessment_metadata_sha256": "f8b31e0feb1a05c299931349c38f2f2f336e454a0029fcf2cad68073725eac8a",
+  "compressed_evidence": {
+    "reassessment-qualification-structural.log.gz": {
+      "encoding": "gzip",
+      "uncompressed_name": "reassessment-qualification-structural.log",
+      "uncompressed_sha256": "233f0a112ef2ce37de735bb1552e16fea6c8b7dc681bec969a6a8e37ac90a6bc",
+      "uncompressed_bytes": 1330638
+    }
+  },
+  "local_implementation_revision": "6930b18c15c07d2bfaa583abd4e0535cd311e7c8",
+  "publication_note": "The GitHub publication preserves implementation tree 099ee9340d4d098607137c7d17b775b54ca6fc34 exactly; only commit metadata differs from the local checkpoint. Historical source/binary hashes are unchanged.",
+  "ci_followup": {
+    "source_base": "ab6c4044417ba17ab522553cbf5c40d0058f9213",
+    "source_applicability": "Base plus the exact changed source hashes below; local wiring probes are not native generated execution.",
+    "sources_sha256": {
+      ".github/actions/presets-quality/action.yml": "86f54efaa641d534fd14091c8260c5eec8919f1ac0eec07d752e742826aced25",
+      "cmake/analysis-owners.json": "cdf94da8a23823bceaeec316654f44e9c32965df204e99c263c3c19183f19cfc",
+      "tools/test-forge.sh": "b5fcd3e94d7b670242e203a328fa8c8018bc05cdf2555cc1a1fe5fc6cabb1ba0",
+      "tools/native_oracles.py": "86b34e8e7f212a4bee2019e8ba4d4b7204919c3d4658b590e7353db0f03b6517",
+      "tests/differential/test_coverage.py": "3840038988e491ee78e0f38291e0f0ca3a2c47e6e247bbed7c768957d370b531"
+    },
+    "initial_ci": {
+      "run_id": 48160986772,
+      "quality_job_id": 147813112337,
+      "head_revision": "ab6c4044417ba17ab522553cbf5c40d0058f9213",
+      "tested_merge_revision": "c73a86102ce5660d20b6d8bc2b43f7cf04f7ab7e",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48160986772",
+      "quality_status": "failed",
+      "reason": "New runtime_retirement.cpp was missing from required static-analysis ownership manifest.",
+      "evidence": "ci-initial-analysis-ownership.log",
+      "evidence_scope": "Explicit excerpt of the observed failure; not the complete job log.",
+      "native_status": "blocked; macos-dev, macos-sanitize and macos-presets queued at observation",
+      "other_completed_jobs": "runners, windows-fixtures, dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine and matherr-windows passed; these are not new EXEC.2b reference observations"
+    },
+    "correction": {
+      "analysis_ownership": "runtime_retirement.cpp assigned platform-sensitive, requiring native analysis; all 139 units declared",
+      "release_execution": "Existing release stage selects cli, execution_observation, fixtures, guest_process, runtime_contract and runtime_process_admission; exact-once fresh JUnit validation rejects missing, duplicate, skipped, failed and error rows.",
+      "allocation_budget": "Existing three macOS jobs retained; no extra allocation",
+      "source_contracts": "No additional CMake or recorded ordinary-observation source changes; existing seven explicit successors remain applicable."
+    },
+    "checks": [
+      {
+        "id": "analysis-ownership-recheck",
+        "status": "passed",
+        "units": 139,
+        "evidence": "analysis-ownership-recheck.log"
+      },
+      {
+        "id": "stage-orchestration",
+        "status": "passed",
+        "passed": 6,
+        "total": 6,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "coverage-with-release-controls",
+        "status": "passed",
+        "passed": 50,
+        "total": 50,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "native-ctest-qualification-controls",
+        "status": "passed",
+        "passed": 4,
+        "total": 4,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "actual-make-ctest-wiring-controls",
+        "status": "passed",
+        "scope": "Portable trivial test bodies; valid six-test report accepted, skip77 and omitted guest_process rejected despite CTest0, unselected failing test excluded, Make dollar/path quoting preserved.",
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "shell-syntax-and-diff-whitespace",
+        "status": "passed",
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "followup-format-check",
+        "status": "passed",
+        "evidence": "ci-followup-format.log"
+      },
+      {
+        "id": "native-macos-execution",
+        "status": "blocked",
+        "reason": "The wiring and portable probes do not establish a native guest retirement result."
+      }
+    ]
+  }
+}

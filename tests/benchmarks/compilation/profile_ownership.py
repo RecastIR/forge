@@ -9,11 +9,14 @@ This is a restricted test-tool contract, not containment of arbitrary native cod
 or deliberately escaping executables.
 
 A private pipe observes direct-worker exit without reaping it. Keeping that child
-waitable reserves its PID until the owner's final group signal; after reaping,
-only nondestructive group probes are permitted. No process listing is needed.
+waitable reserves its PID until destructive cleanup ends; after reaping, only
+nondestructive group probes are permitted. Darwin's bounded owned-group query
+avoids signalling a group containing only its exited leader. No external process
+listing tool is needed.
 """
 
 from contextlib import contextmanager
+import ctypes
 from dataclasses import dataclass
 import fcntl
 import inspect
@@ -81,6 +84,29 @@ def current_context():
 def _main_thread():
     if threading.current_thread() is not threading.main_thread():
         raise OwnershipError("profiler child lifecycle operations require the main thread")
+
+
+def _darwin_group_members(group):
+    """Observe at most two members of an owned group, including its zombie leader.
+
+    XNU killpg1 excludes zombies and can return EPERM for a zombie-only
+    group. A two-slot query distinguishes a sole reserved leader from every
+    larger group without allocating from a racy process-count estimate.
+    """
+    library = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+    query = library.proc_listpgrppids
+    query.argtypes = (ctypes.c_int, ctypes.c_void_p, ctypes.c_int)
+    query.restype = ctypes.c_int
+    members = (ctypes.c_int * 2)()
+    ctypes.set_errno(0)
+    count = query(group, members, ctypes.sizeof(members))
+    if count <= 0 or count > len(members):
+        error = ctypes.get_errno()
+        raise OSError(error, "could not observe the reserved Darwin process group")
+    result = tuple(members[:count])
+    if any(pid <= 0 for pid in result) or len(set(result)) != len(result):
+        raise OwnershipError("invalid Darwin process-group membership")
+    return result
 
 
 @contextmanager
@@ -234,7 +260,24 @@ class AttemptOwner:
                         except Exception as error:
                             result["errors"].append(f"cleanup observation: {type(error).__name__}: {error}")
                     if self.is_root:
-                        send("SIGKILL process group", os.killpg, self.context.group, signal.SIGKILL)
+                        sole_exited_leader = False
+                        if self._eof and sys.platform == "darwin":
+                            try:
+                                members = _darwin_group_members(self.context.group)
+                                sole_exited_leader = members == (self.process.pid,)
+                                result["operations"].append({"operation": "Darwin group membership",
+                                    "members": list(members), "complete": len(members) < 2,
+                                    "error": None, "result": "sole exited leader" if sole_exited_leader
+                                    else "group signal required"})
+                            except Exception as error:
+                                # This observation only permits omitting an
+                                # unnecessary signal. If unavailable, retain
+                                # the ordinary enforced-cleanup requirements.
+                                result["operations"].append({"operation": "Darwin group membership",
+                                    "error": f"{type(error).__name__}: {error}",
+                                    "result": "group signal required"})
+                        if not sole_exited_leader:
+                            send("SIGKILL process group", os.killpg, self.context.group, signal.SIGKILL)
                         # A constructor exception can precede the child's
                         # setsid(). The reserved direct PID is still ours.
                         send("SIGKILL direct worker", os.kill, self.process.pid, signal.SIGKILL)

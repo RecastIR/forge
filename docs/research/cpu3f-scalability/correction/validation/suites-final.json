@@ -1,0 +1,754 @@
+{
+  "schema": "forge.cpu3f1-validation.v1",
+  "source_revision": "d67642a08fc96f41e4bb03271de1d2c29aa19029",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "environment": {
+    "PYTHONPATH": "/workspace/scratch/985770daa8e8/python-deps",
+    "FORGE_MEMORY_REFERENCE_READOBJ": "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin/llvm-readobj",
+    "FORGE_TEST_OPT": "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin/opt"
+  },
+  "sources_before": {
+    "docs/research/cpu3d-sequences/capture_producer.py": {
+      "sha256": "9d97caa060365c70efe4c3a18b3d7757208bdbb21ee289dc6a5d0f00b3fea83b",
+      "bytes": 10498
+    },
+    "docs/research/cpu3d-sequences/test_inspect_ir.py": {
+      "sha256": "faaac152067f32fd298e3782b676bcdf22b61cebc94220edc28674603974b352",
+      "bytes": 9253
+    },
+    "docs/research/cpu3f-scalability/capture_campaign.py": {
+      "sha256": "a4018272240f6885f6bcc74a1a9c0fff78cba7a4a8a97feb90054cd9621e4732",
+      "bytes": 35221
+    },
+    "docs/research/evidence_revisions.py": {
+      "sha256": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84",
+      "bytes": 13195
+    },
+    "docs/research/guest-instruction-qualification/test_independent_reference.py": {
+      "sha256": "efb371f147a2c6de5cb2a757bf58c1447e9aa36931f1b80e3f1604c25dc7a038",
+      "bytes": 79274
+    },
+    "docs/research/guest-instruction-qualification/test_validate_evidence.py": {
+      "sha256": "d83b526a66de4929a817167f2c70044f60125fe649835e67ba40e4def422cf7f",
+      "bytes": 20364
+    },
+    "docs/research/test_evidence_revisions.py": {
+      "sha256": "ebd55dd25e3fc4f7e300ed824ce7cb273cd459fba7b90063af0f9c67bab52fe6",
+      "bytes": 23585
+    },
+    "tests/differential/campaign.py": {
+      "sha256": "94ca1b3a2bc56a6e54adb4690c76a6966d83e66b3b4729a15a74008fa88eafd3",
+      "bytes": 16316
+    },
+    "tests/differential/campaign_evidence.py": {
+      "sha256": "5c6418883060ad3eff0a61de6d5b0cfe3355338ec1fa52983333483806a40d88",
+      "bytes": 65159
+    },
+    "tests/differential/campaign_execution.py": {
+      "sha256": "6489fbe93942f7e897d6d99fd19de0c274cef0165789faf8222de9bf21172585",
+      "bytes": 13816
+    },
+    "tests/differential/qualification-associations.json": {
+      "sha256": "89d10107482bc89c64e52c01000408718d93b58017751bef5efd3d654f36a36c",
+      "bytes": 1236153
+    },
+    "tests/differential/qualification-baseline.json": {
+      "sha256": "d0270cd89168f8e7ae1eaddf26d3dca75aaa70a25146609e05e3ecb6ead6419e",
+      "bytes": 755408
+    },
+    "tests/differential/qualification.py": {
+      "sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "bytes": 38979
+    },
+    "tests/differential/qualification_observations.py": {
+      "sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "bytes": 6994
+    },
+    "tests/differential/reference/test_runner.py": {
+      "sha256": "b2f43b6423e029d206a01b07fafeb6e3fa114bc174bcad226e8400a9dfd807d3",
+      "bytes": 35772
+    },
+    "tests/differential/test_architectural_observations.py": {
+      "sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3",
+      "bytes": 18716
+    },
+    "tests/differential/test_campaign.py": {
+      "sha256": "10e1a589b099b6eb1518410e673346832037d8ce610639ce3563312789e4481e",
+      "bytes": 17232
+    },
+    "tests/differential/test_campaign_evidence.py": {
+      "sha256": "334e33f9228504357e2ba214b4c20fb953a31b15c607cd9cee091c030e18191d",
+      "bytes": 24574
+    },
+    "tests/differential/test_campaign_incomplete.py": {
+      "sha256": "e43eaae55f09b2f2b3492f65ac9b546d9e336b8e0698406be55c4e8e726dc8ee",
+      "bytes": 17184
+    },
+    "tests/differential/test_campaign_preparation.py": {
+      "sha256": "e3765de52f6761413e52107488b9299f8c05db59b35693ffb36205bae77b72d6",
+      "bytes": 20195
+    },
+    "tests/differential/test_coverage.py": {
+      "sha256": "c333c649099769083c18d36b1eb13c2636f8d806271ddd59578a06c50f6c69ba",
+      "bytes": 79968
+    },
+    "tests/differential/test_fixture_shape.py": {
+      "sha256": "8e1fb057a3a8e5f604144ffe594aa3a18539d9fc8f99ce38323a7fcf1a7d0728",
+      "bytes": 27754
+    },
+    "tests/differential/test_manifests.py": {
+      "sha256": "80c6ee068f27c0447b6d3894ac4dfe1e62bc1117520c6f2054ddba7ab4092314",
+      "bytes": 4208
+    },
+    "tests/differential/test_memory_dependencies.py": {
+      "sha256": "5ef9e16b15b58f186c5bf2d36d98eeea4d6d085cb64c3f427132bfd5807fbf44",
+      "bytes": 17865
+    },
+    "tests/differential/test_memory_qualification.py": {
+      "sha256": "82d2bf4db785719eb6c6d36761dab4209502117f5323be7ec5fc71b5978f0a68",
+      "bytes": 65176
+    },
+    "tests/differential/test_qualification.py": {
+      "sha256": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+      "bytes": 46194
+    },
+    "tests/differential/test_qualification_evidence.py": {
+      "sha256": "4c5eb82d830dc63016f6d5838ed9dbbf2eec5e1c52826631b0e5d0730d1054ce",
+      "bytes": 73389
+    },
+    "tests/differential/test_qualification_scalability.py": {
+      "sha256": "81c75f9f234626e327feb6164d4bf6c4ce328c67e2c6df576ee85b6cc8490641",
+      "bytes": 9694
+    },
+    "tests/differential/test_sequence_observations.py": {
+      "sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836",
+      "bytes": 25970
+    },
+    "tests/integration/test_memory_event_reference.py": {
+      "sha256": "df2f50e83cc5ffa1531fad44ac0d08c2031395684e7e5d33752088ccaad558ec",
+      "bytes": 25601
+    },
+    "tests/integration/test_memory_events.py": {
+      "sha256": "e37aa9a2bbb0818258d284a4e49c1ad1f866dc9c2edd2eaecdd966bc5bd0cf3c",
+      "bytes": 17166
+    },
+    "tests/integration/test_memory_variants.py": {
+      "sha256": "4ec99cc9d34d6b62da7268f4455ac9de9c7c4b18464d7a159ea4a0ab6b9bc581",
+      "bytes": 16482
+    },
+    "tests/integration/test_unicorn_reference.py": {
+      "sha256": "20c0b4090a952c23f0a6eec1164db985170eea1086c35670fc5bae3fd8fe9fcd",
+      "bytes": 16649
+    }
+  },
+  "commands": [
+    {
+      "name": "fresh-managed-reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/integration/memory_event_reference.py",
+        "--fixtures",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/managed-fixtures",
+        "--readobj",
+        "/workspace/scratch/985770daa8e8/llvm-23.1.5/bin/llvm-readobj",
+        "--output",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/fresh-managed-reference.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2756475650003267,
+      "log": {
+        "path": "fresh-managed-reference.log",
+        "sha256": "5fe0befc8a66c44cd5b2d59cfa637802642df36a0900864576c7acc5399e1def",
+        "bytes": 258
+      }
+    },
+    {
+      "name": "test_memory_event_reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/integration/test_memory_event_reference.py",
+        "--capture",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-validation/fresh-managed-reference.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.147042371000225,
+      "log": {
+        "path": "test_memory_event_reference.log",
+        "sha256": "467077b6a3abbc31dac42ddafaae927a1e689577246cb0ad493a6b9e6e9a142b",
+        "bytes": 5166
+      },
+      "tests": 34,
+      "unittest_seconds": 2.012,
+      "skipped": 0
+    },
+    {
+      "name": "test_qualification",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.275335225000163,
+      "log": {
+        "path": "test_qualification.log",
+        "sha256": "f08abed52910e006462bfad91f9d3f81fe3c335c517a983b996297d6095db074",
+        "bytes": 175
+      },
+      "tests": 76,
+      "unittest_seconds": 8.16,
+      "skipped": 0
+    },
+    {
+      "name": "test_qualification_scalability",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_qualification_scalability.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1433716009996715,
+      "log": {
+        "path": "test_qualification_scalability.log",
+        "sha256": "8e8c40f14485e374a450c9c5f2dd65b58e8b74300fa0563f8ed8dfc1b535ec9d",
+        "bytes": 109
+      },
+      "tests": 10,
+      "unittest_seconds": 0.043,
+      "skipped": 0
+    },
+    {
+      "name": "test_qualification_evidence",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.49393871500024,
+      "log": {
+        "path": "test_qualification_evidence.log",
+        "sha256": "189c02d6efd599b5ab6ae33a21bc70c9ceb46ba35805ec8614c140227d132116",
+        "bytes": 164
+      },
+      "tests": 65,
+      "unittest_seconds": 5.334,
+      "skipped": 0
+    },
+    {
+      "name": "test_memory_qualification",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_memory_qualification.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.2470060139999077,
+      "log": {
+        "path": "test_memory_qualification.log",
+        "sha256": "7a90d40919cecdb02e3a307ff02f15a93a711c9f676c57c91687ea3de1fb1f30",
+        "bytes": 15968
+      },
+      "tests": 110,
+      "unittest_seconds": 2.068,
+      "skipped": 0
+    },
+    {
+      "name": "test_memory_events",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/integration/test_memory_events.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.48216718800040326,
+      "log": {
+        "path": "test_memory_events.log",
+        "sha256": "2893afe10a473dcfdfe41bb0980263c2d9ca5c8594c00f26fc4cc05bed066b87",
+        "bytes": 2682
+      },
+      "tests": 21,
+      "unittest_seconds": 0.391,
+      "skipped": 0
+    },
+    {
+      "name": "test_memory_variants",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/integration/test_memory_variants.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4603170260002116,
+      "log": {
+        "path": "test_memory_variants.log",
+        "sha256": "bc3cdcd4e6d367a9911e253a50d61c6a8b44716d12e7de81367bc4b3aa4a0f02",
+        "bytes": 1489
+      },
+      "tests": 9,
+      "unittest_seconds": 2.354,
+      "skipped": 0
+    },
+    {
+      "name": "test_architectural_observations",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_architectural_observations.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.058111473999815644,
+      "log": {
+        "path": "test_architectural_observations.log",
+        "sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad",
+        "bytes": 103
+      },
+      "tests": 5,
+      "unittest_seconds": 0.002,
+      "skipped": 0
+    },
+    {
+      "name": "test_sequence_observations",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_sequence_observations.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.6623697269997137,
+      "log": {
+        "path": "test_sequence_observations.log",
+        "sha256": "cf4438f11ed78fa3d83cf27f7b30be617a0c99bb2d716d87c0609678f2d92588",
+        "bytes": 107
+      },
+      "tests": 9,
+      "unittest_seconds": 0.301,
+      "skipped": 0
+    },
+    {
+      "name": "test_unicorn_reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/integration/test_unicorn_reference.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.28121803099975295,
+      "log": {
+        "path": "test_unicorn_reference.log",
+        "sha256": "710cf88e7643c3d853539164f6e7a618fc05b53c1d86e5f3453e81eb4bcf89a3",
+        "bytes": 115
+      },
+      "tests": 16,
+      "unittest_seconds": 0.074,
+      "skipped": 0
+    },
+    {
+      "name": "test_independent_reference",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_independent_reference.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.381248312000025,
+      "log": {
+        "path": "test_independent_reference.log",
+        "sha256": "5845fc721529ee0235568f7bf5ad94fd3890e4117370f0b52bd147ffbd171e47",
+        "bytes": 224
+      },
+      "tests": 124,
+      "unittest_seconds": 5.21,
+      "skipped": 0
+    },
+    {
+      "name": "test_validate_evidence",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_validate_evidence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.496991952999906,
+      "log": {
+        "path": "history-retry-test_validate_evidence.log",
+        "sha256": "beb2d98520228c2b4fd57e83a00d00f76ceb8bc9ac85330de2d9eee522f0a2c4",
+        "bytes": 4405
+      },
+      "tests": 27,
+      "unittest_seconds": 11.328,
+      "skipped": 0
+    },
+    {
+      "name": "test_evidence_revisions",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/test_evidence_revisions.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.527971407999758,
+      "log": {
+        "path": "history-retry-test_evidence_revisions.log",
+        "sha256": "ed4e8eaff0fe589a8eb5610046f77aa83a99c026263c865e9060d3c678d65ca1",
+        "bytes": 4201
+      },
+      "tests": 28,
+      "unittest_seconds": 16.279,
+      "skipped": 0
+    },
+    {
+      "name": "test_manifests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_manifests.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.09612611700003981,
+      "log": {
+        "path": "test_manifests.log",
+        "sha256": "37d8a0769d6c800296764c21f8e08feca52d770d400afabe65713604062cf749",
+        "bytes": 104
+      },
+      "tests": 6,
+      "unittest_seconds": 0.009,
+      "skipped": 0
+    },
+    {
+      "name": "test_fixture_shape",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_fixture_shape.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.13662012399981904,
+      "log": {
+        "path": "test_fixture_shape.log",
+        "sha256": "704b338f3c618df3607ed0426060f6e30c8da75b77dc1cd530b2fc60cbc2d82b",
+        "bytes": 130
+      },
+      "tests": 31,
+      "unittest_seconds": 0.018,
+      "skipped": 0
+    },
+    {
+      "name": "test_coverage",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.485789597000348,
+      "log": {
+        "path": "test_coverage.log",
+        "sha256": "e2d6622e4aa2bc558e1a2e840d1e01743dc7e515086c75b215cb9bf4d7634132",
+        "bytes": 207
+      },
+      "tests": 54,
+      "unittest_seconds": 10.286,
+      "skipped": 0
+    },
+    {
+      "name": "test_runner",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/reference/test_runner.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.0933746169998813,
+      "log": {
+        "path": "test_runner.log",
+        "sha256": "0218eeb50aa129eb06fa023c9391d1405671dd633a2b8dd187cd05b5d3402936",
+        "bytes": 129
+      },
+      "tests": 30,
+      "unittest_seconds": 0.962,
+      "skipped": 0
+    },
+    {
+      "name": "test_inspect_ir",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/research/cpu3d-sequences",
+        "-p",
+        "test_inspect_ir.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2093447960000958,
+      "log": {
+        "path": "test_inspect_ir.log",
+        "sha256": "a112af5139318e5b7148f2d2eed1ba8eebcbb0467e4073e6acd829e86645f818",
+        "bytes": 107
+      },
+      "tests": 9,
+      "unittest_seconds": 0.119,
+      "skipped": 0
+    },
+    {
+      "name": "original-cpu3a-history-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/research/guest-instruction-qualification/validate_evidence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.8395669179999459,
+      "log": {
+        "path": "history-retry-original-cpu3a-history-replay.log",
+        "sha256": "703c987302afa168c53d4b0ffa165a3704bbc5d70d7e5101c24905e3993272c6",
+        "bytes": 65649
+      }
+    },
+    {
+      "name": "test_memory_dependencies",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_memory_dependencies.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.924404744000185,
+      "log": {
+        "path": "test_memory_dependencies.log",
+        "sha256": "e09896ebd65be1ac99400464e59bcf4dbe664b48a52674913dc22faad806962f",
+        "bytes": 2763
+      },
+      "tests": 16,
+      "unittest_seconds": 4.77,
+      "skipped": 0
+    },
+    {
+      "name": "test_campaign",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_campaign.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.8563739900000655,
+      "log": {
+        "path": "test_campaign.log",
+        "sha256": "17f4d0d8a279e5a78ede74a3276ae8ddfb34fe372e4ca29b54bafcef97dbea81",
+        "bytes": 131
+      },
+      "tests": 32,
+      "unittest_seconds": 0.695,
+      "skipped": 0
+    },
+    {
+      "name": "test_campaign_evidence",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_campaign_evidence.py",
+        "--capture",
+        "/workspace/scratch/985770daa8e8/cpu3f-original/smoke"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.168142797999735,
+      "log": {
+        "path": "test_campaign_evidence.log",
+        "sha256": "6501bbbaf84fb1ac24ecd78e239e88ccb2cb7aecfbbca400e5ce7f76577e14bf",
+        "bytes": 136
+      },
+      "tests": 36,
+      "unittest_seconds": 10.07,
+      "skipped": 0
+    },
+    {
+      "name": "test_campaign_preparation",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_campaign_preparation.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.90061772800027,
+      "log": {
+        "path": "test_campaign_preparation.log",
+        "sha256": "aacfa93501b4f27b727de17ed842b741206109a8205b5caa3255019f9601d653",
+        "bytes": 114
+      },
+      "tests": 14,
+      "unittest_seconds": 16.742,
+      "skipped": 0
+    },
+    {
+      "name": "test_campaign_incomplete",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/differential/test_campaign_incomplete.py",
+        "--no-producer",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-producer",
+        "--no-unicorn",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-unicorn",
+        "--no-as",
+        "/workspace/scratch/985770daa8e8/forge/build/tmp/cpu3f1-captures/no-as"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.427251635000175,
+      "log": {
+        "path": "test_campaign_incomplete.log",
+        "sha256": "1627f3a21136f324f81b271c2e82ba67d0316e41a215fa984c8b90e54227beb3",
+        "bytes": 123
+      },
+      "tests": 24,
+      "unittest_seconds": 6.301,
+      "skipped": 0
+    }
+  ],
+  "sources_after": {
+    "docs/research/cpu3d-sequences/capture_producer.py": {
+      "sha256": "9d97caa060365c70efe4c3a18b3d7757208bdbb21ee289dc6a5d0f00b3fea83b",
+      "bytes": 10498
+    },
+    "docs/research/cpu3d-sequences/test_inspect_ir.py": {
+      "sha256": "faaac152067f32fd298e3782b676bcdf22b61cebc94220edc28674603974b352",
+      "bytes": 9253
+    },
+    "docs/research/cpu3f-scalability/capture_campaign.py": {
+      "sha256": "a4018272240f6885f6bcc74a1a9c0fff78cba7a4a8a97feb90054cd9621e4732",
+      "bytes": 35221
+    },
+    "docs/research/evidence_revisions.py": {
+      "sha256": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84",
+      "bytes": 13195
+    },
+    "docs/research/guest-instruction-qualification/test_independent_reference.py": {
+      "sha256": "efb371f147a2c6de5cb2a757bf58c1447e9aa36931f1b80e3f1604c25dc7a038",
+      "bytes": 79274
+    },
+    "docs/research/guest-instruction-qualification/test_validate_evidence.py": {
+      "sha256": "d83b526a66de4929a817167f2c70044f60125fe649835e67ba40e4def422cf7f",
+      "bytes": 20364
+    },
+    "docs/research/test_evidence_revisions.py": {
+      "sha256": "ebd55dd25e3fc4f7e300ed824ce7cb273cd459fba7b90063af0f9c67bab52fe6",
+      "bytes": 23585
+    },
+    "tests/differential/campaign.py": {
+      "sha256": "94ca1b3a2bc56a6e54adb4690c76a6966d83e66b3b4729a15a74008fa88eafd3",
+      "bytes": 16316
+    },
+    "tests/differential/campaign_evidence.py": {
+      "sha256": "5c6418883060ad3eff0a61de6d5b0cfe3355338ec1fa52983333483806a40d88",
+      "bytes": 65159
+    },
+    "tests/differential/campaign_execution.py": {
+      "sha256": "6489fbe93942f7e897d6d99fd19de0c274cef0165789faf8222de9bf21172585",
+      "bytes": 13816
+    },
+    "tests/differential/qualification-associations.json": {
+      "sha256": "89d10107482bc89c64e52c01000408718d93b58017751bef5efd3d654f36a36c",
+      "bytes": 1236153
+    },
+    "tests/differential/qualification-baseline.json": {
+      "sha256": "d0270cd89168f8e7ae1eaddf26d3dca75aaa70a25146609e05e3ecb6ead6419e",
+      "bytes": 755408
+    },
+    "tests/differential/qualification.py": {
+      "sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "bytes": 38979
+    },
+    "tests/differential/qualification_observations.py": {
+      "sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "bytes": 6994
+    },
+    "tests/differential/reference/test_runner.py": {
+      "sha256": "b2f43b6423e029d206a01b07fafeb6e3fa114bc174bcad226e8400a9dfd807d3",
+      "bytes": 35772
+    },
+    "tests/differential/test_architectural_observations.py": {
+      "sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3",
+      "bytes": 18716
+    },
+    "tests/differential/test_campaign.py": {
+      "sha256": "10e1a589b099b6eb1518410e673346832037d8ce610639ce3563312789e4481e",
+      "bytes": 17232
+    },
+    "tests/differential/test_campaign_evidence.py": {
+      "sha256": "334e33f9228504357e2ba214b4c20fb953a31b15c607cd9cee091c030e18191d",
+      "bytes": 24574
+    },
+    "tests/differential/test_campaign_incomplete.py": {
+      "sha256": "e43eaae55f09b2f2b3492f65ac9b546d9e336b8e0698406be55c4e8e726dc8ee",
+      "bytes": 17184
+    },
+    "tests/differential/test_campaign_preparation.py": {
+      "sha256": "e3765de52f6761413e52107488b9299f8c05db59b35693ffb36205bae77b72d6",
+      "bytes": 20195
+    },
+    "tests/differential/test_coverage.py": {
+      "sha256": "c333c649099769083c18d36b1eb13c2636f8d806271ddd59578a06c50f6c69ba",
+      "bytes": 79968
+    },
+    "tests/differential/test_fixture_shape.py": {
+      "sha256": "8e1fb057a3a8e5f604144ffe594aa3a18539d9fc8f99ce38323a7fcf1a7d0728",
+      "bytes": 27754
+    },
+    "tests/differential/test_manifests.py": {
+      "sha256": "80c6ee068f27c0447b6d3894ac4dfe1e62bc1117520c6f2054ddba7ab4092314",
+      "bytes": 4208
+    },
+    "tests/differential/test_memory_dependencies.py": {
+      "sha256": "5ef9e16b15b58f186c5bf2d36d98eeea4d6d085cb64c3f427132bfd5807fbf44",
+      "bytes": 17865
+    },
+    "tests/differential/test_memory_qualification.py": {
+      "sha256": "82d2bf4db785719eb6c6d36761dab4209502117f5323be7ec5fc71b5978f0a68",
+      "bytes": 65176
+    },
+    "tests/differential/test_qualification.py": {
+      "sha256": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+      "bytes": 46194
+    },
+    "tests/differential/test_qualification_evidence.py": {
+      "sha256": "4c5eb82d830dc63016f6d5838ed9dbbf2eec5e1c52826631b0e5d0730d1054ce",
+      "bytes": 73389
+    },
+    "tests/differential/test_qualification_scalability.py": {
+      "sha256": "81c75f9f234626e327feb6164d4bf6c4ce328c67e2c6df576ee85b6cc8490641",
+      "bytes": 9694
+    },
+    "tests/differential/test_sequence_observations.py": {
+      "sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836",
+      "bytes": 25970
+    },
+    "tests/integration/test_memory_event_reference.py": {
+      "sha256": "df2f50e83cc5ffa1531fad44ac0d08c2031395684e7e5d33752088ccaad558ec",
+      "bytes": 25601
+    },
+    "tests/integration/test_memory_events.py": {
+      "sha256": "e37aa9a2bbb0818258d284a4e49c1ad1f866dc9c2edd2eaecdd966bc5bd0cf3c",
+      "bytes": 17166
+    },
+    "tests/integration/test_memory_variants.py": {
+      "sha256": "4ec99cc9d34d6b62da7268f4455ac9de9c7c4b18464d7a159ea4a0ab6b9bc581",
+      "bytes": 16482
+    },
+    "tests/integration/test_unicorn_reference.py": {
+      "sha256": "20c0b4090a952c23f0a6eec1164db985170eea1086c35670fc5bae3fd8fe9fcd",
+      "bytes": 16649
+    }
+  },
+  "sources_unchanged": true,
+  "tests": 786,
+  "test_suites": 23,
+  "skipped": 0,
+  "failed_commands": [],
+  "initial_attempt": "suites.json",
+  "history_retry": "history-retry.json"
+}

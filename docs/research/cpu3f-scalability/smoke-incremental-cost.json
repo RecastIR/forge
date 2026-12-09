@@ -1,0 +1,48 @@
+{
+  "source_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+  "scope": "three independent interpreters without optional Unicorn, modeling existing early quality-linux step; task CPU-heavy work idle; no filesystem cache eviction",
+  "rows": [
+    {
+      "script": "test_campaign.py",
+      "samples": [
+        {
+          "seconds": 0.6272215679996407,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.488s\n\nOK (skipped=2)\n"
+        },
+        {
+          "seconds": 0.5877197950003392,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.466s\n\nOK (skipped=2)\n"
+        },
+        {
+          "seconds": 0.5591459550000764,
+          "exit_code": 0,
+          "output": "............................s..s\n----------------------------------------------------------------------\nRan 32 tests in 0.431s\n\nOK (skipped=2)\n"
+        }
+      ],
+      "median_seconds": 0.5877197950003392
+    },
+    {
+      "script": "test_qualification_scalability.py",
+      "samples": [
+        {
+          "seconds": 0.10403322299998763,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.021s\n\nOK\n"
+        },
+        {
+          "seconds": 0.14148466999995435,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.021s\n\nOK\n"
+        },
+        {
+          "seconds": 0.1162914980000096,
+          "exit_code": 0,
+          "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.021s\n\nOK\n"
+        }
+      ],
+      "median_seconds": 0.1162914980000096
+    }
+  ]
+}

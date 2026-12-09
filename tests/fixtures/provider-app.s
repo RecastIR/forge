@@ -20,7 +20,8 @@
 # Output, one LF-terminated line each, with lowercase zero-padded hexadecimal:
 #   provider-pair/1 app=<16> total=<16> ref=<16> add=<16> self=<16>
 #   provider-pair/1 sum=<8> read=<8>
-# app is the RIP-relative address of entry. total and add are the import slot
+# app is the RIP-relative address of the generated process entry, not the program
+# entry that it calls. total and add are the import slot
 # values, ref and self the provider results, sum the provider_add result and read
 # the 32-bit value read through the data slot.
 
@@ -54,7 +55,7 @@ entry:
     movq __imp_provider_add(%rip), %rdi
     callq *__imp_provider_self(%rip)
     movq %rax, %r12
-    leaq entry(%rip), %r13
+    leaq forge_process_entry(%rip), %r13
 
     put_hex %r13, address_app, 16
     put_hex %rbx, address_total, 16

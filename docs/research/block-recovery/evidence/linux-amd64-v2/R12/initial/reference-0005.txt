@@ -1,0 +1,8 @@
+
+R12/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001005 <.data+0x5>:
+    1005:	c3                                              	ret

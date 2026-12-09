@@ -1,0 +1,8 @@
+
+R06c/merged-provenance/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001004 <.data+0x4>:
+    1004:	c3                                              	ret

@@ -15,6 +15,7 @@ namespace forge::test {
         constexpr uint32_t readWrite = readable | writable;
         constexpr uint32_t unrestricted = readable | writable | FORGE_RT_EXECUTE;
         constexpr uint64_t lowestUser = 0x10000, highestUser = 0x7ffffffeffff;
+        constexpr uint64_t allocationGranularity = 0x10000;
         constexpr uint64_t heapBudget = uint64_t{64} * 1024 * 1024, heapCharge = 256;
         constexpr uint64_t placementMaximum = 0x00007fffffffffff;
 
@@ -471,6 +472,82 @@ namespace forge::test {
                       [&](const ModelBacking &record) { return record.allocation == id; });
         heapHint = std::min(heapHint, address);
         heapUsage -= found->size + heapCharge;
+        allocations.erase(found);
+        return true;
+    }
+
+    ModelReservation MemoryModel::reserve(std::optional<uint64_t> requested, uint64_t size,
+                                          uint64_t &address) {
+        if (size == 0 || (size & modelPageMask)) {
+            return ModelReservation::Invalid;
+        }
+
+        uint64_t base = 0;
+
+        if (requested) {
+            base = *requested;
+
+            if (base % allocationGranularity || base < lowestUser || base > highestUser ||
+                size - 1 > highestUser - base) {
+                return ModelReservation::Invalid;
+            }
+
+            const bool overlaps = std::ranges::any_of(allocations, [&](const auto &allocation) {
+                return allocation.base <= base + (size - 1) && base <= allocation.last();
+            });
+
+            if (overlaps) {
+                return ModelReservation::Conflict;
+            }
+        } else {
+            base = vacant(size, allocationGranularity, lowestUser);
+
+            if (!base || size - 1 > highestUser - base) {
+                return ModelReservation::Exhausted;
+            }
+        }
+
+        if (lastIdentity == UINT64_MAX || lastBacking == UINT64_MAX) {
+            return ModelReservation::IdentitiesExhausted;
+        }
+
+        // Every byte is reserved without access; the view's ceiling restricts nothing.
+        assert(size <= maximumModelAllocation);
+        ModelAllocation reservation;
+        issueIdentity(reservation.id);
+        reservation.base = base;
+        reservation.size = size;
+        reservation.kind = ModelKind::Reservation;
+        reservation.commitment.assign(size, ModelCommitment::Reserved);
+        reservation.permissions.assign(size, 0);
+        reservation.omitted.assign(size / modelPage, false);
+
+        ModelBacking record;
+        issueBacking(record.id);
+        record.allocation = reservation.id;
+        record.size = size;
+        record.realized.assign(size, false);
+        views.push_back({base, size, record.id, 0, unrestricted});
+        backings.push_back(std::move(record));
+        allocations.push_back(std::move(reservation));
+
+        address = base;
+        return ModelReservation::Reserved;
+    }
+
+    bool MemoryModel::release(uint64_t base) {
+        const auto found = std::ranges::find_if(allocations, [&](const ModelAllocation &record) {
+            return record.kind == ModelKind::Reservation && record.base == base;
+        });
+
+        if (found == allocations.end()) {
+            return false;
+        }
+
+        const auto id = found->id;
+        std::erase_if(views, [&](const ModelView &view) { return found->contains(view.start); });
+        std::erase_if(backings,
+                      [&](const ModelBacking &record) { return record.allocation == id; });
         allocations.erase(found);
         return true;
     }

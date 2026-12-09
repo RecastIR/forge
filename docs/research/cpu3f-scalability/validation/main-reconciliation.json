@@ -1,0 +1,149 @@
+{
+  "schema": "forge.cpu3f-main-reconciliation.v1",
+  "measured_baseline": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "accepted_main": "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+  "accepted_tracks": [
+    "CONC.2a PR87",
+    "MEM.2b.1 PR82",
+    "REC.1a PR89"
+  ],
+  "accepted_inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 156,
+    "active_contracts": 18
+  },
+  "merged_inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 161,
+    "active_contracts": 18
+  },
+  "accepted_contracts_and_transitions_preserved": true,
+  "new_transitions": [
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.v5",
+      "from_sha256": "a24a525e2c7aa2b3629de7ff073024ac991f64080c72204dcecada960a01010e",
+      "to_id": "managed.crossing-rejection.v6",
+      "to_sha256": "82f9cf3bf69b9fec15ea4c8681383147f475bd1b1dda1d5a1e9eb8df61aa52d7",
+      "changed_sources": [
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_observations.py"
+      ]
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.v5",
+      "from_sha256": "6dc2a2f404a75be0d3819a2ef13b8fa98fa8ca8f0682a86f34f15420f47687d3",
+      "to_id": "managed.exact-width.v6",
+      "to_sha256": "598838a09387c029bbb1968e908e7af4a7389730567cf127dcd79826a986ed88",
+      "changed_sources": [
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_observations.py"
+      ]
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.v5",
+      "from_sha256": "d5922c69aa1b085cf97e6dced79ff58a03d85d0699580fb17e9dc2c72e717acc",
+      "to_id": "managed.prior-store.v6",
+      "to_sha256": "9a87514deac70e0b61f4e2257b9aa9a32313823c9f88e1e4112a9efa5bc107d0",
+      "changed_sources": [
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_observations.py"
+      ]
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.v5",
+      "from_sha256": "9fb385cf82a43766141b0be46c4502d967ac08859c7f8813c9586c1080a8f0ed",
+      "to_id": "managed.rep-progress.v6",
+      "to_sha256": "628dcee4b31fcf1c81342d4ed97863707c10119b020b8cc19cfd094eaa624d0b",
+      "changed_sources": [
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_observations.py"
+      ]
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.v5",
+      "from_sha256": "047416005535be3587124ac13825450cfdbb9760334b93572bc11819917ba0da",
+      "to_id": "managed.scalar-faults.v6",
+      "to_sha256": "9c46f5bf69bca231dafff615754bd7fc4fa16119ac22c5b9c5fa1b659761388d",
+      "changed_sources": [
+        "tests/differential/qualification.py",
+        "tests/differential/qualification_observations.py"
+      ]
+    }
+  ],
+  "unpublished_branch_v5": "Superseded draft only; no branch v5 body replaces an accepted main v5. Preliminary branch captures remain bound to their actual commits and are not final-main qualification.",
+  "test_memory_dependencies_resolution": "Exact accepted main content; preserves explicit v1-v4 digests and resolves active successors by case.",
+  "validation_commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "b06c66cd9e666cdee283a2a3d5b68b6f16344db0",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.28337697599999956,
+      "path": "docs/research/cpu3f-scalability/validation/main-structural-report.json.gz",
+      "sha256": "efff76f771bab3ab5032f3834620b6fdb08cd8ee1acb26baf12ca6ddf8a2d884",
+      "bytes": 77405,
+      "validation_failures": [],
+      "raw_sha256": "04a6b7631c9ced7e72c0aa0976260395ac5bc6cbde1baa6c37ad35544e7f46c2",
+      "raw_bytes": 2247995
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_memory_dependencies.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.513044529000126,
+      "path": "docs/research/cpu3f-scalability/validation/reconciled-test_memory_dependencies.log",
+      "sha256": "0ec11f14cb5b48841af2f4c04d6c8497229e148d1bb52bf7313a9d032286ef42",
+      "bytes": 2763,
+      "tests": 16,
+      "unittest_seconds": 4.369,
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.3425195410000015,
+      "path": "docs/research/cpu3f-scalability/validation/reconciled-test_qualification.log",
+      "sha256": "3314f8661746102f65118195962028b9316422b214c461fb35ffcb956ca26482",
+      "bytes": 175,
+      "tests": 76,
+      "unittest_seconds": 6.227,
+      "skipped": 0
+    }
+  ],
+  "publication_relationship": {
+    "published_revision": "7d570cc8ff4820cad84413bd92d5d81d9e3a1acd",
+    "equivalent_local_revision": "e8e8de8b5e6a5bb5fb8dc9fed958e8ae499ee25a",
+    "complete_tree": "62fb50b32000908dc2f006da02ad5e65d33fc3da",
+    "scope": "Exact whole-tree equality independently checked. Prior recorded execution revisions and dirty snapshots remain unchanged; no premerge679-test run is relabeled as published-tree execution."
+  },
+  "focused_validation_source_identities": {
+    "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+    "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+    "tests/differential/qualification-associations.json": "89d10107482bc89c64e52c01000408718d93b58017751bef5efd3d654f36a36c",
+    "tests/differential/qualification-baseline.json": "d0270cd89168f8e7ae1eaddf26d3dca75aaa70a25146609e05e3ecb6ead6419e",
+    "tests/differential/test_qualification.py": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+    "tests/differential/test_memory_dependencies.py": "5ef9e16b15b58f186c5bf2d36d98eeea4d6d085cb64c3f427132bfd5807fbf44"
+  },
+  "focused_validation_source_note": "The focused structural/76-test/16-test commands ran on resolved merge working-tree contents before publication; these exact source identities are present in the published tree. Their original command reports are preserved."
+}

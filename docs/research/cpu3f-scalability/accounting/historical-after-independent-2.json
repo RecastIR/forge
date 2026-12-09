@@ -1,0 +1,103 @@
+{
+  "schema": "forge.cpu3f.accounting-profile.v1",
+  "semantic_evidence": false,
+  "workload": "historical",
+  "profiled": false,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "git": "git version 2.56.1"
+  },
+  "source_revision": "7fce6b2d246a72bc553bd00d5039f58a62e62135",
+  "working_tree": " M docs/research/evidence_revisions.py\n M docs/research/test_evidence_revisions.py\n M tests/differential/qualification.py\n M tests/differential/qualification_observations.py\n M tests/differential/test_qualification.py\n?? docs/research/cpu3f-scalability/\n?? tests/differential/campaign.py\n?? tests/differential/campaign_evidence.py\n?? tests/differential/campaign_execution.py\n?? tests/differential/profile_qualification.py\n?? tests/differential/test_campaign.py\n?? tests/differential/test_qualification_scalability.py\n",
+  "inventory": {
+    "claims": 26,
+    "obligations": 139,
+    "retained_contracts": 138,
+    "active_contracts": 18,
+    "source_sha256": {
+      "tests/differential/qualification-associations.json": "af369a03744d613c20f4cca07d4bab54db2d491ac08219c1086f3fa9884b4a02",
+      "tests/differential/qualification-baseline.json": "99d2acf656468c321fd3cfd7991b2ee04c196f03bf2a59aedb39ab6b5e66f1fb",
+      "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+      "tests/differential/test_qualification.py": "a4a8c547e5cda40b57258ef4b2dd2fdc137075ba8eb355170f1f34927eb657a7",
+      "docs/research/evidence_revisions.py": "41feb4482cec8f4883aadff8d0733242f2a4ab5ddea0161c4d8be1bf2d1ddb84"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "process_phase": "first-in-process",
+      "duration_seconds": 2.0329233689999455,
+      "peak_rss_kib_process_high_water": 32364,
+      "outcome": {
+        "report_bytes": 3053006,
+        "incomplete": false,
+        "report_sha256": "4759ea8969014cbac4b8e7b227b1ab75eb4ceae4ddaff7bede0baa4aa6c07300"
+      },
+      "operations": {
+        "open_operations": 1798,
+        "sha256_constructions": 4073,
+        "sha256_constructor_input_bytes": 16657519,
+        "subprocesses": 672
+      },
+      "subprocess_commands": {
+        "git -C": 659,
+        "git diff": 5,
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I": 4,
+        "git ls-files": 4
+      },
+      "distinct_opened_paths": 273,
+      "top_opened_paths": [
+        [
+          "/workspace/scratch/55a0b194ac90/forge/docs/research/guest-instruction-qualification/pilot.s",
+          31
+        ],
+        [
+          "docs",
+          4
+        ],
+        [
+          "research",
+          4
+        ],
+        [
+          "guest-instruction-qualification",
+          4
+        ],
+        [
+          "tests",
+          4
+        ],
+        [
+          "integration",
+          4
+        ],
+        [
+          "differential",
+          4
+        ],
+        [
+          "support",
+          4
+        ],
+        [
+          "tools",
+          4
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/native_inputs.py",
+          3
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/integration/pe_layout.py",
+          3
+        ],
+        [
+          "/workspace/scratch/55a0b194ac90/forge/tests/differential/comparison.py",
+          3
+        ]
+      ]
+    }
+  ]
+}

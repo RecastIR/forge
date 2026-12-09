@@ -35,6 +35,7 @@ FILES = (APPLICATION, PROVIDER, *CONTROLS)
 
 MOV_RAX_RIP = bytes.fromhex("488b05")
 LEA_RAX_RIP = bytes.fromhex("488d05")
+LEA_R13_RIP = bytes.fromhex("4c8d2d")
 RETURN_ZERO = bytes.fromhex("31c0c3")
 IMAGE_DIRECTORIES = ("ExportTable", "ImportTable", "ResourceTable", "ExceptionTable", "CertificateTable",
                      "BaseRelocationTable", "Debug", "TLSTable", "LoadConfigTable", "BoundImport", "IAT",
@@ -223,7 +224,7 @@ class Image:
         return [r["rva"] for r in self.facts["relocations"] if r["type"] == "DIR64"]
 
     def rip_target(self, rva, opcode):
-        """Return the RIP-relative target of a 7-byte RAX load or LEA at rva."""
+        """Return the RIP-relative target of a 7-byte load or LEA at rva."""
         instruction = self.read(rva, 7)
         if instruction[:3] != opcode:
             raise ShapeError(f"{self.name}: expected {opcode.hex()} at RVA {rva:#x}, found {instruction.hex()}")
@@ -273,6 +274,14 @@ def check_application(checks, app):
                    "application: entry is not in executable .text")
     checks.require([s["name"] for s in facts["sections"]] == [".text", ".rdata", ".data", ".pdata"],
                    "application: unexpected section set")
+    # The reference subtracts the PE process-entry RVA from the reported address.
+    # The generated ExitProcess wrapper makes that distinct from the program entry.
+    text = app.section_named(".text")
+    code = app.read(text["rva"], text["virtual_size"])
+    if checks.require(code.count(LEA_R13_RIP) == 1, "application: expected one reported-address LEA"):
+        offset = code.index(LEA_R13_RIP)
+        target = app.rip_target(text["rva"] + offset, LEA_R13_RIP)
+        checks.require(target == facts["entry_rva"], "application: reported address is not the process entry")
 
 
 def check_provider(checks, provider, *, machine="IMAGE_FILE_MACHINE_AMD64", exports=EXPORTS, relocatable=True):

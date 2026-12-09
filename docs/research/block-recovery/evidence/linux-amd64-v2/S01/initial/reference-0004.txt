@@ -1,0 +1,8 @@
+
+S01/initial/input.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000004004 <.data+0x4>:
+    4004:	eb 02                                           	jmp    0x4008

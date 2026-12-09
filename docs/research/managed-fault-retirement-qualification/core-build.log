@@ -1,0 +1,118 @@
+[  0%] Building CXX object tests/CMakeFiles/forge_native_harness.dir/support/native_harness.cpp.o
+[  1%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/runtime.cpp.o
+[ 27%] Built target forge_core
+[ 27%] Building CXX object tests/CMakeFiles/register_state_harness.dir/support/register_state.cpp.o
+[ 27%] Built target register_state_harness
+[ 27%] Building CXX object tests/CMakeFiles/integer_semantics.dir/unit/integer.cpp.o
+[ 27%] Built target forge_native_harness
+[ 27%] Building CXX object tests/CMakeFiles/asm_info_lifetime.dir/unit/asm_info.cpp.o
+[ 29%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/address_space.cpp.o
+[ 30%] Linking CXX executable asm_info_lifetime
+[ 30%] Built target asm_info_lifetime
+[ 31%] Building CXX object tests/CMakeFiles/input_lifetime.dir/unit/input.cpp.o
+[ 33%] Linking CXX executable integer_semantics
+[ 33%] Built target integer_semantics
+[ 34%] Building CXX object tests/CMakeFiles/executable_contract.dir/unit/executable.cpp.o
+[ 34%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/registration.cpp.o
+[ 36%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/guest_memory.cpp.o
+[ 37%] Linking CXX executable input_lifetime
+[ 37%] Built target input_lifetime
+[ 38%] Building CXX object tests/CMakeFiles/recovery_contract.dir/unit/recovery.cpp.o
+[ 40%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/realization_replay.cpp.o
+/workspace/scratch/68a2e37275c8/forge/runtime/src/core/realization_replay.cpp:157:52: warning: missing field 'first' initializer [-Wmissing-designated-field-initializers]
+  157 |             Fold fold{.backing = id, .range = range};
+      |                                                    ^
+/workspace/scratch/68a2e37275c8/forge/runtime/src/core/realization_replay.cpp:164:55: warning: missing field 'first' initializer [-Wmissing-designated-field-initializers]
+  164 |             Fold fold{.allocation = id, .range = pages};
+      |                                                       ^
+2 warnings generated.
+[ 40%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/page_protection.cpp.o
+[ 40%] Linking CXX executable executable_contract
+[ 41%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/image_query.cpp.o
+[ 41%] Built target executable_contract
+[ 43%] Built target lift_contract
+[ 43%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/critical_section.cpp.o
+[ 44%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/dynamic_tls.cpp.o
+[ 45%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/virtual_query.cpp.o
+[ 45%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/virtual_protect.cpp.o
+[ 47%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/heap.cpp.o
+[ 47%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/process_state.cpp.o
+[ 48%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/standard_streams.cpp.o
+[ 48%] Linking CXX executable recovery_contract
+[ 50%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/format.cpp.o
+[ 50%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/fatal.cpp.o
+[ 50%] Built target recovery_contract
+[ 51%] Building CXX object tests/CMakeFiles/lift_command.dir/unit/lift_command.cpp.o
+[ 52%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/initterm.cpp.o
+[ 54%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/termination.cpp.o
+[ 54%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/msvcrt.cpp.o
+[ 55%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/math_error.cpp.o
+[ 55%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/process_heap.cpp.o
+[ 56%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/crt/crt_parameters.cpp.o
+[ 56%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/commands/lift_execution.cpp.o
+[ 58%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/analysis_input.cpp.o
+[ 59%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/startup_info.cpp.o
+[ 59%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/services.cpp.o
+[ 59%] Building CXX object tests/CMakeFiles/lift_command.dir/__/cli/src/diagnostic.cpp.o
+[ 61%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/console.cpp.o
+[ 62%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/standard_handles.cpp.o
+[ 62%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/platform/darwin/io.cpp.o
+[ 63%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/platform/darwin/wait.cpp.o
+[ 63%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/managed_process.cpp.o
+[ 65%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/core/process.cpp.o
+[ 66%] Building CXX object runtime/CMakeFiles/forge_runtime.dir/src/compat/win32/process_parameters.cpp.o
+[ 68%] Linking CXX executable lift_command
+[ 68%] Linking CXX static library ../libforge_runtime.a
+[ 68%] Built target forge_runtime
+[ 69%] Building CXX object runtime/CMakeFiles/forge_startup.dir/src/startup.cpp.o
+[ 70%] Building CXX object tests/CMakeFiles/runtime_query_probe.dir/__/runtime/src/core/image_query.cpp.o
+[ 70%] Linking CXX static library ../libforge_startup.a
+[ 70%] Built target forge_startup
+[ 72%] Building CXX object tests/CMakeFiles/runtime_transfer_probe.dir/__/runtime/src/core/guest_memory.cpp.o
+[ 72%] Built target lift_command
+[ 73%] Building CXX object tests/CMakeFiles/runtime_process_admission.dir/unit/runtime_process_admission.cpp.o
+[ 73%] Built target runtime_query_probe
+[ 75%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/unit/runtime_memory_qualification.cpp.o
+[ 75%] Built target runtime_transfer_probe
+[ 76%] Building CXX object tests/CMakeFiles/runtime_sleep_adapter.dir/unit/runtime_sleep_adapter.cpp.o
+[ 76%] Building CXX object tests/CMakeFiles/runtime_sleep_adapter.dir/__/runtime/src/platform/darwin/wait.cpp.o
+[ 77%] Linking CXX executable runtime_sleep_adapter
+[ 77%] Built target runtime_sleep_adapter
+[ 79%] Building C object tests/CMakeFiles/runtime_c_smoke.dir/integration/runtime_smoke.c.o
+[ 80%] Linking CXX executable runtime_c_smoke
+[ 80%] Built target runtime_c_smoke
+[ 80%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime.cpp.o
+[ 80%] Building CXX object tests/CMakeFiles/runtime_process_admission.dir/unit/runtime_retirement.cpp.o
+/workspace/scratch/68a2e37275c8/forge/tests/unit/runtime.cpp:60:27: warning: implicit conversion changes signedness: 'unsigned int' to 'int' [-Wsign-conversion]
+   60 |         action.sa_flags = SA_RESETHAND;
+      |                         ~ ^~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/bits/sigaction.h:67:23: note: expanded from macro 'SA_RESETHAND'
+   67 | # define SA_RESETHAND 0x80000000 /* Reset to SIG_DFL on entry to handler.  */
+      |                       ^~~~~~~~~~
+[ 81%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/unit/runtime_memory_replay.cpp.o
+[ 83%] Building CXX object tests/CMakeFiles/runtime_process_admission.dir/support/allocation_injection.cpp.o
+1 warning generated.
+[ 84%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_memory.cpp.o
+[ 84%] Linking CXX executable runtime_process_admission
+[ 84%] Built target runtime_process_admission
+[ 84%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_process.cpp.o
+[ 86%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_console_process.cpp.o
+[ 87%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_write.cpp.o
+[ 87%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/unit/runtime_memory_traces.cpp.o
+[ 87%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_startup_info.cpp.o
+[ 88%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_page_protection.cpp.o
+[ 90%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/unit/runtime_service_state.cpp.o
+[ 90%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_memory_query.cpp.o
+[ 90%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/support/allocation_injection.cpp.o
+[ 91%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_math_error.cpp.o
+[ 93%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/support/memory_model.cpp.o
+[ 94%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_critical_section.cpp.o
+[ 95%] Building CXX object tests/CMakeFiles/runtime_memory_qualification.dir/support/memory_trace.cpp.o
+[ 95%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_dynamic_tls.cpp.o
+[ 95%] Linking CXX executable runtime_memory_qualification
+[ 97%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_address_space.cpp.o
+[ 97%] Built target runtime_memory_qualification
+[ 98%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_commitment.cpp.o
+[ 98%] Building CXX object tests/CMakeFiles/runtime_contract.dir/unit/runtime_page_state.cpp.o
+[100%] Linking CXX executable runtime_contract
+[100%] Built target runtime_contract

@@ -1,0 +1,387 @@
+{
+  "kind": "source-inspection-inventory",
+  "task": "REC.1",
+  "baseline_revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "research_date": "2026-12-08",
+  "research_timezone": "America/New_York",
+  "scope": "Source/contract assessment only. Experimental producer and executed results are separately bound in specimen and pilot receipts. No external tool was executed as evidence except those explicitly captured there.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "b2e603ae8b8a3104b42fd1a39f41f1f44410f7f0",
+      "sha256": "34c36cad6e9108b866296ec56e486755f29fd91b12dd77fac2face87bf654067",
+      "bytes": 20277,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "cli/src/analysis_input.cpp",
+      "git_blob": "1cb30d4f4aad447db77807f6fd5f44c93460c15a",
+      "sha256": "b7d644d1a5b8c4e6c37d070b8d9c01c30a7e4d1f44f882830fc9ba19af74f7c1",
+      "bytes": 817,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/analysis/analysis.cpp",
+      "git_blob": "754291fea68c70d13c23129f0bfaa0fed8e53f97",
+      "sha256": "68d4b87f6894088ef8f0a06459e75bc3d38dea421927b9a3d4c202e7f1db1b89",
+      "bytes": 11683,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/analysis/analysis.h",
+      "git_blob": "00e754efd4f0293d6d84df0d32c60b0b1411dd9a",
+      "sha256": "682ef8f3fc1f54826ca8cfd9001ea12cc8c06bd308c2d6b9a1b7940a07d19a60",
+      "bytes": 2837,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/diagnostic.h",
+      "git_blob": "c1d995d9962a42b9a4ef3bcaa65bc17492e84e30",
+      "sha256": "926c2be8f3cd8aa8cd9f0c743c497ebfd2e059e06da0323e288f80c3d77f7025",
+      "bytes": 2012,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/call_flow.cpp",
+      "git_blob": "1256e573aace1077c2eacc3939e5cddb334399a6",
+      "sha256": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f",
+      "bytes": 7804,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/call_flow.h",
+      "git_blob": "2c72e927b4e79cc441549dc4e0eba75a35baf462",
+      "sha256": "0457544db8857539ef9ac769d292b74d44980c7e9a803bd4875f280ddb4b438b",
+      "bytes": 2143,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/cfg.cpp",
+      "git_blob": "f7052a70c2192ccc5c63b6f976586ba6052b8479",
+      "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a",
+      "bytes": 41049,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/cfg.h",
+      "git_blob": "49ad0f80fbcfe22d782afd9f7d096f033a641e82",
+      "sha256": "aa49b503bab9fd4b3fcdd0dba8b0d1adb9e3ba986ac8c31020200728ad633172",
+      "bytes": 5619,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/execution_checks.cpp",
+      "git_blob": "79ea96bf8b32290eac98f466d987bca7ea97e1e9",
+      "sha256": "2ba8e47fe02dc3e8820fabb7c1282a94c56e02a8749e55341a6456babdaeadc2",
+      "bytes": 9325,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/execution_context.cpp",
+      "git_blob": "a93ebc2eecbe08a8eebc4765bc8fdbbff0e36830",
+      "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+      "bytes": 19770,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/execution_context.h",
+      "git_blob": "8c031c4b5c12f14c5ded05fde968961d64af2bd3",
+      "sha256": "b8e723f13d3957595383b818b5a5cd5f8b60525e2946f70a094a5fc77b137f20",
+      "bytes": 2700,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/group_analysis.cpp",
+      "git_blob": "eabf8d82d3323785c728dfe130e878ea283c5911",
+      "sha256": "dcac1b1ba324ca0f55258d96da5031ba4372c47f7672f39504ae5e46b5cbb9f7",
+      "bytes": 53647,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/group_analysis.h",
+      "git_blob": "9db811b467282815f99a2e13b6d38b487879757e",
+      "sha256": "6c78a4e90ba43932f2edbb24be6fc09a27cff42a8461609c795439ee335dfe93",
+      "bytes": 1545,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/image_memory.cpp",
+      "git_blob": "b4a07ffec455b4cb09fb2b9706e9d800a8a37631",
+      "sha256": "37fc6d11d0aa7d5b06103df13672521ede87cb0d5011145bd2a964882c1ee48a",
+      "bytes": 60760,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/leaf_recovery.cpp",
+      "git_blob": "74bcd501fb9342839f2be41785911fda0b2fb869",
+      "sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b",
+      "bytes": 15368,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/leaf_recovery.h",
+      "git_blob": "6ab3591dcab079734f3a8f4747ba7f85103d0c5e",
+      "sha256": "91f421c46bbfa7b1e2279a38922cf5350799977e55598b072e75032020e826b9",
+      "bytes": 1240,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/lift.cpp",
+      "git_blob": "1c76e4a97a8f8c0c0d5bed3e532490a072fec90f",
+      "sha256": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+      "bytes": 66055,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/lift.h",
+      "git_blob": "7afa9ee501e0ce1efeeb3c1329ec5bb352046416",
+      "sha256": "1c5ff9c67e76b299b0a5d858a09d9d1d9d9873fbc7bf056e62d69ed9be3ee757",
+      "bytes": 5531,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/recovery.cpp",
+      "git_blob": "a6be04b0ee3681fe111ec1aab11286d19806cafd",
+      "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+      "bytes": 75769,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/lift/recovery.h",
+      "git_blob": "f77063c1166b0c45690c5dab1cd1fcf0e0348b3b",
+      "sha256": "c95a42c507b965d5ff6810710d9ecfebf5521711206db906f56ff0f1a77be7ec",
+      "bytes": 11363,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/output/executable.cpp",
+      "git_blob": "9eb7341b94d01a3fd539df3388c4590fddb8d91d",
+      "sha256": "7f872b6f6a2ba41cc769715a0deae1ca0a485508d668e877a2b66ccd7af04470",
+      "bytes": 11869,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/output/publication.cpp",
+      "git_blob": "dafab1ba5dd2e73059407cbaef482ee2dbb4b7a1",
+      "sha256": "6d72bce6df7aebcf307c493848aec9350af856f6c75065f11c22d2baeff0e735",
+      "bytes": 6330,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/pe/image.h",
+      "git_blob": "b4c6bbab212806b54040344f2753a72ad8be69a7",
+      "sha256": "5e0ef585b1687d471b4e7eb02f12b0b08cb04d47c8007feda31d16d40ff098fc",
+      "bytes": 8554,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/pe/input.cpp",
+      "git_blob": "990d597f7ef182c0fcf86828d5d899c6ccaa4291",
+      "sha256": "45f617d3c34c7cdde462e899381c35b1a8e993844dc6ea000249a414df4559a3",
+      "bytes": 2880,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/pe/input.h",
+      "git_blob": "351d71a2ae9342af7f88f8bc57e30aa6d9057f63",
+      "sha256": "92aef19d3ceef56a2b40872295f0595a3a7745639c6c0462aefe0ed2fe8bce23",
+      "bytes": 979,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "compiler/src/pe/pe.cpp",
+      "git_blob": "f122b567905fb3ed97369a417a9a1e45bb21bd51",
+      "sha256": "861263f28d43201336052529ed2e9867dac061834277145dda834bdefed81d82",
+      "bytes": 68541,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/design-guide.md",
+      "git_blob": "719f4ba2dd58b3dc6e1ac43199bc589fb7b4578a",
+      "sha256": "cacd7101405635f4e95cd2270e560d23f4847001fb260b3fb9fdf3f684b7c5b4",
+      "bytes": 25319,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/guest-memory-architecture.md",
+      "git_blob": "8500c1bf9e4f9aa45649d5ee526df1024172db13",
+      "sha256": "87c24a36ba079844e1f41af5e7a5808ea84e4481c176df75e7d58aee99d8e48b",
+      "bytes": 335659,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/instruction-qualification.md",
+      "git_blob": "2c5af93a9a7592032b214bf82c1a4794f5ee0bbb",
+      "sha256": "7ffc5fe1aa488638016995ef2872523cde8bc5cba149041f382c951d3669f9b3",
+      "bytes": 50962,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/program-architecture.md",
+      "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+      "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+      "bytes": 90885,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/binary-modification-contracts.md",
+      "git_blob": "552d69a107dca624dbd8afdf97cd285f3dec111c",
+      "sha256": "6d0c2ca8fbfa7431e0f36de114a3eaed961df4fb9239e04b116e8b58f0239c38",
+      "bytes": 41292,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/binary-modification-preservation.md",
+      "git_blob": "1b9ec4c338fb0c310c20b984cd49febe3e5df7cd",
+      "sha256": "d83ded8c05f0d48c446404380c18bc31c3615ce4675e4dadd0b074b2defa0aaa",
+      "bytes": 67764,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/compilation-unit-architecture.md",
+      "git_blob": "ece14be73aed0c33f8702a72ebb5cbfc452bcb50",
+      "sha256": "8373e264c2c39318a6e3aa45a8fefc6a79fee601b50ff3cd82f9cbd3c53f0c81",
+      "bytes": 37725,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/compilation-unit-contracts.md",
+      "git_blob": "216d13618bf9139921a8e401da7ae8182a8d6732",
+      "sha256": "ebc91d4a5e57e4bf9b2c6274da71b00686991259db9742814ebbc6d63b100852",
+      "bytes": 52445,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/compilation-unit-decisions.md",
+      "git_blob": "4375334970e7d3853519740ed3665560f83f3348",
+      "sha256": "f4cac39ac602ae254d5c98696497bf25e055327632316cb1aa679eab3c7878c9",
+      "bytes": 27436,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/daisy-comparative-investigation.md",
+      "git_blob": "27c89cbcd4f9bf4c6582d7b3d84bbdba16112d0c",
+      "sha256": "f29a04ccb6f97ae00c2e01f9a158790d2a410a9ab970f6d9a39a6a1f5c35e159",
+      "bytes": 126164,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/evidence-revisions.md",
+      "git_blob": "c2585cdbb078e0f0e4c15cfee5053b7a9ae973ac",
+      "sha256": "8f2d0d38ec67a521c41d6c44b2e5272c840e4efb6fdb160c39dfca1b7edf55eb",
+      "bytes": 5580,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/guest-architecture-extensibility.md",
+      "git_blob": "0490b400d1304df95de5e2128d85eed1d85d0af9",
+      "sha256": "abbe75676b2a76b9dde37c55693a55132636902e2271423204e2a11e9c27ccee",
+      "bytes": 57792,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/guest-cpu-architecture.md",
+      "git_blob": "80422f6beb932f5e00d3bcab2cc15a25c69af202",
+      "sha256": "ce127361e17497b1c311c62c6ad319706091aa8c3e6c4eaa529731fcf4890e38",
+      "bytes": 130859,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/guest-execution-state-research.md",
+      "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+      "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+      "bytes": 93503,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/managed-fault-effect-qualification.md",
+      "git_blob": "a09a9531319b4612f3f33ef1d74b90c43384de99",
+      "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+      "bytes": 26750,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/research/pcrecomp-comparative-investigation.md",
+      "git_blob": "1c959a332a841956cd224bcee1c3a040b96e8346",
+      "sha256": "41534b35bf0ff015873dbcc4b50c025c9989c7fdbaa84f0303c761c39ba5315b",
+      "bytes": 34072,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "docs/runtime-architecture.md",
+      "git_blob": "fdbba2b57753d56730aad0c71e0d1cb27faa2b5c",
+      "sha256": "9505910630019c074102f3dbca73cbc767912f324ca2591148b9638f02a465dd",
+      "bytes": 157672,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tests/differential/fixtures/functions/call_leaves.S",
+      "git_blob": "f0e0ffbedd9fc2d34b697c8c2b3e8a8af3d26954",
+      "sha256": "f5e96150652985bce58273fe727ccfe75039eae386d7065b5ead1ce139121794",
+      "bytes": 784,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tests/fixtures/generate.py",
+      "git_blob": "01502f764768bdd74b4e6c00d3c8a7202d20b792",
+      "sha256": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+      "bytes": 41490,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tests/fixtures/leaf-range.s",
+      "git_blob": "dd0eec92b51d82340e753812b5c47ef18dfc9518",
+      "sha256": "f91483020c990a20c915d4955547d2ca4afbe32da4e26e4a4b3baf77cd6b6521",
+      "bytes": 264,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tests/integration/test_functions.py",
+      "git_blob": "61951101e951e83ebd9d27f51ea4d4e4a12d0b05",
+      "sha256": "fa4cd6e58b6cdeb4b59c0f8a526937e5f311b52ab35521b812091ca86dcd0437",
+      "bytes": 72997,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tools/go.mod",
+      "git_blob": "326499b43b18708979819486413f0839e4835f96",
+      "sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+      "bytes": 68,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    },
+    {
+      "path": "tools/internal/research/identity.go",
+      "git_blob": "f24c80ed3a30987ed30f8968dc70840d7f2c169a",
+      "sha256": "b61dd10dad359c4ce68d611faeb95ca32dbd769d7f2ac00e71331b20cf9fbb81",
+      "bytes": 5658,
+      "inspection_scope": "Selected declarations, control paths or contract sections cited by the research; not a claim of whole-file execution qualification."
+    }
+  ],
+  "external_primary_sources": [
+    {
+      "id": "GTIRB-representation",
+      "url": "https://grammatech.github.io/gtirb/md_binary-representation.html",
+      "observed_document_version": "GTIRB v2.3.3",
+      "scope": "Code/data blocks share byte intervals; distinct block interpretations can overlap. Representation precedent only."
+    },
+    {
+      "id": "GTIRB-proxy",
+      "url": "https://grammatech.github.io/gtirb/md__proxy_block.html",
+      "observed_document_version": "GTIRB v2.3.3",
+      "scope": "External/unknown control-flow destinations represented without instruction storage."
+    },
+    {
+      "id": "GTIRB-functions",
+      "url": "https://github.com/GrammaTech/gtirb-functions",
+      "observed_document_version": "Mutable repository README consulted 2026-12-08",
+      "scope": "Functions represented through auxiliary information rather than core byte ownership."
+    },
+    {
+      "id": "revng-artifacts",
+      "url": "https://docs.rev.ng/references/artifacts/",
+      "observed_document_version": "Mutable official documentation consulted 2026-12-08",
+      "scope": "Initial root representation, CFG collection and later function isolation are distinct artifacts."
+    }
+  ],
+  "external_limitations": "Mutable primary documentation, consulted for design precedent only; not pinned implementation audits, tool performance measurements or execution qualification. No external source code incorporated."
+}

@@ -92,6 +92,10 @@ executable-cmp16mi.exe
 executable-cursor-call.exe
 executable-dynamic-tls-abi.exe
 executable-dynamic-tls.exe
+executable-execution-retirement-reference-callback.exe
+executable-execution-retirement-reference-direct.exe
+executable-execution-retirement-reference-indirect.exe
+executable-execution-retirement-reference-runtime.exe
 executable-forward-args.exe
 executable-forward-call.exe
 executable-headers.exe
@@ -116,6 +120,7 @@ executable-virtual-protect-origin.exe
 executable-virtual-protect-sections.exe
 executable-virtual-protect-split.exe
 executable-virtual-protect.exe
+execution-retirement-reference.json
 hello.exe
 provider-app.exe
 provider-arm64.dll

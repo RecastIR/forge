@@ -22,32 +22,90 @@ def value_digest(value):
 
 def owner_identities(contract, root=None):
     """Hash the selected case-owned entries without copying their contents."""
+    return owner_identities_many([contract], root)[0]
+
+
+def owner_identities_many(contracts, root=None):
+    """Read shared dependencies once in this invocation's owned snapshot.
+
+    Nothing survives this call. A later invocation reads current files again,
+    including after failures, dirty edits, changed contracts or another root.
+    Only source/definition identities are shared; no validation or execution
+    outcome is memoized, and each contract retains its own exact source scope.
+    """
+    root = root or ROOT
+    contracts = tuple(contracts)
+    if not contracts:
+        return []
     from differential import case_definitions
 
-    root = root or ROOT
-    suite = root / "tests/differential"
-    catalog = load_catalog(suite)
-    definitions = case_definitions(catalog, root / contract["definition"]["path"])
-    fixture = contract["case"].removeprefix("differential/")
-    manifest = next((row for row in catalog if row.case["id"] == fixture), None)
+    ordinary = [row for row in contracts if not row["case"].startswith("managed/")]
+    catalog = load_catalog(root / "tests/differential") if ordinary else []
+    manifests = {row.case["id"]: row for row in catalog}
+    definitions = {path: case_definitions(catalog, root / path)
+                   for path in dict.fromkeys(row["definition"]["path"] for row in ordinary)}
     sources = {}
-    for path in contract["sources"]:
+    paths = dict.fromkeys(path for row in contracts for path in row["sources"])
+    for row in contracts:
+        if row["case"].startswith("managed/"):
+            paths["tests/integration/memory_events.py"] = None
+    for path in paths:
         source = root / path
         sources[path] = sha256(source.read_bytes()) if source.is_file() else None
-    return {
-        "sources": sources,
-        "manifest": None if manifest is None else {
-            "path": "tests/differential/" + manifest.path, "sha256": manifest.sha256},
-        "definitions": {build: value_digest(definitions[fixture, build])
-                        if (fixture, build) in definitions else None
-                        for build in contract["definition"]["configurations"]},
-        "inputs_sha256": value_digest(manifest.case["args"]) if manifest else None,
-    }
+
+    results, managed_definitions = [], {}
+    for contract in contracts:
+        selected_sources = {path: sources[path] for path in contract["sources"]}
+        configurations = contract["definition"]["configurations"]
+        if contract["case"].startswith("managed/"):
+            from qualification_evidence import managed_owner
+
+            name = contract["case"].removeprefix("managed/")
+            if name not in managed_definitions:
+                managed_definitions[name] = managed_owner().definition(name)
+            definition = managed_definitions[name]
+            path = "tests/integration/memory_events.py"
+            results.append({
+                "sources": selected_sources,
+                "manifest": {"path": path, "sha256": sources[path]} if sources[path] is not None else None,
+                "definitions": {config: value_digest({"profile": config, "definition": definition})
+                                for config in configurations},
+                "inputs_sha256": value_digest(definition),
+            })
+        else:
+            fixture = contract["case"].removeprefix("differential/")
+            manifest = manifests.get(fixture)
+            defined = definitions[contract["definition"]["path"]]
+            results.append({
+                "sources": selected_sources,
+                "manifest": None if manifest is None else {
+                    "path": "tests/differential/" + manifest.path, "sha256": manifest.sha256},
+                "definitions": {build: value_digest(defined[fixture, build])
+                                if (fixture, build) in defined else None for build in configurations},
+                "inputs_sha256": value_digest(manifest.case["args"]) if manifest else None,
+            })
+    return results
+
+
+def managed_identities(contract, root=None):
+    """Bind the existing managed integration owner and symbolic case matrix."""
+    return owner_identities(contract, root)
 
 
 def assess(contract, case, root=None):
     """A fresh execution does not approve changed observation semantics."""
-    current = owner_identities(contract, root)
+    return _assessment(contract, case, owner_identities(contract, root))
+
+
+def assess_many(contracts, cases, root=None):
+    """Assess one operation's contracts without retaining reusable success."""
+    contracts = tuple(contracts)
+    current = owner_identities_many(contracts, root)
+    return {contract["id"]: _assessment(contract, cases[contract["case"]], actual)
+            for contract, actual in zip(contracts, current)}
+
+
+def _assessment(contract, case, current):
     changes = []
 
     def compare(name, reviewed, actual):

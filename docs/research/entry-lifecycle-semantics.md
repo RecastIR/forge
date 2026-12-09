@@ -307,6 +307,11 @@ No production memory or resource ownership changes. In the research tooling:
 | L07u (job-built) | `job-built.json`: the source digest, the `cl` and `link` banners, `VCToolsVersion`, the Windows SDK version, the exact arguments, the exe digest, the `dumpbin /imports` DLL set (`VCRUNTIME140.dll` and the UCRT) and the run and attempt | A missing or invalid record makes L07u `unavailable-required` and the idle arm incomplete. L07u is never silently excluded. |
 | Experiment | `experiment.json`: run and attempt, environment, authority, arm, research commit and source digests, the producer identity, `SHA256SUMS`, artifact digest and compatibility, and the plan and host digests | Any field that does not reproduce |
 
+The Windows research job disables Git's `core.autocrlf` before checkout so its
+experiment-source bytes match the macOS producer. Local reproductions must also
+preserve the committed bytes: line-ending conversion changes the source digests
+and correctly fails admission before any guest launches.
+
 ### 12.2 Plan
 
 `entry_lifecycle.plan(manifest, environment, arm)` is the single inventory. The driver, the

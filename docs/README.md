@@ -58,10 +58,16 @@ provide the trace from source recommendations to the proposed composition.
 - [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
 - [pcrecomp, static recompilation and PC game preservation (COMP.2)](research/pcrecomp-comparative-investigation.md)
 - [Guest CPU architecture and multi-ISA extensibility (CPU.0)](research/guest-cpu-architecture.md)
+- [Block-oriented guest code recovery (REC.1)](research/block-oriented-code-recovery.md), with an isolated structural pilot, an existing shared-tail rejection and explicit translation/execution qualification gaps.
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Reference isolation, independent execution and architectural observations (CPU.3c)](research/cpu3c-implementation.md)
 - [Instruction-sequence semantics and LLVM optimization qualification (CPU.3d)](research/cpu3d-implementation.md)
+- [Architectural faults, memory events and partial effects (CPU.3e)](research/cpu3e-implementation.md), with the [capability readiness matrix](research/cpu3e-memory-fault-readiness.md) and [LLVM memory audit](research/cpu3e-llvm-memory-semantics.md)
+- [Managed memory evidence integrity and independent failure accounting (CPU.3e.1)](research/cpu3e1-evidence-integrity.md)
+- [Scalable deterministic and randomized qualification (CPU.3f)](research/cpu3f-scalability/README.md), with measured accounting costs, bounded input campaigns, replay and reduction controls, and explicit native acceptance limits.
+- [Opaque incoming RDI preservation investigation](research/cpu-opaque-rdi-investigation.md) records the separate supplemental discrepancy and the evidence needed to determine its production significance.
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
+- [Shared-scalar LLVM representation qualification (CONC.2a)](research/shared-scalar-memory/README.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
@@ -79,9 +85,11 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
 - [Guest networking, Winsock socket semantics and native execution (NET.1)](research/guest-networking-architecture.md), with [NET.1a qualification corrections](research/guest-networking-qualification/net1a-review.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
+- [Managed terminal fault propagation and retirement (EXEC.2b)](research/managed-fault-retirement-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
+- [Executable-content immutability and compiled-code coherence (MEM.G10)](research/mem-g10-executable-coherence.md)
 - [Resolver and region-cache measurements (MEM.1b.1)](research/region-cache-measurements.md)
 - [Backing storage and sparse commitment measurements (MEM.1b.2)](research/backing-storage-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)

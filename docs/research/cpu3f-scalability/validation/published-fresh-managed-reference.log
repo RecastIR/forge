@@ -1,0 +1,1 @@
+{"status": "passed", "cases": 17, "output": "/workspace/scratch/55a0b194ac90/forge/build/tmp/cpu3f-published-validation-reference.json", "bytes": 93624, "costs": {"reference_execution_seconds": 0.06826461200034828, "total_seconds": 0.15412155200010602}}

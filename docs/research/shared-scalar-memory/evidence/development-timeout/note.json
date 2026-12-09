@@ -1,0 +1,27 @@
+{
+  "classification": "exploratory development failure; not qualification evidence",
+  "observation": "one publication polling-budget exhaustion at width32 seq_cst checked to optimized; 1999 okay, 0 stale, 1 timeout",
+  "reason": "scheduler delay is an inference; no thread scheduling trace was captured",
+  "command": [
+    "build/tmp/shared-scalar-fixture/native-o2",
+    "--iterations",
+    "2000"
+  ],
+  "compiler": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/bd13824c319e/llvm23/bin\n",
+  "compile_flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion"
+  ],
+  "source_snapshot_matches_pre_edit_sha256": true,
+  "source_sha256": "523f5920c025f15a07c6a9497128ca70fc5310dad68116d680b4d3039c435f7f",
+  "original_binary_sha256": null,
+  "original_binary_limitation": "binary was rebuilt before this supplementary record; no original binary hash was captured",
+  "native_exit_status": null,
+  "stderr_limitation": "native stderr not separately retained; the enclosing shell also ran a Python assertion that failed on the receipt",
+  "correction": "bounded 2s monotonic deadline and secondary iteration bound; timeouts remain failed/incomplete, distinct from forbidden values"
+}
