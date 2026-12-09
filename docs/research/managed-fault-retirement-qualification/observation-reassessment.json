@@ -1,0 +1,171 @@
+{
+  "review_base": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "source": "tests/CMakeLists.txt",
+  "previous_source_sha256": "643a7146a1fba23fd46207f7bfa30fbcf39704dda53185fa77d0d6826f4d9435",
+  "current_source_sha256": "422da2b62152cb70d871da125c11bef4b402df11c35446823b690a3b2ffe3bf7",
+  "transitions": [
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v5",
+      "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "to_id": "ordinary.arithmetic.flag_add.v6",
+      "to_sha256": "08220888bef76855176d28290be3c4b7ae73a707b8a73ab6433e136a936ff5db",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v2",
+      "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "to_sha256": "3871f0d29a9568bfaf61818b25db58b551e3fdda4d31afe648bd3bf4de2224db",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "to_sha256": "52bd2ae3db8b1ec533db87abd0a6b80b64c9ad5c8381c090842fb29dce275f0f",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "to_sha256": "5debc80e69dee601ad20b1a78fb6c6fe6e99a148986a8ef46c5b85b8da5aed6f",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "to_sha256": "5a2b2ddf52b6e7850fc722acd19b5e23a6a145cd2e3aa7db149f8a708e7cb745",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "to_sha256": "1aeb7b0dd72eab0f6d9ced407ff6eeb6c2ee06a7bd17f8a0de67cf94f1be3db0",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v5",
+      "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "to_id": "ordinary.arithmetic.shift_dword.v6",
+      "to_sha256": "2047011e1f9531725b88ea0eb7a1ce8142ab1c83a566286f8fb3e93944a91083",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    }
+  ],
+  "affected_forms": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
+      "to_sha256": "396e7d3688774f88378cf09158a1e5b2748184730c332845365a8ef0da0b35d9",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
+      "to_sha256": "d10ee345b4e4c8ab09de77cadd0b60adffbcfac499e6473c605d90d1b533e8e5",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
+      "to_sha256": "7aa95a71c5a01605234872c5ba252038074d840a5bb4db71435995bfb6b4a923",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
+      "to_sha256": "3ee612fabe36d66ec76f202643866270cadb94f02b364a96d8266be5f96d898f",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
+      "to_sha256": "780e6f72858cec6a624652339ca0e2a83002b05493f5a9f8acc94f059b82bb3d",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
+      "to_sha256": "48159c150c6e267a1cb0de81dc246534327ff8e536fe9330bf529389ffb3e7a3",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
+      "to_sha256": "24190ab9cebdd9cffa019a0cbd26f6953799a9a2a98fbebf8613187a683a8bea",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
+      "to_sha256": "15e73632154e3f47f32527cfa1c88865a6bdaaf83392b18301dffb2ebcf7ec8d",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
+      "to_sha256": "6cfb5dd6518851c9180f9ecae2e10e2dc3d2db9703a5420e9b0e36590ef39427",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
+      "to_sha256": "c1921d1db6a43f598f17cd879f525729a59d863bc255f3dacf64ad9c2479f081",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
+      "to_sha256": "b3babb4a54a28556837ba0cf92209466d97b84f6107561b6a53bbb78b0f3b167",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
+      "to_sha256": "2cfffeaab81e155283b6a7d49df598402b61cbd5a36f35a8f1118606c7ef047e",
+      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+    }
+  ],
+  "prior_contracts_preserved": 20,
+  "only_changed_contract_fields": [
+    "id",
+    "sources.tests/CMakeLists.txt"
+  ],
+  "no_obligation_or_expectation_changes": true,
+  "verification": [
+    {
+      "command": "python3 -B tests/differential/test_coverage.py",
+      "status": "passed",
+      "tests": 48
+    },
+    {
+      "command": "python3 -B tests/differential/test_qualification_evidence.py",
+      "status": "passed-with-skip",
+      "tests": 64,
+      "skipped": 1,
+      "skip_reason": "Pinned Unicorn unavailable for real reference control; no independent reference execution claimed"
+    },
+    {
+      "command": "python3 -B tests/differential/test_qualification.py",
+      "status": "passed",
+      "tests": 74
+    },
+    {
+      "command": "python3 -B tests/differential/qualification.py --structural-only --base-ref 9860bc2 --format json",
+      "status": "passed",
+      "review_transitions": 19,
+      "active_observations": 7,
+      "active_observation_applicability": "unchanged"
+    }
+  ],
+  "prior_contract_order_preserved": true
+}

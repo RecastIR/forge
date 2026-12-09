@@ -1,0 +1,40 @@
+{
+  "classification": "portable rejection controls; no native execution",
+  "controls": [
+    {
+      "control": "source archive changed before historical import",
+      "diagnostic": "historical source archive differs from its pinned identity",
+      "status": "rejected"
+    },
+    {
+      "control": "native artifact changed",
+      "diagnostic": "retained native artifact differs from its authenticated GitHub digest",
+      "status": "rejected"
+    },
+    {
+      "control": "manifest identity changed while JSON interpretation stayed equal",
+      "diagnostic": "native run manifest does not belong to the retained reviewed Release artifact",
+      "status": "rejected"
+    },
+    {
+      "control": "stdout bytes changed under unchanged original manifest",
+      "diagnostic": "direct-baseline-traced.stdout: native retained bytes differ from manifest",
+      "status": "rejected"
+    },
+    {
+      "control": "rewritten producer with recomputed manifest hashes",
+      "diagnostic": "native run manifest does not belong to the retained reviewed Release artifact",
+      "status": "rejected"
+    },
+    {
+      "control": "changed fixture invalidates historical applicability",
+      "diagnostic": "historical observations are inapplicable to changed source: tests/fixtures/executable-execution-retirement.s",
+      "status": "rejected"
+    }
+  ],
+  "positive_replay": "196 occurrences passed separately in exec2b2-native-replay.json",
+  "schema": "forge.exec2b2.replay-integrity-controls.v1",
+  "script": "docs/research/managed-fault-retirement-qualification/replay_outcome_contracts.py",
+  "script_sha256": "9edba4ad0e684e0488b3105ca556fcc54b12eba59681be072b7854918039762a",
+  "source_and_native_evidence_modified": false
+}

@@ -2283,9 +2283,11 @@ class Reference(Workspace):
         import crt_vfprintf
         import crt_abort
         import provider_pair
-        # The provider-pair harness stages and runs these files itself.
+        import execution_retirement
+        # These fixture-specific harnesses stage and run their own reference inputs.
         pair_inputs = [provider_pair.APPLICATION, provider_pair.FACTS,
                        *(provider for provider, _ in provider_pair.CASES.values())]
+        retirement_inputs = [execution_retirement.FACTS, *execution_retirement.FILES.values()]
         abort = crt_abort.reference("wine")
         crt_abort.checked_inputs(FIXTURES, abort["inputs"])
         for variant in crt_abort.VARIANTS:
@@ -2296,7 +2298,7 @@ class Reference(Workspace):
                                             "crt-stream-invalid.exe", "crt-stream-reference.exe",
                                             *(f"crt-puts-{v}.exe" for v in VARIANTS),
                                             *(f"crt-vfprintf-{v}.exe" for v in crt_vfprintf.VARIANTS),
-                                            *pair_inputs]))
+                                            *pair_inputs, *retirement_inputs]))
         for variant in crt_vfprintf.VARIANTS:
             pe = FIXTURES / f"crt-vfprintf-{variant}.exe"
             crt_vfprintf.check_input(pe)

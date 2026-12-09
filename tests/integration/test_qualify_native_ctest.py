@@ -109,19 +109,20 @@ class QualificationEvidence(unittest.TestCase):
 
     def test_reservation_oracle_requires_one_successful_execution(self):
         # A configured runtime_reservation target is not evidence. The oracle check rejects a
-        # missing, skipped or repeated record; the outcome check rejects a failed one.
+        # missing, skipped, repeated or failed record; the outcome check also rejects a failed run.
         name = "runtime_reservation"
         junit = qualification.trial_dir(self.evidence, 2, 3) / "required-tests.xml"
         self.assertEqual(qualification.junit_evidence(junit)["missing_oracles"], [])
-        for kwargs, check in (({"omitted": name}, "oracles"), ({"skipped": name}, "oracles"),
-                              ({"duplicated": name}, "oracles"), ({"exits": 8, "failed": name}, "outcomes")):
+        for kwargs, checks in (({"omitted": name}, ("oracles",)), ({"skipped": name}, ("oracles",)),
+                               ({"duplicated": name}, ("oracles",)),
+                               ({"exits": 8, "failed": name}, ("oracles", "outcomes"))):
             with self.subTest(kwargs=kwargs):
                 self.write_trial(2, 3, **kwargs)
-                missing = qualification.junit_evidence(junit)["missing_oracles"]
-                self.assertEqual(missing, [] if check == "outcomes" else [name])
+                self.assertEqual(qualification.junit_evidence(junit)["missing_oracles"], [name])
                 comparison = self.result(success=False)
                 candidate = next(row for row in comparison["runs"] if row["round"] == 2 and row["workers"] == 3)
-                self.assertFalse(candidate["checks"][check])
+                for check in checks:
+                    self.assertFalse(candidate["checks"][check])
                 self.assertFalse(comparison["levels"][1]["qualified"])
                 self.write_trial(2, 3)
 
