@@ -84,6 +84,14 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   target_link_libraries(runtime_sleep_adapter PRIVATE forge_runtime Threads::Threads)
   configure_forge_cxx(runtime_sleep_adapter)
 
+  add_executable(runtime_host_output unit/runtime_host_output.cpp support/allocation_injection.cpp)
+  target_link_libraries(runtime_host_output PRIVATE forge_runtime)
+  configure_forge_cxx(runtime_host_output)
+
+  add_executable(runtime_startup_contract unit/runtime_startup_contract.cpp ../runtime/src/startup.cpp)
+  target_link_libraries(runtime_startup_contract PRIVATE forge_runtime)
+  configure_forge_cxx(runtime_startup_contract)
+
   add_executable(runtime_c_smoke integration/runtime_smoke.c)
   target_link_libraries(runtime_c_smoke PRIVATE forge_runtime)
   configure_forge_native(runtime_c_smoke C c_std_11)
@@ -151,14 +159,17 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
       "${CMAKE_CURRENT_SOURCE_DIR}/unit/memory_traces")
     add_test(NAME runtime_sleep_adapter COMMAND runtime_sleep_adapter)
     add_test(NAME runtime_reservation COMMAND runtime_reservation)
+    add_test(NAME runtime_host_output COMMAND runtime_host_output)
+    add_test(NAME runtime_startup_contract COMMAND runtime_startup_contract)
     set_tests_properties(runtime_contract runtime_process_admission runtime_sleep_adapter
-      runtime_reservation PROPERTIES TIMEOUT 60)
+      runtime_reservation runtime_host_output runtime_startup_contract PROPERTIES TIMEOUT 60)
     # Measured at 7 s in Debug and 28 s with ASan and UBSan on an Apple M2 Max host.
     set_tests_properties(runtime_memory_qualification PROPERTIES TIMEOUT 120)
     add_test(NAME runtime_c_smoke COMMAND runtime_c_smoke)
   else()
     set_target_properties(runtime_contract runtime_process_admission runtime_memory_qualification
-      runtime_sleep_adapter runtime_reservation runtime_c_smoke PROPERTIES EXCLUDE_FROM_ALL ON)
+      runtime_sleep_adapter runtime_reservation runtime_host_output runtime_startup_contract
+      runtime_c_smoke PROPERTIES EXCLUDE_FROM_ALL ON)
   endif()
 
   # Core-only and standalone runtime builds can use a reduced LLVM tool package.
@@ -382,6 +393,15 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
     # The destruction observer subclasses LLVM's CallbackVH; match its library's RTTI ABI.
     target_compile_options(backend_lifetime PRIVATE -fno-rtti)
   endif()
+  add_executable(native_abi_contract unit/native_abi.cpp)
+  add_executable(target_contract unit/target.cpp)
+  if(APPLE AND (CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$" OR CMAKE_OSX_ARCHITECTURES STREQUAL "arm64"))
+    target_sources(native_abi_contract PRIVATE ../runtime/src/native_contract.cpp)
+    target_compile_definitions(native_abi_contract PRIVATE FORGE_TEST_NATIVE_ABI=1
+      FORGE_NATIVE_CONTRACT_SYMBOL=forge_test_native_contract)
+    target_include_directories(native_abi_contract PRIVATE "${FORGE_NATIVE_GENERATED_INCLUDE}")
+    target_compile_options(native_abi_contract PRIVATE "-mcpu=${FORGE_NATIVE_TARGET_CPU}")
+  endif()
   add_executable(recovery_contract unit/recovery.cpp)
   target_include_directories(recovery_contract PRIVATE ../runtime/include)
   add_executable(lift_contract unit/lift.cpp)
@@ -397,15 +417,16 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   configure_forge_cxx(compilation_scalability_driver)
   set_target_properties(integer_semantics lift_contract PROPERTIES LINK_LIBRARIES_STRATEGY REORDER_FREELY)
   target_link_libraries(integer_semantics PRIVATE LLVMAnalysis)
-  foreach(target integer_semantics asm_info_lifetime input_lifetime executable_contract backend_lifetime recovery_contract lift_contract lift_command)
+  foreach(target integer_semantics asm_info_lifetime input_lifetime executable_contract backend_lifetime native_abi_contract target_contract recovery_contract lift_contract lift_command)
     target_link_libraries(${target} PRIVATE forge_core)
     configure_forge_cxx(${target})
   endforeach()
   if(BUILD_TESTING)
     add_test(NAME integer_semantics COMMAND integer_semantics)
     add_test(NAME asm_info_lifetime COMMAND asm_info_lifetime)
+    add_test(NAME native_abi_contract COMMAND native_abi_contract "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
   else()
-    set_target_properties(integer_semantics asm_info_lifetime input_lifetime executable_contract backend_lifetime recovery_contract lift_contract lift_command register_state_harness PROPERTIES EXCLUDE_FROM_ALL ON)
+    set_target_properties(integer_semantics asm_info_lifetime input_lifetime executable_contract backend_lifetime native_abi_contract target_contract recovery_contract lift_contract lift_command register_state_harness PROPERTIES EXCLUDE_FROM_ALL ON)
   endif()
 endif()
 if(NOT BUILD_TESTING)
@@ -414,6 +435,10 @@ if(NOT BUILD_TESTING)
 endif()
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME runtime_target_profile COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_runtime_target.py"
+  "${PROJECT_SOURCE_DIR}" "${CMAKE_COMMAND}")
+set_tests_properties(runtime_target_profile PROPERTIES TIMEOUT 30)
 add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
 add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
@@ -551,9 +576,15 @@ add_test(NAME recovery_contract COMMAND recovery_contract "${fixtures}/stack.exe
 add_test(NAME lift_contract COMMAND lift_contract "${fixtures}/add.exe" "${fixtures}/cfg.exe"
   "${fixtures}/image.exe" "${fixtures}/stack.exe")
 add_test(NAME lift_command COMMAND lift_command "${fixtures}/add.exe")
+add_test(NAME target_contract COMMAND target_contract "${fixtures}/add.exe")
 add_test(NAME backend_lifetime COMMAND backend_lifetime "${fixtures}/executable-return.exe")
-set_tests_properties(input_lifetime recovery_contract lift_contract lift_command backend_lifetime PROPERTIES FIXTURES_REQUIRED pe_images)
+set_tests_properties(input_lifetime recovery_contract lift_contract lift_command backend_lifetime native_abi_contract target_contract PROPERTIES FIXTURES_REQUIRED pe_images)
 set_tests_properties(backend_lifetime PROPERTIES TIMEOUT 30)
+forge_llvm_tool(llvm-ar)
+add_test(NAME native_archive_contract COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_native_target.py" "$<TARGET_FILE:target_contract>"
+  "${clang}" "${llvm-ar}" "${PROJECT_SOURCE_DIR}" "${FORGE_NATIVE_GENERATED_INCLUDE}")
+set_tests_properties(native_archive_contract PROPERTIES TIMEOUT 90)
 set(executable_test "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_executable.py")
 add_test(NAME executable_contract COMMAND "${Python3_EXECUTABLE}" -B "${executable_test}" compiler
   "${fixtures}" "$<TARGET_FILE:executable_contract>")

@@ -150,11 +150,16 @@ make lint           # Run safety, maintainability, and changed-line style checks
 FORGE_LINT_JOBS=1 make lint   # Run the same analysis serially
 ```
 
-Lint requires Python 3. Its temporary clang-tidy overlay annotates four
+Lint requires Python 3. Its temporary clang-tidy overlay annotates seven
 upstream expressions used by LLVM’s co-allocated operand storage. LLVM
 allocates those operands before its C++ objects, which the bounds checker
 models as separate allocations. The overlay is limited to those expressions
-and that check.
+and that check. HOST.1a's binding traversal reaches the unary-instruction and
+GEP operand accessors, and its ABI controls reach `User::setOperand`; those
+three exact upstream expressions use the same prefix allocation. Their index
+guards remain intact. The overlay neither changes LLVM's allocation/access
+code nor suppresses first-party bounds diagnostics, and it rejects selected
+LLVM headers that no longer match the reviewed expressions.
 
 Lint uses one bounded translation-unit worker pool. The default uses up to
 three workers on macOS and four on Linux. The runner caps the count by its CPU

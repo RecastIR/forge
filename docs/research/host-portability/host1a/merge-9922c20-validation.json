@@ -1,0 +1,888 @@
+{
+  "schema": "forge.host1.local-validation.v1",
+  "recorded_utc": "2026-12-08T22:51:24.444303+00:00",
+  "status": "merge-reconciled; local-checks-retained; native-and-full-quality-gates-open",
+  "scope": "HOST.1a merge with accepted BUILD.0c, ARCH.3 and BUILD.1a; no new guest or host admission.",
+  "implementation_producer": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+  "producer_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+  "integrated_review_base": "9922c203d352dc5d20288d81103f142a4a7515ce",
+  "prior_host_head": "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4",
+  "source_integrity": {
+    "tracked_files": 2155,
+    "before_after_identical": true,
+    "all_files_match_exact_git_producer": true,
+    "source_maps": [
+      "final/source-before.json",
+      "final/source-after.json"
+    ],
+    "historical_host_artifacts_unchanged": true
+  },
+  "commands": [
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "changed-lint",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "env",
+        "FORGE_LINT_SCOPE=full",
+        "FORGE_LINT_JOBS=2",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "cmake/lint.py",
+        "/workspace/scratch/bd13824c319e/llvm23/include",
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang-tidy",
+        "-p",
+        "/tmp/forge-host1a-merge-build/tmp/core",
+        "cli/src/commands/lift_execution.cpp",
+        "compiler/src/compilation_profile.cpp",
+        "compiler/src/output/executable.cpp",
+        "compiler/src/output/publication.cpp",
+        "tests/benchmarks/compilation/driver.cpp",
+        "tests/unit/backend_lifetime.cpp",
+        "tests/unit/executable.cpp",
+        "tests/unit/input.cpp",
+        "tests/unit/lift_command.cpp",
+        "tests/support/allocation_injection.cpp"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:46:58.013377+00:00",
+      "log": "changed-lint.log",
+      "exit_code": 0,
+      "elapsed_seconds": 44.73335304699867,
+      "finished_utc": "2026-12-08T22:47:42.746754+00:00",
+      "log_sha256": "92a046321586a72fb85252e9a5ebd776ebf936912e8d26895582936ec13edcda",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "core-build",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "--build",
+        "/tmp/forge-host1a-merge-build/tmp/core",
+        "-j",
+        "3"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:46.440863+00:00",
+      "log": "core-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.27999568000086583,
+      "finished_utc": "2026-12-08T22:45:46.720886+00:00",
+      "log_sha256": "6452475aff36931bab5e31571fcf1fc0061a3f8d15fd5ea9b4849a22a497011c",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "core-configure",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/forge-host1a-merge",
+        "-B",
+        "/tmp/forge-host1a-merge-build/tmp/core",
+        "-DFORGE_BUILD_ROOT=/tmp/forge-host1a-merge-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DBUILD_TESTING=ON",
+        "-DFORGE_BUILD_CLI=OFF",
+        "-DCMAKE_C_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "-DCMAKE_CXX_FLAGS=-fno-rtti",
+        "-DLLVM_DIR=/workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:45.730086+00:00",
+      "log": "core-configure.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6381911700009368,
+      "finished_utc": "2026-12-08T22:45:46.368303+00:00",
+      "log_sha256": "1508d834bb9e2d5be0697f661b6752de7bed02789f12674004c6d0801a0db095",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "core-ctest",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/tmp/forge-host1a-merge-build/tmp/core",
+        "--output-on-failure",
+        "-j",
+        "3",
+        "--output-junit",
+        "/tmp/forge-host1a-merge-checks/core-ctest.xml"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:46.788733+00:00",
+      "log": "core-ctest.log",
+      "exit_code": 0,
+      "elapsed_seconds": 174.5148253970001,
+      "finished_utc": "2026-12-08T22:48:41.303596+00:00",
+      "log_sha256": "5e311f78f2b72fecacd8a891e9d572b4504421878d97c860d1a5bd84c31fc374",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "format-check",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:45.726431+00:00",
+      "log": "format-check.log",
+      "exit_code": 0,
+      "elapsed_seconds": 2.699587024999346,
+      "finished_utc": "2026-12-08T22:45:48.426051+00:00",
+      "log_sha256": "20d73f3b60fe913afc1edadad4bd86df4d2c2efb5ae0288b5e32eeecc49f7e12",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "qualification-main",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:48.924920+00:00",
+      "log": "qualification-main.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5060280609977781,
+      "finished_utc": "2026-12-08T22:45:49.430977+00:00",
+      "log_sha256": "d4dd64846a6748424f3f403433839d159ad207ffcda07256d509704d26a192af",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "qualification-prior-host",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--base-ref",
+        "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:49.497081+00:00",
+      "log": "qualification-prior-host.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.4475404510012595,
+      "finished_utc": "2026-12-08T22:45:49.944650+00:00",
+      "log_sha256": "dd350e364a78381497e66012b916c37863020d5f15d5c761646394c34923b44f",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "required-lint",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "make",
+        "lint",
+        "LINT_DATABASE=/tmp/forge-host1a-merge-build/tmp/core/compile_commands.json"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:48.488326+00:00",
+      "log": "required-lint.log",
+      "exit_code": 2,
+      "elapsed_seconds": 0.3750312390002364,
+      "finished_utc": "2026-12-08T22:45:48.863394+00:00",
+      "log_sha256": "1c3e37381642ce6fdde32ce4c488bea8838cc59f20afe1b7fd3bf42c09889705",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "sanitize-build",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "--build",
+        "/tmp/forge-host1a-merge-build/tmp/sanitize",
+        "-j",
+        "3",
+        "--target",
+        "backend_lifetime",
+        "input_lifetime",
+        "lift_command",
+        "executable_contract",
+        "native_abi_contract"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:47.495990+00:00",
+      "log": "sanitize-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 62.87167837800007,
+      "finished_utc": "2026-12-08T22:46:50.367697+00:00",
+      "log_sha256": "8969455d1d9ba28067d1c9fdb84fc025724f688f0d1073948982887810c9f442",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "sanitize-configure",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/forge-host1a-merge",
+        "-B",
+        "/tmp/forge-host1a-merge-build/tmp/sanitize",
+        "-DFORGE_BUILD_ROOT=/tmp/forge-host1a-merge-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DBUILD_TESTING=ON",
+        "-DFORGE_BUILD_CLI=OFF",
+        "-DFORGE_ENABLE_SANITIZERS=ON",
+        "-DCMAKE_C_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "-DCMAKE_CXX_FLAGS=-fno-rtti",
+        "-DLLVM_DIR=/workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:45:45.685009+00:00",
+      "log": "sanitize-configure.log",
+      "exit_code": 0,
+      "elapsed_seconds": 1.7544246930010559,
+      "finished_utc": "2026-12-08T22:45:47.439464+00:00",
+      "log_sha256": "29305581f62d1d47b7c13644ec7c1a8f5dd8df8adb64c0b93ecefdb872b5a0fd",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "sanitize-default",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/tmp/forge-host1a-merge-build/tmp/sanitize",
+        "--output-on-failure",
+        "-j",
+        "3",
+        "-R",
+        "^(backend_lifetime|input_lifetime|lift_command)$",
+        "--output-junit",
+        "/tmp/forge-host1a-merge-checks/sanitize-default.xml"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:47:13.126174+00:00",
+      "log": "sanitize-default.log",
+      "exit_code": 8,
+      "elapsed_seconds": 4.4572833700003684,
+      "finished_utc": "2026-12-08T22:47:17.583487+00:00",
+      "log_sha256": "5fb73245f0330d300f0aa311f108af3d443c7a69cad66f106f748b0223d25f48",
+      "status_after": ""
+    },
+    {
+      "task": "HOST.1a merge reconciliation",
+      "id": "sanitize-supplement",
+      "head": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+      "head_tree": "50b854764cbe93fc60bbce14ac243cd7f41cf669",
+      "status_before": "",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/tmp/forge-host1a-merge-build/tmp/sanitize",
+        "--output-on-failure",
+        "-j",
+        "3",
+        "-R",
+        "^(backend_lifetime|input_lifetime|lift_command|executable_contract|native_abi_contract|executable_object)$",
+        "--output-junit",
+        "/tmp/forge-host1a-merge-checks/sanitize-supplement.xml"
+      ],
+      "cwd": "/tmp/forge-host1a-merge",
+      "environment_overrides": {
+        "PATH": "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/bd13824c319e/llvm23/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+        "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+        "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+        "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "CXXFLAGS": "-fno-rtti",
+        "FORGE_STYLE_BASE": "9922c203d352dc5d20288d81103f142a4a7515ce",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+        "CTEST_PARALLEL_LEVEL": "3"
+      },
+      "removed_environment": [
+        "LLVM_DIR",
+        "ASAN_OPTIONS",
+        "UBSAN_OPTIONS"
+      ],
+      "started_utc": "2026-12-08T22:47:17.645092+00:00",
+      "log": "sanitize-supplement.log",
+      "exit_code": 0,
+      "elapsed_seconds": 7.30640140000105,
+      "finished_utc": "2026-12-08T22:47:24.951533+00:00",
+      "log_sha256": "b54636b5a64a3865bfdaf2c08b1b3e2c628f1583c867f8ba825ee0a3cb917d94",
+      "status_after": ""
+    }
+  ],
+  "ctest_results": {
+    "core-ctest": {
+      "total": 50,
+      "passed": 49,
+      "failed": [],
+      "skipped": [
+        "unicorn_reference_reset"
+      ]
+    },
+    "sanitize-default": {
+      "total": 4,
+      "passed": 1,
+      "failed": [
+        "input_lifetime",
+        "lift_command",
+        "backend_lifetime"
+      ],
+      "skipped": []
+    },
+    "sanitize-supplement": {
+      "total": 7,
+      "passed": 7,
+      "failed": [],
+      "skipped": []
+    }
+  },
+  "nested_test_results": {
+    "build_config": {
+      "passed": 20,
+      "skipped": 5
+    },
+    "compilation_scalability_summary": {
+      "passed": 242
+    },
+    "instruction_qualification_validation": {
+      "passed": 76
+    }
+  },
+  "supplemental_lint_units": [
+    "cli/src/commands/lift_execution.cpp",
+    "compiler/src/compilation_profile.cpp",
+    "compiler/src/output/executable.cpp",
+    "compiler/src/output/publication.cpp",
+    "tests/benchmarks/compilation/driver.cpp",
+    "tests/unit/backend_lifetime.cpp",
+    "tests/unit/executable.cpp",
+    "tests/unit/input.cpp",
+    "tests/unit/lift_command.cpp",
+    "tests/support/allocation_injection.cpp"
+  ],
+  "lint_limit": "Required full lint remains blocked by seven CLI and five native harness compile entries. Supplemental full-file analysis covers the ten listed merged TUs, including all four allocation-injection variants.",
+  "sanitizer_limit": "Default selected tests failed at LeakSanitizer shutdown under ptrace restrictions. detect_leaks=0 supplement passed seven CTests. Forge compiler core and selected test/CLI executor code were instrumented and exercised; external LLVM/tools and native macOS execution were not.",
+  "observation_reconciliation": {
+    "parents": {
+      "host": "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4",
+      "main": "9922c203d352dc5d20288d81103f142a4a7515ce"
+    },
+    "historical_objects_retained": {
+      "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": 53,
+      "9922c203d352dc5d20288d81103f142a4a7515ce": 46
+    },
+    "historical_union": 66,
+    "current_successors": [
+      {
+        "case": "differential/arithmetic/flag_add",
+        "new_id": "ordinary.arithmetic.flag_add.host1a.v3",
+        "sha256": "3c1d373d8a1c316d49400033ead862dd73d5cc36f8fbfafc734ef7924ee50967",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/observe_add_byte",
+        "new_id": "ordinary.arithmetic.observe_add_byte.host1a.v3",
+        "sha256": "de7a05a86b959d88bdb37ce14bf2b39f29d07627928b46a032979574baff4c0e",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ah",
+        "new_id": "ordinary.arithmetic.observe_mov_ah.host1a.v3",
+        "sha256": "9306c09669dcab2c3bf3f7129783eb9ae60922f5eafabf35a045d7e9f5768a51",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ax",
+        "new_id": "ordinary.arithmetic.observe_mov_ax.host1a.v3",
+        "sha256": "42390ec4e37f6f880de4d702318d46ac98c02ff9291d9ba878eef5aed2304578",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_eax",
+        "new_id": "ordinary.arithmetic.observe_mov_eax.host1a.v3",
+        "sha256": "30b4f810aad731c68ff0938f2017d1fcb04770789061039ddc9bf41999f7e435",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/observe_shr_dword",
+        "new_id": "ordinary.arithmetic.observe_shr_dword.host1a.v3",
+        "sha256": "97d123bca8bc3dbb59e553a7af14338de90458169f02caa3b3826ed72de2cb6f",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_alias",
+        "new_id": "ordinary.arithmetic.sequence_alias.host1a.v2",
+        "sha256": "e58d655f3c6b9b923010125c09b4b5587a210a9f7ccf285cd81d4d8224963aba",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_carry_borrow",
+        "new_id": "ordinary.arithmetic.sequence_carry_borrow.host1a.v2",
+        "sha256": "be7d1980fceb3f97997575a6ce1065cbcd9b1c6c26003668733ce4385892dca1",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_flag_preserve",
+        "new_id": "ordinary.arithmetic.sequence_flag_preserve.host1a.v2",
+        "sha256": "1aa0f2764d76084188d806fa65e96b73e5e7d93c18d72b4b556c48f2b5d98bfb",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_join",
+        "new_id": "ordinary.arithmetic.sequence_join.host1a.v2",
+        "sha256": "cc8b7ab8172e24a52a30171b9f8395f72190546b715286020af925ee50ccc798",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_shift",
+        "new_id": "ordinary.arithmetic.sequence_shift.host1a.v2",
+        "sha256": "0ff11e7d90b67340832d5523f821c1bbd87aec35586292466ebe696802608d86",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/sequence_stack",
+        "new_id": "ordinary.arithmetic.sequence_stack.host1a.v2",
+        "sha256": "eee3b51f1169347992d516fad26e7be1c51d1d43c606335e6ff4a2e4c49c4c27",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      },
+      {
+        "case": "differential/arithmetic/shift_dword",
+        "new_id": "ordinary.arithmetic.shift_dword.host1a.v3",
+        "sha256": "1023e89ac3b7958a3ceaacd18c9c7a9ceb208818bbb75e8dea4b44bd8da9ad20",
+        "changed_sources_against_parents": {
+          "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": [
+            "tests/CMakeLists.txt"
+          ],
+          "9922c203d352dc5d20288d81103f142a4a7515ce": [
+            "CMakeLists.txt",
+            "tests/CMakeLists.txt",
+            "tests/differential/differential.py",
+            "tests/differential/lift_diagnostics.py"
+          ]
+        }
+      }
+    ],
+    "total_observation_objects": 79,
+    "form_semantics_unchanged": 21,
+    "changed_projected_forms": {
+      "1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4": 18,
+      "9922c203d352dc5d20288d81103f142a4a7515ce": 18
+    },
+    "parent_transition_rows_preserved": true,
+    "both_parent_baseline_checks": "passed",
+    "tests_cmake_sha256": "2f5151a00867dc6c91f18d187bbf9d22109be52304b9a659d2d7acd77d8986f8",
+    "execution_qualification_claim": false
+  },
+  "product_identities": [
+    {
+      "configuration": "core",
+      "path": "/tmp/forge-host1a-merge-build/tmp/core/tests/backend_lifetime",
+      "bytes": 66114864,
+      "sha256": "14825b9ee3a1f2a8adbae238a739e8124b818c9488da35fe04b6ab6a75cf713f"
+    },
+    {
+      "configuration": "core",
+      "path": "/tmp/forge-host1a-merge-build/tmp/core/tests/input_lifetime",
+      "bytes": 47223256,
+      "sha256": "8f10e483f1ae5eab9ed75a752275a173c2a95042d9b64455b3081a6107bf40ff"
+    },
+    {
+      "configuration": "core",
+      "path": "/tmp/forge-host1a-merge-build/tmp/core/tests/lift_command",
+      "bytes": 66512480,
+      "sha256": "b7896850113431abc938ed141feb136dcb3c49b1a54848c471df9649f5a5fe6c"
+    },
+    {
+      "configuration": "core",
+      "path": "/tmp/forge-host1a-merge-build/tmp/core/tests/executable_contract",
+      "bytes": 65922264,
+      "sha256": "37d7487ed761e2fbc85d6773b88ceb61abff0d149d43f7d125aea40c203ddde4"
+    },
+    {
+      "configuration": "core",
+      "path": "/tmp/forge-host1a-merge-build/tmp/core/tests/native_abi_contract",
+      "bytes": 82328256,
+      "sha256": "cb081ddfaf794b256e034b99f33f51d1c19c389089292bbe7a39fba1fdc80d15"
+    },
+    {
+      "configuration": "sanitize",
+      "path": "/tmp/forge-host1a-merge-build/tmp/sanitize/tests/backend_lifetime",
+      "bytes": 86739904,
+      "sha256": "fe6d2a5218cf8ed2d127d4988dfd0c46e3716468a4da5814db48234c3713598d"
+    },
+    {
+      "configuration": "sanitize",
+      "path": "/tmp/forge-host1a-merge-build/tmp/sanitize/tests/input_lifetime",
+      "bytes": 53557216,
+      "sha256": "0cb08f05a4b163fd01c2964a806f5376581d100254ec3809b43a8d5622dd29ca"
+    },
+    {
+      "configuration": "sanitize",
+      "path": "/tmp/forge-host1a-merge-build/tmp/sanitize/tests/lift_command",
+      "bytes": 87717032,
+      "sha256": "e70c6a2f79f5315c498fba20bc5a020578805430bcc68ec874678c3aaca3b533"
+    },
+    {
+      "configuration": "sanitize",
+      "path": "/tmp/forge-host1a-merge-build/tmp/sanitize/tests/executable_contract",
+      "bytes": 86401280,
+      "sha256": "61574c36a13c1a4b3fcb44a4fe2504c23b5a1cf6d4be59ceb5f976c8b5bbf32c"
+    },
+    {
+      "configuration": "sanitize",
+      "path": "/tmp/forge-host1a-merge-build/tmp/sanitize/tests/native_abi_contract",
+      "bytes": 102363408,
+      "sha256": "6df1e15abd2fa69c111fefd36c9f3ee8a5cd22b93e03e0a4dfd54e373b585edc"
+    }
+  ],
+  "retention": {
+    "file": "merge-9922c20-linux.zip",
+    "bytes": 704455,
+    "sha256": "0872504c86cf33e384030133428842fc2f570ba6c934c126c93cc268e9969d63",
+    "members": 145,
+    "manifest": "retained-files.json",
+    "all_member_bytes_and_crcs_verified": true,
+    "source_availability": "Exact tested commit is published in Git with both merge parents; no historical producer is relabeled."
+  },
+  "native_darwin_qualified": false,
+  "native_windows_qualified": false,
+  "instruction_qualified": false,
+  "remaining_gates": [
+    "fresh macOS ARM64 Debug/Release",
+    "native executable and console integration",
+    "production runtime/startup archive compatibility and publication rollback",
+    "differential execution",
+    "full required lint",
+    "full applicable ASan/UBSan",
+    "existing regression acceptance"
+  ]
+}

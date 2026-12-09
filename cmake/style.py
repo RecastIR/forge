@@ -9,7 +9,8 @@ from xml.etree import ElementTree
 
 NATIVE_ROOTS = ('cli/src', 'compiler/src', 'runtime/src', 'runtime/include',
                 'tests/benchmarks', 'tests/integration', 'tests/support', 'tests/unit')
-ROOTS = (*NATIVE_ROOTS, 'tests/fixtures', 'tests/differential/fixtures', 'tests/differential/reference')
+ROOTS = (*NATIVE_ROOTS, 'compiler/probes', 'tests/fixtures', 'tests/differential/fixtures',
+         'tests/differential/reference')
 # Git needs both sides of a rename when comparing with a pre-monorepo revision.
 DIFF_ROOTS = (*ROOTS, 'src')
 EXCLUDED = {'generated', 'vendor', 'vendored', 'third_party', 'third-party', 'external', '_deps', 'CMakeFiles'}

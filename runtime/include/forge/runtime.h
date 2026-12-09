@@ -102,6 +102,11 @@ typedef struct forge_rt_image {
     uint64_t count;
 } forge_rt_image;
 
+/* Checked function artifacts export this accessor. It completes generated backing
+ * initialization and returns the same immutable image descriptor used by their entries.
+ * Ordinary unchecked functions and managed process artifacts do not export it. */
+const forge_rt_image *forge_lifted_image(void);
+
 /* The owner lends two disjoint size-byte spans exclusively to this activation until leave.
  * Keep both spans disjoint from image backing, other active stacks and registration metadata
  * across all instances. outerReturn is the guest VA of the eight-byte synthetic return slot.

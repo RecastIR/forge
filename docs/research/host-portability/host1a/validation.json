@@ -1,0 +1,733 @@
+{
+  "schema": "forge.host1.local-validation.v1",
+  "recorded_utc": "2026-12-08T22:10:24.748461+00:00",
+  "status": "local-evidence-retained; required-native-and-full-quality-gates-open",
+  "scope": "Local source-bound implementation validation; no new native host or instruction qualification.",
+  "integrated_review_base": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+  "implementation_producer": "10c88dee41499c2d2c1e4e602467dffeb2c60e1b",
+  "producer_tree": "c9a50e9939af7e9692fd0e53f5d0611c8c570d85",
+  "historical_reviewed_head": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+  "execution_environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "overrides": {
+      "LLVM_CONFIG": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config",
+      "CC": "/workspace/scratch/bd13824c319e/llvm23/bin/clang",
+      "CXX": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+      "CXXFLAGS": "-fno-rtti",
+      "FORGE_STYLE_BASE": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "3",
+      "CTEST_PARALLEL_LEVEL": "3"
+    }
+  },
+  "native_profile": {
+    "schema": 1,
+    "profile": "darwin-arm64-v1",
+    "triple": "arm64-apple-macosx11.0.0",
+    "cpu": "generic",
+    "features": "",
+    "deployment": "11.0.0",
+    "abi": "darwin-arm64",
+    "object_format": "Mach-O",
+    "relocation": "pic",
+    "code_model": "small"
+  },
+  "source_integrity": {
+    "capture_source_counts": {
+      "final": 1866,
+      "intermediate": 1841
+    },
+    "all_captures_source_stable": true,
+    "all_source_maps_bijectively_match_their_committed_producers": true,
+    "final_source_bytes_match_packaging_worktree_except_publication_documents": true,
+    "publication_documents_excluded_from_current_worktree_check": [
+      "docs/research/host-portability/host1a-validation.md"
+    ],
+    "publication_document_scope": "The completion narrative may be edited after capture; its captured bytes remain fully verified against the producer commit and bundle.",
+    "both_sources_reconstructed_from_accepted_main_and_bundle": true
+  },
+  "captures": [
+    {
+      "id": "final",
+      "producer_commit": "10c88dee41499c2d2c1e4e602467dffeb2c60e1b",
+      "source_tree": "c9a50e9939af7e9692fd0e53f5d0611c8c570d85",
+      "integrated_review_base": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+      "receipt": "final/receipt.json",
+      "snapshot": "final/snapshot.json",
+      "configured_ctests": {
+        "core": 47,
+        "release": 47,
+        "runtime-release": 7,
+        "sanitize": 47
+      },
+      "ctest_runs": [
+        {
+          "id": "core-ctest",
+          "exit_code": 0,
+          "tests": 47,
+          "passed": 46,
+          "failed": 0,
+          "skipped": 1,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": [
+            {
+              "name": "unicorn_reference_reset",
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "id": "release-ctest",
+          "exit_code": 0,
+          "tests": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        },
+        {
+          "id": "runtime-release-ctest",
+          "exit_code": 0,
+          "tests": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        },
+        {
+          "id": "sanitize-default",
+          "exit_code": 8,
+          "tests": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": [
+            {
+              "name": "runtime_host_output",
+              "status": "failed"
+            },
+            {
+              "name": "runtime_startup_contract",
+              "status": "failed"
+            },
+            {
+              "name": "native_abi_contract",
+              "status": "failed"
+            }
+          ]
+        },
+        {
+          "id": "sanitize-supplemental",
+          "exit_code": 0,
+          "tests": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        }
+      ],
+      "command_outcomes": [
+        {
+          "id": "clang-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/clang-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "cmake-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/cmake-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llvm-rtti",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/llvm-rtti.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "gcc-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/gcc-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "opt-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/opt-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llc-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/llc-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llvm-ar-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/llvm-ar-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llvm-mc-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/llvm-mc-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llvm-readobj-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/llvm-readobj-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "clang-tidy-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/clang-tidy-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "clang-format-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/clang-format-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/core-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/core-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/core-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/release-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/release-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/release-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/runtime-release-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/runtime-release-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/runtime-release-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/sanitize-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/sanitize-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-default",
+          "exit_code": 8,
+          "status": "failed",
+          "log": "final/sanitize-default.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-supplemental",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/sanitize-supplemental.log",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=0"
+          }
+        },
+        {
+          "id": "format-check",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/format-check.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "required-lint",
+          "exit_code": 2,
+          "status": "failed",
+          "log": "final/required-lint.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "changed-lint",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/changed-lint.log",
+          "environment_overrides": {
+            "FORGE_LINT_SCOPE": "full",
+            "FORGE_LINT_JOBS": "3"
+          }
+        },
+        {
+          "id": "qualification-structure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/qualification-structure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "qualification-prior-host",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/qualification-prior-host.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/core-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/release-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/runtime-release-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "final/sanitize-inventory.log",
+          "environment_overrides": {}
+        }
+      ],
+      "supplemental_lint_translation_units": 25,
+      "attribution": "Final source capture"
+    },
+    {
+      "id": "intermediate",
+      "producer_commit": "7f8f64760930321b36f72615842b8c3540fe9121",
+      "source_tree": "15ec0c5be6c2b5043b1f126dbd7085d994a0338f",
+      "integrated_review_base": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "receipt": "intermediate-7f8f647/receipt.json",
+      "snapshot": "intermediate-7f8f647/snapshot.json",
+      "configured_ctests": {
+        "core": 46,
+        "release": 46,
+        "runtime-release": 7,
+        "sanitize": 46
+      },
+      "ctest_runs": [
+        {
+          "id": "core-ctest",
+          "exit_code": 0,
+          "tests": 46,
+          "passed": 45,
+          "failed": 0,
+          "skipped": 1,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": [
+            {
+              "name": "unicorn_reference_reset",
+              "status": "skipped"
+            }
+          ]
+        },
+        {
+          "id": "release-ctest",
+          "exit_code": 0,
+          "tests": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        },
+        {
+          "id": "runtime-release-ctest",
+          "exit_code": 0,
+          "tests": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        },
+        {
+          "id": "sanitize-default",
+          "exit_code": 8,
+          "tests": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": [
+            {
+              "name": "runtime_host_output",
+              "status": "failed"
+            },
+            {
+              "name": "runtime_startup_contract",
+              "status": "failed"
+            },
+            {
+              "name": "native_abi_contract",
+              "status": "failed"
+            }
+          ]
+        },
+        {
+          "id": "sanitize-supplemental",
+          "exit_code": 0,
+          "tests": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "counting_scope": "Executed CTest records, including fixture setup and explicit skips.",
+          "failed_or_skipped_cases": []
+        }
+      ],
+      "command_outcomes": [
+        {
+          "id": "clang-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/clang-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "cmake-version",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/cmake-version.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "llvm-rtti",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/llvm-rtti.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/core-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/core-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/core-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/release-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/release-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/release-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/runtime-release-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/runtime-release-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-ctest",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/runtime-release-ctest.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-configure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/sanitize-configure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-build",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/sanitize-build.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-default",
+          "exit_code": 8,
+          "status": "failed",
+          "log": "intermediate-7f8f647/sanitize-default.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-supplemental",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/sanitize-supplemental.log",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=0"
+          }
+        },
+        {
+          "id": "format-check",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/format-check.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "required-lint",
+          "exit_code": 2,
+          "status": "failed",
+          "log": "intermediate-7f8f647/required-lint.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "changed-lint",
+          "exit_code": 1,
+          "status": "failed",
+          "log": "intermediate-7f8f647/changed-lint.log",
+          "environment_overrides": {
+            "FORGE_LINT_SCOPE": "full",
+            "FORGE_LINT_JOBS": "3"
+          }
+        },
+        {
+          "id": "qualification-structure",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/qualification-structure.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "core-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/core-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "release-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/release-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "runtime-release-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/runtime-release-inventory.log",
+          "environment_overrides": {}
+        },
+        {
+          "id": "sanitize-inventory",
+          "exit_code": 0,
+          "status": "passed",
+          "log": "intermediate-7f8f647/sanitize-inventory.log",
+          "environment_overrides": {}
+        }
+      ],
+      "supplemental_lint_translation_units": 25,
+      "attribution": "Earlier source capture, including failures; it is not final-source execution evidence."
+    }
+  ],
+  "development_observations": {
+    "prefix": "development/",
+    "retained": true,
+    "scope": "Historical replay and pre-final integration/reconciliation checks; each retains its own receipt and source context."
+  },
+  "review_transitions": {
+    "record": "review/transitions.json",
+    "retained_accepted_contracts": 33,
+    "retained_prior_host_contracts": 7,
+    "successor_contracts": [
+      "ordinary.arithmetic.flag_add.host1a.v2",
+      "ordinary.arithmetic.observe_add_byte.host1a.v2",
+      "ordinary.arithmetic.observe_mov_ah.host1a.v2",
+      "ordinary.arithmetic.observe_mov_ax.host1a.v2",
+      "ordinary.arithmetic.observe_mov_eax.host1a.v2",
+      "ordinary.arithmetic.observe_shr_dword.host1a.v2",
+      "ordinary.arithmetic.sequence_alias.host1a.v1",
+      "ordinary.arithmetic.sequence_carry_borrow.host1a.v1",
+      "ordinary.arithmetic.sequence_flag_preserve.host1a.v1",
+      "ordinary.arithmetic.sequence_join.host1a.v1",
+      "ordinary.arithmetic.sequence_shift.host1a.v1",
+      "ordinary.arithmetic.sequence_stack.host1a.v1",
+      "ordinary.arithmetic.shift_dword.host1a.v2"
+    ],
+    "total_retained_contracts": 53,
+    "forms": 21
+  },
+  "retained_archive": {
+    "path": "linux-10c88de-local.zip",
+    "bytes": 6301679,
+    "sha256": "bae2f8eb92bc5e4d68d18b0c31b4c496a78845dc1610d3c444c2ba8d9f9b74a6"
+  },
+  "retained_inventory": {
+    "path": "retained-files.json",
+    "bytes": 944407,
+    "sha256": "4205a401a16cd6af0fd12515928523e646e58264b0656fe35807194054239512"
+  },
+  "producer_history": {
+    "path": "producer.bundle",
+    "bytes": 2615868,
+    "sha256": "ecfbf22442d54de3c8b6cdc9d4ab1afce6caf53fff7f486e83466a6da0c47338",
+    "required_revisions": [
+      "d506ded76d20c8575bbf78373a9eb147659e0770",
+      "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+      "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "49405676941d95289b7e6fd7d3993eed2519ae0f"
+    ],
+    "prerequisites_supplied_by": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+    "producer_refs": {
+      "refs/host1a-bundle/producer-10c88de": "10c88dee41499c2d2c1e4e602467dffeb2c60e1b",
+      "refs/host1a-bundle/intermediate-7f8f647": "7f8f64760930321b36f72615842b8c3540fe9121"
+    },
+    "verification_record": "history/source-bundle-verification.json"
+  },
+  "historical_preservation": {
+    "record": "history/historical-preservation.json",
+    "unchanged_files": 32
+  },
+  "analysis_scope": "The intermediate changed-lint failure remains in its original log. The final selected-TU analysis uses the exact-expression LLVM operand-storage annotations retained in cmake/lint.py and the reviewed upstream headers retained here. Those dependency annotations address an analyzer allocation-model limitation; selected-TU success does not establish the required complete compile inventory or native ABI qualification.",
+  "retention_boundary": {
+    "generated_guest_inputs": "Frozen fixture bytes from both producers are retained with their configuration snapshots.",
+    "probe_and_profile": "Independent target-C IR, generated ABI/target headers, archive member inventories, canonical profile and build configuration are retained.",
+    "build_products_and_tools": "Recorded exact paths, SHA-256 and byte lengths; large products and tools are not duplicated. Intermediate products were not re-attributed to later live files.",
+    "transient_native_test_artifacts": "Normal test cleanup applies; no retained binary identity is claimed for deleted mutation fixtures.",
+    "compiler_source": "Both exact source commits are retained in producer.bundle and independently reconstructed using accepted main as the prerequisite source.",
+    "capture_drivers": "The completed captures retain their frozen external driver bytes. Those external drivers were not separately hashed before invocation."
+  },
+  "native_darwin_execution_qualified_by_this_record": false,
+  "windows_native_execution_qualified_by_this_record": false,
+  "instruction_qualification_granted_by_this_record": false,
+  "limitations": [
+    "Linux x86_64 CTests and cross-generated objects do not execute Darwin or Windows native products.",
+    "Every nonzero command and skipped test remains visible; supplemental lint does not replace the required full compile-inventory lint gate.",
+    "The default sanitizer result remains separate from supplemental ASan/UBSan execution with ASAN_OPTIONS=detect_leaks=0; that override does not satisfy leak detection.",
+    "Recorded executables present after capture are not an execution denominator; JUnit and command selections identify exercised tests.",
+    "Native Darwin Debug/Release, integration, differential, full sanitizer and hosted quality acceptance remain separately required.",
+    "Windows native backend and complete R/W/D qualification remain downstream HOST.2/3 obligations.",
+    "The intermediate capture, earlier historical evidence and structural reassessment do not fill a final producer execution requirement."
+  ],
+  "source_publication": {
+    "actual_tested_producer": "10c88dee41499c2d2c1e4e602467dffeb2c60e1b",
+    "source_publication_commit": "8c1a3b1ba97b8c39a9abd928c8450321f1575fd2",
+    "base_commit": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+    "reviewed_head": "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+    "actual_tested_tree": "c9a50e9939af7e9692fd0e53f5d0611c8c570d85",
+    "published_tree": "c9a50e9939af7e9692fd0e53f5d0611c8c570d85",
+    "tree_equality_verified": true,
+    "verification": "Read back the GitHub source commit with git fetch; compared the full tree and both parents.",
+    "parents": [
+      "8a13178853461d0887545ce5f9f8ee7a12ec4118",
+      "49405676941d95289b7e6fd7d3993eed2519ae0f"
+    ],
+    "reason": "Local Git HTTPS credentials were unavailable. Connected GitHub Git Data publication preserves the exact tested tree with independent commit metadata. Local receipts retain their actual producer; both local producers remain in the verified bundle."
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../platform/darwin/io.h"
+#include "../../platform/host/output.h"
 #include "forge/runtime.h"
 
 #include <array>
@@ -9,7 +9,7 @@
 namespace forge::runtime {
     struct StandardStream {
         uint64_t handle = 0;
-        std::optional<darwin::Descriptor> descriptor;
+        std::optional<host::OutputResource> resource;
     };
 
     class StandardHandles {
