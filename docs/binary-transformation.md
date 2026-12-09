@@ -726,3 +726,41 @@ and qualified. Contract/model completion, a merged research PR or passing
 unrelated CI does not open that gate. Function substitution, richer composition,
 runtime mutation, plugins, new targets and commercial workloads remain outside
 this handoff.
+
+## INT.2 proposed identity and adoption clarification
+
+**Pending maintainer acceptance (INT2-D01/D02/D12; INT-R001/R019/R021).**
+The adoption wording in this document is a recommendation within the original
+PATCH.1/1a review scope, not acceptance inferred from its merge. INT.2 recommends
+the bounded separation of original input, immutable derived input, ordered plan
+and provenance; a concrete transformation consumer must justify implementing it.
+General substitution, instrumentation and runtime executable mutation remain
+outside this recommendation.
+
+Use the [reconciled BUILD mapping](research/compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment):
+same bytes under the same admitted interpretation can retain content/source
+identity, while different transformation plans retain distinct provenance.
+A location shared by different recovery roots does not imply interchangeable
+native realizations. Recompute graph/semantic proofs whenever their incoming
+knowledge, roots, bindings or negative dependencies change, even where the
+modified plan leaves particular instruction bytes unchanged.
+
+The derived input has its own owned immutable bytes and ordinary parser/
+admission path. Preserve the original captured physical publication protections;
+do not invent a physical file identity for an in-memory result. Keep
+guest-visible startup naming as a separately selected semantic dependency.
+Regenerate under one exact semantic snapshot until a stronger BUILD dependency/
+reuse contract is implemented and qualified.
+
+MEM.G10's current admission enforcement and applicable bounded CI observations
+are reconciled in [INT.2 qualification](research/architecture-integration/int2/qualification-reconciliation.md).
+The original §1 baseline table and historical experiments remain historical;
+they are not evidence of an unfixed current writable-callee admission defect.
+Conversely, G10 does not supply a production PATCH stage or transformed/native
+equivalence evidence. No model receipt closes those obligations.
+
+The first unmodified application has no PATCH dependency. A selected static edit
+later requires exact original/derived identities, independent intended effects,
+preserved unrelated observations, normal executable sealing, and negative
+applicability/rollback controls. An application requiring mutable executable
+content stays rejected; a byte-edit recipe cannot waive that strategic boundary.

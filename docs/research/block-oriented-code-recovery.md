@@ -637,3 +637,31 @@ into the experimental decoder.
 [gtirb-functions]: https://github.com/GrammaTech/gtirb-functions
 [gtirb-proxy]: https://grammatech.github.io/gtirb/md__proxy_block.html
 [revng]: https://docs.rev.ng/references/artifacts/
+
+## INT.2 proposed BUILD handoff
+
+**Pending maintainer acceptance (INT2-D01; INT-R001/R012).** REC D1–D11's
+accepted shared-source direction remains unchanged. The replacement mapping for
+the unresolved §4.3 BUILD handoff is now prepared in
+[BUILD's owning identity contract](compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment).
+This section does not adopt BUILD1 proposals or modify the REC pilot evidence.
+
+REC owns admitted instruction interpretations, graph/view revisions, entry
+origins and unresolved/conflicting edges. Analysis owns context-qualified proof
+facts. BUILD consumes those facts to name and uniquely own native realizations;
+REC does not allocate native definitions. A new root or split preserves
+unchanged source instructions but invalidates affected graph/proof consumers.
+A body projection is not exclusive ownership of its source bytes.
+
+Source sharing permits separate native realizations for distinct incoming-state
+proofs. Native deduplication, cross-function LLVM branches and one-unit-per-block
+are not requirements. Conflicting interpretations stay explicit and block
+ambiguous admission; finite observed targets do not prove an exhaustive target
+set. New incoming evidence must revoke omitted paths before a new coherent
+snapshot can authorize emission.
+
+This future shared recovery is independent of a bounded serial unit
+implementation retaining today's exclusive-body admission. Both routes retain
+the same CPU/EXEC/MEM correctness gates, exact-snapshot rule and independently
+qualified production execution obligations. Model graph success is not native
+semantic qualification.

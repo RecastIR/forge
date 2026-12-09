@@ -194,3 +194,25 @@ permits one publication attempt; its destructor removes staging on abandonment,
 success or failure. This is an in-process lifetime boundary, not a persistent
 compilation artifact or a new lowering path.
 [Lifetime qualification](research/compilation-backend-lifetimes.md)
+
+## Architecture-driven design, application-driven delivery
+
+The INT.2 assignment explicitly authorizes this planning principle:
+**architectural invariants determine how capabilities are implemented;
+representative applications determine which capabilities are delivered first.**
+Windows x64 → native macOS ARM64 remains the sole production target. Preserve
+immutable executable admission, managed execution restrictions and independent
+fail-closed qualification. Cost or runner scarcity never waives those boundaries.
+
+Use a frozen application's actual code, runtime dependencies and observations to
+select bounded work. Entire horizontal tracks need not finish before a workload
+inside the admitted profile can be qualified. A constrained real upstream
+component qualifies only that exact component/build/driver/corpus; it does not
+establish general library or application compatibility. Conceptual distinctions
+do not mandate one allocation, registry or framework per concept.
+
+Keep at most two active development tasks project-wide; INT.2 reconciliation
+itself has no parallel implementation track. INT.3 will derive the task sequence
+from the [integration handoff](research/architecture-integration/int2/int3-handoff.md)
+after material decisions are reviewed. Pending INT.2 recommendations remain
+pending even when this explicitly authorized delivery principle is applied.

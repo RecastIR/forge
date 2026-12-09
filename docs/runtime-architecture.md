@@ -385,7 +385,7 @@ Registration keeps this range disjoint from the full image reservation even
 for a stackless guest root. Nested calls share the stack with the existing
 Windows frame, origin, and return-address checks.
 
-The host can pass a null input pointer to start with RCX and RDX zero, or supply both registers in a `forge_rt_entry_inputs` value. A valid outer return moves the process to `Exited` and delivers the full 64-bit RAX. Windows instead retires only the initial thread with the DWORD in EAX; the [CI.4c gap inventory](research/entry-lifecycle-semantics.md#6-gap-inventory) records both differences. A memory, control-flow, or ABI fault moves it to `Faulted`. The result also represents an unsupported execution condition or an infrastructure failure carrying a runtime status. An admitted run returns `FORGE_RT_OK` when it delivers any of these results. Inspect `result.kind` before using the payload. Memory faults carry a guest address, access mask, and reason. A service's checked fault is copied verbatim. Generated bodies propagate failure before observing the service output, checking a caller continuation, or executing later guest effects. On return, the runtime retires the invocation and stack mapping. Close retires the image and releases its storage.
+The host can pass a null input pointer to start with RCX and RDX zero, or supply both registers in a `forge_rt_entry_inputs` value. A valid outer return moves the process to `Exited` and delivers the full 64-bit RAX. This is the selected-root result contract. The [CI.4c gap inventory](research/entry-lifecycle-semantics.md#6-gap-inventory) separately records a documented raw-PE-entry/thread-status hypothesis involving EAX, with retained native/Wine lifecycle observations still pending; it does not justify narrowing arbitrary selected-function results or equating them with Windows process completion. A memory, control-flow, or ABI fault moves it to `Faulted`. The result also represents an unsupported execution condition or an infrastructure failure carrying a runtime status. An admitted run returns `FORGE_RT_OK` when it delivers any of these results. Inspect `result.kind` before using the payload. Memory faults carry a guest address, access mask, and reason. A service's checked fault is copied verbatim. Generated bodies propagate failure before observing the service output, checking a caller continuation, or executing later guest effects. On return, the runtime retires the invocation and stack mapping. Close retires the image and releases its storage.
 
 When a scalar stack access crosses the outer return slot or stack end, the process reports the first byte that the operation cannot access. For example, a four-byte read starting one uninitialized byte below the return slot faults at that byte. A write from the same address faults at the return slot. A register copy can read an opaque saved byte and preserve its origin.
 
@@ -704,3 +704,117 @@ The conventional MinGW startup comparison tracks eight Debug and eight Release i
 **R3.3 — Managed process composition (complete).** One process occurrence owns the core image and its Windows state. Composition stages registration, binds imports and releases captured streams after execution. Win32 owns the `ExitProcess` and filter adapters. MSVCRT owns its fatal-error adapter and uses the same core terminal-result operation. [Ownership and borrowing](#resource-ownership-and-borrowing)
 
 Additional guest callback signatures, exception dispatch, TLS initialization and additional CRT services each need their own compatibility fixtures. Revisit thread-local CRT state when managed execution supports another guest thread. Additional host backends, generic service managers, per-DLL libraries and internal CMake object libraries have no role in these moves. Reconsider packaging only for a demonstrated build or distribution requirement.
+
+## INT.2 proposed completion and retirement contract
+
+**Pending maintainer acceptance: INT2-D05 and INT2-D06; INT-R005, INT-R006 and
+INT-R015.** These requirements prepare an owner amendment. They do not change
+the public ABI, implement a new result accessor, adopt the provisional CI.4c
+entry-return conclusions, or enable a new execution mode. Existing current
+behavior remains documented below. Acceptance must be recorded explicitly in
+the INT.2 decision register before this text becomes normative.
+
+The proposed completion record distinguishes the facts below within the existing
+execution/process owner. These are dimensions of one owned completion, not
+independent terminal authorities or a requirement for one state machine per fact.
+
+| Fact | Authority and interpretation |
+| --- | --- |
+| Primary guest execution outcome | EXEC's existing terminal-result publication owns the outcome produced by guest execution. Preserve its full kind/status/value/fault data at the last trusted boundary before fallible retirement. No later cleanup result may rewrite this retained observation. If execution never established a trustworthy outcome, record unavailable/unknown; do not manufacture success or a guest fault. |
+| Internal execution seal | The existing terminal predicate closes guest continuation and dispatch. A secondary failure reinforces the prohibition; it never clears the seal or creates another guest outcome. |
+| Activation return | Generated ordinary native returns propagate the sealed result and retire frame-owned borrows/routing. Physical inlining does not create or remove logical guest obligations. |
+| Guest-thread retirement | EXEC/core records whether invocation routing, active stack authority and guest-thread obligations have retired. The current one-chain profile must not be equated with a future process-wide thread registry. |
+| Outstanding operation settlement | IO and the operation owner establish whether admitted native effects and notification/publication obligations have settled. Cancellation requested, native completion and guest delivery are separate. The current profile has no retained asynchronous operations. |
+| Provider finishing | RTP/provider owns only its admitted native finishing obligations and their resource dependencies. It runs after the seal only when the selected termination policy allows it, never as guest callback reentry or expired operand publication. |
+| Native resource retirement | HOST/resource owners report consuming/nonconsuming native release according to their contract. A release failure does not restore a guest binding or grant. |
+| Cleanup outcome | The process owner retains secondary failures and unfinished obligations independently of primary outcome. Ordinary success and cleanup failure together are not successful completion. |
+| Environment integrity | The affected owner reports established integrity, established failure or unknown integrity for the process, instance or carrier it can actually assess. Unknown scope cannot be relabeled clean merely because some destructors ran. |
+| Public publication and later admission | The process owner publishes the existing public result according to its ABI; it must not imply successful settlement when retirement is unknown. Readmission requires an applicable positive integrity/retirement contract, not merely retained storage or readable diagnostics. The current managed occurrence remains one-shot. |
+
+Proposed outcome policy:
+
+| Combination | Primary observation | Cleanup/integrity and admission consequence |
+| --- | --- | --- |
+| Successful guest return/exit, successful required cleanup | Retain exact guest result. | Publish ordinary completion when required retirement is established. No new managed rerun is permitted. |
+| Successful guest return/exit, failed cleanup | Retain exact guest result; do not report it as overall successful completion. | Keep the secondary error and its ownership/consumption facts. Preserve the current legacy runtime-failure projection where it applies. Reuse is refused until the affected environment's integrity is established. |
+| Guest fault, later cleanup failure | Retain the first guest fault and its completed effects. | Record the secondary failure separately, prohibit guest reentry and refuse reuse of an unsafe or unknown environment. This does not authorize CRT normal finishing on faults; current faults skip it. |
+| Missing/unknown retirement | Preserve only the already trustworthy copied observations. | Mark outstanding obligations explicitly; do not publish successful retirement, free possibly borrowed storage, or resume the carrier. Escalation belongs to the trusted embedding host, not a guest recovery path. |
+| Known or potentially corrupted environment | No untrusted mutable state is promoted to a valid guest result. | Preserve any independently owned prior observation that remains trustworthy. Quarantine the affected owner/carrier, stop new admission and perform only cleanup whose preconditions are known. Isolation/replacement or host fail-stop policy needs a concrete consumer and qualification. |
+
+A failed cleanup diagnostic is not permission to publish an ordinary managed
+EXITED/FAULTED completion while Forge-owned native obligations remain unsettled.
+A known-consumed release or finishing error can be reported after its relevant
+obligations settle. Unknown outstanding ownership/work remains gated: no detached
+post-terminal work, unsafe release, or early managed return is authorized. The
+embedding host may inspect a trustworthy retained diagnostic through an explicitly
+reviewed observation surface; that observation is not managed completion. A
+different public completion guarantee requires explicit EXEC/RTP/embedding
+acceptance and qualification. This preserves IO-A22 and its terminal sequence.
+
+The internal record can initially use existing process-owned storage with an
+owned diagnostic snapshot, not a new public struct. The current ABI cannot
+express all dimensions at once; INT.2 does not pretend that it can. A later
+implementation may preserve its current result projection while adding an
+explicitly reviewed diagnostic surface. If an actual embedding consumer needs
+new structured public fields, it requires the established additive/versioned ABI
+decision; never extend `forge_rt_process_result` in place or make diagnostic
+access grant execution authority. Access to the completion observation must not
+require reentering guest code or reading retired guest operands.
+
+Ordering follows existing owners: seal guest execution; propagate/return;
+retire invocation and stack authority; settle applicable operations while
+retaining provider finishing dependencies; finish permitted native providers;
+release their cleanup grants; complete native retirement; publish the public
+completion. IO's terminal sequence remains authoritative for its dependencies.
+Draining a provider's finish-only endpoint grant before allowing that provider
+to finish would wait on itself. Finishing may update owned FILE bookkeeping or
+host staging; it does not authorize a fresh guest-memory operation after seal.
+
+Current code observations remain explicit: `ProcessImage::run` returns
+`runtimeFailure(leave)` when root leave fails; the outer catch can replace the
+execution result; `forge_rt_process_run` replaces returned/exited results when
+stream finishing fails and skips normal finishing on faults. This is an
+implementation/diagnostic gap requiring later correction and qualification.
+Successful ordinary CI and strengthened nested-return validation do not test
+success-plus-cleanup-failure or fault-plus-cleanup-failure by implication.
+
+### Entry and termination meaning
+
+Selected-function execution preserves the full-width result. A raw PE entry
+return, CRT startup/main/termination, explicit guest `ExitProcess`, and native
+startup's host exit status have separate semantic producers. Only the applicable
+explicit termination contract supplies a Windows process status; an arbitrary
+function return does not. Native platform exit-status rendering is a projection
+of the admitted result, not the source of its guest meaning.
+
+CI.4c supplies a bounded observation protocol and provisional C02-C04 questions.
+Its merge is not observed Windows/Wine evidence or acceptance of those questions.
+Until exact retained observations establish the relevant entry profile, preserve
+the existing ABI and admission boundaries. Do not globally narrow RAX or make
+every selected entry behave like a Windows process. Guest-visible loader or
+provider threads, if ever admitted, belong in the process's guest-thread
+registry; internal host workers do not prolong guest process lifetime merely by
+remaining alive.
+
+### Consumer-specific continuation boundary
+
+Current terminal execution needs checked fault attribution, one result seal,
+ordinary-return propagation and retirement of real owners. It does not require
+a universal continuation representation. Future SEH, unwinding, guard retry,
+foreign-thread callbacks and resumable execution need only the additional state
+their concrete consumer must inspect or resume, but cannot skip that contract.
+
+SEH/unwinding must bind guest handler and frame metadata, optimized native-to-guest
+state mapping, completed instruction effects, abandoned borrows/resources,
+handler order and valid continuation targets. A native signal or C++ exception
+is not automatically a guest exception. Guard retry must identify the pending
+instruction phase so an already-completed PUSH/LEAVE/REP effect is not repeated.
+A fault diagnostic or memory-quiescence acknowledgement is not a resume token.
+
+Existing synchronous admitted callbacks borrow the active chain with checked
+target/origin and native routing restoration. A future foreign-thread callback
+must establish guest-thread, process, stack and carrier admission before entry;
+possession of a native callback pointer is insufficient. Resuming after a pause
+requires revalidation of mapping/proof/frame incarnations and confirmation that
+the chain was not sealed. None of these mechanisms is authorized to reopen a
+terminal occurrence.

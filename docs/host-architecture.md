@@ -529,10 +529,16 @@ continues to distinguish semantic snapshot, native unit and final assembly.
 | Final product | Exact objects, runtime/startup inputs, linker/SDK/import-library identity, flags, subsystem/entry/unwind requirements and independently inspected native product | Publish only after product validation; keep previous output on failure. |
 | Qualification | Guest input/observer/comparison contracts, producer revision, build environment, resolved target, runtime/provider identities, execution OS/architecture, every required stage/configuration | Retain failure, skip or blocked outcome; derive status through the existing evidence owner. |
 
-Canonical persistent encoding and cache invalidation belong to BUILD.3. Paths,
-native pointers and wall-clock timestamps are provenance rather than semantic
-identity. The implementation must not claim that merely listing these future
-inputs supplies a persistent artifact system.
+Canonical persistent encoding and cache invalidation belong to BUILD.3. Physical
+paths, native pointers and wall-clock timestamps are provenance rather than
+semantic identity. **INT.2 proposed clarification, pending acceptance:** an
+explicitly selected or path-derived guest-visible executable name is a semantic
+startup input, even though its physical source path is not content identity.
+Bind the consumed default/override in its support/startup dependency; preserve
+physical publication protection separately. See the
+[BUILD amendment](research/compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment).
+The implementation must not claim that merely listing these future inputs
+supplies a persistent artifact system.
 
 Current enforcement covers the resolved module/artifact role, independent native
 layout/signatures and actual accessor/descriptor/callback bindings, BUILD-derived

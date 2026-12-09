@@ -801,3 +801,54 @@ ARCH.3's exact current checks and limitations are recorded in the
 The preceding ARCH.2 counts and environment outcomes remain historical and are
 not relabelled as new checks. This task changes only architecture documentation
 and does not execute or qualify a new configuration.
+
+## INT.2 proposed admitted guest handoff
+
+**Pending maintainer acceptance (INT2-D03; INT-R003/R013).** This is the narrow
+acceptance candidate for §9's existing Alternative D, not acceptance of all
+ARCH3-D01–D12. HOST.1 and BUILD.1a's detached backend are implemented at
+`cc591629aa864ebe3d7fdba9ea71fc079ccfc401`; historical statements above about
+their pending branches describe the original ARCH.3 investigation. The decoder
+handoff itself is still unimplemented.
+
+| Fact | Authority and boundary |
+| --- | --- |
+| Requested guest configuration | Caller intent, including defaults; not proof about an image |
+| Image observations | PE parser's immutable snapshot, machine/format/metadata facts |
+| Admitted guest interpretation | Compiler guest-only admission reconciles request with that same image; immutable before decoder/recovery construction |
+| Guest machine/platform/ABI | Existing guest tuple and semantic owners; ABI boundary policy does not determine native layout or MEM lifetime |
+| Guest-visible CPU capabilities | CPU's selected state/instruction/OS-enablement promise, shared consistently by all admitted images and providers |
+| Decoder configuration | Derived by the guest frontend from the admitted interpretation; no native feature passthrough |
+| Provider compatibility | RTP validates required guest ABI/state/effects and complete binding closure against the admitted interpretation |
+| Native target and ABI | HOST's separate resolved native configuration, actual target layout/signature/product validation |
+| Deployment requirements | HOST's native runtime/product requirements validated at build/publication and, where needed, before execution |
+
+One small factory-restricted admitted value/view of the existing tuple is
+sufficient. It cannot be publicly default-constructed as admitted, and it must
+be bound to the same parsed input used by recovery. Native-only resolution
+contains no admitted guest value. Every direct group constructor,
+ValidatedEntry/convenience path and IR/executable entry route either consumes
+the same value or invokes the same guest-only validation operation. A value
+copied from an unrelated image cannot authorize recovery without compatibility
+validation or a construction rule making that misuse impossible.
+
+The recovered group preferably owns the small immutable selection by value;
+the image/catalogue and MC borrow lifetimes remain explicit. Neither source-only
+recovery nor an admitted guest value needs to construct or retain a native
+TargetMachine. New roots can change graph/proofs, not mutate the frozen guest
+interpretation. Incompatible discovered requirements reject or require a fresh
+compilation admission.
+
+Guest feature advertisement must agree with actual architectural state,
+instruction admission, OS enablement and every selected provider's requirements.
+A decoder recognizing an instruction is insufficient, and native ARM64 support
+says nothing about the x64 guest promise. CPUID, XGETBV, OS feature-query services
+and additional FP/vector state are deferred until a named consumer specifies
+the smallest coherent profile. No added guest, host, feature registry or
+per-input qualification ledger is required for the current handoff.
+
+Implementation qualification preserves every existing entry mode and rejects
+default/native-only/mismatched-image bypasses; destroys caller request/native
+configuration without changing recovery; and checks existing generated code,
+fault/return and native ABI observations. Until that implementation is qualified,
+current fixed-x64 agreement is a bounded fact, not proof of the proposed seam.

@@ -753,3 +753,32 @@ campaigns with exact inputs, fresh references, independent baseline/O2 records,
 failure replay and measured cost tiers. Its new domains remain supplemental;
 adoption into reviewed observations requires the existing transition mechanism. These
 tasks extend the current owners; CPU.3b is not a prerequisite universal framework.
+
+## INT.2 proposed reporting precision
+
+**Pending maintainer acceptance (INT2-D09/D10; INT-R009/R011).** CPU-D9,
+association ownership, observed form scopes and all existing gates remain
+unchanged. The proposed cross-owner vocabulary is documented in the existing
+[evidence contract](research/evidence-revisions.md#int2-proposed-cross-owner-reporting-and-restoration-contract).
+It does not create a second instruction qualification authority.
+
+Keep implementation admission, observation/sequence claims, instruction-form
+claims and application claims distinct. A passed named projection does not
+qualify all effects or encodings admitted by a selector. Historical support
+inventories and supplemental Linux/randomized campaigns cannot stand in for
+required macOS ARM64/reference configurations. Source-current structural
+associations alone consume no execution evidence.
+
+INT.2 records exact completed-run producer identities, thirteen ordinary and
+five managed selections, environment applicability and outstanding obligations in
+[qualification reconciliation](research/architecture-integration/int2/qualification-reconciliation.md).
+That analytical record never rebinds earlier observations to later revisions.
+A new CI.4c observation contract retains its predecessor and requires applicable
+execution; unchanged production code does not erase observer/build changes.
+
+Observe contract-transition fan-out and review/runner cost before revising
+source scopes. Shared immutable identities or derived indices may reduce
+storage duplication without reducing the dependency set. A narrower recipe/
+fixture boundary must retain every relevant semantic, observer, compiler,
+configuration and build dependency and pass relevant-change controls. No registry
+migration, validator or CI-gate change is made here.

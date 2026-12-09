@@ -93,6 +93,14 @@ identity and must not become a reusable code-cache key.
 
 ### 2.2. Recovered code and evidence
 
+**INT.2 review status:** the body-qualified source rows in this section are the
+earlier BUILD1 proposal, not an accepted requirement overriding REC. The
+[proposed source/native amendment](#int2-proposed-source-and-native-identity-amendment)
+below is the recommended replacement for those rows and the complete-body
+membership interpretation in §2.4. Both the replacement and BUILD1 decisions
+remain subject to explicit maintainer acceptance. Original proposal provenance
+is retained; the two alternatives are not simultaneous normative requirements.
+
 | Entity | Proposed identity and evidence |
 | --- | --- |
 | Admitted root | Guest location, selected entry kind/contract, admission origin and recovery policy; roots include actually admitted callback/lifecycle origins, not every discoverable function |
@@ -652,3 +660,118 @@ does not satisfy any of these semantic gates. General exception handling, dynami
 guest loading, arbitrary context capture and concurrent guest execution remain
 explicit downstream dependencies rather than prerequisites to compiling the
 currently admitted single-image profile serially into multiple native objects.
+
+## INT.2 proposed source and native identity amendment
+
+**Pending maintainer acceptance (INT2-D01/D02; INT-R001/R002/R016/R019).**
+This is the proposed replacement of §2.2's body-qualified Instruction/Region
+rows and clarification of §2.4 membership, within this existing BUILD contract.
+It grants no new recovery, reuse or emission capability. The original proposal
+is preserved at
+[the common audit baseline](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/research/compilation-unit-contracts.md).
+REC's accepted shared-source direction does not already accept this BUILD
+realization mapping.
+
+### Proposed identity and responsibility mapping
+
+| Concept | Meaning and authoritative owner | What changes or invalidates it |
+| --- | --- | --- |
+| Original binary | PE input's exact owned bytes/metadata plus separately captured physical input protection | Changed bytes create different content; relocation of the physical file alone is not changed content |
+| Derived binary | Separately owned immutable PATCH result, retaining original input protection and transformation provenance | Changed output bytes change content; a different plan can retain equal content but different provenance |
+| Admitted guest interpretation | Compiler-validated image/format, guest machine/mode/platform/ABI and decoding/admission contract | Different interpretation rules, image evidence or incompatible request require new admission |
+| Source instruction | Interpretation-qualified checked location, exact consumed extent/bytes and decoding/semantic context | Changed bytes, extent or interpretation; an added root alone does not rename it |
+| Recovered block | REC's ordered source-instruction view and its boundary/exit definition | Splitting changes the block view; graph knowledge remains independently versioned |
+| Graph membership | Root/edge/evidence relationships in a particular REC snapshot | New roots/callers/edges, changed origins, conflict or completeness status |
+| Function or region projection | A purpose-qualified view over the graph with entry, ABI, unwind and activation obligations | Membership, entry contract or purpose changes; views may share source instructions |
+| Semantic proof context | Analysis proposition, scope, incoming states, transitive positive and negative dependencies, convergence/revocation facts | Changed caller/entry knowledge, omitted edges, callee effects, loader writes or semantic rules, even with identical instruction bytes |
+| Native realization | Source projection plus required proof context, invocation/effect contract, guest placement where consumed, lowering and native configuration | Any consumed semantic or native dependency changes; byte equality alone cannot establish interchangeability |
+| Native definition owner | BUILD's single unit responsible for one emitted realization definition | A repartition can move ownership without changing source identity; duplicate definitions are rejected |
+| Compilation-unit membership | Deterministic plan membership of complete admitted realizations under one coherent snapshot | Membership or partition policy changes; a unit does not create a separate recovery authority |
+| Artifact dependency identity | BUILD request binding source/proofs/support/ABI/toolchain/configuration and exact output | Any required dependency change, including negative dependency or semantic startup input |
+| Transformation provenance | PATCH's original input, ordered selected plan, contracts and derived output relationship | Different plan/origin/selection remains distinguishable even when output bytes agree |
+
+These distinctions can be fields, scoped values, immutable aggregates or derived
+keys. They do not require a persistent registry or independently allocated
+identity object per row. Hashing an entire image once per instruction is not
+required. Equal digests identify bytes, never the truth of a proof.
+
+### Shared tails, splits and changed knowledge
+
+For roots A and B sharing tail T, preserve one source interpretation for T.
+A-context and B-context realizations may be emitted separately where their
+incoming register/flag/provenance or continuation proofs differ. Sharing native
+code is optional and requires a common proven entry/effect contract; do not
+deduplicate by image/RVA alone. Every resulting definition has one BUILD owner.
+
+A newly admitted root at an existing instruction boundary can split a block
+without changing its instructions. Recompute affected graph membership and
+entry-state/effect proofs before publishing a semantic snapshot. An entry inside
+an instruction or another conflicting decoding context creates explicit
+conflicting candidates. Retain both pieces of evidence; reject ambiguous
+executable admission until an owning rule resolves the conflict. Never silently
+choose the first/last discovered body.
+
+Adding a caller can invalidate a branch omission or strengthen/weaken incoming
+knowledge without changing bytes. Reassess both positive dependencies and
+absence assumptions; an unchanged body hash cannot preserve an old summary.
+Re-run the owning closure/convergence, then publish a new coherent snapshot.
+
+### Calls, recursion, tail transfers and assembly
+
+The first serial units may own complete current exclusive bodies. They need not
+wait for production shared-block recovery. All units consume the same converged
+snapshot and invocation/support ABI; no unit independently rediscovers callers.
+Cross-unit calls declare the uniquely owned target realization and its exact
+calling/effect contract. Recursive symbol dependencies are linkable cycles, not
+a requirement that the entire strongly connected component share LLVM storage.
+
+A guest tail transfer retains its own frame/return/continuation obligations; it
+is not made equivalent to an ordinary call by object linkage. Terminal results
+propagate before later guest effects across either boundary. Shared support has
+one owner and consistent declarations, never a per-unit duplicate of mutable
+guest state.
+
+Assembly rejects missing/duplicate definitions, mismatched snapshot identities,
+ABI/layout/feature conflicts, or unresolved required targets before publication.
+The one-unit plan stays on the same path as split plans. Initial qualification
+must compare both configurations for ordinary calls, recursion, tails,
+alias-visible effects and terminal failures.
+
+### Conservative reuse and transformed inputs
+
+Preserve §2.3's exact-snapshot rule. General cross-snapshot reuse requires a
+separately implemented and qualified complete consumer-dependency contract,
+including roots, incoming states, negative assumptions, service/provider
+effects, support and native build requirements. A changed dependency is not
+waived because relinking succeeds or observed output happened to match.
+There is no production persistent cache or cross-snapshot reuse implementation
+at the INT.2 baseline.
+
+PATCH passes a completed separately owned derived input through normal parsing,
+admission, recovery, analysis and sealing. Preserve the original physical
+publication protections. The same derived bytes may share a content identity
+under equal interpretation while retaining distinct transformation provenance.
+Do not reuse original semantic proofs merely because an edited function's own
+instruction bytes are unchanged.
+
+### Semantic startup name and physical publication
+
+The current compiler emits the source basename into the named support artifact;
+Win32 process parameters select explicit `startup.executablePath` or derive the
+fallback `C:\\<basename>`. The selected value influences guest process inputs
+including command line, argv identity and startup data. Therefore the emitted
+fallback and any effective override are semantic configuration **where consumed**.
+
+Keep three facts separate: path-independent image content, guest-visible naming,
+and physical source/output publication identity. Moving identical input bytes
+without changing the basename need not change the fallback; renaming a.exe to
+b.exe does. An explicit override does not retroactively remove an already baked
+fallback from an artifact's dependencies. More selective code/support reuse is
+allowed only when the owner proves the separated consumer inputs. Current
+publication still protects the original file identity and directory entry and
+replaces the output transactionally.
+
+Required future controls use identical bytes under both basenames, with/without
+an override; changed roots/incoming proofs; different transformation plans with
+equal output; one-/two-unit plans; and stale exact-snapshot rejection. This
+amendment supplies no new execution evidence.

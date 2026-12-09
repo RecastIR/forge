@@ -150,7 +150,7 @@ Ten identities are distinct. Most already have a representation.
 | **Runtime family** | Legacy MSVCRT, a versioned MSVC runtime, UCRT, or another ecosystem. | **Current:** implicit in the catalogue's `msvcrt.dll` rows. | Plan, as a property of a guest contract. |
 | **Provider implementation** | The implementation selected to satisfy a contract. | **Current:** implicit. Forge's native adapters are the only implementation. | Plan and provenance metadata. |
 | **Provider artifact** | Exact bytes, or a reproducible source and build identity, of what a provider is supplied as. | **Current:** none besides the linked runtime archives. | Plan, provenance metadata and a future lockfile. |
-| **Image content** | The immutable bytes of one PE image. | **Current:** the snapshot digest and captured physical file identity. [PE snapshot](program-architecture.md#pe-snapshot-and-stage-policies) | Plan, provenance metadata and a future lockfile. |
+| **Image content** | The immutable bytes of one PE image. | **Current:** owned immutable snapshot bytes and captured physical file identity; no content-digest identity is stored by the PE input owner. **Proposed:** a content digest when a concrete plan/artifact consumer requires one. [PE snapshot](program-architecture.md#pe-snapshot-and-stage-policies) | Plan, provenance metadata and a future lockfile. |
 | **Image occurrence** | One loaded instance of an image content in one process: its guest base, reservation, private writable backing, guest-visible addresses, and initialization and retirement obligations. | **Current:** `ProcessImage`, one per process. Claim words bind writable backing to one occurrence. | Plan, artifact and live process. |
 | **Runtime occurrence** | One instance of runtime-specific state. | **Current:** the CRT members of `WindowsProcessState`, exactly one. Runtime code embedded in a guest image keeps its state in that image occurrence's guest memory. No identifier exists. | Plan, where the composition needs it. Materialized further only when a consumer needs it to preserve binding, sharing or lifecycle semantics. |
 | **State or allocation domain** | The authority for a coherent family of related resources. | **Current:** implicit. One CRT heap policy, one errno cell, one termination registry. | Plan, as an assignment. Live only when a consumer must tell two domains of one kind apart. |
@@ -180,7 +180,7 @@ flowchart LR
 - A provider implementation can have several artifacts. An artifact can be instantiated in many processes.
 - A guest image form supplies an image content. A native form supplies none.
 - An image content can have more than one occurrence. Each occurrence is separate even when the bytes are identical.
-- A runtime occurrence is served by one provider implementation. Several image occurrences can share one runtime occurrence. One image occurrence can contain a runtime occurrence that no other image sees.
+- **INT.2 proposed replacement; pending acceptance:** provider selection is per coherent state/effect domain within a runtime occurrence, as specified under [component selection](#component-selection). Several image occurrences can share an occurrence, and disjoint stateless components can use different implementations. This replaces the earlier occurrence-wide cardinality proposal; it does not create or split guest state.
 - Which guest objects share a runtime occurrence is a property of the original composition. Neither the provider implementation nor a configured selection decides it. [Sharing and isolation](#sharing-and-isolation-come-from-the-guest)
 - Each state domain belongs to exactly one runtime occurrence, or to platform compatibility, or to core.
 - A qualification record supports a combination of contract, artifact, profile and environment. It is not a property of an upstream project name.
@@ -568,7 +568,7 @@ A native provider that invokes guest callbacks therefore obeys the contract Forg
 
 1. Validate the pending execution before each dispatch.
 2. Release every borrow and low-level lock before entering guest code.
-3. After each callback returns, inspect the execution result. If a result is pending, **stop dispatching**.
+3. After each callback returns, inspect the execution result. If its kind is nonzero (a terminal outcome rather than the pending zero state), **stop dispatching**. Continue only while execution remains pending and the next dispatch is admitted.
 4. Release or transfer the resources the provider still owns, such as a detached batch, exactly once.
 5. Return through ordinary native returns. The first terminal result is preserved and propagated by the generated callers.
 6. Never dispatch guest code once a result is published. A provider has no exception to [the publication rule](#termination-responsibilities).
@@ -632,7 +632,7 @@ Guest-visible termination procedures therefore run **before** final publication,
 | `_cexit` | The same handlers. | None. It returns to the guest. |
 | A returning guest callback | The callback itself. | None. The dispatcher validates the return and the service continues. |
 | A terminal guest callback | The callback's own terminal action. | The result that action published stands. The dispatch loop stops. `exit` publishes no second result. |
-| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. On Windows this is thread exit with EAX, not process exit ([CI.4c](research/entry-lifecycle-semantics.md)). |
+| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. CI.4c records a documented raw-PE-entry/thread-exit hypothesis involving EAX; native/Wine lifecycle observations remain pending. It does not redefine arbitrary selected-function returns or establish complete Windows process termination ([CI.4c](research/entry-lifecycle-semantics.md), [INT.2 boundary](#int2-proposed-provider-and-frozen-composition-amendment)). |
 | `abort`, `_amsg_exit` | None. Registered handlers are skipped. | Each publishes its exit code. |
 | A guest fault or unsupported outcome | None. | The fault or unsupported result. Earlier effects remain. Later ones do not run. |
 
@@ -897,6 +897,11 @@ Each row is a deterministic rejection before publication. None triggers a fallba
 
 ## Initial implementation boundary
 
+**INT.2 review status:** all blanket MEM.4 dependencies for the frozen first pair
+in this section and the later decision/roadmap tables have a
+[proposed consumer-specific replacement](#frozen-two-image-acceptance-candidate).
+Neither proposal is deemed accepted by its placement or prior merge.
+
 **Proposed.** The smallest useful production slice is one application image plus one bounded additional guest image, with explicit function and data bindings between them: one process, one authoritative address space, two image occurrences. It is the scope of RTP.4a, and it stays dependent on the existing foundational prerequisites, including MEM.4.
 
 The sequence follows the order the evidence supports.
@@ -1144,3 +1149,105 @@ This document changes no memory, lifetime or access behavior. The following stat
 | **Termination and retirement** | Core publishes one terminal result and retires the invocation. Close retires mappings and thread records before owners destroy storage. | Guest-visible termination procedures run before the final result is published. No guest code runs after it: publication ends guest execution, the invocation is retired, and only host cleanup continues. Host retirement runs no guest code. A provider must be able to release everything it owns without a guest callback. | Current for `ExitProcess`, CRT `exit`, `_cexit`, faults, the native stream drain and close. Loader-controlled termination procedures, retirement with an outstanding detached batch, and retirement under concurrency are unqualified. |
 
 No guest address is converted to a native pointer by anything specified here, no production source changes, and no admission or publication gate is weakened.
+
+## INT.2 proposed provider and frozen composition amendment
+
+**Pending maintainer acceptance (INT2-D07; INT-R007/R020).** This replaces the
+occurrence-wide provider-cardinality proposal with the domain-level rule already
+motivated by A4 and Component selection. P decisions remain proposed except for
+the scope explicitly accepted by a maintainer. The snapshot-representation and
+pending-result-loop corrections elsewhere in this document are factual
+documentation corrections; they implement no new provider behavior.
+
+| Concept | Authoritative relationship |
+| --- | --- |
+| Provider implementation | Algorithm/adapter or translated guest implementation satisfying an exact contract; code identity is not state-sharing identity |
+| Provider selection | Compile-time choice for a contract/domain and its compatible closure; cannot split or merge original guest state domains |
+| Provider instance | Concrete initialized state/lifetime only where a consumer requires it; stateless services need no allocated instance |
+| Runtime occurrence | Guest-required grouping/sharing of runtime state, determined from the original composition; may contain independent domains/services |
+| Guest-visible state domain | Coherent mutable object/effect/release closure, with one semantic owner; all operations touching it use that owner or an explicit qualified transfer/borrow |
+| Guest process/thread | Existing core/EXEC identities; provider occurrence is neither a process nor a thread, and provider TLS payload ownership does not allocate thread identity |
+| Imported callable | One admitted guest target or existing catalogue-described native service, with origin, ABI/effects and guest-visible address |
+| Imported data | One authoritative guest cell/range; every import/relocated alias observes that storage, never an independently mutable native mirror |
+| Initialization | Managed composition stages native owners privately; guest initialization, when admitted, runs on the EXEC-authorized chain, never during locked registration |
+| Finishing and retirement | Provider fulfills permitted native finishing through retained resource dependencies, then releases them; core/IO/HOST retire actual owners; no guest callback after seal |
+
+Examples distinguish the cardinalities:
+
+1. Stateless comparison service A and bounded checksum service B can use
+   different implementations if each exact effect contract is qualified. No
+   provider object is required solely to distinguish the function names.
+2. Allocate, reallocate, free and a table family sharing one allocator/error/
+   synchronization invariant must select one compatible domain closure. Multiple
+   exports do not imply multiple owners. An explicit call into another domain's
+   service borrows that owner's contract rather than taking its state.
+3. Two original embedded CRT domains retain separate writable state and release
+   obligations even if their implementation bytes are identical. No hash-based
+   deduplication merges the domains.
+4. An override selecting allocator A but free B for the same guest allocation
+   domain rejects before publication unless an explicit qualified interoperability
+   contract covers the exact objects, errors and release behavior. Do not silently
+   duplicate the occurrence to satisfy the override.
+5. Native initialization failure rolls back acquired owners without exposing a
+   ready composition. A guest initializer's failure is an execution outcome with
+   its already-observed effects, distinct from staging failure. The first frozen
+   pair below has no provider initializer.
+6. On retirement, seal guest execution first, settle ordinary operation users,
+   preserve native finish-only endpoint dependencies until their provider
+   finishes, then release those grants and native owners. A provider cannot wait
+   for a grant it must itself relinquish. Failures follow
+   [EXEC's proposed completion contract](runtime-architecture.md#int2-proposed-completion-and-retirement-contract),
+   not a new provider terminal authority.
+
+### Frozen two-image acceptance candidate
+
+All earlier blanket MEM.4 prerequisites for the frozen first pair, including
+Initial implementation boundary, P12, U5, the staged roadmap and the RTP.4a
+first-composition table, are provisional planning dependencies. This proposed
+replacement applies to each of them; they are not simultaneous accepted
+requirements. Actual stack/probe/startup work remains necessary if a particular
+consumer needs it. **The proposed replacement is the
+actual consumer-specific requirement**: admitted immutable executable backing,
+correct writable data aliases and relocations, one address-space authority,
+bounded shared execution context, live owner/borrow scopes, fault propagation,
+rollback and retirement, each qualified for the pair. General dynamic mapping,
+retained access or concurrent mutation is unnecessary if this frozen profile
+proves those conditions using the current mechanisms.
+
+Keep the existing provider-pair as the first composition candidate: one EXE and
+one additional guest DLL with no entry, TLS or imports; named callable and data
+exports; fixed selected disjoint guest bases; exact original and dependency bytes;
+eager binding and closure before publication; one managed chain. Code is sealed,
+while exported writable data retains exactly one guest storage identity.
+Bindings preserve guest function addresses and relocated pointer identity.
+Missing exports, unsupported machine, conflicting placement, writable executable
+alias and forbidden lifecycle/dependency roots reject before publication.
+
+The retained Windows/Wine pair is reference evidence, not production Forge
+support. Required target observations include baseline/O2, relocated data,
+function-address decoy, shared mutable storage, image-qualified calls, fault
+propagation, late registration rollback and retirement. Sensitivity controls
+inside the profile must execute and report their intended failure; rejecting them
+is not successful qualification.
+
+The implementation may need a versioned artifact extension and small static
+composition values. No generic package manager, Blueprint parser, provider
+registry, dynamic load/unload/discovery, transitive provider system, cross-image
+callback, ordinal/forwarder/API-set resolver or universal lifecycle dispatcher is
+required. Those remain explicit unsupported expansions, not invisible future
+work hidden behind the pair.
+
+### Entry wording and snapshot status
+
+Image content currently has owned bytes and physical publication identity, not
+a stored snapshot digest. A future digest consumer must bind bytes/metadata and
+preserve physical protection separately. It must not infer runtime occurrence,
+state-domain or native-realization identity from that digest.
+
+The zero result kind is pending execution. A nonzero terminal kind stops a
+provider dispatch loop; callbacks cannot resume guest code after the seal.
+CI.4c's raw-entry/thread-status hypotheses are distinct from selected-function
+results and from complete process termination. C02–C04 remain provisional until
+their retained native observations are reviewed and the maintainer explicitly
+accepts the applicable decisions. This amendment does not turn a merged
+research report or its input-production CI job into those observations.

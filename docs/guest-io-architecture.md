@@ -1101,3 +1101,52 @@ challenge these contracts end to end. The
 assigns missing capabilities to their existing owners, recommends implementation
 ordering and isolates maintainer acceptance choices. It deliberately stops
 before a full IO.2b task backlog.
+
+## INT.2 proposed first-file acceptance scope
+
+**Pending maintainer acceptance (INT2-D08; INT-R008).** IO.2a is sufficiently
+specified to propose a bounded implementation after the applicable choices
+below are accepted. This statement neither accepts them on behalf of the
+maintainer nor closes IO-G02–IO-G17. Original IO/FS/NET research, failed
+observations and the full IO.2a maintainer register remain unchanged.
+
+| Existing maintainer choice | INT.2 proposed disposition |
+| --- | --- |
+| MD01 namespace/budgets | Accept the ordinary HANDLE portion, existing legacy tokens and typed/incarnation/exhaustion requirements for first files. SOCKET allocation is deferred to its consumer; do not allocate a general table merely for future symmetry. Limits remain milestone policy. |
+| MD02 filesystem profile | Accept FS-P1 only: local case-insensitive APFS, explicit mapped drive-absolute bounded ASCII paths, ordinary regular files, read-only OPEN_EXISTING first. CREATE_NEW/destructive opens remain separate. |
+| MD03 synchronous blocking | Accept initiating-carrier eventual-return execution, no hard latency/cancellation guarantee, close BUSY until settlement. Regular file access is not assumed nonblocking. |
+| MD04 sharing/imports | Accept cooperative domain, bidirectional pending/live share checks and conservative captured-stream overlap exclusion from the first open. No claims over unrelated host processes or unidentified external aliases. |
+| MD05 cursor | Accept one explicit 64-bit cursor per private ordinary open with positioned I/O; same-open duplication shares it when added, independent opens do not. Existing captured streams keep their native position contract. |
+| MD06 ownership | Accept scoped acquisition/publication reservation and operation grants, separate semantic/native obligations and exactly-once release; no persistent async record for a synchronous call. |
+| MD07 memory | Accept whole-call stability A plus owned bounded staging only for a consumer that qualifies A; otherwise require MEM B or reject before admission. Staging alone never authorizes later guest output. |
+| MD08 Winsock/error | Independently pending; not a file prerequisite. Preserve existing guest error ownership. |
+| MD09 TCP/readiness | Independently pending; no socket transport or general readiness engine required for files. |
+| MD10 UDP sequencing | Independently pending; not an architectural dependency of files or a mandatory project-wide total order. |
+| MD11 outcomes/effects | Accept scoped captured native outcomes and API-specific error/output precedence, preservation of partial external effects and explicit unsupported/exhaustion channels. |
+| MD12 terminal guarantee | Accept scoped file/native/provider settlement before public terminal completion; retain no guest reentry after seal and the proposed EXEC cleanup/integrity facts. Unknown settlement cannot be reported as successful retirement. |
+| MD13 infrastructure | Accept only mechanisms required by the actual file consumer; preserve component ownership and both runtime archives. No general provider/service/resource framework. |
+
+The concrete first translated chain remains
+`CreateFileW(OPEN_EXISTING, GENERIC_READ)` → bounded synchronous `ReadFile` →
+`CloseHandle`, with the canonical 64 KiB maximum transfer and explicit supported
+flags/path/sharing domain. It still needs typed binding/resource storage,
+native acquisition, FS object/share/cursor ownership, path admission and
+translated service/ABI support. These are implementation obligations under the
+proposed contract, not a reason to reopen all IO architecture.
+
+A must cover the entire native call, output copy and embedding interval:
+no conflicting host/lender mutation, no guest reentry/callback, stable stack/
+mapping/content authority and valid independent output bindings. Current
+single-chain execution by itself is not that proof. If the original identity
+cannot remain authoritative through access, MEM B is required. Native
+success followed by output-realization failure preserves actual effects/count
+facts; do not replay the read, reset a cursor, or fabricate successful copyback.
+
+General guest threads, scheduler, retained asynchronous operations, cancellation
+engine and general provider framework are not prerequisites. Actual gates remain:
+IO-G02 typed/exhaustion admission; G03 acquisition/settlement; G04 memory A/B;
+G05 terminal behavior; G06 paths; G07 identity/sharing/cursor; G08 captured overlap;
+G09 provider/stream preservation; G10 ABI/partial effects, plus applicable
+G16/G17 integration/performance obligations. Native reference and translated
+target evidence must cover EOF/short reads, invalid bindings/rights, unsupported
+paths, late publication failure, alias/output ordering and terminal cleanup.
