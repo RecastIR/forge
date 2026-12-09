@@ -238,6 +238,19 @@ environment overrides, outputs or linked output hashes, and their scope.
 | `make lint` | Blocked before analysis: the ordinary lint preset is not provisioned in this Linux workspace |
 | [Preservation check](checks/rec1a-preservation.json) | 108 historical files / 1,206,273 bytes unchanged; exact D1–D11 decision text unchanged |
 
+An [independent Git-store replay](checks/rec1a-independent-replay.json) then
+checked evidence commit `37a023cb125303d5da3657292b359afc7efd1a94`, fetched from
+GitHub into a new clone with no shared object store or alternates. The new
+producer was already available through its ancestry, and v2 historical
+verification passed before importing any old producer history. Both original
+producer objects were initially absent, and original verification correctly
+reported incomplete evidence. Importing the unchanged local bundle enabled
+original historical verification. Original current reuse still failed as
+expected; new current reproduction and the Go-only production-observation
+replay passed. The replay record embeds that additional validation event and
+retains all 14 acquisition/check command outcomes. No source or capture input
+changed after this replay; the final commit adds only its record and links.
+
 The run used Linux amd64, Go 1.27.4 and offline Go settings. F1 and F2 received
 independent source review and independent inspection of their actual accepted
 records. Review fixed omitted-address defaults, omitted-command defaults and

@@ -215,6 +215,12 @@ go -C tools run ./block-recovery -root .. \
   -reproduce docs/research/block-recovery/evidence/linux-amd64-v2
 ```
 
+The [REC.1a independent-history check](checks/rec1a-independent-replay.json)
+records these checks from a new GitHub clone. New v2 verification passed with
+its producer in normal ancestry; the original capture required importing the
+unchanged bundle before historical verification could pass. The separate
+production-observation replay also passed with offline Go settings.
+
 `-verify` reads the recorded revision's producer and fixture identities through
 Git objects. It validates case coverage, PE extraction, canonical identities,
 provenance conservation, overlap/block/edge classifications, independent

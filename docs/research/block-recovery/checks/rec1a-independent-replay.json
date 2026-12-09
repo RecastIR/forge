@@ -1,0 +1,587 @@
+{
+  "schema": "rec1a-independent-replay-v1",
+  "result": "passed",
+  "evidence_commit": "37a023cb125303d5da3657292b359afc7efd1a94",
+  "evidence_tree": "29fb6ac81be24dd16b458dadede6556f8bfaf0c1",
+  "source_producer": "5ad89c63714025b054042e09585ee26e2800fd91",
+  "independent_checkout": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+  "shared_git_object_store": false,
+  "initial_old_producer_objects_present": false,
+  "new_producer_retained_in_history": true,
+  "network_acquisition": "Only clone/fetch of the published Git objects; all subsequent checks use local history and offline Go settings. The old producer bundle import is a local transfer.",
+  "commands": [
+    {
+      "name": "clone-independent-object-store",
+      "directory": "/workspace/scratch/5338e03f2960",
+      "argv": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "--single-branch",
+        "--branch",
+        "research/rec1-block-recovery",
+        "https://github.com/RecastIR/forge.git",
+        "/workspace/scratch/5338e03f2960/forge-rec1a-independent"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:28.792287+00:00",
+      "duration_seconds": 9.094033638999917,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/workspace/scratch/5338e03f2960/forge-rec1a-independent'...\n"
+    },
+    {
+      "name": "fetch-evidence-commit",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "origin",
+        "37a023cb125303d5da3657292b359afc7efd1a94"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:37.886721+00:00",
+      "duration_seconds": 3.60657332400001,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "From https://github.com/RecastIR/forge\n * branch            37a023cb125303d5da3657292b359afc7efd1a94 -> FETCH_HEAD\n"
+    },
+    {
+      "name": "checkout-evidence-commit",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "37a023cb125303d5da3657292b359afc7efd1a94"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:41.493658+00:00",
+      "duration_seconds": 0.8404675669999051,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at 37a023c research(rec): retain REC.1a pilot capture and production revalidation\n"
+    },
+    {
+      "name": "original-pilot-object-absent",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd^{commit}"
+      ],
+      "expected_exit": 128,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:42.335799+00:00",
+      "duration_seconds": 0.004383582999935243,
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name 3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd^{commit}\n"
+    },
+    {
+      "name": "original-native-object-absent",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782^{commit}"
+      ],
+      "expected_exit": 128,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:42.340499+00:00",
+      "duration_seconds": 0.003715072999966651,
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name d82e9b4ee58310348c8a45172f9d40174c8fc782^{commit}\n"
+    },
+    {
+      "name": "new-producer-object-present",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "5ad89c63714025b054042e09585ee26e2800fd91^{commit}"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:42.344502+00:00",
+      "duration_seconds": 0.003339873999948395,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "original-verification-incomplete-before-import",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "expected_exit": 1,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:42.348120+00:00",
+      "duration_seconds": 0.6199510589999591,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REC.1: git [ls-tree -r --name-only 3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd -- tools/go.mod tools/block-recovery tools/internal/research docs/research/block-recovery/fixtures/manifest.json]: exit status 128: fatal: not a tree object\n\nexit status 1\n"
+    },
+    {
+      "name": "v2-historical-verification-before-old-import",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64-v2"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:42.968532+00:00",
+      "duration_seconds": 0.15938054599996576,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "verify-original-bundle",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "docs/research/block-recovery/producer.bundle"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.128363+00:00",
+      "duration_seconds": 0.005935632999808149,
+      "exit_code": 0,
+      "stdout": "The bundle contains these 2 refs:\n3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd refs/research/rec1-pilot-producer\nd82e9b4ee58310348c8a45172f9d40174c8fc782 refs/research/rec1-production-producer\nThe bundle requires this ref:\n9860bc2bac5a7536ffa863abd8b00b4685ccf24b \nThe bundle uses this hash algorithm: sha1\n",
+      "stderr": "docs/research/block-recovery/producer.bundle is okay\n"
+    },
+    {
+      "name": "import-original-producer-objects",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "git",
+        "fetch",
+        "/workspace/scratch/5338e03f2960/forge-rec1a-independent/docs/research/block-recovery/producer.bundle",
+        "refs/research/rec1-pilot-producer:refs/research/rec1-pilot-producer",
+        "refs/research/rec1-production-producer:refs/research/rec1-production-producer"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.134722+00:00",
+      "duration_seconds": 0.0318210430000363,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "From /workspace/scratch/5338e03f2960/forge-rec1a-independent/docs/research/block-recovery/producer.bundle\n * [new ref]         refs/research/rec1-pilot-producer -> refs/research/rec1-pilot-producer\n * [new ref]         refs/research/rec1-production-producer -> refs/research/rec1-production-producer\n"
+    },
+    {
+      "name": "original-historical-verification-after-import",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.166905+00:00",
+      "duration_seconds": 0.13354367400006595,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "original-current-reuse-rejection",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-reproduce",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "expected_exit": 1,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.301094+00:00",
+      "duration_seconds": 0.1379767329999595,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REC.1: superseded historical capture cannot satisfy current applicability; use -verify for historical validation\nexit status 1\n"
+    },
+    {
+      "name": "v2-current-reproduction",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-reproduce",
+        "docs/research/block-recovery/evidence/linux-amd64-v2"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.439593+00:00",
+      "duration_seconds": 0.14831039099999543,
+      "exit_code": 0,
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n",
+      "stderr": ""
+    },
+    {
+      "name": "retained-production-observation-replay",
+      "directory": "/workspace/scratch/5338e03f2960/forge-rec1a-independent",
+      "argv": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "run",
+        "docs/research/block-recovery/specimens/reproduce.go",
+        "docs/research/block-recovery/specimens/observations.go",
+        "docs/research/block-recovery/specimens/verify_observations.go",
+        "-root",
+        ".",
+        "-verify-observations",
+        "docs/research/block-recovery/specimens/evidence-linux-qualified",
+        "-verification-out",
+        "build/tmp/rec1a-independent-observation-verification.json"
+      ],
+      "expected_exit": 0,
+      "environment_overrides": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOWORK": "off",
+        "GOFLAGS": ""
+      },
+      "started_at_utc": "2026-12-09T00:12:43.588468+00:00",
+      "duration_seconds": 1.4702923509998982,
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/5338e03f2960/forge-rec1a-independent/build/tmp/rec1a-independent-observation-verification.json\n",
+      "stderr": ""
+    }
+  ],
+  "pilot_receipt_sha256": "f206a86ed86fbf4bb1e143677c06942633d836fda313ac6ed67689a330932665",
+  "accepted_production_event_sha256": "eb7264bc646b0479fed77f3977f91a0275237eb084e1929f0cc05981a637e66b",
+  "independent_production_event_sha256": "097c1351740f1734ab5b0661ee76b9aff57f25ed0538d975fcfc5786a165262b",
+  "independent_production_event": {
+    "schema": "rec1-production-observation-verification-v1",
+    "result": "passed",
+    "validator_build": {
+      "schema": "rec1-observation-validator-build-v1",
+      "revision": "37a023cb125303d5da3657292b359afc7efd1a94",
+      "source_digest": "a571338da97ce64a8f28daf30395c97108773d3e5351abd21a1a7ab37fb2f92c",
+      "sources": [
+        {
+          "path": "docs/research/block-recovery/specimens/expected-observations.json",
+          "sha256": "109b6e3c4865c11b027b95b2cd498a1c39a815480e67e47be4b0c4316c03bd43",
+          "bytes": 5807
+        },
+        {
+          "path": "docs/research/block-recovery/specimens/observations.go",
+          "sha256": "0091fa73d7d4d5c65359f4d368105fae96838fa25099f22c61d9e18bb412bc80",
+          "bytes": 16764
+        },
+        {
+          "path": "docs/research/block-recovery/specimens/reproduce.go",
+          "sha256": "945ee6f526bfd283ef37a7f68269fa3a1da1c3477222a7e23154728b1ef1313e",
+          "bytes": 12214
+        },
+        {
+          "path": "docs/research/block-recovery/specimens/verify_observations.go",
+          "sha256": "cae9290ac89f5172c02053925d5b19139ed4bb607247b319185fc4a561137278",
+          "bytes": 19344
+        }
+      ],
+      "go_version": "go1.27.4",
+      "go_tool_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+      "arguments": [
+        "/workspace/scratch/5338e03f2960/toolchains/go/bin/go",
+        "build",
+        "-buildvcs=false",
+        "-ldflags",
+        "-X main.observationValidatorRevision=37a023cb125303d5da3657292b359afc7efd1a94 -X main.observationValidatorDigest=a571338da97ce64a8f28daf30395c97108773d3e5351abd21a1a7ab37fb2f92c",
+        "-o",
+        "/workspace/scratch/5338e03f2960/forge-rec1a-independent/build/tmp/rec1-observation-validator-2149015282/verify-production-observations",
+        "docs/research/block-recovery/specimens/reproduce.go",
+        "docs/research/block-recovery/specimens/observations.go",
+        "docs/research/block-recovery/specimens/verify_observations.go"
+      ],
+      "environment": [
+        "GOTOOLCHAIN=local",
+        "GOPROXY=off",
+        "GOSUMDB=off",
+        "GOWORK=off",
+        "GOFLAGS=",
+        "GOOS=linux",
+        "GOARCH=amd64",
+        "CGO_ENABLED=0"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "executable_sha256": "69aee29071211739548a192931e22798cee3d033d392a0c7a0f3a71afa08b6f5"
+    },
+    "original_producer_revision": "d82e9b4ee58310348c8a45172f9d40174c8fc782",
+    "original_baseline_revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "capture_inputs": [
+      {
+        "path": "disjoint-forward.exe",
+        "sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01",
+        "bytes": 69120
+      },
+      {
+        "path": "disjoint-reverse.exe",
+        "sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018",
+        "bytes": 69120
+      },
+      {
+        "path": "leaves.exe",
+        "sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb",
+        "bytes": 69120
+      },
+      {
+        "path": "leaves.s",
+        "sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907",
+        "bytes": 963
+      },
+      {
+        "path": "production-recovery.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "production-recovery.stdout",
+        "sha256": "a58c9ddcf058fb1b0415bce23ee9a15cf1aa7530573a364d0095384fcad84ded",
+        "bytes": 1883
+      },
+      {
+        "path": "receipt.json",
+        "sha256": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+        "bytes": 58905
+      },
+      {
+        "path": "shared-forward.exe",
+        "sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b",
+        "bytes": 69120
+      },
+      {
+        "path": "shared-reverse.exe",
+        "sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1",
+        "bytes": 69120
+      }
+    ],
+    "observations": [
+      {
+        "input": "disjoint-forward.exe",
+        "status": "recovered",
+        "counts": {
+          "functions": 3,
+          "blocks": 4,
+          "instructions": 9,
+          "intraprocedural_edges": 1
+        }
+      },
+      {
+        "input": "disjoint-reverse.exe",
+        "status": "recovered",
+        "counts": {
+          "functions": 3,
+          "blocks": 4,
+          "instructions": 9,
+          "intraprocedural_edges": 1
+        }
+      },
+      {
+        "input": "shared-forward.exe",
+        "status": "rejected",
+        "validated_rejection": {
+          "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+          "stage": "lifting",
+          "category": "unsupported",
+          "caller_rva": 4097,
+          "call_instruction": {
+            "rva": 4108,
+            "opcode": "CALL64pcrel32",
+            "bytes": "e8f32f0000",
+            "size": 5
+          },
+          "target_leaf_rva": 16388,
+          "rejected_instruction": {
+            "rva": 16392,
+            "opcode": "RET64",
+            "bytes": "c3",
+            "size": 1
+          },
+          "overlap_owner_rva": 16384,
+          "owner_call_site_rva": 4103
+        },
+        "derived_evidence": [
+          "category/stage: pinned diagnostic-code mapping",
+          "caller: entry_rva plus frozen fixture CALL provenance",
+          "call site: outer instruction_rva/opcode/bytes",
+          "rejected RET and owner: exact legacy nested diagnostic plus frozen PE bytes"
+        ],
+        "absent_structured_fields": [
+          "call_site_rva",
+          "caller_rva",
+          "category",
+          "stage"
+        ]
+      },
+      {
+        "input": "shared-reverse.exe",
+        "status": "rejected",
+        "validated_rejection": {
+          "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+          "stage": "lifting",
+          "category": "unsupported",
+          "caller_rva": 4097,
+          "call_instruction": {
+            "rva": 4103,
+            "opcode": "CALL64pcrel32",
+            "bytes": "e8f82f0000",
+            "size": 5
+          },
+          "target_leaf_rva": 16388,
+          "rejected_instruction": {
+            "rva": 16392,
+            "opcode": "RET64",
+            "bytes": "c3",
+            "size": 1
+          },
+          "overlap_owner_rva": 16384,
+          "owner_call_site_rva": 4108
+        },
+        "derived_evidence": [
+          "category/stage: pinned diagnostic-code mapping",
+          "caller: entry_rva plus frozen fixture CALL provenance",
+          "call site: outer instruction_rva/opcode/bytes",
+          "rejected RET and owner: exact legacy nested diagnostic plus frozen PE bytes"
+        ],
+        "absent_structured_fields": [
+          "call_site_rva",
+          "caller_rva",
+          "category",
+          "stage"
+        ]
+      }
+    ],
+    "historical_sources_verified": 79,
+    "production_executed": false,
+    "native_probe_rebuilt": false,
+    "integrated_production_applicability": "not-established; historical baseline only",
+    "unretained_native_program": "original executable digest retained; native executable not rebuilt or rerun"
+  },
+  "working_tree_clean": true,
+  "scope": "Historical input validation and current pilot reproduction; no fresh disassembler, native probe, Windows, or translated guest execution in this replay."
+}

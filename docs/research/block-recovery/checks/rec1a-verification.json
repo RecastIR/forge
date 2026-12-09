@@ -702,5 +702,13 @@
     "windows_reference_execution": "No guest semantics or new instruction claim.",
     "translated_native_execution": "Pilot emits no native code and makes no execution eligibility claim.",
     "sanitizers": "No sanitizer qualification claimed for the Go research correction or historical native evidence."
+  },
+  "independent_history_replay": {
+    "record": "docs/research/block-recovery/checks/rec1a-independent-replay.json",
+    "sha256": "9a3f6bfef5c4443309a463d3f73f754851708ceb9f243d03969f95c936080968",
+    "evidence_commit": "37a023cb125303d5da3657292b359afc7efd1a94",
+    "commands_checked": 14,
+    "result": "passed",
+    "source_inputs_unchanged_after_replay": true
   }
 }
