@@ -627,8 +627,11 @@ def replay_case(path, directory):
     require(hex(actual) == case["actual"]["actual"] and
             mismatch_category(case["name"], actual, int(case["expected"], 16)) == case["actual"]["mismatch"],
             "isolated replay did not reproduce the original mismatch")
+    controls = 2 if "failure.json" in record.get("artifacts", {}) else 0
     return {"reproduced": True, "original_index": case["original_index"], "expected": case["expected"],
-            "actual": hex(actual), "configuration": case["configuration"], "guest_executions": 1}
+            "actual": hex(actual), "configuration": case["configuration"],
+            "selected_case_guest_executions": 1, "validation_control_guest_executions": controls,
+            "guest_executions": 1 + controls, "earlier_successful_inputs_replayed": 0}
 
 
 def validate_artifacts(directory, artifacts):

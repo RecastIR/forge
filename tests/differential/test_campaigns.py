@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import campaigns as model
 import campaign_execution as execution
@@ -229,6 +230,145 @@ class BatchAccounting(unittest.TestCase):
             artifact.unlink()
             with self.assertRaisesRegex(ValueError, "missing"):
                 execution.validate_artifacts(root, artifacts)
+
+
+class CompactFailures(unittest.TestCase):
+    @unittest.skipUnless(os.name == "posix", "single-executable control uses a POSIX test script")
+    def test_executed_mismatch_retains_original_input_and_replays_one_case(self):
+        value = campaign(count=16)
+        index = 7
+        # An executed test-only process mutation exercises the capture/replay
+        # path. These values are never independent reference evidence for Forge.
+        observed = {model.operands(row): model.expected(value["name"], *model.operands(row))
+                    for row in value["inputs"]}
+        observed[model.operands(value["inputs"][index])] ^= 1
+        with tempfile.TemporaryDirectory() as folder:
+            cap = execution.Capture(Path(folder) / "capture")
+            log = cap.output / "executed-inputs.txt"
+            executable = cap.output / "test-only-mutant"
+            executable.write_text(f"#!{sys.executable}\nimport sys\nvalues = {observed!r}\n"
+                f"with open({str(log)!r}, 'a') as log:\n"
+                "    for line in sys.stdin:\n"
+                "        log.write(line)\n"
+                "        print(format(values[tuple(int(v, 16) for v in line.split())], 'x'))\n")
+            executable.chmod(0o755)
+            outcome = cap.execute_batches(value, executable)
+            self.assertEqual(execution.validate_outcomes(value, "native-linux-x64", outcome)["mismatches"], 1)
+            other = execution.batches(value, ["test-only"], synthetic_runner(value["name"]))
+            row = {"definition": value, "configurations": {
+                "native-linux-x64": outcome, "forge-o2": other,
+                "unicorn": execution.unavailable("test-only absent reference")}}
+            cases = execution.compact_failures(row, "test-only-source", {"scope": "synthetic control"})
+            self.assertEqual(len(cases), 1)
+            name, case = next(iter(cases.items()))
+            self.assertEqual(case["kind"], "semantic-mismatch")
+            self.assertEqual(case["original_index"], index)
+            self.assertEqual(case["input"], value["inputs"][index])
+            self.assertEqual(case["actual"], outcome["outcomes"][index])
+            self.assertEqual(case["executable_artifact"], outcome["executable_artifact"])
+            self.assertEqual(case["reference_and_target_outcomes"]["forge-o2"], other["outcomes"][index])
+            self.assertEqual(case["reference_and_target_outcomes"]["unicorn"]["status"], "unavailable")
+            path = cap.output / name
+            path.parent.mkdir()
+            path.write_text(json.dumps(case))
+            (cap.output / "capture.json").write_text(json.dumps({"failure_cases": [name], "host": {
+                "system": execution.platform.system(), "machine": execution.platform.machine()}}))
+            # The full producer/artifact gate has separate controls. Isolate the
+            # single-input execution here without inventing a native producer.
+            with mock.patch.object(execution, "validate_capture", return_value={}) as validation:
+                reproduced = execution.replay_case(path, cap.output)
+                validation.assert_called_once_with(cap.output)
+            self.assertTrue(reproduced["reproduced"])
+            self.assertEqual(reproduced["guest_executions"], 1)
+            self.assertEqual(reproduced["original_index"], index)
+            self.assertEqual(log.read_text(), execution.input_text(value["inputs"]) +
+                             execution.input_text([value["inputs"][index]]))
+
+    def test_interrupted_compact_record_retains_only_the_failing_bounded_batch(self):
+        value = campaign(count=4096)
+        # Complete two batches, then emit two observations and actually exit.
+        observed = {model.operands(row): model.expected(value["name"], *model.operands(row))
+                    for row in value["inputs"][:10]}
+        script = (f"import sys\nvalues = {observed!r}\n"
+                  "for line in sys.stdin:\n"
+                  "    pair = tuple(int(v, 16) for v in line.split())\n"
+                  "    if pair not in values: sys.exit(7)\n"
+                  "    print(format(values[pair], 'x'), flush=True)\n")
+        with tempfile.TemporaryDirectory() as folder:
+            cap = execution.Capture(Path(folder) / "capture")
+            outcome = execution.batches(value, [sys.executable, "-c", script], cap.run, batch_size=4)
+        counts = execution.validate_outcomes(value, "native-linux-x64", outcome)
+        self.assertEqual(counts["completed"], 10)
+        self.assertEqual(counts["missing"], 4086)
+        row = {"definition": value, "configurations": {"native-linux-x64": outcome}}
+        cases = execution.compact_failures(row, "test-only-source", {"scope": "synthetic control"})
+        case = next(iter(cases.values()))
+        self.assertEqual(case["kind"], "interrupted-batch")
+        self.assertEqual(case["batch"], outcome["batches"][-1])
+        self.assertEqual(case["batch"]["command"]["exit_code"], 7)
+        self.assertEqual(case["inputs"], value["inputs"][8:12])
+        self.assertEqual(case["first_missing"], 10)
+        self.assertEqual(case["actual"]["outcomes"], outcome["outcomes"][8:12])
+        self.assertLess(len(json.dumps(case)), 20000)
+        self.assertNotIn("original_index", case)
+        self.assertIn("No particular guest instruction", case["attribution"])
+
+    def test_missing_reordered_or_changed_compact_inventory_rejects(self):
+        rows = []
+        for spec in model.selections():
+            value = campaign(spec.name, count=2)
+            configurations = {name: execution.unavailable("test-only absent configuration")
+                              for name in value["required_configurations"] + value["supplemental_configurations"]}
+            if spec.name == "cpuq_add8":
+                for config in ("forge-baseline", "forge-o2"):
+                    configurations[config] = execution.batches(value, ["test-only"],
+                        lambda label, command, text: synthetic_command("0\n0\n", text))
+            rows.append({"definition": value, "configurations": configurations,
+                         "accounting": {name: execution.validate_outcomes(value, name, outcome)
+                                        for name, outcome in configurations.items()},
+                         "diversity": model.diversity(value["name"], value["inputs"])})
+        record = {"schema": "forge.cpu3f-capture.v1", "qualification_evidence": False,
+                  "source_revision": "0" * 40, "source_sha256": model.source_identity(),
+                  "campaigns": rows, "toolchain": {"scope": "test-only inventory control"}}
+        cases = {}
+        for row in rows:
+            cases.update(execution.compact_failures(row, record["source_revision"], record["toolchain"]))
+        self.assertEqual(len(cases), 2)
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            for name, case in cases.items():
+                path = directory / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(json.dumps(case))
+            record["failure_cases"] = sorted(cases)
+            record["artifacts"] = {name: execution.file_identity(directory / name) for name in cases}
+            def save(value):
+                (directory / "capture.json").write_text(json.dumps(reidentify(value)))
+            # Only unrelated committed-source and compiler-payload owners are
+            # isolated. Real generation, matrix, accounting, artifact hashing
+            # and compact-inventory validation remain active for this fixture.
+            with mock.patch("evidence_revisions.History") as history, \
+                    mock.patch.object(execution, "validate_payload_bindings"):
+                history.return_value.read_many.return_value = {
+                    path: (model.ROOT / path).read_bytes() for path in model.SOURCES}
+                save(copy.deepcopy(record))
+                self.assertTrue(execution.validate_capture(directory)["execution_failures"])
+                for mutate in (lambda r: r["failure_cases"].pop(), lambda r: r["failure_cases"].reverse(),
+                               lambda r: r["artifacts"].pop(r["failure_cases"][0])):
+                    changed = copy.deepcopy(record)
+                    mutate(changed)
+                    save(changed)
+                    with self.assertRaisesRegex(ValueError, "compact failure"):
+                        execution.validate_capture(directory)
+                changed = copy.deepcopy(record)
+                name = changed["failure_cases"][0]
+                altered = copy.deepcopy(cases[name])
+                altered["input"]["a"] = "0x0000000000000071"
+                (directory / name).write_text(json.dumps(altered))
+                changed["artifacts"][name] = execution.file_identity(directory / name)
+                save(changed)
+                with self.assertRaisesRegex(ValueError, "compact failure"):
+                    execution.validate_capture(directory)
 
 
 try:
