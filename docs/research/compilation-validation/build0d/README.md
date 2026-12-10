@@ -1,6 +1,20 @@
 # BUILD.0d — Compilation qualification cost and reliability
 
-## Latest native disposition — BUILD.0d.1
+## Authorized profiling complete, acceptance still blocked
+
+The [authorized native campaign](profile-48532833683.md) ran all six planned
+suites in 121 seconds of macOS occupancy. The reviewed worker median was
+14.089575 s and its maximum was 14.403919 s. The isolated measurements met the
+numerical targets on both revisions. The four ordinary CTest measurements still
+have a median of 16.5288 s and a maximum of 26.7358 s. The reviewed setup
+savings are measurable. No additional implementation change was justified.
+
+The [second ordinary run](publication-48464197662.md) passed Dev and failed
+Sanitize in a separate lift timeout. The first ordinary failure and the earlier
+proposal remain historical checkpoints below. Neither ordinary run passed the
+full required regression gate. The authorization covered only this one campaign.
+
+## First native assessment — BUILD.0d.1
 
 **Native acceptance remains blocked (Outcome C).** The existing ordinary run
 completed the 257-case summary in 26.7358 seconds on Dev and 13.8613 seconds on

@@ -1,0 +1,139 @@
+{
+  "scope": "One authorized native profiling allocation, with original artifact ZIP and decoded job log. Raw native files are indexed by artifact-members.json inside this bundle. Local Linux smoke and the separate History call trace are supplemental. The trace excludes GitFixture calls. The derived cost tables use independent medians by field and retain overlapping timings.",
+  "run": 48532833683,
+  "attempt": 1,
+  "job": 149104388991,
+  "dispatch": "b0de8a7b32d48302b0f76f7c045f2f7908f84525",
+  "artifact": {
+    "id": 16400372002,
+    "name": "build0d1-summary-48532833683-a1",
+    "size_in_bytes": 680835,
+    "digest": "sha256:0550d24bae277c1a935d43758e8b6c3e2f3207e651a4a4f85479a435f07db0cf"
+  },
+  "members": {
+    "analysis/costs.py": {
+      "bytes": 5373,
+      "sha256": "edd5360e2037cbe7e77ed526ccf302d78631ff977e7384ad00c65e6d990ab426"
+    },
+    "artifact-members.json": {
+      "bytes": 6981,
+      "sha256": "2ed99066d2b8f10726b3746ca852732ddbad8403fb61994f09a1ac384e4a04df"
+    },
+    "artifacts.json": {
+      "bytes": 751,
+      "sha256": "2dd2825546233415d92db3a18ff021aee402dd1692a8131c432e96a14b2ba24e"
+    },
+    "assigned-jobs.json": {
+      "bytes": 2595,
+      "sha256": "74f305ac810d8d36aae80583ec549a36935fe5e6d7470e41d5807a6c11867d7c"
+    },
+    "commit.json": {
+      "bytes": 1332,
+      "sha256": "b9ec790adc0adc193af69296e7678a7325e2532545f5ac18a2e9589af3cdd743"
+    },
+    "costs.json": {
+      "bytes": 232429,
+      "sha256": "1d5477cd717ad8c05e2ffe6e262c9bfa844c13e0e72094a475ec22ca7fbaf782"
+    },
+    "dispatch/build-0d-profile.yml": {
+      "bytes": 6291,
+      "sha256": "ef6dea387b09d6ed8d6e61f802b9735602c2cc17323300e3fa0757c91f46e146"
+    },
+    "dispatch/profile_campaign.py": {
+      "bytes": 7835,
+      "sha256": "e0536dd71ebfafddf983b68fb1659050c2171b83ad453eb5af694b6432e1d49f"
+    },
+    "history-calls.json": {
+      "bytes": 90556,
+      "sha256": "4414a192db7e2ceed0bfc065ab983ad97b19a8e653c75b673f6c22ff75275d25"
+    },
+    "history-calls.log": {
+      "bytes": 581,
+      "sha256": "9025c7651c9e5f7ebd4637dea7cc0128b76b35fe6f02d697d680e93fc4438102"
+    },
+    "job.log": {
+      "bytes": 42144,
+      "sha256": "99e97256ec072319cb1782febd5598f8811c17a7443144b16617589982389991"
+    },
+    "jobs.json": {
+      "bytes": 3347,
+      "sha256": "1ae3633f59e086cf4403225f4bcb1745324ef3df2f90fde679b03000e6d1c53d"
+    },
+    "local-smoke/01-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-smoke/01-before.stdout": {
+      "bytes": 113,
+      "sha256": "2ff78b3cb0f608234203480c900208e2d31a3c51983b902089c2dd2a548a703a"
+    },
+    "local-smoke/01-before/attempt-1/attempt.json": {
+      "bytes": 364459,
+      "sha256": "46804e6e7c0261836d12411bae3ec31ff9c574a51f18a8b5bb3ecda125f0d168"
+    },
+    "local-smoke/01-before/attempt-1/metrics.json": {
+      "bytes": 345117,
+      "sha256": "19e737fdc3e0c1ba5e41de246817644ade965a675677a0b26bc359dd9a7fdeea"
+    },
+    "local-smoke/01-before/attempt-1/stderr.txt": {
+      "bytes": 350,
+      "sha256": "4786317fa4b42b71200bfed9fa278696528cfa532be0ac932ef670b60cdcd6cb"
+    },
+    "local-smoke/01-before/attempt-1/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-smoke/01-before/report.json": {
+      "bytes": 408785,
+      "sha256": "7480c0279efb8b2c3f9c20b05bd7e963ae937804dfda82aa3081743898aefd3b"
+    },
+    "local-smoke/02-reviewed.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-smoke/02-reviewed.stdout": {
+      "bytes": 115,
+      "sha256": "48287d3a294dd3bf5c11567ae690409bea625c08031f7aad717e90d53075cd1c"
+    },
+    "local-smoke/02-reviewed/attempt-1/attempt.json": {
+      "bytes": 375065,
+      "sha256": "867e1500fed15cc856a0d50ef0198c9d170550aab9ce516a3c795d1c20e2efcf"
+    },
+    "local-smoke/02-reviewed/attempt-1/metrics.json": {
+      "bytes": 355201,
+      "sha256": "8016cf5dcb61b8dab5c57dfbdff0ff56d7cfed09d3769c1180db20b072ec58b2"
+    },
+    "local-smoke/02-reviewed/attempt-1/stderr.txt": {
+      "bytes": 357,
+      "sha256": "7c2125c1e5e6f66d32c23c23a8497181f0b2ed9317e024072bcfa5981edab377"
+    },
+    "local-smoke/02-reviewed/attempt-1/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-smoke/02-reviewed/report.json": {
+      "bytes": 420429,
+      "sha256": "d99c622b3d45bf44fa87dfc8c082db3715e1cd4c3eefb5c961bb69da1a34b401"
+    },
+    "local-smoke/campaign.json": {
+      "bytes": 18751,
+      "sha256": "540240646f53bcac3764d7d11dce7d51625560afc30d5ca6d2ded22909a48ffa"
+    },
+    "observations.zip": {
+      "bytes": 680835,
+      "sha256": "0550d24bae277c1a935d43758e8b6c3e2f3207e651a4a4f85479a435f07db0cf"
+    },
+    "queued-jobs.json": {
+      "bytes": 904,
+      "sha256": "b64843c27e4250d591e7aaafa46fbd32c2020ee517ee6ae73b0edc8439c50161"
+    },
+    "run.json": {
+      "bytes": 11982,
+      "sha256": "3de90265385a82735689cc056c42bf41aaecf2852866b2207bd0bb43d5c01c83"
+    },
+    "trace_history.py": {
+      "bytes": 3184,
+      "sha256": "c3f562c6f75e57237bb903e11806fb7dba96ae3dae45da2054c13d8ddf1ac224"
+    }
+  }
+}

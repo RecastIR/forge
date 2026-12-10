@@ -1,5 +1,11 @@
 # BUILD.0d.1 — Focused native measurement proposal
 
+**Executed once after section 8 authorization.** The [completed report](profile-48532833683.md)
+records all six attempts, the two ordinary CI failures and the remaining
+acceptance requirements. The original proposal below is preserved as written.
+
+## Proposal at the time of submission
+
 **Status: NOT AUTHORIZED; NOT DISPATCHED.** BUILD.0d.1 section 8 requires
 explicit maintainer authorization before this dedicated native experiment.
 Publication of this proposal does not authorize its execution. No runner has
