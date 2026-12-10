@@ -2,11 +2,7 @@
 
 ## Decision rule
 
-The assignment authorizes avoiding unnecessary abstraction and preserving
-correctness and qualification. The following **INT2-D12 recommendations remain
-pending maintainer acceptance wherever they choose a material future mechanism**.
-They remove no implementation, gate, historical contract or evidence. A proposed
-mechanism is not marked accepted because it appeared in a merged research file.
+INT2-D12 accepts the following demand-driven retention, simplification and deferral direction (December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576))), without waiving correctness or qualification. Individual unresolved mechanisms remain unselected and their consumer-specific acceptance and evidence are required. No implementation, gate, historical contract or evidence is removed.
 
 Both independent audits reach a useful distinction: source, proof, ownership,
 access authority and observation are different facts, but each fact does not

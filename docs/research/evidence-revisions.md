@@ -110,11 +110,13 @@ digests that the records bind.
   observation to applicability as a later observation of the same subject.
 - Keep research validation opt-in. Only the hermetic mechanism tests run in CTest.
 
-## INT.2 proposed cross-owner reporting and restoration contract
+<a id="int2-proposed-cross-owner-reporting-and-restoration-contract"></a>
 
-**Pending maintainer acceptance (INT2-D09/D10; INT-R009/R010/R011).** Existing
+## INT.2 cross-owner reporting and restoration contract
+
+**Accepted INT2-D09/D10 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R009/R010/R011).** Existing
 validators remain the evidence authorities; no validator, registry, CI gate or
-historical store changes in INT.2. The proposed vocabulary describes their
+historical store changes in INT.2. The accepted vocabulary describes their
 results without treating similarly named commands or exit codes as identical.
 
 | Dimension | Required distinctions |

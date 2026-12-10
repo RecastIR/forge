@@ -705,16 +705,13 @@ The conventional MinGW startup comparison tracks eight Debug and eight Release i
 
 Additional guest callback signatures, exception dispatch, TLS initialization and additional CRT services each need their own compatibility fixtures. Revisit thread-local CRT state when managed execution supports another guest thread. Additional host backends, generic service managers, per-DLL libraries and internal CMake object libraries have no role in these moves. Reconsider packaging only for a demonstrated build or distribution requirement.
 
-## INT.2 proposed completion and retirement contract
+<a id="int2-proposed-completion-and-retirement-contract"></a>
 
-**Pending maintainer acceptance: INT2-D05 and INT2-D06; INT-R005, INT-R006 and
-INT-R015.** These requirements prepare an owner amendment. They do not change
-the public ABI, implement a new result accessor, adopt the provisional CI.4c
-entry-return conclusions, or enable a new execution mode. Existing current
-behavior remains documented below. Acceptance must be recorded explicitly in
-the INT.2 decision register before this text becomes normative.
+## INT.2 completion and retirement contract
 
-The proposed completion record distinguishes the facts below within the existing
+**Accepted INT2-D05/D06 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R005/R006/R015).** These are the owner requirements for future completion/retirement and profile-specific entry consumers, not implemented behavior. They supersede any interpretation that lets fallible settlement replace the retained primary observation or treats a selected-function result as a universal process status. Preserve the current public ABI and its failure projection; no new result accessor, unversioned ABI change, guest reentry, unobserved CI.4c conclusion or new execution mode is authorized.
+
+The required completion facts distinguish the facts below within the existing
 execution/process owner. These are dimensions of one owned completion, not
 independent terminal authorities or a requirement for one state machine per fact.
 
@@ -731,7 +728,7 @@ independent terminal authorities or a requirement for one state machine per fact
 | Environment integrity | The affected owner reports established integrity, established failure or unknown integrity for the process, instance or carrier it can actually assess. Unknown scope cannot be relabeled clean merely because some destructors ran. |
 | Public publication and later admission | The process owner publishes the existing public result according to its ABI; it must not imply successful settlement when retirement is unknown. Readmission requires an applicable positive integrity/retirement contract, not merely retained storage or readable diagnostics. The current managed occurrence remains one-shot. |
 
-Proposed outcome policy:
+Accepted outcome policy:
 
 | Combination | Primary observation | Cleanup/integrity and admission consequence |
 | --- | --- | --- |

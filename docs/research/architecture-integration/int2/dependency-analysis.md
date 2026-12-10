@@ -13,9 +13,7 @@ The immutable inputs are the
 and [INT.1b capability inventory](https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/capability-matrix.md).
 Current evidence applicability is determined separately in
 [qualification reconciliation](qualification-reconciliation.md). Material new
-contracts are proposed under INT2-D01–INT2-D10 and INT2-D12; their acceptance must
-precede a consumer relying on the changed promise. INT2-D11's delivery principle
-and the assignment's production restrictions are already authorized.
+contracts under INT2-D01–D12 are explicitly accepted (December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576))). The graph and its conditions remain unchanged. Acceptance satisfies only each approved architectural scope; implementation, qualification and consumer-specific decisions remain separate. Existing production restrictions remain authoritative.
 
 | Edge class | Meaning |
 | --- | --- |
@@ -71,7 +69,7 @@ The producer and consumer columns define the directed graph checked for cycles.
 | INT-E015 | Measured rebuild cost | Persistent cache selection | Delivery-order preference | Keep exact regeneration until persistence is useful; durability, interruption and dependency checks apply if selected. |
 | INT-E016 | Owned derived input and original protection | Production precompile transformation | Implementation dependency | PATCH/PE create separately owned immutable bytes; normal parsing/recovery/CPU/MEM admission and source publication protection remain authoritative. |
 | INT-E017 | Accepted bounded PATCH contract | Production precompile transformation | Architectural decision dependency | INT-R019; first unmodified application has no PATCH dependency. Native changed/unchanged effects still require separate qualification. |
-| INT-E018 | Accepted IO.2a first-file choices | Synchronous file implementation | Architectural decision dependency | INT2-D08 recommends the existing bounded path, sharing, cursor, rights, partial-effect and terminal choices. Pending status is not implementation authorization. |
+| INT-E018 | Accepted IO.2a first-file choices | Synchronous file implementation | Architectural decision dependency | INT2-D08 accepts the existing bounded first-file path, sharing, cursor, rights, partial-effect and terminal choices. Acceptance is not implementation or qualification. |
 | INT-E019 | Typed file owner and sharing domain | Synchronous file implementation | Implementation dependency | Ordinary binding/incarnation, native ownership, bidirectional sharing, captured-stream conflicts and same-open cursor are required from the first open. |
 | INT-E020 | Whole-call memory stability contract | Synchronous file implementation | Hard correctness dependency | IO option A must cover content/permissions/backing/stack and exclude callback/reentry/conflicting host mutation; stage bounded bytes and keep independent output obligations. Its implementation can arrive with the consumer; INT-E023 gates the qualified support claim. |
 | INT-E021 | Original-binding MEM access | Retained IO implementation | Conditional dependency | Required when whole-call stability cannot be established or an operand survives invocation/mutation. A storage pin or reused VA cannot substitute. |

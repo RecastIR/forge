@@ -621,23 +621,24 @@ The recovery contract test exercises call-site order, fallthrough continuations,
 - **General guest virtual memory.** Reservation, commitment, page-state runs, PE-sized managed stacks and concurrent access follow the [guest memory roadmap](guest-memory-architecture.md#migration-roadmap).
 - **Broad transformations.** A custom semantic IR, pass registry, plugin framework, ML/LLM integration and automated modernization remain future decisions. Revisit them when a specific transformation, its required facts, and its success and failure criteria can be named.
 
-## INT.2 proposed integration boundaries
+<a id="int2-proposed-integration-boundaries"></a>
 
-**Pending maintainer acceptance (INT2-D01/D02/D03/D07).** These amendments
-reconcile existing owner contracts without changing the current compiler.
+## INT.2 integration boundaries
+
+**Accepted INT2-D01/D02/D03/D07 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** These requirements bind future consumers to the existing owners; the current compiler and all implementation and qualification gates are unchanged.
 
 Guest-only compiler admission binds an immutable interpretation to the same
 parsed image before recovery constructs its decoder. HOST's native target
 resolution neither supplies guest-image proof nor needs to run for inspection/
 recovery alone. The concrete handoff is specified in
-[guest architecture](guest-architecture.md#int2-proposed-admitted-guest-handoff).
+[guest architecture](guest-architecture.md#int2-admitted-guest-handoff).
 
 REC instruction identity describes interpreted source, not function ownership.
 Function/region and block views can change when roots or graph knowledge grow.
 Analysis proof contexts describe incoming states and all positive/negative
 dependencies. BUILD uniquely owns each context-qualified native realization.
 The complete mapping and split/new-root/conflict/cross-unit rules remain in
-[BUILD's identity contract](research/compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment);
+[BUILD's identity contract](research/compilation-unit-contracts.md#int2-source-and-native-identity-amendment);
 this guide introduces no second identity schema.
 
 The source basename currently becomes an emitted guest startup default.

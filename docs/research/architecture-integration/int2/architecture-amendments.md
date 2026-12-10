@@ -2,19 +2,7 @@
 
 ## Status and method
 
-The amendments below are prepared **in the existing owning documents**. This
-mapping is analytical navigation, not a new normative architecture. Material
-choices are conspicuously proposed pending explicit maintainer acceptance.
-Original research, rejected alternatives, failed observations and the reviewed
-audit snapshots are retained. The factual provider-loop/digest corrections and
-scoped evidence/status clarification require no invention of a new capability.
-
-INT.2 changes no production implementation, ABI, qualification registry,
-validator or workflow. INT.2b adds an accurately labeled pending-acceptance
-navigation entry to the shared documentation index. It does not promote an
-owner contract. After explicit approval, record accepted IDs, scope, reference
-and date in the same PR, then finalize the corresponding owner requirements
-throughout each affected document.
+The fifteen amendments are finalized in their existing owners under D01–D12 (December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)). This map is analytical navigation, not a new normative authority. Only the accepted scopes are promoted; historical rationale and other proposals retain their original status. INT.2b changes no production implementation, ABI, qualification registry, validator or workflow.
 
 Amendment keys below are traceability labels, **not implementation task IDs**.
 The [decision register](decision-register.md) records alternatives, rationale
@@ -25,38 +13,25 @@ finding provenance and scoped dispositions.
 
 | Key | Reconciliation | Existing owner and prepared location | Authority/status |
 | --- | --- | --- | --- |
-| AM01 | INT-R001/R002/R016/R019 | [BUILD identities](../../compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment), with review-status notice at §2.2 | Proposed INT2-D01/D02; original body-qualified proposal explicitly scoped as prior unaccepted alternative |
-| AM02 | INT-R001/R012 | [REC BUILD handoff](../../block-oriented-code-recovery.md#int2-proposed-build-handoff) | Proposed mapping into BUILD; accepted REC shared-source direction and original evidence unchanged |
-| AM03 | INT-R001/R002/R003/R007 | [Program integration](../../../program-architecture.md#int2-proposed-integration-boundaries) | Proposed owner handoffs, no alternate identity schema |
-| AM04 | INT-R003/R013 | [Guest admission](../../../guest-architecture.md#int2-proposed-admitted-guest-handoff) | Proposed narrow ARCH.4 Alternative D; no blanket ARCH3 acceptance |
-| AM05 | INT-R002 | [HOST artifact identity](../../../host-architecture.md) paragraph on persistent identity/provenance | Proposed semantic-name exception to physical-path provenance; current publication unchanged |
-| AM06 | INT-R004 | [MEM shared access](../../../guest-memory-architecture.md#int2-proposed-shared-access-boundary) and adjacent coverage statement | Proposed invariant/ownership; mechanism unresolved; single-chain restriction preserved |
-| AM07 | INT-R005/R006/R015 | [Runtime completion](../../../runtime-architecture.md#int2-proposed-completion-and-retirement-contract) and selected-root description | Proposed lifecycle/continuation boundary; full-width ABI and no reentry preserved |
-| AM08 | INT-R007/R020/R022/R023/R006 | [RTP composition](../../../runtime-provider-architecture.md#int2-proposed-provider-and-frozen-composition-amendment), Relationships, Image content and provider loop | Proposed domain/pair contract plus factual source-consistent corrections |
-| AM09 | INT-R008 | [IO first-file scope](../../../guest-io-architecture.md#int2-proposed-first-file-acceptance-scope) | Proposed applicable MD01–07/11–13; networking MD08–10 independently pending |
-| AM10 | INT-R019/R001/R002/R021 | [PATCH status/identity](../../../binary-transformation.md#int2-proposed-identity-and-adoption-clarification) | Proposed bounded separation; no production transformation or runtime mutation |
-| AM11 | INT-R009/R010/R011 | [Existing history contract](../../evidence-revisions.md#int2-proposed-cross-owner-reporting-and-restoration-contract) | Proposed reporting/restoration vocabulary; owner validators unchanged |
-| AM12 | INT-R009/R011 | [CPU qualification reporting](../../../instruction-qualification.md#int2-proposed-reporting-precision) | Proposed terminology/dependency precision; CPU-D9 and gates unchanged |
+| AM01 | INT-R001/R002/R016/R019 | [BUILD identities](../../compilation-unit-contracts.md#int2-source-and-native-identity-amendment), with review-status notice at §2.2 | Accepted INT2-D01/D02; original body-qualified proposal explicitly scoped as prior unaccepted alternative |
+| AM02 | INT-R001/R012 | [REC BUILD handoff](../../block-oriented-code-recovery.md#int2-build-handoff) | Accepted mapping into BUILD; accepted REC shared-source direction and original evidence unchanged |
+| AM03 | INT-R001/R002/R003/R007 | [Program integration](../../../program-architecture.md#int2-integration-boundaries) | Accepted owner handoffs, no alternate identity schema |
+| AM04 | INT-R003/R013 | [Guest admission](../../../guest-architecture.md#int2-admitted-guest-handoff) | Accepted narrow ARCH.4 Alternative D; no blanket ARCH3 acceptance |
+| AM05 | INT-R002 | [HOST artifact identity](../../../host-architecture.md) paragraph on persistent identity/provenance | Accepted semantic-name exception to physical-path provenance; current publication unchanged |
+| AM06 | INT-R004 | [MEM shared access](../../../guest-memory-architecture.md#int2-shared-access-boundary) and adjacent coverage statement | Accepted invariant/ownership; mechanism unresolved; single-chain restriction preserved |
+| AM07 | INT-R005/R006/R015 | [Runtime completion](../../../runtime-architecture.md#int2-completion-and-retirement-contract) and selected-root description | Accepted lifecycle/continuation boundary; full-width ABI and no reentry preserved |
+| AM08 | INT-R007/R020/R022/R023/R006 | [RTP composition](../../../runtime-provider-architecture.md#int2-provider-and-frozen-composition-amendment), Relationships, Image content and provider loop | Accepted domain/pair contract plus factual source-consistent corrections |
+| AM09 | INT-R008 | [IO first-file scope](../../../guest-io-architecture.md#int2-first-file-acceptance-scope) | Accepted applicable MD01–07/11–13; networking MD08–10 independently pending |
+| AM10 | INT-R019/R001/R002/R021 | [PATCH status/identity](../../../binary-transformation.md#int2-identity-and-adoption-clarification) | Accepted bounded separation; no production transformation or runtime mutation |
+| AM11 | INT-R009/R010/R011 | [Existing history contract](../../evidence-revisions.md#int2-cross-owner-reporting-and-restoration-contract) | Accepted reporting/restoration vocabulary; owner validators unchanged |
+| AM12 | INT-R009/R011 | [CPU qualification reporting](../../../instruction-qualification.md#int2-reporting-precision) | Accepted terminology/dependency investigation; CPU-D9 and gates unchanged |
 | AM13 | INT-R006 | [Lifting completion description](../../../lifting.md#standalone-executables) | Factual scope correction: standalone result projection is not universal process semantics |
 | AM14 | Delivery principle and related findings | [Design guide](../../../design-guide.md#architecture-driven-design-application-driven-delivery) | Explicitly authorized application-driven principle and two-task limit; no new target/behavior |
 | AM15 | INT-R009/R021 | [MEM.G10 report status addendum](../../mem-g10-executable-coherence.md) | Factual later evidence pointer; original report chronology and all observations preserved |
 
 ## INT.2b finalization checklist
 
-**Prepared, not applied: all material scopes still await approval.** This is
-the exact in-document reconciliation to perform after the
-[approval checkpoint](decision-register.md#int2b-approval-checkpoint). It does
-not reopen the original findings. The fifteen owner documents are unchanged
-by INT.2b while approval is absent. Source-consistent factual corrections
-already present in INT.2a remain factual, not new architectural acceptances.
-
-For each approved scope, record its approval beside the owner status, promote
-only that contract, and explicitly identify the superseded earlier proposal
-and its limited replacement scope. Keep original rationale, observations and
-immutable historical links. If only some IDs are approved, retain paragraph-
-specific pending status for the others. Do not leave an incompatible live table
-or global status statement behind an accepted appended section. If headings
-change, update every inbound `#int2-proposed-*` fragment in the same change.
+**Applied within all twelve approved scopes.** The table records the earlier requirements and the scoped owner action. Original proposal text is recoverable at the [preparation revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/architecture-integration/int2/architecture-amendments.md). Implementation, empirical and qualification gates remain; final consistency against actual post-BUILD.0d integrated main is a later gate.
 
 | Amendment / approval | Earlier requirement or status to reconcile | Accepted owner action and boundary to preserve |
 | --- | --- | --- |
@@ -98,10 +73,7 @@ startup dependency distinct from physical input/output protection.
 BUILD summaries, units, shared support and assembly; PATCH derived input; RTP
 image-qualified binding; HOST publication.
 
-**Acceptance.** INT2-D01/D02 require explicit maintainer approval. The owning
-BUILD table's incompatible prior body-qualified source row is labeled a prior
-unaccepted proposal, with the replacement prepared in the same contract.
-Accepted REC direction does not silently adopt the BUILD representation.
+**Acceptance.** D01/D02 accepted. BUILD's earlier body-qualified source identity and general complete-body membership rule are superseded within the accepted mapping; initial serial exclusive-body admission remains. No unrelated BUILD1 decisions are adopted.
 
 **Migration.** Adapt existing owners at the first consumer, without persistent
 registries, duplicate recovery, native deduplication or one module per block.
@@ -148,7 +120,7 @@ gaps is corrected: mechanism and empirical questions are still open.
 **Consumers.** CPU direct LLVM accesses, MEM aliases/page authority, CONC
 coordination, EXEC activation/quiescence, IO/RTP copies and HOST/lender storage.
 
-**Acceptance.** D04's invariant/authority proposal needs review. The single-chain
+**Acceptance.** D04's invariant/authority contract is accepted. The single-chain
 restriction is explicitly authorized and remains. No direct/mediated/hybrid
 general representation is selected.
 
@@ -172,7 +144,7 @@ selected-function result and host status remain distinct.
 **Consumers.** EXEC frame/invocation retirement; IO settlement; RTP native
 finishing; MEM backing release; HOST/embedding integrity and diagnostic access.
 
-**Acceptance.** D05/D06 proposed. Current public ABI stays unchanged; no public
+**Acceptance.** D05/D06 accepted. Current public ABI stays unchanged; no public
 query implementation or universal continuation representation is selected.
 CI.4c C02–C04 remain provisional, awaiting evidence review and explicit acceptance.
 
@@ -199,9 +171,8 @@ nonexistent current snapshot-digest label directly from source.
 **Consumers.** RTP plan/binding, REC image-qualified roots, MEM data/sealing,
 managed composition initialization/rollback/retirement, BUILD native inputs.
 
-**Acceptance.** D07 proposed; source-truth loop/digest corrections are factual.
-All previous blanket MEM.4 prerequisites for the frozen pair are explicitly
-covered by the proposed consumer-specific replacement, not silently deleted.
+**Acceptance.** D07 accepted; source-truth loop/digest corrections are factual.
+All previous blanket MEM.4 prerequisites for the frozen pair are superseded by the accepted consumer-specific replacement, not silently deleted.
 
 **Migration/implementation.** Begin with the existing provider-pair shape: one
 EXE plus one import-/entry-/TLS-free guest provider, explicit callable/data
@@ -223,7 +194,7 @@ sharing, cursor, captured-stream overlap and partial effects cannot be postponed
 **Consumers.** First ordinary file and translated CreateFileW/ReadFile/CloseHandle,
 existing stream/provider cleanup, MEM checked access and HOST native owners.
 
-**Acceptance/migration.** D08's scoped MD01–07/11–13 recommendation; no implicit
+**Acceptance/migration.** D08's scoped MD01–07/11–13 acceptance; no implicit
 approval of MD08–10, broader paths, writes/creation, hard cancellation or retained
 operations. Existing standard streams need no forced namespace migration.
 
@@ -240,7 +211,7 @@ plan provenance, semantics and name/publication dependencies with D01/D02.
 **Consumers.** PE owned derived-input path, REC/CPU reanalysis, MEM sealing,
 BUILD exact snapshot and native publication.
 
-**Acceptance/migration.** Narrow bounded separation proposed; original PATCH
+**Acceptance/migration.** Narrow bounded separation accepted; original PATCH
 alternatives and observations retained. No transformation task scheduled.
 
 **Implementation/qualification.** A selected static consumer and production
@@ -257,7 +228,7 @@ existing objects/bundles. Measure source-scope renewal cost before narrowing.
 **Consumers.** Existing CPU/MEM/EXEC/IO/FS/NET/BUILD/HOST/PATCH validators and
 future aggregate reports.
 
-**Acceptance/migration.** D09/D10 proposed terminology/measurement boundary.
+**Acceptance/migration.** D09/D10 accepted terminology/measurement boundary.
 No historical schema migration, new ledger, validator replacement or reduced
 source scope. An adapter is justified only by a concrete reporting consumer.
 
@@ -275,7 +246,7 @@ bounded CI observations.
 
 **Consumers.** INT.3 planning and current qualification readers.
 
-**Acceptance.** The principle/restrictions come from the assignment. The G10
+**Acceptance.** The principle/restrictions and demand-driven direction are accepted under D11/D12. The G10
 pointer reports evidence rather than a new strategic decision.
 
 **Migration/remaining work.** No code or historical receipt changes. INT.3 still
@@ -285,32 +256,4 @@ execution was requested to make these documentation updates.
 
 ## Integration after explicit approval
 
-Merge the unchanged independent audits only with maintainer authorization.
-Reconcile this PR against the resulting main; compare the audit directory tree
-IDs recorded in baseline.md; record accepted IDs and scope in each owner and the
-decision register; run applicable publication checks; merge INT.2 only after
-authorization. Remaining empirical questions retain their admission restrictions.
-The reconciliation register itself never becomes another normative architecture.
-
-## INT.2a finalization readiness
-
-All **AM01–AM15** retain their original prepared owner locations, rationale,
-rejected alternatives, existing production restrictions, and remaining
-implementation/qualification obligations. None of the fifteen canonical owner
-files is changed by INT.2a while material approval remains outstanding. Their
-reviewed contents also survive the conflict-free simulated integration with both
-audit snapshots. No separate canonical architecture is introduced.
-
-The concrete approval target is the decision register's exact D01–D12 scope and
-exclusion table. All material acceptance references and dates are currently
-absent. Consequently **zero material amendments are newly finalized as accepted**.
-Previously authorized constraints and factual corrections keep their narrower
-original status; neither publication nor green CI expands that authority.
-
-Following an explicit scoped approval, update the corresponding owning sections
-and this register in the same PR, remove pending wording only for approved
-scope, identify each replacement contract and explicitly superseded incompatible
-proposal, and preserve unresolved empirical questions. Recheck all fifteen
-locations together against actual main containing the audit snapshots. Add the
-shared documentation-index navigation only when that approved integration is
-being finalized. Until then the present map/README provide review navigation.
+D01–D12 acceptance and all fifteen amendments are complete at the documentation level. Preserve the independently reviewed audit directories and retained evidence. BUILD.0d validation/authorized integration, audit publication disposition and separate merge authorization, actual-main reconciliation, final scope/identity checks, applicable publication checks and separate #97 merge authorization remain required. INT.3 starts only after the agreed integration boundary. See [integration readiness](integration-readiness.md). Historical INT.2a and INT.2b-preparation readiness records remain available at their immutable revisions.

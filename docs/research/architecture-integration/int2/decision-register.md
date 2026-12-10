@@ -3,12 +3,7 @@
 ## Authority and review status
 
 This is an analytical acceptance register, not another normative architecture.
-The amendments reside in the existing owning contracts listed in
-[architecture-amendments.md](architecture-amendments.md). **All material new
-decisions below remain proposed unless a row explicitly cites the INT.2
-assignment's authorization.** Publication, merge state, implementation and a
-successful test do not establish architectural acceptance. The acceptance field
-is deliberately not inferred from any of them.
+The amendments reside in the existing owning contracts listed in [architecture-amendments.md](architecture-amendments.md). **All twelve INT2-D01–D12 scopes are explicitly accepted (December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** The acceptance applies only to the scopes and exclusions in this register, not whole prior proposal registers. Publication, merge, implementation and tests do not independently establish acceptance.
 
 | Authority class | Evidence and treatment |
 | --- | --- |
@@ -22,44 +17,17 @@ is deliberately not inferred from any of them.
 
 ## INT.2b approval checkpoint
 
-**Current disposition: 0 accepted, 12 pending.** The INT.2b assignment states
-that INT.2a's evidence-preservation correction passed maintainer review, but
-expressly says that assignment is not architectural approval. At
-**2026-12-10 02:04:48 UTC / December 9, 2026, 21:04:48 EST**, PR #97 had no
-discussion comments or submitted reviews containing approval; the reviewed
-head remained `7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`. No acceptance is
-inferred from the review of evidence, prior delivery constraints, CI or merge
-state.
+**Current disposition: 12 accepted, 0 pending.** The maintainer explicitly approved the scopes on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576), against preparation head `9d5c1b6a19c83015917cdc4da493b66acdd75c69`:
 
-For each of D01–D12 below, **accepted scope is none, approval reference is
-null, and approval date is null**. The recommended scope and exclusions in the
-following table are the approval target. The per-decision obligations below
-separate implementation, qualification and empirical questions; the current
-machine-readable records are in `reconciliation.json` under `int2b`.
+> I explicitly approve INT2-D01 through INT2-D12 within their documented acceptance scopes, conditions and exclusions.
 
-The smallest requested maintainer action is to name the accepted decision IDs
-and scopes, or explicitly accept all twelve recommended scopes with their
-listed conditions and exclusions. Record the response and date here before
-changing any canonical status. Approval of those scopes would authorize their
-documentation finalization only within those boundaries; no PR merge, new
-experiment, application build or INT.3 start is authorized by that approval.
+For each D01–D12 the accepted scope is exactly the corresponding scope in the next table; approval reference is the linked transcription of the maintainer's chat authorization and acceptance date is December 9, 2026 EST. The previous 0/12 checkpoint remains immutable at the [preparation revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/architecture-integration/int2/decision-register.md). No merge, implementation, new experiment or qualification expansion is authorized. The owning documents carry the normative contracts; the per-decision obligations below remain open.
 
 ## Explicit acceptance dispositions
 
-The maintainer's INT.2a section 7 and INT.2b section 3 recommend the scopes below
-and expressly say those recommendations are **not implicit acceptance**. At this checkpoint,
-all twelve material scopes remain **proposed, awaiting explicit maintainer
-approval**. For every row: **accepted scope: none; approval reference: none;
-acceptance date: not applicable**. The already authorized production restrictions
-and delivery constraints remain in force; they do not confer acceptance on an
-unselected implementation or on the full D01–D12 proposal set.
+The following table records **accepted scopes** for all twelve material decisions, with the common approval reference and date above. Each condition and exclusion is preserved. Acceptance does not select unresolved mechanisms or confer production support. Individual implementation, qualification and empirical obligations remain open.
 
-This table is the concrete approval target. Acceptance may name individual IDs
-or all twelve with these exact scopes and exclusions. A later response must be
-recorded verbatim or linked, dated, and applied only to the approved rows and
-existing owners. Until then no pending owner language is promoted to accepted.
-
-| Decision | Exact recommended acceptance scope | Explicit exclusions | Remaining implementation / qualification conditions |
+| Decision | Exact accepted scope | Explicit exclusions | Remaining implementation / qualification conditions |
 | --- | --- | --- | --- |
 | INT2-D01 | Shared source identity, proof contexts, native realization and unique definition ownership | No persistent identity registry, byte-only native deduplication, mandatory shared-block implementation or cross-snapshot reuse. | Owner handoffs and bounded serial/shared consumers remain unimplemented; require proof invalidation, unit equivalence and mixed-snapshot rejection. |
 | INT2-D02 | Guest-visible startup naming as a semantic artifact dependency | No cache implementation or change to current default/override behavior. | Bind consumed naming in future support dependencies; qualify renamed identical inputs and explicit overrides. |
@@ -78,7 +46,7 @@ existing owners. Until then no pending owner language is promoted to accepted.
 
 These are remaining obligations, not new investigations or assignments. The
 prepared [owner amendments](architecture-amendments.md) contain the complete
-contracts; this table records what acceptance would leave open. The original
+contracts; this table records what acceptance leaves open. The original
 INT.2a JSON checkpoint and all original finding/item dispositions remain intact.
 
 | Decision | Authoritative owning documents | Implementation obligation | Qualification obligation | Unresolved empirical question |
@@ -96,22 +64,17 @@ INT.2a JSON checkpoint and all original finding/item dispositions remain intact.
 | INT2-D11 | [design guide](../../../design-guide.md) | INT.3 selects and inventories the actual binary and independently deliverable slices after integration. | Exact component/build/driver/corpus and independent application observations before a compatibility claim. | Reachable instructions, imports, stack and resource demands of upstream zlib `adler32_z` remain unbuilt/uninventoried. |
 | INT2-D12 | [design guide](../../../design-guide.md), [PATCH](../../../binary-transformation.md), and the existing owners of each deferred component | Add deferred mechanisms only for an identified accepted consumer; no speculative framework. | Keep all existing admission and correctness obligations; qualify any later expansion. | Which future consumer justifies a deferred mechanism and its measured cost. |
 
-All fifteen prepared amendments remain mapped in
-[architecture-amendments.md](architecture-amendments.md). Evidence preservation
-and factual qualification addenda proceed independently of this approval. No
-PR merge, successful CI result or publication action supplies the missing
-maintainer approval. Detailed original alternatives and obligations follow.
+All fifteen amendments are finalized in the existing owners and mapped in [architecture-amendments.md](architecture-amendments.md). Evidence preservation and factual qualification remain separate. Detailed original alternatives and obligations follow.
 
-## Decisions proposed for maintainer acceptance
+## Accepted decisions and original alternatives
 
 ### INT2-D01 — Shared source interpretation, qualified native realization
 
-**Items:** INT-R001, INT-R012, INT-R016, INT-R019. **Status:** proposed, pending
-maintainer acceptance. **Owners:** REC source/graph facts; analysis proof
+**Items:** INT-R001, INT-R012, INT-R016, INT-R019. **Status:** accepted within D01. **Owners:** REC source/graph facts; analysis proof
 contexts; BUILD native ownership, dependencies and assembly; PATCH transformed
 input provenance; ARCH admitted interpretation.
 
-Recommend the mapping prepared in [BUILD's owning contract](../../compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment).
+Recommend the mapping prepared in [BUILD's owning contract](../../compilation-unit-contracts.md#int2-source-and-native-identity-amendment).
 One source instruction is identified by admitted image interpretation, location,
 extent/bytes and decoding/semantic interpretation profile (not incoming-state
 proof assumptions). Roots and function membership do not
@@ -140,7 +103,7 @@ cross-unit fault/return behavior, and mixed-snapshot rejection.
 
 ### INT2-D02 — Guest executable naming is semantic startup input
 
-**Item:** INT-R002. **Status:** proposed; the underlying dataflow is a confirmed
+**Item:** INT-R002. **Status:** accepted within D02; the underlying dataflow is a confirmed
 current fact. **Owners:** Win32 process-input semantics, BUILD support dependency,
 HOST publication, PATCH original/derived provenance.
 
@@ -161,7 +124,7 @@ overrides, including command line/argv/startup data. No cache is implemented.
 
 ### INT2-D03 — One image-admitted guest interpretation
 
-**Item:** INT-R003; related INT-R013. **Status:** proposed narrow acceptance of
+**Item:** INT-R003; related INT-R013. **Status:** accepted narrow scope of
 ARCH.4's existing representation direction, not blanket ARCH3 acceptance.
 **Owners:** compiler guest admission; REC consumes; CPU owns guest feature/state
 semantics; RTP provider compatibility; HOST owns native target/ABI/deployment.
@@ -190,7 +153,7 @@ consumer exists.
 ### INT2-D04 — Complete shared-access discipline before concurrency
 
 **Item:** INT-R004. **Status:** restriction authorized; ownership/invariant
-amendment proposed; **general representation not selected**.
+invariants accepted; **general representation not selected**.
 **Owners:** MEM canonical backing, aliases, storage lifetime and mutation;
 CPU generated events; CONC access/order/progress discipline; EXEC admission and
 quiescence; IO/RTP native accesses; HOST native facilities.
@@ -210,14 +173,14 @@ A hybrid is credible only with a complete transition/fallback protocol; mixed
 access cannot be made safe by locking just the runtime helper. A narrowly pinned
 compiler/storage mechanism remains a candidate, not an adopted shortcut.
 
-The [MEM amendment](../../../guest-memory-architecture.md#int2-proposed-shared-access-boundary)
+The [MEM amendment](../../../guest-memory-architecture.md#int2-shared-access-boundary)
 defines the owner obligations and smallest distinguishing experiments. Neither
 ordinary CI nor successful scalar research admits additional guest threads.
 The current single-chain production restriction remains.
 
 ### INT2-D05 — Preserve primary outcome and report settlement separately
 
-**Item:** INT-R005. **Status:** proposed; public ABI unchanged.
+**Item:** INT-R005. **Status:** accepted; public ABI unchanged.
 **Owners:** EXEC sole primary terminal outcome; resource/provider owners submit
 settlement facts; HOST/embedding owner determines environment integrity and
 whether a carrier can be reused, under EXEC admission.
@@ -248,7 +211,7 @@ Any different public completion guarantee requires explicit EXEC/RTP/embedding
 acceptance. Fault plus failed cleanup retains the
 fault and secondary cleanup failure. Unsafe or unknown environment integrity
 blocks reuse; ordinary guest faults alone are not proof of host corruption.
-The [runtime amendment](../../../runtime-architecture.md#int2-proposed-completion-and-retirement-contract)
+The [runtime amendment](../../../runtime-architecture.md#int2-completion-and-retirement-contract)
 specifies observability, native finishing, no guest reentry and ownership under
 failed settlement. Safe injected failure controls remain required before
 implementation acceptance.
@@ -256,8 +219,7 @@ implementation acceptance.
 ### INT2-D06 — Entry results and future continuation stay profile-specific
 
 **Items:** INT-R006, INT-R015; related INT-R013, INT-R017.
-**Status:** preserve existing full-width selected-function ABI; raw PE/thread/
-process semantics remain proposed and empirically open.
+**Status:** accepted profile-specific boundary; preserve existing full-width selected-function ABI. Raw PE/thread/process empirical semantics remain open.
 **Owners:** EXEC transition authority; Win32 process/thread policy; CRT startup
 and termination; HOST standalone exit mapping; CPU/REC state reconstruction.
 
@@ -283,7 +245,7 @@ to design them before single-threaded applications.
 ### INT2-D07 — Select coherent domains; begin with a frozen pair
 
 **Item:** INT-R007; related INT-R020, INT-R001.
-**Status:** proposed replacement of contradictory occurrence-wide cardinality
+**Status:** accepted replacement of contradictory occurrence-wide cardinality
 and bounded adoption of existing RTP composition concepts.
 **Owners:** RTP selection/domain relationships; compiler binding/closure;
 managed process composition initialization/retirement; MEM and EXEC authorities
@@ -314,7 +276,7 @@ Current mechanisms must be qualified for the composed consumer before it runs.
 
 ### INT2-D08 — First synchronous file profile can be implemented narrowly
 
-**Item:** INT-R008. **Status:** proposed scoped IO.2a acceptance, gates remain open.
+**Item:** INT-R008. **Status:** accepted scoped IO.2a first-file contract; gates remain open.
 **Owners:** IO/FS semantic resources and sharing; MEM operands; HOST native
 owners; EXEC invocation; RTP finishing dependencies.
 
@@ -325,7 +287,7 @@ bounded drive-absolute ASCII paths, ordinary read-only files and the existing
 identity, captured-stream overlap exclusion, scoped acquisition and failure
 settlement are required from the first open.
 
-The [IO amendment](../../../guest-io-architecture.md#int2-proposed-first-file-acceptance-scope)
+The [IO amendment](../../../guest-io-architecture.md#int2-first-file-acceptance-scope)
 maps all MD01–MD13 choices. First-file acceptance needs applicable MD01–07,
 MD11–13; MD08–10 networking choices remain independently pending. Retain
 whole-call memory stability A with owned staging only where the complete
@@ -342,7 +304,7 @@ remain hard requirements.
 
 ### INT2-D09 — Common evidence vocabulary, existing validators
 
-**Items:** INT-R009, INT-R010. **Status:** proposed reporting contract; factual
+**Items:** INT-R009, INT-R010. **Status:** accepted reporting contract; factual
 historical reconciliation does not require a new architectural authority.
 **Owner:** existing evidence contract, with each CPU/MEM/EXEC/IO/FS/NET/BUILD/
 HOST/PATCH validator retaining its semantic decisions.
@@ -363,8 +325,7 @@ inspectability, not historical outcomes or current capability support.
 
 ### INT2-D10 — Measure scope cost before narrowing dependencies
 
-**Item:** INT-R011. **Status:** proposed investigation boundary; no registry,
-validator, workflow or acceptance changes.
+**Item:** INT-R011. **Status:** accepted investigation boundary; no registry, validator, workflow or qualification-predicate changes.
 **Owners:** observation owner chooses complete source/build/observer scope;
 CI measures review and runner cost; BUILD owns reproducible recipes.
 
@@ -383,8 +344,7 @@ whole-file scopes remain authoritative.
 
 ### INT2-D11 — Architecture-driven design, application-driven delivery
 
-**Status:** principle and maximum-two-task constraint explicitly authorized by
-the assignment. **Candidate selection remains a recommendation**, not a claim
+**Status:** accepted principle and maximum-two-task constraint. **Candidate selection remains a recommendation**, not a claim
 of application support or permission to build one in INT.2.
 
 Architectural invariants determine implementation; exact representative
@@ -399,8 +359,7 @@ support for its entire upstream library.
 
 ### INT2-D12 — Expand mechanisms only for an identified obligation
 
-**Status:** avoiding unnecessary abstraction is authorized; individual
-mechanism retention, simplification and deferral recommendations remain proposed.
+**Status:** accepted demand-driven retention, simplification and deferral direction; individual unresolved mechanism selections remain open.
 **Owners:** each existing component, with maintainer review for changed
 guarantees.
 
@@ -429,10 +388,4 @@ task order**. Costs are admission budgets to refine, not measured runtimes.
 
 ## Acceptance protocol
 
-The maintainer can accept each proposed decision independently or accept a
-specified narrower subset. Record the explicit response, date and decision IDs
-in this file and the existing owner contract in the same PR; update pending
-labels only for the accepted scope. Do not rewrite rejected alternatives or
-the immutable INT.1a/INT.1b reports. A decision acceptance never closes an
-implementation or empirical qualification gate. INT.2 remains draft and
-unmerged, and INT.3 sequencing begins only after the agreed integration review.
+The acceptance record above applies to D01–D12 only. Future scope changes or mechanism choices require their own explicit approval. Preserve immutable INT.1a/INT.1b snapshots, original alternatives and empirical evidence. Neither acceptance nor documentation publication closes implementation or qualification gates. Follow the [controlled integration sequence](integration-readiness.md#controlled-integration-sequence); no merge or INT.3 start is authorized here.

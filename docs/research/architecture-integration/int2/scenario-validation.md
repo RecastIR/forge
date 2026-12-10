@@ -1,17 +1,13 @@
 # Reconciled architectural walkthroughs
 
-These are analytical validations of proposed contracts, not newly executed
-experiments. They revisit every scenario in the immutable
+These are analytical validations of the original proposed contracts, not newly executed experiments. They revisit every scenario in the immutable
 [INT.1a walkthrough at its reviewed revision](https://github.com/RecastIR/forge/blob/1933248ec72dbe4ebc17f22b78f7b52dbb31be6a/docs/research/architecture-integration/int1a/scenario-walkthroughs.md),
 against current main `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`, and add the eight
 required INT.2 cases. The original descriptions, evidence and verdicts are not
 rewritten. Decision IDs below refer to the [decision register](decision-register.md);
 reconciliation IDs refer to [the findings register](reconciliation.md).
 
-**Status rule.** A proposed mapping is internally consistent when its owners,
-identities and failure boundaries agree. It becomes an accepted architectural
-resolution only after explicit maintainer acceptance. Neither conclusion grants
-production implementation or qualification. The
+**Status rule.** The original scenario observations and verdicts are preserved at their original cutoff. INT2-D01–D12 are now accepted (December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576))); any reference below to awaiting acceptance of those exact scopes is historical, not a remaining gate. Neither consistency nor acceptance grants production implementation or qualification. The
 [qualification reconciliation](qualification-reconciliation.md) separately records
 which later ordinary CI observations discharge historical evidence gaps, their
 source applicability, and the remaining obligations. No scenario silently

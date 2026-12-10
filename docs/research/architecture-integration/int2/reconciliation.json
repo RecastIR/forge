@@ -1,6 +1,6 @@
 {
   "schema": "forge.int2.reconciliation.v1",
-  "authority": "Analytical traceability record; existing owner contracts remain normative; material amendments pending explicit acceptance",
+  "authority": "Analytical traceability record; existing owner contracts remain normative; INT2-D01–D12 accepted only within documented scopes.",
   "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
   "current_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
   "investigation_revisions": {
@@ -38,7 +38,8 @@
       "Targeted research required",
       "Deferred with justification",
       "Superseded by subsequent work",
-      "Rejected with evidence"
+      "Rejected with evidence",
+      "Canonical correction accepted"
     ]
   },
   "qualification_source": "qualification-reconciliation.md",
@@ -61,7 +62,7 @@
         {
           "item": "INT-R001",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -86,7 +87,7 @@
         {
           "item": "INT-R003",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -111,7 +112,7 @@
         {
           "item": "INT-R004",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Targeted research required",
             "Qualification required"
           ],
@@ -137,7 +138,7 @@
         {
           "item": "INT-R005",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -169,7 +170,7 @@
         {
           "item": "INT-R007",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -194,7 +195,7 @@
         {
           "item": "INT-R002",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Qualification required"
           ],
           "scope": "Future-key ambiguity addressed by proposed contract, not a demonstrated current output defect."
@@ -219,7 +220,7 @@
           "item": "INT-R010",
           "dispositions": [
             "Resolved by existing applicable evidence",
-            "Canonical correction proposed"
+            "Canonical correction accepted"
           ],
           "scope": "A's incomplete local history is explained and replayed; original failures and current unqualification are not erased."
         }
@@ -243,7 +244,7 @@
           "item": "INT-R011",
           "dispositions": [
             "Targeted research required",
-            "Canonical correction proposed"
+            "Canonical correction accepted"
           ],
           "scope": "Metadata size is historical/current measured inventory, not a measured cost forecast or permission to shrink scopes."
         }
@@ -337,7 +338,7 @@
         {
           "item": "INT-R001",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -400,7 +401,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f004",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Ordinary compiled-C workloads can fail before meaningful runtime/API testing; successful huge sparse reservation says nothing about accessible application memory.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Ordinary compiled-C workloads can fail before meaningful runtime/API testing; successful huge sparse reservation says nothing about accessible application memory.",
       "reconciliation_items": [
         "INT-R014"
       ],
@@ -425,7 +426,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f005",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Enabling guest threads prematurely risks LLVM race semantics, ordering divergence and stale memory authority even if scalar litmus tests pass.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Enabling guest threads prematurely risks LLVM race semantics, ordering divergence and stale memory authority even if scalar litmus tests pass.",
       "reconciliation_items": [
         "INT-R004",
         "INT-R009"
@@ -434,7 +435,7 @@
         {
           "item": "INT-R004",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Targeted research required",
             "Qualification required"
           ],
@@ -458,7 +459,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f006",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Exception-using C++ programs, many runtimes and GUI/provider callbacks cannot be supported merely by expanding opcode or import counts.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Exception-using C++ programs, many runtimes and GUI/provider callbacks cannot be supported merely by expanding opcode or import counts.",
       "reconciliation_items": [
         "INT-R015"
       ],
@@ -484,7 +485,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f007",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Large CRT/DLL reuse cannot be credited as application readiness; loader TLS/DllMain/dynamic lookup exceed even the first proposed slice.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Large CRT/DLL reuse cannot be credited as application readiness; loader TLS/DllMain/dynamic lookup exceed even the first proposed slice.",
       "reconciliation_items": [
         "INT-R007",
         "INT-R020"
@@ -493,7 +494,7 @@
         {
           "item": "INT-R007",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -519,7 +520,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f008",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Filesystem-dependent utilities and networked applications remain unavailable; additional abstract models alone do not move that boundary.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Filesystem-dependent utilities and networked applications remain unavailable; additional abstract models alone do not move that boundary.",
       "reconciliation_items": [
         "INT-R008"
       ],
@@ -527,7 +528,7 @@
         {
           "item": "INT-R008",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -544,7 +545,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f009",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; A graphics translation library alone cannot make small GUI apps or games runnable; callback and event lifecycle work is a prerequisite.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; A graphics translation library alone cannot make small GUI apps or games runnable; callback and event lifecycle work is a prerequisite.",
       "reconciliation_items": [
         "INT-R017"
       ],
@@ -568,7 +569,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f010",
-      "original_conclusion": "Current Windows x64 \u2192 macOS ARM64 implementation and larger selected immutable binaries; Current monolithic code generation limits independent budgeting/rebuild.",
+      "original_conclusion": "Current Windows x64 → macOS ARM64 implementation and larger selected immutable binaries; Current monolithic code generation limits independent budgeting/rebuild.",
       "reconciliation_items": [
         "INT-R001",
         "INT-R016"
@@ -577,7 +578,7 @@
         {
           "item": "INT-R001",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -612,7 +613,7 @@
           "item": "INT-R011",
           "dispositions": [
             "Targeted research required",
-            "Canonical correction proposed"
+            "Canonical correction accepted"
           ],
           "scope": "Metadata size is historical/current measured inventory, not a measured cost forecast or permission to shrink scopes."
         }
@@ -627,7 +628,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f012",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Commit/extent counters cannot predict host memory exhaustion; one-shot fixtures do not establish hours-long stability or cancellation of blocked operations.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Commit/extent counters cannot predict host memory exhaustion; one-shot fixtures do not establish hours-long stability or cancellation of blocked operations.",
       "reconciliation_items": [
         "INT-R018"
       ],
@@ -660,7 +661,7 @@
         {
           "item": "INT-R003",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -695,7 +696,7 @@
         {
           "item": "INT-R006",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Targeted research required"
           ],
           "scope": "No finding closed by CI.4c merge or the successful ordinary workflow; original Medium confidence retained."
@@ -720,7 +721,7 @@
         {
           "item": "INT-R001",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -729,7 +730,7 @@
         {
           "item": "INT-R019",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Deferred with justification"
           ],
           "scope": "A model pass or G10 pass is not production transformation support."
@@ -745,7 +746,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f016",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Fresh review/CI environments can appear blocked despite intact receipts; repeated ad hoc restoration adds maintenance cost and depends on remote object retention.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Fresh review/CI environments can appear blocked despite intact receipts; repeated ad hoc restoration adds maintenance cost and depends on remote object retention.",
       "reconciliation_items": [
         "INT-R010"
       ],
@@ -754,7 +755,7 @@
           "item": "INT-R010",
           "dispositions": [
             "Resolved by existing applicable evidence",
-            "Canonical correction proposed"
+            "Canonical correction accepted"
           ],
           "scope": "A's incomplete local history is explained and replayed; original failures and current unqualification are not erased."
         }
@@ -769,7 +770,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f017",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; A historical196-occurrence pass cannot be promoted to current readiness. Whole-generator scope can force unrelated evidence reassessment and consume scarce native capacity.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; A historical196-occurrence pass cannot be promoted to current readiness. Whole-generator scope can force unrelated evidence reassessment and consume scarce native capacity.",
       "reconciliation_items": [
         "INT-R009",
         "INT-R011"
@@ -787,7 +788,7 @@
           "item": "INT-R011",
           "dispositions": [
             "Targeted research required",
-            "Canonical correction proposed"
+            "Canonical correction accepted"
           ],
           "scope": "Metadata size is historical/current measured inventory, not a measured cost forecast or permission to shrink scopes."
         }
@@ -802,7 +803,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f018",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; Future async/native failure paths could lose the diagnostic that explains earlier guest termination; swallowing cleanup failure would also be wrong.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; Future async/native failure paths could lose the diagnostic that explains earlier guest termination; swallowing cleanup failure would also be wrong.",
       "reconciliation_items": [
         "INT-R005"
       ],
@@ -810,7 +811,7 @@
         {
           "item": "INT-R005",
           "dispositions": [
-            "Canonical correction proposed",
+            "Canonical correction accepted",
             "Implementation required",
             "Qualification required"
           ],
@@ -827,7 +828,7 @@
       "audit_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
       "audit_baseline": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
       "source": "https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/findings.md#int-b-f019",
-      "original_conclusion": "Windows x64 \u2192 native macOS ARM64; A nominally simple console or game workload may need prerequisites not visible in a top-level API plan; broad compatibility reimplementation would be expensive.",
+      "original_conclusion": "Windows x64 → native macOS ARM64; A nominally simple console or game workload may need prerequisites not visible in a top-level API plan; broad compatibility reimplementation would be expensive.",
       "reconciliation_items": [
         "INT-R020"
       ],
@@ -918,7 +919,7 @@
         "Missing architectural contract"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Implementation required",
         "Qualification required"
       ],
@@ -949,7 +950,7 @@
         "INT-R003",
         "INT-R002"
       ],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept INT2-D01; implement only a selected REC or unit consumer; qualify its actual translated behavior."
       ],
@@ -1017,7 +1018,7 @@
         "Documentation inconsistency"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Qualification required"
       ],
       "disposition_scope": "Future-key ambiguity addressed by proposed contract, not a demonstrated current output defect.",
@@ -1042,7 +1043,7 @@
         "docs/runtime-provider-architecture.md"
       ],
       "dependencies": [],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept INT2-D02 and preserve the dependency in the first support/cache consumer."
       ],
@@ -1103,7 +1104,7 @@
         "Deliberate compatibility limitation"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Implementation required",
         "Qualification required"
       ],
@@ -1130,7 +1131,7 @@
         "docs/program-architecture.md"
       ],
       "dependencies": [],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept narrow INT2-D03; implement current decoder handoff; separately select feature/state semantics if demanded."
       ],
@@ -1192,7 +1193,7 @@
         "Unresolved empirical question"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Targeted research required",
         "Qualification required"
       ],
@@ -1222,7 +1223,7 @@
       "dependencies": [
         "INT-R003"
       ],
-      "acceptance_status": "Single-chain restriction authorized; invariant proposed; mechanism empirically unresolved",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept responsibility/invariant scope; choose exact experiment and budget; retain rejection until mechanism and applicable evidence exist."
       ],
@@ -1290,7 +1291,7 @@
         "Qualification deficiency"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Implementation required",
         "Qualification required"
       ],
@@ -1317,7 +1318,7 @@
         "docs/research/managed-fault-retirement-qualification.md"
       ],
       "dependencies": [],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept lifecycle policy; identify a safe failure seam; choose additive/versioned diagnostic API only for a real consumer; qualify both compound outcomes."
       ],
@@ -1370,14 +1371,14 @@
         "Documentation inconsistency"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Targeted research required"
       ],
       "disposition_scope": "No finding closed by CI.4c merge or the successful ordinary workflow; original Medium confidence retained.",
       "confirmed_facts": [
         "Selected-function RETURNED values are full-width; explicit ExitProcess and host exit-status mapping have distinct meanings.",
         "CI.4c is merged, with observer/manifests/archive tooling and successful ordinary CI; retained research runs and interpretations remain empty.",
-        "CI.4c labels C02\u2013C04 provisional; ordinary input production is not a process-lifecycle experiment."
+        "CI.4c labels C02–C04 provisional; ordinary input production is not a process-lifecycle experiment."
       ],
       "remaining_uncertainties": [
         "Native Windows raw-entry/thread/loader/CRT outcomes, Wine comparison and loader-worker participation policy. B014 confidence remains Medium."
@@ -1399,7 +1400,7 @@
       "dependencies": [
         "INT-R005"
       ],
-      "acceptance_status": "ABI preservation required by assignment; proposed profile policy and empirical C02\u2013C04 remain unaccepted/unresolved",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Authorize and execute the existing bounded experiment separately; review profile-specific conclusions before implementation."
       ],
@@ -1473,7 +1474,7 @@
         "Qualification deficiency"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Implementation required",
         "Qualification required"
       ],
@@ -1504,7 +1505,7 @@
         "INT-R005",
         "INT-R021"
       ],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Accept INT2-D07; implement only bounded image-qualified binding/ownership; retain all unsupported lifecycle/dynamic-loading gates."
       ],
@@ -1576,13 +1577,13 @@
         "Missing architectural contract"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Implementation required",
         "Qualification required"
       ],
       "disposition_scope": "Adequate proposed architecture permits bounded implementation after acceptance; historical model validation is not file support.",
       "confirmed_facts": [
-        "IO.2a MD01\u2013MD13 remain pending; existing architecture specifies a scoped first file profile and memory stability A/B distinction.",
+        "IO.2a MD01–MD13 remain pending; existing architecture specifies a scoped first file profile and memory stability A/B distinction.",
         "Resource/IO historical inventories validate after exact producer restoration, including failed observations.",
         "Current runtime has standard streams, not general file open/read/seek or Winsock services."
       ],
@@ -1595,7 +1596,7 @@
       "implementation_impact": "Concrete typed resources, native acquisition, FS object/share/cursor/domain state and narrow service adapters.",
       "qualification_impact": "Independent Windows and translated native success/EOF/error/partial-effect/alias/late-publication/cleanup evidence.",
       "application_relevance": "A3 filesystem utility; A1/A2 need not wait for it.",
-      "proposed_resolution": "Recommend FS-P1 and applicable MD01\u201307/11\u201313. Require full sharing/ownership and memory A, or B if A cannot be proved. General concurrency/scheduler/retained async/cancellation/provider framework not required.",
+      "proposed_resolution": "Recommend FS-P1 and applicable MD01–07/11–13. Require full sharing/ownership and memory A, or B if A cannot be proved. General concurrency/scheduler/retained async/cancellation/provider framework not required.",
       "authoritative_owner": "IO/FS semantics; MEM authority; HOST native owners; EXEC invocation; RTP finish dependencies.",
       "owning_contracts": [
         "docs/guest-io-architecture.md",
@@ -1605,9 +1606,9 @@
         "INT-R005",
         "INT-R021"
       ],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
-        "Accept applicable IO.2a choices; implement with first consumer and qualify IO-G02\u2013G10 plus applicable integration gates; keep networking choices pending."
+        "Accept applicable IO.2a choices; implement with first consumer and qualify IO-G02–G10 plus applicable integration gates; keep networking choices pending."
       ],
       "decision_ids": [
         "INT2-D08"
@@ -1778,7 +1779,7 @@
       ],
       "dispositions": [
         "Resolved by existing applicable evidence",
-        "Canonical correction proposed"
+        "Canonical correction accepted"
       ],
       "disposition_scope": "A's incomplete local history is explained and replayed; original failures and current unqualification are not erased.",
       "confirmed_facts": [
@@ -1803,7 +1804,7 @@
         "docs/research/guest-resource-qualification/README.md"
       ],
       "dependencies": [],
-      "acceptance_status": "Historical missing-object discrepancy reconciled factually; reporting/restoration proposal pending acceptance",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Keep exact history available; add only a minimal existing-mechanism adapter/manifest for an actual consumer."
       ],
@@ -1872,7 +1873,7 @@
       ],
       "dispositions": [
         "Targeted research required",
-        "Canonical correction proposed"
+        "Canonical correction accepted"
       ],
       "disposition_scope": "Metadata size is historical/current measured inventory, not a measured cost forecast or permission to shrink scopes.",
       "confirmed_facts": [
@@ -1898,7 +1899,7 @@
       "dependencies": [
         "INT-R010"
       ],
-      "acceptance_status": "Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Collect bounded cost/dependency measurements; review candidate scope with relevant/unrelated edits; retain conservative scopes meanwhile."
       ],
@@ -2570,7 +2571,7 @@
         "Deliberate compatibility limitation"
       ],
       "dispositions": [
-        "Canonical correction proposed",
+        "Canonical correction accepted",
         "Deferred with justification"
       ],
       "disposition_scope": "A model pass or G10 pass is not production transformation support.",
@@ -2598,7 +2599,7 @@
         "INT-R002",
         "INT-R021"
       ],
-      "acceptance_status": "Proposed PATCH adoption scope remains pending; implementation deliberately deferred",
+      "acceptance_status": "Canonical correction accepted only within the linked INT2 decision scopes; original factual dispositions, implementation, qualification and empirical obligations remain.",
       "required_follow_up": [
         "Choose static transformation consumer before implementation; obtain explicit narrow acceptance and target evidence."
       ],
@@ -3055,7 +3056,7 @@
         "maintainer_approval_reference": null,
         "acceptance_date": null,
         "explicit_exclusions": "No settlement of unobserved Windows lifecycle semantics and no narrowing of arbitrary selected-function results.",
-        "outstanding_implementation_and_qualification": "Keep full-width selected-function ABI; CI.4c C02\u2013C04 and any consumer-specific continuation/state/retirement evidence remain outstanding."
+        "outstanding_implementation_and_qualification": "Keep full-width selected-function ABI; CI.4c C02–C04 and any consumer-specific continuation/state/retirement evidence remain outstanding."
       },
       {
         "id": "INT2-D07",
@@ -3075,7 +3076,7 @@
         "maintainer_approval_reference": null,
         "acceptance_date": null,
         "explicit_exclusions": "No general asynchronous I/O, unrestricted filesystem compatibility or hard cancellation guarantee.",
-        "outstanding_implementation_and_qualification": "FS-P1 and applicable IO.2a MD01\u201307/11\u201313 only; prove whole-call memory stability A or require B/reject, then qualify sharing, partial effects and settlement."
+        "outstanding_implementation_and_qualification": "FS-P1 and applicable IO.2a MD01–07/11–13 only; prove whole-call memory stability A or require B/reject, then qualify sharing, partial effects and settlement."
       },
       {
         "id": "INT2-D09",
@@ -3182,7 +3183,7 @@
     "observed_at_est": "2026-12-09T21:04:48-05:00",
     "authorization_source": "Maintainer INT.2b assignment, sections 3, 7, 8 and 13; assignment explicitly is not architectural approval.",
     "approval_search": {
-      "scope": "INT2-D01 through INT2-D12",
+      "scope": "Historical preparation cutoff only: INT2-D01 through INT2-D12 (superseded by explicit approval).",
       "approval": "No explicit approval observed in the task or PR #97 timeline. PRs #95,#96,#97 review arrays empty.",
       "source_urls": [
         "https://github.com/RecastIR/forge/pull/97",
@@ -3193,10 +3194,10 @@
       {
         "id": "INT2-D01",
         "recommended_scope": "Shared source identity, proof contexts, native realization and unique definition ownership",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Shared source identity, proof contexts, native realization and unique definition ownership",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No persistent identity registry, byte-only native deduplication, mandatory shared-block implementation or cross-snapshot reuse.",
         "remaining_implementation_obligations": "Connect source/graph/proof/native ownership at the selected serial or shared consumer.",
         "remaining_qualification_obligations": "One-/two-unit call, return, fault and effect equivalence; root/proof invalidation and mixed-snapshot refusal.",
@@ -3217,10 +3218,10 @@
       {
         "id": "INT2-D02",
         "recommended_scope": "Guest-visible startup naming as a semantic artifact dependency",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Guest-visible startup naming as a semantic artifact dependency",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No cache implementation or change to current default/override behavior.",
         "remaining_implementation_obligations": "Bind consumed fallback/effective startup names in future support dependencies.",
         "remaining_qualification_obligations": "Identical bytes under renamed basenames and explicit startup overrides, including argv/command line.",
@@ -3241,10 +3242,10 @@
       {
         "id": "INT2-D03",
         "recommended_scope": "Authoritative image-admitted guest interpretation",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Authoritative image-admitted guest interpretation",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No new guest/native target or blanket ARCH3 acceptance.",
         "remaining_implementation_obligations": "Pass immutable image-admitted interpretation through every decoder/recovery route.",
         "remaining_qualification_obligations": "Reject default/native-only/mismatched-image attestations and preserve entry modes and detached lifetimes.",
@@ -3262,10 +3263,10 @@
       {
         "id": "INT2-D04",
         "recommended_scope": "Complete shared-access invariants and ownership",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Complete shared-access invariants and ownership",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No additional guest concurrency and no selection of direct, mediated or hybrid implementation.",
         "remaining_implementation_obligations": "Select a complete mechanism only for a justified consumer; current single-chain restriction remains.",
         "remaining_qualification_obligations": "All participants, aliases, overlapping widths, copies, transitions, lifetime, ordering and revocation.",
@@ -3282,10 +3283,10 @@
       {
         "id": "INT2-D05",
         "recommended_scope": "Primary guest outcome, settlement, cleanup and environment integrity",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Primary guest outcome, settlement, cleanup and environment integrity",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No unversioned ABI change, early completion with unsettled work, or guest reentry.",
         "remaining_implementation_obligations": "Add owned primary/settlement/integrity facts with compatible public projection; separate any versioned ABI decision.",
         "remaining_qualification_obligations": "Success/fault plus cleanup failure, settled versus unknown work, no late guest effects and unsafe reuse refusal.",
@@ -3304,10 +3305,10 @@
       {
         "id": "INT2-D06",
         "recommended_scope": "Profile-specific entry, termination and continuation boundaries",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Profile-specific entry, termination and continuation boundaries",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No settlement of unobserved Windows lifecycle semantics and no narrowing of arbitrary selected-function results.",
         "remaining_implementation_obligations": "Preserve full-width selected functions and implement only a separately selected entry/continuation consumer.",
         "remaining_qualification_obligations": "Consumer-specific state, retirement, callback and independent lifecycle observations.",
@@ -3327,10 +3328,10 @@
       {
         "id": "INT2-D07",
         "recommended_scope": "Provider state-domain coherence and frozen two-image composition",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Provider state-domain coherence and frozen two-image composition",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No general dynamic loader, unload/discovery, provider registry, cross-image callback or guest concurrency.",
         "remaining_implementation_obligations": "Frozen EXE/provider bindings, coherent state domains, transactional construction and retirement.",
         "remaining_qualification_obligations": "Translate the exact provider pair; shared data/callable identity, rebase, refusal, rollback and retirement.",
@@ -3348,10 +3349,10 @@
       {
         "id": "INT2-D08",
         "recommended_scope": "Bounded synchronous filesystem profile",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Bounded synchronous filesystem profile",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No general asynchronous I/O, unrestricted filesystem compatibility or hard cancellation guarantee.",
         "remaining_implementation_obligations": "Implement FS-P1 with scoped resources, sharing/cursor semantics and applicable MD01–07/11–13.",
         "remaining_qualification_obligations": "Whole-call stability A or B/reject; independent translated file bytes/counts/errors, partial effects and settlement.",
@@ -3368,10 +3369,10 @@
       {
         "id": "INT2-D09",
         "recommended_scope": "Common qualification vocabulary and existing evidence authorities",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Common qualification vocabulary and existing evidence authorities",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No replacement qualification framework, parallel authority, retrospective outcome change or applicability waiver.",
         "remaining_implementation_obligations": "Document owner result mappings; add an adapter only for a real aggregate consumer.",
         "remaining_qualification_obligations": "Preserve failed histories, completeness, applicability and execution availability under unchanged owner gates.",
@@ -3388,10 +3389,10 @@
       {
         "id": "INT2-D10",
         "recommended_scope": "Investigation of qualification dependency precision",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Investigation of qualification dependency precision",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No narrowing of source/build/observer/compiler/configuration dependencies.",
         "remaining_implementation_obligations": "No dependency narrowing; any later mechanism requires separate owner review after measurement.",
         "remaining_qualification_obligations": "Relevant/unrelated mutation controls and unchanged historical replay before any separately approved scope change.",
@@ -3409,10 +3410,10 @@
       {
         "id": "INT2-D11",
         "recommended_scope": "Architecture-driven design, application-driven delivery and two-task scheduling",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Architecture-driven design, application-driven delivery and two-task scheduling",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No application compatibility claim, candidate build or roadmap launch during INT.2b.",
         "remaining_implementation_obligations": "INT.3 selects and inventories the actual binary and independently deliverable slices after integration.",
         "remaining_qualification_obligations": "Exact component/build/driver/corpus and independent application observations before a compatibility claim.",
@@ -3427,10 +3428,10 @@
       {
         "id": "INT2-D12",
         "recommended_scope": "Demand-driven architectural expansion and simplification",
-        "status": "proposed-awaiting-explicit-maintainer-approval",
-        "accepted_scope": null,
-        "maintainer_approval_reference": null,
-        "acceptance_date": null,
+        "status": "accepted-scoped",
+        "accepted_scope": "Demand-driven architectural expansion and simplification",
+        "maintainer_approval_reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+        "acceptance_date": "2026-12-09",
         "conditions_and_exclusions": "No waiver of any correctness obligation or unsupported-profile admission.",
         "remaining_implementation_obligations": "Add deferred mechanisms only for an identified accepted consumer; no speculative framework.",
         "remaining_qualification_obligations": "Keep all existing admission and correctness obligations; qualify any later expansion.",
@@ -3445,16 +3446,19 @@
         ]
       }
     ],
-    "accepted_decisions": 0,
-    "pending_decisions": 12,
+    "accepted_decisions": 12,
+    "pending_decisions": 0,
     "canonical_amendments": {
       "prepared_count": 15,
-      "promoted_by_int2b": 0,
-      "owner_documents_changed_by_int2b": 0,
+      "promoted_by_int2b": 13,
+      "owner_documents_changed_by_int2b": 15,
       "finalization_checklist": "architecture-amendments.md#int2b-finalization-checklist",
-      "status": "prepared-not-applied-awaiting-scoped-approval",
+      "status": "finalized-within-accepted-scope",
       "earlier_incompatible_clauses_mapped": true,
-      "shared_index_change": "Pending-status navigation only; no new architecture authority."
+      "shared_index_change": "Accepted-scope navigation only; no new architectural authority.",
+      "finalized_count": 15,
+      "factual_scope_amendments": 2,
+      "factual_scope_note": "AM13 and AM15 preserve factual scope/evidence boundaries; 13 material owner amendments and 2 factual owner amendments finalized."
     },
     "preservation": {
       "original_findings": 30,
@@ -3747,8 +3751,9 @@
     "publication_requirements": {
       "PR #95": "Establish applicable publication requirements for the unchanged reviewed audit after BUILD.0d; skipped CI is not success.",
       "PR #96": "Resolve applicable publication evidence after BUILD.0d; the original Sanitize/regression failure remains a failure at its original producer.",
-      "PR #97": "Scoped approval, canonical finalization, actual integrated main, audit identity checks, runner coordination and applicable final-head checks remain required.",
-      "int2b_preparation_publication": "Documentation-only [skip ci] hold to reserve BUILD.0d native priority; no passing final-head check claimed."
+      "PR #97": "Architectural acceptance and scoped owner finalization completed in #97; BUILD.0d integration, actual integrated main, audit identity checks, runner coordination, applicable final-head checks and separate merge authorization remain.",
+      "int2b_preparation_publication": "Documentation-only [skip ci] hold to reserve BUILD.0d native priority; no passing final-head check claimed.",
+      "int2b_finalization_publication": "Documentation-only [skip ci] hold; BUILD.0d #98 ordinary run 48457315159 in progress at inspection. No passing final-head check claimed."
     },
     "build0d_coordination": {
       "active_task_slots": [
@@ -3774,13 +3779,21 @@
       },
       "runner_allocation_coordinated_for_int2b": false,
       "ordinary_int2b_workflow_requested": false,
-      "shared_applicability_reconciliation": "Inspect actual BUILD.0d changes only after its validated and authorized integration; preserve original producer identities and do not regenerate qualification metadata independently."
+      "shared_applicability_reconciliation": "Inspect actual BUILD.0d changes only after its validated and authorized integration; preserve original producer identities and do not regenerate qualification metadata independently.",
+      "finalization_observation": {
+        "pr": 98,
+        "head": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+        "run_id": 48457315159,
+        "status": "in_progress",
+        "merged": false,
+        "source": "https://github.com/RecastIR/forge/pull/98"
+      }
     },
     "readiness": {
-      "architecture_acceptance": "Ready for scoped review; 0 accepted / 12 pending.",
-      "publication": "Local documentation preparation only; ordinary final-head checks outstanding.",
-      "merge": "Blocked; separate audit and #97 merge authorizations outstanding.",
-      "int3": "Handoff prepared; start blocked on the agreed integration boundary.",
+      "architecture_acceptance": "12 accepted / 0 pending; all 15 owner amendments finalized within scope.",
+      "publication": "Documentation finalization; final-head ordinary checks remain outstanding; fresh checkout replay not executable in current environment.",
+      "merge": "Blocked on BUILD.0d, actual integration, applicable checks and separate merge authorization.",
+      "int3": "Finalized handoff; start blocked on agreed integration boundary.",
       "controlled_sequence_source": "integration-readiness.md#controlled-integration-sequence"
     },
     "handoff": {
@@ -3790,7 +3803,8 @@
       "candidate": "upstream zlib adler32_z, subject to INT.3 selection and actual compiled-binary inventory",
       "candidate_built": false,
       "final_schedule_established": false,
-      "int3_started": false
+      "int3_started": false,
+      "status": "finalized-accepted-scope-integration-pending"
     },
     "new_consumption": {
       "ordinary_workflows": 0,
@@ -3852,6 +3866,56 @@
         "Read-only document and Git-object validation; no native, current-source qualification, build or workflow execution.",
         "Other external URLs are enumerated, not generically crawled.",
         "Markdown link parser covers explicit inline links; no reference-style link syntax was expected in these scoped documents."
+      ]
+    },
+    "approval": {
+      "reviewed_preparation_revision": "9d5c1b6a19c83015917cdc4da493b66acdd75c69",
+      "reference": "https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576",
+      "acceptance_date": "2026-12-09",
+      "timezone": "America/New_York",
+      "exact_statement": "I explicitly approve INT2-D01 through INT2-D12 within their documented acceptance scopes, conditions and exclusions.",
+      "scope": "All twelve exact recommended scopes; no approval of any merge, production implementation, qualification change, further investigation or INT.3 start."
+    },
+    "finalization_environment": {
+      "method": "Pinned GitHub file and blob reads; in-memory document checks; guarded tree/commit publication. No local Git checkout or network Git access.",
+      "historical_replay": "Prior preparation 8/8 passed; finalization preserves exact evidence and source blob identities. Fresh execution of shell replay unavailable in this environment.",
+      "historical_preparation_revision": "9d5c1b6a19c83015917cdc4da493b66acdd75c69"
+    },
+    "finalization_validation": {
+      "status": "passed-bounded-document-and-object-checks",
+      "reviewed_revision": "9d5c1b6a19c83015917cdc4da493b66acdd75c69",
+      "original_findings": 30,
+      "reconciliation_items": 23,
+      "accepted_decisions": 12,
+      "finalized_owner_amendments": 15,
+      "capability_rows": 132,
+      "scenario_walkthroughs": 26,
+      "register_edges": 26,
+      "planning_edges": 46,
+      "audit_directory_ids": [
+        "8aa97ac5f7232dba8c58e892b216721878f6d860",
+        "fbdadf7ee34534ce620316b427f083c69eeea9ff"
+      ],
+      "evidence_blob_identities_verified": 7,
+      "owner_relative_links_checked": 1468,
+      "owner_to_owner_fragments_checked": 596,
+      "report_and_index_relative_links_checked": 346,
+      "report_to_report_fragments_checked": 98,
+      "report_renamed_owner_fragments_checked": 16,
+      "compatibility_anchors": 12,
+      "document_check_errors": 0,
+      "document_check_warnings": 0,
+      "measured_wall_ms": {
+        "register_and_graph_checks_including_fetches": 1183,
+        "git_object_checks_including_fetches": 3788,
+        "owner_link_checks_including_fetches": 2866,
+        "report_link_checks_including_fetches": 2246
+      },
+      "limits": [
+        "In-memory checks of pinned GitHub text and Git object identities; not a local checkout, full Git diff --check or independent review.",
+        "No new execution of the retained shell replay in this finalization environment; prior 8/8 replay retained unchanged. Final tree preservation verified separately before ref update.",
+        "Relative inline paths and the specified fragment targets checked; no generic external URL crawl or full-repository formatting or build.",
+        "No hosted workflow requested; BUILD.0d #98 retains priority."
       ]
     }
   }

@@ -754,12 +754,14 @@ failure replay and measured cost tiers. Its new domains remain supplemental;
 adoption into reviewed observations requires the existing transition mechanism. These
 tasks extend the current owners; CPU.3b is not a prerequisite universal framework.
 
-## INT.2 proposed reporting precision
+<a id="int2-proposed-reporting-precision"></a>
 
-**Pending maintainer acceptance (INT2-D09/D10; INT-R009/R011).** CPU-D9,
+## INT.2 reporting precision
+
+**Accepted INT2-D09/D10 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R009/R011).** CPU-D9,
 association ownership, observed form scopes and all existing gates remain
-unchanged. The proposed cross-owner vocabulary is documented in the existing
-[evidence contract](research/evidence-revisions.md#int2-proposed-cross-owner-reporting-and-restoration-contract).
+unchanged. The accepted cross-owner vocabulary is documented in the existing
+[evidence contract](research/evidence-revisions.md#int2-cross-owner-reporting-and-restoration-contract).
 It does not create a second instruction qualification authority.
 
 Keep implementation admission, observation/sequence claims, instruction-form

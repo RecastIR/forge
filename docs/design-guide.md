@@ -197,7 +197,7 @@ compilation artifact or a new lowering path.
 
 ## Architecture-driven design, application-driven delivery
 
-The INT.2 assignment explicitly authorizes this planning principle:
+INT2-D11/D12 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)) accept this planning principle and demand-driven simplification:
 **architectural invariants determine how capabilities are implemented;
 representative applications determine which capabilities are delivered first.**
 Windows x64 → native macOS ARM64 remains the sole production target. Preserve
@@ -211,8 +211,4 @@ component qualifies only that exact component/build/driver/corpus; it does not
 establish general library or application compatibility. Conceptual distinctions
 do not mandate one allocation, registry or framework per concept.
 
-Keep at most two active development tasks project-wide; INT.2 reconciliation
-itself has no parallel implementation track. INT.3 will derive the task sequence
-from the [integration handoff](research/architecture-integration/int2/int3-handoff.md)
-after material decisions are reviewed. Pending INT.2 recommendations remain
-pending even when this explicitly authorized delivery principle is applied.
+Keep at most two active development tasks project-wide. INT.2b and BUILD.0d are the current slots; BUILD.0d has macOS runner priority. The original INT.2 investigation was a sole task. INT.3 derives its sequence from the [integration handoff](research/architecture-integration/int2/int3-handoff.md) only after the controlled integration boundary. Acceptance does not establish application compatibility, select a candidate before its actual binary inventory, remove admission or qualification obligations, or require a registry, scheduler, generalized provider, persistent cache or broad compatibility abstraction without a demonstrated consumer.

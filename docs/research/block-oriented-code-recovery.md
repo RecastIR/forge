@@ -196,12 +196,7 @@ identity and ordering; REC consumes the applicable record and records conflicts.
 
 ### 4.3 BUILD identity reconciliation
 
-BUILD.1's proposed instruction identity currently includes image/body identity,
-and its regions are body-relative. REC proposes an explicit future amendment:
-**use an image/context instruction anchor for shared source identity, and retain
-body membership as an analysis view.** Entry-specific proofs and logical-body
-identities remain valid concepts. Do not silently rewrite BUILD's proposal or
-treat this amendment as already accepted.
+BUILD.1 originally proposed instruction identity including image/body identity and body-relative regions. INT2-D01 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)) supersedes that proposal as general source identity: **use an admitted image/interpretation instruction anchor for shared source identity, and retain body membership as an analysis view.** Entry-specific proofs and logical-body identities remain valid. The original rationale is retained at the [reviewed revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/block-oriented-code-recovery.md#43-build-identity-reconciliation).
 
 BUILD's unique native-definition rule can still hold: a native definition has one
 owner even when several definitions are qualified realizations of the same source
@@ -335,9 +330,9 @@ execution status; none is promoted by a successful structural comparison.
 | ARCH | Guest addresses, mode and ABI differ from native target layout; no second guest admitted. | Name architecture/decode context on each interpretation. | Exact mode/profile identifier and future mixed-mode consumers remain ARCH work. |
 | MEM | Canonical snapshot/backing authority, checked addresses, sealed-image and content/mapping distinctions. | Reference input content and admissible code extents; report stale content evidence. | Runtime code invalidation, authority revocation and execution retirement are not supplied by a REC hash. |
 | CPU | Production selectors/proofs plus adopted CPU-QD and CPU-D9 qualification. | Present recovered instruction/sequence obligations and missing evidence. | Qualify shared-entry state and effects before new production admission. |
-| REC | Existing compiler recovery owns source structure and target evidence. | Propose shared instruction/block graph, provenance, frontier/conflict states and revisions. | Maintainer acceptance of D1–D11; production representation is unchanged here. |
+| REC | Existing compiler recovery owns source structure and target evidence. | Propose shared instruction/block graph, provenance, frontier/conflict states and revisions. | D1–D11 direction already accepted in REC.1a; production representation is unchanged here. |
 | EXEC | Current native activation/protected-return and tagged terminal propagation. | Describe transfer and continuation requirements without selecting scheduling or resumption. | Shared-tail activation proof, exceptional exits and any future block entry mechanism. |
-| BUILD | Current emission/publication owners; proposed semantic snapshots, units and dependency records. | Publish recovery facts/invalidations to the BUILD-owned dependency model. | Amend body-scoped source identity; qualify source-to-native cloning/partition mapping. |
+| BUILD | Current emission/publication owners; proposed semantic snapshots, units and dependency records. | Publish recovery facts/invalidations to the BUILD-owned dependency model. | Apply the accepted D01 identity mapping; implement and qualify source-to-native realization/partition mapping. |
 | PATCH | Current input snapshots; proposed original/derived identities and fail-closed annotations. | Consume applicable annotations as evidence; preserve their conflicts and provenance. | Annotation trust, precedence and transformation-stage schema remain PATCH-owned. |
 | RTP | Shared service catalogue and adopted provider ownership direction. | Keep imported destinations as bindings and effect obligations. | Provider composition cannot be inferred from recovered names or addresses. |
 
@@ -478,7 +473,7 @@ without input bindings. R07/R12 and the shared-tail consumer expose their
 instability or ambiguity. Content-sensitive identity is conservative and costs
 hashing/storage; a whole-image change need not ultimately invalidate every
 unaffected instruction, but fine-grained reuse is not demonstrated. **Dependencies:**
-ARCH, input/MEM identity, PATCH and BUILD's proposed body-scoped identity amendment.
+ARCH, input/MEM identity, PATCH and BUILD's accepted INT2-D01 identity amendment.
 **Confidence:** high for the distinctions, medium for the final schema.
 **Open:** relocation/context granularity and exact dependency records.
 
@@ -638,13 +633,11 @@ into the experimental decoder.
 [gtirb-proxy]: https://grammatech.github.io/gtirb/md__proxy_block.html
 [revng]: https://docs.rev.ng/references/artifacts/
 
-## INT.2 proposed BUILD handoff
+<a id="int2-proposed-build-handoff"></a>
 
-**Pending maintainer acceptance (INT2-D01; INT-R001/R012).** REC D1–D11's
-accepted shared-source direction remains unchanged. The replacement mapping for
-the unresolved §4.3 BUILD handoff is now prepared in
-[BUILD's owning identity contract](compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment).
-This section does not adopt BUILD1 proposals or modify the REC pilot evidence.
+## INT.2 BUILD handoff
+
+**Accepted INT2-D01 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R001/R012).** REC D1–D11's accepted shared-source direction remains unchanged. The §4.3 BUILD handoff follows [BUILD's owning identity contract](compilation-unit-contracts.md#int2-source-and-native-identity-amendment). No unrelated BUILD1 proposal is accepted, no production capability is enabled and no REC pilot evidence is modified.
 
 REC owns admitted instruction interpretations, graph/view revisions, entry
 origins and unresolved/conflicting edges. Analysis owns context-qualified proof

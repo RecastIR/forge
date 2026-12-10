@@ -1,7 +1,7 @@
 # Binary identity and reproducible transformation contracts
 
 **PATCH.1 with PATCH.1a corrections — contract for review; no production patch support.**
-This is the authoritative PATCH contract proposed for adoption by this change.
+This is the authoritative PATCH owner. INT2-D01/D02/D12 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)) accept the bounded identity, provenance, conservative invalidation and demand-driven deferral scope specified in the INT.2 amendment; other PATCH.1 decisions remain proposed.
 The initial implementation remains PATCH.2 work. Windows x64 → macOS ARM64 is
 the sole production target; the research model below admits no executable.
 
@@ -12,7 +12,7 @@ correctness contract of the original program.
 The [PATCH.0 investigation](research/binary-modification-preservation.md),
 [source audit](research/binary-modification-contracts.md) and
 [ecosystem assessment](research/binary-modification-ecosystem.md) remain historical
-research. This document adopts only the decisions scoped below. Their original
+research. This document records the original recommended dispositions below, superseded only within the accepted INT.2 scope. Their original
 experiments and [PATCH.0a replay](research/binary-modification-replay-validation.md)
 are unchanged. New bounded specifications, retained observations and reproduction
 commands are in [the PATCH.1 experiment guide](research/binary-modification/patch1/README.md).
@@ -56,9 +56,7 @@ it supplies none of the missing production integrations in this table.
 
 ## 2. Decision dispositions
 
-“Adopt” below means adopt the stated bounded architectural requirement, subject
-to review of this PATCH.1 change. It does not mean production implementation or
-native qualification. The identifiers retain their PATCH.0 meanings; no parallel
+“Adopt” below is the original recommended PATCH.1 disposition. INT2-D01/D02/D12 accept only the identity/provenance/invalidation and deferral scope in the INT.2 amendment; no blanket PATCH-D01–D16 acceptance, production implementation or native qualification follows. The identifiers retain their PATCH.0 meanings; no parallel
 decision numbering replaces them.
 
 | Decision / disposition | Authoritative owner and scope | Invariant and failure behavior | Evidence | PATCH.2 or later obligation |
@@ -454,7 +452,7 @@ not merely a research document's acceptance.
 
 PATCH owns transformation identity and provenance. BUILD retains native artifact
 identity, dependency validity, compatibility and publication policy. The current
-BUILD.1 designs remain proposals; this contract does not adopt their entire
+BUILD.1 designs remain proposals outside the accepted INT2-D01/D02 source/realization/name contract; this contract does not adopt their entire
 manifest, partitioning or cache architecture.
 
 | Consumer | Required derived-input dependency | Initial invalidation rule |
@@ -727,17 +725,13 @@ unrelated CI does not open that gate. Function substitution, richer composition,
 runtime mutation, plugins, new targets and commercial workloads remain outside
 this handoff.
 
-## INT.2 proposed identity and adoption clarification
+<a id="int2-proposed-identity-and-adoption-clarification"></a>
 
-**Pending maintainer acceptance (INT2-D01/D02/D12; INT-R001/R019/R021).**
-The adoption wording in this document is a recommendation within the original
-PATCH.1/1a review scope, not acceptance inferred from its merge. INT.2 recommends
-the bounded separation of original input, immutable derived input, ordered plan
-and provenance; a concrete transformation consumer must justify implementing it.
-General substitution, instrumentation and runtime executable mutation remain
-outside this recommendation.
+## INT.2 identity and adoption clarification
 
-Use the [reconciled BUILD mapping](research/compilation-unit-contracts.md#int2-proposed-source-and-native-identity-amendment):
+**Accepted INT2-D01/D02/D12 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R001/R019/R021).** The bounded separation of original input, immutable derived input, ordered plan, provenance and conservative invalidation is normative within this scope. Other PATCH.1/1a adoption wording describes historical recommendations; no entire PATCH decision register is accepted. A concrete transformation consumer must justify implementation. General substitution, instrumentation and runtime executable mutation remain outside this contract.
+
+Use the [reconciled BUILD mapping](research/compilation-unit-contracts.md#int2-source-and-native-identity-amendment):
 same bytes under the same admitted interpretation can retain content/source
 identity, while different transformation plans retain distinct provenance.
 A location shared by different recovery roots does not imply interchangeable

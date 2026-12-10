@@ -493,3 +493,7 @@ No qualification predicate, workflow, scheduling, watchdog or source-applicabili
 registry changes in INT.2b. Architectural approval, a GitHub mergeability flag
 or main's successful run cannot discharge another revision's publication gate.
 The [integration record](integration-readiness.md) retains each pending action.
+
+## INT.2b architectural acceptance and BUILD.0d coordination
+
+The maintainer accepted D01–D12 on December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)). D09 establishes reporting distinctions and D10 permits investigation, not removal or narrowing of any existing dependency. No historical receipt, source-applicability assessment, original outcome, qualification registry or predicate changes. The previous in-progress or failed run cutoffs remain history. [BUILD.0d PR #98](https://github.com/RecastIR/forge/pull/98), head `fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184`, has ordinary run [48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159) in progress at finalization inspection. Its results and eventual source-applicability changes are not assumed or independently regenerated here. This documentation-only finalization holds CI for BUILD.0d's priority; all applicable final-head checks remain outstanding. Preserve original producer identity and reassess after authorized integration.

@@ -863,17 +863,19 @@ The mapping revocation and mutation completion rows are an explicit Forge contra
 
 These rows cover memory. CONC.1 lists the other gates for enabling concurrency, including guest-thread state, waits and diagnostics for unsupported forms, which are outside this document. [CONC.1 enablement gates](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#before-enabling-concurrent-execution)
 
-### INT.2 proposed shared-access boundary
+<a id="int2-proposed-shared-access-boundary"></a>
 
-**Pending maintainer acceptance: INT2-D04, INT-R004.** This amendment specifies
+### INT.2 shared-access boundary
+
+**Accepted INT2-D04 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R004).** This amendment specifies
 the requirements on a future mechanism; it does not select that mechanism or
 enable another managed guest execution chain. The existing
 [current guarantees](#current-guarantees) remain the production admission rule.
 The [INT.2 decision register](research/architecture-integration/int2/decision-register.md)
-records the recommendation and acceptance status. CONC.1 and CONC.2a remain
+records the accepted scope, exclusions and remaining obligations. CONC.1 and CONC.2a remain
 historical investigations with their original decisions and evidence intact.
 
-**Proposed invariant.** For each potentially conflicting physical byte range,
+**Accepted invariant.** For each potentially conflicting physical byte range,
 every admitted participant must use one compatible, qualified access discipline
 throughout its actual access. That discipline must preserve the selected guest
 events, atomicity and ordering; valid LLVM/native object semantics; current MEM
@@ -888,7 +890,7 @@ guest memory. A bounded implementation may enforce a closed population with
 immutable profile facts and existing admission state. It must still demonstrate
 how all access routes obey those facts.
 
-| Authority | Proposed responsibility at the shared-access boundary |
+| Authority | Responsibility at the shared-access boundary |
 | --- | --- |
 | MEM | Own canonical allocation/backing/view and page authority; identify each alias and offset; enforce permission, revocation, incarnation and storage-retirement requirements. Coordinate a transition with CONC and EXEC instead of independently making a range shareable. |
 | CPU | Specify each admitted event's width, range, alignment, atomicity, order, partial effects and compiler-preservation requirements. Emit only operations compatible with the selected population; preserve truthful alias, alignment and call-effect metadata. |
@@ -905,7 +907,7 @@ must remain coherent with their bytes under the
 [stack metadata contract](#stack-bytes-and-metadata-under-concurrency); atomic
 data alone does not establish it.
 
-**Proposed transition rule.** Before changing a private population to shared, or
+**Required transition rule.** Before changing a private population to shared, or
 changing its width/alias/representation assumptions, close incompatible access
 admission and invalidate dependent direct-access proofs. EXEC must establish
 quiescence of existing consumers; IO/RTP must settle or safely stage any native

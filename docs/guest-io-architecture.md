@@ -2,8 +2,7 @@
 
 ## Status and scope
 
-**IO.2a recommendation; pending maintainer architectural acceptance.** This is
-the canonical proposed I/O contract. It selects a composition of IO.1a/1a.1,
+**IO.2a contract, accepted only within INT2-D08 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** The first-file portions of MD01–07/11–13 and their corresponding IO-A and invariant requirements are normative for FS-P1. MD08–10, unrelated networking/async and broader filesystem uses remain proposed. This is the existing canonical I/O owner; no new production support follows. It selects a composition of IO.1a/1a.1,
 IO.1b/1b.1, FS.1/1a and NET.1/1a; merging those investigations did not adopt their
 proposals. This document enables no additional API or target. Windows x64 →
 macOS ARM64 remains the sole implementation target.
@@ -36,7 +35,7 @@ Any necessary change to one of them requires that track's review.
 
 | Record | Purpose and authority |
 | --- | --- |
-| This document | Recommended decisions, invariants, profiles and implementation gates; all newly consolidated decisions await approval |
+| This document | Decisions, invariants, profiles and implementation gates; first-file scope accepted by D08, other proposals remain pending |
 | [Resource/operation dispositions](research/guest-io-reconciliation/resource-operation-dispositions.md) | Every original IO decision, invariant, risk and verification gate mapped to a disposition |
 | [Filesystem/network dispositions](research/guest-io-reconciliation/filesystem-network-dispositions.md) | FS proposals/invariants/gates and NET decisions/invariants/gates mapped without rewriting their histories |
 | [Consumer walkthroughs](research/guest-io-reconciliation/consumer-walkthroughs.md) | Design validation of IO-C01–IO-C13; **not** execution evidence |
@@ -52,10 +51,7 @@ walkthrough, merge, checksum or documentation check closes no production gate.
 
 ## Decision ledger
 
-Every entry below is **recommended, pending acceptance**. Source-item
-dispositions use the task's Adopt, Refine, Consolidate, Defer, Reject, External
-dependency and Requires maintainer decision classifications. “Adopt” in a
-disposition means compatible with this recommendation, not already approved.
+The original ledger recommendations below are accepted only to the extent required by the bounded first-file profile in [INT.2 first-file acceptance scope](#int2-first-file-acceptance-scope). Corresponding IO-A requirements are normative in that scope, not blanket acceptance of networking, retained operations or wider filesystem behavior. Original source-item dispositions and rationale remain historical; “Adopt” beyond the D08 scope remains a recommendation.
 
 | ID | Selected decision | Contract |
 | --- | --- | --- |
@@ -1038,7 +1034,7 @@ without a semantic need.
 
 ## Invariant ledger
 
-These consolidated invariants are canonical proposed composition requirements.
+These consolidated invariants are canonical composition requirements where applicable to the accepted D08 first-file profile. Their other-profile applications remain proposed.
 The individual source ledgers remain traceable in the two disposition matrices;
 none is discarded because its consumer is deferred.
 
@@ -1102,15 +1098,13 @@ assigns missing capabilities to their existing owners, recommends implementation
 ordering and isolates maintainer acceptance choices. It deliberately stops
 before a full IO.2b task backlog.
 
-## INT.2 proposed first-file acceptance scope
+<a id="int2-proposed-first-file-acceptance-scope"></a>
 
-**Pending maintainer acceptance (INT2-D08; INT-R008).** IO.2a is sufficiently
-specified to propose a bounded implementation after the applicable choices
-below are accepted. This statement neither accepts them on behalf of the
-maintainer nor closes IO-G02–IO-G17. Original IO/FS/NET research, failed
-observations and the full IO.2a maintainer register remain unchanged.
+## INT.2 first-file acceptance scope
 
-| Existing maintainer choice | INT.2 proposed disposition |
+**Accepted INT2-D08 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R008).** The first-file portions of MD01–07/11–13 and corresponding IO-A contracts below are accepted; MD08–10 remain independently pending. No IO-G02–IO-G17 implementation or qualification gate is closed by acceptance. Original IO/FS/NET research, failed observations and the historical IO.2a maintainer register remain unchanged.
+
+| Existing maintainer choice | INT.2 accepted first-file disposition (other portions pending) |
 | --- | --- |
 | MD01 namespace/budgets | Accept the ordinary HANDLE portion, existing legacy tokens and typed/incarnation/exhaustion requirements for first files. SOCKET allocation is deferred to its consumer; do not allocate a general table merely for future symmetry. Limits remain milestone policy. |
 | MD02 filesystem profile | Accept FS-P1 only: local case-insensitive APFS, explicit mapped drive-absolute bounded ASCII paths, ordinary regular files, read-only OPEN_EXISTING first. CREATE_NEW/destructive opens remain separate. |
@@ -1123,7 +1117,7 @@ observations and the full IO.2a maintainer register remain unchanged.
 | MD09 TCP/readiness | Independently pending; no socket transport or general readiness engine required for files. |
 | MD10 UDP sequencing | Independently pending; not an architectural dependency of files or a mandatory project-wide total order. |
 | MD11 outcomes/effects | Accept scoped captured native outcomes and API-specific error/output precedence, preservation of partial external effects and explicit unsupported/exhaustion channels. |
-| MD12 terminal guarantee | Accept scoped file/native/provider settlement before public terminal completion; retain no guest reentry after seal and the proposed EXEC cleanup/integrity facts. Unknown settlement cannot be reported as successful retirement. |
+| MD12 terminal guarantee | Accept scoped file/native/provider settlement before public terminal completion; retain no guest reentry after seal and the accepted INT2-D05 EXEC cleanup/integrity facts. Unknown settlement cannot be reported as successful retirement. |
 | MD13 infrastructure | Accept only mechanisms required by the actual file consumer; preserve component ownership and both runtime archives. No general provider/service/resource framework. |
 
 The concrete first translated chain remains
@@ -1132,7 +1126,7 @@ The concrete first translated chain remains
 flags/path/sharing domain. It still needs typed binding/resource storage,
 native acquisition, FS object/share/cursor ownership, path admission and
 translated service/ABI support. These are implementation obligations under the
-proposed contract, not a reason to reopen all IO architecture.
+accepted contract, not a reason to reopen all IO architecture.
 
 A must cover the entire native call, output copy and embedding interval:
 no conflicting host/lender mutation, no guest reentry/callback, stable stack/

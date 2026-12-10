@@ -8,19 +8,14 @@ component owners remain the architectural authorities. INT.2b continues from
 reviewed `7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`, with inspected main
 `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`.
 
-At **December 9, 2026, 21:04:48 EST / 2026-12-10 02:04:48 UTC**, all three
-PRs remained draft, open and unmerged. The task records that INT.2a's evidence
-correction passed review but explicitly does not approve D01–D12. PR #97 had no separate
-approval in its discussion/reviews. All twelve decisions have complete pending
-dispositions with null accepted scope, reference and date; zero owner proposals
-are promoted in this preparation.
+The earlier preparation checkpoint found no separate approval. On December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576), the maintainer explicitly accepted D01–D12 within the recorded scopes and exclusions. All fifteen mapped owner amendments are finalized in this branch; prior pending records remain at `9d5c1b6a19c83015917cdc4da493b66acdd75c69`. No merge, new implementation or qualification is authorized.
 
 | Readiness dimension | Current disposition | Remaining gate |
 | --- | --- | --- |
-| Architecture acceptance readiness | Ready for scoped maintainer review; 0/12 decisions accepted. | Explicit IDs/scopes/conditions/reference/date, then consistent owner finalization. |
-| Publication readiness | Documentation preparation and bounded local verification are complete; ordinary final-head checks are outstanding. | BUILD.0d validation/integration and runner coordination, then applicable audit and final #97 checks. `[skip ci]` is a publication hold, not success. |
+| Architecture acceptance readiness | **12/12 accepted; 15/15 owner amendments finalized in this branch.** | Recheck against actual integrated main; no unresolved mechanism/empirical question is implicitly settled. |
+| Publication readiness | Documentation finalized; bounded in-memory document and Git-object checks recorded in coverage. Ordinary final-head checks and fresh checkout replay are outstanding. | BUILD.0d validation/integration and runner coordination, then applicable audit and final #97 checks. `[skip ci]` is a publication hold, not success. |
 | Merge readiness | Blocked; no audit or #97 merge authorized. | Controlled sequence below, including actual-main reconciliation and separate authorizations. |
-| INT.3 readiness | Handoff input prepared; start blocked. | Accepted owner contracts and completed agreed integration boundary. No application build or final schedule in INT.2b. |
+| INT.3 readiness | Handoff input finalized; start blocked. | Accepted owner contracts and completed agreed integration boundary. No application build or final schedule in INT.2b. |
 
 The latest [qualification addendum](qualification-reconciliation.md#int2b-publication-status-addendum)
 records each head, base, tested merge, run and observed failure. Main's passing
@@ -41,7 +36,7 @@ confidence and source references remain intact. Both dependency graphs retain
 their original edges and conditions. The
 [fifteen-amendment checklist](architecture-amendments.md#int2b-finalization-checklist)
 includes older requirements and global status statements in each owner, not
-only appended proposed headings. Its actions are prepared but unapplied.
+only appended proposed headings. Its scoped actions are applied; unresolved broader proposals remain.
 
 The exact [offline replay procedure](evidence-preservation.md) passed all eight
 EXEC comparisons again. Every result equals both its original output and
@@ -59,13 +54,7 @@ compilation timeout investigation, implementation, qualification and any shared
 applicability-contract changes. INT.2b owns acceptance and documentation.
 BUILD.0d receives priority for hosted macOS qualification.
 
-At the inspection cutoff, repository Actions showed no queued or running
-workflows, and no published BUILD.0d PR/clearly identified branch was found.
-Unpublished work may be active; queue vacancy is not coordination consent.
-This preparation therefore uses a documentation-only `[skip ci]` publication
-and requests zero ordinary workflows, reruns or dedicated native experiments.
-The PR description records this hold so publication does not compete for the
-native pool. Skipped/pending checks remain outstanding.
+BUILD.0d is published as [PR #98](https://github.com/RecastIR/forge/pull/98), head `fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184`. Its [ordinary CI run 48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159) was in progress at the finalization inspection. This documentation-only publication uses `[skip ci]` to preserve BUILD.0d priority. No ordinary workflow, rerun or dedicated native experiment is requested. Skipped/pending checks remain outstanding.
 
 After BUILD.0d's required validation and explicitly authorized integration,
 inspect its actual merged commit and any shared source-applicability contract
@@ -82,15 +71,15 @@ does not test a later BUILD.0d-integrated head/base.
 
 | Step | Required action | Current state / evidence to record |
 | --- | --- | --- |
-| 1 | Obtain explicit architectural decision approval. | Pending D01–D12. Record exact accepted scope, approval reference/date, conditions/exclusions, owners and remaining obligations. Evidence-review approval is insufficient. |
-| 2 | Finalize approved canonical amendments in #97. | Prepared, not applied. Reconcile every affected older requirement, retain history and unsupported gates, and update inbound fragments consistently. Partial approval permits only partial promotion. |
-| 3 | Complete BUILD.0d validation and authorized integration. | Pending; exact correction/revision and applicable native results not yet available. INT.2b does not authorize this merge. |
+| 1 | Obtain explicit architectural decision approval. | Complete: explicit D01–D12 approval recorded with date, exact scope, exclusions, owners and remaining obligations. |
+| 2 | Finalize approved canonical amendments in #97. | Complete within the approved scope in this branch; original alternatives retained and unsupported gates preserved. Actual integrated-main consistency still requires step 9. |
+| 3 | Complete BUILD.0d validation and authorized integration. | #98 published; ordinary run 48457315159 in progress at inspection. Required native validation and separate integration authorization remain pending. |
 | 4 | Establish applicable publication requirements for #95/#96. | #95 skipped ordinary CI; #96 failed at its own producer. Record the approved revision-specific treatment after BUILD.0d; do not substitute main's pass. |
 | 5 | Obtain separate authorization to merge the audits. | Pending for both #95 and #96. Architecture approval does not authorize either merge. |
 | 6 | Merge the audit PRs without changing reviewed snapshots. | Not performed. Avoid branch refreshes merely to update the base; any necessary reconciliation must preserve the exact audit directory trees above. |
 | 7 | Reconcile #97 against the actual resulting main. | Pending steps 3–6. Use the actual integration commit, not a simulated or anticipated base. |
 | 8 | Verify both preserved audit directory identities. | Reviewed-object checks pass now; actual integrated-main and final #97 checks remain required. |
-| 9 | Verify architectural consistency and final integration scope. | Prepared map and local scope checks complete; repeat against accepted owner text and actual integrated base. Do not reopen unrelated research. |
+| 9 | Verify architectural consistency and final integration scope. | Owner amendments finalized; repeat consistency/scope checks against actual integrated base. Do not reopen unrelated research. |
 | 10 | Complete applicable final-head publication checks. | Pending runner coordination and final head. Record PR head, base, tested merge, run/attempt and every applicable outcome. Neither skipped checks nor a previous run qualify a new revision. |
 | 11 | Obtain separate authorization to merge #97. | Pending. Leave draft/open/unmerged; no automatic merge. INT.3 starts only after the agreed integration boundary. |
 

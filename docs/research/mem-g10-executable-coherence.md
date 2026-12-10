@@ -14,6 +14,8 @@ and limitations. This is no claim of executable mutation, uncontrolled physical
 alias safety, future application support or a new native run. All original
 observations and earlier status chronology below remain unchanged.
 
+**INT.2b acceptance boundary:** D11/D12 do not extend executable-content support or change this evidence's producer identity, applicability or original outcomes. The exact-main later success and distinct failed PR publication results remain in the [chronological qualification addendum](architecture-integration/int2/qualification-reconciliation.md#int2b-publication-status-addendum).
+
 The authoritative contract is
 [Executable-content stability](../guest-memory-architecture.md#executable-content-stability-contract).
 Sections 1–8 retain the original MEM.G10 observations and their limitations; they

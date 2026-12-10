@@ -14,14 +14,7 @@ peer: [reconciliation.json](reconciliation.json).
 
 ## INT.2b disposition checkpoint
 
-All 30 original findings and all 23 reconciliation items below remain unchanged
-from reviewed INT.2a. No architectural decision has an explicit approval record,
-so no `Canonical correction proposed` disposition is promoted and no
-implementation, qualification or empirical obligation is closed. The current
-[acceptance record](decision-register.md#int2b-approval-checkpoint) and
-[integration readiness](integration-readiness.md) distinguish the pending
-approval from completed evidence revalidation and failed/skipped publication
-checks. Historical INT.2/INT.2a conclusions retain their original cutoffs.
+All 30 original findings and 23 reconciliation items are retained, with immutable source, severity, confidence and reverse mappings. The maintainer approved D01–D12 on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); scoped canonical corrections are accepted, not implementation or qualification closure. The disposition summary and detailed acceptance labels reflect this approval; original observations, alternatives and earlier cutoff text remain historical. See [decision register](decision-register.md#int2b-approval-checkpoint) and [integration readiness](integration-readiness.md).
 
 ## Original finding coverage
 
@@ -67,17 +60,17 @@ with an observed current production defect.
 
 | Item | Concern | Dispositions |
 | --- | --- | --- |
-| [INT-R001](#int-r001) | Shared source interpretation and context-qualified native ownership | Canonical correction proposed; Implementation required; Qualification required |
-| [INT-R002](#int-r002) | Guest-visible executable naming as startup dependency | Canonical correction proposed; Qualification required |
-| [INT-R003](#int-r003) | Image-admitted guest interpretation and feature policy | Canonical correction proposed; Implementation required; Qualification required |
-| [INT-R004](#int-r004) | All-participant shared-memory discipline | Canonical correction proposed; Targeted research required; Qualification required |
-| [INT-R005](#int-r005) | Primary execution outcome, cleanup and environment integrity | Canonical correction proposed; Implementation required; Qualification required |
-| [INT-R006](#int-r006) | Selected function, raw entry and process termination | Canonical correction proposed; Targeted research required |
-| [INT-R007](#int-r007) | Provider cardinality and frozen two-image composition | Canonical correction proposed; Implementation required; Qualification required |
-| [INT-R008](#int-r008) | Bounded synchronous file readiness and separate networking | Canonical correction proposed; Implementation required; Qualification required |
+| [INT-R001](#int-r001) | Shared source interpretation and context-qualified native ownership | Canonical correction accepted; Implementation required; Qualification required |
+| [INT-R002](#int-r002) | Guest-visible executable naming as startup dependency | Canonical correction accepted; Qualification required |
+| [INT-R003](#int-r003) | Image-admitted guest interpretation and feature policy | Canonical correction accepted; Implementation required; Qualification required |
+| [INT-R004](#int-r004) | All-participant shared-memory discipline | Canonical correction accepted; Targeted research required; Qualification required |
+| [INT-R005](#int-r005) | Primary execution outcome, cleanup and environment integrity | Canonical correction accepted; Implementation required; Qualification required |
+| [INT-R006](#int-r006) | Selected function, raw entry and process termination | Canonical correction accepted; Targeted research required |
+| [INT-R007](#int-r007) | Provider cardinality and frozen two-image composition | Canonical correction accepted; Implementation required; Qualification required |
+| [INT-R008](#int-r008) | Bounded synchronous file readiness and separate networking | Canonical correction accepted; Implementation required; Qualification required |
 | [INT-R009](#int-r009) | Bounded current qualification and integrated retirement | Resolved by existing applicable evidence; Qualification required |
-| [INT-R010](#int-r010) | Historical integrity, restoration and cross-owner result vocabulary | Resolved by existing applicable evidence; Canonical correction proposed |
-| [INT-R011](#int-r011) | Observation-contract dependency precision and renewal cost | Targeted research required; Canonical correction proposed |
+| [INT-R010](#int-r010) | Historical integrity, restoration and cross-owner result vocabulary | Resolved by existing applicable evidence; Canonical correction accepted |
+| [INT-R011](#int-r011) | Observation-contract dependency precision and renewal cost | Targeted research required; Canonical correction accepted |
 | [INT-R012](#int-r012) | Recovery completeness and indirect control transfer | Implementation required; Qualification required; Targeted research required |
 | [INT-R013](#int-r013) | FP/vector architectural state and feature effects | Targeted research required; Implementation required; Qualification required; Deferred with justification |
 | [INT-R014](#int-r014) | Commitment, stack growth, scalar crossing and native exhaustion | Implementation required; Targeted research required; Qualification required |
@@ -85,7 +78,7 @@ with an observed current production defect.
 | [INT-R016](#int-r016) | Serial units and whole-pipeline compilation scalability | Implementation required; Qualification required; Targeted research required |
 | [INT-R017](#int-r017) | Window, event, graphics and audio consumer boundary | Targeted research required; Deferred with justification |
 | [INT-R018](#int-r018) | Resource exhaustion and long-duration correctness | Qualification required; Targeted research required |
-| [INT-R019](#int-r019) | Optional precompilation transformations | Canonical correction proposed; Deferred with justification |
+| [INT-R019](#int-r019) | Optional precompilation transformations | Canonical correction accepted; Deferred with justification |
 | [INT-R020](#int-r020) | Runtime closure, startup, TLS and demanded OS services | Implementation required; Targeted research required; Deferred with justification |
 | [INT-R021](#int-r021) | Executable immutability as explicit compatibility boundary | Resolved by architectural clarification; Qualification required; Deferred with justification |
 | [INT-R022](#int-r022) | Snapshot digest representation status | Resolved by architectural clarification |
@@ -103,7 +96,7 @@ with an observed current production defect.
 **Tracks:** REC, BUILD, PATCH, ARCH, CPU, EXEC.
 
 **Classification:** Architectural contradiction; Missing architectural contract.
-**Disposition:** Canonical correction proposed; Implementation required; Qualification required.
+**Disposition:** Canonical correction accepted; Implementation required; Qualification required.
 **Scope of disposition:** The contradiction has a proposed replacement; neither missing production shared recovery nor scalable compilation is closed.
 
 **Confirmed facts:**
@@ -128,7 +121,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R002](#int-r002) — Conditional dependency: Only support/startup artifacts consuming the guest-visible name; no persistent cache prerequisite.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D01, INT2-D02.
 
@@ -146,7 +139,7 @@ with an observed current production defect.
 **Tracks:** BUILD, RTP, PATCH, HOST.
 
 **Classification:** Missing architectural contract; Documentation inconsistency.
-**Disposition:** Canonical correction proposed; Qualification required.
+**Disposition:** Canonical correction accepted; Qualification required.
 **Scope of disposition:** Future-key ambiguity addressed by proposed contract, not a demonstrated current output defect.
 
 **Confirmed facts:**
@@ -170,7 +163,7 @@ with an observed current production defect.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D02.
 
@@ -188,7 +181,7 @@ with an observed current production defect.
 **Tracks:** ARCH, HOST, CPU, REC, RTP, BUILD.
 
 **Classification:** Missing architectural contract; Missing implementation; Deliberate compatibility limitation.
-**Disposition:** Canonical correction proposed; Implementation required; Qualification required.
+**Disposition:** Canonical correction accepted; Implementation required; Qualification required.
 **Scope of disposition:** Configuration provenance repair is not blocked on a second guest or host; feature support remains absent.
 
 **Confirmed facts:**
@@ -213,7 +206,7 @@ with an observed current production defect.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D03.
 
@@ -231,7 +224,7 @@ with an observed current production defect.
 **Tracks:** MEM, CPU, CONC, EXEC, IO, HOST, RTP.
 
 **Classification:** Missing architectural contract; Qualification deficiency; Unresolved empirical question.
-**Disposition:** Canonical correction proposed; Targeted research required; Qualification required.
+**Disposition:** Canonical correction accepted; Targeted research required; Qualification required.
 **Scope of disposition:** Neither the homogeneous experiment nor the baseline successful CI closes this finding.
 
 **Confirmed facts:**
@@ -256,7 +249,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Single-chain restriction authorized; invariant proposed; mechanism empirically unresolved.
+**Acceptance:** Single-chain restriction authorized; invariant accepted under D04; mechanism empirically unresolved.
 
 **Decision links:** INT2-D04.
 
@@ -274,7 +267,7 @@ with an observed current production defect.
 **Tracks:** EXEC, MEM, CONC, IO, RTP, HOST, CPU.
 
 **Classification:** Missing architectural contract; Missing implementation; Qualification deficiency.
-**Disposition:** Canonical correction proposed; Implementation required; Qualification required.
+**Disposition:** Canonical correction accepted; Implementation required; Qualification required.
 **Scope of disposition:** New CI evidence improves ordinary retirement status but does not resolve the completion architecture or compound failures.
 
 **Confirmed facts:**
@@ -299,7 +292,7 @@ with an observed current production defect.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D05.
 
@@ -317,7 +310,7 @@ with an observed current production defect.
 **Tracks:** EXEC, RTP, HOST, CI, CONC.
 
 **Classification:** Missing architectural contract; Unresolved empirical question; Documentation inconsistency.
-**Disposition:** Canonical correction proposed; Targeted research required.
+**Disposition:** Canonical correction accepted; Targeted research required.
 **Scope of disposition:** No finding closed by CI.4c merge or the successful ordinary workflow; original Medium confidence retained.
 
 **Confirmed facts:**
@@ -342,7 +335,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** ABI preservation required by assignment; proposed profile policy and empirical C02–C04 remain unaccepted/unresolved.
+**Acceptance:** Profile boundary accepted under D06; ABI preservation required; empirical C02–C04 remain unresolved.
 
 **Decision links:** INT2-D06.
 
@@ -360,7 +353,7 @@ with an observed current production defect.
 **Tracks:** RTP, ARCH, BUILD, HOST, EXEC, MEM, IO, REC.
 
 **Classification:** Architectural contradiction; Missing implementation; Qualification deficiency.
-**Disposition:** Canonical correction proposed; Implementation required; Qualification required.
+**Disposition:** Canonical correction accepted; Implementation required; Qualification required.
 **Scope of disposition:** Recommended contradiction resolution is complete; production multi-image support and native qualification remain open.
 
 **Confirmed facts:**
@@ -385,7 +378,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R005](#int-r005) — Architectural decision dependency: Preserve applicable seal, settlement and integrity invariants; do not require a general completion-envelope implementation before a bounded consumer using existing safe lifetimes. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D07.
 
@@ -403,7 +396,7 @@ with an observed current production defect.
 **Tracks:** IO, FS, NET, MEM, EXEC, RTP, HOST, CPU.
 
 **Classification:** Missing implementation; Qualification deficiency; Missing architectural contract.
-**Disposition:** Canonical correction proposed; Implementation required; Qualification required.
+**Disposition:** Canonical correction accepted; Implementation required; Qualification required.
 **Scope of disposition:** Adequate proposed architecture permits bounded implementation after acceptance; historical model validation is not file support.
 
 **Confirmed facts:**
@@ -428,7 +421,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Preserve applicable seal, settlement and integrity invariants; do not require a general completion-envelope implementation before a bounded consumer using existing safe lifetimes. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D08.
 
@@ -490,7 +483,7 @@ with an observed current production defect.
 **Tracks:** CI, IO, FS, NET, BUILD, HOST, PATCH, CPU, MEM, EXEC, RTP.
 
 **Classification:** Operational or maintenance concern; Documentation inconsistency; Evidence applicability issue.
-**Disposition:** Resolved by existing applicable evidence; Canonical correction proposed.
+**Disposition:** Resolved by existing applicable evidence; Canonical correction accepted.
 **Scope of disposition:** A's incomplete local history is explained and replayed; original failures and current unqualification are not erased.
 
 **Confirmed facts:**
@@ -515,7 +508,7 @@ with an observed current production defect.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Historical missing-object discrepancy reconciled factually; reporting/restoration proposal pending acceptance.
+**Acceptance:** Historical missing-object discrepancy reconciled factually; reporting/restoration vocabulary accepted under D09.
 
 **Decision links:** INT2-D09.
 
@@ -533,7 +526,7 @@ with an observed current production defect.
 **Tracks:** CPU, CI, BUILD, EXEC, MEM, HOST.
 
 **Classification:** Scalability concern; Operational or maintenance concern; Evidence applicability issue.
-**Disposition:** Targeted research required; Canonical correction proposed.
+**Disposition:** Targeted research required; Canonical correction accepted.
 **Scope of disposition:** Metadata size is historical/current measured inventory, not a measured cost forecast or permission to shrink scopes.
 
 **Confirmed facts:**
@@ -558,7 +551,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R010](#int-r010) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D10.
 
@@ -727,7 +720,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D06, INT2-D12.
 
@@ -769,7 +762,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Accept the source/proof/native ownership mapping for the exclusive-body subset and coherent summaries; shared-block production recovery is not required for serial units.
 
-**Acceptance:** Proposed pending explicit maintainer acceptance; no production or qualification acceptance inferred.
+**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
 
 **Decision links:** INT2-D01, INT2-D12.
 
@@ -870,7 +863,7 @@ with an observed current production defect.
 **Tracks:** PATCH, REC, MEM, BUILD.
 
 **Classification:** Missing implementation; Qualification deficiency; Deliberate compatibility limitation.
-**Disposition:** Canonical correction proposed; Deferred with justification.
+**Disposition:** Canonical correction accepted; Deferred with justification.
 **Scope of disposition:** A model pass or G10 pass is not production transformation support.
 
 **Confirmed facts:**
@@ -894,7 +887,7 @@ with an observed current production defect.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R002](#int-r002) — Conditional dependency: Only transformed support/startup products that consume a semantic executable name. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Proposed PATCH adoption scope remains pending; implementation deliberately deferred.
+**Acceptance:** Scoped PATCH identity/provenance/invalidation and deferral accepted under D01/D02/D12; other PATCH choices pending; implementation deliberately deferred.
 
 **Decision links:** INT2-D01, INT2-D12.
 

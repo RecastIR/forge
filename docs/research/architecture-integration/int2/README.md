@@ -2,11 +2,7 @@
 
 ## Review status
 
-**Prepared for maintainer review; material architectural decisions remain
-proposed.** INT.2 consolidates the two independent investigations into one
-traceable set of recommendations and prepares amendments in the existing owning
-contracts. It does not accept its own proposals, implement production support,
-or authorize a merge.
+**All twelve material scopes accepted (December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)); all fifteen owner amendments finalized in #97.** This is architectural documentation, not production implementation or merge authorization.
 
 The production profile remains **Windows x64 to native macOS ARM64 AOT** with
 immutable executable content, the existing single-chain managed execution
@@ -23,7 +19,7 @@ and dispositions for all 132 capability-matrix entries**. Original findings
 retain their severity and confidence: 14 High, 13 Medium and 3 Low; no Critical
 finding was reported. Consolidation is not closure. Each original has a scoped
 disposition, and implementation, qualification and empirical obligations remain
-open where the proposed contract alone cannot discharge them.
+open where the accepted contract alone cannot discharge them.
 
 ## INT.2a evidence-preservation update
 
@@ -38,44 +34,17 @@ controls and the standalone comparator's historical-selection limitation.
 The previously incomplete exact-main run 48426558754 has now passed its sixteen
 jobs and bounded ordinary/managed claim acceptance. The chronological addendum
 keeps the earlier status and distinguishes PR #96's failed publication checks.
-All twelve material decision scopes remain explicitly pending approval. Neither
+At the INT.2a cutoff, all twelve material scopes remained pending; the later approval is recorded below. Neither
 audit is changed, and the 132-capability handoff remains intact. Integration and
 ordinary publication readiness are tracked separately from evidence success.
 
 ## INT.2b acceptance and integration checkpoint
 
-The INT.2b assignment records that INT.2a's evidence-preservation correction
-passed maintainer review and explicitly withholds architectural approval by
-assignment. At the December 9,
-2026 approval check, no separate D01–D12 approval was present in the task or
-PR #97 discussion/reviews. **All twelve decisions remain pending; zero
-canonical amendments have been promoted by INT.2b.** The
-[acceptance record](decision-register.md#int2b-approval-checkpoint) supplies the
-precise approval target, owners, conditions and separately retained obligations.
-The [amendment finalization checklist](architecture-amendments.md#int2b-finalization-checklist)
-identifies the older in-document requirements that must be scoped or superseded
-after approval, as well as the prepared sections to promote.
+The explicit maintainer approval of D01–D12 on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576) supersedes the pending checkpoint at preparation head `9d5c1b6a19c83015917cdc4da493b66acdd75c69`. All fifteen mapped owner amendments are finalized within that scope. See [decision register](decision-register.md#int2b-approval-checkpoint), [amendment map](architecture-amendments.md) and [integration readiness](integration-readiness.md). No implementation, qualification or empirical obligation is discharged by architecture acceptance.
 
-The documented offline procedure was executed again: all eight historical EXEC
-comparisons pass with 40 matches and byte-identical original/retained replay
-results. All four package and 815 member identities, six checksum entries and
-both reviewed audit trees pass; the seven retained evidence files are unchanged.
-No current native qualification follows from this historical replay.
+INT.2b preparation already replayed the eight historical EXEC comparisons with exact output equality; all seven evidence files and both audit snapshots are preserved. The finalization environment has no executable repository checkout; Git-object preservation and document checks are recorded separately from that earlier successful replay. See [coverage](coverage.md).
 
-Current publication results remain distinct: main run 48426558754 passed;
-#95 has no ordinary run; #96 run 48425406448 failed in Sanitize; and #97 run
-48438425888 failed in Dev. Both failed native jobs timed out in
-`compilation_scalability_summary`, with additional failed downstream publication
-steps recorded in the [chronological addendum](qualification-reconciliation.md#int2b-publication-status-addendum).
-BUILD.0d owns that correction. This documentation publication uses `[skip ci]`
-to reserve its runner priority; it supplies no passing final-head check.
-
-The [integration-readiness record](integration-readiness.md) distinguishes
-architecture acceptance, publication, merge and INT.3 readiness and records the
-eleven-step controlled sequence. Preparation is ready for scoped approval;
-architectural acceptance, canonical promotion, BUILD.0d integration, applicable
-audit/final-head checks and separate merge authorizations remain outstanding.
-INT.3 has not begun.
+Main's successful run and the failed/skipped audit/INT.2a publications retain their original producer identities. [BUILD.0d / #98](https://github.com/RecastIR/forge/pull/98) owns the recurring compilation timeout and has priority for its [in-progress run](https://github.com/RecastIR/forge/actions/runs/48457315159). This documentation-only publication holds CI; final-head checks and separately authorized merges remain required. INT.3 handoff is finalized as input, but INT.3 has not begun.
 
 ## Inputs and authority
 
@@ -99,9 +68,9 @@ nor implementation existence establishes architectural acceptance. This
 directory is an analytical traceability record; the amended owning documents
 remain the locations for canonical contracts.
 
-## Recommended architectural direction
+## Accepted architectural direction
 
-| Area | Proposed resolution and remaining boundary |
+| Area | Accepted resolution and remaining boundary |
 | --- | --- |
 | REC–BUILD–PATCH identity | Share source interpretation while qualifying native realization by incoming-state proofs, graph knowledge, invocation and native configuration. Give every native definition one owner. New roots, split blocks and changed negative knowledge invalidate affected semantic summaries even when bytes are unchanged. Preserve exact-snapshot artifact reuse. Initial serial units may retain exclusive-body admission. |
 | Guest interpretation | Freeze image-admitted guest interpretation before decoding and pass it through every recovery construction path. Native target configuration and default guest fields cannot prove image admission. Guest-only recovery remains independent of a native TargetMachine. CPU advertisement must agree with admitted instructions, architectural state and provider requirements. |
@@ -194,15 +163,10 @@ assigned here.
 
 ## Review and integration boundary
 
-Review INT2-D01 through INT2-D12 and the corresponding owning-document proposals.
-Record explicit acceptance or requested changes for each material choice.
-Unresolved empirical questions can remain open only with their affected profile
-restricted and their experiment prerequisites recorded. This package provides
-INT.3 input; it is not an accepted roadmap or authorization to start new tracks.
+INT2-D01 through D12 are accepted within their recorded scope. Unresolved empirical questions retain restricted profiles. This package provides finalized INT.3 input, not a final roadmap or authorization to start new tracks.
 
 Follow the current [controlled sequence](integration-readiness.md#controlled-integration-sequence):
-record scoped architectural acceptance and finalize its owner amendments, then
-complete BUILD.0d's validation and authorized integration before settling the
+scoped architectural acceptance and owner amendments are complete in this branch; next complete BUILD.0d's validation and authorized integration before settling the
 audit publication requirements. Obtain separate authorization before merging
 either audit. Reconcile this branch against the actual resulting main, verify
 both audit trees and final scope, complete applicable final-head checks and

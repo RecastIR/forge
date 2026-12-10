@@ -194,7 +194,7 @@ on stderr. Normal completion adds no diagnostic. See the
 [runtime lifecycle](runtime-architecture.md#12f--process-lifecycle-integration)
 for full selected-root results and fault handling. The standalone adapter maps
 its admitted run result to host process status under the current single-chain
-profile. This does not establish complete Windows process-termination semantics.
+profile. This does not establish complete Windows process-termination semantics. The accepted [INT2-D06 profile-specific boundary](runtime-architecture.md#int2-completion-and-retirement-contract) preserves full-width selected-function results and does not settle CI.4c's unobserved Windows lifecycle questions.
 [CI.4c](research/entry-lifecycle-semantics.md) records documented raw-entry and
 thread-exit hypotheses; its retained native/Wine lifecycle observations remain
 pending. Selected-function returns keep their full width.

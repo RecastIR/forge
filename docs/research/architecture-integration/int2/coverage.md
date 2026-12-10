@@ -400,3 +400,56 @@ had 16 assigned jobs / 5,927 job-seconds / 4,941 macOS job-seconds; #96 run
 excluded. These start/end elapsed sums are neither CPU nor billed time, and
 none is new INT.2b consumption. Exact failures and producers are in the
 [publication addendum](qualification-reconciliation.md#int2b-publication-status-addendum).
+
+## INT.2b accepted-scope finalization and validation
+
+The preparation results above are historical. On December 9, 2026 EST the
+maintainer [explicitly approved D01–D12](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+within their documented scopes, conditions and exclusions, against preparation
+head `9d5c1b6a19c83015917cdc4da493b66acdd75c69`. All fifteen owner amendments are
+finalized: thirteen material owner amendments and AM13/AM15 factual scope/evidence
+clarifications. No production or qualification requirement is changed.
+
+The finalization session has GitHub connector access but no executable local
+repository checkout. A read-only `git ls-remote https://github.com/RecastIR/forge.git HEAD refs/heads/research/int2-architecture-convergence`
+attempt failed because the container could not resolve github.com. The
+following bounded checks were performed on pinned text and Git objects using
+in-memory JavaScript comparisons and GitHub Git-data reads. No permanent
+validator or additional qualification mechanism is introduced.
+
+| Check | Actual result |
+| --- | --- |
+| Approval completeness | 12/12 accepted; exact recommended scopes, exclusions, owner paths, implementation/qualification/empirical obligations unchanged; acceptance reference and date present. |
+| Original finding/item preservation | 30 findings, 23 reconciliation items; all original fields preserved except the scoped canonical-correction disposition/status updates. INT.2a checkpoint and original replay records unchanged. |
+| Capability and scenario preservation | All 132 capability rows byte-identical; all 26 scenario walkthroughs and index/body byte-identical, with an updated status preface. |
+| Dependencies | 26 register and 46 planning edges retain their endpoints and are acyclic; the first-file decision annotation now reflects D08 acceptance. |
+| Audit object identity | Both immutable audit directory trees match their reviewed IDs; no audit file or ref changed. |
+| Retained historical evidence | Seven evidence-file blob IDs and sizes match INT.2a and preparation; no package, original output, replay output, checksum or provenance edited. |
+| Owner-document review | All 15 owner documents inspected and amended; no remaining INT.2 proposed headings or pending-maintainer markers in those sections. Earlier BUILD identity and assembly rules, ARCH Alternative D prerequisite, RTP cardinality and frozen-pair roadmap, IO partial approval and PATCH status reconciled. |
+| Documentation links | 1,468 relative inline owner paths, 596 owner-to-owner fragment references, 346 relative report/index paths, 98 report-to-report fragments, and 16 references to renamed owner anchors checked; no errors or warnings. Twelve compatibility anchors preserve older inbound references. |
+| Register and map | Valid JSON; 15 amendment IDs and 12 distinct approval IDs present in the Markdown maps. |
+| Publication | Documentation-only tree assembled from exact reviewed preparation parent; scope, all unchanged leaf objects and preservation verified before guarded branch update. No merge. |
+
+Measured tool-inclusive wall intervals: register/graph checks 1.183 s,
+historical Git-object checks 3.788 s, owner link checks 2.866 s, and
+report/index link checks 2.246 s. These are elapsed intervals including connector
+fetches, not CPU time, whole-task duration or runner use.
+
+**Not run in this finalization session:** fresh execution of the documented
+offline replay, decompression and member rehash, checkout-based full
+`git diff --check`, C++ formatting/lint, builds, native qualification,
+sanitizer tests, or hosted ordinary workflows. The earlier INT.2b preparation
+actually replayed all eight comparisons with 40 matches per cell and byte-identical
+original/replay outputs; these records and all underlying retained bytes are
+preserved, but are not new execution results. A fresh checkout replay and
+applicable final-head checks remain outstanding. No native behavior or
+qualification change follows from documentation acceptance or Git-object equality.
+
+BUILD.0d [PR #98](https://github.com/RecastIR/forge/pull/98) at
+`fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184` had ordinary
+[run 48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159)
+in progress at inspection. INT.2b uses `[skip ci]` for this publication,
+without changing workflows, predicates or required checks. Zero new hosted
+allocations, workflows, reruns, native experiments or candidate builds
+requested. The accepted integration boundary and all outstanding gates are
+in [integration readiness](integration-readiness.md).

@@ -2,14 +2,7 @@
 
 ## Readiness and authority
 
-INT.2 supplies a reviewable architectural direction, a disposition for every
-original finding and proposed amendments in the existing owners. **It is not
-architecturally accepted until the maintainer explicitly accepts the material
-decisions.** INT.3 can use this document as structured input after that review;
-it must not turn pending recommendations into assumed promises or infer
-acceptance from a merge. The [decision register](decision-register.md) is the
-acceptance record; the [reconciliation register](reconciliation.md) is analytical
-traceability, not a second normative architecture.
+INT.2 supplies the accepted architectural direction and finalized owner amendments. All twelve decision scopes were approved on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576). The [decision register](decision-register.md) records exact scope and exclusions; the [reconciliation register](reconciliation.md) supplies analytical traceability, not another authority. Acceptance is not implementation or qualification. No start or roadmap is authorized until the controlled integration boundary.
 
 Preserve the assignment's eight authorized constraints: the sole Windows x64 to
 macOS ARM64 production target; immutable executable admission; present managed
@@ -22,15 +15,7 @@ dates or speculative task identifiers are assigned here.
 
 ### INT.2b handoff state
 
-**Prepared input; INT.3 is not ready to start.** All twelve material decision
-scopes are pending, and this update preserves all 132 capability dispositions
-unchanged. Acceptance will change only the applicable decision disposition; it
-will not convert implementation, qualification or empirical debt into closure.
-The [current integration sequence](integration-readiness.md#controlled-integration-sequence)
-requires scoped approval, canonical finalization, BUILD.0d's validated and
-authorized integration, separately authorized audit integration, actual-main
-reconciliation and final-head publication checks before separate #97 merge
-authorization. No roadmap or candidate build was started.
+**Finalized planning input; INT.3 is not ready to start.** D01–D12 accepted and fifteen owner amendments finalized. All 132 capability rows are preserved, with implementation, qualification and consumer-specific decisions still open. [BUILD.0d / #98](https://github.com/RecastIR/forge/pull/98) validation and authorized integration, audit publication/merges, actual-main reconciliation, final-head publication and separate #97 merge authorization remain required. No final roadmap or candidate build has started.
 
 The six independently deliverable slices and every condition in
 [dependency analysis](dependency-analysis.md) remain: serial units with sufficient
@@ -118,7 +103,7 @@ This analytical mapping adds no capability authority or support percentage.
 
 Disposition vocabulary: **Keep** means the current bounded architecture is
 sufficient; **Implement** means a named implementation gap remains; **Decide**
-means explicit acceptance of a material amendment/consumer contract is required;
+means a material amendment/consumer contract must be accepted before use. D01–D12 acceptance satisfies only their scoped architectural decision component; any additional consumer-specific decision remains open;
 **Investigate** identifies a remaining empirical/semantic question; **Defer**
 keeps the capability excluded until a consumer justifies it; **Qualify** requires
 applicable observations for the stated new/expanded claim. Several may apply to
@@ -281,18 +266,7 @@ prerequisite cannot be removed because it is expensive or blocks a desired demo.
 
 ## Integration conditions before the final roadmap
 
-1. Maintainer reviews every material proposed decision and records accepted,
-   rejected or still-open status with rationale; unresolved empirical questions
-   retain their restricted profiles.
-2. Integrate INT.1a and INT.1b only with maintainer authorization, preserving the
-   reviewed audit directory trees unchanged.
-3. Reconcile this branch against the resulting main and verify the unchanged
-   audit snapshots, exact evidence producers and canonical proposal/acceptance
-   wording. Record approved canonical amendments within this same PR.
-4. Complete applicable publication checks without introducing new workflows,
-   registries, qualification claims or automatic native experiments.
-5. Merge INT.2 only after maintainer authorization, then use these accepted
-   dependencies and a selected consumer to construct INT.3's task sequence.
+Architectural decisions and scoped owner amendments are finalized in #97. Complete the [controlled integration sequence](integration-readiness.md#controlled-integration-sequence), including BUILD.0d validated and authorized integration, independent audit publication/authorized merges, actual-main reconciliation, exact audit tree checks, applicable final-head qualification and separate #97 merge authorization. The unresolved mechanism and empirical questions retain their restricted profiles.
 
 The final plan should carry bounded task scope, acceptance obligations and runner
 cost as explicit fields and respect the maximum of two active tasks. It must not
@@ -306,8 +280,7 @@ conditional consumers and restrictions. No row is removed, reordered, silently
 qualified or converted from a proposal to accepted architecture. The new evidence
 preservation and exact-main CI addendum refine evidence availability only; they
 do not erase implementation debt, targeted research, deliberate restrictions or
-deferred capabilities. All twelve material decisions remain proposed pending
-explicit acceptance, separately from already authorized constraints.
+deferred capabilities. At the INT.2a cutoff all twelve decisions remained pending. This historical check precedes the explicit INT.2b approval above.
 
 The six independent bounded slices and every attached condition remain:
 
@@ -327,5 +300,4 @@ The six independent bounded slices and every attached condition remain:
 Upstream zlib `adler32_z` remains the recommended first candidate, conditional on
 INT.3 selection and actual source/toolchain/binary inventory. It was not built.
 No final roadmap, implementation task or additional native experiment is launched.
-The nine-step integration sequence in baseline.md remains the prerequisite for
-the agreed INT.3 handoff. Draft readiness is not completed integration.
+The current eleven-step sequence in integration-readiness.md controls the agreed INT.3 start. Draft readiness is not completed integration.
