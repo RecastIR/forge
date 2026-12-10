@@ -1,0 +1,805 @@
+{
+  "platform": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "machine": "Mac14,6 arm64, 12 logical CPUs, 103079215104 bytes physical memory",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "llvm": "23.1.5",
+  "final_control_source": "096ceef523970d0cb38536c12eeaa1703568af4b",
+  "documentation_integration_head": "20933cdf31167cda864670a16859b65db2897ffa",
+  "integrated_main": "c9fac9f21d6004cb6f903c829c00e06c05694b25",
+  "implementation": "62de7b9ce514c341c810458623f26410862af488",
+  "approval_inventory_sha256": "f0baf39035b0ef889c820ddd204737d12094efe087dba90be9bac2e01cc35d43",
+  "hosted_ci5_allocations": 0,
+  "hosted_ci5_job_seconds": 0,
+  "baseline_equivalence": {
+    "reviewed_head": "77e190165c2fd0dde1b921a60917441f9497885a",
+    "test_method_ast_equivalence": "all 27; disregard only the transparent target validator call counter",
+    "roles": {
+      "dev": {
+        "old_ctests": 79,
+        "new_ctests": 81,
+        "case_and_subtest_union": "exact IDs and ordered per-case subtests equal for original, complete selector and group partition",
+        "measurements": {
+          "original": {
+            "cases": 27,
+            "subtests": 244,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 405,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 11.367006917018443,
+            "child_cpu": 10.28483,
+            "max_child_rss_bytes": 18432000
+          },
+          "lift": {
+            "cases": 27,
+            "subtests": 244,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 405,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 20.428456000052392,
+            "child_cpu": 14.383623,
+            "max_child_rss_bytes": 18563072
+          },
+          "lift_general": {
+            "cases": 18,
+            "subtests": 90,
+            "oracle_calls": {},
+            "launches": {
+              "forge": 193
+            },
+            "wall": 6.763540792046115,
+            "child_cpu": 5.315636,
+            "max_child_rss_bytes": 18563072
+          },
+          "lift_cyclic_state": {
+            "cases": 1,
+            "subtests": 117,
+            "oracle_calls": {},
+            "launches": {
+              "forge": 136
+            },
+            "wall": 4.791795958066359,
+            "child_cpu": 3.709311,
+            "max_child_rss_bytes": 14155776
+          },
+          "lift_writable_code": {
+            "cases": 8,
+            "subtests": 37,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 76,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 7.753342333016917,
+            "child_cpu": 4.7929189999999995,
+            "max_child_rss_bytes": 14565376
+          }
+        },
+        "combined_group_seconds": 19.30867908312939,
+        "combined_group_waited_child_cpu_seconds": 13.817865999999999
+      },
+      "sanitize": {
+        "old_ctests": 79,
+        "new_ctests": 81,
+        "case_and_subtest_union": "exact IDs and ordered per-case subtests equal for original, complete selector and group partition",
+        "measurements": {
+          "original": {
+            "cases": 27,
+            "subtests": 244,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 405,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 21.55456037505064,
+            "child_cpu": 18.30115,
+            "max_child_rss_bytes": 51216384
+          },
+          "lift": {
+            "cases": 27,
+            "subtests": 244,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 405,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 23.801753375097178,
+            "child_cpu": 20.06624,
+            "max_child_rss_bytes": 51249152
+          },
+          "lift_general": {
+            "cases": 18,
+            "subtests": 90,
+            "oracle_calls": {},
+            "launches": {
+              "forge": 193
+            },
+            "wall": 10.113974540960044,
+            "child_cpu": 8.559332,
+            "max_child_rss_bytes": 51216384
+          },
+          "lift_cyclic_state": {
+            "cases": 1,
+            "subtests": 117,
+            "oracle_calls": {},
+            "launches": {
+              "forge": 136
+            },
+            "wall": 7.702626041951589,
+            "child_cpu": 6.19615,
+            "max_child_rss_bytes": 44482560
+          },
+          "lift_writable_code": {
+            "cases": 8,
+            "subtests": 37,
+            "oracle_calls": {
+              "analyze": 20,
+              "lift": 20,
+              "caller_decoder": 42,
+              "validate_writable_target_failure": 29
+            },
+            "launches": {
+              "forge": 76,
+              "cmake": 42,
+              "llvm-objdump": 42,
+              "recovery_contract": 39
+            },
+            "wall": 7.322212082915939,
+            "child_cpu": 5.80997,
+            "max_child_rss_bytes": 45662208
+          }
+        },
+        "combined_group_seconds": 25.138812665827572,
+        "combined_group_waited_child_cpu_seconds": 20.565452
+      }
+    }
+  },
+  "paired": {
+    "dev": {
+      "original": {
+        "cases": 27,
+        "subtests": 244,
+        "seconds": 11.852744708070531,
+        "child_cpu_seconds": 10.523948,
+        "max_waited_child_rss_bytes": 18333696,
+        "launch_attempts": {
+          "forge": 405,
+          "cmake": 42,
+          "llvm-objdump": 42,
+          "recovery_contract": 39
+        },
+        "oracle_calls": {
+          "analyze": 20,
+          "lift": 20,
+          "caller_decoder": 42,
+          "validate_writable_target_failure": 29
+        },
+        "whole_process": {
+          "real": 11.91,
+          "user": 9.51,
+          "sys": 1.99,
+          "max_rss_bytes": 36143104
+        }
+      },
+      "lift_general": {
+        "cases": 18,
+        "subtests": 90,
+        "seconds": 4.852492292062379,
+        "child_cpu_seconds": 4.40586,
+        "max_waited_child_rss_bytes": 18513920,
+        "launch_attempts": {
+          "forge": 193
+        },
+        "oracle_calls": {},
+        "whole_process": {
+          "real": 4.91,
+          "user": 4.08,
+          "sys": 0.7,
+          "max_rss_bytes": 31637504
+        }
+      },
+      "lift_cyclic_state": {
+        "cases": 1,
+        "subtests": 117,
+        "seconds": 3.4187793330056593,
+        "child_cpu_seconds": 3.099607,
+        "max_waited_child_rss_bytes": 14172160,
+        "launch_attempts": {
+          "forge": 136
+        },
+        "oracle_calls": {},
+        "whole_process": {
+          "real": 3.47,
+          "user": 2.88,
+          "sys": 0.5,
+          "max_rss_bytes": 31424512
+        }
+      },
+      "lift_writable_code": {
+        "cases": 8,
+        "subtests": 37,
+        "seconds": 3.439649209030904,
+        "child_cpu_seconds": 2.8787599999999998,
+        "max_waited_child_rss_bytes": 14565376,
+        "launch_attempts": {
+          "forge": 76,
+          "cmake": 42,
+          "llvm-objdump": 42,
+          "recovery_contract": 39
+        },
+        "oracle_calls": {
+          "analyze": 20,
+          "lift": 20,
+          "caller_decoder": 42,
+          "validate_writable_target_failure": 29
+        },
+        "whole_process": {
+          "real": 3.49,
+          "user": 2.54,
+          "sys": 0.77,
+          "max_rss_bytes": 36274176
+        }
+      },
+      "whole_partition": {
+        "real": 11.870000000000001,
+        "user": 9.5,
+        "sys": 1.97
+      },
+      "partition_seconds": 11.710920834098943,
+      "partition_child_cpu_seconds": 10.384227
+    },
+    "sanitize": {
+      "original": {
+        "cases": 27,
+        "subtests": 244,
+        "seconds": 20.149801207939163,
+        "child_cpu_seconds": 17.848181999999998,
+        "max_waited_child_rss_bytes": 51200000,
+        "launch_attempts": {
+          "forge": 405,
+          "cmake": 42,
+          "llvm-objdump": 42,
+          "recovery_contract": 39
+        },
+        "oracle_calls": {
+          "analyze": 20,
+          "lift": 20,
+          "caller_decoder": 42,
+          "validate_writable_target_failure": 29
+        },
+        "whole_process": {
+          "real": 20.2,
+          "user": 14.23,
+          "sys": 4.62,
+          "max_rss_bytes": 51200000
+        }
+      },
+      "lift_general": {
+        "cases": 18,
+        "subtests": 90,
+        "seconds": 8.592026040889323,
+        "child_cpu_seconds": 7.718344,
+        "max_waited_child_rss_bytes": 51216384,
+        "launch_attempts": {
+          "forge": 193
+        },
+        "oracle_calls": {},
+        "whole_process": {
+          "real": 8.64,
+          "user": 6.28,
+          "sys": 1.83,
+          "max_rss_bytes": 51216384
+        }
+      },
+      "lift_cyclic_state": {
+        "cases": 1,
+        "subtests": 117,
+        "seconds": 6.120129875023849,
+        "child_cpu_seconds": 5.46616,
+        "max_waited_child_rss_bytes": 44482560,
+        "launch_attempts": {
+          "forge": 136
+        },
+        "oracle_calls": {},
+        "whole_process": {
+          "real": 6.17,
+          "user": 4.42,
+          "sys": 1.35,
+          "max_rss_bytes": 44482560
+        }
+      },
+      "lift_writable_code": {
+        "cases": 8,
+        "subtests": 37,
+        "seconds": 5.538921375060454,
+        "child_cpu_seconds": 4.7024989999999995,
+        "max_waited_child_rss_bytes": 45662208,
+        "launch_attempts": {
+          "forge": 76,
+          "cmake": 42,
+          "llvm-objdump": 42,
+          "recovery_contract": 39
+        },
+        "oracle_calls": {
+          "analyze": 20,
+          "lift": 20,
+          "caller_decoder": 42,
+          "validate_writable_target_failure": 29
+        },
+        "whole_process": {
+          "real": 5.59,
+          "user": 3.7,
+          "sys": 1.47,
+          "max_rss_bytes": 45662208
+        }
+      },
+      "whole_partition": {
+        "real": 20.4,
+        "user": 14.4,
+        "sys": 4.65
+      },
+      "partition_seconds": 20.251077290973626,
+      "partition_child_cpu_seconds": 17.887003
+    }
+  },
+  "ctest": {
+    "dev": {
+      "configured": 81,
+      "passed": 81,
+      "missing_oracles": [],
+      "selected": {
+        "lift_general": {
+          "status": "run",
+          "seconds": 4.81887,
+          "unittest_cases": [
+            "18"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "lift_cyclic_state": {
+          "status": "run",
+          "seconds": 3.5262,
+          "unittest_cases": [
+            "1"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "lift_writable_code": {
+          "status": "run",
+          "seconds": 3.68581,
+          "unittest_cases": [
+            "8"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "build_config": {
+          "status": "run",
+          "seconds": 546.295,
+          "unittest_cases": [
+            "27"
+          ],
+          "unittest_result": [
+            "OK (skipped=1)"
+          ]
+        },
+        "build_provisioning": {
+          "status": "run",
+          "seconds": 50.7076,
+          "unittest_cases": [
+            "5"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "differential_coverage": {
+          "status": "run",
+          "seconds": 15.2084,
+          "unittest_cases": [
+            "58"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "compilation_scalability_summary": {
+          "status": "run",
+          "seconds": 11.5273,
+          "unittest_cases": [
+            "257"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "runtime_contract": {
+          "status": "run",
+          "seconds": 1.63632,
+          "unittest_cases": [],
+          "unittest_result": []
+        }
+      },
+      "workers": 3,
+      "process_time": {
+        "real": 630.74,
+        "user": 2764.81,
+        "sys": 234.49,
+        "max_rss_bytes": 1927856128
+      }
+    },
+    "sanitize": {
+      "configured": 81,
+      "passed": 81,
+      "missing_oracles": [],
+      "selected": {
+        "lift_general": {
+          "status": "run",
+          "seconds": 13.1194,
+          "unittest_cases": [
+            "18"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "lift_cyclic_state": {
+          "status": "run",
+          "seconds": 9.33819,
+          "unittest_cases": [
+            "1"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "lift_writable_code": {
+          "status": "run",
+          "seconds": 6.36182,
+          "unittest_cases": [
+            "8"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "build_config": {
+          "status": "run",
+          "seconds": 520.929,
+          "unittest_cases": [
+            "27"
+          ],
+          "unittest_result": [
+            "OK (skipped=1)"
+          ]
+        },
+        "build_provisioning": {
+          "status": "run",
+          "seconds": 97.1861,
+          "unittest_cases": [
+            "5"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "differential_coverage": {
+          "status": "run",
+          "seconds": 44.5258,
+          "unittest_cases": [
+            "56"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "compilation_scalability_summary": {
+          "status": "run",
+          "seconds": 11.2176,
+          "unittest_cases": [
+            "257"
+          ],
+          "unittest_result": [
+            "OK"
+          ]
+        },
+        "runtime_contract": {
+          "status": "run",
+          "seconds": 3.45652,
+          "unittest_cases": [],
+          "unittest_result": []
+        }
+      },
+      "workers": 2,
+      "process_time": {
+        "real": 1223.13,
+        "user": 2914.92,
+        "sys": 285.41,
+        "max_rss_bytes": 2054651904
+      }
+    },
+    "inventory-xcode-Release": {
+      "configured_only": 81
+    },
+    "inventory-xcode-MinSizeRel": {
+      "configured_only": 81
+    },
+    "inventory-xcode-RelWithDebInfo": {
+      "configured_only": 81
+    },
+    "inventory-xcode-Debug": {
+      "configured_only": 81
+    },
+    "inventory-release-Release": {
+      "configured_only": 81
+    }
+  },
+  "controls": {
+    "sanitize-final-coverage": {
+      "tests": 58,
+      "result": "OK",
+      "ctest_seconds": 14.1041
+    },
+    "coverage-final": {
+      "tests": 58,
+      "unittest_seconds": 14.919,
+      "result": "OK"
+    },
+    "native-ctest-controls": {
+      "tests": 5,
+      "unittest_seconds": 0.276,
+      "result": "OK"
+    },
+    "differential": {
+      "tests": 73,
+      "unittest_seconds": 5.081,
+      "result": "OK"
+    },
+    "qualification": {
+      "tests": 76,
+      "unittest_seconds": 24.08,
+      "result": "OK"
+    },
+    "qualification-evidence-darwin": {
+      "tests": 65,
+      "unittest_seconds": 15.5,
+      "result": "OK"
+    },
+    "qualification_scalability": {
+      "tests": 10,
+      "unittest_seconds": 0.098,
+      "result": "OK"
+    },
+    "memory-dependencies-darwin": {
+      "tests": 16,
+      "unittest_seconds": 25.058,
+      "result": "OK"
+    },
+    "memory_qualification": {
+      "tests": 110,
+      "unittest_seconds": 5.082,
+      "result": "OK"
+    },
+    "campaign-darwin": {
+      "tests": 34,
+      "unittest_seconds": 7.155,
+      "result": "OK"
+    },
+    "reference-runner": {
+      "tests": 30,
+      "unittest_seconds": 5.557,
+      "result": "OK"
+    },
+    "compilation-discovery-darwin": {
+      "tests": 282,
+      "unittest_seconds": 36.706,
+      "result": "OK"
+    },
+    "compilation-summary": {
+      "tests": 257,
+      "unittest_seconds": 32.432,
+      "result": "OK"
+    },
+    "historical-gnu": {
+      "tests": 36,
+      "unittest_seconds": 19.703,
+      "result": "OK"
+    },
+    "historical-incomplete": {
+      "tests": 24,
+      "unittest_seconds": 12.717,
+      "result": "OK"
+    },
+    "candidate-qemu": {
+      "tests": 14,
+      "unittest_seconds": 91.078,
+      "result": "OK"
+    },
+    "private-negative": {
+      "tests": 26,
+      "unittest_seconds": 177.115,
+      "result": "OK"
+    }
+  },
+  "historical_replay": {
+    "cpu3f": {
+      "supplemental_complete": true,
+      "native_qualification": "incomplete"
+    },
+    "cpu3f1": {
+      "supplemental_complete": true,
+      "native_qualification": "incomplete"
+    }
+  },
+  "observed_failures": {
+    "restricted_dev": {
+      "instruction_qualification_evidence": "fail",
+      "unicorn_reference_reset": "fail",
+      "build_provisioning": "fail",
+      "differential": "fail"
+    },
+    "workspace_differential": "Dev and Sanitize products were valid. The shared configuration guard rejected changes to object or source file identities. The original attempted Debug and Release executions remain incomplete.",
+    "restricted_negative": "Two Xcode-dependent controls failed at local compiler discovery.",
+    "restricted_python": "Unicorn JIT execution terminated with SIGILL. The compilation observer could not invoke ps. The real Darwin rechecks are recorded separately.",
+    "linux_translator": "Seven of 14 GNU preparation controls observed scalar mismatches under the default Docker x86 translator. All 14 passed under the explicit QEMU control. Historical Darwin replay also lacked the GNU --64 assembler."
+  },
+  "raw_members_sha256": {
+    "adverse-ctest.log": "79b0c588c65a1bfaf9116a777c92be390ee085d0880b3d68821c2f7566cf65f7",
+    "adverse-validation.json": "8bccf476c7822845c1d0623fc9387fa9f8a478f9c6dc2cc24adf1594c3743305",
+    "adverse/groups.xml": "7f18909d1742218bea616fc67b341b01238661633edaf23ae4317a4439ac9a7e",
+    "adverse/sitecustomize.py": "43d1bdba54c0dde3e992504505935749be859a6e2ee81022ce18b3e159bc3fde",
+    "before-dev.json": "5d4393a208b9cd3c597535dcc666d68962c52824fa8d9919e20a3280daa8d43a",
+    "before-sanitize.json": "2e766c051c94f7ed763408497981f16769c8e46fdde6b26cc6d4e66d19e315fb",
+    "campaign-darwin.log": "3ad224d12b449263c3bd3fcdb05a122718426edca98b8118433bf4cbae24a5aa",
+    "campaign.log": "00aee1702ed9de77779338161f13ff40d3e4e4382d42b82d6cc45ff8d9fe4f49",
+    "candidate-gnu.log": "e47e4edcd550f63fbd840204dd22cb10908c5c54b4c6a943cbbffb11cbb22cfe",
+    "candidate-qemu.log": "8fe3125d82f05c5676c348ce771548567b3ba9500d24384a43336c2fc4d73a90",
+    "checks.sh": "ab165fc831ab6f4535560cfac674536a20859a3f3202deb986f124599fa7f046",
+    "checks.status": "949f6d88efdf29dcf5e0ba35c9e2d1aad5c91ba57970dba1224653cf89e5735b",
+    "compilation-discovery-darwin.log": "f0959dbde2353db2cc0856f798dbefe041e61869e539c01a0d4fb43b4e30d250",
+    "compilation-discovery.log": "0de6b8bff8a9986a324a90850b48157e6f913dc4518287e12f8b29502a131ab2",
+    "compilation-summary.log": "9b4179c92bb3012d6b60513bd64f6358c880a16d5a67bfb04abd0d61e42a9552",
+    "config-release.log": "b79b4aa345056717ca90e837f7f61ca8194cfae6e443461389f5eb530602d682",
+    "config-xcode.log": "fe37ad63143ae20c94ef6607060e4f47a7eea0e54766e5be589d73aa122f77fc",
+    "coverage-final.log": "b38ed4ae45206fa829c47a47648e5594d7246abb3395678891f9c26dbbd6a405",
+    "coverage.log": "7c4a271cfbc67b10ba843e441b594023f6660dd531ec1d5e0dbbaa61a17b48d6",
+    "cpu3f-controls.log": "644af51f664d416fe63f9831b8c22479148e22081a86ad3c364b5e7672ab697b",
+    "cpu3f-replay.json": "06610158c309d30b92f962cb36823205e971c30865b15764d9d411e8a4a0c00b",
+    "cpu3f1-replay.json": "6cbb488589ee3409e9b57a5f6b5d6d42772f514d332a7b969c4e150c9d4dde5e",
+    "dev-ctest.log": "65eb12e79e101b3439d490cad89f6b6185a15de2327c1b79667b26d991348448",
+    "dev-inventory.json": "e8a013a68afca75f5617030e7ba1eb942380f8c0f357eda2823e15b6b2885797",
+    "dev-lift.json": "e9a4d9157bcc2e6162135bb4092b516db248702227f8c0eb7d65ebca8574ae48",
+    "dev-lift_cyclic_state.json": "eff477aadd7f3b420d8b45f8670dc341219abce4d45e1fec718c01076375edcd",
+    "dev-lift_general.json": "a4297aeada10aad4279fdec9a2659ddc4b5b672fc6e6441cecdc5ce4a10fbdd4",
+    "dev-lift_writable_code.json": "5278c95e34a999ec8c369f4d30b118cc9f1d19b5a41e66616c890031dbbfe44c",
+    "dev-normal-ctest.log": "ed37230a8248af4fda63fe6f52f44d2e294f05b9968046d33d106fa846aae0ed",
+    "dev/required-tests.xml": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+    "differential.log": "0654e36bde5de67ca4acdc0a47478aaf87c9cf90daf7e984f473adc5c301df02",
+    "env": "a362136d41500f0fcf7288cd77e2e6e75f67ea6ca0a84b7477d9c0cf55c107b1",
+    "equivalence.py": "9a7e36de30c8f4424d2f1909ffbb2e216e105f8e3a1d69ba41089be7abbb60fb",
+    "historical-gnu.log": "358df39ddbb411716e8e9e90e9e98ec732d780a901cd081fc99301b786361b22",
+    "historical-incomplete.log": "fe1fd69f3c37ece8849aec32e21f6ac6cfa4235ebb90d213264d17867b39c474",
+    "history-replay.json": "4835d2e46d25ce9e50ebf9b5a47e530f42a68482efc8b274607ea19d74d75bdc",
+    "inventory-release-Release.json": "c6f72b7d9f65f7b1cba9822ba42a8e4d51a71b83900c68bfcf93c8c0cbccf836",
+    "inventory-xcode-Debug.json": "96a8aaa382b4fcf8d397833ef704c14ad35070288dbef257937c8467cd43c3bf",
+    "inventory-xcode-MinSizeRel.json": "d7197432aaff4a328ae4c144a502f3ff2becbe26b943e5bb767f649f657cd53c",
+    "inventory-xcode-RelWithDebInfo.json": "f33dd957572ae8cd48d466561d09470614e6a3f880a605663ac5e3e07810560a",
+    "inventory-xcode-Release.json": "3b51aa4655e18e4b0bb034092a0ff8cf17152b582207a73770afa545efd1acd8",
+    "memory-dependencies-darwin.log": "002128bb4f55cbabd4098bf18af645e1912c9bbb35ce8cfc9977d03fd12ba0b3",
+    "memory_dependencies.log": "0e67ffeffedab1b190491172d0fa9d51db404854f70fb90f2747c0b09b9874ac",
+    "memory_qualification.log": "8401c4ebe2577a9d167e38524b72b791422dca751ab129a7197e6fda30ca9869",
+    "native-ctest-controls.log": "f35ecfd0ce1449271bb7e852f06503a479d179c1f194706d0b47d997b73c4e9f",
+    "native-local.status": "cdf24d346ed594699dfe947b39dbe18deb70ff5c3f3795a1b88f92df48af95fa",
+    "negative-tests/suite.json": "6431085d07fbbfab0f501d28280c4d20f37be5d195aa76cebf221172e82a7e1e",
+    "negative.log": "377ea00eb0dc9b82b30f8dbc45d27433b5759fb05da53c3fe75a1085f9d8cec4",
+    "observe.py": "dfad71e4b6660e0f9f0e54c514728b85adf1909f8b3163858f39eab42e336711",
+    "paired.sh": "7dff885eb0bcb6ceb2e5d939adfd95d2be2be3b43e0ca38bb6cf940365d449a3",
+    "paired/dev-lift_cyclic_state.json": "466629ff5f42d2992ee02648cc382f906d4d78280d46eb9be153672e299b78cf",
+    "paired/dev-lift_cyclic_state.log": "67331765727c2db069fd74922f37b74baa0f3e7fa10fd6f4b0804b1a1486c3ed",
+    "paired/dev-lift_general.json": "01c932b3f0d45ba862c9cf545d0c9cc2d298014f3a50f54f6ebdd4b1af4afe0c",
+    "paired/dev-lift_general.log": "0e42540749127ccdb53520d80ed94813b3d0638206836d697c359bf9dd53973e",
+    "paired/dev-lift_writable_code.json": "cd7547b09c9bbdbeaff75c8906c1f536af28e6d65243c8bc8cfe605c2a8fddb1",
+    "paired/dev-lift_writable_code.log": "077a71d29da51158ccc26652a6300e57e9f929a43fdc3d9bdf4fb1cd834eebf3",
+    "paired/dev-original.json": "11b167f740d51db66885fc4c4ea366a3d6b1fcd25a396c6fdeae4301ac0d9294",
+    "paired/dev-original.log": "b9a0f584e5b6f5c4ec175a4b034d5a31f8cce2d5f7db68be973d004e719dca64",
+    "paired/load-after.txt": "f0c767a14f1aaa924941a256426c90ff3655bfde8712ab8cb382850013b0b83c",
+    "paired/load-before.txt": "0ca972b463fabf02bd922d08c838a0ece8d254aa2c08be70aa085cec196b5d84",
+    "paired/sanitize-lift_cyclic_state.json": "37d3ca1f45265d4c5a93d2612e62339525d85a3014ada97d9b095992404401a2",
+    "paired/sanitize-lift_cyclic_state.log": "51de1ef43c83a57be9cf80e8dc369dd9deceb0591edf030933aa085ae46794dd",
+    "paired/sanitize-lift_general.json": "3968b65fdd677e28b4aaf387797df59fecd7ae095b25c2c3689ab6ac1566d78d",
+    "paired/sanitize-lift_general.log": "2d630324a9572d55024ef5f69fba0cb47cf0fe41b4cf1b58b709d85cbc1712df",
+    "paired/sanitize-lift_writable_code.json": "88a42525ab15c59ea77f364f273365ce0e74c93f037fa84d00aaa30f5be82732",
+    "paired/sanitize-lift_writable_code.log": "9fd3a839c6248c4f8e9339f8c512f7b0b4e8d62b359bbd754b3259b987af2bf7",
+    "paired/sanitize-original.json": "a77a84fc86916bcc959fe0ec54270859ff213cd70a06379c39cc0d2725232c60",
+    "paired/sanitize-original.log": "b6bdc0bc2ad9e9c7436f21bdd3f3e3686b1b34fcb2b3d25a24d5a8373306f42c",
+    "paired/vm-after.txt": "2f5e8228329e9d0de2d619172019a76a1d7e116104393dcebf8a58e5db8d1066",
+    "paired/vm-before.txt": "de2e312b04aadc3fa4678b895b43a45ef0dbd4cc6ae8d59928c058b07a3d5e13",
+    "positive-debug.log": "8fac131b3ce1ee06d0f120c496e37551d519d90df7df4f31f4604eccde5b514a",
+    "positive-release.log": "e8c38ae093abaff5225d487edc327b46e36de92da2a735296cd85ec93a528c60",
+    "private-debug.log": "f2fee0cece236ae065ac30f0b90ee387b59c02a94a5b2bc5b5f0ab584ade9a75",
+    "private-negative.log": "632a5cfe4606da914063ddbb493b06db2962b233bfebd93305ce01a0480d4725",
+    "private-release.log": "ae2e0555855cd7ec12960351d707b44a7c98ec6cbdf1cff7cff05acf8d38ba85",
+    "qualification-evidence-darwin.log": "aad54d79c73d714de5fc7c7dceb743cc1229714197d9d22c0e3a7101d4ada31e",
+    "qualification.log": "23b2514cff2f9d9e86427c2b54b2458e69948018f53e98ab06b8f7a3ea594f64",
+    "qualification_evidence.log": "6d148353dc5479ce70079f4ce6054e06a4b2251d82b44d2b2c9d42650c28481e",
+    "qualification_scalability.log": "92e77bbe78d318219b82eb6069555f61c3d03f6bfcd113577ae50ebd669e2b25",
+    "quality.log": "4538445d4aa9b5623da2065d7279d6cd34d3810bc92ef9a3ee6ca4b84d5d0683",
+    "reference-runner.log": "3b76c5876f761c51a1687af69554d7dcf6adcf177550dc6979614b21001d4ab7",
+    "reference.json": "dd37ae96096caac9f189b0154e8a8978ec492fa758e6b0ff00fb49490bc8c7b9",
+    "report.py": "81ea47099d5cc4dd6c12731d0ffc4ffa435b97f6b89c3234dcb56c712c141375",
+    "restricted-dev/required-tests.xml": "e6bf82a21d2d1155c68e2220de95c2bcb84c8902a00e2bc5b7cc6656ec47e47e",
+    "sanitize-inventory.json": "c373490e0dfafd474ba3b80dc61b86c4e70cb457ecb9bd0298dab76b45bade8f",
+    "sanitize-lift.json": "bf76fe1c31dad17807c2b4adcf9e2de2b38e21694d3dc92088af15af749c6f8f",
+    "sanitize-lift_cyclic_state.json": "4cbb044152678be12956886bd11a71d346915b6e1d8b1b6d2518b286ec884f9a",
+    "sanitize-lift_general.json": "15feea0d528b9a4d634e58f684fc9a23205df4268474de4eeec64d7544a20922",
+    "sanitize-lift_writable_code.json": "0f7f16991bce5d8fa8da885a58301d5416d21c09c6a746489bf8dddf93d03725",
+    "sanitize-normal-ctest.log": "5c694c3263abc5773aa453c7c95c005d45c235b4945a61bbb2fdf56239e9211d",
+    "sanitize/final-coverage.xml": "804f5f6b009907005381ceffb7ea00d703e931c0a4b0934ce8be5ac63d33c234",
+    "sanitize/required-tests.xml": "3d130dcd4a5c2c11e9ce8f0561f249930c4126be03d21a5f4ee23167e6fcd1f1",
+    "structural-final-main.json": "b3ca5c78b4af6500dedf75ab134d4c2c890fcdcba248d925d2968917643c733a",
+    "structural-head.log": "c78e0c13cd2a64f666d24175317c2e5130a6fb122459b902f82722c1ab96afa0",
+    "structural-main.log": "57e018741c4664ba59f9d987af54431b481f8924457b993d2508418f69bcaa94",
+    "windows-x64/debug/suite.json": "16ab32b549568e7c6a7aeb5600c10db430c23daceeb266daae7d201d0ad62db0",
+    "windows-x64/release/suite.json": "77adab6502ace50ca3c38ce1b29e2703d8004baf0e8ac1091b123abc71f0e749"
+  },
+  "positive_differential": {
+    "release": {
+      "passed": 75,
+      "executed": 75,
+      "uncovered": 16,
+      "blocked": 2,
+      "run_id": "local-ci5-62de7b9ce514c341c810458623f26410862af488"
+    },
+    "debug": {
+      "passed": 75,
+      "executed": 75,
+      "uncovered": 16,
+      "blocked": 2,
+      "run_id": "local-ci5-62de7b9ce514c341c810458623f26410862af488"
+    }
+  },
+  "archive_sha256": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb"
+}

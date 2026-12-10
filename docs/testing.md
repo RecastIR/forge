@@ -77,13 +77,52 @@ retirement trial number is one-based. An output slot from a failed getter
 does not establish guest state. The final line reports instance destruction
 even when an earlier check failed.
 
-For `lift`, inspect `required-tests.xml` or `LastTest.log`. Start and end
-times are relative to the unittest run. End records include setup through
-cleanup, waited-child CPU and direct Python subprocess launch attempts.
-Writable-code path times and counts are cumulative within the case. Class
-fixture work is included in the suite total. Attempts include launch errors
-and exclude descendants. Use the original unittest and CTest results for
-pass/fail. A partial trace identifies the last observed progress only.
+### Lift qualification
+
+Dev and Sanitize run three required CTests. Each takes the generated
+`pe_images` fixture and the same `lift_cli` resource lock. Unrelated tests
+can occupy the remaining CTest slots. A failed group leaves its siblings
+eligible to run. Each case owns and cleans its temporary directory.
+`WritableCode` inspects the pristine image once in class setup and creates
+a fresh layout per case. Each changed image still goes through its own analysis.
+
+| CTest | Membership | Watchdog |
+| --- | --- | ---: |
+| `lift_general` | 18 lifting, diagnostic and publication cases | 75 s |
+| `lift_cyclic_state` | Cyclic state and reachability, including 136 CLI calls | 55 s |
+| `lift_writable_code` | Eight writable-code cases and their independent oracles | 50 s |
+
+Run all three with `ctest --preset dev -C Debug -R '^lift_(general|cyclic_state|writable_code)$' --output-on-failure`.
+For the original complete invocation, generate the fixtures with
+`make fixtures PRESET=dev CONFIG=Debug` and run:
+
+```sh
+python3 -B tests/integration/test_functions.py lift build/dev/forge \
+  build/dev/fixtures/Debug "$(llvm-config --bindir)/llvm-readobj"
+```
+
+The [lift inventory](../tests/integration/lift-inventory.json) associates
+each original unittest ID with its required group, successful subtests and
+command or oracle operations. Dev and Sanitize producers validate actual
+case completions against this inventory and the configured fixture and lock.
+In `required-tests.xml` or `LastTest.log`, read the group selection, case
+start, entering-subtest line, case outcome and terminal group record. A
+case end reports elapsed time through cleanup, waited-child CPU and direct
+Python subprocess attempts. The underlying command or unittest diagnostic
+and the CTest status determine the failure. A missing terminal record makes
+the group incomplete. Failed CTests retain evidence in the native timings
+and diagnostic artifacts.
+
+The three watchdogs bound cumulative group execution to 180 seconds per
+configuration. Fixture preparation, queueing and CTest teardown are additional
+wall time. The existing Dev, Sanitize and presets job limits are 55, 65 and
+40 minutes. Add a case to the reviewed inventory and measure its group on
+equivalent inputs. A budget amendment needs timings, operational headroom,
+a resource assessment and maintainer review before hosted qualification.
+Apply the same inventory and timing analysis before proposing a future
+compilation-summary split. Its 257 cases retain serial scheduling, a 30-second
+watchdog and the existing performance targets.
+See the [CI.5 assessment and policy review](research/compilation-validation/ci5/README.md).
 
 ## Hosted macOS runners
 
