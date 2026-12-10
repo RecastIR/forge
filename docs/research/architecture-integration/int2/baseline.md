@@ -203,3 +203,20 @@ reconciling the actual resulting main after authorized audit integration.
    neither `[skip ci]` nor another revision's green run is sufficient.
 8. Obtain explicit authorization to merge INT.2 — pending; no automatic merge.
 9. Proceed to INT.3 only after the agreed integration boundary — not launched.
+
+## INT.2b baseline and integration checkpoint
+
+INT.2b starts from reviewed INT.2a
+`7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`. At the December 9, 2026,
+21:04:48 EST / December 10, 02:04:48 UTC live check, main and both audit heads
+still matched the exact task-preparation revisions above. All three PRs were
+draft/open/unmerged, and both reviewed audit directory tree identities matched.
+No main or audit branch was modified during this preparation.
+
+The earlier INT.2/INT.2a sequences above retain their historical context. The
+current [eleven-step controlled sequence](integration-readiness.md#controlled-integration-sequence)
+adds BUILD.0d's validated and authorized integration before audit publication
+disposition and merges, then reconciliation against actual resulting main.
+The original INT.2 sole-task statement does not override the explicit INT.2b
+assignment of BUILD.0d as its parallel task. No speculative integration tree is
+treated as an actual merge or as evidence for a future head.

@@ -12,6 +12,17 @@ Inputs: [baseline.md](baseline.md). Exact evidence and applicability:
 acceptance: [decision-register.md](decision-register.md). Machine-readable
 peer: [reconciliation.json](reconciliation.json).
 
+## INT.2b disposition checkpoint
+
+All 30 original findings and all 23 reconciliation items below remain unchanged
+from reviewed INT.2a. No architectural decision has an explicit approval record,
+so no `Canonical correction proposed` disposition is promoted and no
+implementation, qualification or empirical obligation is closed. The current
+[acceptance record](decision-register.md#int2b-approval-checkpoint) and
+[integration readiness](integration-readiness.md) distinguish the pending
+approval from completed evidence revalidation and failed/skipped publication
+checks. Historical INT.2/INT.2a conclusions retain their original cutoffs.
+
 ## Original finding coverage
 
 | Original finding | Original severity / confidence | Consolidated items |

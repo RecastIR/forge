@@ -16,9 +16,30 @@ macOS ARM64 production target; immutable executable admission; present managed
 concurrency restrictions; independent fail-closed qualification; restrained
 abstraction; application-driven delivery inside correctness boundaries; no more
 than two active project tasks; and no reduction of correctness or qualification
-requirements to reduce cost. INT.2 itself runs with no parallel development
-track. No final implementation sequence, dates or speculative task identifiers
-are assigned here.
+requirements to reduce cost. INT.2b and BUILD.0d occupy the two current task
+slots; BUILD.0d has hosted macOS priority. No final implementation sequence,
+dates or speculative task identifiers are assigned here.
+
+### INT.2b handoff state
+
+**Prepared input; INT.3 is not ready to start.** All twelve material decision
+scopes are pending, and this update preserves all 132 capability dispositions
+unchanged. Acceptance will change only the applicable decision disposition; it
+will not convert implementation, qualification or empirical debt into closure.
+The [current integration sequence](integration-readiness.md#controlled-integration-sequence)
+requires scoped approval, canonical finalization, BUILD.0d's validated and
+authorized integration, separately authorized audit integration, actual-main
+reconciliation and final-head publication checks before separate #97 merge
+authorization. No roadmap or candidate build was started.
+
+The six independently deliverable slices and every condition in
+[dependency analysis](dependency-analysis.md) remain: serial units with sufficient
+exclusive-body admission before shared recovery; synchronous files before general
+async I/O; frozen two-image composition before dynamic loading; real compiled-C
+qualification before general CPU coverage; single-threaded applications before
+guest concurrency; and a selected graphical workload before a general graphics
+layer. Upstream zlib `adler32_z` remains only the recommended first candidate,
+subject to INT.3 selection and actual compiled-binary inventory.
 
 ## Inputs the roadmap must consume
 

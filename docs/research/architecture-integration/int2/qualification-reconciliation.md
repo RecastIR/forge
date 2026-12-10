@@ -446,3 +446,50 @@ inspection and integrity, not full offline hosted owner requalification with
 omitted executable/object payloads. No hosted execution context was spoofed.
 Existing resource/IO/FS evidence remains in its owner location with original
 failed outcomes and current source limitations unchanged.
+
+## INT.2b publication-status addendum
+
+This observation supersedes only the earlier live CI cutoff, not any original
+result or producer identity. At **December 9, 2026, 21:04:48 EST /
+2026-12-10 02:04:48 UTC**, the three PRs remained draft/open/unmerged at the
+reviewed heads and main remained `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`.
+
+| Revision / publication | Run and attempt | Actual tested producer | Observed outcome |
+| --- | --- | --- | --- |
+| Main `cc591629aa864ebe3d7fdba9ea71fc079ccfc401` | [48426558754](https://github.com/RecastIR/forge/actions/runs/48426558754), attempt 1, push | Same exact main commit | Passed: all 16 jobs. Existing bounded qualification meaning above is unchanged. |
+| #95 `1933248ec72dbe4ebc17f22b78f7b52dbb31be6a`, base `9f292d082051d93e8e5ef4d34335fce8ecc363fc` | No pull-request run returned; reviewed commit contains `[skip ci]` | No execution observed | Not run; applicable publication requirements remain to be established. |
+| #96 `2132dfffb85b8f19c5fbd5c8d060067eccb885ed`, base `9f292d082051d93e8e5ef4d34335fce8ecc363fc` | [48425406448](https://github.com/RecastIR/forge/actions/runs/48425406448), attempt 1 | `d827b80919cb776dd08b473cc8f2b180ca3be337` from checkout log | Failed: 12 successful, 2 failed, 2 skipped jobs. Sanitize and regression-gate failed. |
+| #97 reviewed INT.2a `7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`, base `cc591629aa864ebe3d7fdba9ea71fc079ccfc401` | [48438425888](https://github.com/RecastIR/forge/actions/runs/48438425888), attempt 1 | `0476ca01e6f2a508dec56ed28c8ab5f6dc2f8c00` from checkout log | Failed: 12 successful, 2 failed, 2 skipped jobs. Dev and regression-gate failed; Sanitize passed. |
+
+The [#96 Sanitize job](https://github.com/RecastIR/forge/actions/runs/48425406448/job/148739505660)
+records `compilation_scalability_summary` timeout at **30.05 seconds**, with
+75 of 76 CTest tests passing. Its
+[regression gate](https://github.com/RecastIR/forge/actions/runs/48425406448/job/148759267894)
+failed ordinary acceptance for missing full-suite evidence and managed-memory
+acceptance. These remain failures at their original producer.
+
+The [#97 Dev job](https://github.com/RecastIR/forge/actions/runs/48438425888/job/148785348707)
+records the same test timing out at **30.02 seconds**, with 78 of 79 CTest tests
+passing. Its independent CPU target/control steps also failed: the log reports
+missing `build/dev/producer.json`, followed by
+`ValueError: independent control lacks forge-baseline/cpuq_add8`. The
+[#97 regression gate](https://github.com/RecastIR/forge/actions/runs/48438425888/job/148803262796)
+failed independent CPU-control verification, ordinary acceptance and
+managed-memory qualification. This addendum records all those publication
+failures without claiming a new production defect or diagnosing their cause.
+BUILD.0d owns the recurring compilation-test investigation and correction.
+
+The live repository inventory showed no queued or running workflows and no
+published BUILD.0d PR/clearly identified branch. It cannot observe unpublished
+work or grant a runner reservation. INT.2b therefore publishes documentation
+with `[skip ci]` and requests no workflow or rerun. This updated head has no
+passing final-head publication evidence; the failed INT.2a run does not become
+its run. After BUILD.0d's validation and authorized integration, establish the
+applicable audit publication treatment and coordinate final #97 checks at their
+actual head/base/tested merge. Rerunning an older attempt is not evidence for
+that later integration.
+
+No qualification predicate, workflow, scheduling, watchdog or source-applicability
+registry changes in INT.2b. Architectural approval, a GitHub mergeability flag
+or main's successful run cannot discharge another revision's publication gate.
+The [integration record](integration-readiness.md) retains each pending action.

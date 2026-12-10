@@ -52,6 +52,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Open-source runtime components, licensing and custom providers](research/runtime-component-sourcing-research.md)
 - [Comparative qualification of reusable leaf runtime components](research/runtime-leaf-qualification.md)
 - [Historical evidence integrity and current applicability](research/evidence-revisions.md)
+- [Architectural convergence and integration readiness (INT.2)](research/architecture-integration/int2/README.md) records the independent audits, preserved evidence and proposed owner amendments. The [INT.2b readiness record](research/architecture-integration/int2/integration-readiness.md) separates pending architectural approval, publication checks, merge authorization and the INT.3 handoff; it is analytical navigation, not another architectural authority.
 - [Stateful runtime component qualification](research/runtime-stateful-qualification.md)
 - [Multi-image reference fixture qualification (RTP.4a.0)](research/multi-image-reference-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)

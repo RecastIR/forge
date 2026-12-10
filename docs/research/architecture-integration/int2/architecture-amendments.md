@@ -10,10 +10,11 @@ audit snapshots are retained. The factual provider-loop/digest corrections and
 scoped evidence/status clarification require no invention of a new capability.
 
 INT.2 changes no production implementation, ABI, qualification registry,
-validator or workflow. The shared documentation index is deliberately left
-unchanged while this integration is draft; the PR and local README provide
-navigation. After explicit approval, record accepted decision IDs in the same
-PR and update owner status labels and any necessary shared index entry.
+validator or workflow. INT.2b adds an accurately labeled pending-acceptance
+navigation entry to the shared documentation index. It does not promote an
+owner contract. After explicit approval, record accepted IDs, scope, reference
+and date in the same PR, then finalize the corresponding owner requirements
+throughout each affected document.
 
 Amendment keys below are traceability labels, **not implementation task IDs**.
 The [decision register](decision-register.md) records alternatives, rationale
@@ -39,6 +40,48 @@ finding provenance and scoped dispositions.
 | AM13 | INT-R006 | [Lifting completion description](../../../lifting.md#standalone-executables) | Factual scope correction: standalone result projection is not universal process semantics |
 | AM14 | Delivery principle and related findings | [Design guide](../../../design-guide.md#architecture-driven-design-application-driven-delivery) | Explicitly authorized application-driven principle and two-task limit; no new target/behavior |
 | AM15 | INT-R009/R021 | [MEM.G10 report status addendum](../../mem-g10-executable-coherence.md) | Factual later evidence pointer; original report chronology and all observations preserved |
+
+## INT.2b finalization checklist
+
+**Prepared, not applied: all material scopes still await approval.** This is
+the exact in-document reconciliation to perform after the
+[approval checkpoint](decision-register.md#int2b-approval-checkpoint). It does
+not reopen the original findings. The fifteen owner documents are unchanged
+by INT.2b while approval is absent. Source-consistent factual corrections
+already present in INT.2a remain factual, not new architectural acceptances.
+
+For each approved scope, record its approval beside the owner status, promote
+only that contract, and explicitly identify the superseded earlier proposal
+and its limited replacement scope. Keep original rationale, observations and
+immutable historical links. If only some IDs are approved, retain paragraph-
+specific pending status for the others. Do not leave an incompatible live table
+or global status statement behind an accepted appended section. If headings
+change, update every inbound `#int2-proposed-*` fragment in the same change.
+
+| Amendment / approval | Earlier requirement or status to reconcile | Accepted owner action and boundary to preserve |
+| --- | --- | --- |
+| AM01 / D01, D02 | BUILD §2.2 Instruction/Region body-qualified source rows; §2.4 complete-body membership; original BUILD.1 proposal status. | Supersede body membership as general source identity; scope complete exclusive bodies to the initial serial profile, with complete admitted native realizations as the general ownership unit. Preserve exact-snapshot assembly, graph/negative dependencies, one definition owner and no byte-only deduplication; bind consumed startup naming. |
+| AM02 / D01 | REC §4.3 unresolved BUILD handoff and its instruction not to treat the amendment as accepted; the BUILD interaction row. | Replace pending handoff language with the exact D01 approval and BUILD owner link. Retain accepted REC D1–D11, source sharing, pilot evidence and missing production/qualification work. |
+| AM03 / D01, D02, D03, D07 | Program integration amendment's global proposed status. | Promote only approved subparagraphs and link to existing identity/admission/domain owners. Preserve current single-image/exclusive-body implementation observations and future qualification requirements. |
+| AM04 / D03 | ARCH opening status/executive direction, §9 Alternative D disposition and prerequisite 1, and appended guest-handoff status. | Record narrow Alternative D/current admitted-guest acceptance; keep the complete ARCH3 register pending outside it. Preserve original HOST/BUILD cutoff provenance, inspect actual owner interfaces, and leave the decoder connection unimplemented. |
+| AM05 / D02 | HOST persistent-identity paragraph describing paths as provenance and the proposed semantic-name exception. | Make consumed guest-visible names an explicit accepted exception in that same paragraph. Preserve physical publication protection, independent byte identity, current defaults/overrides and absent caching. |
+| AM06 / D04 | MEM shared-access amendment and adjacent CONC coverage statement. | Promote invariants/ownership only; retain mechanism/empirical gaps, all aliases/routes/copies/lifetimes/transitions and the single-chain gate. Direct, mediated, hybrid and compiler-specific representations remain candidates; original CONC research stays unchanged. |
+| AM07 / D05, D06 | Runtime completion amendment, selected-function result description and current failure-projection description. | Separate accepted future obligations from current implemented behavior. Preserve primary/settlement/integrity ownership, no unsettled public completion, no reentry, no normal CRT finish on faults, full-width selected results and the versioned ABI. Keep CI.4c C02–C04 provisional. |
+| AM08 / D07; D05/D06 links | RTP Relationships cardinality, initial implementation boundary, global P-decision status, P12, U5, staged roadmap and RTP.4a first-composition table. | Apply coherent-domain cardinality consistently. Supersede every blanket MEM.4 prerequisite only for the frozen first pair; retain actual stack/probe needs of later consumers and historical P12/U5 rationale. Keep all other P choices pending, current factual loop/digest corrections, one EXE plus an import-/entry-/TLS-free provider, exact bindings, rollback and retirement. |
+| AM09 / D08; D05 link | IO opening/global all-pending status, evidence-authority row, decision-ledger introduction and first-file amendment. | Record partial acceptance of first-file portions of MD01–07/11–13 and corresponding IO-A contracts. Keep MD08–10 and unrelated uses pending. Preserve FS-P1 read-only OPEN_EXISTING/ReadFile/CloseHandle, 64 KiB bounds, sharing/cursor/actor limits, memory A or B/reject, partial effects and settlement; no general async/cancellation or filesystem support. |
+| AM10 / D01, D02, D12 | PATCH opening “adopts” wording, §2 Adopt explanation, identity-domain/BUILD consumption wording and appended status. | Distinguish accepted identity/provenance/invalidation/deferral scope from all remaining PATCH.1 proposals; no blanket PATCH-D01–D16 acceptance. Preserve original/derived/plan identities, exact-snapshot regeneration, original physical protection and executable immutability. |
+| AM11 / D09, D10 | Existing history/applicability contracts and appended reporting/restoration proposal. | Promote vocabulary and investigation boundaries; keep existing History/stores/bundles, exit meanings, failures, source/environment distinctions and complete dependencies. Reconcile any BUILD.0d changes after accepted integration; D10 authorizes no narrowing. |
+| AM12 / D09, D10 | CPU reporting-precision amendment and its references to existing gates. | Promote reporting/measurement direction only. Preserve CPU-D9, form/obligation/case associations, original/predecessor contracts, transition review, required observations and current acceptance predicates. |
+| AM13 / D06 factual boundary | Lifting's standalone-result projection and owner links. | Preserve the already-correct full-width/profile-specific distinction. Update a changed owner fragment if needed; do not infer Windows lifecycle qualification or select another mechanism. |
+| AM14 / D11, D12 | Design-guide delivery principle, original INT.2 no-parallel-phase statement and pending-recommendation reference. | Cite the exact accepted principle/deferral scope, distinguish original INT.2 from current INT.2b plus BUILD.0d, and retain the two-task limit. Candidate inventory, implementation and qualification stay outstanding. |
+| AM15 / factual evidence pointer | MEM.G10 original status and chronological later-evidence addendum. | Preserve every historical observation and producer; only add a later pointer if verified evidence warrants it. Architectural approval does not change qualification or rebind evidence. |
+
+Cross-owner review must include related FS and CONC contracts without rewriting
+their research snapshots. In particular, synchronous staging and one guest chain
+alone do not prove whole-call stability, and an EXEC diagnostic record does not
+permit early completion or release of RTP finish-only grants. D09's vocabulary
+does not replace owner validators. No current-source applicability metadata is
+regenerated during this documentation finalization.
 
 ## Rationale, consumers and remaining work
 

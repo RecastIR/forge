@@ -3174,5 +3174,685 @@
     "dedicated_hosted_experiments": 0,
     "hosted_reruns": 0,
     "local_native_executions": 0
+  },
+  "int2b": {
+    "reviewed_revision": "7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf",
+    "main_revision_inspected": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+    "observed_at_utc": "2026-12-10T02:04:48Z",
+    "observed_at_est": "2026-12-09T21:04:48-05:00",
+    "authorization_source": "Maintainer INT.2b assignment, sections 3, 7, 8 and 13; assignment explicitly is not architectural approval.",
+    "approval_search": {
+      "scope": "INT2-D01 through INT2-D12",
+      "approval": "No explicit approval observed in the task or PR #97 timeline. PRs #95,#96,#97 review arrays empty.",
+      "source_urls": [
+        "https://github.com/RecastIR/forge/pull/97",
+        "https://api.github.com/repos/RecastIR/forge/pulls/97/reviews"
+      ]
+    },
+    "decision_dispositions": [
+      {
+        "id": "INT2-D01",
+        "recommended_scope": "Shared source identity, proof contexts, native realization and unique definition ownership",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No persistent identity registry, byte-only native deduplication, mandatory shared-block implementation or cross-snapshot reuse.",
+        "remaining_implementation_obligations": "Connect source/graph/proof/native ownership at the selected serial or shared consumer.",
+        "remaining_qualification_obligations": "One-/two-unit call, return, fault and effect equivalence; root/proof invalidation and mixed-snapshot refusal.",
+        "unresolved_empirical_questions": "Which shared tails admit interchangeable native realizations; actual unit and whole-pipeline resource cost.",
+        "authoritative_owning_documents": [
+          "docs/research/block-oriented-code-recovery.md",
+          "docs/research/compilation-unit-contracts.md",
+          "docs/program-architecture.md",
+          "docs/binary-transformation.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM01",
+          "AM02",
+          "AM03",
+          "AM10"
+        ]
+      },
+      {
+        "id": "INT2-D02",
+        "recommended_scope": "Guest-visible startup naming as a semantic artifact dependency",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No cache implementation or change to current default/override behavior.",
+        "remaining_implementation_obligations": "Bind consumed fallback/effective startup names in future support dependencies.",
+        "remaining_qualification_obligations": "Identical bytes under renamed basenames and explicit startup overrides, including argv/command line.",
+        "unresolved_empirical_questions": "Completeness of the selected consumer's semantic naming dependencies; no measured reuse behavior yet.",
+        "authoritative_owning_documents": [
+          "docs/research/compilation-unit-contracts.md",
+          "docs/host-architecture.md",
+          "docs/program-architecture.md",
+          "docs/binary-transformation.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM01",
+          "AM03",
+          "AM05",
+          "AM10"
+        ]
+      },
+      {
+        "id": "INT2-D03",
+        "recommended_scope": "Authoritative image-admitted guest interpretation",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No new guest/native target or blanket ARCH3 acceptance.",
+        "remaining_implementation_obligations": "Pass immutable image-admitted interpretation through every decoder/recovery route.",
+        "remaining_qualification_obligations": "Reject default/native-only/mismatched-image attestations and preserve entry modes and detached lifetimes.",
+        "unresolved_empirical_questions": "Any future feature-query/state/provider profile needs its own independent observations.",
+        "authoritative_owning_documents": [
+          "docs/guest-architecture.md",
+          "docs/program-architecture.md",
+          "docs/host-architecture.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM03",
+          "AM04"
+        ]
+      },
+      {
+        "id": "INT2-D04",
+        "recommended_scope": "Complete shared-access invariants and ownership",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No additional guest concurrency and no selection of direct, mediated or hybrid implementation.",
+        "remaining_implementation_obligations": "Select a complete mechanism only for a justified consumer; current single-chain restriction remains.",
+        "remaining_qualification_obligations": "All participants, aliases, overlapping widths, copies, transitions, lifetime, ordering and revocation.",
+        "unresolved_empirical_questions": "Direct, mediated or hybrid representation and its complete native lifetime/order behavior remain unselected.",
+        "authoritative_owning_documents": [
+          "docs/guest-memory-architecture.md",
+          "docs/research/concurrent-guest-execution-research.md",
+          "docs/runtime-architecture.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM06"
+        ]
+      },
+      {
+        "id": "INT2-D05",
+        "recommended_scope": "Primary guest outcome, settlement, cleanup and environment integrity",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No unversioned ABI change, early completion with unsettled work, or guest reentry.",
+        "remaining_implementation_obligations": "Add owned primary/settlement/integrity facts with compatible public projection; separate any versioned ABI decision.",
+        "remaining_qualification_obligations": "Success/fault plus cleanup failure, settled versus unknown work, no late guest effects and unsafe reuse refusal.",
+        "unresolved_empirical_questions": "Safe compound-failure and environment-integrity observations remain absent.",
+        "authoritative_owning_documents": [
+          "docs/runtime-architecture.md",
+          "docs/runtime-provider-architecture.md",
+          "docs/guest-io-architecture.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM07",
+          "AM08",
+          "AM09"
+        ]
+      },
+      {
+        "id": "INT2-D06",
+        "recommended_scope": "Profile-specific entry, termination and continuation boundaries",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No settlement of unobserved Windows lifecycle semantics and no narrowing of arbitrary selected-function results.",
+        "remaining_implementation_obligations": "Preserve full-width selected functions and implement only a separately selected entry/continuation consumer.",
+        "remaining_qualification_obligations": "Consumer-specific state, retirement, callback and independent lifecycle observations.",
+        "unresolved_empirical_questions": "CI.4c C02–C04 raw-entry, process/thread and loader-worker questions remain unobserved.",
+        "authoritative_owning_documents": [
+          "docs/runtime-architecture.md",
+          "docs/lifting.md",
+          "docs/runtime-provider-architecture.md",
+          "docs/research/entry-lifecycle-semantics.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM07",
+          "AM08",
+          "AM13"
+        ]
+      },
+      {
+        "id": "INT2-D07",
+        "recommended_scope": "Provider state-domain coherence and frozen two-image composition",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No general dynamic loader, unload/discovery, provider registry, cross-image callback or guest concurrency.",
+        "remaining_implementation_obligations": "Frozen EXE/provider bindings, coherent state domains, transactional construction and retirement.",
+        "remaining_qualification_obligations": "Translate the exact provider pair; shared data/callable identity, rebase, refusal, rollback and retirement.",
+        "unresolved_empirical_questions": "Exact binary closure, future artifact-version needs and applicable composition limits remain to be demonstrated.",
+        "authoritative_owning_documents": [
+          "docs/runtime-provider-architecture.md",
+          "docs/program-architecture.md",
+          "docs/guest-memory-architecture.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM03",
+          "AM08"
+        ]
+      },
+      {
+        "id": "INT2-D08",
+        "recommended_scope": "Bounded synchronous filesystem profile",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No general asynchronous I/O, unrestricted filesystem compatibility or hard cancellation guarantee.",
+        "remaining_implementation_obligations": "Implement FS-P1 with scoped resources, sharing/cursor semantics and applicable MD01–07/11–13.",
+        "remaining_qualification_obligations": "Whole-call stability A or B/reject; independent translated file bytes/counts/errors, partial effects and settlement.",
+        "unresolved_empirical_questions": "Whether option A's complete embedding/alias proof holds for the selected consumer.",
+        "authoritative_owning_documents": [
+          "docs/guest-io-architecture.md",
+          "docs/research/guest-filesystem-architecture.md",
+          "docs/guest-memory-architecture.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM09"
+        ]
+      },
+      {
+        "id": "INT2-D09",
+        "recommended_scope": "Common qualification vocabulary and existing evidence authorities",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No replacement qualification framework, parallel authority, retrospective outcome change or applicability waiver.",
+        "remaining_implementation_obligations": "Document owner result mappings; add an adapter only for a real aggregate consumer.",
+        "remaining_qualification_obligations": "Preserve failed histories, completeness, applicability and execution availability under unchanged owner gates.",
+        "unresolved_empirical_questions": "Which consumer, if any, requires an adapter beyond the documented vocabulary.",
+        "authoritative_owning_documents": [
+          "docs/research/evidence-revisions.md",
+          "docs/instruction-qualification.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM11",
+          "AM12"
+        ]
+      },
+      {
+        "id": "INT2-D10",
+        "recommended_scope": "Investigation of qualification dependency precision",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No narrowing of source/build/observer/compiler/configuration dependencies.",
+        "remaining_implementation_obligations": "No dependency narrowing; any later mechanism requires separate owner review after measurement.",
+        "remaining_qualification_obligations": "Relevant/unrelated mutation controls and unchanged historical replay before any separately approved scope change.",
+        "unresolved_empirical_questions": "Actual validation cost, fan-out, omission sensitivity and review/native renewal cost; BUILD.0d owns the current timeout.",
+        "authoritative_owning_documents": [
+          "docs/research/evidence-revisions.md",
+          "docs/instruction-qualification.md",
+          "docs/research/compilation-unit-contracts.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM11",
+          "AM12"
+        ]
+      },
+      {
+        "id": "INT2-D11",
+        "recommended_scope": "Architecture-driven design, application-driven delivery and two-task scheduling",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No application compatibility claim, candidate build or roadmap launch during INT.2b.",
+        "remaining_implementation_obligations": "INT.3 selects and inventories the actual binary and independently deliverable slices after integration.",
+        "remaining_qualification_obligations": "Exact component/build/driver/corpus and independent application observations before a compatibility claim.",
+        "unresolved_empirical_questions": "Reachable instructions, imports, stack and resource demands of upstream zlib `adler32_z` remain unbuilt/uninventoried.",
+        "authoritative_owning_documents": [
+          "docs/design-guide.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM14"
+        ]
+      },
+      {
+        "id": "INT2-D12",
+        "recommended_scope": "Demand-driven architectural expansion and simplification",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "conditions_and_exclusions": "No waiver of any correctness obligation or unsupported-profile admission.",
+        "remaining_implementation_obligations": "Add deferred mechanisms only for an identified accepted consumer; no speculative framework.",
+        "remaining_qualification_obligations": "Keep all existing admission and correctness obligations; qualify any later expansion.",
+        "unresolved_empirical_questions": "Which future consumer justifies a deferred mechanism and its measured cost.",
+        "authoritative_owning_documents": [
+          "docs/design-guide.md",
+          "docs/binary-transformation.md"
+        ],
+        "canonical_amendment_keys": [
+          "AM10",
+          "AM14"
+        ]
+      }
+    ],
+    "accepted_decisions": 0,
+    "pending_decisions": 12,
+    "canonical_amendments": {
+      "prepared_count": 15,
+      "promoted_by_int2b": 0,
+      "owner_documents_changed_by_int2b": 0,
+      "finalization_checklist": "architecture-amendments.md#int2b-finalization-checklist",
+      "status": "prepared-not-applied-awaiting-scoped-approval",
+      "earlier_incompatible_clauses_mapped": true,
+      "shared_index_change": "Pending-status navigation only; no new architecture authority."
+    },
+    "preservation": {
+      "original_findings": 30,
+      "reconciliation_items": 23,
+      "decision_ids": 12,
+      "capability_dispositions": 132,
+      "scenario_walkthroughs": 26,
+      "original_findings_items_and_int2a_checkpoint_unchanged": true,
+      "capability_rows_and_scenario_document_unchanged": true,
+      "audit_directory_trees": {
+        "INT.1a": "8aa97ac5f7232dba8c58e892b216721878f6d860",
+        "INT.1b": "fbdadf7ee34534ce620316b427f083c69eeea9ff"
+      }
+    },
+    "offline_replay": {
+      "procedure": "evidence-preservation.md",
+      "procedure_sha256": "8a911295c81d9caec3f2dc31e5d04df63a411593a52390962e347d9cd61a93cd",
+      "script_exit_code": 0,
+      "packages": [
+        {
+          "role": "retirement",
+          "path": "docs/research/managed-fault-retirement-qualification/int2a-retirement-evidence.zip",
+          "bytes": 1876747,
+          "sha256": "a7323f4dc8b86a7f891da9ecc00628d4644e49c38cb337a313fb516b20a6ba3f",
+          "files": 677,
+          "expanded_bytes": 11418998,
+          "retained_member_hashes_verified": 677,
+          "total_zip_members": 677
+        },
+        {
+          "role": "sources",
+          "path": "docs/research/managed-fault-retirement-qualification/int2a-historical-sources.zip",
+          "bytes": 153848,
+          "sha256": "472d63fc830f8419bce1d37c20046b75c323d32cdf29b295823414291a3fd848",
+          "files": 26,
+          "expanded_bytes": 537019,
+          "retained_member_hashes_verified": 26,
+          "total_zip_members": 26
+        },
+        {
+          "role": "supporting",
+          "path": "docs/research/guest-instruction-qualification/evidence/int2a-supporting-evidence.zip",
+          "bytes": 4151036,
+          "sha256": "1b9f0d60a1d9835fb081f94a85059115179d45fa89f0532631ce72edca3e8261",
+          "files": 60,
+          "expanded_bytes": 16288121,
+          "retained_member_hashes_verified": 60,
+          "total_zip_members": 60
+        },
+        {
+          "role": "replay",
+          "path": "docs/research/managed-fault-retirement-qualification/int2a-replay-results.zip",
+          "bytes": 73446,
+          "sha256": "a3c9da8e22f46d2d95fb5e4bab03abe73025371bc3aa446e580fefc5dca6725e",
+          "files": 52,
+          "expanded_bytes": 547022,
+          "retained_member_hashes_verified": 52,
+          "total_zip_members": 52
+        }
+      ],
+      "retained_file_identities": {
+        "docs/research/managed-fault-retirement-qualification/int2a-retirement-evidence.zip": {
+          "bytes": 1876747,
+          "sha256": "a7323f4dc8b86a7f891da9ecc00628d4644e49c38cb337a313fb516b20a6ba3f"
+        },
+        "docs/research/managed-fault-retirement-qualification/int2a-historical-sources.zip": {
+          "bytes": 153848,
+          "sha256": "472d63fc830f8419bce1d37c20046b75c323d32cdf29b295823414291a3fd848"
+        },
+        "docs/research/guest-instruction-qualification/evidence/int2a-supporting-evidence.zip": {
+          "bytes": 4151036,
+          "sha256": "1b9f0d60a1d9835fb081f94a85059115179d45fa89f0532631ce72edca3e8261"
+        },
+        "docs/research/managed-fault-retirement-qualification/int2a-replay-results.zip": {
+          "bytes": 73446,
+          "sha256": "a3c9da8e22f46d2d95fb5e4bab03abe73025371bc3aa446e580fefc5dca6725e"
+        },
+        "docs/research/managed-fault-retirement-qualification/int2a-preservation.json": {
+          "bytes": 371172,
+          "sha256": "699dd137d648a1d10827907b87cb53f42792d1283dadc198df80f385736529b8"
+        },
+        "docs/research/managed-fault-retirement-qualification/int2a-validation.json": {
+          "bytes": 159950,
+          "sha256": "1c16c8f021a269fcccee997233cdbbff66e7484c2a2c53088bfa6e54c34d5b06"
+        },
+        "docs/research/managed-fault-retirement-qualification/int2a-SHA256SUMS": {
+          "bytes": 876,
+          "sha256": "39fa2d971e89da9774f33bbcfbb62117658c826c97961b75ec3a7c5b94bc077f"
+        }
+      },
+      "all_retained_bytes_unchanged": true,
+      "required_comparisons": 8,
+      "passed_comparisons": 8,
+      "comparisons": [
+        {
+          "cell": "baseline-dev-windows",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "cbc895f3ea4051993c2aca0b44746d0806573ca15ed6809f3e1af293bec36448",
+          "replayed_sha256": "cbc895f3ea4051993c2aca0b44746d0806573ca15ed6809f3e1af293bec36448",
+          "byte_identical": true
+        },
+        {
+          "cell": "baseline-dev-wine",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "b161241ac151074d1797854561a9c2f8702ed9de0f4740d175f600e000166174",
+          "replayed_sha256": "b161241ac151074d1797854561a9c2f8702ed9de0f4740d175f600e000166174",
+          "byte_identical": true
+        },
+        {
+          "cell": "baseline-sanitize-windows",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "079ba8f519e08f28a57f874025900724163b71749f8bb1c11cde18169da715c7",
+          "replayed_sha256": "079ba8f519e08f28a57f874025900724163b71749f8bb1c11cde18169da715c7",
+          "byte_identical": true
+        },
+        {
+          "cell": "baseline-sanitize-wine",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "9e329b6b92c07e5875e6811e9f72976d77a25ed71bc34893187d89ca8b548929",
+          "replayed_sha256": "9e329b6b92c07e5875e6811e9f72976d77a25ed71bc34893187d89ca8b548929",
+          "byte_identical": true
+        },
+        {
+          "cell": "ci4c-dev-windows",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "3640326c6df86478a2cc16e6a681ef6c17a8c6b0349e4980a0f976a83154e06e",
+          "replayed_sha256": "3640326c6df86478a2cc16e6a681ef6c17a8c6b0349e4980a0f976a83154e06e",
+          "byte_identical": true
+        },
+        {
+          "cell": "ci4c-dev-wine",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "f261c4cd37101c77e91923bdfeea5f4122cb457b548c0c0caa7e9ca589867d7a",
+          "replayed_sha256": "f261c4cd37101c77e91923bdfeea5f4122cb457b548c0c0caa7e9ca589867d7a",
+          "byte_identical": true
+        },
+        {
+          "cell": "ci4c-sanitize-windows",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "6992988d9abc7018d682edb703820f87f4d094be4c48072606db59f54556f05e",
+          "replayed_sha256": "6992988d9abc7018d682edb703820f87f4d094be4c48072606db59f54556f05e",
+          "byte_identical": true
+        },
+        {
+          "cell": "ci4c-sanitize-wine",
+          "passed": true,
+          "matching_observations": 40,
+          "native_records": 36,
+          "original_sha256": "45a3aa7c8cf853d7bf5d64fce69aa9c521bce7982150486ec28e266e08450201",
+          "replayed_sha256": "45a3aa7c8cf853d7bf5d64fce69aa9c521bce7982150486ec28e266e08450201",
+          "byte_identical": true
+        }
+      ],
+      "also_byte_identical_to_retained_int2a_replays": true,
+      "member_identities_verified": 815,
+      "checksum_entries_verified": 6,
+      "historical_source_blob_identities_verified": 24,
+      "raw_producer_commit_identities_verified": 2,
+      "complete_original_regression_archives_verified": 3,
+      "nested_original_regression_reports_verified": 15,
+      "negative_controls_rerun": false,
+      "original_negative_control_results_preserved": true,
+      "resources": {
+        "shell_replay_wall_seconds": 0.9911924150000004,
+        "shell_replay_child_cpu_seconds": 0.9893759999999999,
+        "shell_replay_child_max_rss_kib": 22124,
+        "coordinator_wall_seconds": 1.123740545999965,
+        "coordinator_process_cpu_seconds": 0.130334507,
+        "coordinator_max_rss_kib": 22124,
+        "hosted_dispatches": 0,
+        "hosted_reruns": 0,
+        "native_executions": 0,
+        "artifact_downloads": 0,
+        "nested_regression_verification_wall_seconds": 0.12564791900001637,
+        "nested_regression_verification_process_cpu_seconds": 0.125645169,
+        "nested_regression_verification_process_max_rss_kib": 38048
+      },
+      "limits": [
+        "Historical data replay does not qualify new native execution or current source.",
+        "Derived subsets cannot reconstruct original omitted native/Wine archives or re-prove original archive-to-subset selection after expiration.",
+        "Complete comparison requires package/member identity and exact cmp of each output; standalone comparator historical-selection limit unchanged.",
+        "No negative controls were repeated; prior 11-control outputs remain byte-preserved in the original replay archive."
+      ]
+    },
+    "publication_at_reviewed_heads": [
+      {
+        "scope": "main",
+        "head_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+        "base_revision": null,
+        "actual_tested_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+        "run_id": 48426558754,
+        "attempt": 1,
+        "event": "push",
+        "conclusion": "success",
+        "source_url": "https://github.com/RecastIR/forge/actions/runs/48426558754",
+        "job_conclusions": {
+          "success": 16
+        },
+        "failed_jobs": [],
+        "historical_assigned_job_seconds": 5927,
+        "historical_macos_job_seconds": 4941,
+        "counts_as_new_int2b_consumption": false
+      },
+      {
+        "scope": "PR #95",
+        "head_revision": "1933248ec72dbe4ebc17f22b78f7b52dbb31be6a",
+        "base_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+        "actual_tested_revision": null,
+        "run_id": null,
+        "conclusion": "not-run-skip-ci",
+        "source_url": "https://github.com/RecastIR/forge/pull/95"
+      },
+      {
+        "scope": "PR #96",
+        "head_revision": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
+        "base_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+        "actual_tested_revision": "d827b80919cb776dd08b473cc8f2b180ca3be337",
+        "run_id": 48425406448,
+        "attempt": 1,
+        "event": "pull_request",
+        "conclusion": "failure",
+        "source_url": "https://github.com/RecastIR/forge/actions/runs/48425406448",
+        "job_conclusions": {
+          "success": 12,
+          "failure": 2,
+          "skipped": 2
+        },
+        "failed_jobs": [
+          {
+            "name": "macos-sanitize",
+            "id": 148739505660,
+            "url": "https://github.com/RecastIR/forge/actions/runs/48425406448/job/148739505660"
+          },
+          {
+            "name": "regression-gate",
+            "id": 148759267894,
+            "url": "https://github.com/RecastIR/forge/actions/runs/48425406448/job/148759267894"
+          }
+        ],
+        "historical_assigned_job_seconds": 5993,
+        "historical_macos_job_seconds": 5126,
+        "counts_as_new_int2b_consumption": false
+      },
+      {
+        "scope": "PR #97",
+        "head_revision": "7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf",
+        "base_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+        "actual_tested_revision": "0476ca01e6f2a508dec56ed28c8ab5f6dc2f8c00",
+        "run_id": 48438425888,
+        "attempt": 1,
+        "event": "pull_request",
+        "conclusion": "failure",
+        "source_url": "https://github.com/RecastIR/forge/actions/runs/48438425888",
+        "job_conclusions": {
+          "success": 12,
+          "failure": 2,
+          "skipped": 2
+        },
+        "failed_jobs": [
+          {
+            "name": "macos-dev",
+            "id": 148785348707,
+            "url": "https://github.com/RecastIR/forge/actions/runs/48438425888/job/148785348707"
+          },
+          {
+            "name": "regression-gate",
+            "id": 148803262796,
+            "url": "https://github.com/RecastIR/forge/actions/runs/48438425888/job/148803262796"
+          }
+        ],
+        "historical_assigned_job_seconds": 5462,
+        "historical_macos_job_seconds": 4579,
+        "counts_as_new_int2b_consumption": false
+      }
+    ],
+    "publication_requirements": {
+      "PR #95": "Establish applicable publication requirements for the unchanged reviewed audit after BUILD.0d; skipped CI is not success.",
+      "PR #96": "Resolve applicable publication evidence after BUILD.0d; the original Sanitize/regression failure remains a failure at its original producer.",
+      "PR #97": "Scoped approval, canonical finalization, actual integrated main, audit identity checks, runner coordination and applicable final-head checks remain required.",
+      "int2b_preparation_publication": "Documentation-only [skip ci] hold to reserve BUILD.0d native priority; no passing final-head check claimed."
+    },
+    "build0d_coordination": {
+      "active_task_slots": [
+        "INT.2b",
+        "BUILD.0d"
+      ],
+      "hosted_macos_priority": "BUILD.0d",
+      "observed_publication": {
+        "published_matching_prs": [],
+        "matching_branch_found": false,
+        "open_pr_numbers": [
+          95,
+          96,
+          97
+        ],
+        "status": "No published BUILD.0d PR or branch identified at cutoff; task may be active unpublished."
+      },
+      "observed_queue": {
+        "in_progress": 0,
+        "queued": 0,
+        "scope": "repository Actions run endpoints",
+        "limitation": "No knowledge of unpublished BUILD.0d work; this is not coordination consent."
+      },
+      "runner_allocation_coordinated_for_int2b": false,
+      "ordinary_int2b_workflow_requested": false,
+      "shared_applicability_reconciliation": "Inspect actual BUILD.0d changes only after its validated and authorized integration; preserve original producer identities and do not regenerate qualification metadata independently."
+    },
+    "readiness": {
+      "architecture_acceptance": "Ready for scoped review; 0 accepted / 12 pending.",
+      "publication": "Local documentation preparation only; ordinary final-head checks outstanding.",
+      "merge": "Blocked; separate audit and #97 merge authorizations outstanding.",
+      "int3": "Handoff prepared; start blocked on the agreed integration boundary.",
+      "controlled_sequence_source": "integration-readiness.md#controlled-integration-sequence"
+    },
+    "handoff": {
+      "capability_rows_preserved": 132,
+      "independently_deliverable_bounded_slices": 6,
+      "conditions_preserved": true,
+      "candidate": "upstream zlib adler32_z, subject to INT.3 selection and actual compiled-binary inventory",
+      "candidate_built": false,
+      "final_schedule_established": false,
+      "int3_started": false
+    },
+    "new_consumption": {
+      "ordinary_workflows": 0,
+      "dedicated_workflows": 0,
+      "hosted_reruns": 0,
+      "hosted_runner_minutes": 0,
+      "native_executions": 0,
+      "artifact_downloads": 0,
+      "application_builds": 0,
+      "additional_development_tracks": 0
+    },
+    "document_validation": {
+      "reviewed_revision": "7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf",
+      "status": "passed",
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "original_findings": 30,
+        "reconciliation_items": 23,
+        "decision_dispositions": 12,
+        "capability_rows": 132,
+        "scenario_sections": 26,
+        "register_edges": 26,
+        "planning_edges": 46,
+        "canonical_owner_files": 15,
+        "evidence_files": 7,
+        "markdown_files": 14,
+        "local_links_fragments": 286,
+        "immutable_references": 271,
+        "immutable_distinct_objects": 35,
+        "other_external_urls_enumerated": 77,
+        "changed_paths": 11
+      },
+      "checked_paths": [
+        "docs/README.md",
+        "docs/research/architecture-integration/int2/README.md",
+        "docs/research/architecture-integration/int2/architecture-amendments.md",
+        "docs/research/architecture-integration/int2/baseline.md",
+        "docs/research/architecture-integration/int2/coverage.md",
+        "docs/research/architecture-integration/int2/decision-register.md",
+        "docs/research/architecture-integration/int2/int3-handoff.md",
+        "docs/research/architecture-integration/int2/qualification-reconciliation.md",
+        "docs/research/architecture-integration/int2/reconciliation.json",
+        "docs/research/architecture-integration/int2/reconciliation.md",
+        "docs/research/architecture-integration/int2/integration-readiness.md"
+      ],
+      "all_prior_top_level_json_values_preserved": true,
+      "finalization_checklist_rows": 15,
+      "independent_canonical_review": "Passed after D02 PATCH and D12 authority mapping corrections; all prior JSON preserved.",
+      "command": "python /workspace/scratch/77132f011402/int2b-evidence-check/validate_documents.py",
+      "one_off_script_sha256": "0286165bde0c233df98649e4f2debe6ac95cdecfc5bcfc741124754cac140ff0",
+      "resources": {
+        "wall_seconds": 0.5861569010000949,
+        "process_cpu_seconds": 0.396534358,
+        "child_cpu_seconds": 0.19890799999999997,
+        "max_rss_kib": 30012
+      },
+      "limitations": [
+        "Read-only document and Git-object validation; no native, current-source qualification, build or workflow execution.",
+        "Other external URLs are enumerated, not generically crawled.",
+        "Markdown link parser covers explicit inline links; no reference-style link syntax was expected in these scoped documents."
+      ]
+    }
   }
 }

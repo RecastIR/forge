@@ -12,9 +12,10 @@ The production profile remains **Windows x64 to native macOS ARM64 AOT** with
 immutable executable content, the existing single-chain managed execution
 restriction, and independent fail-closed qualification. The assignment explicitly
 authorizes application-driven delivery within architectural correctness
-boundaries and a maximum of two active development tasks project-wide. INT.2 is
-the sole task in this reconciliation; its independent document and evidence
-reviews do not launch additional implementation tracks.
+boundaries and a maximum of two active development tasks project-wide. The
+current INT.2b preparation shares those two slots with BUILD.0d, which has
+priority for hosted macOS qualification. Independent document and evidence
+reviews within INT.2b do not launch additional development tracks.
 
 The result comprises **30 original findings mapped to 23 reconciliation items,
 12 decision entries, 15 owning-document amendments, 26 scenario walkthroughs,
@@ -40,6 +41,41 @@ keeps the earlier status and distinguishes PR #96's failed publication checks.
 All twelve material decision scopes remain explicitly pending approval. Neither
 audit is changed, and the 132-capability handoff remains intact. Integration and
 ordinary publication readiness are tracked separately from evidence success.
+
+## INT.2b acceptance and integration checkpoint
+
+The INT.2b assignment records that INT.2a's evidence-preservation correction
+passed maintainer review and explicitly withholds architectural approval by
+assignment. At the December 9,
+2026 approval check, no separate D01–D12 approval was present in the task or
+PR #97 discussion/reviews. **All twelve decisions remain pending; zero
+canonical amendments have been promoted by INT.2b.** The
+[acceptance record](decision-register.md#int2b-approval-checkpoint) supplies the
+precise approval target, owners, conditions and separately retained obligations.
+The [amendment finalization checklist](architecture-amendments.md#int2b-finalization-checklist)
+identifies the older in-document requirements that must be scoped or superseded
+after approval, as well as the prepared sections to promote.
+
+The documented offline procedure was executed again: all eight historical EXEC
+comparisons pass with 40 matches and byte-identical original/retained replay
+results. All four package and 815 member identities, six checksum entries and
+both reviewed audit trees pass; the seven retained evidence files are unchanged.
+No current native qualification follows from this historical replay.
+
+Current publication results remain distinct: main run 48426558754 passed;
+#95 has no ordinary run; #96 run 48425406448 failed in Sanitize; and #97 run
+48438425888 failed in Dev. Both failed native jobs timed out in
+`compilation_scalability_summary`, with additional failed downstream publication
+steps recorded in the [chronological addendum](qualification-reconciliation.md#int2b-publication-status-addendum).
+BUILD.0d owns that correction. This documentation publication uses `[skip ci]`
+to reserve its runner priority; it supplies no passing final-head check.
+
+The [integration-readiness record](integration-readiness.md) distinguishes
+architecture acceptance, publication, merge and INT.3 readiness and records the
+eleven-step controlled sequence. Preparation is ready for scoped approval;
+architectural acceptance, canonical promotion, BUILD.0d integration, applicable
+audit/final-head checks and separate merge authorizations remain outstanding.
+INT.3 has not begun.
 
 ## Inputs and authority
 
@@ -146,6 +182,7 @@ assigned here.
 | [reconciliation.json](reconciliation.json) | Machine-readable bidirectional register with original severity/confidence and scoped dependencies |
 | [qualification-reconciliation.md](qualification-reconciliation.md) | Exact runs, artifact provenance, historical restoration, applicability and outstanding observations |
 | [evidence-preservation.md](evidence-preservation.md) | Durable original inputs/results, offline replay, identity controls and retention limits |
+| [integration-readiness.md](integration-readiness.md) | Current acceptance/publication/merge/INT.3 gates, BUILD.0d coordination and controlled integration sequence |
 | [decision-register.md](decision-register.md) | Authority, recommendations, alternatives, consequences and acceptance status |
 | [architecture-amendments.md](architecture-amendments.md) | Changes prepared in existing owner contracts and remaining obligations |
 | [simplification.md](simplification.md) | Retain, simplify or defer each proposed mechanism with its trigger and guarantees |
@@ -163,11 +200,14 @@ Unresolved empirical questions can remain open only with their affected profile
 restricted and their experiment prerequisites recorded. This package provides
 INT.3 input; it is not an accepted roadmap or authorization to start new tracks.
 
-After maintainer approval, merge INT.1a and INT.1b to preserve their independent
-snapshots, reconcile this branch against the resulting main, verify both audit
-directory tree identities, and record accepted decisions in this same PR.
-Complete the applicable publication checks and obtain explicit authorization
-before merging INT.2. Leave this PR draft and unmerged until then.
+Follow the current [controlled sequence](integration-readiness.md#controlled-integration-sequence):
+record scoped architectural acceptance and finalize its owner amendments, then
+complete BUILD.0d's validation and authorized integration before settling the
+audit publication requirements. Obtain separate authorization before merging
+either audit. Reconcile this branch against the actual resulting main, verify
+both audit trees and final scope, complete applicable final-head checks and
+obtain separate authorization before merging INT.2. Leave #97 draft and
+unmerged until then.
 
 INT.2 requests no dedicated workflow, rerun, native qualification or campaign.
 Its original reviewed publication commit used `[skip ci]` to avoid new native execution under this

@@ -282,3 +282,121 @@ capability parser omitted two taxonomy prefixes; using the full exact-ID grammar
 confirmed all 132 rows without editing any capability. `git diff --check` and
 all six retained-file checksum checks pass. No native build or broad test suite
 was required for this documentation/evidence-only delta.
+
+## INT.2b validation and resources
+
+INT.2b prepares acceptance and controlled integration from reviewed
+`7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`. It does not infer architectural
+approval from the task, evidence-review outcome or CI. All twelve current
+decision records identify the exact recommended scope, null accepted scope /
+approval reference / date, conditions/exclusions, separate implementation and
+qualification obligations, empirical questions and existing authoritative
+owners. The fifteen owner documents remain unchanged while approval is absent.
+
+### Evidence integrity and exact documented replay
+
+The shell block in [evidence-preservation.md](evidence-preservation.md) was
+extracted unchanged and executed from the repository root with `bash -x`, with
+inherited `FORGE_*` and `GITHUB_*` variables removed. The exact extracted block
+has SHA-256
+`8a911295c81d9caec3f2dc31e5d04df63a411593a52390962e347d9cd61a93cd`.
+It uses a clean temporary directory and only committed retained evidence and
+historical source prerequisites. No native executable or hosted artifact
+download is part of that procedure.
+
+| Check | Result |
+| --- | --- |
+| Retained package identities | Four ZIP sizes/digests and exact member sets pass: retirement 677, historical sources 26, supporting 60, original replay 52; total 815 members. |
+| Top-level and source identities | All six committed checksum entries, 24 historical source Git blob IDs and two raw producer commit IDs pass. |
+| Complete original regression archives | All three retained complete ZIP digests and all 15 nested original report-member hashes pass. |
+| Historical comparison matrix | 8/8 pass, each with 40 matches and 36 native records; every new output byte-identical to both its original INT.2 output and retained INT.2a replay. |
+| Post-replay integrity | All 703 extracted retirement/source members rechecked; all seven retained files unchanged before/after. Original negative-control outputs preserved; controls not rerun. |
+| Audit preservation | Reviewed INT.1a tree `8aa97ac5f7232dba8c58e892b216721878f6d860` and INT.1b tree `fbdadf7ee34534ce620316b427f083c69eeea9ff` match exactly. Neither audit branch or directory edited. |
+
+The machine-readable `int2b.offline_replay` record in
+[reconciliation.json](reconciliation.json) retains the four package/seven file
+identities, eight original/new output digests, procedure identity, results,
+resources and limits. The original owner packages, preservation JSON, validation
+JSON and checksums are not rewritten. The original comparator's historical
+selection limitation remains: verify package/member identities and compare
+against the pinned original result. Historical replay does not establish
+current-source native qualification or recover omitted original container
+archives. No additional comparator or evidence framework was introduced.
+
+### Document, authority and integration checks
+
+The bounded check compares all previous JSON fields with reviewed INT.2a,
+including every original finding/item and the complete historical `int2a`
+checkpoint. It verifies current acceptance-field completeness and consistency
+with the Markdown scope/obligation tables, all capability IDs and byte-preserved
+rows, scenarios, both dependency DAGs, owner paths, audit tree identities,
+Markdown tables/links/fragments, immutable Git source references and diff scope.
+The one-off document check remains outside the repository; it is not a
+qualification validator or another architectural authority.
+
+The integrated document check **passed** with no warnings or errors:
+
+| Check | Verified result |
+| --- | --- |
+| Prior register preservation | All 15 prior top-level values unchanged, including 30 originals, 23 items, severity/confidence, reverse links and the complete INT.2a checkpoint. |
+| Current decision records | All 12 unique D01–D12 records match the Markdown scopes/obligations and keep null acceptance fields; authoritative owners resolve. |
+| Capability and scenario preservation | All 132 capability rows byte-identical to reviewed INT.2a and exact IDs match immutable #96; all 26 scenarios and their complete document unchanged. |
+| Dependencies | Original 26-edge reconciliation DAG and 46-edge typed planning DAG unchanged and acyclic. |
+| Owners and historical data | All 15 canonical owner documents and seven retained evidence files byte-identical to reviewed INT.2a; both audit trees match. |
+| Scoped documentation references | 286 local links/fragments and 271 immutable references to 35 distinct Git path objects resolve. Other external URLs enumerated, not generically crawled. |
+| Formatting | Valid JSON, consistent Markdown table widths/newlines, and `git diff --check 7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf` pass. |
+| Publication scope | Exactly 11 documentation/JSON paths: ten in the existing INT.2 directory, including the new readiness record, plus pending-status navigation in docs/README.md. No owner contract, evidence package, audit snapshot, code, workflow, test or qualification registry changes. |
+
+The one-off command was
+`python /workspace/scratch/77132f011402/int2b-evidence-check/validate_documents.py`.
+It used 0.586156901 seconds wall, 0.396534358 process CPU and 0.198908 child CPU,
+with 30,012 KiB maximum RSS. Its scope and limitations are retained under
+`int2b.document_validation` in the machine-readable register. A final narrow
+link/whitespace pass after inserting this measured record checks the publication
+tree; it does not repeat historical replay or add native work.
+
+Independent canonical review checked all fifteen finalization locations,
+including incompatible older tables/global statuses. It found and corrected a
+missing PATCH owner in D02 and an analytical-map link incorrectly listed as a
+canonical owner in D12's new JSON. A one-off evidence check initially expected
+internal ZIP checksum files; inspection established that the existing
+`int2a-preservation.json` owns the exact member inventory, and validation used
+that unchanged manifest. No historical evidence or acceptance predicate was
+modified to make a check pass.
+
+The [readiness record](integration-readiness.md) preserves all eleven integration
+steps and separates four statuses. Actual-main reconciliation and final accepted
+owner consistency cannot be completed before approval, BUILD.0d integration and
+the independently authorized audit merges. The historical conflict-free
+simulation is not counted as those actual operations. No PR was merged.
+
+### Measured resources and deliberately unperformed work
+
+| Measured phase | Wall seconds | CPU seconds | Maximum RSS |
+| --- | ---: | ---: | ---: |
+| Exact published shell procedure, including extraction, checksums, eight comparators and eight original-result comparisons | 0.991192415 | 0.989376 child CPU | 22,124 KiB child maximum |
+| Integrity/replay coordinator, including the preceding shell interval | 1.123740546 | 0.130334507 process CPU | 22,124 KiB |
+| Separate nested original-regression archive verification | 0.125647919 | 0.125645169 process CPU | 38,048 KiB |
+
+The coordinator's wall interval includes the shell replay; do not add those as
+disjoint phases. These are measured bounded checks, not total task duration.
+No C++ formatting/lint, compiler/runtime build, sanitizer execution or native
+test suite was run: this delta changes documentation only, and the task requires
+bounded local validation without additional native work. Markdown/JSON and
+whitespace checks are recorded above. The recurring compilation timeout was
+not reproduced or investigated in INT.2b; BUILD.0d owns that work.
+
+**New INT.2b hosted allocations, ordinary workflows, dispatches, reruns, native
+executions, artifact downloads, application builds and additional tracks: zero.**
+Documentation publication uses `[skip ci]` to preserve BUILD.0d's runner
+priority. Final-head ordinary checks remain outstanding, not passed.
+
+The live CI inspection only reads historical runs. Its final allocation counts
+also complete the earlier INT.2a in-progress accounting, without changing the
+earlier cutoff: run 48438425888 assigned 14 jobs and consumed 5,462 aggregate
+observed job-seconds, of which 4,579 were macOS job-seconds. Main run 48426558754
+had 16 assigned jobs / 5,927 job-seconds / 4,941 macOS job-seconds; #96 run
+48425406448 had 14 / 5,993 / 5,126 respectively. Skipped jobs with no runner are
+excluded. These start/end elapsed sums are neither CPU nor billed time, and
+none is new INT.2b consumption. Exact failures and producers are in the
+[publication addendum](qualification-reconciliation.md#int2b-publication-status-addendum).
