@@ -24,7 +24,7 @@ CORRECTED_SOURCE_PATHS = {"tests/differential/campaign_evidence.py", "tests/diff
 REFERENCE_STAGE_OWNER = "docs/research/guest-instruction-qualification/execution_evidence.py"
 
 
-def source_paths(*, historical=False):
+def source_paths(*, historical=False, owned=True):
     sys.path.insert(0, str(campaign.ROOT / "docs/research/cpu3d-sequences"))
     import capture_producer
     paths = set(capture_producer.source_paths())
@@ -41,6 +41,8 @@ def source_paths(*, historical=False):
                   "docs/research/guest-instruction-qualification/pilot.py",
                   "docs/research/guest-instruction-qualification/pilot.s",
                   "docs/research/cpu3f-scalability/capture_campaign.py"))
+    if owned and not historical:
+        paths.update(("tests/differential/process_owner.py", "tests/benchmarks/compilation/profile_ownership.py"))
     if not historical:
         paths.add(REFERENCE_STAGE_OWNER)
     return sorted(paths)
@@ -677,7 +679,12 @@ def validate(directory, *, check_sources=True):
     campaign.require(report_path.stat().st_size <= campaign.MAX_REPORT_BYTES, "campaign report storage budget exceeded")
     report = json.loads(report_path.read_bytes())
     historical = report.get("schema") == "forge.cpu3f-experiment.v1"
-    campaign.require(historical or report.get("schema") == "forge.cpu3f-experiment.v2", "unknown campaign evidence schema")
+    owned = report.get("schema") == "forge.cpu3f-experiment.v3"
+    campaign.require(owned or historical or report.get("schema") == "forge.cpu3f-experiment.v2",
+                     "unknown campaign evidence schema")
+    if not historical and not owned:
+        campaign.require(report["sources"]["docs/research/cpu3f-scalability/capture_campaign.py"]["sha256"] ==
+                         "a4018272240f6885f6bcc74a1a9c0fff78cba7a4a8a97feb90054cd9621e4732", "historical v2 schema requires the reviewed v2 producer")
     if historical:
         campaign.require(report.get("source_revision") == ORIGINAL_PRODUCER,
                          "historical campaign schema is restricted to its exact producing revision")
@@ -691,7 +698,7 @@ def validate(directory, *, check_sources=True):
         campaign.require(record["path"] == name, "artifact catalog key differs")
         payload_bytes += len(artifact(directory, record))
     campaign.require(payload_bytes <= 64 * 1024 * 1024, "retained artifact budget exceeded")
-    campaign.require(set(report["sources"]) == set(source_paths(historical=historical)), "incomplete producer/reference source scope")
+    campaign.require(set(report["sources"]) == set(source_paths(historical=historical, owned=owned)), "incomplete producer/reference source scope")
     stage_bindings(report)
     if check_sources:
         from evidence_revisions import History
@@ -788,7 +795,7 @@ def validate(directory, *, check_sources=True):
         for configuration, result in case["executions"].items():
             derived = campaign.validate_matrix(definition, result["rows"])
             if "batches" in result:
-                derived = execution.validate_batch_evidence(definition, result)
+                derived = execution.validate_batch_evidence(definition, result, require_cleanup=owned)
                 require_artifact(report, result["executable"])
                 executable = result["executable"]["path"]
                 campaign.require(all(Path(row["executable"]).name == executable for row in result["batches"]),

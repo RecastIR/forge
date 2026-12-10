@@ -91,7 +91,7 @@ class CampaignExperiment(inspect_ir.Experiment):
                          args.producer_build_record.resolve())
         self.args = args
         self.definitions_by_tag = {}
-        self.report.update(schema="forge.cpu3f-experiment.v2", definitions=[], failures=[],
+        self.report.update(schema="forge.cpu3f-experiment.v3", definitions=[], failures=[],
                            stage_receipts=[], preparations={}, tools={}, images={},
                            generation={"tier": args.tier, "count": args.count, "seed": args.seed, "mode": args.mode},
                            capture_directory=str(self.output),
@@ -553,6 +553,11 @@ def main():
                         for case in experiment.report["cases"] for config in
                         ("unicorn", "native-linux-x64", "forge-linux-baseline", "forge-linux-o2"))
         experiment.report["status"] = "supplemental-complete" if completed else "incomplete-or-failed"
+    except KeyboardInterrupt as error:
+        experiment.report.update(status="failed", failure=str(error) or "campaign interrupted")
+        if hasattr(error, "batch_result"):
+            experiment.report["interrupted_execution"] = error.batch_result
+        raise
     except (OSError, ValueError, AssertionError, subprocess.SubprocessError) as error:
         experiment.report.update(status="failed", failure=str(error))
     finally:

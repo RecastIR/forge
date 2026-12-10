@@ -111,8 +111,9 @@ def run_case(forge, manifest, config, work):
         stages[stage] = "passed"
 
         stage = "execution"
-        actual = native.execute(executable, case["args"], work, require_zero=False)
-        report["native_exit_code"] = actual.exit_code
+        retirement = {}
+        actual = native.execute(executable, case["args"], work, require_zero=False, retirement=retirement)
+        report.update(native_exit_code=actual.exit_code, execution_outcome="completed", cleanup=retirement)
         stages[stage] = "passed"
 
         stage = "comparison"
@@ -121,9 +122,13 @@ def run_case(forge, manifest, config, work):
             raise ValueError("\n".join(map(describe, mismatches)))
         stages[stage] = "passed"
         report["status"] = "passed"
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (Exception, KeyboardInterrupt) as error:
+        report.update(native.failure_facts(error))
         stages[stage] = "failed"
         report.update(status="failed", failure_stage=stage, diagnostic=str(error))
+        if isinstance(error, KeyboardInterrupt):
+            (work / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            raise
     (work / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 

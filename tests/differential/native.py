@@ -1,14 +1,13 @@
 """Compile a generated module through the Forge CMake project and observe its harness."""
-from contextlib import contextmanager, nullcontext, suppress
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
-import errno
 import os
 from pathlib import Path
 import platform
 import selectors
 import shutil
-import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -18,6 +17,7 @@ from manifests import SUITE
 
 from docker_wine import EXECUTION_TIMEOUT
 from protocol import STREAM_LIMIT
+from process_owner import CleanupFailure, ProcessOwner
 
 current_worker = ContextVar("differential_worker", default=None)
 
@@ -35,21 +35,6 @@ class ExecutionFailure(ValueError):
         super().__init__(message)
         self.outcome = outcome
         self.status = status
-
-
-def kill_group(process):
-    with suppress(ProcessLookupError):
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-            return
-        except PermissionError as error:
-            if error.errno != errno.EPERM or platform.system() != "Darwin":
-                raise
-        # macOS can report EPERM when the only group member is exiting.
-        # Reap it if possible, then signal the group again for any descendants.
-        with suppress(subprocess.TimeoutExpired):
-            process.wait(timeout=0.1)
-        os.killpg(process.pid, signal.SIGKILL)
 
 
 class ActiveProcesses:
@@ -73,38 +58,104 @@ class ActiveProcesses:
         with self.lock:
             self.cancelled = True
             for process in self.processes:
-                kill_group(process)
+                process.terminate_group()
 
 
 @contextmanager
 def supervised(args, **options):
     worker = current_worker.get()
     stop = worker.stop if worker is not None else None
-    with subprocess.Popen(args, start_new_session=True, **options) as process:
-        try:
-            if stop is not None:
-                stop.add(process)
-            yield process
-        finally:
-            if stop is not None:
+    try:
+        process = ProcessOwner(args, **options)
+    except BaseException as error:
+        error.launch_failed = True
+        if not hasattr(error, "cleanup"):
+            error.cleanup = {"status": "not_applicable"}
+        raise
+    primary = None
+    try:
+        if stop is not None:
+            stop.add(process)
+        yield process
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        cleanup = process.close()
+        if stop is not None:
+            try:
                 stop.remove(process)
-            kill_group(process)
-            process.wait()
+            except Exception as error:
+                cleanup["status"] = "unconfirmed"
+                cleanup["errors"].append(f"active-process registration release: {error}")
+        if primary is not None:
+            primary.cleanup = cleanup
+        if cleanup["status"] != "confirmed":
+            failure = CleanupFailure(cleanup)
+            if primary is None:
+                raise failure
+            primary.add_note(str(failure))
+            try:
+                print(str(failure), file=sys.stderr)
+            except (OSError, ValueError) as output_error:
+                primary.add_note(f"could not print cleanup diagnostic: {output_error}")
 
 
-def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT):
+def confirmed_cleanup(cleanup, status):
+    return (isinstance(cleanup, dict) and cleanup.get("status") == "confirmed"
+            and type(cleanup.get("group")) is int and cleanup["group"] > 0
+            and cleanup.get("exit_observed") is True and cleanup.get("direct_reaped") is True
+            and cleanup.get("group_empty") is True and cleanup.get("errors") == []
+            and type(status) is int and type(cleanup.get("returncode")) is int and cleanup["returncode"] == status)
+
+
+def failure_facts(error):
+    """Recover the owned attempt through phase/configuration diagnostic wrappers."""
+    while error is not None:
+        cleanup = getattr(error, "cleanup", None)
+        if cleanup is not None or isinstance(error, ExecutionFailure):
+            status = getattr(error, "status", None)
+            if cleanup and cleanup.get("exit_observed") and cleanup["direct_reaped"]:
+                status = cleanup["returncode"]
+            if isinstance(error, ExecutionFailure):
+                outcome = error.outcome
+            elif isinstance(error, CleanupFailure):
+                outcome = ("unknown" if status is None else "signaled" if status < 0
+                           else "nonzero_exit" if status else "completed")
+            elif isinstance(error, KeyboardInterrupt):
+                outcome = "interrupted"
+            elif isinstance(error, subprocess.TimeoutExpired):
+                outcome = "timeout"
+            elif getattr(error, "launch_failed", False):
+                outcome = "unavailable"
+            else:
+                outcome = "observer_failure"
+            facts = dict(execution_outcome=outcome, native_process_status=status, cleanup=cleanup,
+                         original_diagnostic=str(error), error_type=type(error).__name__)
+            if hasattr(error, "stream_errors"):
+                facts["stream_errors"] = error.stream_errors
+            return facts
+        error = error.__cause__
+    return {}
+
+
+def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT, check=False):
     with supervised(args, stdout=stdout, stderr=stderr) as process:
-        return process.wait(timeout=timeout)
+        status = process.wait(timeout=timeout)
+        if check and status:
+            raise ExecutionFailure("signaled" if status < 0 else "nonzero_exit", f"{args[0]} exited {status}", status)
+        return status
 
 
 def command(args, log, stdout=None, *, timeout=COMMAND_TIMEOUT):
     with log.open("ab") as errors, (stdout.open("wb") if stdout else nullcontext(errors)) as output:
-        status = command_status(args, output, errors, timeout=timeout)
-    if status:
-        with log.open("rb") as stream:
-            stream.seek(max(0, log.stat().st_size - 4096))
-            tail = stream.read().decode("utf-8", "backslashreplace")
-        raise ValueError(f"{args[0]} exited {status} ({log.name})\n{tail}")
+        try:
+            command_status(args, output, errors, timeout=timeout, check=True)
+        except ExecutionFailure as error:
+            with log.open("rb") as stream:
+                stream.seek(max(0, log.stat().st_size - 4096))
+                tail = stream.read().decode("utf-8", "backslashreplace")
+            raise ValueError(f"{error} ({log.name})\n{tail}") from error
 
 
 def configure(tree, config, args):
@@ -189,7 +240,7 @@ class SuiteBuild:
 
     def prepare(self):
         if self.error is not None:
-            raise ValueError(self.error)
+            raise ValueError(str(self.error)) from self.error
         if not self.configured:
             try:
                 self.tree.mkdir(parents=True)
@@ -202,8 +253,8 @@ class SuiteBuild:
                 inputs.extend(Path(line) for line in inventory.read_text().splitlines() if line)
                 self.identities = {path: file_identity(path) for path in inputs}
             except (OSError, ValueError) as error:
-                self.error = f"native configuration failed ({self.configuration_log}): {error}"
-                raise ValueError(self.error) from error
+                self.error = ValueError(f"native configuration failed ({self.configuration_log}): {error}")
+                raise self.error from error
             self.configured = True
         elif changed := self.changed_input():
             raise ValueError(f"native configuration input changed during this suite: {changed}")
@@ -348,8 +399,9 @@ def build_targets(tree, target, ir, harness, work, config, variant, timings=None
     return executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
 
-def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_LIMIT, require_zero=True):
+def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_LIMIT, require_zero=True, retirement=None):
     streams = {"stdout": bytearray(), "stderr": bytearray()}
+    primary = process = None
     try:
         with tempfile.TemporaryDirectory(dir=work) as cwd, supervised(
                 [executable, *args], cwd=cwd, stdin=subprocess.DEVNULL,
@@ -382,7 +434,24 @@ def execute(executable, args, work, *, timeout=EXECUTION_TIMEOUT, limit=STREAM_L
                 raise ExecutionFailure("signaled", f"native harness terminated by signal {-status}", status)
             if require_zero and status:
                 raise ExecutionFailure("harness_error", f"native harness exited {status}", status)
+    except BaseException as error:
+        primary = error
+        raise
     finally:
+        stream_errors = []
         for name, data in streams.items():
-            (work / (name + ".bin")).write_bytes(data)
+            try:
+                (work / (name + ".bin")).write_bytes(data)
+            except OSError as error:
+                stream_errors.append(f"{name}.bin: {error}")
+        if stream_errors:
+            if primary is None:
+                primary = ExecutionFailure("completed", "could not retain native output", status)
+                primary.cleanup = process.cleanup
+                primary.stream_errors = stream_errors
+                raise primary
+            primary.stream_errors = stream_errors
+            primary.add_note("; ".join(stream_errors))
+    if retirement is not None:
+        retirement.update(process.cleanup)
     return Observation(status, bytes(streams["stdout"]), bytes(streams["stderr"]))

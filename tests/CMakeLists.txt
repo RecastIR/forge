@@ -632,9 +632,9 @@ endif()
 add_test(NAME executable_readiness COMMAND "${Python3_EXECUTABLE}" -B
   "${executable_test}" readiness "${fixtures}" "$<TARGET_FILE:forge>")
 set_tests_properties(executable_readiness PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
-foreach(suite metadata dependencies malformed cli discovery lift guest_imports)
+foreach(suite metadata dependencies malformed cli discovery guest_imports)
   set(script test_inspect.py)
-  if(suite MATCHES "^(discovery|lift)$")
+  if(suite STREQUAL "discovery")
     set(script test_functions.py)
   elseif(suite STREQUAL "guest_imports")
     set(script test_imports.py)
@@ -644,6 +644,17 @@ foreach(suite metadata dependencies malformed cli discovery lift guest_imports)
     "$<TARGET_FILE:forge>" "${fixtures}" "${llvm-readobj}")
   set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
 endforeach()
+# All groups consume the same immutable PE fixture. The lock preserves one
+# active lift process while unrelated CTests can use the remaining workers.
+foreach(suite lift_general lift_cyclic_state lift_writable_code)
+  add_test(NAME ${suite} COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_functions.py" ${suite}
+    "$<TARGET_FILE:forge>" "${fixtures}" "${llvm-readobj}")
+  set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK lift_cli)
+endforeach()
+set_tests_properties(lift_general PROPERTIES TIMEOUT 75)
+set_tests_properties(lift_cyclic_state PROPERTIES TIMEOUT 55)
+set_tests_properties(lift_writable_code PROPERTIES TIMEOUT 50)
 set_property(TEST guest_imports APPEND PROPERTY ENVIRONMENT "LLVM_DIR=${LLVM_DIR}")
 add_test(NAME provider_pair_boundary COMMAND "${Python3_EXECUTABLE}" -B "${provider_pair_test}" forge
   "$<TARGET_FILE:forge>" "${fixtures}")

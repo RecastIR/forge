@@ -681,6 +681,7 @@ class NativeDifferentialTests(unittest.TestCase):
                         with self.subTest(config=config, variant=variant, mode=mode):
                             with self.assertRaises(diff.native.ExecutionFailure) as raised:
                                 diff.native.execute(exe, ["0", mode], output)
+                            self.assertEqual(raised.exception.cleanup["status"], "confirmed")
                             self.assertEqual((raised.exception.outcome, raised.exception.status),
                                              ("signaled", -signal.SIGTRAP))
 
@@ -784,6 +785,9 @@ class NativeDifferentialTests(unittest.TestCase):
         output = OUTPUT / name
         self.assertEqual(diff.run("debug", fixture, binaries=binaries, output=output, forge=self.forge), 1)
         report = diff.read_json(output / "debug" / fixture / "result.json")
+        for attempt in (report, *report.get("variants", {}).values()):
+            if attempt.get("cleanup") is not None:
+                self.assertEqual(attempt["cleanup"]["status"], "confirmed", attempt)
         self.assertEqual(report["failure_categories"], [category])
         return report
 
@@ -1039,6 +1043,11 @@ class NativeDifferentialTests(unittest.TestCase):
                 work = output / "debug" / WEIGHTED
                 report = diff.read_json(work / "result.json")
                 self.assertEqual(report["status"], "passed")
+                # Each invocation owns a fresh kernel group. Compare every
+                # retirement fact after validating that invocation's group ID.
+                for row in report["variants"].values():
+                    self.assertTrue(diff.native.confirmed_cleanup(row["cleanup"], row["native_exit_code"]))
+                    del row["cleanup"]["group"]
                 observations.append((report["binary_sha256"], report["forge_sha256"], report["reference"],
                                      (work / "generated/lifted.ll").read_bytes(), report["variants"],
                                      [(work / v / file).read_bytes() for v in diff.VARIANTS
@@ -1058,7 +1067,7 @@ class NativeDifferentialTests(unittest.TestCase):
             return source[:start] + "true" + source[end:]
 
         execute = diff.native.execute
-        with patch.object(diff.native, "execute", lambda exe, args, work: execute(exe, args, work, timeout=1)):
+        with patch.object(diff.native, "execute", lambda exe, args, work, **capture: execute(exe, args, work, timeout=1, **capture)):
             report = self.modified_ir("control_flow/counted_sum", "closed-loop", "native_execution_failure",
                                       close_loop, only="baseline")
         self.assertEqual(report["variants"]["baseline"]["execution_outcome"], "timeout")
@@ -1066,7 +1075,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def test_harness_failure(self):
         execute = diff.native.execute
-        with patch.object(diff.native, "execute", lambda exe, args, work: execute(exe, ["invalid", "1"], work)):
+        with patch.object(diff.native, "execute", lambda exe, args, work, **capture: execute(exe, ["invalid", "1"], work, **capture)):
             report = self.negative("invalid-operands", "native_execution_failure")
         self.assertIn("exited 2", report["diagnostic"])
         for evidence in report["variants"].values():
@@ -1120,7 +1129,7 @@ class MandatoryResult(unittest.TextTestResult):
     def addError(self, test, error):
         super().addError(test, error)
         if self.records:
-            self.records[-1]["status"] = "error"
+            self.records[-1].update(status="error", **diff.native.failure_facts(error[1]))
 
     def addSkip(self, test, reason):
         super().addSkip(test, reason)
@@ -1130,7 +1139,7 @@ class MandatoryResult(unittest.TextTestResult):
     def addSubTest(self, test, subtest, error):
         super().addSubTest(test, subtest, error)
         if error is not None:
-            self.records[-1]["status"] = "failed"
+            self.records[-1].update(status="failed", **diff.native.failure_facts(error[1]))
 
 
 def run_mandatory(forge):

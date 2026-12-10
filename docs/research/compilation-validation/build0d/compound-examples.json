@@ -1,0 +1,139 @@
+{
+  "reviewed": "c08443b6c6a1408dc38dcc30eb1bb06318019f6f",
+  "corrected": "386460ba977b8680e3f1c0ea65496afda667c76c",
+  "method": "Real disposable command, test fixture in place of native build, denial injected only on signal zero. The isolated reviewed example adapts kqueue descriptor lifetime solely to expose its next reporting boundary.",
+  "before-raw": {
+    "nonzero": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "status": "infrastructure_failure",
+      "diagnostic": "'select.kqueue' object does not support the context manager protocol",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    },
+    "timeout": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "execution_outcome": "timeout",
+      "status": "infrastructure_failure",
+      "diagnostic": "native execution timeout",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    }
+  },
+  "before-isolated": {
+    "nonzero": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "status": "infrastructure_failure",
+      "diagnostic": "differential cleanup unconfirmed (command returncode=7): group absence probe: injected absence probe denial",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    },
+    "timeout": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "execution_outcome": "timeout",
+      "status": "infrastructure_failure",
+      "diagnostic": "native execution timeout",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    }
+  },
+  "after-final": {
+    "nonzero": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "execution_outcome": "harness_error",
+      "native_process_status": 7,
+      "cleanup": {
+        "status": "unconfirmed",
+        "group": 28315,
+        "direct_reaped": true,
+        "group_empty": false,
+        "returncode": 7,
+        "exit_observed": true,
+        "errors": [
+          "group absence probe: injected absence probe denial"
+        ]
+      },
+      "original_diagnostic": "native harness exited 7",
+      "error_type": "ExecutionFailure",
+      "status": "infrastructure_failure",
+      "diagnostic": "native harness exited 7",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    },
+    "timeout": {
+      "fixture_id": "test/compound",
+      "build_config": "debug",
+      "variant": "baseline",
+      "stages": {
+        "native_compilation": "passed",
+        "native_execution": "failed",
+        "comparison": "not_run"
+      },
+      "compiler_ir_sha256": "bb310ae75eb4a77421ea0d52b9db9a10d93be149185126cbfdada35d55c970e9",
+      "execution_outcome": "timeout",
+      "native_process_status": null,
+      "cleanup": {
+        "status": "unconfirmed",
+        "group": 28319,
+        "direct_reaped": true,
+        "group_empty": false,
+        "returncode": -9,
+        "exit_observed": false,
+        "errors": [
+          "group absence probe: injected absence probe denial"
+        ]
+      },
+      "original_diagnostic": "native execution timeout",
+      "error_type": "ExecutionFailure",
+      "status": "infrastructure_failure",
+      "diagnostic": "native execution timeout",
+      "failure_categories": [
+        "native_execution_failure"
+      ]
+    }
+  }
+}

@@ -1,4 +1,5 @@
 """Exercise discovery and lift diagnostics through their CLI entry points."""
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,8 @@ from types import MappingProxyType
 import unicodedata
 import unittest
 
-from cli_case import Case, FIXTURES, SUITE
+from cli_case import Case, FIXTURES, FORGE, SUITE
+import lift_inventory
 from pe_layout import Layout
 
 
@@ -283,7 +285,13 @@ class Discovery(Case):
         self.assertEqual(self.invoke("analyze", image, "--functions", code=1).stdout, b"")
 
 
-class Lift(Case):
+class LiftCase(Case):
+    def subTest(self, **params):
+        print(f"lift entering {self.id()} {params!r}", file=sys.stderr, flush=True)
+        return super().subTest(**params)
+
+
+class Lift(LiftCase):
     def test_guarded_readonly_callback(self):
         original = (FIXTURES / "executable-guarded-call.exe").read_bytes()
         layout = Layout(original)
@@ -1228,7 +1236,7 @@ class Lift(Case):
 IMAGE_SCN_MEM_WRITE = 0x80000000
 
 
-class WritableCode(Case):
+class WritableCode(LiftCase):
     """MEM.G10: compiled code must depend on executable bytes that cannot change."""
 
     # The admission paths that consume .wcode bytes, declared independently of the recovery
@@ -1268,6 +1276,11 @@ class WritableCode(Case):
     def setUp(self):
         super().setUp()
         self.layout = Layout(self.original)
+        self.target_validations = 0
+
+    def validate_target(self, diff, *args, **kwargs):
+        self.target_validations += 1
+        return diff.validate_writable_target_failure(*args, **kwargs)
 
     def image(self, writable):
         data = bytearray(self.original)
@@ -1369,7 +1382,7 @@ class WritableCode(Case):
                     continue
                 kind = "inferred_leaf" if path == "inferred_leaf" else "recorded"
                 raw = (self.dir / "lifting.log").read_bytes()
-                observed = diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                observed = self.validate_target(diff, raw, image, selected, ir, FORGE,
                                                                  target_rva=self.exports[target], target_kind=kind)
                 self.assertEqual((observed.writable_code, observed.recorded), (True, kind == "recorded"))
                 # Keep the actual source bytes, eligible caller and generic code.
@@ -1382,7 +1395,7 @@ class WritableCode(Case):
                     if forged["context"].get("branch_target") is None:
                         del forged["context"]["branch_target"]
                     with self.subTest(changed=changed), self.assertRaises(ValueError):
-                        diff.validate_writable_target_failure((json.dumps(forged) + "\n").encode(),
+                        self.validate_target(diff, (json.dumps(forged) + "\n").encode(),
                                                                image, selected, ir, FORGE,
                                                                target_rva=self.exports[target], target_kind=kind)
                 inspection = diff.read_json(self.dir / "inspect.json")
@@ -1390,7 +1403,7 @@ class WritableCode(Case):
                 section["permissions"] = "r-x"
                 (self.dir / "inspect.json").write_text(json.dumps(inspection))
                 with self.assertRaisesRegex(ValueError, "contradicts the PE snapshot"):
-                    diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                    self.validate_target(diff, raw, image, selected, ir, FORGE,
                                                            target_rva=self.exports[target], target_kind=kind)
 
     def test_specialized_writable_targets_through_independent_oracle(self):
@@ -1426,7 +1439,7 @@ class WritableCode(Case):
                     diff.lift(FORGE, image, case, selected, ir)
                 self.assertFalse(ir.exists())
                 raw = (self.dir / "lifting.log").read_bytes()
-                observed = diff.validate_writable_target_failure(raw, image, selected, ir, FORGE,
+                observed = self.validate_target(diff, raw, image, selected, ir, FORGE,
                                                                  target_rva=target,
                                                                  target_kind="inferred_leaf" if kind == "inferred" else kind)
                 self.assertTrue(observed.writable_code)
@@ -1435,19 +1448,33 @@ class WritableCode(Case):
 class LiftResult(unittest.TextTestResult):
     """Flush whole progress lines so a CTest timeout retains the current case."""
     attempts = 0
+    operations = Counter()
 
     @classmethod
-    def audit(cls, event, _args):
+    def audit(cls, event, args):
         if event == "subprocess.Popen":
             cls.attempts += 1
+            executable, argv = args[:2]
+            name = "forge " + argv[1] if os.fsdecode(executable) == FORGE else Path(os.fsdecode(executable)).name
+            cls.operations[name] += 1
+
+    def record(self, *fields):
+        self.records.append(list(fields))
+        print(lift_inventory.PREFIX + json.dumps(fields), file=self.stream, flush=True)
 
     def startTestRun(self):
         super().startTestRun()
+        self.records = []
+        self.outside_cases = self.operations.copy()
+        self.case_totals = Counter()
+        self.record("selected", SUITE, self.selected)
         self.begin = time.monotonic()
         self.initial_attempts = self.attempts
 
     def stopTestRun(self):
         super().stopTestRun()
+        if self.wasSuccessful() and not self.skipped:
+            self.record("complete", SUITE, self.operations - self.outside_cases - self.case_totals)
         print(f"lift total wall={time.monotonic() - self.begin:.4f}s "
               f"direct_attempts={self.attempts - self.initial_attempts}", file=self.stream, flush=True)
 
@@ -1457,13 +1484,25 @@ class LiftResult(unittest.TextTestResult):
         self.started = time.monotonic()
         self.cpu = os.times()
         self.before = self.attempts
+        self.before_operations = self.operations.copy()
+        self.paths = []
         print(f"lift start +{self.started - self.begin:.4f}s {test.id()}", file=self.stream, flush=True)
 
     def addSubTest(self, test, subtest, err):
         super().addSubTest(test, subtest, err)
+        if err is None:
+            self.paths.append(subtest.id().removeprefix(test.id() + " "))
         if err is None and isinstance(test, WritableCode):
             print(f"lift path +{time.monotonic() - self.started:.4f}s direct_attempts={self.attempts - self.before} "
                   f"{subtest.id()}", file=self.stream, flush=True)
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        operations = self.operations - self.before_operations
+        self.case_totals.update(operations)
+        if getattr(test, "target_validations", 0):
+            operations["validate_writable_target_failure"] = test.target_validations
+        self.record("passed", test.id().split(".", 1)[1], self.paths, operations)
 
     def stopTest(self, test):
         super().stopTest(test)
@@ -1475,13 +1514,21 @@ class LiftResult(unittest.TextTestResult):
 
 
 if __name__ == "__main__":
-    # WritableCode runs with Lift, so the CTest registration that observation contracts bind stays unchanged.
-    cases = {"discovery": (Discovery,), "lift": (Lift, WritableCode)}[SUITE]
     loader = unittest.defaultTestLoader
-    suite = unittest.TestSuite(loader.loadTestsFromTestCase(case) for case in cases)
-    result_class = LiftResult if SUITE == "lift" else unittest.TextTestResult
-    if SUITE == "lift":
-        # The hook lives only in this suite's dedicated Python process.
-        sys.addaudithook(LiftResult.audit)
-    result = unittest.TextTestRunner(verbosity=2, resultclass=result_class).run(suite)
-    sys.exit(not result.wasSuccessful())
+    if SUITE == "discovery":
+        result = unittest.TextTestRunner(verbosity=2).run(loader.loadTestsFromTestCase(Discovery))
+        sys.exit(not result.wasSuccessful())
+
+    groups = lift_inventory.inventory()
+    discovered = {f"{cls.__name__}.{name}": cls for cls in (Lift, WritableCode)
+                  for name in loader.getTestCaseNames(cls)}
+    if set(discovered) != set(lift_inventory.selection(groups, "lift")):
+        sys.exit("Lift unittest discovery differs from the reviewed inventory")
+    names = list(lift_inventory.selection(groups, SUITE))
+    suite = unittest.TestSuite(discovered[name](name.split(".")[1]) for name in names)
+    LiftResult.selected = names
+    sys.addaudithook(LiftResult.audit)
+    result = unittest.TextTestRunner(verbosity=2, resultclass=LiftResult).run(suite)
+    if not result.wasSuccessful() or result.skipped:
+        sys.exit(1)
+    lift_inventory.validate_records(SUITE, result.records)

@@ -1,0 +1,874 @@
+{
+  "run": 48582123207,
+  "attempt": 1,
+  "head": "77e190165c2fd0dde1b921a60917441f9497885a",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "quality-linux",
+      "id": 149278439507,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006454",
+      "seconds": 98,
+      "failed_steps": []
+    },
+    {
+      "name": "critical-section-windows",
+      "id": 149278440129,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006457",
+      "seconds": 28,
+      "failed_steps": []
+    },
+    {
+      "name": "matherr-windows",
+      "id": 149278440223,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006456",
+      "seconds": 41,
+      "failed_steps": []
+    },
+    {
+      "name": "windows-fixtures",
+      "id": 149278440239,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006459",
+      "seconds": 197,
+      "failed_steps": []
+    },
+    {
+      "name": "runners",
+      "id": 149278440400,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006455",
+      "seconds": 12,
+      "failed_steps": []
+    },
+    {
+      "name": "dynamic-tls-windows",
+      "id": 149278440440,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006458",
+      "seconds": 49,
+      "failed_steps": []
+    },
+    {
+      "name": "critical-section-wine",
+      "id": 149278877097,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006460",
+      "seconds": 54,
+      "failed_steps": []
+    },
+    {
+      "name": "dynamic-tls-wine",
+      "id": 149279146934,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006461",
+      "seconds": 58,
+      "failed_steps": []
+    },
+    {
+      "name": "macos-presets",
+      "id": 149279790959,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006462",
+      "seconds": 1390,
+      "failed_steps": []
+    },
+    {
+      "name": "macos-dev",
+      "id": 149281035202,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006465",
+      "seconds": 1916,
+      "failed_steps": []
+    },
+    {
+      "name": "macos-sanitize",
+      "id": 149281035333,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner": "GitHub Actions 1000006466",
+      "seconds": 2173,
+      "failed_steps": [
+        "Run ./.github/actions/native-test"
+      ]
+    },
+    {
+      "name": "wine-query-capture",
+      "id": 149308385921,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006469",
+      "seconds": 64,
+      "failed_steps": []
+    },
+    {
+      "name": "windows-executable-reference",
+      "id": 149308385938,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006470",
+      "seconds": 173,
+      "failed_steps": []
+    },
+    {
+      "name": "windows-integer-reference",
+      "id": 149308385998,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006467",
+      "seconds": 81,
+      "failed_steps": []
+    },
+    {
+      "name": "legacy-windows-capture",
+      "id": 149308386021,
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000006468",
+      "seconds": 44,
+      "failed_steps": []
+    },
+    {
+      "name": "regression-gate",
+      "id": 149311661450,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner": "GitHub Actions 1000006471",
+      "seconds": 49,
+      "failed_steps": [
+        "Reconcile required executions with observed behavior",
+        "Qualify managed memory events from existing native producers"
+      ]
+    }
+  ],
+  "native": {
+    "dev": {
+      "tests": 79,
+      "failures": [],
+      "skips": [],
+      "required_names": [
+        "runtime_contract",
+        "runtime_process_admission",
+        "runtime_memory_qualification",
+        "runtime_sleep_adapter",
+        "runtime_reservation",
+        "runtime_host_output",
+        "runtime_startup_contract",
+        "runtime_c_smoke",
+        "runtime_ir_smoke",
+        "integer_semantics",
+        "asm_info_lifetime",
+        "native_abi_contract",
+        "execution_observation",
+        "runtime_target_profile",
+        "compilation_scalability_harness",
+        "compilation_scalability_summary",
+        "compilation_lifetime_evidence",
+        "compilation_ir_evidence",
+        "windows_fixture_manifests",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_shape",
+        "windows_reference_runner",
+        "windows_provider_pair_reference",
+        "windows_fatal_reference",
+        "windows_reference_lifecycle",
+        "windows_reference_reliability",
+        "windows_reference_symbolize",
+        "windows_entry_lifecycle",
+        "entry_lifecycle_observer",
+        "windows_differential_runner",
+        "differential_coverage",
+        "instruction_qualification",
+        "instruction_qualification_validation",
+        "instruction_qualification_evidence",
+        "unicorn_reference_reset",
+        "architectural_observations",
+        "sequence_observations",
+        "independent_cpu_reference",
+        "research_evidence",
+        "provider_pair_evidence",
+        "reference_reliability_evidence",
+        "entry_lifecycle_evidence",
+        "build_config",
+        "build_provisioning",
+        "cpp_style",
+        "fixtures",
+        "reference_process_exit",
+        "provider_pair_shape",
+        "input_lifetime",
+        "recovery_contract",
+        "lift_contract",
+        "lift_command",
+        "target_contract",
+        "backend_lifetime",
+        "native_archive_contract",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "metadata",
+        "dependencies",
+        "malformed",
+        "cli",
+        "discovery",
+        "lift",
+        "guest_imports",
+        "provider_pair_boundary",
+        "codegen",
+        "native",
+        "differential",
+        "native_executable",
+        "native_console",
+        "guest_stack",
+        "guest_image",
+        "guest_jump",
+        "guest_indirect",
+        "guest_checked_memory",
+        "guest_service_abi",
+        "guest_lstrlen",
+        "guest_process"
+      ],
+      "build_config": {
+        "seconds": 740.097,
+        "status": "run",
+        "nested": 27
+      },
+      "lift": {
+        "seconds": 21.3947,
+        "status": "run",
+        "nested": 27
+      },
+      "compilation_scalability_summary": {
+        "seconds": 20.9959,
+        "status": "run",
+        "nested": 257
+      },
+      "runtime_contract": {
+        "seconds": 2.47531,
+        "status": "run",
+        "nested": null
+      },
+      "guest_process": {
+        "seconds": 45.7591,
+        "status": "run",
+        "nested": 28
+      },
+      "producer": {
+        "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+        "revision": "58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+        "preset": null,
+        "schema": null
+      }
+    },
+    "sanitize": {
+      "tests": 79,
+      "failures": [
+        [
+          "lift",
+          "90.0316"
+        ]
+      ],
+      "skips": [],
+      "required_names": [
+        "runtime_contract",
+        "runtime_process_admission",
+        "runtime_memory_qualification",
+        "runtime_sleep_adapter",
+        "runtime_reservation",
+        "runtime_host_output",
+        "runtime_startup_contract",
+        "runtime_c_smoke",
+        "runtime_ir_smoke",
+        "integer_semantics",
+        "asm_info_lifetime",
+        "native_abi_contract",
+        "execution_observation",
+        "runtime_target_profile",
+        "compilation_scalability_harness",
+        "compilation_scalability_summary",
+        "compilation_lifetime_evidence",
+        "compilation_ir_evidence",
+        "windows_fixture_manifests",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_shape",
+        "windows_reference_runner",
+        "windows_provider_pair_reference",
+        "windows_fatal_reference",
+        "windows_reference_lifecycle",
+        "windows_reference_reliability",
+        "windows_reference_symbolize",
+        "windows_entry_lifecycle",
+        "entry_lifecycle_observer",
+        "windows_differential_runner",
+        "differential_coverage",
+        "instruction_qualification",
+        "instruction_qualification_validation",
+        "instruction_qualification_evidence",
+        "unicorn_reference_reset",
+        "architectural_observations",
+        "sequence_observations",
+        "independent_cpu_reference",
+        "research_evidence",
+        "provider_pair_evidence",
+        "reference_reliability_evidence",
+        "entry_lifecycle_evidence",
+        "build_config",
+        "build_provisioning",
+        "cpp_style",
+        "fixtures",
+        "reference_process_exit",
+        "provider_pair_shape",
+        "input_lifetime",
+        "recovery_contract",
+        "lift_contract",
+        "lift_command",
+        "target_contract",
+        "backend_lifetime",
+        "native_archive_contract",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "metadata",
+        "dependencies",
+        "malformed",
+        "cli",
+        "discovery",
+        "lift",
+        "guest_imports",
+        "provider_pair_boundary",
+        "codegen",
+        "native",
+        "differential",
+        "native_executable",
+        "native_console",
+        "guest_stack",
+        "guest_image",
+        "guest_jump",
+        "guest_indirect",
+        "guest_checked_memory",
+        "guest_service_abi",
+        "guest_lstrlen",
+        "guest_process"
+      ],
+      "build_config": {
+        "seconds": 551.236,
+        "status": "run",
+        "nested": 27
+      },
+      "lift": {
+        "seconds": 90.0316,
+        "status": "fail",
+        "nested": null
+      },
+      "compilation_scalability_summary": {
+        "seconds": 18.675,
+        "status": "run",
+        "nested": 257
+      },
+      "runtime_contract": {
+        "seconds": 5.73466,
+        "status": "run",
+        "nested": null
+      },
+      "guest_process": {
+        "seconds": 87.3269,
+        "status": "run",
+        "nested": 28
+      }
+    },
+    "presets": {
+      "tests": 7,
+      "failures": [],
+      "skips": [],
+      "required_names": [
+        "runtime_contract",
+        "runtime_process_admission",
+        "execution_observation",
+        "fixtures",
+        "cli",
+        "native_executable",
+        "guest_process"
+      ]
+    }
+  },
+  "artifacts": {
+    "native-timings-sanitize-a1": {
+      "id": 16426876262,
+      "size_in_bytes": 32880083,
+      "digest": "sha256:ba067f0b81cd3151677b7cd454c6a9575e61b980d1867176007f67fc465bbf13",
+      "retained_members_sha256": {
+        "required-tests.xml": "8892f7028f8fe23ab02d8b595b96a728f81e3d345cd57f2cbc0955f913653563",
+        "stages.tsv": "38fc0d3360fb6da8e82c6692f78c5c29063f37e658eb079f8ca643c22a0f5911"
+      }
+    },
+    "native-diagnostics-sanitize-a1": {
+      "id": 16426806794,
+      "size_in_bytes": 135283,
+      "digest": "sha256:0f987a67718734841a227f6a7d3c6fdff01eaf8e482770da0f1170189bce0f21"
+    },
+    "cpu3c-windows-reference-a1": {
+      "id": 16426805883,
+      "size_in_bytes": 3503,
+      "digest": "sha256:960c8995866a0d060de5ffe70c7c4b304c65acb100ddcfac963942ba75f19fcb"
+    },
+    "wine-query-observations": {
+      "id": 16426459209,
+      "size_in_bytes": 5392,
+      "digest": "sha256:d7916a6d21d0b6817f130cc7e982f50233ce5af4137fb9727d7a3b8a8276fbb9"
+    },
+    "query-inputs": {
+      "id": 16426422853,
+      "size_in_bytes": 9336,
+      "digest": "sha256:dfcd53c18af883eca61063909c4356f8110f20f6ec2c7c29a2ce547c0b32ee72"
+    },
+    "windows-query-observations": {
+      "id": 16426409593,
+      "size_in_bytes": 6278,
+      "digest": "sha256:5459c3d54c249a118ae037d3df5b1c17c92489f86c89994d797ff3dc55c81d4c"
+    },
+    "entry-lifecycle-inputs": {
+      "id": 16426407848,
+      "size_in_bytes": 31149,
+      "digest": "sha256:a80f73c613be2ea9ff546d9128b1b7d2a86fc61868ab32a4aa84bdf755ff57b9"
+    },
+    "matherr-wine-a1": {
+      "id": 16426384831,
+      "size_in_bytes": 1008,
+      "digest": "sha256:1557f4dc120d4a5559f5278f08db343722abed98ca8bbed3f786ae86e3ba4012"
+    },
+    "cpu3c-reference-inputs-a1": {
+      "id": 16426232964,
+      "size_in_bytes": 13092,
+      "digest": "sha256:b190fe81e80e846cfe95f3ae3d9b5d122097d9f28de5a0d14ab4d5ddd3ad17c9"
+    },
+    "macos-arm64-differential-negative-a1": {
+      "id": 16426169645,
+      "size_in_bytes": 242968,
+      "digest": "sha256:cc5b96d72e151f8054ca50f3da9bf7f7bbde20c05ea21f13e8ea03703566a139",
+      "retained_members_sha256": {
+        "stages.tsv": "11f810b29faa55cc1b0d553a0279c2514a559358bca61213110c812f0411bf5e",
+        "suite.json": "3256eb198626f2c1a5693c2af05ae7ad952743fb51338868352aa7239d85671b"
+      }
+    },
+    "cpu3c-target-outcomes-a1": {
+      "id": 16426071893,
+      "size_in_bytes": 223998,
+      "digest": "sha256:c38ca9aee61d55bbc2c6393ea418fb5f2698b0d06b9efafac758f85d4effaed5"
+    },
+    "execution-retirement-windows-a1": {
+      "id": 16425867926,
+      "size_in_bytes": 1929,
+      "digest": "sha256:b859859f826027a2b085a5b9ae52bacca0a65fe082821732d20b2d8327c68bda"
+    },
+    "macos-arm64-differential-release-a1": {
+      "id": 16425638729,
+      "size_in_bytes": 2025472,
+      "digest": "sha256:5b2f0535999a08abc12af1004ef56d04425cefb7ca2a42a807050277d9161d89",
+      "retained_members_sha256": {
+        "stages.tsv": "3315c5c2560378833c324b0cc06cf706cfd79f386da301a8ec9bbb65f4c34567",
+        "suite.json": "4456fb0a46ee3c678dab9de10537077bd7c18f62bdffd7a50f5e3a43f653c233"
+      }
+    },
+    "native-timings-dev-a1": {
+      "id": 16425442035,
+      "size_in_bytes": 11070550,
+      "digest": "sha256:8f50661b97349c7fd799a83e9d4f8b1f2504ecad07c24c850cb8c9142a777e28",
+      "retained_members_sha256": {
+        "required-tests.xml": "6934b88855e3d207959d77d68c25879d2300e26d20cee19436f2f79503f3a84e",
+        "stages.tsv": "75eb0588a9c91fa7b82d19099719f67e9c3ef1900588c0a358d0075a191ad7fa",
+        "inventory.json": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884",
+        "producer.json": "47dc0bf360990c5e8ffb1e1f7486fdb3fd82043e5f668747dbfc478a8a94ee4e"
+      }
+    },
+    "quality-presets-a1": {
+      "id": 16425390600,
+      "size_in_bytes": 4905,
+      "digest": "sha256:2e34bf0296b87084e07ff28a9a3af9caf0c8399bd1f1eee47d6c8b988de9164f",
+      "retained_members_sha256": {
+        "producer.json": "408fe3c42ba24d2c733bc7d5207e702ac1f4bd2b5aa2e26851d1aa55529751c5"
+      }
+    },
+    "regression-coverage": {
+      "id": 16425338122,
+      "size_in_bytes": 539252,
+      "digest": "sha256:9c53dc92f2c49849e88c1831043e30171a7077d27cff51ecbbad8d6d4162d164",
+      "retained_members_sha256": {
+        "coverage.json": "777f3cd7f1e74e6de85109dfe98405f7c370049a42336cc16e266e90498e323c",
+        "cpu3c-failure-control.json": "40fb43f3f7f9354cdd4580ea880f2c2bfb1e3cef1891b34185c4a2ec50600b3a",
+        "cpu3c-independent.json": "8592ee574f4f5a8243dce227237d8214a21a388822e52593db1f04fbd8b8e68b",
+        "cpu3e-memory-events.json": "66b40479e5e315e7c463cdf4d1f693d7cbb320b7b3c1625c3aebd70ac599870d",
+        "qualification.json": "12335b705521a3cd584a4f63313f328d6f40a1c49418b09fa6768dd0f76fbc9e"
+      }
+    },
+    "wine-crt-stream-observations-a1": {
+      "id": 16425263978,
+      "size_in_bytes": 55924,
+      "digest": "sha256:a28c88c5a3597714806700afdf26316d59997b8def4a8c778c24fefa943a4fe6"
+    },
+    "executable-reference-inputs": {
+      "id": 16425107574,
+      "size_in_bytes": 119521,
+      "digest": "sha256:2b97b1cf599f79975202a7da092c1504aa114440559df312d2a389fefb42c277"
+    },
+    "tested-macos-arm64-dev-a1": {
+      "id": 16425052576,
+      "size_in_bytes": 32155439,
+      "digest": "sha256:9e64ec9b1d78dbc8bc85cc0340778e3345358b03c0462993668763eccf5d4efa"
+    },
+    "windows-crt-stream-observations-a1": {
+      "id": 16424329204,
+      "size_in_bytes": 98642,
+      "digest": "sha256:5408322b24f01b51a66d8806c0ad39f0127764b2b025359fbc4b3d8ae100feae"
+    },
+    "diagnostics-presets-a1": {
+      "id": 16423394735,
+      "size_in_bytes": 931256,
+      "digest": "sha256:7bbf8dec91c0566d28e9e60ce564f286f2508af765c5683c79ef9581ef256c67",
+      "retained_members_sha256": {
+        "forge/forge/build/release/required-tests.xml": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66"
+      }
+    },
+    "dynamic-tls-wine-a1": {
+      "id": 16422696872,
+      "size_in_bytes": 12042,
+      "digest": "sha256:0a7a448326b858d7dde48402c6db6f35ac86606ea592cc446929e09a335b99ad"
+    },
+    "dynamic-tls-windows-a1": {
+      "id": 16422331799,
+      "size_in_bytes": 19706,
+      "digest": "sha256:bdd3e96f9bbfe0f9c4b4ce34d31339262d904538fddfad4d3d76f2a922ffa908"
+    },
+    "quality-diagnostics-linux": {
+      "id": 16422069750,
+      "size_in_bytes": 3380,
+      "digest": "sha256:3aba763d379375d81e6f6494183cc264049f1ac9e45e31642a56d58101bd0681"
+    },
+    "amsg-observer": {
+      "id": 16422022658,
+      "size_in_bytes": 106954,
+      "digest": "sha256:8a5d9a51d6e8bf240548e3ad4195a324a78cf4a07f2b93dab9ed0a096cc8d4ae"
+    },
+    "matherr-reference-a1": {
+      "id": 16421802650,
+      "size_in_bytes": 7854,
+      "digest": "sha256:8875eaeae05fde0847548098206a93939e89ec783107731929ea907c98fc6c82"
+    },
+    "critical-section-wine-a1": {
+      "id": 16421338107,
+      "size_in_bytes": 944,
+      "digest": "sha256:5fe552fd2c2bbc3fc37e10e07bd3d993993f0d16af062422d3d5f5c7e0f4a7fa"
+    },
+    "windows-x64-inputs": {
+      "id": 16421268639,
+      "size_in_bytes": 18482815,
+      "digest": "sha256:4861e38d729235a4d521fb3fbe356c091af50046049570baa735e5d1e1997e48"
+    },
+    "critical-section-windows-a1": {
+      "id": 16421173228,
+      "size_in_bytes": 7021,
+      "digest": "sha256:4b17bac852a2a872a0dc22c9019ea6af0ec77c6a6a12e23a52cde6632c1152b4"
+    }
+  },
+  "macos_job_seconds": 5479,
+  "all_job_seconds": 6427,
+  "presets_producer": {
+    "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "revision": "58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "preset": null,
+    "schema": null
+  },
+  "summary_median_seconds": 19.83545,
+  "release_suite": {
+    "status": "passed",
+    "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "executed": 75,
+    "passed": 75,
+    "uncovered": 16,
+    "blocked": 2,
+    "verified_passing_variants": 150,
+    "passing_variants": 150
+  },
+  "negative_suite": {
+    "status": "passed",
+    "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "tests": {
+      "passed": 26
+    }
+  },
+  "gate": {
+    "gate": "failed",
+    "ordinary_gate": "failed",
+    "revision": "58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+    "job_stages": {
+      "macos-dev": {
+        "debug": "success",
+        "dev_oracles": "success",
+        "differential_release": "success",
+        "negative_tests": "success"
+      },
+      "macos-sanitize": {
+        "sanitize": "failure",
+        "sanitize_oracles": "not_run",
+        "differential_debug": "skipped"
+      },
+      "macos-presets": {
+        "release": "success",
+        "xcode_debug": "success",
+        "xcode_release_build": "success",
+        "xcode_release_ctest": "success",
+        "layout": "success"
+      },
+      "quality-linux": {
+        "formatting": "success"
+      },
+      "windows-fixtures": {
+        "build": "success",
+        "capture": "success",
+        "wine_tests": "success"
+      },
+      "dynamic-tls-windows": {
+        "oracle": "success"
+      },
+      "dynamic-tls-wine": {
+        "oracle": "success"
+      },
+      "critical-section-windows": {
+        "oracle": "success"
+      },
+      "critical-section-wine": {
+        "oracle": "success"
+      },
+      "matherr-windows": {
+        "oracle": "success"
+      },
+      "windows-executable-reference": {
+        "matherr_wine": "success",
+        "executable_reference": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "crt_abort": "success",
+        "provider_pair": "success"
+      },
+      "windows-integer-reference": {
+        "cmp16mi": "success",
+        "prefixed_nop": "success",
+        "app_type": "success",
+        "amsg_exit": "success",
+        "guest_buffers": "success",
+        "tail_jump": "success",
+        "math_registration": "success",
+        "critical_section": "success",
+        "dynamic_tls": "success",
+        "bounded_call": "success",
+        "crt_streams": "success",
+        "crt_vfprintf": "success",
+        "virtual_protect": "success",
+        "startup": "success",
+        "provider_pair": "success"
+      },
+      "legacy-windows-capture": {
+        "query": "success",
+        "sdk": "success"
+      },
+      "wine-query-capture": {
+        "query": "success"
+      }
+    },
+    "errors": [
+      "macos-sanitize: sanitize=failure",
+      "macos-sanitize: sanitize_oracles=not_run",
+      "macos-sanitize: native_tools must be a str",
+      "macos-sanitize: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/quality/sanitize/producer.json'",
+      "macos-sanitize: differential_debug=skipped",
+      "macos-sanitize: missing or invalid debug_artifact_id",
+      "macos-sanitize: failure",
+      "debug suite: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/differential/windows-x64/debug'",
+      "debug: zero successful differential executions",
+      "instruction qualification: x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-observe-add-byte: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-observe-mov-ah: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-observe-mov-ax: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-observe-mov-eax: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-observe-shr-dword: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-alias: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-carry-borrow: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-flag-preserve: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-join: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-shift: support expansion requires qualified current evidence; derived failed",
+      "instruction qualification: x86-64.sequence.differential-sequence-stack: support expansion requires qualified current evidence; derived failed"
+    ],
+    "producers": {
+      "debug": {
+        "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+        "artifact_id": "",
+        "fixture_artifact_id": "16421268639",
+        "native_tools": {}
+      },
+      "release": {
+        "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+        "artifact_id": "16425638729",
+        "fixture_artifact_id": "16421268639",
+        "native_tools": {
+          "forge": "e7d805849f869e91e335dc1b07e0fc8bb900ba9a4498e5ea5f3da2c1b0007bd4",
+          "recovery_contract": "fea51c119d3ab3595bc3cd66716f3f306add4a441fded22c0a6bf1993d28ef40",
+          "lift_contract": "b0b44aae857381869922730609abb6788caf5a624fc76c72c58426c932e868e8"
+        }
+      },
+      "negative": {
+        "run_id": "48582123207-1-58980c153065480bb9fd8c3e641b6bc2e2275ba3",
+        "artifact_id": "16426169645",
+        "fixture_artifact_id": "16421268639",
+        "native_tools": {
+          "forge": "e7d805849f869e91e335dc1b07e0fc8bb900ba9a4498e5ea5f3da2c1b0007bd4",
+          "recovery_contract": "fea51c119d3ab3595bc3cd66716f3f306add4a441fded22c0a6bf1993d28ef40",
+          "lift_contract": "b0b44aae857381869922730609abb6788caf5a624fc76c72c58426c932e868e8"
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "status": "failed",
+    "required": [
+      "x86-64.observation.differential-flag-add",
+      "x86-64.observation.differential-shift-dword",
+      "x86-64.observation.differential-observe-add-byte",
+      "x86-64.observation.differential-observe-mov-ah",
+      "x86-64.observation.differential-observe-mov-ax",
+      "x86-64.observation.differential-observe-mov-eax",
+      "x86-64.observation.differential-observe-shr-dword",
+      "x86-64.sequence.differential-sequence-alias",
+      "x86-64.sequence.differential-sequence-carry-borrow",
+      "x86-64.sequence.differential-sequence-flag-preserve",
+      "x86-64.sequence.differential-sequence-shift",
+      "x86-64.sequence.differential-sequence-join",
+      "x86-64.sequence.differential-sequence-stack"
+    ],
+    "claims": {
+      "x86-64.observation.differential-flag-add": "failed",
+      "x86-64.observation.differential-shift-dword": "failed",
+      "x86-64.observation.differential-observe-add-byte": "failed",
+      "x86-64.observation.differential-observe-mov-ah": "failed",
+      "x86-64.observation.differential-observe-mov-ax": "failed",
+      "x86-64.observation.differential-observe-mov-eax": "failed",
+      "x86-64.observation.differential-observe-shr-dword": "failed",
+      "x86-64.sequence.differential-sequence-alias": "failed",
+      "x86-64.sequence.differential-sequence-carry-borrow": "failed",
+      "x86-64.sequence.differential-sequence-flag-preserve": "failed",
+      "x86-64.sequence.differential-sequence-shift": "failed",
+      "x86-64.sequence.differential-sequence-join": "failed",
+      "x86-64.sequence.differential-sequence-stack": "failed"
+    },
+    "failures": [
+      "x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-observe-add-byte: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-observe-mov-ah: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-observe-mov-ax: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-observe-mov-eax: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-observe-shr-dword: support expansion requires qualified current evidence; derived failed",
+      "x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-alias: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-carry-borrow: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-flag-preserve: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-join: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-shift: support expansion requires qualified current evidence; derived failed",
+      "x86-64.sequence.differential-sequence-stack: support expansion requires qualified current evidence; derived failed"
+    ]
+  },
+  "cpu3e-memory-events": {
+    "validation_failures": [
+      "[Errno 2] No such file or directory: 'build/quality/sanitize/producer.json'"
+    ],
+    "incomplete": null,
+    "managed_claims": {}
+  },
+  "cpu3c-independent": {
+    "validation_failures": [],
+    "incomplete": false,
+    "missing_required_configurations": [],
+    "alias_case": {
+      "forge-baseline": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "forge-o2": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "unicorn": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "native-windows-x64": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "native-linux-x64": {
+        "status": "missing",
+        "execution_status": null
+      }
+    }
+  },
+  "cpu3c-failure-control": {
+    "validation_failures": [],
+    "incomplete": true,
+    "missing_required_configurations": [],
+    "alias_case": {
+      "forge-baseline": {
+        "status": "failed",
+        "execution_status": "failed"
+      },
+      "forge-o2": {
+        "status": "missing",
+        "execution_status": "passed"
+      },
+      "unicorn": {
+        "status": "missing",
+        "execution_status": "passed"
+      },
+      "native-windows-x64": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "native-linux-x64": {
+        "status": "missing",
+        "execution_status": null
+      }
+    }
+  },
+  "verified_downloaded_bytes": 47694486,
+  "sanitize_lift_localization": {
+    "starts": 27,
+    "finishes": 26,
+    "last_started": "lift start +78.4465s __main__.WritableCode.test_writable_target_diagnostics_through_independent_oracle",
+    "last_completed_path": "lift path +10.4956s direct_attempts=102 __main__.WritableCode.test_writable_target_diagnostics_through_independent_oracle (path='inferred_leaf')"
+  },
+  "maintainer_dispositions": {
+    "final_successors": "Approve these final successors",
+    "final_inventory_sha256": "a3fc057bd93f234bca1d8ee994bd356b4383d688f716bb7daa840845a791b388",
+    "runner_authorization": "Publish and run once",
+    "summary_performance": "Accept only these summary samples",
+    "summary_seconds": [
+      20.9959,
+      18.675
+    ],
+    "summary_median_seconds": 19.83545,
+    "lift_timeout": "blocking",
+    "INT.2b": "blocked on native qualification"
+  },
+  "archive_sha256": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2"
+}

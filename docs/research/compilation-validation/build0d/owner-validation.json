@@ -1,0 +1,115 @@
+{
+  "scope": "Local correction controls; not native qualification",
+  "date": "2026-12-10",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "archive": {
+    "path": "owner-local-validation.zip",
+    "bytes": 4715,
+    "sha256": "998b3e1e7fd6411afcf2d7c49e2effee19b5c19b1de835602a59afac66ecace4",
+    "members": {
+      "native-owner-tests.log": {
+        "bytes": 9012,
+        "sha256": "59444c6e0c15d569bdf5d1cb7ad459789beb2e6d06b891789148bbb735a4c942"
+      },
+      "native-owner-tests2.log": {
+        "bytes": 3035,
+        "sha256": "706ae25910b6fdfab1ff9308a59ab43f8345689c6db1d6fcb262d0867c0205a8"
+      },
+      "native-owner-reaped.log": {
+        "bytes": 467,
+        "sha256": "1ddfc49515e8a21a3f6be6062991a7acab53bceec6eed0f8371c81a78dd67a72"
+      },
+      "owner-final-full.log": {
+        "bytes": 711,
+        "sha256": "41f104dd5c9555e9be55f40cfd0f4b3de8b2c1d15be73d802279587c87f5e5ae"
+      },
+      "owner-final-qualification.log": {
+        "bytes": 176,
+        "sha256": "c823c94ec821a8464976c236730dbe819954e893aae4e860af2e2656852cf7c6"
+      },
+      "owner-final-compilation.log": {
+        "bytes": 383,
+        "sha256": "4f631f44094419b4b92a84a1f9901d9bc626db9f60f8a409bd83f584c2abab8e"
+      },
+      "owner-summary-tests.log": {
+        "bytes": 358,
+        "sha256": "3087b182d3821d281fc5e9992e6acdf7f597966191e1dd414bb83287b971e709"
+      },
+      "owner-qualification-scalability.log": {
+        "bytes": 109,
+        "sha256": "c6ee4700ad4cc1e90aced22e39a6972f982bb47ff2b4687320db2dd2c55ee3fe"
+      },
+      "owner-batch.log": {
+        "bytes": 179,
+        "sha256": "35440b5fd54e11cbaa0d681f61aa95d424cc6e84b76923ae36735601b9ebcf2e"
+      },
+      "owner-format.log": {
+        "bytes": 87,
+        "sha256": "a70aa2d4bb0b2e0bb5b1e0930ae32a8a00a59fbf8d632a7ec4ff2689c1ec0c4e"
+      },
+      "owner-lint.log": {
+        "bytes": 120,
+        "sha256": "860904e790a7f899671f682572c1bc8bc35e0c114c13ffdeed42f1893bb5fb72"
+      },
+      "build0d3-reaper.py": {
+        "bytes": 689,
+        "sha256": "30225b89d6eab0c5bfd27bceb2b9d2c909dcc34a6bae825035a32727eed9308a"
+      }
+    }
+  },
+  "results": [
+    {
+      "log": "owner-final-full.log",
+      "tests": 70,
+      "unittest_seconds": 3.201,
+      "result": "passed with one existing platform skip",
+      "command": "python3 -B /tmp/build0d3-reaper.py python3 -B tests/differential/test_differential.py"
+    },
+    {
+      "log": "owner-final-qualification.log",
+      "tests": 76,
+      "unittest_seconds": 13.882,
+      "result": "passed",
+      "command": "python3 -B tests/differential/test_qualification.py"
+    },
+    {
+      "log": "owner-final-compilation.log",
+      "tests": 282,
+      "unittest_seconds": 22.502,
+      "result": "passed",
+      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'"
+    },
+    {
+      "log": "owner-summary-tests.log",
+      "tests": 257,
+      "unittest_seconds": 17.838,
+      "result": "passed",
+      "command": "python3 -B tests/benchmarks/compilation/test_summary.py"
+    },
+    {
+      "log": "owner-qualification-scalability.log",
+      "tests": 10,
+      "unittest_seconds": 0.111,
+      "result": "passed",
+      "command": "python3 -B tests/differential/test_qualification_scalability.py"
+    },
+    {
+      "log": "owner-batch.log",
+      "tests": 12,
+      "unittest_seconds": 0.25,
+      "result": "passed",
+      "command": "python3 -B /tmp/build0d3-reaper.py python3 -B tests/differential/test_campaign.py BatchAccounting"
+    }
+  ],
+  "dedicated_native_allocations": 0,
+  "ordinary_ci": "not started at this pre-publication checkpoint",
+  "limitations": [
+    "Real Darwin kqueue and cleanup require ordinary CI.",
+    "One existing case-insensitive-volume test skipped on Linux.",
+    "Direct orphan-writer tests failed group absence on this container; results retained. Disposable test reaper supplied host orphan reaping, without changing the owner contract.",
+    "make format-check missing CMake; make lint missing lint preset."
+  ]
+}

@@ -1,0 +1,1154 @@
+{
+  "status": "proposed for explicit review",
+  "reviewed_head": "77e190165c2fd0dde1b921a60917441f9497885a",
+  "main": "9e85c3480c8ee4b53716a939a7c674a3bffad593",
+  "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved.",
+  "transitions": [
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.ci4c1.v1",
+      "to_id": "managed.crossing-rejection.ci5.v1",
+      "from_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
+      "to_sha256": "3024aec2aa04592b1e1009f25738c70a45c52d9f30d7b5e6e37924c0bbe1760d",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": "1837e2692075a4a24e2a8830c7e6e59dff7333c90da2c27316ebc45892c60477",
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "dev",
+        "sanitize",
+        "reference"
+      ],
+      "observations": [
+        "managed-crossing-load-rejection",
+        "managed-crossing-inaccessible-fault",
+        "managed-crossing-store-rejection"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization"
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.ci4c1.v1",
+      "to_id": "managed.exact-width.ci5.v1",
+      "from_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
+      "to_sha256": "c0c140f6ab39f494b0822b2c3d866ca2067ce25d8b2616ca76a87c5b3f91b92d",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": "1837e2692075a4a24e2a8830c7e6e59dff7333c90da2c27316ebc45892c60477",
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "dev",
+        "sanitize",
+        "reference"
+      ],
+      "observations": [
+        "managed-store-byte-extent",
+        "managed-adjacent-byte-preservation"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization"
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.ci4c1.v1",
+      "to_id": "managed.prior-store.ci5.v1",
+      "from_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
+      "to_sha256": "11cecb3088d009776ffd7ad5fe3c68b95e81d14253e25610f59a7e7c509b2847",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": "1837e2692075a4a24e2a8830c7e6e59dff7333c90da2c27316ebc45892c60477",
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "dev",
+        "sanitize",
+        "reference"
+      ],
+      "observations": [
+        "managed-prior-store",
+        "managed-following-store-suppression",
+        "managed-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization"
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.ci4c1.v1",
+      "to_id": "managed.rep-progress.ci5.v1",
+      "from_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
+      "to_sha256": "67de3af2b0fe8a4447957660773e191f47c3bf88aa727c8b5113d3b0ea6b2dfe",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": "1837e2692075a4a24e2a8830c7e6e59dff7333c90da2c27316ebc45892c60477",
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "dev",
+        "sanitize",
+        "reference"
+      ],
+      "observations": [
+        "managed-rep-committed-prefix",
+        "managed-rep-pending-progress",
+        "managed-zero-count-no-access"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization"
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.ci4c1.v1",
+      "to_id": "managed.scalar-faults.ci5.v1",
+      "from_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
+      "to_sha256": "3ecd231712a8634508046d55dd5b00d6ddbe65f7259694f2e264976f531e1de8",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": "1837e2692075a4a24e2a8830c7e6e59dff7333c90da2c27316ebc45892c60477",
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "dev",
+        "sanitize",
+        "reference"
+      ],
+      "observations": [
+        "managed-scalar-result",
+        "managed-scalar-fault-category"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.flag_add.ci5.v1",
+      "from_sha256": "8b7c1f32fa52846c6f60317de239676da30a7b3c44a3a2b668423d40b271e376",
+      "to_sha256": "776fe7c28b948bec3a75e403bfeb6299b9c97786b244ee0d156779a1fdeb26cf",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.observe_add_byte.ci5.v1",
+      "from_sha256": "5d6cd3ccf060522752d9c8682c3a67e63f6dedb3ed46e768eff41b0dfaec28d0",
+      "to_sha256": "cd16edfccb4a703069a5522616b5a60ebd8f81132c671cf9eb47388c08edb8bc",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "add-result8",
+        "add-flags-six",
+        "add-parent-preservation",
+        "add-source-preservation",
+        "add-r8-preservation"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.ci5.v1",
+      "from_sha256": "56af133ea51a49ee12984f0e5ce02c1d5287d2ff29ca3d7e644bcb4e9f41e107",
+      "to_sha256": "b1030ce6f8660c263325d215816f1d8e95f96354a1e8ea714f75340fe84e716e",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "alias8-written-byte",
+        "alias8-parent-preservation",
+        "alias8-source-preservation",
+        "alias8-r8-preservation",
+        "alias8-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.ci5.v1",
+      "from_sha256": "a86aacde9751273ff7993f79c957035a5497aa3f59fac2aeab63c8d3c2d77af9",
+      "to_sha256": "295efa2edbbf6ef6dcb1198f7151001328ad0aef8dae01fd301ba6505cdc01df",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "alias16-written-word",
+        "alias16-parent-preservation",
+        "alias16-source-preservation",
+        "alias16-r8-preservation",
+        "alias16-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.ci5.v1",
+      "from_sha256": "6393f71a0b85e23bc7b560cde631bf162f5f4c8e635a00246f8d47c5406abb68",
+      "to_sha256": "0f4128090d97003dde67807dccfd6fac66d874577200bc426a00a923ed4edfd9",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "alias32-result",
+        "alias32-zero-extension",
+        "alias32-source-preservation",
+        "alias32-r8-preservation",
+        "alias32-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.ci5.v1",
+      "from_sha256": "f1a5f40189e9d56fbd2da37a17b084c4182ad54d63f6590c684be1ce86bff1a4",
+      "to_sha256": "55ffafdbe5df46445ba42ed1311e8f2ece27428aff617d633bf1a93cad58c5c1",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "shr-result32",
+        "shr-flags-four",
+        "shr-parent-register",
+        "shr-count-preservation",
+        "shr-r8-preservation"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_alias.ci5.v1",
+      "from_sha256": "eaf67a366196e62c68aa827facd2b2cd7d3cf1dc7793369b4082ecad17451d2d",
+      "to_sha256": "4486fd7302a5e953ae3371068487f651dff9d6db2d60dd5cb7d16304abf1b40d",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-alias-composed-parent",
+        "sequence-alias-source-preservation",
+        "sequence-alias-later-dword-replacement",
+        "sequence-alias-word-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.ci5.v1",
+      "from_sha256": "f5c9912c242713e73cc5bab4deae527d36fa41120732eb8c1cf8da6907a6d78e",
+      "to_sha256": "3a39391693074f870f9e4d32ebed8fbd7256bef286ec4ce7f27cf3be122f7151",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-add-low-result",
+        "sequence-adc-high-result",
+        "sequence-sub-low-result",
+        "sequence-sbb-high-result"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.ci5.v1",
+      "from_sha256": "fade96de4aea903a86ce98300d89bffa8493ee06dc89ef6341035bf3d8173546",
+      "to_sha256": "e02fcf6431032070a9fca8a423666de21ac5f379c5ddaf336bb9624d4e49f1aa",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-cmp-setb-parent",
+        "sequence-cmp-source-preservation",
+        "sequence-cmp-cmovb-result",
+        "sequence-cmp-jb-result"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_join.ci5.v1",
+      "from_sha256": "82b9bbe1747e7e2b8ad201b3675f3623e66208b05baae809b9eabc07d05a9659",
+      "to_sha256": "f2ac7e642f1b848445567be291475db44cb21e14d448f0960cce4f7a0583aa8a",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-join-merged-parent",
+        "sequence-join-adc-result",
+        "sequence-join-source-preservation",
+        "sequence-join-adc-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_shift.ci5.v1",
+      "from_sha256": "bd6b25d17d0c34f2c2436f9bb2eb10b776181e451e9fab5f2e0132b05ba082d0",
+      "to_sha256": "8ef28b6b21f6d891a916a284bb6872925d75ec517a12be89917307d2f9ecc9e3",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-shr-parent",
+        "sequence-shr-cmovz-result",
+        "sequence-shr-adc-result",
+        "sequence-shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.sequence_stack.ci5.v1",
+      "from_sha256": "dbcf902862de96085d58adbaf501e4f2f2595bc5ce645d9547764bc12e021ed8",
+      "to_sha256": "5284c33420f5567e4f92973fe41195ff30f8ecd16efe14ea853110fb0483a23a",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "sequence-stack-call-readback",
+        "sequence-stack-adjacent-slot",
+        "sequence-stack-adc-result",
+        "sequence-stack-adc-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.build0d3a.v2",
+      "to_id": "ordinary.arithmetic.shift_dword.ci5.v1",
+      "from_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
+      "to_sha256": "7762f1cc5962d7d83429e7ef2b5ea6a51a9a29584200b6c271e0b9ba97200766",
+      "changed_sources": {
+        ".github/actions/native-test/action.yml": {
+          "from": null,
+          "to": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+        },
+        "tests/CMakeLists.txt": {
+          "from": "ef60bf1cf0ad698c74c8a6fee916626c3f8c3c9b7550661dff0ce3f17ca93bf0",
+          "to": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3"
+        },
+        "tests/integration/cli_case.py": {
+          "from": null,
+          "to": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+        },
+        "tests/integration/lift-inventory.json": {
+          "from": null,
+          "to": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+        },
+        "tests/integration/lift_inventory.py": {
+          "from": null,
+          "to": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+        },
+        "tests/integration/test_functions.py": {
+          "from": null,
+          "to": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+        },
+        "tools/host_evidence.py": {
+          "from": null,
+          "to": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+        },
+        "tools/native_oracles.py": {
+          "from": null,
+          "to": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+        },
+        "tools/test-forge.sh": {
+          "from": null,
+          "to": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+        }
+      },
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization"
+    }
+  ],
+  "changed_forms": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "89bce06a92ee0972662f164664e40c3a84eee2c0b9e2b486c81a0fb6ed7f0069",
+      "to_sha256": "f7f4493755f431b6174fed77feb00f5f902345a4e8f101704b6a5057bff3a2f5",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "0feffa67190dcdb5db84340f1f8ca011c29937e92b93edd8fbeac653048fdab2",
+      "to_sha256": "ce0f21b1c010fff16a98842e014841fc5edcc22cb459006750377e463aa9908c",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "73cce55a1af38d547fbc027d78ef7efe1ae211722b546157941ba0a3eccddec9",
+      "to_sha256": "f47fe7e0ee734ff3ee9091d3cb5c9ce38f60e24798d3a8c392c8d351b28eb452",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "a3c7bf752860488fe60693fd002255b99ec3d3cbced8a14b25b5042f5ec6ba0b",
+      "to_sha256": "6bdfa415c6b3440b9d0df8fb229a55bf1494fa85d512ef083a2d418c387fa0c6",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "57a72ac4835605ba8df1b45a2440c115e7bef495f3039aeb7c91c71aa9165cf6",
+      "to_sha256": "7a83e2e5c488c0eb6da7315bda0741dc85d179514215e131d326a8f50c2a44f4",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "272d129e0eb4b51364279f7d7bb768226fc3ae6820ca0469d4f5429b90f5d825",
+      "to_sha256": "9bb75095772c1ebe6ea6c12583b1acec96bac5cf046bb5395a1f5bc7b16d298f",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "1f7359aadd3d53ffeca9e80cba575458037d22a7ecf30abcc80d42347cd13c91",
+      "to_sha256": "320395794a5f8973b25f13c5a5394c858da4817f972378bf3ca235d96f681148",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "dc31898de4edfd04026eb43ecbb8baa64695700408c16c02649cc8d72e4eeb7a",
+      "to_sha256": "27a786c7ea6e58deb164143ae0ab41e031b2e87079ca9867c8c61fd731bbfbd9",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "69f2daed5da254f2dbdcfaf5b54ac30cdb38cc3023a5e367e637be75fc530aba",
+      "to_sha256": "7b1da5c70275b8eee12296273c397f2d2e030259e30bda0e587e3d57d30d7e02",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "e90f395a27f9b36c9b5a290cc5429a4bca63f9ea3d57cd8b9de1eebd5f76da65",
+      "to_sha256": "acb29fe0c9b1ce3edbc977e695bbb8e93b635d164a02220feda5ddde466b7eda",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "ca20428eb44a7154f91e559bfa8f58c359e41d542ff089ce7017b536d8e340e1",
+      "to_sha256": "8237d012fdf4558c9eb6aefad78cabf064543bfaea3181dc6461fae3280deddf",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "077e22ad592e2b9c6d417db6bf77cd773d03e1916198eec1cba46e37184db509",
+      "to_sha256": "bdfc4bbb1f2349f3306c689f095f681969b877f4eee8510b5af51704a9c4fc22",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "13bda59122630a9ba94cc5bfc497a73b4362cbe9758d9bcfa00ed8f226721ad2",
+      "to_sha256": "4fd5764e2eab392c7b171cbcdbd8fd043e51b5e7a0fdf2a83ca71789726acc78",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "d834e1f74a881309c0b62f5ac6a422b26c1ab6c2c6ccd4457806fa0ca81f3034",
+      "to_sha256": "fca9a4a7686b5a05974ab140f9508761c0116c066d59a4530572addb4a93c1b7",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "ad40b534f8114f7fa1fb0b205dedadcbff8cbb31313934f1bd1a25e069ebf18f",
+      "to_sha256": "932eda727e56825c1c8f6a7cb9a40fcf066ad69efef6937d293bb869fd63b79b",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "9c68917bf947f55882238e75837e2d58a62f9f8702ce11c0591df7f891e10223",
+      "to_sha256": "9b3d952aca45f9db8e737c6d682bdc9012c8570af86904d1d2cedd7829355ae2",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "96ce237caba9771eb9774b411c33161cf293584bbcea864cf383a6ecbe5bbbc5",
+      "to_sha256": "18e977770e90b4969a0a48567429b8dc573756a0408a602397779c8d96c5448b",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "62b37d886dc53a81af8db9915d58572eed0ad5258ca06a2e90dc2118f02d1e6f",
+      "to_sha256": "0cb23603fbc3b637bf12838cd0092cdc5da0253e31be5d685ed60a16268f52a4",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "86d59bc345569c853820738fa64401ca620c1396e2f789ad82a364d5c4cc5732",
+      "to_sha256": "9a03708ac36ec57e79effc99639a26c8776203e1dce98774d9577f87b514c9b6",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "3ee3b4791dbbf87079584e3c686e4013808bfa270b7de705c91d6dd5f242eebd",
+      "to_sha256": "8197a1f5fd2ef2a44c7017d06a71cdbf7f43bd2d35da7ab4e3d47045d0dd776c",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "ed0d79e87be42937cf5c8232f0cfedfcc0045e995ccf06f7c481c9b70549e9ff",
+      "to_sha256": "8008265951be4bacb1a05d950ebe5f7daa26656430b33560e2604d649d51a933",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "6f1063ddfae985ebeee2b4c9da660d306ced23c10870c87803e01c6bcaf89a26",
+      "to_sha256": "a8efc69f44e2d979718a69d6ab5f73c87d8b7460d95f175b2cbcaf8c15a68267",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0",
+      "to_sha256": "4a4d037e1b2543d3f554f33faecfb573ba7ab7cbf924f24ef5159e56dee15f97",
+      "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    }
+  ]
+}

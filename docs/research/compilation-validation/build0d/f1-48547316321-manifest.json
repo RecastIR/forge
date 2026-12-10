@@ -1,0 +1,479 @@
+{
+  "workflow": {
+    "id": 48547316321,
+    "name": "BUILD.0d.2 nested runtime diagnostics",
+    "url": "https://github.com/RecastIR/forge/actions/runs/48547316321",
+    "attempt": 1,
+    "commit": "48d5aa3a612386f52227b4b5cd6484997eaa387f",
+    "branch": "research/build-0d2-f1-48538871675",
+    "created": "2026-12-10T12:36:20Z",
+    "updated": "2026-12-10T12:45:22Z",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 149154776866,
+    "runner": 1000006422,
+    "started": "2026-12-10T12:36:23Z",
+    "completed": "2026-12-10T12:45:21Z",
+    "elapsed": 538,
+    "conclusion": "success",
+    "steps": [
+      [
+        "Set up job",
+        "2026-12-10T12:36:24Z",
+        "2026-12-10T12:36:25Z",
+        "success"
+      ],
+      [
+        "Start the allocation clock",
+        "2026-12-10T12:36:25Z",
+        "2026-12-10T12:36:26Z",
+        "success"
+      ],
+      [
+        "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "2026-12-10T12:36:26Z",
+        "2026-12-10T12:36:37Z",
+        "success"
+      ],
+      [
+        "Freeze inputs and record the allocated job",
+        "2026-12-10T12:36:37Z",
+        "2026-12-10T12:36:39Z",
+        "success"
+      ],
+      [
+        "Run ./.github/actions/native-setup",
+        "2026-12-10T12:36:39Z",
+        "2026-12-10T12:37:37Z",
+        "success"
+      ],
+      [
+        "Observe at most three fresh nested configurations",
+        "2026-12-10T12:37:37Z",
+        "2026-12-10T12:44:59Z",
+        "success"
+      ],
+      [
+        "Check directory retirement and index available evidence",
+        "2026-12-10T12:44:59Z",
+        "2026-12-10T12:45:00Z",
+        "success"
+      ],
+      [
+        "Preserve complete or partial F1 records",
+        "2026-12-10T12:45:00Z",
+        "2026-12-10T12:45:01Z",
+        "success"
+      ],
+      [
+        "Post Run ./.github/actions/native-setup",
+        "2026-12-10T12:45:01Z",
+        "2026-12-10T12:45:16Z",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "2026-12-10T12:45:16Z",
+        "2026-12-10T12:45:17Z",
+        "success"
+      ],
+      [
+        "Complete job",
+        "2026-12-10T12:45:17Z",
+        "2026-12-10T12:45:18Z",
+        "success"
+      ]
+    ]
+  },
+  "artifact": {
+    "id": 16407356142,
+    "name": "build0d2-f1-48547316321-a1",
+    "bytes": 272561,
+    "digest": "sha256:3145e976170c1b8c3be038f7d279cfd782cbe1a3c1a58d15373ca58dd5752894"
+  },
+  "trials": [
+    {
+      "stage": "trial-1",
+      "tests": [
+        [
+          8,
+          "2.11",
+          18.878964834000016
+        ],
+        [
+          9,
+          "4.05",
+          82.31591812499997
+        ]
+      ],
+      "sha256": [
+        "575ede29e15faf78f0102d6e49b39b0de473cd7a8c8d89cc1471e1c4439e12c3",
+        "15bdae238e5d610ff4575c827e055d9c22264121a4265b57cf91ef8dc3e2ae83"
+      ],
+      "children": 12,
+      "seconds": 162.68791441599998,
+      "owner": "3bf439aaea7447d9bf010030e4383b82"
+    },
+    {
+      "stage": "trial-2",
+      "tests": [
+        [
+          8,
+          "2.34",
+          22.37081083299995
+        ],
+        [
+          9,
+          "4.18",
+          78.78069595900001
+        ]
+      ],
+      "sha256": [
+        "fab577b312c785c14e42aa28be523f602e1dc7505008aa50ce7738e8b89625d3",
+        "581ad3716be21f6baaa2ed3f90a8f87c6c9a15f145e95b5082b1d524529a7596"
+      ],
+      "children": 12,
+      "seconds": 164.331711541,
+      "owner": "14b9d75ebd5c4dcb82ed881883625807"
+    },
+    {
+      "stage": "trial-3",
+      "tests": [
+        [
+          8,
+          "1.93",
+          15.930845666999971
+        ],
+        [
+          9,
+          "3.06",
+          55.91071683400003
+        ]
+      ],
+      "sha256": [
+        "8953d39ff412c176a40d8a99f6ca239becbf08f8181c600674e64e1ca10e6286",
+        "839b96f4e3179ba76c1275ebdc14a312711d581a089ee038af42d1a8fc737378"
+      ],
+      "children": 12,
+      "seconds": 115.07744504199997,
+      "owner": "f35b4b3630f8446fb6cc67588835d2bb"
+    }
+  ],
+  "tested_source": "7f8601270e6b475f408456155b251c8c3323566e",
+  "tested_tree": "187d50137faeee692ed60fca2baea4aae47e30c1",
+  "members": {
+    "build-0d2-f1.yml": {
+      "sha256": "72d1612a19ae6fb7f99072f167e56ddda3118e45e8cbc3f76074dfb3e0ee8222",
+      "bytes": 4160
+    },
+    "campaign.log": {
+      "sha256": "4fc08547be012910b63a12cb4baebf56bb94bbcdbf0b08c059a6335a861e8fab",
+      "bytes": 1956
+    },
+    "complete.json": {
+      "sha256": "fe8594ade13563c33ecb8101a4ff399f3a0e0e7bc88dcd962b0c0578b8c81299",
+      "bytes": 98
+    },
+    "dispatch.txt": {
+      "sha256": "c1e430eeb597cd4885ef7bd3fe650521f0e0d94c8300d5c32ad87550673f8ca0",
+      "bytes": 226
+    },
+    "f1_campaign.py": {
+      "sha256": "e2c0c5d9d9b1b8017531a9019aaa18da60231c6741ec6d0a97e2563322d9bd05",
+      "bytes": 5978
+    },
+    "f1_environment.json": {
+      "sha256": "470ef4d312f62cb76b822f7891fd00e20c8e386c4a4f322e8c1c1b68b8a5aad0",
+      "bytes": 1734
+    },
+    "f1_worker.py": {
+      "sha256": "a83afde6bc098b8f1f9a61c66bd7feb1cd9c0409d8046d16e85d2952d0582c4c",
+      "bytes": 9226
+    },
+    "forge-host.json": {
+      "sha256": "1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2",
+      "bytes": 1391
+    },
+    "forge-toolchain.txt": {
+      "sha256": "a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49",
+      "bytes": 2308
+    },
+    "frozen.txt": {
+      "sha256": "8a8120207c02576fb817860a3f5c87c66da1ea1ce9fb0f13a03ef1351991d9c4",
+      "bytes": 82
+    },
+    "initial-jobs.json": {
+      "sha256": "82878ed8ecfdbf996979c3f45abbfa3168a7ed1c3dae36eac755e229fdb08887",
+      "bytes": 2357
+    },
+    "observed.json": {
+      "sha256": "0e007153c727a7985d45ffa3555bbb325fe8eeb47e7260258319af21f331f322",
+      "bytes": 1734
+    },
+    "plan.json": {
+      "sha256": "82af80147eb023c5a6e55e38ef893469352a74f37c1c7b9113ea76efa1556674",
+      "bytes": 531
+    },
+    "retirement.json": {
+      "sha256": "1d4b8667c186a3d5d6d779f7bcb9baeca54f618c4235ddc6bc819ab60929983c",
+      "bytes": 101
+    },
+    "sha256.json": {
+      "sha256": "f5da8308985c3bea6db3363a74f82fa9d23329ec4eaf1012cb21c994b1f3853a",
+      "bytes": 7576
+    },
+    "trial-1/children.json": {
+      "sha256": "fa1cbcf32ed1b851eff74ac8d8bcc4b4d059d73ee5c3da3b6ddd277f812be732",
+      "bytes": 211
+    },
+    "trial-1/command-01-configure.json": {
+      "sha256": "022138d88cf092f1dcdd51869ba9f24a9d421045dbde19696bc15384d6e190d8",
+      "bytes": 2136
+    },
+    "trial-1/command-02-build.json": {
+      "sha256": "a32d7c4d39e4453968b9be5ac8c7a0dc7b1eae29f1f9e573fd232784fd30f83f",
+      "bytes": 9049
+    },
+    "trial-1/command-03-inventory.json": {
+      "sha256": "f858bfc9707472afa808901301d3542caead1707d05a85c0c3f2951622de4f67",
+      "bytes": 7043
+    },
+    "trial-1/command-04-ctest.json": {
+      "sha256": "1633f9af9a4fa1127b07f42d471726bbc86267164e2f0f347a35fee4216c0c98",
+      "bytes": 1823
+    },
+    "trial-1/command-05-stdin-closed.json": {
+      "sha256": "847ef216015904402f8ecfe2c59175632cc84964101bbce8bf94ebae1b5d4b05",
+      "bytes": 789
+    },
+    "trial-1/command-06-stderr-closed.json": {
+      "sha256": "1c4af99723d6516a30dfe3671d09449b0432de844deaf65680c706674d80148a",
+      "bytes": 788
+    },
+    "trial-1/command-07-configure.json": {
+      "sha256": "936a84c30447e91b14bed973b209cd20a663a52aa4f9013c00236cd6094b217f",
+      "bytes": 1251
+    },
+    "trial-1/command-08-inventory.json": {
+      "sha256": "98c3f24208e7dafa617331845bac4e47d44f15458ae4a189743520e40510d57d",
+      "bytes": 7041
+    },
+    "trial-1/command-09-configure.json": {
+      "sha256": "9a48b9d112563fc188e3fe04b9a0d617a0a75c69cb562fa5932d989736e87783",
+      "bytes": 1112
+    },
+    "trial-1/command-10-build.json": {
+      "sha256": "d3a2f62506249d874d2975c664c357aa487e06972983390853041adff418a925",
+      "bytes": 9258
+    },
+    "trial-1/command-11-inventory.json": {
+      "sha256": "5ad8e3ba189ceab0a4c7e6ed2743f81cfcadeed71934367afdb99567256627f0",
+      "bytes": 7841
+    },
+    "trial-1/command-12-ctest.json": {
+      "sha256": "ec308bfe619eccf97d51433b4fd2b626c67b26470433ca504ceaf91145b71dd8",
+      "bytes": 1917
+    },
+    "trial-1/ctest-1.json": {
+      "sha256": "4b309961ba26a47f86488589263a40ffa3f1ab6465091223c1f569d60544edc8",
+      "bytes": 528199
+    },
+    "trial-1/ctest-2.json": {
+      "sha256": "c9128e673b051795e34ce10c3241ea5350ebd017c4ab5578c5dc8368e2e4607c",
+      "bytes": 527685
+    },
+    "trial-1/inputs.json": {
+      "sha256": "6fa81c4d56519cb415af0e5a215bff21ef5191b854f8f97bede0bd6276da31c0",
+      "bytes": 1159
+    },
+    "trial-1/result.json": {
+      "sha256": "d6c3c97112f10d6c5e67003efbd19188fcc23d8fd81bd1089d0eceb1c6bc4d37",
+      "bytes": 603
+    },
+    "trial-1/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trial-1/stdout.log": {
+      "sha256": "dc56d8c081308d36d29b88a3f583b38e64aae55126ab52656fc6f3f1d8cc4646",
+      "bytes": 567
+    },
+    "trial-1/trial.json": {
+      "sha256": "b9b754e11683a7240f08e0722367bc16ac5770b8d6c5052ff6e8ef98c5356d62",
+      "bytes": 814
+    },
+    "trial-1/unittest.log": {
+      "sha256": "118c9119db4f4455d90cbd39ee460173c9109c57d8667df4868bb62388e11694",
+      "bytes": 219
+    },
+    "trial-2/children.json": {
+      "sha256": "166b850209b0700cb61bf3fb5285291f130f787c1c9bba64ef267742b37de9d9",
+      "bytes": 210
+    },
+    "trial-2/command-01-configure.json": {
+      "sha256": "75a82f5791a937190ee4ba61d396500cb36017d77e0e4a63a896ba5b6766657e",
+      "bytes": 2135
+    },
+    "trial-2/command-02-build.json": {
+      "sha256": "59ff566de1c7200d476f53d1774c35e46c6e16b6da060ca1dda530fcbd8eb9b6",
+      "bytes": 9051
+    },
+    "trial-2/command-03-inventory.json": {
+      "sha256": "61011343b3bd98ee291b245a3e0d382b5201ba83f13ff4be6d7add14e883a88d",
+      "bytes": 7044
+    },
+    "trial-2/command-04-ctest.json": {
+      "sha256": "40e77283feaac9332a63215bfb0ba840d64f93361beaa07f9082a62c1dd88925",
+      "bytes": 1821
+    },
+    "trial-2/command-05-stdin-closed.json": {
+      "sha256": "6b81ecd7375f0a56264b0e393146074bf4064a8acd48bb92f6a3db7f1fde8d63",
+      "bytes": 789
+    },
+    "trial-2/command-06-stderr-closed.json": {
+      "sha256": "bb0a01ba7677f20bdf854bb8db599a40338157fbdcba0f3977293db38c03d68e",
+      "bytes": 789
+    },
+    "trial-2/command-07-configure.json": {
+      "sha256": "d828d3f22d75e33d41b32c78aa8f92d0ebed2778840af7b55c22f2616b91d1d4",
+      "bytes": 1250
+    },
+    "trial-2/command-08-inventory.json": {
+      "sha256": "017bad74c0ad17a848edf3cc0477cc93b95a7ae2361f9d3da5b836ab7d4d4b45",
+      "bytes": 7043
+    },
+    "trial-2/command-09-configure.json": {
+      "sha256": "e5032fd386810e31edbf0aa8ab9d45f13f29a025b61bcea6cade8c375a395f51",
+      "bytes": 1118
+    },
+    "trial-2/command-10-build.json": {
+      "sha256": "50853ad95e00581e909c4b8cbf75e3cb17f3d173a19665bbb69a6896c1a90f1b",
+      "bytes": 9256
+    },
+    "trial-2/command-11-inventory.json": {
+      "sha256": "73a2944a6e0efdcc88fce87341adc9c6a5744d0bd541126a76e63ff5d8615f81",
+      "bytes": 7836
+    },
+    "trial-2/command-12-ctest.json": {
+      "sha256": "d752750203cd0f1d311424f6c456218de69efcb78e3cee3188acb9811d689148",
+      "bytes": 1917
+    },
+    "trial-2/ctest-1.json": {
+      "sha256": "aaa036eaa6d199517df3109dbbfe0bc8ae5a45ee8ce1240c437a87fccf953739",
+      "bytes": 528199
+    },
+    "trial-2/ctest-2.json": {
+      "sha256": "864463d4d1026518a1b4a123879c04649a5fc2536345a16f0e5b85fee11b4307",
+      "bytes": 527681
+    },
+    "trial-2/inputs.json": {
+      "sha256": "6fa81c4d56519cb415af0e5a215bff21ef5191b854f8f97bede0bd6276da31c0",
+      "bytes": 1159
+    },
+    "trial-2/result.json": {
+      "sha256": "5e995e772e3a78103a4180127d72fa65ab9f7538f4dff2866bbea4b19e0d9895",
+      "bytes": 609
+    },
+    "trial-2/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trial-2/stdout.log": {
+      "sha256": "c7456d123580f4fa99fdc965d536ecf7d0e725f4a5343d0d1a6266a01ff0c5d3",
+      "bytes": 573
+    },
+    "trial-2/trial.json": {
+      "sha256": "b1d63fb9bf47862484b834b4e97cffacb51996128add3cc68478acb25910dd43",
+      "bytes": 808
+    },
+    "trial-2/unittest.log": {
+      "sha256": "811bd26a7846d1e6fcba2efca228df6daf46c262973fbf135b7f5ebb1981b3f9",
+      "bytes": 219
+    },
+    "trial-3/children.json": {
+      "sha256": "223b6d0d35f25f4108fc8a643ac50e195a0ed6575ec736addc8f32c2bb9bb097",
+      "bytes": 212
+    },
+    "trial-3/command-01-configure.json": {
+      "sha256": "532828070812b934c6aeeb7e96f1cb62e0378f9adf4ca45dc1a34a8d8862150e",
+      "bytes": 2136
+    },
+    "trial-3/command-02-build.json": {
+      "sha256": "c4ef2c2984a166d880633f1d4313cd95c389b8ccc67676606fbab3b831c41469",
+      "bytes": 9050
+    },
+    "trial-3/command-03-inventory.json": {
+      "sha256": "04df167f18e87f2e89c427849bdb17c5afc045375cd3eb9bee29040fec1484e3",
+      "bytes": 7044
+    },
+    "trial-3/command-04-ctest.json": {
+      "sha256": "61e09724fe20cd8ad23cbfedc224954210a90e5e32ab71ad963260eb7b17038f",
+      "bytes": 1816
+    },
+    "trial-3/command-05-stdin-closed.json": {
+      "sha256": "563036bb94f46eb9f9e0fec683ee5b99470fdbb59ba637bdae5ffbb540a4dc62",
+      "bytes": 788
+    },
+    "trial-3/command-06-stderr-closed.json": {
+      "sha256": "469e3f2efe37ef546b4857d34cd054e9107d0a143e03243bf5b3a14717a6a3a7",
+      "bytes": 789
+    },
+    "trial-3/command-07-configure.json": {
+      "sha256": "c00b1b39317fde98486d76b3c8eb50d7dc1806b5c6081efce89daabb77f976ca",
+      "bytes": 1251
+    },
+    "trial-3/command-08-inventory.json": {
+      "sha256": "b01921994afd1c589ee94ebe710aa2c1049e87066915ef742d696c1d95209641",
+      "bytes": 7044
+    },
+    "trial-3/command-09-configure.json": {
+      "sha256": "23330b5a8a20600754cdf00e219bcf7ca0fdd5e825623f8b36e4322013c32ebf",
+      "bytes": 1118
+    },
+    "trial-3/command-10-build.json": {
+      "sha256": "b19ecd73e497758e42ea01f7545fee89987d8da42b515e9bfdd7fb948935affc",
+      "bytes": 9252
+    },
+    "trial-3/command-11-inventory.json": {
+      "sha256": "aaf0060624f522f36c08de7a1ff013505839660eff2948ed553e081141134e63",
+      "bytes": 7841
+    },
+    "trial-3/command-12-ctest.json": {
+      "sha256": "7b6913b782497f85f2a177025886450fc6aea15d786e6f33e1454f9de35c61c2",
+      "bytes": 1923
+    },
+    "trial-3/ctest-1.json": {
+      "sha256": "fa5168a64c77f165352271e2fa132768350677d260510f35c6e32e53d1b503c0",
+      "bytes": 528199
+    },
+    "trial-3/ctest-2.json": {
+      "sha256": "222db7b2ddabb532547e0dcf3f7ae86242f06926ffbe074bce680f5722682e6f",
+      "bytes": 527681
+    },
+    "trial-3/inputs.json": {
+      "sha256": "6fa81c4d56519cb415af0e5a215bff21ef5191b854f8f97bede0bd6276da31c0",
+      "bytes": 1159
+    },
+    "trial-3/result.json": {
+      "sha256": "8a377eb148a414a9d6dd2c115ffc429b8a8fee2906bfea448200c91f56fa8d81",
+      "bytes": 609
+    },
+    "trial-3/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trial-3/stdout.log": {
+      "sha256": "3711a49c15242dd0815e1247b4aff9cef102dd02683c74787614091f04e65345",
+      "bytes": 573
+    },
+    "trial-3/trial.json": {
+      "sha256": "03bee1fa05a0b28052b3efe40b70186e659c20d2ca4795b19934576030cb5d40",
+      "bytes": 817
+    },
+    "trial-3/unittest.log": {
+      "sha256": "1d6a5c8655f5f25694efe86dcc2eff52f47b547a4cd9601f8e514ecc31e08c92",
+      "bytes": 219
+    }
+  }
+}

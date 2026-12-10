@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "scope": "historical receipt integrity; corrected owner requires fresh native qualification",
+  "reviewed_source": "7f8601270e6b475f408456155b251c8c3323566e",
+  "tested_merge": "5369a7a6f19204d60c8eb9e2fbf0498c7533171b",
+  "evidence_parent": "7d4e597a32a75d51f01f4668900a214aa1997b23",
+  "archives": [
+    {
+      "archive": "ordinary-48538871675.zip",
+      "bytes": 1479888,
+      "sha256": "1d2cc9dd4172b5f10c943c32fd12195e0be09f5b9018013e923f5748aa08c988",
+      "members_verified": 42
+    },
+    {
+      "archive": "build0d2-f1-48547316321-a1.zip",
+      "bytes": 272561,
+      "sha256": "3145e976170c1b8c3be038f7d279cfd782cbe1a3c1a58d15373ca58dd5752894",
+      "members_verified": 78
+    }
+  ],
+  "historical_archive_identities_verified": {
+    "hosted-receipts.zip": {
+      "bytes": 1282204,
+      "sha256": "7e4b8b16a34af2a5e01e5b2ce63295dac01ba97140e9a4abe8e07fb0e39c9289"
+    },
+    "local-observations.tar.xz": {
+      "bytes": 1314352,
+      "sha256": "8e30f725a18f03eb6736f02866dad0623d2454ff8d3df11cb92671245f1bba2e"
+    },
+    "native-receipts.zip": {
+      "bytes": 6242458,
+      "sha256": "65074903c86bbe47c88c49b7a72cc10861ad4aeedde1f218455d289eee2a2244"
+    },
+    "publication-48464197662.zip": {
+      "bytes": 1669806,
+      "sha256": "ee4c6aaab26824fd117fae621b071f7f50e437b4bc9bff468e4a64d7fee1a747"
+    },
+    "profile-48532833683.zip": {
+      "bytes": 1028232,
+      "sha256": "43813d3a492f47a3affc8825bcff9fcd7f72eabdcbc6b859a9457cd5730e1551"
+    },
+    "profile-analysis-48532833683.zip": {
+      "bytes": 303205,
+      "sha256": "108d7a710f02fdd2ace60092474fc1b8ff9b6cfba087632bffb87a897973ca5e"
+    },
+    "local-failure-controls.zip": {
+      "bytes": 21180,
+      "sha256": "61a3331f3cee674135491a07ec8628dac3af8de3182c649872e8740b0b35f14f"
+    }
+  },
+  "active_contracts": [
+    {
+      "id": "managed.crossing-rejection.ci4c1.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "267dbb550d713a7f7037555d97021b3ee33f8160adda3fe433eb9f02f6b4df24",
+      "active": true
+    },
+    {
+      "id": "managed.exact-width.ci4c1.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
+      "active": true
+    },
+    {
+      "id": "managed.prior-store.ci4c1.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
+      "active": true
+    },
+    {
+      "id": "managed.rep-progress.ci4c1.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
+      "active": true
+    },
+    {
+      "id": "managed.scalar-faults.ci4c1.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.build0d3.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "2c054738bbf59366b258bf748eded7aa122847427cfbe497731388adf8c6b399",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.build0d3.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "8237eed64716e3df3a365d3f5bf27bcce03614eff7e61978f07ea02aa1b88e47",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "e593b6c73850410e2ef44225d8fcbacd46aa9ca3d848bcd2123b611958c7cf49",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "32784c35593823275df6cd202fab059030cf80e2436942f2e90f862e5b700d9a",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "30bb7a55ad813c2f4f6eb5bac4d0370b9cc43ac00a4bc40c01a86e93244297be",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "9f979ce494ccddf788f384ab2df73e070f25fb4026cd041d8b204b2bb39b0b2c",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.build0d3.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "1daf725118bb006cf7d07aea467c5ea77847d609cbd43eb2e2ad48852826a546",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "5a8e32e7251188dd06a12db2191d5d313701121115b19a028fc655272e8da7dd",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "c18a6eb63812523086c7438f0ce18189af2b053788f97ae6dce4049f726ad5d2",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.build0d3.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "18b7dcd02f7996776893b30d0a48b3096f2e053a5f85b190d80896eb2e83c570",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.build0d3.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "d290bac3f47acca4888ba2d48ee18e8400564f5f67e8d73f66f6126d52c2841e",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.build0d3.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "99a809a7fb7c9a027afac339f556987ef5db79de375787256a132e825fc1b886",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.build0d3.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "8231a5b16115b9408f991ed2770ce9d4d08f248bfa1324bc665f2dde546b663b",
+      "active": true
+    }
+  ],
+  "differential_owner_contracts": [
+    "ordinary.arithmetic.flag_add.build0d3.v1",
+    "ordinary.arithmetic.observe_add_byte.build0d3.v1",
+    "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
+    "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
+    "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
+    "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
+    "ordinary.arithmetic.sequence_alias.build0d3.v1",
+    "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
+    "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
+    "ordinary.arithmetic.sequence_join.build0d3.v1",
+    "ordinary.arithmetic.sequence_shift.build0d3.v1",
+    "ordinary.arithmetic.sequence_stack.build0d3.v1",
+    "ordinary.arithmetic.shift_dword.build0d3.v1"
+  ],
+  "pending_decisions": [],
+  "remaining_conditions": [
+    "exact successor review",
+    "final ordinary CI",
+    "final publication"
+  ]
+}

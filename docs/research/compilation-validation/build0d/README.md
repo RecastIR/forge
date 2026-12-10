@@ -1,5 +1,18 @@
 # BUILD.0d — Compilation qualification cost and reliability
 
+## BUILD.0d.3 — Decisions approved; owner qualification pending
+
+The [closure review](closure.md) integrates the successful ordinary and focused
+receipts and records the [maintainer decisions required](maintainer-decisions.md),
+[differential-owner corrective handoff](differential-owner-handoff.md),
+[local validation](closure-validation.md) and [resource accounting](closure-resources.md).
+D01–D04 were explicitly approved in the subsequent maintainer reply; the
+[owner correction](owner-correction.md) still needs exact successor review and
+native qualification. Merge and INT.2b acceptance handoff remain blocked; PR #98 was externally merged before this correction was published. The
+maintainer authorized a successor draft PR in the same BUILD slot; see the
+[publication checkpoint](publication.md). Earlier checkpoints below
+retain their original scopes and outcomes.
+
 ## BUILD.0d.2 — Qualification remains open
 
 The [failure investigation](failure-localization.md) covers the nested
@@ -329,3 +342,7 @@ checkpoint no hosted run, retry, experiment or cancellation has been dispatched.
 Publication requests one ordinary PR qualification run under the existing
 three-allocation macOS policy. No retry, dedicated native experiment, extra
 runner, watchdog increase, optional gate or test decomposition is introduced.
+
+## Compound execution and cleanup outcomes
+
+[BUILD.0d.3a finding, native results and INT.2b handoff](compound-outcomes.md) follows the original owner correction. The [final inventory](compound-final-transitions.json) and [maintainer decisions](maintainer-decisions.md#build0d3a-exact-successor-decisions) record the reviewed source bindings. [Run 48565946312](ordinary-48565946312-manifest.json) retains the failed ordinary candidate observations.

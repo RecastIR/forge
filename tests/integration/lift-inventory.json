@@ -1,0 +1,443 @@
+{
+  "lift_general": {
+    "Lift.test_atomic_publication": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 3
+      }
+    },
+    "Lift.test_call_targets_and_callee_locations": {
+      "subtests": [
+        "(target=4139)",
+        "(target=4097)",
+        "(target=-100)",
+        "(target=1879048192)",
+        "(leaf=4096, delta=1)",
+        "(leaf=4096, delta=3)",
+        "(leaf=4120, delta=1)",
+        "(leaf=4120, delta=3)",
+        "(target_body='c3')",
+        "(target_body='74 00 89 c8 c3')",
+        "(target_body='4c 89 c0 c3')",
+        "(tail_target=4097)",
+        "(tail_target=4099)",
+        "(tail_target=12288)"
+      ],
+      "operations": {
+        "forge lift": 26
+      }
+    },
+    "Lift.test_direct_call_to_linker_import_thunk": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_flag_missing_at_forward_join": {
+      "subtests": [],
+      "operations": {
+        "forge inspect": 1,
+        "forge lift": 2
+      }
+    },
+    "Lift.test_function_relocation_intervals": {
+      "subtests": [
+        "(fields=(4, 12288, 40967))",
+        "(fields=(12289,))",
+        "(fields=(28672,))",
+        "(fields=(4102, 40960, 4102))",
+        "(fields=(4097, 8197, 8197, 40962))"
+      ],
+      "operations": {
+        "forge lift": 5
+      }
+    },
+    "Lift.test_guarded_readonly_callback": {
+      "subtests": [
+        "(name='alternate predecessor')",
+        "(name='argument clobbers eax')",
+        "(name='setup writes ebx')",
+        "(name='null guard reversed')",
+        "(name='target outside image')",
+        "(name='writable cells')",
+        "(name='missing DIR64 at 2000')",
+        "(name='missing DIR64 at 2008')",
+        "(name='overlapping fixups')"
+      ],
+      "operations": {
+        "forge lift": 10
+      }
+    },
+    "Lift.test_imported_call": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_inferred_leaf_boundaries_and_effects": {
+      "subtests": [
+        "(encoding='50 58 c3')",
+        "(encoding='58 c3')",
+        "(encoding='48 29 cc c3')",
+        "(encoding='40 b4 00 c3')",
+        "(encoding='b7 00 c3')",
+        "(encoding='44 0f 44 e0 c3')",
+        "(encoding='e8 00 00 00 00 c3')",
+        "(encoding='ff d0')",
+        "(encoding='ff e0')",
+        "(encoding='eb fe')",
+        "(encoding='eb fd')",
+        "(encoding='0f 57 f6 c3')",
+        "(encoding='0f ae 11 c3')",
+        "(encoding='f7 f1 c3')",
+        "(code='0f 1f 08')",
+        "(code='66 0f 1f 7c 00 00')",
+        "(code='66 2e 0f 1f 8c 00 00 00 00 00')"
+      ],
+      "operations": {
+        "forge inspect": 1,
+        "forge analyze": 3,
+        "forge lift": 51
+      }
+    },
+    "Lift.test_json_diagnostics": {
+      "subtests": [
+        "(code='INVALID_PE')",
+        "(code='INPUT_OPEN')",
+        "(code='UNSUPPORTED_ARCHITECTURE')",
+        "(code='ENTRY_INVALID_START')",
+        "(code='LIFT_UNSUPPORTED_INSTRUCTION')",
+        "(code='OUTPUT_CREATE')"
+      ],
+      "operations": {
+        "forge lift": 19
+      }
+    },
+    "Lift.test_json_usage_and_output_aliases": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 9,
+        "forge inspect": 1,
+        "forge analyze": 1
+      }
+    },
+    "Lift.test_publication_at_name_max": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_publication_descriptor_transfer_failure": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_publication_in_percent_directory": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_reject_unsupported_and_unproven": {
+      "subtests": [
+        "(code='88 c8 c3')",
+        "(code='66 89 c8 c3')",
+        "(code='48 03 01 c3')",
+        "(code='48 13 01 c3')",
+        "(code='f0 48 01 11 c3')",
+        "(code='48 8b 45 00 c3')",
+        "(code='f3 c3')",
+        "(code='48 48 89 c8 c3')",
+        "(code='ff d0 c3')",
+        "(code='ff e0')",
+        "(code='b8 01 00 00 00 31 c0')",
+        "(code='eb 06')",
+        "(code='74 01 48 89 c8 c3')",
+        "(code='75 02 31 c0 c3')",
+        "(code='e8 00 00 00 00')",
+        "(code='4c 89 c0 c3')",
+        "(code='c3')",
+        "(code='48 29 c8 c3')",
+        "(code='44 29 c1 c3')",
+        "(code='48 39 d1 74 01 c3 c3')",
+        "(code='09 c0 c3')",
+        "(code='f7 f1 c3')",
+        "(code='48 19 c0 c3')",
+        "(code='39 c0 18 c0 c3')",
+        "(code='39 c0 c3')",
+        "(code='38 e0 c3')",
+        "(code='39 c0 18 e0 c3')",
+        "(code='31 c0 9f c3')",
+        "(code='0f af ca 0f 94 c0 c3')",
+        "(code='66 66 89 c8 c3')",
+        "(code='14 00 c3')",
+        "(code='39 d1 0f 94 c0 c3')",
+        "(code='c0 e9 08 0f 92 c0')",
+        "(code='83 d1 00 c3')",
+        "(code='d2 e1 0f 90 c0 c3')",
+        "(code='48 89 c8 48 89 c8 40')",
+        "(code='31 c0 31 c0 31 c0 90')"
+      ],
+      "operations": {
+        "forge lift": 37
+      }
+    },
+    "Lift.test_relocated_callee_preserves_call_site": {
+      "subtests": [
+        "(opcode=232)",
+        "(opcode=233)"
+      ],
+      "operations": {
+        "forge lift": 3
+      }
+    },
+    "Lift.test_relocation_overlaps_instruction": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_signatureless_state_alignment": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "Lift.test_usage_and_invalid_rva": {
+      "subtests": [],
+      "operations": {
+        "forge inspect": 1,
+        "forge lift": 12,
+        "forge analyze": 1
+      }
+    }
+  },
+  "lift_cyclic_state": {
+    "Lift.test_cyclic_state_and_reachability": {
+      "subtests": [
+        "(code='eb 01 48 89 c8 c3')",
+        "(code='89 c8 c3 0f')",
+        "(code='eb fe')",
+        "(code='e9 fb ff ff ff')",
+        "(code='ff c9 0f 85 f8 ff ff ff 89 c8 c3')",
+        "(code='ff c9 75 fc 89 c8 c3')",
+        "(code='39 d1 74 00 0f 94 c0 0f b6 c0 c3')",
+        "(code='66 50 c3')",
+        "(code='66 c9 c3')",
+        "(code='66 83 38 ff c3')",
+        "(code='66 66 81 38 4d 5a c3')",
+        "(code='67 66 81 38 4d 5a c3')",
+        "(code='f2 48 ab c3')",
+        "(code='67 f3 48 ab c3')",
+        "(code='f3 ab c3')",
+        "(code='8f 01 c3')",
+        "(code='c2 08 00')",
+        "(code='cb')",
+        "(code='67 48 8b 01 c3')",
+        "(code='65 48 8b 01 c3')",
+        "(code='48 8b 04 25 08 00 00 00 c3')",
+        "(code='48 a1 00 00 00 70 00 00 00 00 c3')",
+        "(code='48 8b 04 9c c3')",
+        "(code='b7 ff 48 8b 03 c3')",
+        "(code='41 b2 01 4c 89 d0 c3')",
+        "(code='66 2e 0f 1f 84 00 00 00 00 00 48 89 c8 c3')",
+        "(code='66 2e 0f 1f 04 25 08 00 00 00 48 89 c8 c3')",
+        "(code='66 2e 0f 1f 44 00 00 48 89 c8 c3')",
+        "(code='90 48 89 c8 c3')",
+        "(code='0f 1f 00 48 89 c8 c3')",
+        "(code='66 0f 1f 44 00 00 48 89 c8 c3')",
+        "(code='0f 1f 84 00 00 00 00 00 48 89 c8 c3')",
+        "(code='66 2e')",
+        "(code='66 2e 0f')",
+        "(code='66 2e 0f 1f')",
+        "(code='66 2e 0f 1f 84')",
+        "(code='66 2e 0f 1f 84 00 00 00')",
+        "(code='66666666666666 2e 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='666666666666 2e 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='f0 0f 1f 00 c3')",
+        "(code='f0 66 2e 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='2e 66 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='66 66 2e 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='66 3e 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='66 2e 41 0f 1f 84 00 00 00 00 00 c3')",
+        "(code='2e 0f 1f 00 c3')",
+        "(code='66 2e 0f 1f c0 c3')",
+        "(code='48 0f 1f 00 c3')",
+        "(code='0f 1f c0 c3')",
+        "(code='66 2e 89 01 c3')",
+        "(code='2e 48 8b 01 c3')",
+        "(code='48 8b 04 25 08 00 00 00 c3')",
+        "(code='f3 90 c3')",
+        "(code='66 90 c3')",
+        "(code='41 90 c3')",
+        "(code='48 90 c3')",
+        "(code='0f 1f 00')",
+        "(code='0f 1f 04 25 08 00 00 00')",
+        "(code='0f 1f 05 00 00 00 80')",
+        "(code='0f 1f 43 80')",
+        "(code='0f 1f 84 5b 00 00 00 80')",
+        "(code='0f 1f 0c 25 08 00 00 00')",
+        "(code='0f 1f 15 00 00 00 80')",
+        "(code='0f 1f 5b 80')",
+        "(code='0f 1f a4 5b 00 00 00 80')",
+        "(code='0f 1f 28')",
+        "(code='0f 1f 34 25 08 00 00 00')",
+        "(code='0f 1f 3d 00 00 00 80')",
+        "(code='66 0f 1f 00')",
+        "(code='66 0f 1f 04 25 08 00 00 00')",
+        "(code='66 0f 1f 05 00 00 00 80')",
+        "(code='66 0f 1f 43 80')",
+        "(code='66 0f 1f 84 5b 00 00 00 80')",
+        "(code='66 0f 1f 0c 25 08 00 00 00')",
+        "(code='66 0f 1f 15 00 00 00 80')",
+        "(code='66 0f 1f 5b 80')",
+        "(code='66 0f 1f a4 5b 00 00 00 80')",
+        "(code='66 0f 1f 28')",
+        "(code='66 0f 1f 34 25 08 00 00 00')",
+        "(code='66 0f 1f 3d 00 00 00 80')",
+        "(code='66 2e 0f 1f 00')",
+        "(code='66 2e 0f 1f 04 25 08 00 00 00')",
+        "(code='66 2e 0f 1f 05 00 00 00 80')",
+        "(code='66 2e 0f 1f 43 80')",
+        "(code='66 2e 0f 1f 84 5b 00 00 00 80')",
+        "(code='66 2e 0f 1f 0c 25 08 00 00 00')",
+        "(code='66 2e 0f 1f 15 00 00 00 80')",
+        "(code='66 2e 0f 1f 5b 80')",
+        "(code='66 2e 0f 1f a4 5b 00 00 00 80')",
+        "(code='66 2e 0f 1f 28')",
+        "(code='66 2e 0f 1f 34 25 08 00 00 00')",
+        "(code='66 2e 0f 1f 3d 00 00 00 80')",
+        "(code='41 0f 1f 00')",
+        "(code='41 0f 1f 0c 25 08 00 00 00')",
+        "(code='44 0f 1f 04 25 08 00 00 00')",
+        "(code='44 0f 1f 53 80')",
+        "(code='66 41 0f 1f 05 00 00 00 80')",
+        "(code='66 41 0f 1f 18')",
+        "(code='0f 1f 44 00 00')",
+        "(code='66 0f 1f 44 00 00')",
+        "(code='66 2e 0f 1f 84 00 00 00 00 00')",
+        "(code='48 01 c8 48 89 d0 eb f8')",
+        "(code='11 d1 eb fc')",
+        "(code='39 d1 72 05 c0 e1 08 eb f9 89 c8 c3')",
+        "(code='39 d1 74 03 49 89 c8 89 d0 4c 01 c0 c3')",
+        "(code='39 d1 74 04 88 cc eb 02 88 c8 0f b7 c0 c3')",
+        "(code='85 d1 74 02 39 d1 9f c3')",
+        "(code='45 39 c0 eb 00 4c 89 c0 c3')",
+        "(code='39 c9 eb 00 0f 44 c2 c3')",
+        "(code='48 d3 fa eb 00 0f 94 c0 c3')",
+        "(code='39 d1 d2 ea eb 00 0f 92 c0 c3')",
+        "(code='39 d1 48 d3 fa eb 00 0f 90 c0 c3')",
+        "(code='39 d1 74 01 48 89 c8 c3')",
+        "(code='48 89 c8 eb fc')",
+        "(code='39 d1 74 05 eb 04 0f 0f 0f 48 89 c8 c3')",
+        "(code='e9 00 00 00 80')",
+        "(code='eb 00')"
+      ],
+      "operations": {
+        "forge lift": 136
+      }
+    }
+  },
+  "lift_writable_code": {
+    "WritableCode.test_immutable_code_is_admitted": {
+      "subtests": [
+        "(path='selected_root')",
+        "(path='direct_callee')",
+        "(path='lea_register_target')",
+        "(path='cell_register_target')",
+        "(path='inferred_leaf')",
+        "(path='tail_target')"
+      ],
+      "operations": {
+        "forge lift": 6
+      }
+    },
+    "WritableCode.test_permissions_are_independent_evidence": {
+      "subtests": [],
+      "operations": {}
+    },
+    "WritableCode.test_specialized_writable_targets_through_independent_oracle": {
+      "subtests": [
+        "(mechanism='forward', kind='recorded')",
+        "(mechanism='forward', kind='inferred')",
+        "(mechanism='thunk_call', kind='import_thunk')",
+        "(mechanism='thunk_tail', kind='import_thunk')"
+      ],
+      "operations": {
+        "forge inspect": 8,
+        "forge analyze": 8,
+        "forge lift": 8,
+        "cmake": 12,
+        "llvm-objdump": 12,
+        "recovery_contract": 9,
+        "validate_writable_target_failure": 4
+      }
+    },
+    "WritableCode.test_unsupported_relocation_keeps_its_diagnostic": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "WritableCode.test_writable_code_does_not_restrict_other_code_or_data": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "WritableCode.test_writable_code_is_rejected_on_every_path": {
+      "subtests": [
+        "(path='selected_root')",
+        "(path='direct_callee')",
+        "(path='lea_register_target')",
+        "(path='cell_register_target')",
+        "(path='inferred_leaf')",
+        "(path='tail_target')"
+      ],
+      "operations": {
+        "forge lift": 6
+      }
+    },
+    "WritableCode.test_writable_root_section_rejects_the_root": {
+      "subtests": [],
+      "operations": {
+        "forge lift": 1
+      }
+    },
+    "WritableCode.test_writable_target_diagnostics_through_independent_oracle": {
+      "subtests": [
+        "(path='selected_root')",
+        "(changed={'branch_target': 20487}, path='direct_callee')",
+        "(changed={'branch_target': None}, path='direct_callee')",
+        "(changed={'function_rva': '0x5006'}, path='direct_callee')",
+        "(path='direct_callee')",
+        "(changed={'branch_target': 20493}, path='lea_register_target')",
+        "(changed={'branch_target': None}, path='lea_register_target')",
+        "(changed={'function_rva': '0x500c'}, path='lea_register_target')",
+        "(path='lea_register_target')",
+        "(changed={'branch_target': 20499}, path='cell_register_target')",
+        "(changed={'branch_target': None}, path='cell_register_target')",
+        "(changed={'function_rva': '0x5012'}, path='cell_register_target')",
+        "(path='cell_register_target')",
+        "(changed={'branch_target': 20513}, path='inferred_leaf')",
+        "(changed={'branch_target': None}, path='inferred_leaf')",
+        "(changed={'function_rva': '0x5020'}, path='inferred_leaf')",
+        "(path='inferred_leaf')",
+        "(changed={'branch_target': 20505}, path='tail_target')",
+        "(changed={'branch_target': None}, path='tail_target')",
+        "(changed={'function_rva': '0x5018'}, path='tail_target')",
+        "(path='tail_target')"
+      ],
+      "operations": {
+        "forge inspect": 12,
+        "forge analyze": 12,
+        "forge lift": 12,
+        "cmake": 30,
+        "llvm-objdump": 30,
+        "validate_writable_target_failure": 25,
+        "recovery_contract": 30
+      }
+    }
+  }
+}

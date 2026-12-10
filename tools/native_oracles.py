@@ -1,9 +1,14 @@
 """Verify the mandatory native oracles in a CTest JUnit report."""
 
 import argparse
+from pathlib import Path
 import re
 import sys
 from xml.etree import ElementTree
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests/integration"))
+from lift_inventory import GROUPS, validate_output
 
 
 REQUIRED = (
@@ -11,7 +16,7 @@ REQUIRED = (
     "differential", "differential_coverage", "discovery", "executable_contract", "executable_object",
     "executable_readiness", "execution_observation", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
     "guest_indirect", "guest_jump", "guest_lstrlen", "guest_process", "guest_service_abi", "guest_stack",
-    "independent_cpu_reference", "input_lifetime", "integer_semantics", "lift", "lift_command", "lift_contract", "malformed", "metadata",
+    "independent_cpu_reference", "input_lifetime", "integer_semantics", *GROUPS, "lift_command", "lift_contract", "malformed", "metadata",
     "native", "native_console", "native_executable", "recovery_contract", "runtime_c_smoke", "runtime_contract",
     "runtime_ir_smoke", "runtime_memory_qualification", "runtime_process_admission", "runtime_reservation",
     "runtime_sleep_adapter", "sequence_observations", "unicorn_reference_reset", "windows_differential_runner",
@@ -60,6 +65,11 @@ def missing_oracles(cases, required=REQUIRED):
         if (len(found) != 1 or found[0].get("status") != "run"
                 or any(found[0].find(kind) is not None for kind in ("skipped", "failure", "error"))):
             missing.append(name)
+        elif name in GROUPS:
+            try:
+                validate_output(name, found[0].findtext("system-out") or "")
+            except (ValueError, TypeError, KeyError):
+                missing.append(name)
     return missing
 
 

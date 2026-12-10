@@ -14,12 +14,14 @@ import subprocess
 import sys
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import differential as diff
 import lift_diagnostics
 import startup
+import process_owner
 from artifacts import TASK3_PUBLISHER, reference
 from comparison import Observation, differences
 from protocol import Capture
@@ -102,9 +104,12 @@ class ArtifactSetup(unittest.TestCase):
             compiler_input.write_bytes(b"optimized " + ir.read_bytes())
         return work / "harness", compiler_input
 
-    def execute_fixture(self, exe, args, work):
+    def execute_fixture(self, exe, args, work, *, retirement=None):
         (work / "stdout.bin").write_bytes(self.wanted.stdout)
         (work / "stderr.bin").write_bytes(self.wanted.stderr)
+        if retirement is not None:
+            retirement.update(status="confirmed", group=123, direct_reaped=True, group_empty=True,
+                              exit_observed=True, returncode=self.wanted.exit_code, errors=[])
         return self.wanted
 
     def prepare_exports(self, config):
@@ -394,6 +399,85 @@ class ArtifactTests(ArtifactSetup):
         self.assertEqual(result["status"], "infrastructure_failure")
         self.assertEqual(result["failure_categories"], ["unsupported_lifting_capability"])
         self.assertEqual(result["stages"]["lifting"], "failed")
+
+    def test_compound_execution_reaches_case_and_suite(self):
+        execute = diff.native.execute
+        killpg = os.killpg
+
+        def deny_probe(pid, sig):
+            if sig == 0:
+                raise PermissionError("injected absence probe denial")
+            return killpg(pid, sig)
+
+        sleeper = "import time; time.sleep(30)"
+        for code, options, outcome, original in (
+                ("pass", {}, "completed", 0),
+                ("raise SystemExit(7)", {}, "harness_error", 7),
+                ("raise SystemExit(42)", {"require_zero": False}, "nonzero_exit", 42),
+                ("import os; os.kill(os.getpid(), 15)", {}, "signaled", -signal.SIGTERM),
+                (sleeper, {"timeout": 0}, "timeout", None),
+                ("import os; os.write(1, b'xx'); " + sleeper, {"limit": 1}, "output_limit", None)):
+            def observe(exe, args, work, **capture):
+                return execute(sys.executable, ["-c", code], work, **options, **capture)
+
+            with self.subTest(outcome=outcome), patch.object(os, "killpg", side_effect=deny_probe), \
+                    patch.object(diff, "analyze", return_value=self.selected), \
+                    patch.object(diff, "lift", self.lift_fixture), patch.object(diff.native, "build", self.build_fixture), \
+                    patch.object(diff.native, "execute", observe):
+                status, suite = self.invoke(self.case["fixture_id"])
+                self.assertEqual((status, suite["status"]), (1, "failed"))
+                case = diff.read_json(self.root / "output/debug/unit/enabled/result.json")
+                for row in case["variants"].values():
+                    self.assertEqual(row["status"], "infrastructure_failure")
+                    self.assertEqual((row["execution_outcome"], row["native_process_status"]), (outcome, original))
+                    cleanup = row["cleanup"]
+                    self.assertEqual(cleanup["status"], "unconfirmed")
+                    self.assertTrue(cleanup["direct_reaped"])
+                    self.assertFalse(cleanup["group_empty"])
+                    self.assertIn("injected absence probe denial", str(cleanup["errors"]))
+                    self.assertEqual(cleanup["returncode"], -signal.SIGKILL if original is None else original)
+
+    def test_compound_observer_interrupt_and_build_reports(self):
+        killpg = os.killpg
+
+        def probe(pid, sig):
+            if not sig:
+                raise PermissionError("injected retirement denial")
+            return killpg(pid, sig)
+
+        def build(ir, harness, work, config, variant):
+            diff.native.phase("configuration", [sys.executable, "-c", "raise SystemExit(6)"],
+                              work / "compilation.log")
+
+        for mode in ("build", "observer", "interrupt"):
+            def observe(exe, args, work, **capture):
+                with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(30)"]):
+                    if mode == "interrupt":
+                        raise KeyboardInterrupt("injected user stop")
+                    raise RuntimeError("injected observer exception")
+
+            with self.subTest(mode=mode), patch.object(os, "killpg", side_effect=probe), \
+                    patch.object(diff, "analyze", return_value=self.selected), patch.object(diff, "lift", self.lift_fixture), \
+                    patch.object(diff.native, "build", build if mode == "build" else self.build_fixture), \
+                    patch.object(diff.native, "execute", observe):
+                if mode == "interrupt":
+                    with self.assertRaisesRegex(KeyboardInterrupt, "injected user stop"):
+                        self.invoke(self.case["fixture_id"])
+                else:
+                    self.assertEqual(self.invoke(self.case["fixture_id"])[0], 1)
+                folder = self.root / "output/debug"
+                suite = diff.read_json(folder / "suite.json")
+                case = diff.read_json(folder / suite["cases"][0]["report"])
+                row = case["variants"]["baseline"]
+                self.assertEqual((suite["status"], row["status"]), ("failed", "infrastructure_failure"))
+                self.assertEqual(row["cleanup"]["status"], "unconfirmed")
+                self.assertTrue(row["cleanup"]["direct_reaped"])
+                expected = {"build": ("nonzero_exit", 6, "ExecutionFailure"),
+                            "interrupt": ("interrupted", None, "KeyboardInterrupt"),
+                            "observer": ("observer_failure", None, "RuntimeError")}
+                self.assertEqual((row["execution_outcome"], row["native_process_status"], row["error_type"]),
+                                 expected[mode])
+                self.assertIn(row["original_diagnostic"], row["diagnostic"])
 
     def test_preflight_errors_do_not_launch_lift(self):
         missing_rows = dict(schema_version=1, functions=[])
@@ -1144,7 +1228,7 @@ with (work / 'ready').open('w') as locked:
             ready.touch()
             executable.touch()
 
-            def timeout_build(args, stdout, stderr, *, timeout):
+            def timeout_build(args, stdout, stderr, *, timeout, check=False):
                 self.assertEqual(timeout, 360)
                 self.assertFalse(executable.exists())
                 self.assertFalse(ready.exists())
@@ -1253,14 +1337,15 @@ with (work / 'ready').open('w') as locked:
         configurations = []
         builds = []
 
-        def configure_status(args, stdout, stderr, *, timeout):
+        def configure_status(args, stdout, stderr, *, timeout, check=False):
             self.assertEqual(timeout, 180)
             tree = args[args.index("-B") + 1]
             config = next(arg.partition("=")[2] for arg in map(str, args) if arg.startswith("-DCMAKE_BUILD_TYPE="))
             configurations.append(tree)
             if len(configurations) == 1:
                 stderr.write(b"transient configuration failure\n")
-                return 1
+                stderr.flush()
+                raise native.ExecutionFailure("nonzero_exit", "cmake exited 1", 1)
             (tree / "tests").mkdir()
             (tree / "tests" / f"native-inputs-{config}.txt").touch()
             return 0
@@ -1314,7 +1399,10 @@ with (work / 'ready').open('w') as locked:
         self.addCleanup(diff.native.current_worker.reset, token)
         with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as active:
             processes.cancel()
-            self.assertEqual(active.wait(timeout=5), -signal.SIGKILL)
+            with self.assertRaises(KeyboardInterrupt):
+                active.wait(timeout=5)
+            self.assertEqual(active.cleanup["returncode"], -signal.SIGKILL)
+            self.assertFalse(active.cleanup["exit_observed"])
         with self.assertRaises(KeyboardInterrupt), diff.native.supervised(
                 [sys.executable, "-c", "import time; time.sleep(60)"]):
             self.fail("a cancelled worker launched a new command")
@@ -1378,10 +1466,11 @@ with (work / 'lock').open('w') as lock:
 
     def test_output_limit_survives_macos_group_cleanup(self):
         def signal_group(pid, sig):
-            self.assertEqual(sig, signal.SIGKILL)
             if killpg.call_count == 1:
+                self.assertEqual(sig, signal.SIGKILL)
                 raise PermissionError(errno.EPERM, "group leader exiting")
-            # The retry must follow reaping, even if the child has already exited.
+            # Only a nondestructive absence probe may follow reaping.
+            self.assertEqual(sig, 0)
             with self.assertRaises(ChildProcessError):
                 os.waitpid(pid, os.WNOHANG)
             raise ProcessLookupError(errno.ESRCH, "group has disappeared")
@@ -1391,18 +1480,224 @@ with (work / 'lock').open('w') as lock:
             with self.assertRaises(diff.native.ExecutionFailure) as failure:
                 self.python("import os; os.write(2, b'x' * 33); os._exit(0)", limit=32)
         self.assertEqual(killpg.call_count, 2)
-        self.assertEqual(killpg.call_args_list[0], killpg.call_args_list[1])
+        self.assertEqual(failure.exception.cleanup["status"], "unconfirmed")
+        self.assertIn("group leader exiting", str(failure.exception.cleanup["errors"]))
         self.assertEqual(failure.exception.outcome, "output_limit")
         self.assertEqual((self.work / "stderr.bin").read_bytes(), b"x" * 32)
 
     def test_persistent_group_permission_error(self):
         denied = PermissionError(errno.EPERM, "cannot signal group")
         with patch.object(diff.native.platform, "system", return_value="Darwin"), \
+                patch.object(process_owner, "_darwin_group_members", side_effect=lambda pid: (pid, pid + 1)), \
                 patch.object(os, "killpg", side_effect=denied) as killpg:
-            with self.assertRaises(PermissionError) as failure:
+            with self.assertRaises(diff.native.CleanupFailure) as failure:
                 self.python("pass")
-        self.assertIs(failure.exception, denied)
+        self.assertIn("cannot signal group", str(failure.exception))
         self.assertEqual(killpg.call_count, 2)
+
+    def test_signal_precedes_reap_on_success_and_failure(self):
+        real_killpg, real_wait = os.killpg, subprocess.Popen.wait
+        events = []
+
+        def group(pid, sig):
+            events.append(("group", sig))
+            return real_killpg(pid, sig)
+
+        def wait(process, *args, **kwargs):
+            events.append(("reap", process.pid))
+            return real_wait(process, *args, **kwargs)
+
+        for status in (0, 7):
+            events.clear()
+            with patch.object(os, "killpg", side_effect=group), patch.object(subprocess.Popen, "wait", wait):
+                with diff.native.supervised([sys.executable, "-c", f"raise SystemExit({status})"]) as owner:
+                    self.assertEqual(owner.wait(timeout=5), status)
+                    self.assertIs(owner.close(), owner.close())
+                    owner.terminate_group()  # Late cancellation must do nothing.
+            reaps = [i for i, event in enumerate(events) if event[0] == "reap"]
+            self.assertEqual(len(reaps), 1)
+            self.assertTrue(all(i < reaps[0] for i, e in enumerate(events)
+                                if e == ("group", signal.SIGKILL)))
+            self.assertEqual(owner.cleanup["status"], "confirmed")
+
+    def test_exception_retires_child_and_preserves_primary(self):
+        primary = RuntimeError("observer failed")
+        with self.assertRaises(RuntimeError) as failure:
+            with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as owner:
+                raise primary
+        self.assertIs(failure.exception, primary)
+        self.assertEqual(owner.cleanup["status"], "confirmed")
+        self.assertTrue(owner.cleanup["direct_reaped"])
+
+    def test_registration_release_error_does_not_bypass_retirement(self):
+        stop = diff.native.ActiveProcesses()
+        token = diff.native.current_worker.set(SimpleNamespace(stop=stop))
+        self.addCleanup(diff.native.current_worker.reset, token)
+        primary = RuntimeError("original observer failure")
+        with patch.object(stop, "remove", side_effect=RuntimeError("release failed")), \
+                self.assertRaises(RuntimeError) as failure:
+            with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as owner:
+                raise primary
+        self.assertIs(failure.exception, primary)
+        self.assertTrue(owner.cleanup["direct_reaped"] and owner.cleanup["group_empty"])
+        self.assertEqual(primary.cleanup["status"], "unconfirmed")
+        self.assertIn("release failed", str(primary.cleanup["errors"]))
+        stop.processes.clear()
+
+    def test_darwin_exited_leader_query_and_denied_membership(self):
+        for denied in (False, True):
+            owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+            self.addCleanup(owner.close)
+            self.assertTrue(owner._observe(5))
+            owner._exited = True
+            query = PermissionError("membership denied") if denied else None
+            real_killpg = os.killpg
+            with patch.object(process_owner.sys, "platform", "darwin"), \
+                    patch.object(process_owner, "_darwin_group_members", return_value=(owner.pid,), side_effect=query), \
+                    patch.object(os, "killpg", wraps=real_killpg) as group:
+                result = owner.close()
+            self.assertEqual(result["status"], "unconfirmed" if denied else "confirmed")
+            if not denied:
+                self.assertTrue(all(call.args[1] == 0 for call in group.call_args_list))
+            else:
+                self.assertIn("membership denied", str(result["errors"]))
+
+    def test_darwin_descendants_settle_before_leader_reap(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        self.addCleanup(owner.close)
+        self.assertTrue(owner._observe(5))
+        owner._exited = True
+        events = []
+
+        def members(pid):
+            events.append("members")
+            return (pid,) if events.count("members") == 3 else (pid, pid + 1)
+
+        def signal_group(pid, sig):
+            events.append("signal" if sig else "absence")
+            if not sig:
+                self.assertIsNotNone(owner.returncode)
+                raise ProcessLookupError()
+
+        with patch.object(process_owner.sys, "platform", "darwin"), \
+                patch.object(process_owner, "_darwin_group_members", side_effect=members), \
+                patch.object(os, "killpg", side_effect=signal_group):
+            cleanup = owner.close()
+            owner.terminate_group()
+        self.assertEqual(events, ["members", "signal", "members", "members", "absence"])
+        self.assertEqual(cleanup["status"], "confirmed")
+
+    def test_unconfirmed_probe_cannot_publish_success(self):
+        real_killpg = os.killpg
+
+        def probe(pid, sig):
+            if sig == 0:
+                raise PermissionError("probe denied")
+            return real_killpg(pid, sig)
+
+        with patch.object(os, "killpg", side_effect=probe), self.assertRaises(diff.native.CleanupFailure) as failure:
+            self.python("pass")
+        self.assertIn("probe denied", str(failure.exception))
+        self.assertTrue(failure.exception.cleanup["direct_reaped"])
+        self.assertEqual(failure.exception.cleanup["returncode"], 0)
+
+    def test_darwin_exit_observation_does_not_reap(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.addCleanup(owner.close)
+        with patch.object(process_owner.sys, "platform", "darwin"), \
+                patch.object(process_owner.select, "kqueue", create=True) as queue, \
+                patch.object(process_owner.select, "kevent", create=True), \
+                patch.multiple(process_owner.select, KQ_FILTER_PROC=1, KQ_EV_ADD=2,
+                               KQ_EV_ONESHOT=4, KQ_NOTE_EXIT=8, KQ_EV_ERROR=16, create=True):
+            control = queue.return_value.control
+            control.return_value = []
+            self.assertFalse(owner._observe(0))
+            control.return_value = [SimpleNamespace(flags=0, fflags=8, data=0)]
+            self.assertTrue(owner._observe(0))
+            control.side_effect = ProcessLookupError(errno.ESRCH, "already exited")
+            self.assertTrue(owner._observe(0))
+            control.side_effect = PermissionError(errno.EPERM, "cannot observe")
+            with self.assertRaises(PermissionError):
+                owner._observe(0)
+            self.assertEqual(queue.return_value.close.call_count, 4)
+        self.assertIsNone(owner.returncode)
+
+    def test_constructor_exception_after_spawn_retires_resources(self):
+        original = subprocess.Popen.__init__
+        children = []
+        primary = RuntimeError("after spawn")
+
+        def fail(process, *args, **options):
+            original(process, *args, **options)
+            children.append(process)
+            raise primary
+
+        with patch.object(subprocess.Popen, "__init__", fail), self.assertRaises(RuntimeError) as failure:
+            process_owner.ProcessOwner([sys.executable, "-c", "import time; time.sleep(60)"],
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertIs(failure.exception, primary)
+        self.assertEqual(primary.cleanup["status"], "confirmed")
+        self.assertEqual(len(children), 1)
+        self.assertEqual(children[0].returncode, -signal.SIGKILL)
+        self.assertTrue(children[0].stdout.closed and children[0].stderr.closed)
+
+    def test_detected_lost_identity_is_never_signalled(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        # Deliberately violate the exclusive-reaping precondition on our child.
+        os.waitpid(owner.pid, 0)
+        real_group = os.killpg
+
+        def group(pid, sig):
+            self.assertEqual(sig, 0)
+            return real_group(pid, sig)
+
+        with patch.object(process_owner.sys, "platform", "linux"), \
+                patch.object(os, "waitid", side_effect=ChildProcessError(), create=True), \
+                patch.object(os, "WNOWAIT", 0, create=True), \
+                patch.object(os, "WEXITED", 0, create=True), \
+                patch.object(os, "P_PID", 1, create=True), \
+                patch.object(os, "killpg", side_effect=group), patch.object(os, "kill") as kill:
+            with self.assertRaises(ChildProcessError):
+                owner.wait(0)
+            result = owner.close()
+            kill.assert_not_called()
+        self.assertEqual(result["status"], "unconfirmed")
+
+    def test_cancellation_racing_reap_cannot_signal_released_group(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        self.addCleanup(owner.close)
+        entered, requested = threading.Event(), threading.Event()
+        events = []
+        real_wait, real_group = subprocess.Popen.wait, os.killpg
+
+        def cancel():
+            if entered.wait(5):
+                requested.set()
+                owner.terminate_group()
+
+        def wait(process, *args, **options):
+            entered.set()
+            self.assertTrue(requested.wait(5))
+            result = real_wait(process, *args, **options)
+            events.append("reaped")
+            return result
+
+        def group(pid, sig):
+            if sig:
+                self.assertNotIn("reaped", events)
+            return real_group(pid, sig)
+
+        thread = threading.Thread(target=cancel)
+        thread.start()
+        try:
+            with patch.object(subprocess.Popen, "wait", wait), patch.object(os, "killpg", side_effect=group):
+                self.assertEqual(owner.wait(5), 0)
+                thread.join(5)
+                self.assertFalse(thread.is_alive())
+        finally:
+            entered.set()
+            thread.join(5)
+        self.assertEqual(owner.cleanup["status"], "confirmed")
 
 
 if __name__ == "__main__":
