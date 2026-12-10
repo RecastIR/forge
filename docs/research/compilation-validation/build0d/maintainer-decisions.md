@@ -30,3 +30,13 @@ are prepared for explicit successor review. The existing instruction-qualificati
 contract requires that review; the approval above preceded these exact changes.
 Native qualification is not run yet. The self-hosted restriction remains in force,
 and no final accepted BUILD revision or merge readiness is claimed.
+
+## BUILD.0d.3a exact successor decisions
+
+On December 10, 2026 the requesting maintainer replied **“Approve these exact successors”** to the task-conversation request for source `de8edfd13ac4f4395387f81ca8573501af150d28`. The [submitted inventory](compound-contract-transitions.json) has SHA-256 `527bf4ab7eaa29b967bd301e8b413e87b9959f0c0956f3f38225381f0dbbfa83`. Its original pending-review text is preserved as submitted.
+
+After the Darwin descendant-settlement correction the maintainer replied **“Approve these final successors”** to the request for source `386460ba977b8680e3f1c0ea65496afda667c76c`. The [approved final inventory](compound-final-transitions.json) has SHA-256 `a3fc057bd93f234bca1d8ee994bd356b4383d688f716bb7daa840845a791b388`. The two approvals cover their respective thirteen identities. The second inventory records the intervening source change. Its forms and ordinary observation identities require new native evidence.
+
+The Dev summary time and two-observation median from ordinary run 48565946312 fall outside the D03 targets. Its individual Sanitize result meets the individual target. D03 covers only its previously enumerated samples. The [BUILD.0d.3a report](compound-outcomes.md) tracks this new observation and the final ordinary-run decision.
+
+The requesting maintainer replied **“Accept only these historical samples”** to the task-conversation decision for run 48565946312, attempt 1, on December 10, 2026. This accepts Dev 25.0718 s, Sanitize 15.3216 s and their 20.1967 s median for that failed historical run. The configured targets and watchdog apply to the next ordinary run.

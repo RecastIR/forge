@@ -342,3 +342,7 @@ checkpoint no hosted run, retry, experiment or cancellation has been dispatched.
 Publication requests one ordinary PR qualification run under the existing
 three-allocation macOS policy. No retry, dedicated native experiment, extra
 runner, watchdog increase, optional gate or test decomposition is introduced.
+
+## Compound execution and cleanup outcomes
+
+[BUILD.0d.3a finding, native results and INT.2b handoff](compound-outcomes.md) follows the original owner correction. The [final inventory](compound-final-transitions.json) and [maintainer decisions](maintainer-decisions.md#build0d3a-exact-successor-decisions) record the reviewed source bindings. [Run 48565946312](ordinary-48565946312-manifest.json) retains the failed ordinary candidate observations.

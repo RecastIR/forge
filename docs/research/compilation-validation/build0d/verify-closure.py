@@ -41,7 +41,9 @@ def archive(name, manifest, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owner-correction", action="store_true")
-    correction = parser.parse_args().owner_correction
+    parser.add_argument("--compound-correction", action="store_true")
+    args = parser.parse_args()
+    correction = args.owner_correction or args.compound_correction
     assert git("rev-parse", HEAD + "^{tree}") == git("rev-parse", MERGE + "^{tree}")
     assert git("rev-parse", ORDINARY + "^") == HEAD
     assert git("rev-parse", FOCUSED + "^") == ORDINARY
@@ -56,6 +58,11 @@ def main():
                  "tests/differential/test_differential.py", "tests/differential/README.md",
                  "tests/differential/qualification-associations.json",
                  "tests/differential/qualification-baseline.json"} if correction else set()
+    if args.compound_correction:
+        permitted.update("tests/differential/" + name + ".py" for name in (
+            "differential", "coverage_report", "campaign_execution", "campaign_evidence", "startup",
+            "test_coverage", "test_campaign", "test_native_differential", "test_qualification_evidence"))
+        permitted.add("docs/research/cpu3f-scalability/capture_campaign.py")
     assert set(changed) <= permitted, changed
     assert not git("diff", HEAD, "--", "runtime", "compiler", ".github", "cmake")
     ordinary = json.loads((HERE / "ordinary-48538871675-manifest.json").read_text())
@@ -130,6 +137,32 @@ def main():
         current = {c["id"]: c for c in associations["observation_contracts"]}
         assert all(current[c["id"]] == c for c in original["observation_contracts"])
         transitions = json.loads((HERE / "owner-contract-transitions.json").read_text())
+        if args.compound_correction:
+            reviewed = "c08443b6c6a1408dc38dcc30eb1bb06318019f6f"
+            candidates = json.loads(git("show", reviewed + ":tests/differential/qualification-associations.json"))
+            assert all(current[c["id"]] == c for c in candidates["observation_contracts"])
+            approved = "de8edfd13ac4f4395387f81ca8573501af150d28"
+            intermediate = json.loads(git("show", approved + ":tests/differential/qualification-associations.json"))
+            assert all(current[c["id"]] == c for c in intermediate["observation_contracts"])
+            transitions = json.loads((HERE / "compound-final-transitions.json").read_text())
+            checkpoint = (HERE / transitions["approved_inventory"]).read_bytes()
+            assert hashlib.sha256(checkpoint).hexdigest() == transitions["approved_inventory_sha256"]
+            prior = json.loads((HERE / "ordinary-48565946312-manifest.json").read_text())
+            bundle = prior["archive"]
+            receipts.append(archive(bundle["path"], bundle, {k: bundle[k] for k in ("bytes", "sha256")}))
+            assert prior["head"] == reviewed and prior["conclusion"] == "failure" and prior["ordinary_gate"] == "failed"
+            with zipfile.ZipFile(HERE / bundle["path"]) as retained:
+                for role in ("dev", "sanitize"):
+                    tree = ET.fromstring(retained.read(f"native-timings-{role}-a1/required-tests.xml"))
+                    failed = {t.get("name") for t in tree.findall("testcase") if t.find("failure") is not None}
+                    assert len(tree.findall("testcase")) == 79 and len(failed) == 6
+                    assert failed == {t["name"] for t in prior["native"][role]["failed"]}
+                coverage = json.loads(retained.read("regression-coverage/coverage.json"))
+                assert coverage["revision"] == prior["tested_merge"] and coverage["ordinary_gate"] == "failed"
+                assert coverage["qualification_acceptance"]["status"] == "failed"
+            assert len(transitions["changed_forms"]) == 18
+            assert {r["id"] for r in transitions["unchanged_managed"]} == active_ids - set(affected)
+            assert {r["to_id"] for r in transitions["transitions"]} == set(affected)
         assert len(transitions["transitions"]) == 13
         for row in transitions["transitions"]:
             for side in ("from", "to"):
@@ -146,7 +179,8 @@ def main():
                       "historical_archive_identities_verified": historical,
                       "active_contracts": active, "differential_owner_contracts": affected,
                       "pending_decisions": [] if correction else ["BUILD0D-D01", "BUILD0D-D02", "BUILD0D-D03", "BUILD0D-D04"],
-                      "remaining_conditions": ["exact successor review", "final ordinary CI", "final publication"] if correction else []}, indent=2))
+                      "remaining_conditions": (["final ordinary CI", "final publication"] if args.compound_correction else
+                                               ["exact successor review", "final ordinary CI", "final publication"] if correction else [])}, indent=2))
 
 
 if __name__ == "__main__":
