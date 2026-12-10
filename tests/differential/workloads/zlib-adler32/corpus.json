@@ -1,0 +1,149 @@
+{
+  "capacity": 11111,
+  "record_size": 11195,
+  "cases": [
+    {
+      "id": 0,
+      "length": 0,
+      "pattern": "zero",
+      "seed": 1,
+      "chunks": [
+        0
+      ],
+      "purpose": "Valid pointer and empty input",
+      "checksum": 1,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload_sha256": "d1c743570ebeb7e4cceb1bd78074e46ca3a1936595e7bb2af04a054af1de6643",
+      "record_sha256": "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc"
+    },
+    {
+      "id": 1,
+      "length": 1,
+      "pattern": "high",
+      "seed": 1,
+      "chunks": [
+        1
+      ],
+      "purpose": "Single-byte fast path",
+      "checksum": 16777472,
+      "input_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+      "payload_sha256": "0259ac6349bbe0c64dbf3cfd56dc0271ac81932965ab2308df6112b53c3e6d18",
+      "record_sha256": "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd"
+    },
+    {
+      "id": 2,
+      "length": 15,
+      "pattern": "alternating",
+      "seed": 1,
+      "chunks": [
+        15
+      ],
+      "purpose": "Last short-loop length",
+      "checksum": 1025968036,
+      "input_sha256": "a9baece2b053369f56687c0db13f01bfd783bd9fe4221fd726ecf96053fd9f28",
+      "payload_sha256": "d3b01d6e76f87021676e838ea1d3007349b0ab84bf202bc89eabc538493e262f",
+      "record_sha256": "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8"
+    },
+    {
+      "id": 3,
+      "length": 16,
+      "pattern": "incremental",
+      "seed": 1,
+      "chunks": [
+        16
+      ],
+      "purpose": "First unrolled group",
+      "checksum": 45613177,
+      "input_sha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991",
+      "payload_sha256": "77f110639fcf96c4ac8fa961b69e81190093924f87dd269e484d0a38fc5e55b5",
+      "record_sha256": "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc"
+    },
+    {
+      "id": 4,
+      "length": 17,
+      "pattern": "random",
+      "seed": 1,
+      "chunks": [
+        17
+      ],
+      "purpose": "One group and a scalar tail",
+      "checksum": 1246758690,
+      "input_sha256": "2849f26e213971ceb6b8fd5725d35c82d77411c7948da169c3dea4572a45abe1",
+      "payload_sha256": "8d0fb8bc628efb6286ebf5cb1d4bbeedfdc84bd6d5cf4912436c3369042ec3e8",
+      "record_sha256": "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3"
+    },
+    {
+      "id": 5,
+      "length": 5551,
+      "pattern": "high",
+      "seed": 1,
+      "chunks": [
+        5551
+      ],
+      "purpose": "Maximum bytes immediately below NMAX",
+      "checksum": 1443076749,
+      "input_sha256": "07d05e0f2556ade45dfc93968b290cc70bf797a591a27c8a07b9ac61bf537a02",
+      "payload_sha256": "8f5ae67233bf090b7f5fd197bc9b43b7eacff72927ad48cd9c03c3bdbf13d6b2",
+      "record_sha256": "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259"
+    },
+    {
+      "id": 6,
+      "length": 5552,
+      "pattern": "zero",
+      "seed": 1,
+      "chunks": [
+        5552
+      ],
+      "purpose": "One complete block with no tail",
+      "checksum": 363855873,
+      "input_sha256": "65e830fb3899cb0dbe537dd7894b877587bcd8a7f92f4328018afc112917cd57",
+      "payload_sha256": "6ffcb911205f8d8a3cf598436c3d2e8f2c56fa3280bd33e99f12b40a7e1ac3cb",
+      "record_sha256": "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e"
+    },
+    {
+      "id": 7,
+      "length": 5553,
+      "pattern": "incremental",
+      "seed": 1,
+      "chunks": [
+        5553
+      ],
+      "purpose": "One block and one remaining byte",
+      "checksum": 751481583,
+      "input_sha256": "f7b2411e849d95ebe2a1d6f8c38c281bab524b854207288258c2eca9d95a051b",
+      "payload_sha256": "6a2e297b81a9817cebf0fa0f03f8aaf3ac0c62fbde645ae0ab39f2c627ce6db4",
+      "record_sha256": "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799"
+    },
+    {
+      "id": 8,
+      "length": 11111,
+      "pattern": "random",
+      "seed": 38600999,
+      "chunks": [
+        11111
+      ],
+      "purpose": "Two blocks plus seven bytes following the abc prefix",
+      "checksum": 835101582,
+      "input_sha256": "ac1d382c97cb78129ade341137baa5bec5e7082e95082ee9e231d6edebb4e357",
+      "payload_sha256": "ac1d382c97cb78129ade341137baa5bec5e7082e95082ee9e231d6edebb4e357",
+      "record_sha256": "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b"
+    },
+    {
+      "id": 9,
+      "length": 11111,
+      "pattern": "random",
+      "seed": 38600999,
+      "chunks": [
+        5552,
+        5552,
+        7
+      ],
+      "purpose": "Identical bytes and seed over three invocations",
+      "checksum": 835101582,
+      "input_sha256": "ac1d382c97cb78129ade341137baa5bec5e7082e95082ee9e231d6edebb4e357",
+      "payload_sha256": "ac1d382c97cb78129ade341137baa5bec5e7082e95082ee9e231d6edebb4e357",
+      "record_sha256": "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+    }
+  ],
+  "stream_sha256": "84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00"
+}

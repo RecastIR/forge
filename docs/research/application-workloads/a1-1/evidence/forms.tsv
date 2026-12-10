@@ -1,0 +1,71 @@
+LLVM form	mnemonic	source route	ISA obligation / flags	Debug count	Debug first RVA	Release count	Release first RVA	CPU-D9 status for this workload
+ADD32mr	add	integer	sum; CF OF SF ZF AF PF	71	0x15cf	2	0x16e9	workload form and composition unqualified
+ADD32rr	add	integer	sum; CF OF SF ZF AF PF	0	-	67	0x1579	workload form and composition unqualified
+ADD64mi8	add	integer	sum; CF OF SF ZF AF PF	2	0x1c0e	0	-	workload form and composition unqualified
+ADD64ri8	add	integer	sum; CF OF SF ZF AF PF	32	0x15f6	6	0x1590	workload form and composition unqualified
+ADD64rr	add	integer	sum; CF OF SF ZF AF PF	2	0x1575	2	0x1557	workload form and composition unqualified
+AND32mi	and	unrecognized	AND; CF=OF=0, SF ZF PF from result, AF undefined	1	0x19bc	0	-	missing implementation
+AND32ri8	and	integer	AND; CF=OF=0, SF ZF PF from result, AF undefined	0	-	1	0x1925	workload form and composition unqualified
+CALL64pcrel32	call	control	push next RIP; relative direct transfer; preserve flags	1	0x15c4	1	0x157b	workload form and composition unqualified
+CMOV32rr	cmova	result	select source on !CF && !ZF; preserve flags	0	-	4	0x1570	workload form and composition unqualified
+CMOV32rr	cmovbe	result	select source on CF || ZF; preserve flags	1	0x15a5	0	-	workload form and composition unqualified
+CMP32i32	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	1	0x17f0	workload form and composition unqualified
+CMP32mi	cmp	unrecognized	subtract for CF OF SF ZF AF PF; discard result	3	0x19d7	0	-	missing implementation
+CMP32mi8	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	2	0x153f	0	-	workload form and composition unqualified
+CMP32mr	cmp	unrecognized	subtract for CF OF SF ZF AF PF; discard result	1	0x15d8	0	-	missing implementation
+CMP32ri	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	2	0x179b	workload form and composition unqualified
+CMP32ri8	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	1	0x153f	workload form and composition unqualified
+CMP32rr	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	1	0x15a3	2	0x156e	workload form and composition unqualified
+CMP64mi32	cmp	unrecognized	subtract for CF OF SF ZF AF PF; discard result	1	0x1c61	0	-	missing implementation
+CMP64mi8	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	5	0x19c3	0	-	workload form and composition unqualified
+CMP64ri32	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	2	0x15f9	workload form and composition unqualified
+CMP64ri8	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	3	0x15d0	workload form and composition unqualified
+CMP64rr	cmp	integer	subtract for CF OF SF ZF AF PF; discard result	0	-	4	0x16f0	workload form and composition unqualified
+IMUL32rri	imul	unrecognized	low signed product; CF=OF=1 iff full signed product differs from sign extension of low result, SF ZF AF PF undefined	5	0x1a7a	5	0x1711	missing implementation
+IMUL64rr	imul	integer	low signed product; CF=OF=1 iff full signed product differs from sign extension of low result, SF ZF AF PF undefined	5	0x1a6f	5	0x1709	workload form and composition unqualified
+JCC_1	ja	control	branch on !CF && !ZF; preserve flags	0	-	1	0x1542	workload form and composition unqualified
+JCC_1	jb	control	branch on CF; preserve flags	1	0x15db	1	0x1584	workload form and composition unqualified
+JCC_1	jbe	control	branch on CF || ZF; preserve flags	4	0x1543	0	-	workload form and composition unqualified
+JCC_1	je	control	branch on ZF; preserve flags	0	-	2	0x177a	workload form and composition unqualified
+JCC_1	jne	control	branch on !ZF; preserve flags	4	0x19c8	2	0x1795	workload form and composition unqualified
+JCC_4	ja	control	branch on !CF && !ZF; preserve flags	3	0x1a21	1	0x1748	workload form and composition unqualified
+JCC_4	jbe	control	branch on CF || ZF; preserve flags	0	-	3	0x15e7	workload form and composition unqualified
+JCC_4	je	control	branch on ZF; preserve flags	1	0x1c74	2	0x15d4	workload form and composition unqualified
+JCC_4	jne	control	branch on !ZF; preserve flags	1	0x1c1b	3	0x16f3	workload form and composition unqualified
+JMP_1	jmp	control	relative direct jump; preserve flags	2	0x1a27	2	0x15a7	workload form and composition unqualified
+JMP_4	jmp	control	relative direct jump; preserve flags	5	0x155f	3	0x1803	workload form and composition unqualified
+LEA64_32r	lea	result	effective address only; preserve flags	0	-	5	0x168f	workload form and composition unqualified
+LEA64r	lea	result	effective address only; preserve flags	6	0x156e	11	0x1546	workload form and composition unqualified
+MOV32mi	mov	integer	copy; preserve flags	5	0x1549	0	-	workload form and composition unqualified
+MOV32mr	mov	integer	copy; preserve flags	13	0x1538	11	0x1588	workload form and composition unqualified
+MOV32ri	mov	integer	copy; preserve flags	8	0x155a	5	0x15a2	workload form and composition unqualified
+MOV32rm	mov	integer	copy; preserve flags	55	0x1564	14	0x155a	workload form and composition unqualified
+MOV32rr	mov	integer	copy; preserve flags	6	0x15c2	11	0x1544	workload form and composition unqualified
+MOV64mr	mov	integer	copy; preserve flags	8	0x153b	7	0x15f4	workload form and composition unqualified
+MOV64rm	mov	integer	copy; preserve flags	46	0x1545	7	0x1612	workload form and composition unqualified
+MOV64rr	mov	integer	copy; preserve flags	4	0x1531	9	0x153c	workload form and composition unqualified
+MOVZX32rm8	movzx	integer	zero-extend narrower source; preserve flags	35	0x19ce	35	0x1630	workload form and composition unqualified
+MOVZX32rr16	movzx	integer	zero-extend narrower source; preserve flags	0	-	1	0x15c5	workload form and composition unqualified
+MOVZX32rr8	movzx	integer	zero-extend narrower source; preserve flags	35	0x19d1	0	-	workload form and composition unqualified
+NEG64r	neg	integer	two's complement; CF=(input!=0), OF on minimum, SF ZF AF PF	0	-	1	0x1919	workload form and composition unqualified
+NOOPW	cs	noop	CS-prefixed multi-byte NOP; no architectural memory access or flag effect	0	-	1	0x1626	workload form and composition unqualified
+NOOPW	nop	noop	no architectural memory access or flag effect	0	-	1	0x1562	workload form and composition unqualified
+OR32rm	or	unrecognized	OR; CF=OF=0, SF ZF PF from result, AF undefined	3	0x1a03	0	-	missing implementation
+OR32rr	or	integer	OR; CF=OF=0, SF ZF PF from result, AF undefined	0	-	3	0x1763	workload form and composition unqualified
+POP64r	pop	stack	load register, increment RSP by 8; preserve flags	2	0x15fa	14	0x1594	workload form and composition unqualified
+PUSH64r	push	stack	decrement RSP by 8, store register; preserve flags	2	0x1530	14	0x1530	workload form and composition unqualified
+RET64	ret	control	pop RIP, increment RSP by 8; preserve flags	2	0x15fb	2	0x159c	workload form and composition unqualified
+SHL32ri	shl	integer	left logical; masked nonzero immediate: CF last bit out, SF ZF PF from result, AF undefined, OF defined for count 1 only	3	0x1a00	3	0x1760	workload form and composition unqualified
+SHL64ri	shl	integer	left logical; masked nonzero immediate: CF last bit out, SF ZF PF from result, AF undefined, OF defined for count 1 only	1	0x1567	3	0x1553	workload form and composition unqualified
+SHR32ri	shr	integer	right logical; masked nonzero immediate: CF last bit out, SF ZF PF from result, AF undefined, OF defined for count 1 only	6	0x19b6	1	0x15c9	workload form and composition unqualified
+SHR64ri	shr	integer	right logical; masked nonzero immediate: CF last bit out, SF ZF PF from result, AF undefined, OF defined for count 1 only	5	0x1a73	6	0x170d	workload form and composition unqualified
+SUB32mi	sub	integer	difference; CF OF SF ZF AF PF	3	0x19e0	0	-	workload form and composition unqualified
+SUB32mi8	sub	integer	difference; CF OF SF ZF AF PF	1	0x1c13	0	-	workload form and composition unqualified
+SUB32rm	sub	integer	difference; CF OF SF ZF AF PF	1	0x1593	0	-	workload form and composition unqualified
+SUB32rr	sub	integer	difference; CF OF SF ZF AF PF	5	0x1a80	6	0x156c	workload form and composition unqualified
+SUB64mi32	sub	integer	difference; CF OF SF ZF AF PF	1	0x1a93	0	-	workload form and composition unqualified
+SUB64mi8	sub	integer	difference; CF OF SF ZF AF PF	1	0x1c7f	0	-	workload form and composition unqualified
+SUB64ri32	sub	integer	difference; CF OF SF ZF AF PF	0	-	2	0x160b	workload form and composition unqualified
+SUB64ri8	sub	integer	difference; CF OF SF ZF AF PF	2	0x1534	2	0x1538	workload form and composition unqualified
+TEST64rr	test	integer	AND for flags; CF=OF=0, SF ZF PF from result, AF undefined	2	0x1a50	3	0x15da	workload form and composition unqualified
+XOR32rr	xor	integer	XOR; CF=OF=0, SF ZF PF from result, AF undefined	0	-	3	0x1551	workload form and composition unqualified
