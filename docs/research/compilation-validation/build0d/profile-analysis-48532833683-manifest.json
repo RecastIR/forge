@@ -1,0 +1,121 @@
+{
+  "archive": {
+    "bytes": 303205,
+    "path": "profile-analysis-48532833683.zip",
+    "sha256": "108d7a710f02fdd2ace60092474fc1b8ff9b6cfba087632bffb87a897973ca5e"
+  },
+  "attempt": 1,
+  "members": [
+    {
+      "bytes": 2973,
+      "path": "analysis/attribute.py",
+      "sha256": "f90204ab3ccb6b610d47014cc1035ea8b71764eaee2adfe7db23714e281f7355"
+    },
+    {
+      "bytes": 2894,
+      "path": "analysis/count_calls.py",
+      "sha256": "295e34f1d23c239fd194bd0e962e23de9030bc82d875f2c77343e6d12484a459"
+    },
+    {
+      "bytes": 581,
+      "path": "analysis/local-check.log",
+      "sha256": "76516742fdc3a187de5fc9502f04dd1ddae6cfaff92fa7949e2eb0273554b60f"
+    },
+    {
+      "bytes": 25740,
+      "path": "analyze.py",
+      "sha256": "2209ee818918a961187a2472407e5a762736b771a9cfd05b7028d922878e312e"
+    },
+    {
+      "bytes": 117,
+      "path": "local-preflight/results/01-before.log",
+      "sha256": "b88292b6285238d4257924e2bb33541d90cc43ca12815383070296210bfe6535"
+    },
+    {
+      "bytes": 364490,
+      "path": "local-preflight/results/01-before/attempt-1/attempt.json",
+      "sha256": "cf69f7d1bc3dc7a9ac3ae90aa9379e2b097444995f13e39b837208b324c21cff"
+    },
+    {
+      "bytes": 345134,
+      "path": "local-preflight/results/01-before/attempt-1/metrics.json",
+      "sha256": "fec277ac22dd7ec099955eca65b6f3f37a20180c202077d70ce40ac73544d476"
+    },
+    {
+      "bytes": 350,
+      "path": "local-preflight/results/01-before/attempt-1/stderr.txt",
+      "sha256": "d5a7d1f12eb7ea178f0564f9c6cee00e3b5a50f43708b85a7237af546812ae07"
+    },
+    {
+      "bytes": 0,
+      "path": "local-preflight/results/01-before/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 408854,
+      "path": "local-preflight/results/01-before/report.json",
+      "sha256": "d50e4064616df57eac7bc332bacdba90a706f9ebe4dded7f63c658c4c6027851"
+    },
+    {
+      "bytes": 119,
+      "path": "local-preflight/results/02-reviewed.log",
+      "sha256": "63f3834a026f31e15a871b1439f0282d44ad19c771111b852bb0fa044a32db6b"
+    },
+    {
+      "bytes": 375196,
+      "path": "local-preflight/results/02-reviewed/attempt-1/attempt.json",
+      "sha256": "240be58cdfba017861b6894a5339fb1c388656312d787a97829ee0098f841626"
+    },
+    {
+      "bytes": 355317,
+      "path": "local-preflight/results/02-reviewed/attempt-1/metrics.json",
+      "sha256": "5c5f382643d93bef3954206ca0078c69f03352a1aa4b42e9a15beb952155b57c"
+    },
+    {
+      "bytes": 357,
+      "path": "local-preflight/results/02-reviewed/attempt-1/stderr.txt",
+      "sha256": "d3d15b2af46fdb0cf28c0dafa2d4c93d9c0c3df3f735e4ee482bb4ae8d18032e"
+    },
+    {
+      "bytes": 0,
+      "path": "local-preflight/results/02-reviewed/attempt-1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 420597,
+      "path": "local-preflight/results/02-reviewed/report.json",
+      "sha256": "499a49e29feec8a5241ec0a70ad7a8ffa04e3637509b25c9fddfad650604e25c"
+    },
+    {
+      "bytes": 3540,
+      "path": "local-preflight/results/campaign.json",
+      "sha256": "b8a0e35e4a69e51a0ec0b936eae1338180e76f5768d6ecc67181316ac71fd901"
+    },
+    {
+      "bytes": 226535,
+      "path": "phase-comparison.json",
+      "sha256": "4f9f8bbc2e3a54f3def827fd825df0351799476dacc07a739bd34d1bb84dfc13"
+    },
+    {
+      "bytes": 2181,
+      "path": "unused-local-preparation/build-0d-profile.yml",
+      "sha256": "1e378f326c99ec5f0e39e563530233c5df2e3de5298c5a69fa8035c455babd6c"
+    },
+    {
+      "bytes": 9777,
+      "path": "unused-local-preparation/paired_profile.py",
+      "sha256": "da4becaab66347bab727a96b39be4d89894a1065161a3840a937a8e40120a1e1"
+    }
+  ],
+  "original_artifact": {
+    "bytes": 680835,
+    "id": 16400372002,
+    "member": "observations.zip",
+    "outer_sha256": "43813d3a492f47a3affc8825bcff9fcd7f72eabdcbc6b859a9457cd5730e1551",
+    "path": "docs/research/compilation-validation/build0d/profile-48532833683.zip",
+    "repository_commit": "ec2666f2a860ce94e0f7802c9da7703d90a35cea",
+    "sha256": "0550d24bae277c1a935d43758e8b6c3e2f3207e651a4a4f85479a435f07db0cf"
+  },
+  "run_id": 48532833683,
+  "verified_original_members": 50
+}

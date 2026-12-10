@@ -1,0 +1,56 @@
+{
+  "calls": {
+    "outside_test_methods": {
+      "add": 2,
+      "commit": 2,
+      "init": 1,
+      "rev-parse": 2
+    },
+    "test_historical_sources_ignore_later_working_tree_edits": {
+      "cat-file": 1,
+      "merge-base": 1,
+      "rev-parse": 72
+    },
+    "test_recorded_workflow_is_in_source_applicability_scope": {
+      "add": 1,
+      "cat-file": 1,
+      "commit": 1,
+      "diff": 1,
+      "merge-base": 1,
+      "rev-parse": 75
+    },
+    "test_summary_only_source_change_does_not_requalify_or_invalidate": {
+      "add": 2,
+      "cat-file": 2,
+      "commit": 2,
+      "diff": 1,
+      "merge-base": 2,
+      "rev-parse": 148
+    }
+  },
+  "compare_calls": {
+    "test_historical_sources_ignore_later_working_tree_edits": {
+      "object_id": 42,
+      "object_id_commit_fallback": 22,
+      "other_compare": 2
+    },
+    "test_recorded_workflow_is_in_source_applicability_scope": {
+      "object_id": 42,
+      "object_id_commit_fallback": 22,
+      "other_compare": 5
+    },
+    "test_summary_only_source_change_does_not_requalify_or_invalidate": {
+      "object_id": 84,
+      "object_id_commit_fallback": 44,
+      "other_compare": 7
+    }
+  },
+  "elapsed_seconds": 0.6535132400000521,
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "revision": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+  "scope": "One supplemental local observation. Counts only. Excludes descendants.",
+  "successful": true,
+  "system": "Linux",
+  "tests": 3
+}
