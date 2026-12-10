@@ -3,7 +3,7 @@
 export BUILD_ROOT BUILD_DIR PRESET CONFIG BUILD_TESTING SANITIZE CMAKE_ARGS CTEST_ARGS
 export LLVM_DIR LLVM_CONFIG LINT_DATABASE CONAN_HOST_PROFILE CONAN_BUILD_PROFILE WITH_CLI CACHE_ONLY
 
-.PHONY: build configure test fixtures sanitize lint clean provision provision-fixtures update-lock format format-check format-audit
+.PHONY: build configure test fixtures sanitize lint clean provision provision-fixtures update-lock format format-check format-audit tools-shared-scalar
 
 build configure test fixtures sanitize lint clean provision update-lock:
 	@python3 -B cmake/workflow.py $@
@@ -13,3 +13,6 @@ provision-fixtures:
 
 format format-check format-audit:
 	@cmake -DACTION=$@ -P cmake/quality.cmake
+
+tools-shared-scalar:
+	@sh tools/build-shared-scalar.sh

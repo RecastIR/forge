@@ -57,3 +57,109 @@ git -C "$scratch/replay" checkout --detach 67db398bc3939d45ea206eb7a12df852a5bb7
 ## Acceptance publication
 
 The original investigation and separate read-only review apply to the proposal at `517505191a05c2816062f45b5a479eb4cefcf1ed`. The acceptance update covers the documentation index, executive summary, decision register, BUILD.1-V reuse requirement and this publication record. The decision rows and numbered TOOL.1 requirements retain their reviewed wording. The acceptance check compared all 12 decision rows and five numbered TOOL.1 requirements byte for byte with the approved revision and resolved all 57 relative documentation links and anchors. Running `python3.12 -B docs/research/tooling-architecture/reproduce.py.txt` reproduced all seven tables and verified all 114 retained archive-member digests. PR #101 records the final publication identity. The documentation-scoped CI hold applies to this update. [Maintainer acceptance](https://github.com/RecastIR/forge/pull/101#issuecomment-7602064209) · [Documentation publication precedent](../architecture-integration/int2/integration-readiness.md#acceptance-by-dimension)
+
+## TOOL.1 offline build and replay
+
+The implementation started at `26a1a5cf0860b71ebe5c26213e073cd1571e7efa`,
+tree `20c868f5664aab563207d02935b6e3525c357dc4`, with TOOL.0 integrated. Checks
+used native Linux x86-64, Go `go1.27.4 linux/amd64`, GNU Make 4.4.1, Python
+3.12.14, and CMake 3.31.6. The Go installation archive matched the release
+checksum. The executable was a static Linux x86-64 ELF. Its inspected Go build
+information recorded the existing module and command, `CGO_ENABLED=0`, and the
+default `GOAMD64=v1`. The Darwin configurations and Linux arm64 remain untested
+for this implementation. [Developer invocation](../../building.md#offline-shared-scalar-validation)
+
+### Build and validation controls
+
+`python3 -B tests/integration/test_tools_shared_scalar.py -v` covers first and
+repeat builds, relative and absolute roots with spaces, inherited Go settings,
+two concurrent native builds, and cleanup. Disposable source edits showed that
+the target rebuilt a changed command, a compiler error preserved the previous
+product, and the documented `&&` chain skipped that product after the failure.
+Separate simulated failures exercised an unavailable compiler, wrong version,
+partial output on compiler failure, and a reported success with an invalid
+product. Path controls rejected tracked source paths, a symlink into a scanned
+source directory, symlinks at the output directory or executable path, and an
+unrelated existing file.
+
+A separate build used an empty tool cache under a Linux seccomp filter inherited
+by the build and its descendants. The filter denied socket creation, connection,
+and `io_uring` setup. IPv4 and IPv6 probes confirmed denial before the pinned
+build succeeded. An earlier traced build also succeeded with socket and
+connection calls blocked. Ordinary `make`,
+`make build`, and `make test` reached their existing missing-provisioning
+diagnostic without invoking a Go sentinel. A runtime-only Debug configure,
+build, and all eight CTest cases also passed without invoking it.
+
+The two relevant Go packages passed `go test -mod=readonly -count=1` and
+`go vet -mod=readonly`. `gofmt -l` over both packages reported no files. The
+qualification suite passed 76 controls, and `qualification.py --structural-only`
+passed against the inspected base. The structural run covered case definitions.
+Full compiler builds and hosted checks remain separate from these local checks.
+
+### Retained corpus comparison
+
+The test checks the published hashes for the complete and incomplete Linux v2
+archives before extraction. Both launchers reproduced the retained 500-record
+JSON byte for byte (SHA-256
+`a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2`), with
+evidence `ACCEPTED`, native `BLOCKED`, and architecture `CONDITIONAL`. Success
+exited 0 with empty stderr. Native refusal printed the same report before the
+diagnostic and exited 1. The merged-stream check confirmed the ordering.
+Validation left the selected source inputs and evidence trees byte-identical.
+[Original capture and expected report](../shared-scalar-memory/evidence/README.md#validate-current-v2-evidence)
+
+| Control | Validator stderr, followed by LF |
+| --- | --- |
+| Missing evidence | `open <test directory>/missing/evidence.json: no such file or directory` |
+| Malformed JSON | `malformed evidence: invalid character '!' looking for beginning of value` |
+| Duplicate key | `malformed evidence: duplicate or invalid JSON key schema` |
+| Changed source | `source inventory/digests differ from current experiment; historical evidence is inapplicable` |
+| Changed artifact | `artifact inventory/digests differ; missing, changed, duplicate or unexpected artifacts` |
+| Incomplete capture | `failed, incomplete or incompatible capture metadata` |
+| Contradictory successful receipt | `missing, duplicate, failed or malformed command revision` |
+| Native refusal | `native macOS ARM64 qualification is BLOCKED: native macOS ARM64 execution unavailable; these are supplemental host observations and cross-target lowering only` |
+
+Each rejection exited 1. The incumbent stderr was exactly the application
+stderr plus `exit status 1` and LF. The native-refusal case retained stdout,
+and the other rejections had empty stdout. Set `FORGE_SHARED_SCALAR_TEST_LOGS`
+to a new directory outside the evidence and source trees to retain raw streams
+and exit statuses from a run.
+
+### Local cost and qualification scope
+
+| Observation | Wall seconds | CPU seconds | Peak RSS KiB |
+| --- | ---: | ---: | ---: |
+| First Make build, fresh Go cache | 11.8591 | 37.0323 | 247,264 |
+| Repeat Make build, same cache | 0.3681 | 0.6117 | 97,952 |
+| Warm direct validation, five samples | 0.0669 | 0.0729 | 9,564 |
+| Warm incumbent validation, five samples | 0.1351 | 0.2281 | 26,816 |
+| Direct startup with a missing `--evidence` argument, five samples | 0.0028 | 0.0025 | 8,576 |
+| Offline build under seccomp, fresh Go cache | 9.9046 | 31.7520 | 262,264 |
+| Six integration tests with their child commands | 49.6490 | 132.0591 | 276,940 |
+
+The first and repeat builds produced identical 5,673,484-byte executables.
+The tool cache occupied 56,232 KiB after the repeat. A separate cold `go build -x`
+trace showed 121 compiler calls and one linker call. The warm trace showed
+neither. Warm validation samples alternated launchers after one warm-up each.
+The table gives medians for sampled wall and CPU times and the maximum
+per-command RSS from `wait4`. CPU includes user and system time. Filesystem
+cache state and background load were uncontrolled. The startup control ends
+before evidence parsing, and the full direct run includes parsing, digest
+checks, and validation.
+
+The dynamic shared-scalar inventory matched all 21 base and captured paths,
+sizes, and digests. The five changed paths are outside the retained source
+inventories and the declared ordinary observation bindings. CI's existing
+Make calls retain their recipes. Workflow and producer inputs, the CI.5 test
+groups and watchdogs, and the regression gate retain their existing definitions.
+The added test is a standalone local integration check. No observation
+successor or new native producer campaign is required by this change.
+[Observation bindings](contract-bindings.tsv) · [CI.5 budgets](../compilation-validation/ci5/README.md#budget-and-scheduling-review)
+
+Opening a draft against `main` starts ordinary Forge CI, including its macOS
+Dev, Sanitize, and presets jobs and `regression-gate`. Reserve that allocation
+with the maintainer alongside A1.1 before opening the draft. The next bounded
+tooling task is TOOL.2a's native JUnit reader corpus. Freeze its positive and
+adverse inputs with the Python reader as the authority.
+[TOOL.2a scope](roadmap.md#dependency-aware-roadmap-and-delivery-slots)
