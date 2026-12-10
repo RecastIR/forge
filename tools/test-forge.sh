@@ -93,7 +93,7 @@ native_tests() (
     if test -f "$result"; then unlink "$result"; fi
     name=$preset
     if test "$name" = dev; then name=debug; fi
-    ctest_args="--test-output-size-passed 1048576 --output-junit \"$result\""
+    ctest_args="--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$result\""
     if test "${FORGE_MACOS_TOOLCHAIN:-}" = matched; then
         # Preserve JUnit and continue other cases if a qualification runtime stalls.
         ctest_args="$ctest_args --timeout 900"

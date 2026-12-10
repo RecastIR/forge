@@ -20,6 +20,8 @@ import compare_hosts
 import coverage_report as coverage
 import differential as diff
 import native_oracles
+from lift_evidence_fixtures import add_lift_stream, configured
+from lift_inventory import PREFIX
 from evidence import native_tools
 from test_differential import ArtifactSetup
 from test_native_differential import mandatory_tests, run_mandatory
@@ -75,11 +77,12 @@ class CoverageTests(ArtifactSetup):
             folder.mkdir(exist_ok=True)
             self.write_producer(role)
             if role != "presets":
-                names = coverage.host_evidence.REQUIRED
-                diff.write_json(folder / "inventory.json", {"tests": [{"name": n} for n in names]})
+                names = native_oracles.REQUIRED
+                diff.write_json(folder / "inventory.json", {"tests": [configured(n) for n in names]})
                 suite = ElementTree.Element("testsuite")
                 for name in names:
                     case = ElementTree.SubElement(suite, "testcase", name=name, status="run")
+                    add_lift_stream(case)
                     if name in coverage.host_evidence.BEHAVIOR_TESTS:
                         ElementTree.SubElement(case, "system-out").text = "complete output"
                 ElementTree.ElementTree(suite).write(folder / "required-tests.xml")
@@ -416,6 +419,42 @@ class CoverageTests(ArtifactSetup):
             exe.write_bytes(invalid)
             with self.assertRaises((ValueError, struct.error)):
                 compare_hosts.executable_contract(exe)
+
+    def test_incomplete_lift_cannot_publish_aggregate_success(self):
+        needs = self.needs()
+        folder = self.quality / "sanitize"
+        junit = folder / "required-tests.xml"
+        original = junit.read_bytes()
+        for defect in ("group", "case", "duplicate", "selection", "subtest", "oracle", "completion"):
+            with self.subTest(defect=defect):
+                suite = ElementTree.fromstring(original)
+                group = suite.find("testcase[@name='lift_writable_code']")
+                stream = group.find("system-out")
+                rows = [json.loads(line[len(PREFIX):]) for line in stream.text.splitlines()]
+                if defect == "group":
+                    suite.remove(group)
+                elif defect == "case":
+                    del rows[1]
+                elif defect == "duplicate":
+                    rows[1] = rows[2]
+                elif defect == "selection":
+                    rows[0][1] = "lift_general"
+                elif defect == "subtest":
+                    rows[1][2].pop()
+                elif defect == "oracle":
+                    rows[-2][3]["validate_writable_target_failure"] -= 1
+                else:
+                    rows.pop()
+                stream.text = "\n".join(PREFIX + json.dumps(row) for row in rows)
+                ElementTree.ElementTree(suite).write(junit)
+                self.assertEqual(self.hosted(needs)["gate"], "failed")
+        junit.write_bytes(original)
+        path = folder / "inventory.json"
+        data = diff.read_json(path)
+        group = next(test for test in data["tests"] if test["name"] == "lift_cyclic_state")
+        group["properties"] = [p for p in group["properties"] if p["name"] != "FIXTURES_REQUIRED"]
+        diff.write_json(path, data)
+        self.assertEqual(self.hosted(needs)["gate"], "failed")
 
     def test_native_producer_identity_and_inventory(self):
         valid = self.needs()
@@ -895,6 +934,9 @@ class StageOrchestrationTests(unittest.TestCase):
         tools.mkdir()
         for name in ("test-forge.sh", "native_oracles.py"):
             shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
+        integration = repo / "tests/integration"
+        integration.mkdir(parents=True)
+        shutil.copy2(diff.SUITE.parent / "integration/lift_inventory.py", integration)
         for name, command in (
                 ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
                 ("make", '''printf "%s|%s\\n" "$2" "$CMAKE_ARGS"
@@ -995,7 +1037,7 @@ fi''')):
                                     ("release", native_oracles.RELEASE_REQUIRED)):
                 cases = ElementTree.Element("testsuite")
                 for name in required:
-                    ElementTree.SubElement(cases, "testcase", name=name, status="run")
+                    add_lift_stream(ElementTree.SubElement(cases, "testcase", name=name, status="run"))
                 guest = cases.find("testcase[@name='guest_process']")
                 for element in ("system-out", "system-err"):
                     ElementTree.SubElement(guest, element).text = "complete execution diagnostics"
@@ -1024,6 +1066,8 @@ fi''')):
         self.assertTrue(set(native_oracles.RELEASE_REQUIRED).issubset(native_oracles.REQUIRED))
         for required in (native_oracles.REQUIRED, native_oracles.RELEASE_REQUIRED):
             cases = [ElementTree.Element("testcase", name=name, status="run") for name in required]
+            for case in cases:
+                add_lift_stream(case)
             self.assertEqual(native_oracles.missing_oracles(cases, required), [])
             for name in required:
                 for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun"):

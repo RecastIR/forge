@@ -17,6 +17,14 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Clear previous native receipts
+      shell: bash
+      env:
+        PRESET: ${{ inputs.preset }}
+      run: |
+        for receipt in required-tests.xml inventory.json producer.json; do
+          rm -f "build/$PRESET/$receipt"
+        done
     - uses: ./.github/actions/native-setup
       with:
         presets: ${{ inputs.preset }}
@@ -36,6 +44,15 @@ runs:
         echo "- $PRESET CTest workers: $CTEST_PARALLEL_LEVEL" >> "$GITHUB_STEP_SUMMARY"
         /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/test-forge.sh "--native-$PRESET"
+    - name: Preserve the configured inventory after a CTest failure
+      if: ${{ failure() && steps.verify.outcome == 'failure' }}
+      shell: bash
+      env:
+        PRESET: ${{ inputs.preset }}
+      run: |
+        if test -s "build/$PRESET/required-tests.xml"; then
+          ctest --test-dir "build/$PRESET" -C Debug --show-only=json-v1 > "build/$PRESET/inventory.json"
+        fi
     - name: Record tested native products and CTest inventory
       shell: bash
       env:
