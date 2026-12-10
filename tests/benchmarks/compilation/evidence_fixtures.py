@@ -4,7 +4,10 @@ import copy
 from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 from zipfile import ZipFile
 
 import contracts
@@ -12,6 +15,48 @@ import contracts
 
 ROOT = Path(__file__).resolve().parents[3]
 ARCHIVE = ROOT / "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip"
+
+
+class GitFixture:
+    """Synthetic test input only; each restored repository owns all its bytes.
+
+    The caller owns the enclosing TemporaryDirectory and registers its cleanup
+    before construction or copying. No History object or validation result is
+    retained here. Templates live only for their owning unittest class.
+    """
+
+    def __init__(self, repository):
+        self.repository = Path(repository)
+
+    def git(self, *arguments):
+        environment = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                       "GIT_AUTHOR_NAME": "Forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
+                       "GIT_COMMITTER_NAME": "Forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid"}
+        return subprocess.run(["git", "-C", str(self.repository), *arguments], env=environment,
+                              capture_output=True, check=True,
+                              timeout=contracts.GIT_TIMEOUT_SECONDS).stdout.strip()
+
+    def initialize(self):
+        self.repository.mkdir()
+        # Hooks and user/system template files are not inputs to these fixtures.
+        # Omitting the default sample hooks also avoids copying and retiring them
+        # for every private restoration.
+        self.git("-c", "init.defaultBranch=main", "init", "--template=", "-q")
+
+    def commit(self, sources, message="source snapshot"):
+        for name, content in sources.items():
+            path = self.repository / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD").decode()
+
+    def restore(self, repository):
+        # Plain copies preserve loose objects for the corruption controls. Never
+        # use hardlinks, alternates, shared refs, or a live Git process here.
+        shutil.copytree(self.repository, repository, copy_function=shutil.copyfile)
+        return GitFixture(repository)
 
 
 def synthetic_history_sources(producer_names):

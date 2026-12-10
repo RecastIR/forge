@@ -114,6 +114,14 @@ enable this exception or manufacture missing observer fields from the profile.
 
 ## Lightweight checks
 
+The summary's existing 30-second watchdog and serial CTest scheduling remain
+required. Synthetic Git inputs are constructed once per test class and copied
+as private object/ref/worktree bytes before each test. Evidence records and
+validation invocations remain fresh. The existing `profile_validation.py`
+records full inventories and passive test/fixture timing without changing
+execution order or outcomes. See the [BUILD.0d investigation](../../../docs/research/compilation-validation/build0d/README.md)
+for before/after evidence, ownership controls and native acceptance status.
+
 ```sh
 python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'
 ```

@@ -1,0 +1,883 @@
+{
+  "schema": "forge.int1a.findings.v1",
+  "authority": "Analytical snapshot; not canonical architecture or implementation approval",
+  "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+  "audit_date": "2026-12-09",
+  "independent_of": "INT.1b",
+  "severity_counts": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 6,
+    "Low": 2
+  },
+  "current_production_semantic_defects_demonstrated": 0,
+  "findings": [
+    {
+      "id": "INT-A-F001",
+      "title": "Shared source instructions and native definition identity are not reconciled",
+      "severity": "High",
+      "confidence": "High",
+      "classification": "architectural_contract_gap",
+      "affected_tracks": [
+        "REC",
+        "BUILD",
+        "PATCH",
+        "ARCH"
+      ],
+      "implementation_applicability": "Future integration of block-oriented recovery with compilation units and partial reuse. The present function-owned monolithic pipeline remains coherent; initial units could preserve exclusive-body admission independently.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "Known open: REC section 4.3 and ARCH3-D11 already identify the disagreement. This audit independently traced both contracts and the current consumer.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/block-oriented-code-recovery.md",
+          "anchor": "### 4.3 BUILD identity reconciliation",
+          "line": 197,
+          "role": "Explicit unresolved amendment"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/block-oriented-code-recovery.md",
+          "anchor": "| Instruction interpretation |",
+          "line": 150,
+          "role": "Image/context instruction and shared views"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/compilation-unit-contracts.md",
+          "anchor": "| Instruction |",
+          "line": 101,
+          "role": "Body-qualified instruction proposal"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/compilation-unit-contracts.md",
+          "anchor": "| Membership |",
+          "line": 157,
+          "role": "Unique unit ownership of complete bodies"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/lift/recovery.h",
+          "anchor": "class RecoveredFunctionGroup",
+          "line": 228,
+          "role": "Current group owner"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/lift/lift.cpp",
+          "anchor": "emitGroup(",
+          "line": 1148,
+          "role": "Current native definition construction"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "REC makes instruction identity independent of function membership; a discovered entry may split a block without changing the source instruction version.",
+        "BUILD still includes body identity in Instruction and makes Region body-relative. It also correctly requires one owner of each native definition.",
+        "The proposed amendment has not been adopted into BUILD. Source sharing and context-specialized native realization need different identities."
+      ],
+      "counterexample_or_scenario": "Two admitted roots A and B share tail T. Discovery of B adds incoming-state knowledge without changing T bytes. A body-qualified source key duplicates or renames T; deduplicating native code solely by an image/RVA key instead merges potentially different incoming-state proofs. A naive implementation using those identities as complete cache keys could reuse a proof with the wrong root/caller set, violating BUILD's separate snapshot and dependency requirements.",
+      "consequences": [
+        "Ambiguous summary, invalidation and coverage ownership when shared-source recovery and partitioned emission compose.",
+        "Either redundant analysis or unsound source/native deduplication if the ambiguity is resolved implicitly in separate implementations. No such cache exists in production today."
+      ],
+      "alternatives": [
+        {
+          "name": "Separate shared source interpretation from context-qualified realization",
+          "tradeoffs": "One source instruction version with graph/body membership and proof-context revisions; each emitted definition still has one BUILD owner.",
+          "migration": "Amend the existing REC/BUILD contracts together, then migrate their bounded models before production consumers use the shared graph.",
+          "guarantees_lost": "None; native sharing remains conditional on identical required semantics."
+        },
+        {
+          "name": "Retain exclusive body ownership and explicitly reject sharing",
+          "tradeoffs": "Smaller implementation, but rejects a real recovery category the REC investigation is intended to admit.",
+          "migration": "Record the deliberate admission restriction and its application cost.",
+          "guarantees_lost": "Coverage and recovery flexibility, not silent correctness loss."
+        }
+      ],
+      "proposed_owner": "REC and BUILD jointly; ARCH records the relationship and PATCH supplies content changes.",
+      "required_resolution": [
+        "Adopt one source/graph/proof/realization mapping before BUILD summaries, units or reuse consume the REC shared graph; independently scoped units can preserve current exclusive-body admission.",
+        "Specify split, new-root, conflicting-decode and changed-caller invalidation without treating unchanged bytes as unchanged knowledge.",
+        "Require one native definition owner and explicit cross-unit declarations for every qualified realization."
+      ],
+      "dependencies": [],
+      "empirical_question": "Use the existing shared-tail/split/conflicting-entry fixtures to compare source IDs, proof revisions and native owners before and after a new root. No new campaign is needed to choose the identity contract.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F002",
+      "title": "Image-validated guest selection is disconnected from recovery",
+      "severity": "Medium",
+      "confidence": "High",
+      "classification": "demonstrated_provenance_gap",
+      "affected_tracks": [
+        "ARCH",
+        "HOST",
+        "CPU",
+        "REC",
+        "BUILD"
+      ],
+      "implementation_applicability": "Current internal API/provenance weakness; future interpretation extensions. No current target disagreement or miscompilation is established.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "Known open: ARCH.4 explicitly specifies this seam, while ARCH3 decisions remain pending. HOST.1 is now present at this audit baseline.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/target/configuration.h",
+          "anchor": "const GuestInterpretation &guest()",
+          "line": 73,
+          "role": "Native result exposes a default guest tuple"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/target/configuration.cpp",
+          "anchor": "ResolvedTarget resolveNativeTarget",
+          "line": 201,
+          "role": "Native-only construction performs no image admission"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/target/configuration.cpp",
+          "anchor": "ResolvedTarget resolveTarget",
+          "line": 205,
+          "role": "Combined route validates and copies request"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/lift/recovery.cpp",
+          "anchor": "const Triple guestTriple",
+          "line": 1494,
+          "role": "Decoder independently chooses fixed x64 interpretation"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/guest-architecture.md",
+          "anchor": "### Selected representation and ownership",
+          "line": 623,
+          "role": "Proposed owner-correct remedy"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "Native-only resolution returns the same type with a publicly readable default GuestInterpretation despite having inspected no image.",
+        "Recovery constructs its decoder from independent constants rather than the validated selection.",
+        "Accepted ARCH.2 requires coherent selected interpretation; the concrete ARCH.4 handoff is specified but not implemented."
+      ],
+      "counterexample_or_scenario": "A caller obtains resolveNativeTarget().guest() and sees a normal Windows x64 tuple without any ParsedImage validation. Recovery separately chooses x64 today, so the values happen to agree; a later mode or feature extension can change one path without changing the other.",
+      "consequences": [
+        "The type does not distinguish requested/default facts from image-admitted facts.",
+        "A future extension could consume a plausible but unvalidated selection or let recovery and admission diverge."
+      ],
+      "alternatives": [
+        {
+          "name": "Implement the bounded ARCH.4 admitted view through the existing tuple",
+          "tradeoffs": "A small factory-restricted guest value and explicit absence in native-only results; no second selector or profile registry.",
+          "migration": "Reuse HOST request types, pass an owned immutable selection to recovery, preserve detached backend lifetimes.",
+          "guarantees_lost": "None."
+        },
+        {
+          "name": "Keep compiled-in specialization while refusing additional interpretation consumers",
+          "tradeoffs": "Safe current fallback; the provenance debt remains explicit.",
+          "migration": "Do not expose the default as admission and do not add a second guest configuration authority.",
+          "guarantees_lost": "Extension readiness until the handoff is implemented."
+        }
+      ],
+      "proposed_owner": "ARCH/compiler admission, with HOST retaining native configuration and REC consuming the admitted value.",
+      "required_resolution": [
+        "Accept the applicable ARCH3/ARCH.4 decision scope.",
+        "Bind every recovery construction path to the same image-admitted selection.",
+        "Keep guest-only recovery independent of native TargetMachine lifetime and preserve all current entry modes."
+      ],
+      "dependencies": [],
+      "empirical_question": "Future bounded tests should reject raw/default/native-only values as admitted recovery inputs and prove lifetime independence. This audit performed source tracing only.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F003",
+      "title": "The shared-scalar candidate has no enforceable all-alias population transition",
+      "severity": "High",
+      "confidence": "High",
+      "classification": "architectural_risk",
+      "affected_tracks": [
+        "MEM",
+        "CPU",
+        "CONC",
+        "EXEC",
+        "IO",
+        "RTP",
+        "HOST"
+      ],
+      "implementation_applicability": "Future same-process guest concurrency or retained native access. The current managed single-chain profile is excluded.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "Known conditional gate: CONC.2a explicitly leaves arbitrary byte storage and all-alias admission open; native scalar qualification is separately blocked.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/shared-scalar-memory/semantics.md",
+          "anchor": "An admitted direct population",
+          "line": 98,
+          "role": "Homogeneous width/alignment/lifetime conditions"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/shared-scalar-memory/semantics.md",
+          "anchor": "Even successful typed-object experiments",
+          "line": 159,
+          "role": "Arbitrary guest byte-storage lifetime remains unresolved"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/shared-scalar-memory/README.md",
+          "anchor": "Native macOS ARM64 qualification remains",
+          "line": 15,
+          "role": "Conditional experiment and missing native capture"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/lift/memory.cpp",
+          "anchor": "Memory::load",
+          "line": 169,
+          "role": "Current ordinary generated access"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/core/guest_memory.cpp",
+          "anchor": "accessGuest(",
+          "line": 157,
+          "role": "Checked native-copy consumer"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/guest-memory-architecture.md",
+          "anchor": "### Requirements for future concurrent execution",
+          "line": 829,
+          "role": "Canonical future access/retirement requirements"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "The direct candidate requires same-width exact-range conflicts, truthful alignment, stable object lifetime and participation by every alias and consumer.",
+        "Production includes byte storage, ordinary scalar IR, checked copies and independent runtime consumers. A backing ID does not by itself prove that external physical bytes do not alias.",
+        "No production admission or transition protocol establishes these population conditions for arbitrary guest binaries."
+      ],
+      "counterexample_or_scenario": "One future thread stores a qword, another writes its upper byte through an alias, and a native service copies a buffer over that location. Selecting atomic operations independently by instruction width, or locking only the service, does not establish the common access discipline required by the candidate.",
+      "consequences": [
+        "Replacing ordinary loads with atomics and removing the managed-thread gate would not establish guest concurrency correctness.",
+        "A homogeneous scalar result cannot qualify mixed-width overlap, native copies, byte-object lifetime or concurrent revocation. This is not a claim that all mixed-width LLVM atomics are universally undefined."
+      ],
+      "alternatives": [
+        {
+          "name": "Coordinated byte/event fallback with proved direct populations",
+          "tradeoffs": "Simpler complete participation argument; potentially higher runtime cost until proved fast paths are added.",
+          "migration": "Keep one MEM backing and route every conflicting generated/runtime/native consumer through the chosen discipline.",
+          "guarantees_lost": "No guest guarantee should be lost; performance may decline."
+        },
+        {
+          "name": "Pinned compiler extension plus all-alias transition protocol",
+          "tradeoffs": "May retain more direct accesses; adds exact compiler, storage-lifetime and transition qualification obligations.",
+          "migration": "Specify admission, population changes, drain and fallback before broad sharing.",
+          "guarantees_lost": "Portability beyond the qualified compiler/profile."
+        },
+        {
+          "name": "Restrictive whole-population admission",
+          "tradeoffs": "Small supported profile; may refuse ordinary programs mixing sizes or copies.",
+          "migration": "Prove restrictions across all consumers and diagnose refusals explicitly.",
+          "guarantees_lost": "Application coverage, with no silent semantic weakening."
+        }
+      ],
+      "proposed_owner": "CONC access discipline with MEM authority, CPU events, EXEC quiescence and participating IO/RTP/HOST owners.",
+      "required_resolution": [
+        "Choose a complete fallback and population membership/transition contract.",
+        "State storage-object lifetime and external-alias obligations independently of logical backing identity.",
+        "Preserve current single-chain admission until both the contract and applicable native evidence exist."
+      ],
+      "dependencies": [],
+      "empirical_question": "A future bounded matrix must cover byte/dword/qword overlaps, aliases, runtime copies, alignment and population transitions under controlled schedules and optimized native code. A native CONC.2a scalar run alone cannot close the finding.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F004",
+      "title": "Execution outcome and retirement integrity lack a unified completion contract",
+      "severity": "Medium",
+      "confidence": "High",
+      "classification": "architectural_contract_gap",
+      "affected_tracks": [
+        "EXEC",
+        "MEM",
+        "IO",
+        "RTP",
+        "HOST",
+        "CONC"
+      ],
+      "implementation_applicability": "Current diagnostic limitation; prerequisite for retained operations, resumption, selective abandonment or carrier reuse after failed cleanup.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "Explicitly known in EXEC.2b Cleanup errors and host integrity; independently traced through current public result and IO terminal phases.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/managed-fault-retirement-qualification.md",
+          "anchor": "## Cleanup errors and host integrity",
+          "line": 214,
+          "role": "Four independent completion facts remain unresolved"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/core/process.cpp",
+          "anchor": "runtimeFailure(leave)",
+          "line": 477,
+          "role": "Root leave may replace prior result"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/managed_process.cpp",
+          "anchor": "active->windows.streams->finish",
+          "line": 395,
+          "role": "Native finish failure replaces returned/exited result"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/include/forge/process.h",
+          "anchor": "typedef struct forge_rt_process_result",
+          "line": 54,
+          "role": "Single public result representation"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/guest-io-architecture.md",
+          "anchor": "### Terminal sequence",
+          "line": 918,
+          "role": "Internal seal, settlement and public completion are distinct"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "The internal terminal result stops guest execution; native settlement and public completion follow later.",
+        "The current result channel can replace the guest outcome with a root-leave or finishing failure, but cannot retain primary outcome, secondary retirement outcome, remaining integrity and readmission eligibility together.",
+        "IO retained-work lifetimes cannot be inferred from a single final result kind."
+      ],
+      "counterexample_or_scenario": "A guest returns or requests exit, then native finishing fails. Reporting only the runtime failure loses the original guest outcome; reporting only the guest result would conceal a retirement problem. In a future retained operation, unresolved ownership must also forbid release/readmission independently of either result.",
+      "consequences": [
+        "Diagnostics and future lifetime decisions can become conflated across EXEC, provider finishing and IO settlement.",
+        "No safe current root-leave failure was reproduced. Fault paths skip stream finishing, so this is not evidence that normal finish overwrites a guest fault or violates the internal execution seal."
+      ],
+      "alternatives": [
+        {
+          "name": "Versioned owned completion envelope",
+          "tradeoffs": "Represents all four facts explicitly but needs compatible ABI evolution.",
+          "migration": "EXEC remains the sole outcome owner; resource owners contribute settlement facts.",
+          "guarantees_lost": "None if old ABI meanings are preserved."
+        },
+        {
+          "name": "Preserved primary result plus owned retirement diagnostic query",
+          "tradeoffs": "Smaller ABI surface; query lifetime and failure/readmission semantics must be explicit.",
+          "migration": "Retain diagnostics past terminal publication without granting execution authority.",
+          "guarantees_lost": "None; a query must not hide incomplete ownership."
+        }
+      ],
+      "proposed_owner": "EXEC and HOST, with MEM/IO/RTP providing settlement and integrity facts.",
+      "required_resolution": [
+        "Choose the representation and rule for unsafe or unknown retirement.",
+        "Do not extend forge_rt_process_result in place or create another terminal authority.",
+        "Specify which carrier/environment can be reused and which must be quarantined or rejected."
+      ],
+      "dependencies": [],
+      "empirical_question": "Design deterministic safe finish/retirement failure controls that preserve the original outcome, report incomplete ownership, forbid late guest writes and reject unsafe subsequent admission. Internal metadata corruption is not a supported guest failure fixture.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F005",
+      "title": "Provider cardinality conflicts between runtime occurrence and state domain",
+      "severity": "Medium",
+      "confidence": "High",
+      "classification": "demonstrated_contract_inconsistency",
+      "affected_tracks": [
+        "RTP",
+        "ARCH",
+        "BUILD",
+        "IO"
+      ],
+      "implementation_applicability": "Proposed provider selection and composed runtimes. Current fixed Forge services do not encounter a selection conflict.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "New cross-section inconsistency identified by this audit; both statements remain proposals within RTP.3.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "A runtime occurrence is served by one provider implementation.",
+          "line": 183,
+          "role": "Occurrence-wide cardinality"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "| **Runtime occurrence** | It is the scope",
+          "line": 280,
+          "role": "Domain-level selection granularity"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "The rule constrains each domain, not each runtime occurrence.",
+          "line": 291,
+          "role": "Explicit permission for multiple providers in an occurrence"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "| A4 |",
+          "line": 52,
+          "role": "Accepted smallest coherent semantic/ownership boundary"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "Identity relationships require one provider implementation per runtime occurrence.",
+        "Component selection explicitly allows independently provided components in one occurrence when semantic/state closures are disjoint.",
+        "The plan cannot enforce both cardinalities without a stated interpretation."
+      ],
+      "counterexample_or_scenario": "One CRT occurrence keeps allocator, errno, streams and termination with provider A, while an independently qualified stateless strcmp comes from provider B. The domain-level rule admits it; the occurrence-wide relationship rejects it. Splitting the occurrence to satisfy the latter would wrongly alter sharing.",
+      "consequences": [
+        "Conflicting selection behavior and unnecessary provider duplication or rejection at the first mixed composition.",
+        "An implementer may accidentally make configuration selection determine guest state sharing."
+      ],
+      "alternatives": [
+        {
+          "name": "Make provider assignment per coherent state/effect domain",
+          "tradeoffs": "Matches A4 and the detailed selection rule; requires a precise domain closure for the selected component.",
+          "migration": "Amend the relationship sentence and diagrams, preserving original occurrence sharing.",
+          "guarantees_lost": "None; cross-domain transfer still needs an explicit qualified contract."
+        },
+        {
+          "name": "Require one implementation for every occurrence",
+          "tradeoffs": "Simpler resolution but forbids the documented independent stateless substitution.",
+          "migration": "Explicitly revise component-selection examples and justify the stricter scope.",
+          "guarantees_lost": "Composable component reuse; not memory safety."
+        }
+      ],
+      "proposed_owner": "RTP, with ARCH and BUILD consuming the settled plan relationship.",
+      "required_resolution": [
+        "Select one cardinality and update the same existing provider contract in an owner change.",
+        "Include a mixed stateless/stateful example and a negative shared-domain override example."
+      ],
+      "dependencies": [],
+      "empirical_question": null,
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F006",
+      "title": "Guest-visible executable naming is not an explicit artifact dependency",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "classification": "architectural_underspecification",
+      "affected_tracks": [
+        "BUILD",
+        "RTP",
+        "PATCH",
+        "HOST"
+      ],
+      "implementation_applicability": "Future persistent artifact/support reuse; current compilation has no cache and produces the selected name normally.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "New cross-track source-to-identity handoff identified here. Broad process-initialization requirements may accommodate it, but no explicit naming dependency is specified.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/lift/image_memory.cpp",
+          "anchor": "group.image().module().path.filename().string()",
+          "line": 1341,
+          "role": "Basename emitted into named artifact"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/compat/win32/process_parameters.cpp",
+          "anchor": "std::optional<std::string> executableIdentity",
+          "line": 15,
+          "role": "Fallback name enters guest process inputs"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/compat/win32/process_parameters.cpp",
+          "anchor": "ProcessParameters::buildCommandLine",
+          "line": 126,
+          "role": "Command line and argv identity consumer"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/compilation-unit-contracts.md",
+          "anchor": "| Immutable image content |",
+          "line": 68,
+          "role": "Content identity intentionally excludes path/display name"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/host-architecture.md",
+          "anchor": "native pointers and wall-clock timestamps are provenance",
+          "line": 533,
+          "role": "Broad statement treating paths as provenance"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "Physical source location is correctly excluded from reusable content identity.",
+        "The current compiler derives a guest-visible executable name from that location and emits it in shared support.",
+        "The default runtime identity affects command line, argv[0] and startup title unless startup.executablePath overrides it. The identity proposals do not explicitly classify this projection as semantic configuration."
+      ],
+      "counterexample_or_scenario": "Byte-identical inputs named a.exe and b.exe share a content digest. A cache that treats all path information as provenance can reuse a.exe support for b.exe, yielding the wrong default C:\\a.exe guest identity. This is a counterexample to an incomplete future key, not an observed cache defect.",
+      "consequences": [
+        "Potential incorrect support reuse or nondeterministic guest startup observations.",
+        "Conflating physical path and guest naming would instead cause unnecessary recompilation when an input merely moves."
+      ],
+      "alternatives": [
+        {
+          "name": "Explicit selected guest executable identity in support/startup configuration",
+          "tradeoffs": "Keeps byte content path-independent while binding the actual observable name only where consumed.",
+          "migration": "Document the current fallback, key the support product by the selected value, and preserve caller overrides.",
+          "guarantees_lost": "None."
+        },
+        {
+          "name": "Supply the identity entirely at runtime",
+          "tradeoffs": "May maximize compiled-code reuse, but changes default packaging/startup responsibilities.",
+          "migration": "Version or preserve named-artifact behavior and define the startup input source.",
+          "guarantees_lost": "Existing implicit naming behavior unless intentionally preserved."
+        }
+      ],
+      "proposed_owner": "BUILD support-product identity with Win32/RTP process-input ownership; PATCH retains separate content provenance.",
+      "required_resolution": [
+        "Classify source-path-derived guest naming as semantic configuration, separate from physical publication identity.",
+        "Document how explicit startup overrides affect reuse and which product owns the default.",
+        "Add the dependency to the existing BUILD contract before caching support artifacts."
+      ],
+      "dependencies": [],
+      "empirical_question": "Later compile identical bytes under two basenames and with/without explicit executablePath; compare support identity and defined guest command-line/argv/title observations. Static dataflow establishes the present dependency.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F007",
+      "title": "Research evidence owners expose incompatible missing-history and applicability interfaces",
+      "severity": "Medium",
+      "confidence": "High",
+      "classification": "demonstrated_interface_inconsistency",
+      "affected_tracks": [
+        "CI",
+        "IO",
+        "FS",
+        "NET",
+        "RTP"
+      ],
+      "implementation_applicability": "Current research validation and future cross-track qualification aggregation. No false native success or unsafe guest execution is demonstrated.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "New integration classification mismatch; existing IO reconciliation already records the operational need to restore retained history.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/evidence-revisions.md",
+          "anchor": "**Incomplete (exit 2):**",
+          "line": 51,
+          "role": "Shared missing-history convention"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/evidence-revisions.md",
+          "anchor": "## Applicability",
+          "line": 70,
+          "role": "Separate target/source applicability contract"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/guest-filesystem-qualification/validate.py",
+          "anchor": "except (MissingEvidence, FileNotFoundError)",
+          "line": 1007,
+          "role": "FS preserves incomplete status"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/guest-io-qualification/validate.py",
+          "anchor": "except MissingEvidence as error",
+          "line": 345,
+          "role": "IO preserves incomplete status"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/guest-networking-qualification/tool/qualify.go",
+          "anchor": "hosted synthetic merge object unavailable",
+          "line": 991,
+          "role": "NET wraps missing history as generic error"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/guest-networking-qualification/tool/qualify.go",
+          "anchor": "os.Exit(1)",
+          "line": 2140,
+          "role": "NET generic CLI failure exit"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/guest-networking-qualification/tool/qualify.go",
+          "anchor": "case \"validate\":",
+          "line": 2113,
+          "role": "NET ledger validation has no target applicability operation"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "Shared history guidance separates contradictions (1), missing evidence/history (2) and applicability to a target revision.",
+        "IO/FS implement that distinction; NET returns exit 1 for missing Git objects as well as contradictions and offers a different validation surface.",
+        "An aggregate consumer cannot treat similarly named validation commands or exit codes as interchangeable qualification results."
+      ],
+      "counterexample_or_scenario": "A fresh checkout lacks an archived synthetic merge. IO/FS can classify that as incomplete; the NET command exits with the same code it uses for malformed or contradictory evidence. Treating every exit 1 as a semantic contradiction would corrupt the cross-track status report.",
+      "consequences": [
+        "Misclassification, unnecessary incident investigation or track-specific branching in integration tooling.",
+        "Historical validation success cannot be promoted to current applicability simply because another owner exposes a combined command. The inspected NET code still rejects bad provenance."
+      ],
+      "alternatives": [
+        {
+          "name": "Compatible result adapter at each existing evidence owner",
+          "tradeoffs": "Small common status vocabulary while retaining track-specific semantic validators and languages.",
+          "migration": "Preserve old receipt/producer interpretation; distinguish CLI compatibility from historical evidence schema.",
+          "guarantees_lost": "None."
+        },
+        {
+          "name": "Explicit track-specific interpretation in the integration consumer",
+          "tradeoffs": "Works initially but duplicates classification knowledge and must never infer applicability from an absent field.",
+          "migration": "Document the mapping and unavailable states; do not create another source-of-truth ledger.",
+          "guarantees_lost": "Uniform tooling; no safety guarantees need be lost."
+        }
+      ],
+      "proposed_owner": "CI evidence-contract owner with IO/FS/NET validators.",
+      "required_resolution": [
+        "Specify historical integrity, source applicability, native-stage availability and qualification as separate result dimensions.",
+        "Classify absent history as incomplete/unknown without rewriting preserved captures.",
+        "Define an explicit applicability result or unsupported status for every aggregate consumer."
+      ],
+      "dependencies": [],
+      "empirical_question": "Use a disposable shallow/missing-object history and then a restored retained revision; require incomplete to become inspectable history without changing the recorded execution outcome. No native rerun is needed.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F008",
+      "title": "Whole-file observation scopes create cross-track review and requalification coupling",
+      "severity": "Medium",
+      "confidence": "High",
+      "classification": "maintainability_and_scalability_risk",
+      "affected_tracks": [
+        "CI",
+        "CPU",
+        "BUILD",
+        "MEM",
+        "HOST"
+      ],
+      "implementation_applicability": "Current evidence maintenance and future growth. Conservative invalidation is safe; this finding does not assert a false pass or propose bypassing CPU-D9.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "Existing conservative-scope tradeoff, quantified at this exact integrated baseline; CPU.3f already improves computation but does not remove contract churn.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/instruction-qualification.md",
+          "anchor": "This is a conservative source scope",
+          "line": 241,
+          "role": "Intentional whole-file observation scope"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "tests/differential/qualification-associations.json",
+          "anchor": "ordinary.arithmetic.flag_add.memg10ci.v1",
+          "line": 12542,
+          "role": "Current arithmetic contract binds broad build/observer files"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "tests/differential/qualification-baseline.json",
+          "anchor": "\"observation_changes\"",
+          "line": 4163,
+          "role": "Retained successor transitions"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/cpu3f-scalability/README.md",
+          "anchor": "The principal suite cost was repeated catalog loading",
+          "line": 71,
+          "role": "Already measured and reduced computation cost"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/mem-g10-executable-coherence.md",
+          "anchor": "all 26 form semantics",
+          "line": 602,
+          "role": "Cross-track preservation/transition work at G10 integration"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "Relevant shared sources are bound as complete files to avoid unsound inferred dependency precision.",
+        "An unrelated registration in a shared build file can require new observation contracts and fresh execution for otherwise unchanged cases.",
+        "At this baseline there are 26 claims, 139 obligations, 207 retained observation contracts but only 18 active contracts; the two registry files total 2,493,249 bytes. These are exact structural counts, not evidence of semantic coverage."
+      ],
+      "counterexample_or_scenario": "Changing tests/CMakeLists.txt for an independent owner changes a file bound by current arithmetic observation contracts. Updating expectations or current digests alone is rightly insufficient, so successor records and maintainer review propagate beyond the semantic change. Concurrent tracks repeatedly pay that cost.",
+      "consequences": [
+        "A wider review surface, merge conflicts and disproportionate scarce-runner demand as independent tracks grow.",
+        "The audit does not measure reviewer time or claim superlinear current execution cost; CPU.3f already removed substantial redundant hashing."
+      ],
+      "alternatives": [
+        {
+          "name": "Small owned observer/build source boundaries plus reviewed dependency closures",
+          "tradeoffs": "Can reduce unrelated invalidation, but a missed helper becomes a correctness risk.",
+          "migration": "Measure actual churn first; extract real ownership boundaries and append new reviewed contracts without editing historical records.",
+          "guarantees_lost": "None if every semantic/build dependency is retained and negative controls prove it."
+        },
+        {
+          "name": "Retain broad scopes and improve operation-local processing and review views",
+          "tradeoffs": "Safest immediate scope; continuing review and native requalification costs remain.",
+          "migration": "Reuse CPU.3f operation-local snapshots and produce owner-local diffs, not another qualification authority.",
+          "guarantees_lost": "None; efficiency remains limited."
+        }
+      ],
+      "proposed_owner": "CPU/CI observation owners, with BUILD consumers of shared build boundaries.",
+      "required_resolution": [
+        "Do not narrow source scopes merely to get green status.",
+        "Quantify transition fan-out and maintainer/runner cost before deciding an extraction.",
+        "Keep historical contract immutability, explicit reassessment and current execution requirements."
+      ],
+      "dependencies": [],
+      "empirical_question": "Use repository history to count active-contract successors per semantic versus unrelated build change, then compare a bounded ownership extraction with deliberate helper mutations. No native benchmark or automatic dependency-inference project is authorized by this audit.",
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F009",
+      "title": "Provider-loop wording reverses the named pending execution state",
+      "severity": "Low",
+      "confidence": "High",
+      "classification": "documentation_contract_inconsistency",
+      "affected_tracks": [
+        "RTP",
+        "EXEC"
+      ],
+      "implementation_applicability": "Current architecture documentation consumed by future native provider implementations; current dispatch loops are correct.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "New wording inconsistency identified against the current implementation.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "If a result is pending, **stop dispatching**",
+          "line": 571,
+          "role": "Ambiguous/inverted instruction"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/core/process.cpp",
+          "anchor": "forge_rt_status checkPendingExecution",
+          "line": 434,
+          "role": "Pending means zero/no terminal result"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/compat/crt/initterm.cpp",
+          "anchor": "if (execution->result.kind)",
+          "line": 47,
+          "role": "Actual loop stops on nonzero terminal kind"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "runtime/src/compat/crt/termination.cpp",
+          "anchor": "if (instance->managedExecution->result.kind)",
+          "line": 101,
+          "role": "Termination loop uses same rule"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "The provider checklist says to stop if a result is pending.",
+        "The named runtime pending state is zero/no terminal outcome; both referenced loops stop when the kind is nonzero."
+      ],
+      "counterexample_or_scenario": "A new provider implements the checklist literally using a zero result.kind after a normally returning callback and stops before later valid callbacks. Using the opposite branch could also obscure the required stop after a terminal callback.",
+      "consequences": [
+        "Avoidable ambiguity at a correctness-critical callback boundary; no change to the actual loops is required."
+      ],
+      "alternatives": [
+        {
+          "name": "Use the exact terminal predicate in the existing provider contract",
+          "tradeoffs": "Small documentation correction: continue while pending, stop once a terminal result exists.",
+          "migration": "Owner updates canonical RTP wording; this audit only records it.",
+          "guarantees_lost": "None."
+        }
+      ],
+      "proposed_owner": "RTP documentation with EXEC terminology.",
+      "required_resolution": [
+        "Replace the ambiguous sentence with a direct terminal/nonzero-kind rule and retain the existing no-reentry-after-seal invariant."
+      ],
+      "dependencies": [],
+      "empirical_question": null,
+      "disposition": "Open for INT.2 reconciliation"
+    },
+    {
+      "id": "INT-A-F010",
+      "title": "RTP labels a content digest as implemented although the PE snapshot has no digest identity",
+      "severity": "Low",
+      "confidence": "High",
+      "classification": "documentation_status_inconsistency",
+      "affected_tracks": [
+        "RTP",
+        "BUILD",
+        "PATCH",
+        "REC"
+      ],
+      "implementation_applicability": "Current architecture provenance description and future content-addressed consumers. Existing snapshot ownership and publication protection are unaffected.",
+      "baseline_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "prior_awareness": "New current-state inventory correction; the conceptual need for future content identity is valid.",
+      "references": [
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/runtime-provider-architecture.md",
+          "anchor": "**Current:** the snapshot digest and captured physical file identity.",
+          "line": 153,
+          "role": "Overstated implemented representation"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/pe/input.h",
+          "anchor": "class InputFile",
+          "line": 13,
+          "role": "Descriptor/physical identity owner"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/pe/input.cpp",
+          "anchor": "InputFile::read()",
+          "line": 52,
+          "role": "Owned buffer snapshot acquisition"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "compiler/src/pe/image.h",
+          "anchor": "class ParsedImage {",
+          "line": 195,
+          "role": "Snapshot owner contains UniqueID, buffer, metadata; no digest member"
+        },
+        {
+          "revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+          "path": "docs/research/compilation-unit-contracts.md",
+          "anchor": "| Immutable image content |",
+          "line": 68,
+          "role": "Future explicit content digest/length contract"
+        }
+      ],
+      "conflicting_or_missing_contracts": [
+        "RTP marks snapshot digest as Current.",
+        "InputFile and ParsedImage own an immutable byte snapshot and captured physical UniqueID, with no digest representation or digest computation in the inspected PE input path.",
+        "Research hashes and future BUILD/PATCH content identity must not be treated as an existing compiler artifact key."
+      ],
+      "counterexample_or_scenario": "A future consumer reads the RTP inventory and assumes ParsedImage exposes a reusable content key, then substitutes its physical ID or invents a second local hash authority when the promised digest is absent.",
+      "consequences": [
+        "Misleading implementation status and pressure to introduce duplicate identity machinery.",
+        "No current publication alias-protection defect follows: physical identity serves a different valid purpose."
+      ],
+      "alternatives": [
+        {
+          "name": "Correct the Current row and defer digest materialization to its existing consumer",
+          "tradeoffs": "Keeps status truthful without introducing unused hashing.",
+          "migration": "Name owned snapshot plus physical identity today; the PE input owner supplies future content identity to BUILD/PATCH consumers.",
+          "guarantees_lost": "None."
+        }
+      ],
+      "proposed_owner": "RTP source inventory and PE input/snapshot identity owner; BUILD/PATCH consume it for artifact/transformation identity.",
+      "required_resolution": [
+        "Correct the representation status; retain the distinction among bytes, digest, physical identity, guest name and live occurrence."
+      ],
+      "dependencies": [],
+      "empirical_question": null,
+      "disposition": "Open for INT.2 reconciliation"
+    }
+  ]
+}

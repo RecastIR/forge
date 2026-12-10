@@ -1,4 +1,8 @@
 """Exercise the build and provisioning entry points in disposable directories."""
+from contextlib import contextmanager, redirect_stderr
+from functools import partial
+import hashlib
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -34,6 +38,68 @@ def read_cache(build):
             if line and not line.startswith(("#", "//")) and "=" in line}
 
 
+def runtime_snapshot(build):
+    """Read only build products and logs. Never run a second configure, build or test."""
+    files, executables, errors = {}, {}, {}
+    cache = {}
+    try:
+        keys = {"BUILD_TESTING", "FORGE_RUNTIME_ONLY", "FORGE_ENABLE_SANITIZERS", "FORGE_RUNTIME_IR_TOOLS_DIR",
+                "FORGE_SANITIZERS_SUPPORTED", "CMAKE_GENERATOR", "CMAKE_BUILD_TYPE", "CMAKE_C_COMPILER",
+                "CMAKE_CXX_COMPILER", "CMAKE_CXX_COMPILER_LAUNCHER", "CMAKE_LINKER", "CMAKE_OSX_ARCHITECTURES",
+                "CMAKE_OSX_DEPLOYMENT_TARGET", "CMAKE_OSX_SYSROOT", "CMAKE_TOOLCHAIN_FILE",
+                "CMAKE_CACHE_MAJOR_VERSION", "CMAKE_CACHE_MINOR_VERSION", "CMAKE_CACHE_PATCH_VERSION"}
+        cache = {k: v for k, v in read_cache(build).items() if k in keys or k.startswith("CMAKE_DISABLE_FIND_PACKAGE_")}
+    except (OSError, UnicodeError) as error:
+        errors["CMakeCache.txt"] = str(error)
+
+    # Compiler detection includes linker identity. Preserve the actual generator's link rules.
+    for pattern in ("compile_commands.json", "CMakeFiles/CMakeConfigureLog.yaml",
+                    "CMakeFiles/*/CMake*Compiler.cmake", "build.ninja",
+                    "CMakeFiles/rules.ninja", "tests/CMakeFiles/runtime_*.dir/link.txt",
+                    "tests/CTestTestfile.cmake", "Testing/Temporary/*.log"):
+        for path in sorted(build.glob(pattern)):
+            name = str(path.relative_to(build))
+            try:
+                files[name] = path.read_bytes().decode(errors="surrogateescape")
+            except OSError as error:
+                errors[name] = str(error)
+
+    for path in sorted(build.glob("tests/runtime_*")):
+        name = str(path.relative_to(build))
+        try:
+            if not path.is_file():
+                continue
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+            executables[name] = digest.hexdigest()
+        except OSError as error:
+            errors[name] = str(error)
+    return dict(cache=cache, files=files, executable_sha256=executables, read_errors=errors)
+
+
+@contextmanager
+def runtime_diagnostics(build, logs):
+    commands = []
+    try:
+        yield commands
+    except Exception as failure:
+        # The outer CTest failure upload collects Testing/Temporary/*.log. These diagnostics
+        # are separate from its output limit and must precede BuildCase's temporary cleanup.
+        try:
+            receipt = dict(run_id=os.environ.get("FORGE_TEST_RUN_ID"), build=str(build), failure=repr(failure),
+                           commands=commands, **runtime_snapshot(build))
+            logs.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile("w", dir=logs, prefix="runtime-only-", suffix=".log",
+                                             delete=False) as log:
+                json.dump(receipt, log, indent=2)
+            print(f"Nested runtime diagnostics: {log.name}", file=sys.stderr)
+        except (OSError, UnicodeError) as error:
+            print(f"Cannot retain nested runtime diagnostics: {error}", file=sys.stderr)
+        raise
+
+
 class BuildCase(unittest.TestCase):
     def setUp(self):
         TMP_ROOT.mkdir(parents=True, exist_ok=True)
@@ -62,11 +128,20 @@ class BuildCase(unittest.TestCase):
             env["CMAKE_GENERATOR"] = "Ninja"
         return env
 
-    def invoke(self, *command, cwd=SOURCE, env=None, success=True):
-        p = subprocess.run(command, cwd=cwd, env=env or self.env, text=True,
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        self.assertEqual(p.returncode == 0, success, f"{command}\n{p.stdout}")
-        return p.stdout
+    def invoke(self, *command, cwd=SOURCE, env=None, success=True, commands=None):
+        if commands is None:
+            p = subprocess.run(command, cwd=cwd, env=env or self.env, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            output = p.stdout
+        else:
+            entry = dict(argv=list(map(str, command)), cwd=str(cwd), returncode=None)
+            commands.append(entry)
+            p = subprocess.run(command, cwd=cwd, env=env or self.env, capture_output=True)
+            entry.update(returncode=p.returncode, stdout=p.stdout.decode(errors="surrogateescape"),
+                         stderr=p.stderr.decode(errors="surrogateescape"))
+            output = entry["stdout"] + entry["stderr"]
+        self.assertEqual(p.returncode == 0, success, f"{command}\n{output}")
+        return output
 
     def copy_build_files(self, dest):
         dest.mkdir()
@@ -74,12 +149,13 @@ class BuildCase(unittest.TestCase):
             shutil.copyfile(SOURCE / name, dest / name)
         shutil.copytree(SOURCE / "cmake", dest / "cmake")
 
-    def configured_inventory(self, build, env=None):
-        result = self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "--show-only=json-v1", env=env)
+    def configured_inventory(self, build, env=None, commands=None):
+        result = self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "--show-only=json-v1",
+                             env=env, commands=commands)
         return {test["name"]: test for test in json.loads(result)["tests"]}
 
-    def configured_tests(self, build, env=None):
-        return set(self.configured_inventory(build, env))
+    def configured_tests(self, build, env=None, commands=None):
+        return set(self.configured_inventory(build, env, commands))
 
 
 class BuildConfig(BuildCase):
@@ -235,10 +311,18 @@ class BuildConfig(BuildCase):
         build = self.tmp / "standalone runtime"
         env = dict(self.build_environment(unmanaged=True, stable_debug_directory=sys.platform == "darwin"),
                    LLVM_CONFIG=str(self.tmp / "missing llvm-config"))
-        self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_RUNTIME_ONLY=ON",
-                    "-DCMAKE_DISABLE_FIND_PACKAGE_LLVM=TRUE", "-DCMAKE_DISABLE_FIND_PACKAGE_CLI11=TRUE",
-                    "-DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
-                    "-DBUILD_TESTING=ON", f"-DCMAKE_BUILD_TYPE={CONFIG}", env=env)
+        # fixture_dir is <outer binary directory>/fixtures/$<CONFIG>.
+        outer = Path(fixture_dir).parents[1 if CONFIG else 0]
+        with runtime_diagnostics(build, outer / "Testing/Temporary") as commands:
+            self.check_runtime_only(build, env, commands)
+
+    def check_runtime_only(self, build, env, commands):
+        invoke = partial(self.invoke, env=env, commands=commands)
+        configured_tests = partial(self.configured_tests, build, env, commands)
+        invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_RUNTIME_ONLY=ON",
+               "-DCMAKE_DISABLE_FIND_PACKAGE_LLVM=TRUE", "-DCMAKE_DISABLE_FIND_PACKAGE_CLI11=TRUE",
+               "-DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+               "-DBUILD_TESTING=ON", f"-DCMAKE_BUILD_TYPE={CONFIG}")
         # No managed toolchain or installed compiler package may leak into the public interface.
         self.assertNotIn("CMAKE_TOOLCHAIN_FILE", read_cache(build))
         entries = json.loads((build / "compile_commands.json").read_text())
@@ -248,38 +332,93 @@ class BuildConfig(BuildCase):
             self.assertNotIn(str(LLVM_BIN.parent / "include"), entry["command"])
 
         ctest = CMAKE.parent / "ctest"
-        self.invoke(CMAKE, "--build", build, env=env)
+        invoke(CMAKE, "--build", build)
         self.assertTrue((build / "libforge_runtime.a").is_file())
         native_tests = {"runtime_contract", "runtime_process_admission", "runtime_memory_qualification",
                         "runtime_reservation", "runtime_sleep_adapter", "runtime_host_output",
                         "runtime_startup_contract", "runtime_c_smoke"}
-        self.assertEqual(self.configured_tests(build, env), native_tests)
-        self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
+        self.assertEqual(configured_tests(), native_tests)
+        invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error")
 
         if sys.platform == "darwin":
-            self.invoke("/bin/sh", "-c", 'exec "$1" 0<&-', "sh", build / "tests/runtime_contract", env=env)
-            self.invoke("/bin/sh", "-c", 'exec "$1" 2>&-', "sh", build / "tests/runtime_contract", env=env)
+            invoke("/bin/sh", "-c", 'exec "$1" 0<&-', "sh", build / "tests/runtime_contract")
+            invoke("/bin/sh", "-c", 'exec "$1" 2>&-', "sh", build / "tests/runtime_contract")
 
         if sys.platform == "darwin" and platform.machine() == "arm64":
             # Supply just the two optional tools while LLVM package discovery remains disabled.
             bin_dir = self.tmp / "ir tools"
             bin_dir.mkdir()
             (bin_dir / "opt").symlink_to(LLVM_BIN / "opt")
-            partial = self.invoke(CMAKE, "-S", SOURCE, "-B", build, f"-DFORGE_RUNTIME_IR_TOOLS_DIR={bin_dir}", env=env)
-            self.assertIn("Omitting optional ARM64 tests", partial)
-            self.assertEqual(self.configured_tests(build, env), native_tests)
+            partial_output = invoke(CMAKE, "-S", SOURCE, "-B", build, f"-DFORGE_RUNTIME_IR_TOOLS_DIR={bin_dir}")
+            self.assertIn("Omitting optional ARM64 tests", partial_output)
+            self.assertEqual(configured_tests(), native_tests)
 
             expected = native_tests
             if WITH_RUNTIME_IR == "1":
                 (bin_dir / "llc").symlink_to(LLVM_BIN / "llc")
                 expected = native_tests | {"runtime_ir_smoke"}
-            self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_ENABLE_SANITIZERS=ON", env=env)
-            self.invoke(CMAKE, "--build", build, env=env)
-            self.assertEqual(self.configured_tests(build, env), expected)
-            self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
+            invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_ENABLE_SANITIZERS=ON")
+            invoke(CMAKE, "--build", build)
+            self.assertEqual(configured_tests(), expected)
+            invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error")
             entries = json.loads((build / "compile_commands.json").read_text())
             for entry in entries:
                 self.assertIn("-fsanitize=address,undefined", entry["command"])
+
+    def test_runtime_only_failure_log(self):
+        logs = self.tmp / "outer/Testing/Temporary"
+        with tempfile.TemporaryDirectory(dir=self.tmp) as root:
+            build = Path(root)
+            (build / "CMakeCache.txt").write_text("FORGE_ENABLE_SANITIZERS:BOOL=ON\nUNRELATED:STRING=private\n")
+            (build / "compile_commands.json").write_text("[]")
+            (build / "tests").mkdir()
+            probe = build / "tests/runtime_contract"
+            probe.write_text('#!/bin/sh\necho failed-predicate >&2\nexit 17\n')
+            probe.chmod(0o755)
+            digest = hashlib.sha256(probe.read_bytes()).hexdigest()
+            (build / "CTestTestfile.cmake").write_text(f'add_test(runtime_contract "{probe}")\n')
+            with redirect_stderr(StringIO()), self.assertRaisesRegex(AssertionError, "failed-predicate"):
+                with runtime_diagnostics(build, logs) as commands:
+                    self.assertEqual(self.configured_tests(build, commands=commands), {"runtime_contract"})
+                    self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "--output-on-failure", "--no-tests=error",
+                                commands=commands)
+            original = (build / "Testing/Temporary/LastTest.log").read_bytes()
+
+        self.assertFalse(build.exists())
+        log, = logs.glob("runtime-only-*.log")
+        receipt = json.loads(log.read_text())
+        inventory, result = receipt["commands"]
+        self.assertEqual(json.loads(inventory["stdout"])["tests"][0]["command"], [str(probe)])
+        self.assertNotEqual(result["returncode"], 0)
+        self.assertIn("failed-predicate", result["stdout"] + result["stderr"])
+        self.assertEqual(receipt["files"]["Testing/Temporary/LastTest.log"].encode(), original)
+        self.assertEqual(receipt["files"]["compile_commands.json"], "[]")
+        self.assertEqual(receipt["cache"], {"FORGE_ENABLE_SANITIZERS": "ON"})
+        self.assertEqual(receipt["executable_sha256"], {"tests/runtime_contract": digest})
+
+    def test_runtime_only_incomplete_diagnostics(self):
+        logs = self.tmp / "logs"
+        build = self.tmp / "incomplete"
+        with runtime_diagnostics(build, logs):
+            pass
+        self.assertFalse(logs.exists())
+        (build / "compile_commands.json").mkdir(parents=True)
+        (build / "Testing/Temporary").mkdir(parents=True)
+        (build / "Testing/Temporary/LastTest.log").write_bytes(b"partial\xff")
+        with redirect_stderr(StringIO()), self.assertRaises(FileNotFoundError):
+            with runtime_diagnostics(build, logs) as commands:
+                self.invoke(build / "ctest", commands=commands)
+        log, = logs.glob("runtime-only-*.log")
+        receipt = json.loads(log.read_text())
+        self.assertEqual(set(receipt["read_errors"]), {"CMakeCache.txt", "compile_commands.json"})
+        self.assertEqual(receipt["files"]["Testing/Temporary/LastTest.log"].encode(errors="surrogateescape"),
+                         b"partial\xff")
+        self.assertIsNone(receipt["commands"][0]["returncode"])
+        self.assertNotIn("stdout", receipt["commands"][0])
+        with redirect_stderr(StringIO()) as stderr, self.assertRaisesRegex(AssertionError, "original failure"):
+            with runtime_diagnostics(build, log):
+                self.fail("original failure")
+        self.assertIn("Cannot retain", stderr.getvalue())
 
     def test_in_source_configure_preserves_makefile(self):
         for name, command in [("make", ["make", "configure", "BUILD_DIR=."]),

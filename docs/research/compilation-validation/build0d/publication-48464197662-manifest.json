@@ -1,0 +1,261 @@
+{
+  "run": 48464197662,
+  "attempt": 1,
+  "scope": "Selected timing, publication and gate receipts. Metadata and six decoded job logs are retained. For partial downloads, only the named members are retained. Sixteen other published artifacts are identified only in metadata/artifacts.json. The bundle does not reproduce every build product, original stream or comparison.",
+  "downloaded_archives": {
+    "cpu3c-reference-inputs-a1": {
+      "id": 16364715812,
+      "bytes": 13098,
+      "sha256": "4a9f68c67f841e725e8fbb659c58ae5b8b3f578988e90ec69c500e147c2e24f0",
+      "whole_zip": false,
+      "original_members": 7,
+      "retained": [
+        "artifacts/cpu3c-reference-inputs-a1/input.json",
+        "artifacts/cpu3c-reference-inputs-a1/receipt.json"
+      ]
+    },
+    "cpu3c-target-outcomes-a1": {
+      "id": 16363659735,
+      "bytes": 224007,
+      "sha256": "8cf49ed1d49f7eabc8ad55ca5c9d3de9b4ea57b7e220a0d23ee27c8240b753b7",
+      "whole_zip": false,
+      "original_members": 101,
+      "retained": [
+        "artifacts/cpu3c-target-outcomes-a1/control/receipt.json",
+        "artifacts/cpu3c-target-outcomes-a1/ordinary/receipt.json",
+        "artifacts/cpu3c-target-outcomes-a1/reset-measurements.json"
+      ]
+    },
+    "cpu3c-windows-reference-a1": {
+      "id": 16363932783,
+      "bytes": 3505,
+      "sha256": "74b2424c05b19bc80048f0e71276666bec0ff0746d65a33859687c8b53ee9f13",
+      "whole_zip": false,
+      "original_members": 1,
+      "retained": [
+        "artifacts/cpu3c-windows-reference-a1/receipt.json"
+      ]
+    },
+    "macos-arm64-differential-negative-a1": {
+      "id": 16363384921,
+      "bytes": 241971,
+      "sha256": "e1187926ee65969ffbff9894857369a6daff289524eb9534b571428821d98f6a",
+      "whole_zip": false,
+      "original_members": 180,
+      "retained": [
+        "artifacts/macos-arm64-differential-negative-a1/suite.json",
+        "artifacts/macos-arm64-differential-negative-a1/stages.tsv"
+      ]
+    },
+    "macos-arm64-differential-release-a1": {
+      "id": 16364735076,
+      "bytes": 2019386,
+      "sha256": "63c6dcc36a76f1733a063455aacba1905dc8751e3b55e96495a549aceaa14879",
+      "whole_zip": false,
+      "original_members": 1299,
+      "retained": [
+        "artifacts/macos-arm64-differential-release-a1/suite.json",
+        "artifacts/macos-arm64-differential-release-a1/stages.tsv"
+      ]
+    },
+    "native-diagnostics-sanitize-a1": {
+      "id": 16364906903,
+      "bytes": 131947,
+      "sha256": "bebfa9e263cff382813d8d2012d452fa7649f7f1134ab654a1d646debfb9f060",
+      "whole_zip": true,
+      "original_members": 5,
+      "retained": [
+        "artifacts/native-diagnostics-sanitize-a1.zip"
+      ]
+    },
+    "native-timings-dev-a1": {
+      "id": 16364326658,
+      "bytes": 11067884,
+      "sha256": "0f88c28596a1e1bf09a2d6ea2b26cd9d013cd2a90670a0388ad97b54f2beec97",
+      "whole_zip": false,
+      "original_members": 285,
+      "retained": [
+        "artifacts/native-timings-dev-a1/required-tests.xml",
+        "artifacts/native-timings-dev-a1/inventory.json",
+        "artifacts/native-timings-dev-a1/producer.json",
+        "artifacts/native-timings-dev-a1/stages.tsv",
+        "artifacts/native-timings-dev-a1/memory-events.json"
+      ]
+    },
+    "native-timings-sanitize-a1": {
+      "id": 16364273082,
+      "bytes": 32877543,
+      "sha256": "7658914d3d11c50fc1d59968d6910a9b95a98df4aa9bda18d15979ddcc724893",
+      "whole_zip": false,
+      "original_members": 283,
+      "retained": [
+        "artifacts/native-timings-sanitize-a1/required-tests.xml",
+        "artifacts/native-timings-sanitize-a1/stages.tsv",
+        "artifacts/native-timings-sanitize-a1/memory-events.json"
+      ]
+    },
+    "quality-presets-a1": {
+      "id": 16363699031,
+      "bytes": 4908,
+      "sha256": "eeb05ec0eb5df72d804a408048662b0416af5e1e2f201326403e94a8ed48a260",
+      "whole_zip": false,
+      "original_members": 2,
+      "retained": [
+        "artifacts/quality-presets-a1/producer.json",
+        "artifacts/quality-presets-a1/analysis.json"
+      ]
+    },
+    "regression-coverage": {
+      "id": 16364043421,
+      "bytes": 535085,
+      "sha256": "a9c674ade5a5f92fb740a941470d3b628356e87cd4395680ab1ee261b301c84b",
+      "whole_zip": true,
+      "original_members": 5,
+      "retained": [
+        "artifacts/regression-coverage.zip"
+      ]
+    }
+  },
+  "members": {
+    "artifacts/cpu3c-reference-inputs-a1/input.json": {
+      "bytes": 55508,
+      "sha256": "d7a938a6e4157ad8500c50b933fbff50cd389f1329e495108d697646051f97b8"
+    },
+    "artifacts/cpu3c-reference-inputs-a1/receipt.json": {
+      "bytes": 8658,
+      "sha256": "6d4126329e884918cee37d98cca271c6e6fde4f0e655e0ba65472d8cc37dfea8"
+    },
+    "artifacts/cpu3c-target-outcomes-a1/control/receipt.json": {
+      "bytes": 92036,
+      "sha256": "7e27c1987eff90f8af288ed568b850fb35a7b99c4e0df7b442b6ee0568a19905"
+    },
+    "artifacts/cpu3c-target-outcomes-a1/ordinary/receipt.json": {
+      "bytes": 95371,
+      "sha256": "c36ba3fb9e6087be2ab2cc3cb64a6ec37e94d85192bd6a515dc5bef8782a4715"
+    },
+    "artifacts/cpu3c-target-outcomes-a1/reset-measurements.json": {
+      "bytes": 9353,
+      "sha256": "6358234490eba20538eafee5cc4cc1a5bd589e4412e51315701b5d35727a73ea"
+    },
+    "artifacts/cpu3c-windows-reference-a1/receipt.json": {
+      "bytes": 23610,
+      "sha256": "f9f97e029ffbb608eb03e1feee91ca8b0790c443030079ae3a51b81678b56194"
+    },
+    "artifacts/macos-arm64-differential-negative-a1/stages.tsv": {
+      "bytes": 45,
+      "sha256": "866aa0d0f586383fd83e5d9d05dd357e93f6197ce05cb16845f6a94c88f53b34"
+    },
+    "artifacts/macos-arm64-differential-negative-a1/suite.json": {
+      "bytes": 2776,
+      "sha256": "8f0d115a530df64b15298eb7f5418f2000711f5748a29eee8befa2ddf1f924e7"
+    },
+    "artifacts/macos-arm64-differential-release-a1/stages.tsv": {
+      "bytes": 37,
+      "sha256": "e105bb46ea178d72e114d8a490107c201737522da30eda0deb8a1f835bfa138e"
+    },
+    "artifacts/macos-arm64-differential-release-a1/suite.json": {
+      "bytes": 15393,
+      "sha256": "0692b095816a3c1ff528ed9f9cf4f08bb58ad61e004dc0a26c6d76bc5804556c"
+    },
+    "artifacts/native-diagnostics-sanitize-a1.zip": {
+      "bytes": 131947,
+      "sha256": "bebfa9e263cff382813d8d2012d452fa7649f7f1134ab654a1d646debfb9f060"
+    },
+    "artifacts/native-timings-dev-a1/inventory.json": {
+      "bytes": 77430,
+      "sha256": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884"
+    },
+    "artifacts/native-timings-dev-a1/memory-events.json": {
+      "bytes": 1341286,
+      "sha256": "853a6a2f20145d4cd1fcfc39291e10a8125601feb9a6e99c8dade2e858d9f9bc"
+    },
+    "artifacts/native-timings-dev-a1/producer.json": {
+      "bytes": 2621,
+      "sha256": "807f5778554a74857d88b928e506a3e9987b151dfecf55ffa92e126d9c3fa97b"
+    },
+    "artifacts/native-timings-dev-a1/required-tests.xml": {
+      "bytes": 633315,
+      "sha256": "519c008c451b418dca247af8bfead99c197f9169fc36febb82fc436d85d34448"
+    },
+    "artifacts/native-timings-dev-a1/stages.tsv": {
+      "bytes": 133,
+      "sha256": "2d62ed094c2533ac6005c3196594741bf5ff7cb6f39a8a92722be5218d21685c"
+    },
+    "artifacts/native-timings-sanitize-a1/memory-events.json": {
+      "bytes": 1344525,
+      "sha256": "307e26f01e2ec560889f42947e7681537340bf1f2c207bcfc5c982befb091212"
+    },
+    "artifacts/native-timings-sanitize-a1/required-tests.xml": {
+      "bytes": 633319,
+      "sha256": "ab1aa7a99885ee0544ef7fd843b2836dd7918cab88229fd1c36f926e40609245"
+    },
+    "artifacts/native-timings-sanitize-a1/stages.tsv": {
+      "bytes": 136,
+      "sha256": "c62b9590d870cf161de067232a6f383b671101c398187b8df20eeb408dac2922"
+    },
+    "artifacts/quality-presets-a1/analysis.json": {
+      "bytes": 27241,
+      "sha256": "c0baf76e03cc54650d50e7c1f05269cd7f90dc84c49b5205abd9885b228392db"
+    },
+    "artifacts/quality-presets-a1/producer.json": {
+      "bytes": 2590,
+      "sha256": "4d5164717b713f89c6677303d7a7410810b2902ea31153eb58a2832cd2def392"
+    },
+    "artifacts/regression-coverage.zip": {
+      "bytes": 535085,
+      "sha256": "a9c674ade5a5f92fb740a941470d3b628356e87cd4395680ab1ee261b301c84b"
+    },
+    "inventories/summary-dev.ids": {
+      "bytes": 25826,
+      "sha256": "a00eb4c5a2bb037e60bdb7d7e8a615b5d4afa92222b38ae5f386e0c314874cc3"
+    },
+    "inventories/summary-sanitize.ids": {
+      "bytes": 25826,
+      "sha256": "a00eb4c5a2bb037e60bdb7d7e8a615b5d4afa92222b38ae5f386e0c314874cc3"
+    },
+    "logs/macos-dev-148873328390.log": {
+      "bytes": 323055,
+      "sha256": "ab23db37499c145349a731f36d2c9284f95371921ec6a084a3bc637c118430a6"
+    },
+    "logs/macos-presets-148872521293.log": {
+      "bytes": 3539595,
+      "sha256": "4a0a69ee557c604917e8ea0902713b7bd6ec2b9500dd7d1b1def01482ef5647d"
+    },
+    "logs/macos-sanitize-148873328347.log": {
+      "bytes": 150841,
+      "sha256": "55857e0132f04a1fbd9338529f7ab33a1c472bea8be99e23b557ffa646a45daa"
+    },
+    "logs/regression-gate-148886487334.log": {
+      "bytes": 79146,
+      "sha256": "4d19ac8de46566efd1f588da69613850e7c64f7fa69e24463bcab0d17bc6e372"
+    },
+    "logs/windows-executable-reference-148884334848.log": {
+      "bytes": 280006,
+      "sha256": "26a9df0bd8c359eb6d0df36560063282bca6a0a07bb0d7cf99af857c8400b06f"
+    },
+    "logs/windows-integer-reference-148884334910.log": {
+      "bytes": 200068,
+      "sha256": "19533136d7c01dd835714efd3acc1d6278cdc360af0ad21ca99984b67528987b"
+    },
+    "metadata/artifacts.json": {
+      "bytes": 22844,
+      "sha256": "591ca5cc2bbe6a9965dd2389cd8c1ab90fc1a77acbcfffd5f338d69300353bab"
+    },
+    "metadata/jobs.json": {
+      "bytes": 60535,
+      "sha256": "e4fe06cf3b18db13c26ebbb42030e3721e2dcb1b6ee7c96f199de695c74830f3"
+    },
+    "metadata/merge.json": {
+      "bytes": 2808,
+      "sha256": "d7c41929deceba008291c96e621b2b48c900bd7905f0f8ac9e766e31839355b7"
+    },
+    "metadata/run.json": {
+      "bytes": 14059,
+      "sha256": "f0f9017b8dd22a8c1635815f1a8b34e9c2f5c7a936d9f9a06b47dcb271394d38"
+    },
+    "observations.json": {
+      "bytes": 1947,
+      "sha256": "2cdd3686d8daf1c75efef1f2d8b5e64827cf43ebe37c2b9f6849c43c20ac924a"
+    }
+  }
+}

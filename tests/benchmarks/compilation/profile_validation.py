@@ -149,6 +149,120 @@ def git_operation(command):
     return "unknown"
 
 
+def observe_timing(function, destination, **identity):
+    """Retain elapsed/CPU observations on both ordinary and exceptional returns."""
+    child = resource.getrusage(resource.RUSAGE_CHILDREN)
+    children_before = child.ru_utime + child.ru_stime
+    cpu_before, started = time.process_time(), time.perf_counter()
+    try:
+        return function()
+    finally:
+        elapsed, cpu = time.perf_counter() - started, time.process_time() - cpu_before
+        child = resource.getrusage(resource.RUSAGE_CHILDREN)
+        destination.append({**identity, "wall_seconds": elapsed, "self_cpu_seconds": cpu,
+                            "children_cpu_seconds": child.ru_utime + child.ru_stime - children_before})
+
+
+def instrument_tests(tests):
+    """Observe the existing unittest order and fixtures; never choose outcomes."""
+    observations = {"loaded_ids": [], "executed_ids": [], "tests": [],
+                    "class_fixtures": [], "collection": []}
+    active = []
+    instrumented_classes = set()
+    fixture_descriptors = {}
+    original_case_run = unittest.TestCase.run
+
+    def case_run(case, *arguments, **keywords):
+        # Infrastructure controls may execute a failing fixture through a
+        # private TestResult. That work belongs to the outer required test.
+        if active:
+            return original_case_run(case, *arguments, **keywords)
+        record = {"id": case.id(), "phases": []}
+        observations["executed_ids"].append(record["id"])
+        active.append((case, record))
+        try:
+            return observe_timing(lambda: original_case_run(case, *arguments, **keywords),
+                                  observations["tests"], **record)
+        finally:
+            active.pop()
+
+    unittest.TestCase.run = case_run
+    for attribute, phase in (("_callSetUp", "setup"), ("_callTestMethod", "body"),
+                             ("_callTearDown", "teardown"), ("doCleanups", "cleanup")):
+        original = getattr(unittest.TestCase, attribute)
+
+        @functools.wraps(original)
+        def call(case, *arguments, _original=original, _phase=phase, **keywords):
+            # A manually borrowed fixture's doCleanups belongs to the active
+            # test's cleanup phase; it is not another executed test or phase.
+            if not active or active[-1][0] is not case:
+                return _original(case, *arguments, **keywords)
+            return observe_timing(lambda: _original(case, *arguments, **keywords),
+                                  active[-1][1]["phases"], phase=_phase)
+
+        setattr(unittest.TestCase, attribute, call)
+
+    collecting = False
+    for attribute in ("loadTestsFromNames", "loadTestsFromModule"):
+        original = getattr(unittest.TestLoader, attribute)
+
+        @functools.wraps(original)
+        def collect(loader, *arguments, _original=original, _method=attribute, **keywords):
+            nonlocal collecting
+            if collecting:
+                return _original(loader, *arguments, **keywords)
+            collecting = True
+            try:
+                return observe_timing(lambda: _original(loader, *arguments, **keywords),
+                                      observations["collection"], method=_method)
+            finally:
+                collecting = False
+
+        setattr(unittest.TestLoader, attribute, collect)
+    original_run = unittest.TextTestRunner.run
+
+    def inventory(suite):
+        if isinstance(suite, unittest.TestSuite):
+            for item in suite:
+                yield from inventory(item)
+        else:
+            yield suite
+
+    def run(runner, suite):
+        cases = list(inventory(suite))
+        observations["loaded_ids"].extend(case.id() for case in cases)
+        tests["loaded"] += suite.countTestCases()
+        for cls in dict.fromkeys(type(case) for case in cases):
+            if cls in instrumented_classes:
+                continue
+            instrumented_classes.add(cls)
+            for name in ("setUpClass", "tearDownClass", "doClassCleanups"):
+                descriptor = next(vars(base)[name] for base in cls.__mro__ if name in vars(base))
+                # An inherited wrapper must retain the original descriptor,
+                # not a method already bound to the instrumented parent class.
+                if isinstance(descriptor, classmethod) and descriptor.__func__ in fixture_descriptors:
+                    descriptor = fixture_descriptors[descriptor.__func__]
+
+                def fixture(_cls, *arguments, _descriptor=descriptor, _phase=name, **keywords):
+                    method = _descriptor.__get__(None, _cls) if hasattr(_descriptor, "__get__") else _descriptor
+                    return observe_timing(lambda: method(*arguments, **keywords),
+                                          observations["class_fixtures"],
+                                          class_id=f"{_cls.__module__}.{_cls.__qualname__}", phase=_phase)
+
+                fixture_descriptors[fixture] = descriptor
+                setattr(cls, name, classmethod(fixture))
+        result = original_run(runner, suite)
+        tests["run"] += result.testsRun
+        tests["failures"] += len(result.failures)
+        tests["errors"] += len(result.errors)
+        tests["skipped"] += len(result.skipped)
+        tests["unexpected_successes"] += len(result.unexpectedSuccesses)
+        return result
+
+    unittest.TextTestRunner.run = run
+    return observations
+
+
 def instrument(directory, counters, tests):
     """Count selected boundaries, including imported aliases, without tracing every call."""
     modules = {name: importlib.import_module(name) for name in OPERATIONS
@@ -171,19 +285,7 @@ def instrument(directory, counters, tests):
             if callable(value) and value in replacements:
                 setattr(module, name, replacements[value])
 
-    original_run = unittest.TextTestRunner.run
-
-    def run(runner, suite):
-        tests["loaded"] += suite.countTestCases()
-        result = original_run(runner, suite)
-        tests["run"] += result.testsRun
-        tests["failures"] += len(result.failures)
-        tests["errors"] += len(result.errors)
-        tests["skipped"] += len(result.skipped)
-        tests["unexpected_successes"] += len(result.unexpectedSuccesses)
-        return result
-
-    unittest.TextTestRunner.run = run
+    return instrument_tests(tests)
 
 
 def usage_delta(before, after):
@@ -206,7 +308,7 @@ def worker(script, output, profile=False):
     ownership = None
     try:
         with install_worker() as ownership:
-            instrument(script.parent, operations, tests)
+            result["test_observations"] = instrument(script.parent, operations, tests)
 
             def audit(event, arguments):
                 if event == "subprocess.Popen":
@@ -252,7 +354,12 @@ def worker(script, output, profile=False):
                   subprocesses=dict(sorted(counts.items())), cprofile=profile,
                   resource_scope="CPU deltas cover the instrumented suite; self RSS is the whole child-process "
                                  "high-water, children RSS is the platform RUSAGE_CHILDREN maximum. "
-                                 "Neither is a simultaneous process-tree peak and they must not be added.")
+                                 "Neither is a simultaneous process-tree peak and they must not be added.",
+                  timing_scope="Test totals include their setup, body, teardown and cleanup phases. Class fixtures "
+                               "are separate. Nested timings overlap and must not be added to their enclosing "
+                               "measurements. Child CPU covers children reaped during each interval. Collection "
+                               "covers unittest loading after instrumentation imports; instrumentation setup "
+                               "and whole-process duration remain separate. Observations do not change outcomes.")
     write_json(output, result)
     if code:
         return code

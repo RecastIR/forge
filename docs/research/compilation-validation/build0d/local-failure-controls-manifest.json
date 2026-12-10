@@ -1,0 +1,124 @@
+{
+  "scope": "Supplemental Linux controls only. Original macOS run archives are indexed separately. See failure-localization.md for execution order and limitations.",
+  "revision": "4d974b256f661d233f5bc27409a9d3ccffa93c56",
+  "sources": {
+    "tests/unit/runtime.cpp": {
+      "bytes": 13939,
+      "sha256": "4c2d7d6f742dff0b7a08b8441006833be12796bbe1b8bd80489dd444ac9fe29c"
+    },
+    "tests/integration/test_functions.py": {
+      "bytes": 87512,
+      "sha256": "fa799d009e7c8cfda33951f53fc9d5e1b37d152538df02321c1a4035769ef3e6"
+    },
+    "tests/integration/test_build.py": {
+      "bytes": 59821,
+      "sha256": "c5984d320a46adf24f6ec03e054067588221675c6e11401f495a44c5b5102ce0"
+    }
+  },
+  "members": {
+    "build-controls.log": {
+      "bytes": 494,
+      "sha256": "42eedf456d0f1adf1271106f0b55327393f2f1a5ec95a97e29a59b287e7558e2"
+    },
+    "build-controls.py": {
+      "bytes": 335,
+      "sha256": "208e9ffa1e73136fe40093659177c339167dfbd6e15ee8c1872c73dac1c405ea"
+    },
+    "check_lift.py": {
+      "bytes": 8760,
+      "sha256": "ae572103853f280908f3f0715f409e0cb726287a187b5287cfedbd8dffcaf87b"
+    },
+    "discovery.log": {
+      "bytes": 383,
+      "sha256": "cfcec0aa36c9c9892cba06a29030897b20b25cdaba3a33249d2b9c5b5d8605f9"
+    },
+    "fd-default.log": {
+      "bytes": 13731,
+      "sha256": "9102ce8683712a1e47e435acde9de1c55d49484a6a74993086a5f88c35fcd4c7"
+    },
+    "fd-three.log": {
+      "bytes": 14072,
+      "sha256": "93cc3a1312f524984bd8e2cd1e94ed61a08172834b2f26768e76f3734ddbafcf"
+    },
+    "final-compile.log": {
+      "bytes": 676,
+      "sha256": "3a45bbeaf162937fa85b7544dc07e50cd02155a23a9eed0dee1dda8b3c83dcea"
+    },
+    "format-check.log": {
+      "bytes": 261,
+      "sha256": "dec6c895e0feac1a4aa6097e00dec45f2cf81d4ae9788196b1a54c569f24c8f4"
+    },
+    "historical.log": {
+      "bytes": 2103,
+      "sha256": "ff784c177755903b3ff992b8c879435f3409053884937caf1aa5ec43391ccd24"
+    },
+    "lifetime/controls/faults.cpp": {
+      "bytes": 7899,
+      "sha256": "14a6befb24d852b3874558be5075bc77e1f372d3c2216c17b16c214382cf25dd"
+    },
+    "lifetime/controls/identities.txt": {
+      "bytes": 1045,
+      "sha256": "990874c7eff42054e1713fab2d31d900c4e73272a88de0927cad49a6a56b189f"
+    },
+    "lifetime/controls/last-ctest.log": {
+      "bytes": 9488,
+      "sha256": "9b2a4fcdbb6654b0909f86fe3b228368e8e6b24b975d800a041585d55ba6c55f"
+    },
+    "lifetime/controls/results.log": {
+      "bytes": 20617,
+      "sha256": "675bed9773d267ad4dbf33aba85933c485aa132820801f19fb78f159adbc27a1"
+    },
+    "lifetime/controls/run.sh": {
+      "bytes": 4725,
+      "sha256": "40cd0ccbf97b3bce437cf3727405601e4fce318bc9e6dfc481850782a5e51290"
+    },
+    "lifetime/controls/time.log": {
+      "bytes": 43,
+      "sha256": "e126e73afe11980bb72421650aa6cce5758eae0db201ef39f9232a7223d8eaf6"
+    },
+    "lift-before.log": {
+      "bytes": 713,
+      "sha256": "374028ad77fefd4cd97cd74184daadced83d79c5489f791597cb3fa57558357a"
+    },
+    "lift.log": {
+      "bytes": 616,
+      "sha256": "1922cc97b5a621a660397fb1e5e36de2dbca7f701fa6dc4d25c1f57badc2fded"
+    },
+    "lint.log": {
+      "bytes": 141,
+      "sha256": "d77465fdd68a50c15f60868bda229e447f6310dc1cc93bf53eddb7dbea27cca8"
+    },
+    "rt-san.log": {
+      "bytes": 3467,
+      "sha256": "6a4aeb4023110bbaa330aea6a147e281edb5b6c244e9c8d0bf39813eaa51dec9"
+    },
+    "rt-san.xml": {
+      "bytes": 3887,
+      "sha256": "6f2e7fd67ced4aeda2a19999b8a4035d741f914a2015b35e0fce762ac0e9d8f4"
+    },
+    "runtime-format.log": {
+      "bytes": 276,
+      "sha256": "acb607f33a7a3416c9b3776b14f50d41cddc0d8883029186ef805cce6fbc3864"
+    },
+    "san-final.log": {
+      "bytes": 904,
+      "sha256": "b3c74154e51e7205127048a5b3ab210e612f658ed71c4ecb3dfa31ffbd68667e"
+    },
+    "sanitizer-fd.cpp": {
+      "bytes": 416,
+      "sha256": "1eb2210346820d4341d4d223227663ac18d6ef47b77fe46849fcd34c195483b3"
+    },
+    "summary.log": {
+      "bytes": 357,
+      "sha256": "3656216eb4a297cc57ef335cd1c38e048926e443e1561b2944edbe407b12b57d"
+    },
+    "tidy-final.log": {
+      "bytes": 262,
+      "sha256": "784f3b7feedbd7e3a25ecc7a844dd8fdc8316b09cbcad5ff875ca0fab08bbb5c"
+    },
+    "writable.log": {
+      "bytes": 1350,
+      "sha256": "14068f58ac299078f77860c5b9e421c1443d0fe730509d3e24d1e3394fbfa34a"
+    }
+  }
+}
