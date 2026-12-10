@@ -6,5 +6,9 @@
   "local-observations.tar.xz": {
     "bytes": 1314352,
     "sha256": "8e30f725a18f03eb6736f02866dad0623d2454ff8d3df11cb92671245f1bba2e"
+  },
+  "native-receipts.zip": {
+    "bytes": 6242458,
+    "sha256": "65074903c86bbe47c88c49b7a72cc10861ad4aeedde1f218455d289eee2a2244"
   }
 }

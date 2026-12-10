@@ -1,5 +1,27 @@
 # BUILD.0d — Compilation qualification cost and reliability
 
+## Latest native disposition — BUILD.0d.1
+
+**Native acceptance remains blocked (Outcome C).** The existing ordinary run
+completed the 257-case summary in 26.7358 seconds on Dev and 13.8613 seconds on
+Sanitize. Dev has only 3.2642 seconds of watchdog headroom, and the descriptive
+two-sample median is 20.29855 seconds. Both performance targets remain unmet.
+Dev also failed a separate nested runtime-contract check, preventing complete
+producer publication and downstream qualification.
+
+See the [native qualification addendum](native-qualification-addendum.md),
+[runtime-contract failure investigation](native-runtime-contract-failure.md),
+[derived assessment](native-assessment.json), and
+[bounded native measurement proposal](native-measurement-proposal.md). The raw
+[native receipts](native-receipts.zip) and their
+[member identities](native-receipt-manifest.json) are retained here. The proposal
+requires explicit section 8 authorization; no dedicated native experiment or
+additional implementation correction has been made.
+
+The sections below preserve the original reviewed, pre-native-CI investigation
+checkpoint. Its original archives, measurements, failure receipts and regression
+controls are unchanged; the addendum supplies the current acceptance state.
+
 ## Scope and acceptance state
 
 This is the locally reviewed, qualification-ready checkpoint based on

@@ -1,0 +1,581 @@
+{
+  "purpose": "BUILD.0d.1 derived acceptance assessment; not a qualification ledger",
+  "run_id": 48457315159,
+  "run_attempt": 1,
+  "run_number": 513,
+  "run_url": "https://github.com/RecastIR/forge/actions/runs/48457315159",
+  "run_conclusion": "failure",
+  "reviewed_revision": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+  "tested_merge_revision": "8e2768f30a85cc94c8d389ddaa46eaa2f98e3a67",
+  "samples": [
+    {
+      "configuration": "dev",
+      "job_id": 148850135759,
+      "job_conclusion": "failure",
+      "summary_ctest_seconds": "26.7358",
+      "summary_status": "passed",
+      "watchdog_seconds": 30,
+      "watchdog_headroom_seconds": "3.2642",
+      "watchdog_budget_remaining_percent": 10.880666666666666,
+      "summary_unittest_seconds": "26.105",
+      "unittest_count": 257,
+      "unittest_failures": 0,
+      "unittest_skips": 0,
+      "executed_ids_sha256": "a00eb4c5a2bb037e60bdb7d7e8a615b5d4afa92222b38ae5f386e0c314874cc3",
+      "diagnostic_25_seconds_observed": true,
+      "ctest_observed_count": 79,
+      "ctest_failures": 1,
+      "ctest_skips": 0,
+      "ctest_root_attributes": {
+        "name": "(empty)",
+        "tests": "79",
+        "failures": "1",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "641",
+        "timestamp": "2026-12-10T02:46:14"
+      },
+      "configured_ctest_inventory_published": false,
+      "configured_ctest_count": null,
+      "producer_published": false,
+      "producer": null,
+      "summary_registration_from_published_inventory": null,
+      "host_probe_from_raw_log": {
+        "architecture": "arm64",
+        "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "cpu": 3,
+        "deployment_target": "generator-default",
+        "image": "macos26",
+        "image_version": "20261130.0538.1",
+        "label": "macos-26",
+        "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+        "memory": 7516192768,
+        "os": "26.7.2",
+        "os_build": "25G332",
+        "profile": "macos-arm64-appleclang",
+        "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "sdk": "26.5",
+        "sdk_build": "25F70",
+        "system": "Darwin",
+        "toolchain": "baseline",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "git_version": "2.56.1",
+      "runner_id": 1000006388,
+      "runner_name": "GitHub Actions 1000006388",
+      "runner_labels": [
+        "macos-26"
+      ],
+      "existing_host_evidence_verifier": "blocked: producer/configured inventory publication skipped after build_config failure"
+    },
+    {
+      "configuration": "sanitize",
+      "job_id": 148850135755,
+      "job_conclusion": "success",
+      "summary_ctest_seconds": "13.8613",
+      "summary_status": "passed",
+      "watchdog_seconds": 30,
+      "watchdog_headroom_seconds": "16.1387",
+      "watchdog_budget_remaining_percent": 53.79566666666667,
+      "summary_unittest_seconds": "13.537",
+      "unittest_count": 257,
+      "unittest_failures": 0,
+      "unittest_skips": 0,
+      "executed_ids_sha256": "a00eb4c5a2bb037e60bdb7d7e8a615b5d4afa92222b38ae5f386e0c314874cc3",
+      "diagnostic_25_seconds_observed": false,
+      "ctest_observed_count": 79,
+      "ctest_failures": 0,
+      "ctest_skips": 0,
+      "ctest_root_attributes": {
+        "name": "(empty)",
+        "tests": "79",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "1005",
+        "timestamp": "2026-12-10T02:44:27"
+      },
+      "configured_ctest_inventory_published": true,
+      "configured_ctest_count": 79,
+      "producer_published": true,
+      "producer": {
+        "host": {
+          "architecture": "arm64",
+          "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+          "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+          "cpu": 3,
+          "deployment_target": "generator-default",
+          "image": "macos26",
+          "image_version": "20261130.0538.1",
+          "label": "macos-26",
+          "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+          "memory": 7516192768,
+          "os": "26.7.2",
+          "os_build": "25G332",
+          "profile": "macos-arm64-appleclang",
+          "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+          "sdk": "26.5",
+          "sdk_build": "25F70",
+          "system": "Darwin",
+          "toolchain": "baseline",
+          "xcode": "Xcode 26.6\nBuild version 17F113"
+        },
+        "role": "sanitize",
+        "run_id": "48457315159-1-8e2768f30a85cc94c8d389ddaa46eaa2f98e3a67",
+        "revision": "8e2768f30a85cc94c8d389ddaa46eaa2f98e3a67",
+        "llvm": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+        "llvm_version": "23.1.5",
+        "build_tools": {
+          "python": "3.12.10",
+          "conan": "2.34.0",
+          "unicorn": "2.1.4"
+        },
+        "archives": {
+          "libforge_runtime.a": "b7b7aa14b1dafd1830e438c5253e9a49ca0086994e02df10d0d7cb7d4f913af4",
+          "libforge_startup.a": "7d58cfd4d20ee304cbc5640e5f28bf66e20fae2a3330f5392db460a9972ca942"
+        },
+        "products": {
+          "forge": {
+            "arch": "arm64",
+            "minos": "26.0",
+            "sdk": "26.5",
+            "sha256": "8b47aa8c5010b59ca7e7917f4881e9fff8f1386b2a75d0f7331771b4a6f55863"
+          },
+          "recovery_contract": {
+            "arch": "arm64",
+            "minos": "26.0",
+            "sdk": "26.5",
+            "sha256": "d0e8bac14c6f820b5026b6158b1136f06c4d591929b6e360c792ac7f2a6b51ed"
+          },
+          "lift_contract": {
+            "arch": "arm64",
+            "minos": "26.0",
+            "sdk": "26.5",
+            "sha256": "12402a1f542141b860ae3811f3f92b444ee8123df239a30ea16339f34aaed6fe"
+          }
+        }
+      },
+      "summary_registration_from_published_inventory": {
+        "backtrace": 32,
+        "command": [
+          "/Users/runner/work/_temp/forge-python/bin/python",
+          "-B",
+          "/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py",
+          "-v"
+        ],
+        "config": "Debug",
+        "name": "compilation_scalability_summary",
+        "properties": [
+          {
+            "name": "RUN_SERIAL",
+            "value": true
+          },
+          {
+            "name": "TIMEOUT",
+            "value": 30.0
+          },
+          {
+            "name": "WORKING_DIRECTORY",
+            "value": "/Users/runner/work/forge/forge/build/sanitize/tests"
+          }
+        ]
+      },
+      "host_probe_from_raw_log": {
+        "architecture": "arm64",
+        "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "cpu": 3,
+        "deployment_target": "generator-default",
+        "image": "macos26",
+        "image_version": "20261130.0538.1",
+        "label": "macos-26",
+        "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+        "memory": 7516192768,
+        "os": "26.7.2",
+        "os_build": "25G332",
+        "profile": "macos-arm64-appleclang",
+        "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "sdk": "26.5",
+        "sdk_build": "25F70",
+        "system": "Darwin",
+        "toolchain": "baseline",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "git_version": "2.56.1",
+      "runner_id": 1000006387,
+      "runner_name": "GitHub Actions 1000006387",
+      "runner_labels": [
+        "macos-26"
+      ],
+      "existing_host_evidence_verifier": "passed"
+    }
+  ],
+  "observed_complete_sample_count": 2,
+  "samples_per_configuration": 1,
+  "descriptive_two_sample_median_seconds": "20.29855",
+  "target_median_at_most_15_seconds_achieved": false,
+  "target_every_sample_below_20_seconds_achieved": false,
+  "performance_disposition": "Outcome C: near-watchdog Dev sample; native performance acceptance blocked",
+  "qualification_disposition": "blocked: primary nested runtime_contract/build_config failure; downstream missing Dev producer",
+  "job_stages": {
+    "macos-dev": {
+      "debug": "failure",
+      "dev_oracles": "not_run",
+      "differential_release": "skipped",
+      "negative_tests": "skipped"
+    },
+    "macos-sanitize": {
+      "sanitize": "success",
+      "sanitize_oracles": "success",
+      "differential_debug": "success"
+    },
+    "macos-presets": {
+      "release": "success",
+      "xcode_debug": "success",
+      "xcode_release_build": "success",
+      "xcode_release_ctest": "success",
+      "layout": "success"
+    },
+    "quality-linux": {
+      "formatting": "success"
+    },
+    "windows-fixtures": {
+      "build": "success",
+      "capture": "success",
+      "wine_tests": "success"
+    },
+    "dynamic-tls-windows": {
+      "oracle": "success"
+    },
+    "dynamic-tls-wine": {
+      "oracle": "success"
+    },
+    "critical-section-windows": {
+      "oracle": "success"
+    },
+    "critical-section-wine": {
+      "oracle": "success"
+    },
+    "matherr-windows": {
+      "oracle": "success"
+    },
+    "windows-executable-reference": {
+      "matherr_wine": "success",
+      "executable_reference": "success",
+      "crt_streams": "success",
+      "crt_vfprintf": "success",
+      "crt_abort": "success",
+      "provider_pair": "success"
+    },
+    "windows-integer-reference": {
+      "cmp16mi": "not_run",
+      "prefixed_nop": "not_run",
+      "app_type": "not_run",
+      "amsg_exit": "not_run",
+      "guest_buffers": "not_run",
+      "tail_jump": "not_run",
+      "math_registration": "not_run",
+      "critical_section": "not_run",
+      "dynamic_tls": "not_run",
+      "bounded_call": "not_run",
+      "crt_streams": "not_run",
+      "crt_vfprintf": "not_run",
+      "virtual_protect": "not_run",
+      "startup": "not_run",
+      "provider_pair": "not_run"
+    }
+  },
+  "aggregate_gate": "failed",
+  "ordinary_gate": "failed",
+  "required_named_claims": [
+    "x86-64.observation.differential-flag-add",
+    "x86-64.observation.differential-shift-dword",
+    "x86-64.observation.differential-observe-add-byte",
+    "x86-64.observation.differential-observe-mov-ah",
+    "x86-64.observation.differential-observe-mov-ax",
+    "x86-64.observation.differential-observe-mov-eax",
+    "x86-64.observation.differential-observe-shr-dword",
+    "x86-64.sequence.differential-sequence-alias",
+    "x86-64.sequence.differential-sequence-carry-borrow",
+    "x86-64.sequence.differential-sequence-flag-preserve",
+    "x86-64.sequence.differential-sequence-shift",
+    "x86-64.sequence.differential-sequence-join",
+    "x86-64.sequence.differential-sequence-stack"
+  ],
+  "cpu": {
+    "ordinary_target_status": "failed",
+    "ordinary_failure": "[Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/dev/producer.json'",
+    "failure_control_target_status": "failed",
+    "failure_control_failure": "[Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/dev/producer.json'",
+    "independent_windows_status": "completed",
+    "independent_windows_run_count": 1,
+    "failure_interpretation": "required target preparation failed before native observations because producer.json is absent"
+  },
+  "resource_consumption": {
+    "scope": "Original ordinary qualification run and retained local work; a later publication workflow is separate",
+    "jobs": [
+      {
+        "name": "dynamic-tls-windows",
+        "job_id": 148848575673,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:40Z",
+        "completed_at": "2026-12-10T02:33:11Z",
+        "runner_id": 1000006378,
+        "runner_name": "GitHub Actions 1000006378",
+        "labels": [
+          "windows-2022"
+        ],
+        "allocated": true,
+        "observed_seconds": 31
+      },
+      {
+        "name": "matherr-windows",
+        "job_id": 148848576012,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:40Z",
+        "completed_at": "2026-12-10T02:33:14Z",
+        "runner_id": 1000006379,
+        "runner_name": "GitHub Actions 1000006379",
+        "labels": [
+          "windows-2022"
+        ],
+        "allocated": true,
+        "observed_seconds": 34
+      },
+      {
+        "name": "quality-linux",
+        "job_id": 148848576014,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:42Z",
+        "completed_at": "2026-12-10T02:34:11Z",
+        "runner_id": 1000006381,
+        "runner_name": "GitHub Actions 1000006381",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "allocated": true,
+        "observed_seconds": 89
+      },
+      {
+        "name": "windows-fixtures",
+        "job_id": 148848576015,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:41Z",
+        "completed_at": "2026-12-10T02:35:59Z",
+        "runner_id": 1000006383,
+        "runner_name": "GitHub Actions 1000006383",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": true,
+        "observed_seconds": 198
+      },
+      {
+        "name": "critical-section-windows",
+        "job_id": 148848576110,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:40Z",
+        "completed_at": "2026-12-10T02:33:09Z",
+        "runner_id": 1000006380,
+        "runner_name": "GitHub Actions 1000006380",
+        "labels": [
+          "windows-2022"
+        ],
+        "allocated": true,
+        "observed_seconds": 29
+      },
+      {
+        "name": "runners",
+        "job_id": 148848576214,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:32:42Z",
+        "completed_at": "2026-12-10T02:32:54Z",
+        "runner_id": 1000006382,
+        "runner_name": "GitHub Actions 1000006382",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "allocated": true,
+        "observed_seconds": 12
+      },
+      {
+        "name": "critical-section-wine",
+        "job_id": 148848817773,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:33:11Z",
+        "completed_at": "2026-12-10T02:34:21Z",
+        "runner_id": 1000006384,
+        "runner_name": "GitHub Actions 1000006384",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": true,
+        "observed_seconds": 70
+      },
+      {
+        "name": "dynamic-tls-wine",
+        "job_id": 148848838518,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:33:14Z",
+        "completed_at": "2026-12-10T02:34:12Z",
+        "runner_id": 1000006385,
+        "runner_name": "GitHub Actions 1000006385",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": true,
+        "observed_seconds": 58
+      },
+      {
+        "name": "macos-presets",
+        "job_id": 148849297491,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:34:14Z",
+        "completed_at": "2026-12-10T02:53:51Z",
+        "runner_id": 1000006386,
+        "runner_name": "GitHub Actions 1000006386",
+        "labels": [
+          "macos-26"
+        ],
+        "allocated": true,
+        "observed_seconds": 1177
+      },
+      {
+        "name": "macos-sanitize",
+        "job_id": 148850135755,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:36:02Z",
+        "completed_at": "2026-12-10T03:02:46Z",
+        "runner_id": 1000006387,
+        "runner_name": "GitHub Actions 1000006387",
+        "labels": [
+          "macos-26"
+        ],
+        "allocated": true,
+        "observed_seconds": 1604
+      },
+      {
+        "name": "macos-dev",
+        "job_id": 148850135759,
+        "conclusion": "failure",
+        "started_at": "2026-12-10T02:36:02Z",
+        "completed_at": "2026-12-10T02:57:15Z",
+        "runner_id": 1000006388,
+        "runner_name": "GitHub Actions 1000006388",
+        "labels": [
+          "macos-26"
+        ],
+        "allocated": true,
+        "observed_seconds": 1273
+      },
+      {
+        "name": "windows-executable-reference",
+        "job_id": 148859661576,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:57:17Z",
+        "completed_at": "2026-12-10T03:01:45Z",
+        "runner_id": 1000006389,
+        "runner_name": "GitHub Actions 1000006389",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": true,
+        "observed_seconds": 268
+      },
+      {
+        "name": "windows-integer-reference",
+        "job_id": 148859661583,
+        "conclusion": "success",
+        "started_at": "2026-12-10T02:57:17Z",
+        "completed_at": "2026-12-10T02:58:23Z",
+        "runner_id": 1000006390,
+        "runner_name": "GitHub Actions 1000006390",
+        "labels": [
+          "windows-2022"
+        ],
+        "allocated": true,
+        "observed_seconds": 66
+      },
+      {
+        "name": "wine-query-capture",
+        "job_id": 148859664055,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T02:57:16Z",
+        "completed_at": "2026-12-10T02:57:15Z",
+        "runner_id": null,
+        "runner_name": null,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": false,
+        "observed_seconds": 0
+      },
+      {
+        "name": "legacy-windows-capture",
+        "job_id": 148859664086,
+        "conclusion": "skipped",
+        "started_at": "2026-12-10T02:57:16Z",
+        "completed_at": "2026-12-10T02:57:15Z",
+        "runner_id": null,
+        "runner_name": null,
+        "labels": [
+          "windows-2022"
+        ],
+        "allocated": false,
+        "observed_seconds": 0
+      },
+      {
+        "name": "regression-gate",
+        "job_id": 148862040560,
+        "conclusion": "failure",
+        "started_at": "2026-12-10T03:02:48Z",
+        "completed_at": "2026-12-10T03:03:29Z",
+        "runner_id": 1000006391,
+        "runner_name": "GitHub Actions 1000006391",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "allocated": true,
+        "observed_seconds": 41
+      }
+    ],
+    "macos_allocations": 3,
+    "macos_observed_job_seconds": 4054,
+    "all_allocated_jobs": 14,
+    "all_observed_job_seconds": 4950,
+    "workflow_start_to_final_update_seconds": 1853,
+    "artifact_zip_downloads": 21,
+    "artifact_zip_bytes_retrieved_locally": 48587837,
+    "dedicated_native_experiments_dispatched": 0,
+    "reruns_requested": 0,
+    "cancellations_requested": 0,
+    "local_discovery": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/benchmarks/compilation",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/5030ce349968/forge",
+      "revision": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+      "returncode": 0,
+      "wall_seconds": 11.853288773999793,
+      "child_user_seconds": 9.587788,
+      "child_system_seconds": 1.8193679999999999,
+      "child_maxrss_platform_units": 93364,
+      "platform": "linux",
+      "note": "One local correctness/replay run; not a native performance sample."
+    },
+    "local_summary_profile": "local/summary-cost-review/report.json",
+    "limitations": "Job timestamps measure observed occupancy, not billable minutes or CPU utilization; no native process-tree peak RSS measured."
+  }
+}
