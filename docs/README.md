@@ -36,6 +36,9 @@ for Apple Silicon.
 These reports describe the revisions, fixtures, and environments studied. See
 the user guides above for current support.
 
+[Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
+records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
+
 The IO.1a, IO.1b, FS.1 and NET.1 reports below remain historical investigations
 at their audited revisions. Their proposals and open gates are reconciled by
 the [canonical I/O contract](guest-io-architecture.md); their native

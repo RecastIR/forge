@@ -1,0 +1,624 @@
+{
+  "baseline": "67db398bc3939d45ea206eb7a12df852a5bb76f8",
+  "environment": {
+    "GOCACHE": "{TMP}/cache",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOWORK": "off",
+    "GOFLAGS": "-p=2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "method": "Sequential argv executions. wall is monotonic seconds; user/system in seconds and ru_maxrss in bytes from Darwin wait4 for the command, including resource usage attributed by the OS to its waited children. RSS is not simultaneous machine-wide memory. Output identities are SHA-256 of original unnormalized stream bytes, including absolute temporary path names where printed.",
+  "binary_bytes": 5359378,
+  "observations": [
+    {
+      "label": "go-list",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "list",
+        "-mod=readonly",
+        "./..."
+      ],
+      "exit": 0,
+      "wall": 0.1711,
+      "user": 0.1623,
+      "system": 0.8277,
+      "rss_bytes": 29048832,
+      "stdout_sha256": "d030fbfed8715471a60d4413f5446ac6a0aeaf8daeea6387fee8b037747fa12a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "go-build-cold",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "build",
+        "-mod=readonly",
+        "-o",
+        "{TMP}/output/shared-scalar",
+        "./shared-scalar"
+      ],
+      "exit": 0,
+      "wall": 2.77,
+      "user": 9.3525,
+      "system": 1.5922,
+      "rss_bytes": 294977536,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-start-0",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "pass"
+      ],
+      "exit": 0,
+      "wall": 0.0147,
+      "user": 0.009,
+      "system": 0.0038,
+      "rss_bytes": 12386304,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-inventory-0",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "import sys; sys.path.insert(0,'tests/integration'); import lift_inventory as m; print(sum(len(c) for c in m.inventory().values()))"
+      ],
+      "exit": 0,
+      "wall": 0.0231,
+      "user": 0.0164,
+      "system": 0.005,
+      "rss_bytes": 15826944,
+      "stdout_sha256": "932ab0a0e4191d32c0af7b3f565b7b180dbe9869378abc5816f9add54b806e7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "binary-valid-0",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.361,
+      "user": 0.0402,
+      "system": 0.0247,
+      "rss_bytes": 12058624,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "go-run-valid-0",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.4332,
+      "user": 0.2735,
+      "system": 0.178,
+      "rss_bytes": 93749248,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-start-1",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "pass"
+      ],
+      "exit": 0,
+      "wall": 0.0183,
+      "user": 0.0107,
+      "system": 0.0052,
+      "rss_bytes": 12337152,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-inventory-1",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "import sys; sys.path.insert(0,'tests/integration'); import lift_inventory as m; print(sum(len(c) for c in m.inventory().values()))"
+      ],
+      "exit": 0,
+      "wall": 0.025,
+      "user": 0.0173,
+      "system": 0.006,
+      "rss_bytes": 15777792,
+      "stdout_sha256": "932ab0a0e4191d32c0af7b3f565b7b180dbe9869378abc5816f9add54b806e7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "binary-valid-1",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.0361,
+      "user": 0.0265,
+      "system": 0.0099,
+      "rss_bytes": 12140544,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "go-run-valid-1",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.3111,
+      "user": 0.1075,
+      "system": 0.1521,
+      "rss_bytes": 30720000,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-start-2",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "pass"
+      ],
+      "exit": 0,
+      "wall": 0.0178,
+      "user": 0.0105,
+      "system": 0.0051,
+      "rss_bytes": 12320768,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-inventory-2",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "import sys; sys.path.insert(0,'tests/integration'); import lift_inventory as m; print(sum(len(c) for c in m.inventory().values()))"
+      ],
+      "exit": 0,
+      "wall": 0.0271,
+      "user": 0.0178,
+      "system": 0.0072,
+      "rss_bytes": 15876096,
+      "stdout_sha256": "932ab0a0e4191d32c0af7b3f565b7b180dbe9869378abc5816f9add54b806e7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "binary-valid-2",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.0374,
+      "user": 0.0267,
+      "system": 0.0115,
+      "rss_bytes": 12664832,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "go-run-valid-2",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture"
+      ],
+      "exit": 0,
+      "wall": 0.0986,
+      "user": 0.0954,
+      "system": 0.1413,
+      "rss_bytes": 30605312,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "binary-native",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture",
+        "--require-native"
+      ],
+      "exit": 1,
+      "wall": 0.0374,
+      "user": 0.0264,
+      "system": 0.0109,
+      "rss_bytes": 12402688,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "b58a1b0e750221bc2f1820774b8425998edd9291e59251ea5a5fa5cf02e0cba9",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "go-run-native",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/capture",
+        "--require-native"
+      ],
+      "exit": 1,
+      "wall": 0.098,
+      "user": 0.0993,
+      "system": 0.1341,
+      "rss_bytes": 30457856,
+      "stdout_sha256": "a32411b1752b7bd6792027e56e59a1e5848f02227ad39501de6f9c6d849e3ca2",
+      "stderr_sha256": "ffd107253310f1a661a264f71e28b2e7c91ce8c63a10ef74925795e6c2c9670e",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "binary-missing",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/missing"
+      ],
+      "exit": 1,
+      "wall": 0.0041,
+      "user": 0.0014,
+      "system": 0.0015,
+      "rss_bytes": 5521408,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "055571c19c45d087d3346720889abfe813d68c6f2c7230d66f999723998a5497",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "go-run-missing",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/missing"
+      ],
+      "exit": 1,
+      "wall": 0.0668,
+      "user": 0.071,
+      "system": 0.1318,
+      "rss_bytes": 30539776,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c66d89bdbedc24eaff8ddd52b9c27f36352ba7cfe5e6edcb4926c36301b2d77d",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "go-test",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "test",
+        "-count=1",
+        "./internal/research",
+        "./shared-scalar"
+      ],
+      "exit": 0,
+      "wall": 2.8616,
+      "user": 4.5719,
+      "system": 1.5034,
+      "rss_bytes": 114229248,
+      "stdout_sha256": "57682bdd0ac5c88b9be7ce2edc2561c0fe3077bfd30cf9ac3aeb459349a36e2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "go-vet",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "vet",
+        "./internal/research",
+        "./shared-scalar"
+      ],
+      "exit": 0,
+      "wall": 0.8739,
+      "user": 1.6189,
+      "system": 0.7885,
+      "rss_bytes": 111280128,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "python-history",
+      "argv": [
+        "python3.12",
+        "-B",
+        "docs/research/test_evidence_revisions.py"
+      ],
+      "exit": 0,
+      "wall": 2.6119,
+      "user": 1.1533,
+      "system": 1.2106,
+      "rss_bytes": 37126144,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3143eee3e8341d13da8d7eadd32becf5664f119c3d4b332746d4c131c5a20dbb",
+      "cwd": "{ROOT}",
+      "disposition": "passed with 13 optional historical tests skipped"
+    },
+    {
+      "label": "python-qualification",
+      "argv": [
+        "python3.12",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit": 0,
+      "wall": 11.3434,
+      "user": 7.3665,
+      "system": 3.8711,
+      "rss_bytes": 63324160,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "056bd32352d5a755af0d14a891696936e50635d981ce3210c73a1bfb16791e92",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "structural",
+      "argv": [
+        "python3.12",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--output",
+        "{TMP}/output/structural.json"
+      ],
+      "exit": 2,
+      "wall": 0.0444,
+      "user": 0.0324,
+      "system": 0.0092,
+      "rss_bytes": 25509888,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a0f09117e4c04b8ce8627bdaa0a181932de43885d34ad26f7455a95b5f63c948",
+      "cwd": "{ROOT}",
+      "disposition": "invocation error; superseded by structural-corrected"
+    },
+    {
+      "label": "owner-controls",
+      "argv": [
+        "python3.12",
+        "-B",
+        "tests/differential/test_differential.py",
+        "NativeTests.test_signal_precedes_reap_on_success_and_failure",
+        "NativeTests.test_darwin_descendants_settle_before_leader_reap",
+        "NativeTests.test_darwin_exit_observation_does_not_reap",
+        "NativeTests.test_cancellation_racing_reap_cannot_signal_released_group"
+      ],
+      "exit": 0,
+      "wall": 0.2316,
+      "user": 0.1735,
+      "system": 0.0386,
+      "rss_bytes": 44285952,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e6a0fc179d94d4d1693c7c490589a64abdbe7a9a20e62e844b92985833b69e42",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "history-with-originals",
+      "argv": [
+        "python3.12",
+        "-B",
+        "docs/research/test_evidence_revisions.py"
+      ],
+      "exit": 1,
+      "wall": 18.7091,
+      "user": 11.8462,
+      "system": 6.078,
+      "rss_bytes": 629358592,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b43bb6da6eee5fc57141a05cec222992974b62d77e3161cf9e352397d5f864aa",
+      "cwd": "{ROOT}",
+      "extra_env": {
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES": "{TMP}/history.git/objects"
+      },
+      "disposition": "fixture isolation failed; superseded by history-isolated"
+    },
+    {
+      "label": "bad-binary",
+      "argv": [
+        "{TMP}/output/shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/bad"
+      ],
+      "exit": 1,
+      "wall": 0.0044,
+      "user": 0.0015,
+      "system": 0.0016,
+      "rss_bytes": 5570560,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8d7cc526f1694655a76d57452b31af17583bbe39e22b13b551534283b65889d5",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "bad-go-run",
+      "argv": [
+        "go",
+        "-C",
+        "tools",
+        "run",
+        "./shared-scalar",
+        "validate",
+        "--root",
+        "{ROOT}",
+        "--evidence",
+        "{TMP}/bad"
+      ],
+      "exit": 1,
+      "wall": 0.064,
+      "user": 0.0716,
+      "system": 0.1142,
+      "rss_bytes": 30703616,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "46de9fff7c30fe272e6f94c72f645ab21ac6718c5c364a9750a0bb5cb5acb3ef",
+      "cwd": "{ROOT}",
+      "disposition": "expected rejection"
+    },
+    {
+      "label": "history-isolated",
+      "argv": [
+        "python3.12",
+        "-B",
+        "docs/research/test_evidence_revisions.py"
+      ],
+      "exit": 0,
+      "wall": 19.231,
+      "user": 12.2666,
+      "system": 6.1729,
+      "rss_bytes": 625147904,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4014f8882d2069dbf262a85850efe287ee561b417c57d9ac518a2c83deefe798",
+      "cwd": "{TMP}/replay",
+      "disposition": "passed"
+    },
+    {
+      "label": "structural-corrected",
+      "argv": [
+        "python3.12",
+        "-B",
+        "tests/differential/qualification.py",
+        "--structural-only",
+        "--format",
+        "text",
+        "--base-ref",
+        "67db398bc3939d45ea206eb7a12df852a5bb76f8"
+      ],
+      "exit": 0,
+      "wall": 0.272,
+      "user": 0.226,
+      "system": 0.0422,
+      "rss_bytes": 54427648,
+      "stdout_sha256": "20cdb6d87def199c8a1846193c2c1788612d13d30197ddf3b1abaf5b44d08738",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    },
+    {
+      "label": "summary-count",
+      "argv": [
+        "python3.12",
+        "-B",
+        "-c",
+        "import ast,sys,unittest;from pathlib import Path;p=Path('tests/benchmarks/compilation/test_summary.py');sys.path.insert(0,str(p.parent));call=next(n for n in ast.walk(ast.parse(p.read_bytes())) if isinstance(n,ast.Call) and ast.unparse(n.func)=='unittest.main');names=[e.value for e in next(k.value for k in call.keywords if k.arg=='argv').elts if isinstance(e,ast.Constant)];s=unittest.defaultTestLoader.loadTestsFromNames(names);assert not unittest.defaultTestLoader.errors;print(names,s.countTestCases());assert s.countTestCases()==257"
+      ],
+      "exit": 0,
+      "wall": 0.2209,
+      "user": 0.1654,
+      "system": 0.0205,
+      "rss_bytes": 39256064,
+      "stdout_sha256": "2f3646d4a465bf5702a3a2f5dfb4c681982ed535b47589021d9e1d0dfcb476b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cwd": "{ROOT}",
+      "disposition": "passed"
+    }
+  ]
+}

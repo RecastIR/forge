@@ -1,0 +1,44 @@
+source	line	inline command or heredoc witness
+.github/actions/llvm/action.yml	12	"python3 -B -c 'from cmake.ci_host import LLVM_ARCHIVE_SHA256; print(""sha256="" + LLVM_ARCHIVE_SHA256)' >> ""$GITHUB_OUTPUT"""
+.github/workflows/backing-storage-native.yml	52	python3 -B - <<'PY'
+.github/workflows/backing-storage-native.yml	257	python3 -B - <<'PY'
+.github/workflows/ci.yml	1162	python3 - <<'PY'
+.github/workflows/compilation-lifetimes-native.yml	43	python3 -B - <<'PY'
+.github/workflows/compilation-lifetimes-native.yml	125	python3 -B - <<'PY'
+.github/workflows/compilation-scalability-native.yml	94	python -B - <<'PY'
+docs/research/guest-io-qualification/model-ci.yml	69	python3 - <<'PY'
+docs/research/guest-io-qualification/model-ci.yml	106	python3 - <<'PY'
+docs/research/guest-io-qualification/validation-ci.yml	33	"python3 -c 'import json, subprocess; from pathlib import Path; Path(""build/tmp/io1b1-validation/checked-revision.json"").write_text(json.dumps({""checked_revision"": subprocess.check_output([""git"", ""rev-parse"", ""HEAD""], text=True).strip()}, indent=2) + ""\n"")'"
+docs/research/guest-io-qualification/validation-ci.yml	42	python3 - <<'PY'
+docs/research/guest-io-qualification/validation-ci.yml	54	python3 -B - <<'PY'
+docs/research/guest-io-qualification/validation-ci.yml	75	python3 - <<'PY'
+docs/research/host-portability/experiments/object_relationships.py	212	require(alignment < 32 and start % (1 << alignment) == 0
+docs/research/host-portability/experiments/object_relationships.py	213	"and contents % (1 << alignment) == 0, ""invalid Mach-O section alignment"")"
+docs/research/host-portability/experiments/object_relationships.py	282	return value - (1 << bits) if value & (1 << (bits - 1)) else value
+docs/research/pcrecomp/observer.py	16	FLAG_MASK = sum(1 << bit for bit in FLAG_BITS.values())
+docs/research/pcrecomp/observer.py	108	if type(value) is not int or not 0 <= value < 1 << bits:
+docs/research/pcrecomp/outcome_evidence.py	67	if type(value) is not int or not 0 <= value < 1 << bits:
+docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	26	python3 -B - <<'PY'
+docs/research/runtime-stateful-qualification/native-probe.py	128	size_max = (1 << bits) - 1
+docs/research/runtime-stateful-qualification/native-probe.py	140	"""original_unsigned_requested_bytes"": mathematical_bytes % (1 << bits),"
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	68	python3 - <<'PY'
+tests/differential/campaign.py	54	mask, sign = (1 << width) - 1, 1 << (width - 1)
+tests/differential/campaign.py	58	values.extend(1 << bit for bit in range(width))
+tests/differential/campaign.py	59	values.extend(mask ^ (1 << bit) for bit in range(width))
+tests/differential/campaign.py	158	effective.add((a if width != 32 else 0, b & ((1 << width) - 1)))
+tests/differential/campaign.py	322	if current[operand] & (1 << bit):
+tests/differential/campaign.py	324	candidate[operand] &= ~(1 << bit)
+tests/differential/qualification_evidence.py	972	"program = (""import json,sys; sys.path.insert(0,sys.argv[1]); """
+tests/differential/test_architectural_observations.py	59	mask = (1 << width) - 1
+tests/differential/test_architectural_observations.py	87	"packed = sum(flags[flag] << shift for flag, shift in ((""CF"", 0), (""PF"", 8), (""ZF"", 16), (""SF"", 24)))"
+tests/differential/test_sequence_observations.py	71	modulus = 1 << width
+tests/differential/test_sequence_observations.py	125	packed = sum(flags[flag] << shift for flag, shift in
+tests/integration/memory_event_reference.py	373	mask = ((1 << (width * 8)) - 1) << bit
+tests/integration/memory_event_reference.py	376	data = (data & ~mask) | ((value << bit) & mask)
+tests/integration/test_memory_events.py	180	"script = ""import pathlib,sys; pathlib.Path(sys.argv[3]).write_bytes(pathlib.Path(sys.argv[1]).read_bytes())"""
+tests/integration/test_memory_events.py	196	"script = (""import pathlib,sys; pathlib.Path(sys.argv[3]).write_text('output'); """
+tests/integration/test_native.py	67	return x - (1 << width) if x >> (width - 1) else x
+tests/integration/test_native.py	125	mask = (1 << width) - 1
+tests/integration/test_unicorn_reference.py	131	expected = (INITIAL_GPR & ~mask) | ((a << shift) & mask)
+tools/build-windows-fixtures.sh	26	"relative=$(python3 -c 'import os,sys; print(os.path.relpath(os.path.realpath(sys.argv[1])))' ""$output"")"
+tools/test-forge.sh	32	"export FORGE_TEST_RUN_ID=""${FORGE_TEST_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"""
