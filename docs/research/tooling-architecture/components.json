@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "quality",
+    "paths": [
+      "cmake/style.py",
+      "cmake/lint*.py",
+      "cmake/analysis-owners.json",
+      "cmake/quality.cmake",
+      "tools/lint-inventory.py",
+      ".clang-format",
+      ".clang-tidy"
+    ],
+    "owner": "quality / BUILD",
+    "purpose": "Discover owned source, calculate changed ranges, format, lint and compare analysis inventories",
+    "entrypoints": "make format*, make lint, Python reports",
+    "consumers": "CMake quality hooks, native presets and Linux quality jobs, developer audit",
+    "dependencies": "Git, clang-format, clang-tidy, compile_commands.json",
+    "inputs": "owned roots, base revision, per-platform command databases",
+    "outputs": "diagnostics, preprocessed unit identities, analysis evidence",
+    "side_effects": "spawn Git/toolchain; format mode rewrites selected source",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "investigate report production separately from formatting policy",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "conan",
+    "paths": [
+      "conanfile.py",
+      "conan.lock",
+      "conan/profiles/*",
+      "requirements-build.txt"
+    ],
+    "owner": "BUILD / Conan",
+    "purpose": "Provision pinned dependencies and generate CMake integration",
+    "entrypoints": "Conan recipe, profiles and pip requirements",
+    "consumers": "cmake/workflow.py provision, native-setup",
+    "dependencies": "Conan 2.34.0, Unicorn 2.1.4, compilers",
+    "inputs": "lock, profiles, preset and build settings",
+    "outputs": "toolchain and dependency metadata",
+    "side_effects": "writes provision tree and package caches; explicit provisioning can fetch",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain Python ecosystem integration",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "build-entry",
+    "paths": [
+      "Makefile",
+      "cmake/workflow.py"
+    ],
+    "owner": "BUILD",
+    "purpose": "Select presets, serialize provisioning, validate existing build identity and invoke native tools",
+    "entrypoints": "make targets, Python command",
+    "consumers": "developer Make commands, test-forge.sh, integration build tests",
+    "dependencies": "CMake, CTest, Conan, fcntl, Git",
+    "inputs": "Make environment, preset, build root and cached identity",
+    "outputs": "build directories, workflow timing and exit status",
+    "side_effects": "spawn tools, lock/write build root, provision on request",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "migrate in stages after equivalence",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "build-definition",
+    "paths": [
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "cli/*.cmake",
+      "cli/CMakeLists.txt",
+      "compiler/CMakeLists.txt",
+      "runtime/CMakeLists.txt",
+      "cmake/*.cmake",
+      "cmake/*.in",
+      "compiler/probes/*"
+    ],
+    "owner": "BUILD / component CMake owners",
+    "purpose": "Declare build targets, target and archive contracts, compiler probes and generated inputs",
+    "entrypoints": "CMake configure/build/preset",
+    "consumers": "Make, IDEs, standalone runtime consumers",
+    "dependencies": "CMake, toolchain, platform SDK and Conan integration",
+    "inputs": "presets, cache, compiler probes, target feature options",
+    "outputs": "native targets, generated files, build-system configuration",
+    "side_effects": "configure, compile and link under build root",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "host",
+    "paths": [
+      "cmake/ci_host.py",
+      "tools/host_evidence.py"
+    ],
+    "owner": "HOST / CI",
+    "purpose": "Select and verify runner/toolchain, publish host/build identity",
+    "entrypoints": "ci_host.py record and runner selection, host_evidence CLI/import",
+    "consumers": "ci.yml, native-setup, native-test, coverage_report",
+    "dependencies": "platform tools, importlib metadata, ci_host",
+    "inputs": "runner labels, environment, SDK, binaries, evidence directory",
+    "outputs": "host/product manifests, selected roles, GitHub outputs",
+    "side_effects": "probe host processes; write manifests and action outputs",
+    "platforms": "Linux selection/consumer, macOS producer",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain through native producer qualification",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "native-oracles",
+    "paths": [
+      "tools/native_oracles.py",
+      "tests/integration/lift_inventory.py",
+      "tests/integration/lift-inventory.json",
+      "tests/integration/lift_evidence_fixtures.py"
+    ],
+    "owner": "native CTest evidence",
+    "purpose": "Reconstruct JUnit inventory and lift records; verify command, fixture and watchdog obligations",
+    "entrypoints": "import and CLI, executable inventory JSON",
+    "consumers": "host_evidence, coverage_report, compare_hosts, test_functions and tests",
+    "dependencies": "CTest JUnit/configuration, independent lift expectations",
+    "inputs": "per-preset JUnit, CTest listing, ordered case records",
+    "outputs": "required inventory and validated oracle evidence",
+    "side_effects": "reads records; rejects missing or contradictory observations",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain until separately qualified",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "ci-driver",
+    "paths": [
+      "tools/test-forge.sh",
+      ".github/actions/package-reference-inputs.sh"
+    ],
+    "owner": "CI stage owners",
+    "purpose": "Coordinate native and reference/differential stages, package explicitly selected inputs",
+    "entrypoints": "shell command",
+    "consumers": "ci.yml, native-test, differential-test, local developer",
+    "dependencies": "Make, CTest, Python drivers and native binaries",
+    "inputs": "stage selector, roots, worker count, run ID or package input list",
+    "outputs": "stage TSV, exit, workflow outputs, input packages",
+    "side_effects": "build, test, spawn, copy and publish",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain stage boundary; evaluate substantial shell logic",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "fixture-stage-shell",
+    "paths": [
+      "tools/build-windows-fixtures.sh",
+      "tools/verify-windows-references.sh"
+    ],
+    "owner": "Windows fixture and reference stage owners",
+    "purpose": "Build selected Debug/Release inputs or verify native Windows standalone observations in defined order",
+    "entrypoints": "shell CLI",
+    "consumers": "test-forge.sh and windows-integer-reference in ci.yml",
+    "dependencies": "pinned fixture container/build.py; Python reference and integration observers in verification",
+    "inputs": "selected configuration or executable/fixture/observer directories, producer digests",
+    "outputs": "fixture tree and identity or per-stage success outputs and Windows observations",
+    "side_effects": "build/execute, write artifacts, open/remove scratch stream probe",
+    "platforms": "Linux amd64 builder; native Windows x64 with Bash for verification",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "investigate stage orchestration; preserve independent producers",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "shell-forwarders",
+    "paths": [
+      "tools/run-differential.sh",
+      "tools/run-windows-references.sh"
+    ],
+    "owner": "fixture and differential CLI owners",
+    "purpose": "Forward arguments to the fixture, capture, verification and comparison commands",
+    "entrypoints": "shell exec",
+    "consumers": "developer documentation and test-forge.sh",
+    "dependencies": "Python, differential.py or reference/run.py",
+    "inputs": "argv, repository directory and environment",
+    "outputs": "original program streams, exit and artifacts",
+    "side_effects": "exec underlying tool; effects belong to that command",
+    "platforms": "Darwin/Linux build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain thin entrypoints",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "native-experiments",
+    "paths": [
+      "tools/qualify-*.py",
+      "tools/ctest_profile/*"
+    ],
+    "owner": "CI performance qualification",
+    "purpose": "Run controlled worker or sanitizer qualification and optional passive tracing",
+    "entrypoints": "manual Python CLI and PYTHONPATH sitecustomize hook",
+    "consumers": "native-qualification-round, documented CTest trials",
+    "dependencies": "CTest, Make, host_evidence, unittest and platform tools",
+    "inputs": "pinned preset, workers, repetitions, evidence dir, trace environment",
+    "outputs": "trial matrices, JUnit, process and stage measurements",
+    "side_effects": "spawn bounded trials and create fresh trial and trace directories",
+    "platforms": "Darwin arm64",
+    "lifecycle": "manual experiments",
+    "criticality": "qualification-critical",
+    "disposition": "preserve experiments; evaluate orchestration separately",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "workflows",
+    "paths": [
+      ".github/workflows/ci.yml",
+      ".github/actions/*/action.yml",
+      ".github/CODEOWNERS"
+    ],
+    "owner": "CI / named producer and gate owners",
+    "purpose": "Schedule native, reference, quality and aggregate jobs; composite steps implement provisioning, input and output boundaries",
+    "entrypoints": "Actions workflows, uses and run blocks",
+    "consumers": "pull requests and main pushes; native compatibility workflow uses shared actions",
+    "dependencies": "GitHub Actions, Bash, PowerShell, Python, Git, LLVM, caches, artifact service",
+    "inputs": "event, needs, matrix/expressions, runner role, tool identities, stage outputs",
+    "outputs": "stage receipts, diagnostics, GitHub check conclusions, artifacts",
+    "side_effects": "provision workers, build/test, fetch pinned tools, upload/download",
+    "platforms": "Linux, Darwin, Windows by job",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain scheduling and trust boundary; migrate proven substantial logic",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "manual-workflows",
+    "paths": [
+      ".github/workflows/*.yml"
+    ],
+    "owner": "CI / investigation owner named by workflow",
+    "purpose": "Dispatch isolated benchmark, process, lifetime and mechanism trials",
+    "entrypoints": "Actions workflow_dispatch or named research-branch push with path selection as declared",
+    "consumers": "maintainer-selected runs and scoped research-branch pushes",
+    "dependencies": "reused composite actions and scoped build/measurement tools",
+    "inputs": "dispatch inputs, checkout, runner and toolchain",
+    "outputs": "experiment-specific receipts and artifacts",
+    "side_effects": "allocates designated runners, builds, executes and publishes",
+    "platforms": "per workflow runs-on",
+    "lifecycle": "manual or research-branch experiment",
+    "criticality": "qualification-critical",
+    "disposition": "retain until owning research is retired",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "go-foundation",
+    "paths": [
+      "tools/go.mod",
+      "tools/internal/research/*"
+    ],
+    "owner": "research mechanism owners",
+    "purpose": "Pin module and share measurement harness, host identity, hashing and statistics",
+    "entrypoints": "internal Go library",
+    "consumers": "backing-storage, region-cache, compilation-units, shared-scalar (selected helpers)",
+    "dependencies": "Go standard library and external identity commands",
+    "inputs": "streams, binary paths, CMake cache, samples",
+    "outputs": "hashes, identity, bounded measurement summaries",
+    "side_effects": "host probes, reads files; harness executes external programs",
+    "platforms": "primarily Darwin, subset portable",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "reuse module; share only demonstrated neutral behavior",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "backing-storage",
+    "paths": [
+      "tools/backing-storage/*"
+    ],
+    "owner": "research / backing-storage",
+    "purpose": "Compare backing allocation and reclamation candidates",
+    "entrypoints": "Go package main, package tests",
+    "consumers": "documented developer MEM.1b.2 measurement procedure",
+    "dependencies": "CMake, runtime-only C++ harness",
+    "inputs": "cases, samples and process count",
+    "outputs": "memory/time distributions",
+    "side_effects": "capture may build/spawn and write results; validation follows each mode's contract",
+    "platforms": "Darwin arm64",
+    "lifecycle": "research/developer experiment",
+    "criticality": "research",
+    "disposition": "retain",
+    "evidence_impact": "Go developer measurements have a separate producer identity from the embedded Python native workflow."
+  },
+  {
+    "id": "region-cache",
+    "paths": [
+      "tools/region-cache/*"
+    ],
+    "owner": "research / region-cache",
+    "purpose": "Measure resolver-cache behavior and emitted accesses",
+    "entrypoints": "Go package main, package tests",
+    "consumers": "region-cache reproduction procedure",
+    "dependencies": "CMake, runtime-only harness, llvm-objdump",
+    "inputs": "cases and timing/statistics builds",
+    "outputs": "JSON and disassembly",
+    "side_effects": "capture may build/spawn and write results; validation follows each mode's contract",
+    "platforms": "Darwin arm64",
+    "lifecycle": "maintained research/manual",
+    "criticality": "research",
+    "disposition": "retain",
+    "evidence_impact": "Only the named experiment and its exact code, tool and artifact identity."
+  },
+  {
+    "id": "block-recovery",
+    "paths": [
+      "tools/block-recovery/*"
+    ],
+    "owner": "research / block-recovery",
+    "purpose": "Capture and verify bounded recovery specimens",
+    "entrypoints": "Go package main, package tests",
+    "consumers": "REC procedures in block-recovery documentation",
+    "dependencies": "Go, specimen bytes and disassembly tools",
+    "inputs": "specimens, roots and bounds",
+    "outputs": "captures and recovery comparisons",
+    "side_effects": "capture may build/spawn and write results; validation follows each mode's contract",
+    "platforms": "portable modeling; native claims per REC report",
+    "lifecycle": "maintained research/manual",
+    "criticality": "research",
+    "disposition": "retain",
+    "evidence_impact": "Only the named experiment and its exact code, tool and artifact identity."
+  },
+  {
+    "id": "compilation-units",
+    "paths": [
+      "tools/compilation-units/*",
+      "docs/research/compilation-units/*.ll"
+    ],
+    "owner": "research / compilation-units",
+    "purpose": "Capture and replay independent compilation-unit mechanisms",
+    "entrypoints": "Go package main, package tests",
+    "consumers": "compilation-units-native workflow and offline reviewer",
+    "dependencies": "pinned Go, LLVM, linker/SDK for capture",
+    "inputs": "source-bound producer, LLVM IR and retained files",
+    "outputs": "typed receipts and status",
+    "side_effects": "capture may build/spawn and write results; validation follows each mode's contract",
+    "platforms": "Linux portable controls, native Darwin arm64",
+    "lifecycle": "maintained research/manual",
+    "criticality": "qualification-critical",
+    "disposition": "retain",
+    "evidence_impact": "Only the named experiment and its exact code, tool and artifact identity."
+  },
+  {
+    "id": "shared-scalar",
+    "paths": [
+      "tools/shared-scalar/*"
+    ],
+    "owner": "research / shared-scalar",
+    "purpose": "Capture and replay scoped concurrent-scalar research",
+    "entrypoints": "Go package main, package tests",
+    "consumers": "shared-scalar-qualification conditional action, documented developer invocation",
+    "dependencies": "Go, LLVM for capture, native fixture compiler",
+    "inputs": "source snapshots, command logs, objects",
+    "outputs": "exact evidence/native/architecture dispositions",
+    "side_effects": "capture may build/spawn and write results; validation follows each mode's contract",
+    "platforms": "Linux supplemental; Darwin arm64 native",
+    "lifecycle": "conditional CI",
+    "criticality": "qualification-critical",
+    "disposition": "retain",
+    "evidence_impact": "Only the named experiment and its exact code, tool and artifact identity."
+  },
+  {
+    "id": "ctest",
+    "paths": [
+      "tests/CMakeLists.txt"
+    ],
+    "owner": "test suite owners / CI",
+    "purpose": "Register targets, tests, fixtures, locks, skip codes, parallel costs and timeouts",
+    "entrypoints": "CTest and CMake",
+    "consumers": "workflow.py test, native-test, developer CTest",
+    "dependencies": "per-suite binaries and Python, compiled fixture inputs",
+    "inputs": "preset, configuration, build switches and test inventory",
+    "outputs": "CTest configuration, JUnit results",
+    "side_effects": "configure, generate, schedule child suites",
+    "platforms": "host/configuration-specific",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "fixture-build",
+    "paths": [
+      "tests/fixtures/*",
+      "tests/differential/build.py",
+      "tests/differential/fixture_images.py",
+      "tests/differential/toolchain/*",
+      "tests/differential/fixtures/*",
+      "tests/differential/test_fixture_shape.py"
+    ],
+    "owner": "fixture / reference build",
+    "purpose": "Generate SDK-free or pinned MinGW Windows inputs; retain independent image/shape facts",
+    "entrypoints": "fixture generator, Python build/provision, CMake toolchain and container recipe",
+    "consumers": "CTest fixture setup, windows-fixtures and differential/reference stages",
+    "dependencies": "LLVM, MinGW/binutils, CMake, Docker/Wine where selected",
+    "inputs": "C/assembly, fixture definitions, pinned images and selected profile",
+    "outputs": "PEs, maps, fixture manifests, identities",
+    "side_effects": "compile, consume build/cache directories; explicitly provision images",
+    "platforms": "Linux amd64 container and provisioned native build hosts",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain fixture bytes and compilers; investigate orchestration",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "unit-harness",
+    "paths": [
+      "tests/unit/*",
+      "tests/support/*"
+    ],
+    "owner": "native test owners",
+    "purpose": "Exercise compiler/runtime contracts; compile harnesses and injection controls",
+    "entrypoints": "CTest native executables and static test support",
+    "consumers": "tests/CMakeLists.txt, differential/native harnesses",
+    "dependencies": "CMake and native C/C++ toolchain",
+    "inputs": "fixture bytes, target libraries, test inputs",
+    "outputs": "assertions, exit codes, native observations",
+    "side_effects": "compile/run per selected case",
+    "platforms": "native target per CMake",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain semantic tests and independent native controls",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "reference-owner",
+    "paths": [
+      "tests/differential/reference/lifecycle*.py",
+      "tests/differential/reference/test_lifecycle.py",
+      "tests/differential/reference/module_identity.py",
+      "tests/differential/reference/symbolize.py",
+      "tests/differential/reference/test_symbolize.py"
+    ],
+    "owner": "Windows/Wine reference lifecycle",
+    "purpose": "Control guest lifetime, member accounting, private output, diagnosis and symbolization",
+    "entrypoints": "imported reference owner and CLI diagnostics",
+    "consumers": "reference/run.py and reference observer consumers; CTest lifecycle suites",
+    "dependencies": "ctypes Win32 Job APIs or POSIX group, OS handles/streams",
+    "inputs": "argv, bounded deadlines, host profile, private/redirection options",
+    "outputs": "execution and cleanup records, symbolized diagnostics",
+    "side_effects": "launch/own/reap, read streams, optionally retain snapshots",
+    "platforms": "Windows x64, POSIX reference group separately",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain; qualify each native owner independently",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "reference",
+    "paths": [
+      "tests/differential/reference/*"
+    ],
+    "owner": "independent Windows/Wine reference producers",
+    "purpose": "Build or run producer-specific observers; capture and verify reference records, manifests and load identity",
+    "entrypoints": "Python commands/modules, PE observer fixtures, imported protocols",
+    "consumers": "ci.yml Windows/Wine producer jobs, CTest and differential comparison",
+    "dependencies": "SDK/MinGW, Wine image, lifecycle, protocol and artifacts",
+    "inputs": "reference PEs, corpus, module identities, configuration",
+    "outputs": "raw streams, full reference observations, artifact manifests",
+    "side_effects": "compile, execute real reference processes, publish records",
+    "platforms": "Windows x64 and pinned Wine/Linux by consumer",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain independent semantic oracles; investigate orchestration only",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "diff-owner",
+    "paths": [
+      "tests/differential/process_owner.py"
+    ],
+    "owner": "differential process owner",
+    "purpose": "Observe exit without reaping; retain group identity through retirement",
+    "entrypoints": "Python library",
+    "consumers": "native.py supervised commands; campaign and startup through native",
+    "dependencies": "Popen, signals, waitid/kqueue, profile_ownership member query",
+    "inputs": "argv, streams, direct child and cancellation",
+    "outputs": "primary status and distinct cleanup record",
+    "side_effects": "exclusive child, process group, streams, signals, bounded cleanup",
+    "platforms": "Darwin and supported POSIX/Linux",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain; high-integrity native successor required",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "cpu-accounting",
+    "paths": [
+      "tests/differential/profile_qualification.py"
+    ],
+    "owner": "CPU.3f measurement",
+    "purpose": "Measure accounting cost for fixture loading and qualification operations",
+    "entrypoints": "opt-in Python profiling CLI",
+    "consumers": "CPU.3f measurement and developer reproduction procedures",
+    "dependencies": "cProfile, pstats, resource, qualification and synthetic/recorded inputs",
+    "inputs": "named accounting workload, corpus and iteration settings",
+    "outputs": "timing, resource and call/profile summaries",
+    "side_effects": "repeated accounting and optional report writes",
+    "platforms": "POSIX development and measured Linux profiles",
+    "lifecycle": "active opt-in research",
+    "criticality": "performance investigation",
+    "disposition": "retain as an isolated measurement tool",
+    "evidence_impact": "Provides performance observations only; cannot qualify instruction semantics."
+  },
+  {
+    "id": "diff-qualification",
+    "paths": [
+      "tests/differential/*qualification*",
+      "tests/differential/coverage*",
+      "tests/differential/test_coverage.py",
+      "tests/differential/compare_hosts.py"
+    ],
+    "owner": "qualification / CPU-D9 / regression gate",
+    "purpose": "Bind reviewed claims to required observations and configurations; aggregate attributable outcomes",
+    "entrypoints": "coverage/qualification CLIs, imported evidence adapters, reviewed JSON",
+    "consumers": "regression-gate, native comparison workflow, structural CI and CTest",
+    "dependencies": "case definitions, evidence_revisions, pilot, native_oracles, host receipts",
+    "inputs": "associations, protected baselines, evidence, source and run identities, named requirements",
+    "outputs": "coverage and qualification reports, previous/current applicability, exit",
+    "side_effects": "read Git history/artifacts, write reports; compatibility trial stages artifacts",
+    "platforms": "Linux aggregation; separately sourced native/reference producers",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain authority; partition TOOL.2 by dependency",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "campaign",
+    "paths": [
+      "tests/differential/*campaign*"
+    ],
+    "owner": "CPU campaign owners",
+    "purpose": "Prepare, execute, count and verify selected batched cases and adverse controls",
+    "entrypoints": "Python CLI/imports",
+    "consumers": "CPU research capture and differential campaign tests",
+    "dependencies": "pilot, native, independent reference and campaign_evidence",
+    "inputs": "seed, batches, fixtures, config, owner definitions and source snapshots",
+    "outputs": "batch receipts, comparisons, resource counts and failure capsules",
+    "side_effects": "spawn, capture and publish; validate incompleteness",
+    "platforms": "Linux controls, Darwin target and Windows reference as declared",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "investigate orchestration separately from comparison",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "manifest",
+    "paths": [
+      "tests/differential/manifests*",
+      "tests/differential/test_manifests.py",
+      "tests/differential/cases.json",
+      "tests/differential/caller_tables.py"
+    ],
+    "owner": "fixture manifest / case owners",
+    "purpose": "Validate input shapes and reviewed fixture/observer associations",
+    "entrypoints": "Python module/CLI and manifest data",
+    "consumers": "build.py, differential, qualification and CI",
+    "dependencies": "Python JSON and named case sources",
+    "inputs": "case and per-fixture manifest files",
+    "outputs": "validated typed-by-contract values or rejection",
+    "side_effects": "reads repository inputs and emits diagnostics",
+    "platforms": "portable",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain domain schema; migrate only with frozen strictness",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "differential",
+    "paths": [
+      "tests/differential/*"
+    ],
+    "owner": "differential target and comparison owners",
+    "purpose": "Run Forge, compile target, execute, compare defined effects and run negative controls",
+    "entrypoints": "Python CLI/imports, comparison routines and tests",
+    "consumers": "run-differential.sh, differential-test, CTest",
+    "dependencies": "native/process_owner, reference inputs, CMake, Forge, comparison.py",
+    "inputs": "per-fixture Windows observations, guest/target artifacts, config and run ID",
+    "outputs": "attributed stage results, independent comparisons, failures and reports",
+    "side_effects": "launch native tools and harnesses, use temporary and evidence directories",
+    "platforms": "Darwin arm64 target; Linux structural/control paths",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "migrate orchestration selectively; preserve comparator independence",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "managed-observer",
+    "paths": [
+      "tests/integration/memory_events.py",
+      "tests/integration/test_memory_events.py",
+      "tests/integration/execution_observation.py",
+      "tests/integration/test_execution_observation.py"
+    ],
+    "owner": "managed native target and instrumentation controls",
+    "purpose": "Collect target-side managed memory events, compare named expectations and instrument existing baseline/O2 execution",
+    "entrypoints": "Python recorder, instrumentation library and CTest controls",
+    "consumers": "test_process.py, managed qualification adapters, ordinary native CI",
+    "dependencies": "Forge, managed runtime, selected LLVM, independently supplied reference",
+    "inputs": "managed cases, lifted IR, native artifacts and expected events",
+    "outputs": "target records, annotated entry/return observations, managed receipts",
+    "side_effects": "instrument/build/run managed target in selected suite; controls can consume retained evidence",
+    "platforms": "native Darwin arm64; separate portable control tests",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain separate native target observer",
+    "evidence_impact": "Historical and selected managed source bindings; requires independent reference on reassessment."
+  },
+  {
+    "id": "integration-oracle",
+    "paths": [
+      "tests/integration/unicorn_reference.py",
+      "tests/integration/test_unicorn_reference.py",
+      "tests/integration/memory_event_reference.py",
+      "tests/integration/test_memory_event_reference.py"
+    ],
+    "owner": "independent x86 Unicorn reference",
+    "purpose": "Compute and check independent expected state, definedness and execution outcomes",
+    "entrypoints": "Python libraries/controls",
+    "consumers": "integration tests and CPU pilot/campaign",
+    "dependencies": "Unicorn binding where selected; fixture and observation definitions",
+    "inputs": "bytes, initial registers/memory, case variants",
+    "outputs": "expected and observed state, rejected contradictions",
+    "side_effects": "emulate or inspect local data; suite-specific execution",
+    "platforms": "portable controls; native comparison per producer",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain justified Python binding and semantic oracle",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "integration",
+    "paths": [
+      "tests/integration/*"
+    ],
+    "owner": "CLI integration and test owners",
+    "purpose": "Exercise build, inspect/lift, ABI, target and runtime contracts; maintain independent expectations",
+    "entrypoints": "CTest-selected Python suites, C/C++ harness and IR",
+    "consumers": "tests/CMakeLists.txt, native-test and selected CI commands",
+    "dependencies": "Forge, LLVM tools, fixture generator, platform toolchain and independent oracles",
+    "inputs": "selected case/suite, preset binary, PEs, temporary outputs",
+    "outputs": "case completion, streams, captured products, JUnit evidence",
+    "side_effects": "launch compilers/tests, modify disposable fixture copies, clean directories",
+    "platforms": "per suite; macOS native and portable subsets",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain semantic tests; evaluate expensive orchestration by suite",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "profiler-owner",
+    "paths": [
+      "tests/benchmarks/compilation/profile_ownership.py"
+    ],
+    "owner": "BUILD profiling ownership",
+    "purpose": "Guard construction and cleanup, retain worker and descendant identities, query Darwin group members",
+    "entrypoints": "imported Python module and worker hooks",
+    "consumers": "compilation profiler; differential owner imports a narrow member query",
+    "dependencies": "Darwin libproc or Linux process observations, signals and locks",
+    "inputs": "selected worker, deadline, process group and trial directories",
+    "outputs": "bounded retirement and environment integrity observations",
+    "side_effects": "owns workers, signals, descriptors and temporary resources",
+    "platforms": "Darwin/Linux within profiling contract",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain; separate platform mechanism only after parity",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "compilation-evidence",
+    "paths": [
+      "tests/benchmarks/compilation/test_*.py",
+      "tests/benchmarks/compilation/*evidence*",
+      "tests/benchmarks/compilation/verify.py",
+      "tests/benchmarks/compilation/summarize.py",
+      "tests/benchmarks/compilation/validate*",
+      "tests/benchmarks/compilation/contracts.py",
+      "tests/benchmarks/compilation/profile_validation.py"
+    ],
+    "owner": "BUILD evidence and budget owners",
+    "purpose": "Validate current and historical trial records; verify summary controls",
+    "entrypoints": "test_summary CLI/discovery and validation modules",
+    "consumers": "CTest compilation_scalability_summary, CI/research procedures",
+    "dependencies": "Git history, fixtures, producer contracts and resource ledgers",
+    "inputs": "raw trial, source snapshots, measurements, failures and controlled mutations",
+    "outputs": "integrity/applicability/summary reports, independent rejections",
+    "side_effects": "read retained data, create isolated synthetic Git histories in tests",
+    "platforms": "portable validation and native CI watchdogs",
+    "lifecycle": "active",
+    "criticality": "qualification-critical",
+    "disposition": "retain semantic budget controls; consider bounded readers first",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "benchmarks",
+    "paths": [
+      "tests/benchmarks/*"
+    ],
+    "owner": "BUILD / runtime measurement owners",
+    "purpose": "Measure compilation, runtime, backing storage and region-cache experiments",
+    "entrypoints": "C++ targets or Python drivers",
+    "consumers": "manual workflows, Go harnesses and CTest harness controls",
+    "dependencies": "Make/CMake, Forge, tools/internal/research, profiler",
+    "inputs": "cases, trials, command configuration and native builds",
+    "outputs": "sample series, timing/RSS and provenance",
+    "side_effects": "build and launch trials; create reports and disposable data",
+    "platforms": "per benchmark, Darwin native or Linux supplemental",
+    "lifecycle": "research plus selected ordinary controls",
+    "criticality": "research and CI",
+    "disposition": "retain native experiments; investigate active orchestration",
+    "evidence_impact": "Required source, inventory or output for this owner."
+  },
+  {
+    "id": "build1-snapshots",
+    "paths": [
+      "docs/research/compilation-units/evidence/*"
+    ],
+    "owner": "BUILD.1-V",
+    "purpose": "Preserve exact Python and Go preflight and source-bound producer attempts",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "compilation-units historical replay and BUILD.1-V review",
+    "dependencies": "archived Git/blob and capture digests",
+    "inputs": "recorded source set",
+    "outputs": "original evidence identity",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "as recorded",
+    "lifecycle": "frozen snapshot",
+    "criticality": "research reproduction",
+    "disposition": "preserve original bytes",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "host-snapshots",
+    "paths": [
+      "docs/research/host-portability/experiments/historical/*"
+    ],
+    "owner": "HOST",
+    "purpose": "Preserve earlier host probe implementations",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "HOST historical object verification",
+    "dependencies": "archived Git/blob and capture digests",
+    "inputs": "recorded source set",
+    "outputs": "original evidence identity",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "as recorded",
+    "lifecycle": "frozen snapshot",
+    "criticality": "research reproduction",
+    "disposition": "preserve original bytes",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "net-snapshots",
+    "paths": [
+      "docs/research/guest-networking-qualification/development/*"
+    ],
+    "owner": "NET.1a",
+    "purpose": "Preserve experimental originals and altered-source control specimen",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "NET.1a source applicability regression and reviewer",
+    "dependencies": "archived Git/blob and capture digests",
+    "inputs": "recorded source set",
+    "outputs": "original evidence identity",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "as recorded",
+    "lifecycle": "frozen snapshot",
+    "criticality": "research reproduction",
+    "disposition": "preserve original bytes",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "frozen-source",
+    "paths": [
+      "docs/research/binary-modification/*/source/*",
+      "docs/research/binary-modification/evidence/*",
+      "docs/research/binary-modification/patch1/evidence/*",
+      "docs/research/binary-modification/patch1/validation/*"
+    ],
+    "owner": "PATCH historical producer",
+    "purpose": "Preserve exact source of earlier reproduction",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "PATCH.1 replay/identity checks",
+    "dependencies": "archived Git/blob and capture digests",
+    "inputs": "recorded source set",
+    "outputs": "original evidence identity",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "as recorded",
+    "lifecycle": "frozen snapshot",
+    "criticality": "research reproduction",
+    "disposition": "preserve original bytes",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "evidence-history",
+    "paths": [
+      "docs/research/evidence_revisions.py",
+      "docs/research/test_evidence_revisions.py"
+    ],
+    "owner": "source applicability",
+    "purpose": "Resolve named historical trees/blobs, classify missing or changed sources",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "qualification_observations, qualification_evidence, CTest research_evidence",
+    "dependencies": "Git cat-file, SHA-256",
+    "inputs": "historical commit, declared paths or trees, target",
+    "outputs": "scope-specific status and changed paths",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "portable Git",
+    "lifecycle": "active CI and historical replay",
+    "criticality": "qualification-critical",
+    "disposition": "retain; separate high-integrity migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "patch-plan",
+    "paths": [
+      "docs/research/binary-modification/patch1/*"
+    ],
+    "owner": "PATCH.1",
+    "purpose": "Exercise plan, bounds, identity and rejection policies",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "PATCH.1 and PATCH.1a research/replay",
+    "dependencies": "Go experiment, Python historical verification",
+    "inputs": "fixture/plan inputs and revision",
+    "outputs": "bounded model outcomes and history",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux research; replay portable",
+    "lifecycle": "maintained experiment",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "patch",
+    "paths": [
+      "docs/research/binary-modification/*"
+    ],
+    "owner": "PATCH.0",
+    "purpose": "Inspect derived images and historical producer applicability",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "binary modification research and retrospective verification",
+    "dependencies": "Go, Git, native artifact inspection, Python history",
+    "inputs": "original snapshots and derived artifacts",
+    "outputs": "integrity, compatibility and native artifact verdicts",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "per archived native profile",
+    "lifecycle": "historical replay and experimental",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "rec",
+    "paths": [
+      "docs/research/block-recovery/*"
+    ],
+    "owner": "REC",
+    "purpose": "Reproduce original block recovery specimens and verify observed targets",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "REC specimen procedure and block recovery report",
+    "dependencies": "Go, assembler/compiler and independent observations",
+    "inputs": "frozen input images, roots, source",
+    "outputs": "specimen evidence, graph/observation validation",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux/native environment in specimen records",
+    "lifecycle": "research/replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "lifetimes",
+    "paths": [
+      "docs/research/compilation-backend-lifetimes/*"
+    ],
+    "owner": "BUILD.1a",
+    "purpose": "Reconstruct stage and IR evidence from retained bytes",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "CTest compilation_lifetime_evidence, compilation_ir_evidence; CI quality-linux and manual workflow",
+    "dependencies": "Python, Git bundle, retained objects/IR, LLVM for capture",
+    "inputs": "original capture, IR and object archives, producer source",
+    "outputs": "offline replay outcomes plus optional native capture",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux replay and native Darwin producers",
+    "lifecycle": "ordinary CI replay and historical reproduction",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "budgets",
+    "paths": [
+      "docs/research/compilation-validation/*"
+    ],
+    "owner": "BUILD.0c/0d/CI.5",
+    "purpose": "Reproduce bounded cost, failure controls and source closure",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "BUILD closeout and CI.5 review procedures",
+    "dependencies": "Python, Git, ZIP, original JUnit and ledgers",
+    "inputs": "retained attempts and exact source identities",
+    "outputs": "audit and reproduced comparison reports",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "as recorded per attempt",
+    "lifecycle": "frozen trials and historical replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "cpu-independent",
+    "paths": [
+      "docs/research/guest-instruction-qualification/*"
+    ],
+    "owner": "CPU independent references",
+    "purpose": "Validate CPU.3a history and execute independent Windows/Unicorn/Forge observations",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "ordinary CI pilot stages, campaign.py, qualification_evidence.py",
+    "dependencies": "Python, Unicorn, Windows reference, Forge and Git",
+    "inputs": "fixture/operand corpus, reference and target receipts, source scopes",
+    "outputs": "independent per-configuration records and validation",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows reference, macOS target, Linux validation",
+    "lifecycle": "active ordinary CI and historical replay",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "sequence",
+    "paths": [
+      "docs/research/cpu3d-sequences/*"
+    ],
+    "owner": "CPU sequences",
+    "purpose": "Inspect sequence IR with a separately built probe and verify observation contracts",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "ordinary CI test_inspect_ir, campaign_evidence",
+    "dependencies": "Python, LLVM probe and Git",
+    "inputs": "sequence IR, build and source identities",
+    "outputs": "shape and semantic observations and negative controls",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux portable and Darwin producer per capture",
+    "lifecycle": "active CI and historical replay",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "events",
+    "paths": [
+      "docs/research/cpu3e-memory-events/*"
+    ],
+    "owner": "MEM/CPU events",
+    "purpose": "Capture and replay independent memory-event records",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "test_memory_events / test_memory_qualification and qualification evidence adapter",
+    "dependencies": "Python, Linux capture toolchain and archived inputs",
+    "inputs": "source-bound cases and reference events",
+    "outputs": "capture and check event records",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux capture; portable replay",
+    "lifecycle": "active control dependencies and historical production",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "campaign-research",
+    "paths": [
+      "docs/research/cpu3f-scalability/*"
+    ],
+    "owner": "CPU campaign evidence",
+    "purpose": "Measure deterministic batches and reproducibility, including failed preparations",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "campaign_evidence imports capture_campaign; research measurement procedures",
+    "dependencies": "Python, differential campaign, independent producers",
+    "inputs": "seed, cases, stages and captured source",
+    "outputs": "campaign evidence, resources and failure capsules",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux supplemental; native/Windows per case",
+    "lifecycle": "active shared module and research measurement",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "entry-history",
+    "paths": [
+      "docs/research/entry-lifecycle/*"
+    ],
+    "owner": "CI.4c",
+    "purpose": "Reconstruct entry lifecycle from historical observations",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "CTest entry_lifecycle_evidence, CI.4c reproduction and entry-lifecycle-research workflow",
+    "dependencies": "Python, Git, archived native Windows/Wine runs",
+    "inputs": "historical archive and corrections",
+    "outputs": "validated lifecycle outcomes and archive",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "portable replay, Windows/Wine capture",
+    "lifecycle": "ordinary CI replay and research",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "fs",
+    "paths": [
+      "docs/research/guest-filesystem-qualification/*"
+    ],
+    "owner": "FS.1",
+    "purpose": "Model filesystem identity and verify host-specific observations and history",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "FS.1 documented reproduce/validate commands",
+    "dependencies": "standalone Go, Python, native probes, Git",
+    "inputs": "fixture and captured native filesystem facts",
+    "outputs": "model, source applicability and per-receipt verdicts",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows, Darwin and portable replay",
+    "lifecycle": "experiment and historical reproduction",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "io",
+    "paths": [
+      "docs/research/guest-io-qualification/*"
+    ],
+    "owner": "IO.1b",
+    "purpose": "Check synchronous I/O model and native lifecycle receipts independently",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "IO.1b model/capture/validation procedures",
+    "dependencies": "Python, C/C++ probes, Git",
+    "inputs": "model inputs and native Windows/Darwin receipts",
+    "outputs": "per-platform observations and historical assessments",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows and Darwin; portable replay",
+    "lifecycle": "experiment and historical reproduction",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "net",
+    "paths": [
+      "docs/research/guest-networking-qualification/*"
+    ],
+    "owner": "NET.1/1a",
+    "purpose": "Capture Windows/Darwin socket observations and independently validate model and source",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "NET research bootstrap and capture recipes",
+    "dependencies": "separate Go 1.23 module, native fixture compiler, Git",
+    "inputs": "native fixtures, runner identity and versioned protocol",
+    "outputs": "network qualification receipts/model results",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows, Darwin and portable model tests",
+    "lifecycle": "experiment and historical reproduction",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "resource",
+    "paths": [
+      "docs/research/guest-resource-qualification/*"
+    ],
+    "owner": "IO.1a",
+    "purpose": "Capture resource identities, lifecycle and independently validated semantics",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "IO.1a research reproduction and validation",
+    "dependencies": "Python, native probe and Git",
+    "inputs": "resource models and Windows/Darwin observations",
+    "outputs": "scoped evidence and historical validation",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows, Darwin and portable validators",
+    "lifecycle": "experiment and historical reproduction",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "host-probes",
+    "paths": [
+      "docs/research/host-portability/*"
+    ],
+    "owner": "HOST",
+    "purpose": "Inspect emitted target objects, SDK/LLVM and source-bound host observations",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "HOST.0 reproduction and evidence checks",
+    "dependencies": "Python, LLVM, native compiler and artifact parsers",
+    "inputs": "host-specific probes and original emitted objects",
+    "outputs": "object relationships, source-bound host evidence",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Darwin/Windows/Linux per profile",
+    "lifecycle": "experiment and retained controls",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "fault-replay",
+    "paths": [
+      "docs/research/managed-fault-retirement-qualification/*"
+    ],
+    "owner": "EXEC.2b",
+    "purpose": "Replay original managed terminal/retirement contracts and independent comparisons",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "INT.2 preservation and EXEC research procedure",
+    "dependencies": "Python, Git and retained archives",
+    "inputs": "original producer, ARM64 and Windows/Wine receipts",
+    "outputs": "byte-comparable replay and original outcomes",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "portable replay, native producer identities",
+    "lifecycle": "historical replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "multi-image",
+    "paths": [
+      "docs/research/multi-image-reference-qualification/*"
+    ],
+    "owner": "EXEC / reference",
+    "purpose": "Validate two-image reference records against source-bound inputs",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "CTest multi-image evidence and capture recipe",
+    "dependencies": "Python, Git and immutable reference observations",
+    "inputs": "captured image pair, source and observation metadata",
+    "outputs": "qualification result for the named reference only",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "portable replay; native/reference per receipt",
+    "lifecycle": "ordinary CI replay and historical reproduction",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "pcrecomp",
+    "paths": [
+      "docs/research/pcrecomp/*"
+    ],
+    "owner": "comparative research",
+    "purpose": "Validate build provenance, probes, source identity and execution outcomes for comparison",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "PCRecomp investigation and its local tests",
+    "dependencies": "Python, external comparator and toolchain in evidence",
+    "inputs": "frozen external source, compile/capture settings and receipts",
+    "outputs": "separate build and observed execution reports",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "recorded comparative host",
+    "lifecycle": "isolated research/replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "ref-reliability",
+    "paths": [
+      "docs/research/reference-process-reliability/*"
+    ],
+    "owner": "CI.4",
+    "purpose": "Rebuild archived reference reliability evidence and validate original failure classification",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "CTest reference reliability evidence and CI.4 research procedure",
+    "dependencies": "Git, Python, ZIP and reference metadata",
+    "inputs": "original attempt receipts and source snapshot",
+    "outputs": "verified historical archive and outcome",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "portable replay; Windows/Wine reference",
+    "lifecycle": "ordinary CI replay and historical reproduction",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "runtime-sourcing",
+    "paths": [
+      "docs/research/runtime-component-sourcing/*"
+    ],
+    "owner": "RTP",
+    "purpose": "Compare provider sources, leaf/stateful probes and native Windows reference",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "runtime-component sourcing investigation",
+    "dependencies": "Python, reference compiler and external host tools",
+    "inputs": "named provider implementations and original fixtures",
+    "outputs": "comparative observations and source identities",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Windows reference and per-probe host",
+    "lifecycle": "isolated research/replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "runtime-leaf",
+    "paths": [
+      "docs/research/runtime-leaf-qualification/*"
+    ],
+    "owner": "RTP leaf semantics",
+    "purpose": "Compare leaf provider behavior, floating-point packing and string/guest results",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "research_evidence CTest via docs/research/test_evidence_revisions.py and retained leaf research procedures",
+    "dependencies": "Python, Forge and native/Windows/Wine probes",
+    "inputs": "typed corpus and captured native/reference results",
+    "outputs": "bounded leaf comparisons and archived observations",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "macOS, Windows, Wine separately",
+    "lifecycle": "ordinary CI replay when historical revisions are available; historical capture",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "bootstrap",
+    "paths": [
+      "docs/research/runtime-provider-bootstrap/*"
+    ],
+    "owner": "RTP bootstrap",
+    "purpose": "Reproduce bootstrap, catalogue checks, ABI and PE inspection",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "RTP bootstrap report and reproduction shell",
+    "dependencies": "Go standalone, Python, PE tools",
+    "inputs": "provider inputs and ABI probe sources",
+    "outputs": "bootstrap artifacts, inventory and ABI observations",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "per probe host and ABI",
+    "lifecycle": "isolated research/replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "stateful",
+    "paths": [
+      "docs/research/runtime-stateful-qualification/*"
+    ],
+    "owner": "RTP stateful",
+    "purpose": "Verify provider composition, records and reference provenance",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "runtime stateful research and Windows/Darwin recipes",
+    "dependencies": "Python, native probes and independent references",
+    "inputs": "composition scenarios, recorded inputs and host results",
+    "outputs": "historical composition and comparison records",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Darwin and Windows/Wine per receipt",
+    "lifecycle": "isolated research/replay",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "shared-fixtures",
+    "paths": [
+      "docs/research/shared-scalar-memory/*"
+    ],
+    "owner": "CONC research",
+    "purpose": "Supply immutable independent fixtures and captured protocols to Go validator",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "tools/shared-scalar capture/validate and research report",
+    "dependencies": "LLVM/C++ fixtures and retained Linux records",
+    "inputs": "O0/O2 IR, artifacts, raw JSONL, sources",
+    "outputs": "validated record streams and research-only results",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "Linux supplemental, Darwin native",
+    "lifecycle": "conditional CI inputs and historical captures",
+    "criticality": "qualification-critical",
+    "disposition": "retain historical bytes; isolate active dependencies before any migration",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "mem-controls",
+    "paths": [
+      "docs/research/mem-g10-executable-coherence/*"
+    ],
+    "owner": "MEM.G10",
+    "purpose": "Retain executable-coherence specimens and native qualification artifacts",
+    "entrypoints": "Documented capture/replay commands, file-local modules and tests; see member inventory",
+    "consumers": "MEM.G10 evidence and executable-coherence report",
+    "dependencies": "native assembler/compiler, historical producer",
+    "inputs": "source-bound executable-content fixtures",
+    "outputs": "captured diagnostics and source-bound observations",
+    "side_effects": "Replay reads records and validates identity; capture commands may compile/execute probes and write evidence. See member and command witnesses.",
+    "platforms": "native profile per retained record",
+    "lifecycle": "historical reproduction",
+    "criticality": "research reproduction",
+    "disposition": "preserve and retain within original research boundary",
+    "evidence_impact": "Scoped producer/replay identities, failed attempts and native versus supplemental outcomes remain attributable to the original experiment."
+  },
+  {
+    "id": "other-evidence",
+    "paths": [
+      "docs/research/*"
+    ],
+    "owner": "named investigation in the path",
+    "purpose": "Retain research reports, measurements, bundles and specimen inputs outside the listed command components",
+    "entrypoints": "documentation, evidence input or archived artifact",
+    "consumers": "linked investigation and historical replay procedure",
+    "dependencies": "original recorded producer, Git and retained formats",
+    "inputs": "frozen record or native specimen",
+    "outputs": "original research observation or reproduction inputs",
+    "side_effects": "passive tracked bytes; execution belongs to cited producer",
+    "platforms": "per original producer",
+    "lifecycle": "historical evidence/context",
+    "criticality": "research",
+    "disposition": "preserve",
+    "evidence_impact": "Original provenance and outcomes are immutable."
+  }
+]

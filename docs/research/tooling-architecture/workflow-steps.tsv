@@ -1,0 +1,937 @@
+source	line	key	value_or_block_marker
+.github/actions/differential-test/action.yml	22	shell	bash
+.github/actions/differential-test/action.yml	25	run	|
+.github/actions/differential-test/action.yml	34	shell	bash
+.github/actions/differential-test/action.yml	40	run	|
+.github/actions/differential-test/action.yml	58	if	${{ !cancelled() && steps.verify.outcome != 'skipped' && steps.layout.outcome == 'success' }}
+.github/actions/differential-test/action.yml	59	shell	bash
+.github/actions/differential-test/action.yml	63	run	|
+.github/actions/differential-test/action.yml	68	if	${{ !cancelled() && steps.layout.outcome == 'success' }}
+.github/actions/differential-test/action.yml	69	uses	actions/upload-artifact@v4
+.github/actions/llvm/action.yml	7	shell	bash
+.github/actions/llvm/action.yml	8	run	|
+.github/actions/llvm/action.yml	20	uses	actions/cache@v4
+.github/actions/llvm/action.yml	24	shell	bash
+.github/actions/llvm/action.yml	28	run	|
+.github/actions/native-qualification-round/action.yml	11	shell	bash
+.github/actions/native-qualification-round/action.yml	14	run	|
+.github/actions/native-qualification-round/action.yml	18	if	${{ !cancelled() }}
+.github/actions/native-qualification-round/action.yml	19	uses	actions/upload-artifact@v4
+.github/actions/native-qualification-round/action.yml	26	if	${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',2,') }}
+.github/actions/native-qualification-round/action.yml	27	uses	actions/upload-artifact@v4
+.github/actions/native-qualification-round/action.yml	34	if	${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',3,') }}
+.github/actions/native-qualification-round/action.yml	35	uses	actions/upload-artifact@v4
+.github/actions/native-qualification-round/action.yml	42	if	${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',4,') }}
+.github/actions/native-qualification-round/action.yml	43	uses	actions/upload-artifact@v4
+.github/actions/native-setup/action.yml	27	shell	bash
+.github/actions/native-setup/action.yml	28	run	python3 -B cmake/ci_host.py record
+.github/actions/native-setup/action.yml	29	uses	./.github/actions/llvm
+.github/actions/native-setup/action.yml	30	uses	actions/setup-python@v5
+.github/actions/native-setup/action.yml	36	shell	bash
+.github/actions/native-setup/action.yml	37	run	|
+.github/actions/native-setup/action.yml	45	if	${{ inputs.presets == 'dev' || inputs.presets == 'sanitize' }}
+.github/actions/native-setup/action.yml	46	shell	bash
+.github/actions/native-setup/action.yml	47	run	|
+.github/actions/native-setup/action.yml	51	shell	bash
+.github/actions/native-setup/action.yml	52	run	|
+.github/actions/native-setup/action.yml	71	uses	actions/cache/restore@v4
+.github/actions/native-setup/action.yml	76	if	steps.packages.outputs.cache-hit == 'true'
+.github/actions/native-setup/action.yml	77	shell	bash
+.github/actions/native-setup/action.yml	78	run	"conan cache restore ""$RUNNER_TEMP/forge-packages.tgz"""
+.github/actions/native-setup/action.yml	85	shell	bash
+.github/actions/native-setup/action.yml	86	run	|
+.github/actions/native-setup/action.yml	112	if	steps.packages.outputs.cache-hit != 'true' && steps.provision.outputs.complete == 'true'
+.github/actions/native-setup/action.yml	113	shell	bash
+.github/actions/native-setup/action.yml	114	run	"conan cache save '*:*' --no-source --file ""$RUNNER_TEMP/forge-packages.tgz"""
+.github/actions/native-setup/action.yml	116	if	steps.packages.outputs.cache-hit != 'true' && steps.provision.outputs.complete == 'true'
+.github/actions/native-setup/action.yml	117	uses	actions/cache/save@v4
+.github/actions/native-setup/action.yml	122	shell	bash
+.github/actions/native-setup/action.yml	126	run	|
+.github/actions/native-setup/action.yml	136	if	inputs.compiler-cache == 'true' || inputs.compiler-cache == 'optional'
+.github/actions/native-setup/action.yml	138	shell	bash
+.github/actions/native-setup/action.yml	141	run	|
+.github/actions/native-setup/action.yml	160	if	steps.ccache.outcome == 'success'
+.github/actions/native-setup/action.yml	162	uses	actions/cache@v4
+.github/actions/native-setup/action.yml	170	if	steps.objects.outcome == 'success'
+.github/actions/native-setup/action.yml	172	shell	bash
+.github/actions/native-setup/action.yml	175	run	|
+.github/actions/native-test/action.yml	21	shell	bash
+.github/actions/native-test/action.yml	24	run	|
+.github/actions/native-test/action.yml	28	uses	./.github/actions/native-setup
+.github/actions/native-test/action.yml	33	shell	bash
+.github/actions/native-test/action.yml	34	run	python -B tests/benchmarks/compilation/test_observer.py
+.github/actions/native-test/action.yml	42	shell	bash
+.github/actions/native-test/action.yml	43	run	|
+.github/actions/native-test/action.yml	48	if	${{ failure() && steps.verify.outcome == 'failure' }}
+.github/actions/native-test/action.yml	49	shell	bash
+.github/actions/native-test/action.yml	52	run	|
+.github/actions/native-test/action.yml	57	shell	bash
+.github/actions/native-test/action.yml	60	run	"python3 -B tools/host_evidence.py record ""$PRESET"" ""build/$PRESET"""
+.github/actions/native-test/action.yml	63	if	${{ !cancelled() }}
+.github/actions/native-test/action.yml	64	uses	actions/upload-artifact@v4
+.github/actions/native-test/action.yml	81	shell	bash
+.github/actions/native-test/action.yml	82	run	|
+.github/actions/native-test/action.yml	88	uses	actions/upload-artifact@v4
+.github/actions/native-test/action.yml	95	if	${{ !cancelled() && env.CCACHE_DIR }}
+.github/actions/native-test/action.yml	96	shell	bash
+.github/actions/native-test/action.yml	97	run	"ccache --show-stats | tee -a ""$GITHUB_STEP_SUMMARY"""
+.github/actions/native-test/action.yml	99	if	failure()
+.github/actions/native-test/action.yml	100	uses	actions/upload-artifact@v4
+.github/actions/presets-quality/action.yml	20	uses	./.github/actions/native-setup
+.github/actions/presets-quality/action.yml	26	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/actions/presets-quality/action.yml	27	uses	./.github/actions/shared-scalar-qualification
+.github/actions/presets-quality/action.yml	30	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/actions/presets-quality/action.yml	31	shell	bash
+.github/actions/presets-quality/action.yml	36	run	|
+.github/actions/presets-quality/action.yml	44	if	${{ !cancelled() && steps.setup.outputs.ccache != '' }}
+.github/actions/presets-quality/action.yml	46	shell	bash
+.github/actions/presets-quality/action.yml	47	run	"ccache --show-stats | tee -a ""$GITHUB_STEP_SUMMARY"""
+.github/actions/presets-quality/action.yml	50	if	${{ !cancelled() && steps.setup.outcome == 'success' && steps.setup.outputs.lint == 'success' }}
+.github/actions/presets-quality/action.yml	51	shell	bash
+.github/actions/presets-quality/action.yml	54	run	|
+.github/actions/presets-quality/action.yml	61	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/actions/presets-quality/action.yml	62	shell	bash
+.github/actions/presets-quality/action.yml	66	run	|
+.github/actions/presets-quality/action.yml	69	uses	actions/upload-artifact@v4
+.github/actions/presets-quality/action.yml	71	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/actions/presets-quality/action.yml	77	uses	actions/upload-artifact@v4
+.github/actions/presets-quality/action.yml	78	if	${{ !cancelled() }}
+.github/actions/shared-scalar-qualification/action.yml	8	shell	bash
+.github/actions/shared-scalar-qualification/action.yml	9	run	|
+.github/actions/shared-scalar-qualification/action.yml	27	uses	actions/setup-go@v6
+.github/actions/shared-scalar-qualification/action.yml	28	if	${{ steps.selection.outputs.requested == 'true' }}
+.github/actions/shared-scalar-qualification/action.yml	33	if	${{ steps.selection.outputs.requested == 'true' }}
+.github/actions/shared-scalar-qualification/action.yml	34	shell	bash
+.github/actions/shared-scalar-qualification/action.yml	35	working-directory	tools
+.github/actions/shared-scalar-qualification/action.yml	36	run	|
+.github/actions/shared-scalar-qualification/action.yml	45	if	${{ steps.selection.outputs.requested == 'true' }}
+.github/actions/shared-scalar-qualification/action.yml	46	shell	bash
+.github/actions/shared-scalar-qualification/action.yml	47	working-directory	tools
+.github/actions/shared-scalar-qualification/action.yml	48	run	|
+.github/actions/shared-scalar-qualification/action.yml	56	uses	actions/upload-artifact@v4
+.github/actions/shared-scalar-qualification/action.yml	57	if	${{ !cancelled() && steps.selection.outputs.requested == 'true' }}
+.github/workflows/backing-storage-native.yml	3	on	(empty)
+.github/workflows/backing-storage-native.yml	4	push	(empty)
+.github/workflows/backing-storage-native.yml	5	branches	[research/mem1b2-native-qualification]
+.github/workflows/backing-storage-native.yml	6	paths	(empty)
+.github/workflows/backing-storage-native.yml	13	workflow_dispatch	(empty)
+.github/workflows/backing-storage-native.yml	24	runs-on	macos-26
+.github/workflows/backing-storage-native.yml	32	uses	actions/checkout@v6
+.github/workflows/backing-storage-native.yml	37	shell	bash
+.github/workflows/backing-storage-native.yml	38	run	|
+.github/workflows/backing-storage-native.yml	44	uses	actions/checkout@v6
+.github/workflows/backing-storage-native.yml	50	shell	bash
+.github/workflows/backing-storage-native.yml	51	run	|
+.github/workflows/backing-storage-native.yml	254	if	always()
+.github/workflows/backing-storage-native.yml	255	shell	bash
+.github/workflows/backing-storage-native.yml	256	run	|
+.github/workflows/backing-storage-native.yml	281	if	always()
+.github/workflows/backing-storage-native.yml	282	uses	actions/upload-artifact@v4
+.github/workflows/bench-native.yml	3	on	(empty)
+.github/workflows/bench-native.yml	4	workflow_dispatch	(empty)
+.github/workflows/bench-native.yml	45	runs-on	ubuntu-24.04
+.github/workflows/bench-native.yml	54	run	|
+.github/workflows/bench-native.yml	67	if	inputs.mode == 'inventory'
+.github/workflows/bench-native.yml	69	runs-on	${{ matrix.runner }}
+.github/workflows/bench-native.yml	79	uses	actions/checkout@v6
+.github/workflows/bench-native.yml	81	shell	bash
+.github/workflows/bench-native.yml	82	run	|
+.github/workflows/bench-native.yml	94	uses	./.github/actions/llvm
+.github/workflows/bench-native.yml	97	if	${{ !cancelled() }}
+.github/workflows/bench-native.yml	98	shell	bash
+.github/workflows/bench-native.yml	99	run	|
+.github/workflows/bench-native.yml	106	if	${{ !cancelled() }}
+.github/workflows/bench-native.yml	108	shell	bash
+.github/workflows/bench-native.yml	109	run	"python3 -B tools/qualify-macos-sanitizers.py ""$RUNNER_TEMP/sanitizer-probes"""
+.github/workflows/bench-native.yml	110	if	${{ !cancelled() }}
+.github/workflows/bench-native.yml	111	uses	actions/upload-artifact@v4
+.github/workflows/bench-native.yml	121	if	inputs.mode == 'ctest'
+.github/workflows/bench-native.yml	124	runs-on	${{ matrix.runner }}
+.github/workflows/bench-native.yml	141	uses	actions/checkout@v6
+.github/workflows/bench-native.yml	145	run	|
+.github/workflows/bench-native.yml	148	uses	./.github/actions/native-setup
+.github/workflows/bench-native.yml	155	run	|
+.github/workflows/bench-native.yml	159	if	${{ !cancelled() && steps.setup.outcome != 'skipped' }}
+.github/workflows/bench-native.yml	160	uses	actions/upload-artifact@v4
+.github/workflows/bench-native.yml	166	uses	./.github/actions/native-qualification-round
+.github/workflows/bench-native.yml	169	if	inputs.repetitions == '2' || inputs.repetitions == '3'
+.github/workflows/bench-native.yml	170	uses	./.github/actions/native-qualification-round
+.github/workflows/bench-native.yml	173	if	inputs.repetitions == '3'
+.github/workflows/bench-native.yml	174	uses	./.github/actions/native-qualification-round
+.github/workflows/bench-native.yml	178	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/workflows/bench-native.yml	179	run	|
+.github/workflows/bench-native.yml	182	if	${{ !cancelled() && steps.setup.outcome == 'success' }}
+.github/workflows/bench-native.yml	183	uses	actions/upload-artifact@v4
+.github/workflows/bench-native.yml	191	if	inputs.mode == 'compatibility' && inputs.workload != 'presets'
+.github/workflows/bench-native.yml	192	runs-on	ubuntu-24.04
+.github/workflows/bench-native.yml	196	uses	actions/checkout@v6
+.github/workflows/bench-native.yml	197	run	make provision-fixtures
+.github/workflows/bench-native.yml	198	run	./tools/test-forge.sh --references
+.github/workflows/bench-native.yml	200	uses	actions/upload-artifact@v4
+.github/workflows/bench-native.yml	211	if	${{ !cancelled() && inputs.mode == 'compatibility' && needs.selection.result == 'success' && (needs.fixtures.result == 'success' || contains(fromJSON(needs.selection.outputs.roles), 'presets')) }}
+.github/workflows/bench-native.yml	218	runs-on	${{ matrix.runner }}
+.github/workflows/bench-native.yml	226	uses	actions/checkout@v6
+.github/workflows/bench-native.yml	229	if	matrix.role == 'presets'
+.github/workflows/bench-native.yml	230	uses	./.github/actions/presets-quality
+.github/workflows/bench-native.yml	231	if	matrix.role != 'presets'
+.github/workflows/bench-native.yml	233	uses	./.github/actions/native-test
+.github/workflows/bench-native.yml	236	if	matrix.role != 'presets'
+.github/workflows/bench-native.yml	238	uses	actions/download-artifact@v4
+.github/workflows/bench-native.yml	243	if	steps.inputs.outcome == 'success'
+.github/workflows/bench-native.yml	244	uses	./.github/actions/differential-test
+.github/workflows/bench-native.yml	249	if	${{ !cancelled() && matrix.role == 'dev' && steps.inputs.outcome == 'success' }}
+.github/workflows/bench-native.yml	250	uses	./.github/actions/differential-test
+.github/workflows/bench-native.yml	258	if	${{ !cancelled() && inputs.mode == 'compatibility' }}
+.github/workflows/bench-native.yml	259	runs-on	ubuntu-24.04
+.github/workflows/bench-native.yml	261	uses	actions/checkout@v6
+.github/workflows/bench-native.yml	264	if	needs.fixtures.result == 'success'
+.github/workflows/bench-native.yml	265	uses	actions/download-artifact@v4
+.github/workflows/bench-native.yml	270	if	needs.fixtures.result == 'success'
+.github/workflows/bench-native.yml	271	uses	actions/download-artifact@v4
+.github/workflows/bench-native.yml	275	if	${{ !cancelled() && contains(fromJSON(needs.selection.outputs.roles), 'presets') }}
+.github/workflows/bench-native.yml	276	uses	actions/download-artifact@v4
+.github/workflows/bench-native.yml	280	if	needs.fixtures.result == 'success'
+.github/workflows/bench-native.yml	281	uses	actions/download-artifact@v4
+.github/workflows/bench-native.yml	286	if	${{ !cancelled() && needs.selection.result == 'success' }}
+.github/workflows/bench-native.yml	293	run	python3 -B tests/differential/compare_hosts.py
+.github/workflows/bench-native.yml	294	if	${{ !cancelled() }}
+.github/workflows/bench-native.yml	295	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	3	on	(empty)
+.github/workflows/ci.yml	4	pull_request	(empty)
+.github/workflows/ci.yml	5	branches	[main]
+.github/workflows/ci.yml	6	push	(empty)
+.github/workflows/ci.yml	7	branches	[main]
+.github/workflows/ci.yml	24	runs-on	ubuntu-24.04-arm
+.github/workflows/ci.yml	30	uses	actions/checkout@v6
+.github/workflows/ci.yml	36	run	python3 -B cmake/ci_host.py select
+.github/workflows/ci.yml	39	runs-on	windows-2022
+.github/workflows/ci.yml	46	uses	actions/checkout@v6
+.github/workflows/ci.yml	48	shell	cmd
+.github/workflows/ci.yml	52	run	|
+.github/workflows/ci.yml	78	shell	bash
+.github/workflows/ci.yml	79	run	"echo ""sha256=$(sha256sum dynamic-tls/oracle.exe | cut -d' ' -f1)"" >> ""$GITHUB_OUTPUT"""
+.github/workflows/ci.yml	84	run	python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows
+.github/workflows/ci.yml	85	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	87	if	always()
+.github/workflows/ci.yml	95	if	${{ !cancelled() && needs.dynamic-tls-windows.outputs.sha256 != '' && needs.dynamic-tls-windows.outputs.artifact_id != '' }}
+.github/workflows/ci.yml	96	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	101	uses	actions/checkout@v6
+.github/workflows/ci.yml	102	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	107	run	make provision-fixtures
+.github/workflows/ci.yml	109	shell	bash
+.github/workflows/ci.yml	112	run	|
+.github/workflows/ci.yml	122	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	123	if	always()
+.github/workflows/ci.yml	130	runs-on	windows-2022
+.github/workflows/ci.yml	137	uses	actions/checkout@v6
+.github/workflows/ci.yml	139	shell	cmd
+.github/workflows/ci.yml	140	run	|
+.github/workflows/ci.yml	147	shell	bash
+.github/workflows/ci.yml	148	run	"echo ""sha256=$(sha256sum critical-section/oracle.exe | cut -d' ' -f1)"" >> ""$GITHUB_OUTPUT"""
+.github/workflows/ci.yml	153	run	python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows
+.github/workflows/ci.yml	154	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	156	if	always()
+.github/workflows/ci.yml	164	if	${{ !cancelled() && needs.critical-section-windows.outputs.sha256 != '' && needs.critical-section-windows.outputs.artifact_id != '' }}
+.github/workflows/ci.yml	165	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	170	uses	actions/checkout@v6
+.github/workflows/ci.yml	171	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	176	run	make provision-fixtures
+.github/workflows/ci.yml	180	run	|
+.github/workflows/ci.yml	188	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	189	if	always()
+.github/workflows/ci.yml	196	runs-on	windows-2022
+.github/workflows/ci.yml	203	uses	actions/checkout@v6
+.github/workflows/ci.yml	205	shell	cmd
+.github/workflows/ci.yml	206	run	|
+.github/workflows/ci.yml	213	shell	bash
+.github/workflows/ci.yml	214	run	"echo ""sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)"" >> ""$GITHUB_OUTPUT"""
+.github/workflows/ci.yml	220	run	python -B tests/differential/reference/matherr.py matherr/oracle.exe matherr/windows
+.github/workflows/ci.yml	221	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	223	if	always()
+.github/workflows/ci.yml	231	if	${{ !cancelled() && needs.runners.result == 'success' }}
+.github/workflows/ci.yml	232	runs-on	${{ needs.runners.outputs.dev }}
+.github/workflows/ci.yml	262	uses	actions/checkout@v6
+.github/workflows/ci.yml	267	shell	bash
+.github/workflows/ci.yml	270	run	|
+.github/workflows/ci.yml	302	uses	./.github/actions/native-test
+.github/workflows/ci.yml	307	if	${{ !cancelled() }}
+.github/workflows/ci.yml	308	run	>-
+.github/workflows/ci.yml	313	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'failure' }}
+.github/workflows/ci.yml	314	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	320	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	322	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+.github/workflows/ci.yml	330	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+.github/workflows/ci.yml	331	run	>-
+.github/workflows/ci.yml	338	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+.github/workflows/ci.yml	339	shell	bash
+.github/workflows/ci.yml	340	run	|
+.github/workflows/ci.yml	352	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+.github/workflows/ci.yml	353	run	>-
+.github/workflows/ci.yml	356	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	358	if	${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}
+.github/workflows/ci.yml	365	if	${{ !cancelled() }}
+.github/workflows/ci.yml	367	run	>-
+.github/workflows/ci.yml	370	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	372	if	${{ !cancelled() && steps.executables.outputs.sha256 != '' }}
+.github/workflows/ci.yml	382	if	${{ !cancelled() && steps.capture.outputs.requested == 'true' }}
+.github/workflows/ci.yml	383	run	>-
+.github/workflows/ci.yml	386	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	388	if	${{ !cancelled() && steps.termination.outputs.sha256 != '' }}
+.github/workflows/ci.yml	397	if	${{ !cancelled() && steps.capture.outputs.requested == 'true' }}
+.github/workflows/ci.yml	398	run	|
+.github/workflows/ci.yml	402	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	404	if	${{ !cancelled() && steps.abort.outputs.sha256 != '' }}
+.github/workflows/ci.yml	413	if	${{ !cancelled() && steps.capture.outputs.query_requested == 'true' }}
+.github/workflows/ci.yml	414	run	>-
+.github/workflows/ci.yml	417	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	419	if	${{ !cancelled() && steps.query.outputs.sha256 != '' }}
+.github/workflows/ci.yml	432	if	${{ !cancelled() && steps.native.outcome == 'success' }}
+.github/workflows/ci.yml	436	run	|
+.github/workflows/ci.yml	442	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	443	if	${{ !cancelled() && steps.lifecycle.outputs.sha256 != '' }}
+.github/workflows/ci.yml	453	if	${{ !cancelled() && steps.native.outcome == 'success' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+.github/workflows/ci.yml	454	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	461	if	${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	462	uses	./.github/actions/differential-test
+.github/workflows/ci.yml	469	if	${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	470	uses	./.github/actions/differential-test
+.github/workflows/ci.yml	478	if	${{ !cancelled() && (needs.macos-dev.outputs.capture_requested == 'true' || needs.macos-dev.outputs.query_requested == 'true') }}
+.github/workflows/ci.yml	479	runs-on	windows-2022
+.github/workflows/ci.yml	485	uses	actions/checkout@v6
+.github/workflows/ci.yml	487	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	489	if	${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' && needs.macos-dev.outputs.termination_artifact_id != '' }}
+.github/workflows/ci.yml	496	if	${{ !cancelled() && steps.termination_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	497	run	>-
+.github/workflows/ci.yml	501	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	502	if	${{ !cancelled() && steps.termination_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	508	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	510	if	${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' && needs.macos-dev.outputs.abort_artifact_id != '' }}
+.github/workflows/ci.yml	517	if	${{ !cancelled() && steps.abort_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	520	run	python -B tests/differential/reference/crt_abort.py abort-inputs abort
+.github/workflows/ci.yml	521	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	522	if	${{ !cancelled() && steps.abort_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	529	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	531	if	${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.query_requested == 'true' && needs.macos-dev.outputs.query_artifact_id != '' }}
+.github/workflows/ci.yml	538	if	${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.query_requested == 'true' }}
+.github/workflows/ci.yml	539	shell	cmd
+.github/workflows/ci.yml	540	run	|
+.github/workflows/ci.yml	545	if	${{ !cancelled() && steps.query_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	548	run	python -B tests/differential/reference/virtual_query.py query-inputs query-observations
+.github/workflows/ci.yml	549	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	550	if	${{ !cancelled() && steps.query_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	559	if	${{ !cancelled() && needs.macos-dev.outputs.query_requested == 'true' && needs.macos-dev.outputs.query_artifact_id != '' }}
+.github/workflows/ci.yml	560	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	565	uses	actions/checkout@v6
+.github/workflows/ci.yml	566	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	571	run	make provision-fixtures
+.github/workflows/ci.yml	576	run	|
+.github/workflows/ci.yml	585	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	586	if	${{ !cancelled() && steps.query.outcome != 'skipped' }}
+.github/workflows/ci.yml	595	if	${{ !cancelled() && needs.runners.result == 'success' }}
+.github/workflows/ci.yml	596	runs-on	${{ needs.runners.outputs.sanitize }}
+.github/workflows/ci.yml	609	uses	actions/checkout@v6
+.github/workflows/ci.yml	613	uses	./.github/actions/native-test
+.github/workflows/ci.yml	618	if	${{ !cancelled() && steps.native.outcome == 'success' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+.github/workflows/ci.yml	619	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	626	if	${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	627	uses	./.github/actions/differential-test
+.github/workflows/ci.yml	637	if	${{ !cancelled() && needs.runners.result == 'success' }}
+.github/workflows/ci.yml	638	runs-on	${{ needs.runners.outputs.presets }}
+.github/workflows/ci.yml	652	uses	actions/checkout@v6
+.github/workflows/ci.yml	656	uses	./.github/actions/presets-quality
+.github/workflows/ci.yml	661	runs-on	ubuntu-24.04-arm
+.github/workflows/ci.yml	669	uses	actions/checkout@v6
+.github/workflows/ci.yml	675	run	|
+.github/workflows/ci.yml	700	run	|
+.github/workflows/ci.yml	723	uses	./.github/actions/llvm
+.github/workflows/ci.yml	726	run	|
+.github/workflows/ci.yml	729	shell	bash
+.github/workflows/ci.yml	731	if	${{ !cancelled() }}
+.github/workflows/ci.yml	733	run	|
+.github/workflows/ci.yml	737	uses	actions/setup-python@v5
+.github/workflows/ci.yml	739	if	${{ !cancelled() && steps.ownership.outcome == 'success' && steps.ownership.outputs.units != '0' }}
+.github/workflows/ci.yml	746	if	${{ !cancelled() && steps.python.outcome == 'success' }}
+.github/workflows/ci.yml	747	run	|
+.github/workflows/ci.yml	755	if	${{ !cancelled() && steps.provision.outcome == 'success' }}
+.github/workflows/ci.yml	760	run	|
+.github/workflows/ci.yml	765	shell	bash
+.github/workflows/ci.yml	766	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	768	if	steps.lint.outcome == 'success'
+.github/workflows/ci.yml	775	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	776	if	${{ !cancelled() }}
+.github/workflows/ci.yml	791	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	793	uses	actions/checkout@v6
+.github/workflows/ci.yml	795	run	|
+.github/workflows/ci.yml	803	run	make provision-fixtures
+.github/workflows/ci.yml	806	run	./tools/test-forge.sh --references
+.github/workflows/ci.yml	809	run	|
+.github/workflows/ci.yml	818	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	827	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	837	if	failure()
+.github/workflows/ci.yml	838	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	850	if	${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || needs.macos-dev.outputs.executable_inputs_artifact_id != '') }}
+.github/workflows/ci.yml	851	runs-on	windows-2022
+.github/workflows/ci.yml	858	shell	bash
+.github/workflows/ci.yml	859	run	git config --global core.autocrlf false
+.github/workflows/ci.yml	860	uses	actions/checkout@v6
+.github/workflows/ci.yml	864	if	${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}
+.github/workflows/ci.yml	866	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	873	if	${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	874	shell	bash
+.github/workflows/ci.yml	875	run	>-
+.github/workflows/ci.yml	879	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	881	if	${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	887	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	889	if	${{ !cancelled() && needs.macos-dev.outputs.executable_inputs_artifact_id != '' }}
+.github/workflows/ci.yml	896	if	${{ !cancelled() && steps.execution_inputs.outcome == 'success' }}
+.github/workflows/ci.yml	897	shell	bash
+.github/workflows/ci.yml	901	run	>-
+.github/workflows/ci.yml	904	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	905	if	${{ !cancelled() && steps.execution_retirement.outcome != 'skipped' }}
+.github/workflows/ci.yml	911	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	912	if	${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
+.github/workflows/ci.yml	917	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	918	if	${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
+.github/workflows/ci.yml	924	if	${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
+.github/workflows/ci.yml	925	shell	bash
+.github/workflows/ci.yml	926	run	mkdir windows-crt-evidence
+.github/workflows/ci.yml	928	run	python -B tests/differential/reference/test_lifecycle.py
+.github/workflows/ci.yml	931	if	${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' }}
+.github/workflows/ci.yml	932	shell	bash
+.github/workflows/ci.yml	933	run	./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe windows-crt-evidence
+.github/workflows/ci.yml	939	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	940	if	always() && steps.evidence.outcome == 'success'
+.github/workflows/ci.yml	955	if	${{ !cancelled() && needs.macos-dev.outputs.executable_inputs_artifact_id != '' }}
+.github/workflows/ci.yml	956	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	961	uses	actions/checkout@v6
+.github/workflows/ci.yml	962	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	969	working-directory	build/dev/fixtures/Debug
+.github/workflows/ci.yml	972	run	|
+.github/workflows/ci.yml	980	run	make provision-fixtures
+.github/workflows/ci.yml	981	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	982	if	${{ !cancelled() && needs.matherr-windows.result == 'success' }}
+.github/workflows/ci.yml	989	if	${{ !cancelled() && needs.matherr-windows.result == 'success' }}
+.github/workflows/ci.yml	992	run	|
+.github/workflows/ci.yml	1004	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	1005	if	always()
+.github/workflows/ci.yml	1013	if	${{ !cancelled() && steps.inputs.outcome == 'success' && steps.provision.outcome == 'success' }}
+.github/workflows/ci.yml	1014	run	|
+.github/workflows/ci.yml	1041	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	1042	if	always()
+.github/workflows/ci.yml	1055	if	${{ always() }}
+.github/workflows/ci.yml	1057	runs-on	ubuntu-24.04
+.github/workflows/ci.yml	1059	uses	actions/checkout@v6
+.github/workflows/ci.yml	1063	if	${{ !cancelled() && needs.macos-dev.outputs.native_artifact_id != '' }}
+.github/workflows/ci.yml	1064	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1070	if	${{ !cancelled() && needs.macos-sanitize.outputs.native_artifact_id != '' }}
+.github/workflows/ci.yml	1071	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1077	if	${{ !cancelled() && needs.macos-presets.outputs.analysis_artifact_id != '' }}
+.github/workflows/ci.yml	1078	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1084	if	${{ !cancelled() && needs.quality-linux.outputs.analysis_artifact_id != '' }}
+.github/workflows/ci.yml	1085	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1090	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1091	if	${{ !cancelled() && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+.github/workflows/ci.yml	1097	if	${{ !cancelled() && needs.macos-sanitize.outputs.debug_artifact_id != '' }}
+.github/workflows/ci.yml	1098	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1104	if	${{ !cancelled() && needs.macos-dev.outputs.release_artifact_id != '' }}
+.github/workflows/ci.yml	1105	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1111	if	${{ !cancelled() && needs.macos-dev.outputs.negative_artifact_id != '' }}
+.github/workflows/ci.yml	1112	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1118	if	${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}
+.github/workflows/ci.yml	1119	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1125	if	${{ !cancelled() && needs.macos-dev.outputs.cpu3c_target_artifact_id != '' }}
+.github/workflows/ci.yml	1126	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1132	if	${{ !cancelled() && needs.windows-integer-reference.outputs.cpu3c_reference_artifact_id != '' }}
+.github/workflows/ci.yml	1133	uses	actions/download-artifact@v4
+.github/workflows/ci.yml	1139	if	${{ always() }}
+.github/workflows/ci.yml	1140	shell	bash
+.github/workflows/ci.yml	1141	run	|
+.github/workflows/ci.yml	1178	if	${{ always() }}
+.github/workflows/ci.yml	1185	run	>-
+.github/workflows/ci.yml	1202	if	${{ always() }}
+.github/workflows/ci.yml	1205	run	|
+.github/workflows/ci.yml	1217	uses	actions/upload-artifact@v4
+.github/workflows/ci.yml	1218	if	${{ always() }}
+.github/workflows/ci.yml	1226	if	${{ always() }}
+.github/workflows/ci.yml	1227	run	"echo ""[Run logs and downloadable artifacts]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID#artifacts)"" >> ""$GITHUB_STEP_SUMMARY"""
+.github/workflows/compilation-lifetimes-native.yml	3	on	(empty)
+.github/workflows/compilation-lifetimes-native.yml	4	push	(empty)
+.github/workflows/compilation-lifetimes-native.yml	5	branches	[research/build-1a1-native-qualification]
+.github/workflows/compilation-lifetimes-native.yml	6	paths	(empty)
+.github/workflows/compilation-lifetimes-native.yml	10	workflow_dispatch	(empty)
+.github/workflows/compilation-lifetimes-native.yml	16	run	(empty)
+.github/workflows/compilation-lifetimes-native.yml	17	shell	bash
+.github/workflows/compilation-lifetimes-native.yml	27	runs-on	macos-26
+.github/workflows/compilation-lifetimes-native.yml	36	uses	actions/checkout@v6
+.github/workflows/compilation-lifetimes-native.yml	41	run	|
+.github/workflows/compilation-lifetimes-native.yml	64	uses	./.github/actions/native-setup
+.github/workflows/compilation-lifetimes-native.yml	70	run	|
+.github/workflows/compilation-lifetimes-native.yml	81	run	python -B docs/research/compilation-backend-lifetimes/followup-validation/test_native_capture.py
+.github/workflows/compilation-lifetimes-native.yml	84	run	|
+.github/workflows/compilation-lifetimes-native.yml	94	if	${{ !cancelled() && steps.configure.outcome == 'success' }}
+.github/workflows/compilation-lifetimes-native.yml	95	run	|
+.github/workflows/compilation-lifetimes-native.yml	109	if	${{ !cancelled() && steps.ordinary.outcome == 'success' }}
+.github/workflows/compilation-lifetimes-native.yml	110	run	|
+.github/workflows/compilation-lifetimes-native.yml	117	if	${{ !cancelled() && steps.ordinary.outcome != 'skipped' }}
+.github/workflows/compilation-lifetimes-native.yml	118	run	|
+.github/workflows/compilation-lifetimes-native.yml	123	if	always()
+.github/workflows/compilation-lifetimes-native.yml	124	run	|
+.github/workflows/compilation-lifetimes-native.yml	148	if	always()
+.github/workflows/compilation-lifetimes-native.yml	149	uses	actions/upload-artifact@v4
+.github/workflows/compilation-scalability-native.yml	3	on	(empty)
+.github/workflows/compilation-scalability-native.yml	4	push	(empty)
+.github/workflows/compilation-scalability-native.yml	5	branches	[research/build-0-compilation-scalability]
+.github/workflows/compilation-scalability-native.yml	6	paths	(empty)
+.github/workflows/compilation-scalability-native.yml	17	workflow_dispatch	(empty)
+.github/workflows/compilation-scalability-native.yml	28	runs-on	macos-26
+.github/workflows/compilation-scalability-native.yml	36	uses	actions/checkout@v6
+.github/workflows/compilation-scalability-native.yml	39	uses	./.github/actions/native-setup
+.github/workflows/compilation-scalability-native.yml	45	run	|
+.github/workflows/compilation-scalability-native.yml	49	run	|
+.github/workflows/compilation-scalability-native.yml	53	uses	actions/checkout@v6
+.github/workflows/compilation-scalability-native.yml	60	run	|
+.github/workflows/compilation-scalability-native.yml	66	run	|
+.github/workflows/compilation-scalability-native.yml	76	if	${{ !cancelled() && steps.build.outcome == 'success' }}
+.github/workflows/compilation-scalability-native.yml	77	run	|
+.github/workflows/compilation-scalability-native.yml	87	if	${{ !cancelled() && steps.measure.outcome != 'skipped' }}
+.github/workflows/compilation-scalability-native.yml	88	run	|
+.github/workflows/compilation-scalability-native.yml	92	if	always()
+.github/workflows/compilation-scalability-native.yml	93	run	|
+.github/workflows/compilation-scalability-native.yml	115	if	always()
+.github/workflows/compilation-scalability-native.yml	116	uses	actions/upload-artifact@v4
+.github/workflows/compilation-units-native.yml	3	on	(empty)
+.github/workflows/compilation-units-native.yml	4	push	(empty)
+.github/workflows/compilation-units-native.yml	5	branches	[research/build-1-compilation-units]
+.github/workflows/compilation-units-native.yml	6	paths	(empty)
+.github/workflows/compilation-units-native.yml	12	workflow_dispatch	(empty)
+.github/workflows/compilation-units-native.yml	23	runs-on	macos-26
+.github/workflows/compilation-units-native.yml	33	uses	actions/checkout@v6
+.github/workflows/compilation-units-native.yml	39	shell	bash
+.github/workflows/compilation-units-native.yml	40	run	|
+.github/workflows/compilation-units-native.yml	52	uses	actions/setup-go@v6
+.github/workflows/compilation-units-native.yml	59	uses	./.github/actions/llvm
+.github/workflows/compilation-units-native.yml	61	run	|
+.github/workflows/compilation-units-native.yml	71	shell	bash
+.github/workflows/compilation-units-native.yml	72	run	|
+.github/workflows/compilation-units-native.yml	82	shell	bash
+.github/workflows/compilation-units-native.yml	83	run	|
+.github/workflows/compilation-units-native.yml	93	shell	bash
+.github/workflows/compilation-units-native.yml	94	run	|
+.github/workflows/compilation-units-native.yml	106	shell	bash
+.github/workflows/compilation-units-native.yml	107	run	|
+.github/workflows/compilation-units-native.yml	120	if	${{ always() && steps.build.outcome == 'success' && steps.native.outcome != 'skipped' }}
+.github/workflows/compilation-units-native.yml	121	shell	bash
+.github/workflows/compilation-units-native.yml	122	run	|
+.github/workflows/compilation-units-native.yml	132	if	always()
+.github/workflows/compilation-units-native.yml	135	shell	bash
+.github/workflows/compilation-units-native.yml	136	run	|
+.github/workflows/compilation-units-native.yml	139	uses	actions/upload-artifact@v4
+.github/workflows/compilation-units-native.yml	140	if	always()
+.github/workflows/entry-lifecycle-research.yml	21	on	(empty)
+.github/workflows/entry-lifecycle-research.yml	22	push	(empty)
+.github/workflows/entry-lifecycle-research.yml	23	branches	[research/ci-4c-dispatch]
+.github/workflows/entry-lifecycle-research.yml	24	workflow_dispatch	(empty)
+.github/workflows/entry-lifecycle-research.yml	51	runs-on	ubuntu-24.04
+.github/workflows/entry-lifecycle-research.yml	66	run	|
+.github/workflows/entry-lifecycle-research.yml	94	if	contains(format(' {0} ', needs.source.outputs.arms), ' windows-')
+.github/workflows/entry-lifecycle-research.yml	96	runs-on	windows-2022
+.github/workflows/entry-lifecycle-research.yml	102	shell	bash
+.github/workflows/entry-lifecycle-research.yml	104	run	git config --global core.autocrlf false
+.github/workflows/entry-lifecycle-research.yml	105	uses	actions/checkout@v6
+.github/workflows/entry-lifecycle-research.yml	110	shell	bash
+.github/workflows/entry-lifecycle-research.yml	117	run	|
+.github/workflows/entry-lifecycle-research.yml	124	if	steps.admit.outcome == 'success'
+.github/workflows/entry-lifecycle-research.yml	126	shell	cmd
+.github/workflows/entry-lifecycle-research.yml	127	run	|
+.github/workflows/entry-lifecycle-research.yml	138	if	steps.admit.outcome == 'success'
+.github/workflows/entry-lifecycle-research.yml	139	shell	pwsh
+.github/workflows/entry-lifecycle-research.yml	140	run	|
+.github/workflows/entry-lifecycle-research.yml	150	if	${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-idle ') }}
+.github/workflows/entry-lifecycle-research.yml	151	shell	bash
+.github/workflows/entry-lifecycle-research.yml	152	run	"python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm idle --host-record ""$RUNNER_TEMP/host.json"""
+.github/workflows/entry-lifecycle-research.yml	154	if	${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ') }}
+.github/workflows/entry-lifecycle-research.yml	155	shell	bash
+.github/workflows/entry-lifecycle-research.yml	156	run	"python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm load --host-record ""$RUNNER_TEMP/host.json"""
+.github/workflows/entry-lifecycle-research.yml	158	if	${{ !cancelled() && steps.admit.outcome == 'success' && contains(format(' {0} ', needs.source.outputs.arms), ' windows-long ') }}
+.github/workflows/entry-lifecycle-research.yml	159	shell	bash
+.github/workflows/entry-lifecycle-research.yml	160	run	"python -B tests/differential/reference/entry_lifecycle.py observe inputs evidence --environment windows --arm long --host-record ""$RUNNER_TEMP/host.json"""
+.github/workflows/entry-lifecycle-research.yml	161	uses	actions/upload-artifact@v4
+.github/workflows/entry-lifecycle-research.yml	162	if	always()
+.github/workflows/entry-lifecycle-research.yml	170	if	contains(format(' {0} ', needs.source.outputs.arms), ' wine-idle ')
+.github/workflows/entry-lifecycle-research.yml	172	runs-on	ubuntu-24.04
+.github/workflows/entry-lifecycle-research.yml	175	uses	actions/checkout@v6
+.github/workflows/entry-lifecycle-research.yml	185	run	|
+.github/workflows/entry-lifecycle-research.yml	189	run	make provision-fixtures
+.github/workflows/entry-lifecycle-research.yml	191	run	|
+.github/workflows/entry-lifecycle-research.yml	200	uses	actions/upload-artifact@v4
+.github/workflows/entry-lifecycle-research.yml	201	if	always()
+.github/workflows/reference-reliability.yml	8	on	(empty)
+.github/workflows/reference-reliability.yml	9	push	(empty)
+.github/workflows/reference-reliability.yml	10	branches	[research/ci-4-reference-process-reliability]
+.github/workflows/reference-reliability.yml	11	paths	(empty)
+.github/workflows/reference-reliability.yml	22	workflow_dispatch	(empty)
+.github/workflows/reference-reliability.yml	53	runs-on	ubuntu-24.04
+.github/workflows/reference-reliability.yml	65	run	|
+.github/workflows/reference-reliability.yml	90	if	contains(format(' {0} ', needs.source.outputs.arms), ' windows-isolated ')
+.github/workflows/reference-reliability.yml	92	runs-on	windows-2022
+.github/workflows/reference-reliability.yml	105	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	108	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	113	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	120	shell	bash
+.github/workflows/reference-reliability.yml	121	run	|
+.github/workflows/reference-reliability.yml	128	shell	pwsh
+.github/workflows/reference-reliability.yml	129	run	|
+.github/workflows/reference-reliability.yml	138	shell	bash
+.github/workflows/reference-reliability.yml	143	run	|
+.github/workflows/reference-reliability.yml	150	if	always()
+.github/workflows/reference-reliability.yml	151	shell	pwsh
+.github/workflows/reference-reliability.yml	152	run	|
+.github/workflows/reference-reliability.yml	156	uses	actions/upload-artifact@v4
+.github/workflows/reference-reliability.yml	157	if	always()
+.github/workflows/reference-reliability.yml	167	if	contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ')
+.github/workflows/reference-reliability.yml	169	runs-on	windows-2022
+.github/workflows/reference-reliability.yml	176	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	179	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	184	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	191	shell	bash
+.github/workflows/reference-reliability.yml	192	run	|
+.github/workflows/reference-reliability.yml	217	shell	pwsh
+.github/workflows/reference-reliability.yml	218	run	|
+.github/workflows/reference-reliability.yml	227	shell	bash
+.github/workflows/reference-reliability.yml	232	run	|
+.github/workflows/reference-reliability.yml	239	if	always()
+.github/workflows/reference-reliability.yml	240	shell	pwsh
+.github/workflows/reference-reliability.yml	241	run	|
+.github/workflows/reference-reliability.yml	245	uses	actions/upload-artifact@v4
+.github/workflows/reference-reliability.yml	246	if	always()
+.github/workflows/reference-reliability.yml	256	if	contains(format(' {0} ', needs.source.outputs.arms), ' windows-suite ')
+.github/workflows/reference-reliability.yml	257	runs-on	windows-2022
+.github/workflows/reference-reliability.yml	264	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	267	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	273	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	279	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	286	shell	bash
+.github/workflows/reference-reliability.yml	290	run	|
+.github/workflows/reference-reliability.yml	310	if	always()
+.github/workflows/reference-reliability.yml	311	shell	pwsh
+.github/workflows/reference-reliability.yml	312	run	|
+.github/workflows/reference-reliability.yml	316	uses	actions/upload-artifact@v4
+.github/workflows/reference-reliability.yml	317	if	always()
+.github/workflows/reference-reliability.yml	328	if	contains(format(' {0} ', needs.source.outputs.arms), ' wine-isolated ')
+.github/workflows/reference-reliability.yml	330	runs-on	ubuntu-24.04
+.github/workflows/reference-reliability.yml	338	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	341	uses	actions/checkout@v6
+.github/workflows/reference-reliability.yml	346	uses	actions/download-artifact@v4
+.github/workflows/reference-reliability.yml	353	run	|
+.github/workflows/reference-reliability.yml	364	run	make provision-fixtures
+.github/workflows/reference-reliability.yml	369	run	|
+.github/workflows/reference-reliability.yml	402	uses	actions/upload-artifact@v4
+.github/workflows/reference-reliability.yml	403	if	always()
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	3	uses	actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	8	if	${{ !cancelled() }}
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	9	shell	bash
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	13	run	|
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	52	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-filesystem-qualification/darwin-ci-steps.yml	53	if	always()
+docs/research/guest-filesystem-qualification/windows-ci.yml	5	on	(empty)
+docs/research/guest-filesystem-qualification/windows-ci.yml	6	pull_request	(empty)
+docs/research/guest-filesystem-qualification/windows-ci.yml	7	paths	(empty)
+docs/research/guest-filesystem-qualification/windows-ci.yml	16	runs-on	windows-2022
+docs/research/guest-filesystem-qualification/windows-ci.yml	20	shell	pwsh
+docs/research/guest-filesystem-qualification/windows-ci.yml	21	run	git config --global core.autocrlf false
+docs/research/guest-filesystem-qualification/windows-ci.yml	22	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/guest-filesystem-qualification/windows-ci.yml	27	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/guest-filesystem-qualification/windows-ci.yml	31	uses	actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+docs/research/guest-filesystem-qualification/windows-ci.yml	36	shell	pwsh
+docs/research/guest-filesystem-qualification/windows-ci.yml	37	run	|
+docs/research/guest-filesystem-qualification/windows-ci.yml	55	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-filesystem-qualification/windows-ci.yml	56	if	always()
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	8	if	${{ !cancelled() && steps.native.outcome == 'success' }}
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	9	shell	bash
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	10	run	|
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	14	uses	actions/upload-artifact@v4
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	15	if	${{ !cancelled() }}
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	24	uses	actions/download-artifact@v4
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	29	shell	pwsh
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	30	run	|
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	36	uses	actions/upload-artifact@v4
+docs/research/guest-instruction-qualification/hosted-capture-steps.yml	37	if	${{ !cancelled() }}
+docs/research/guest-io-qualification/darwin-ci-steps.yml	4	if	${{ !cancelled() }}
+docs/research/guest-io-qualification/darwin-ci-steps.yml	5	shell	bash
+docs/research/guest-io-qualification/darwin-ci-steps.yml	8	run	|
+docs/research/guest-io-qualification/darwin-ci-steps.yml	12	if	${{ !cancelled() }}
+docs/research/guest-io-qualification/darwin-ci-steps.yml	13	shell	bash
+docs/research/guest-io-qualification/darwin-ci-steps.yml	16	run	|
+docs/research/guest-io-qualification/darwin-ci-steps.yml	21	if	${{ !cancelled() }}
+docs/research/guest-io-qualification/darwin-ci-steps.yml	22	shell	bash
+docs/research/guest-io-qualification/darwin-ci-steps.yml	25	run	|
+docs/research/guest-io-qualification/darwin-ci-steps.yml	30	if	${{ !cancelled() }}
+docs/research/guest-io-qualification/darwin-ci-steps.yml	31	shell	bash
+docs/research/guest-io-qualification/darwin-ci-steps.yml	32	run	|
+docs/research/guest-io-qualification/darwin-ci-steps.yml	37	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-io-qualification/darwin-ci-steps.yml	38	if	always()
+docs/research/guest-io-qualification/model-ci.yml	3	on	(empty)
+docs/research/guest-io-qualification/model-ci.yml	4	pull_request	(empty)
+docs/research/guest-io-qualification/model-ci.yml	5	branches	[main]
+docs/research/guest-io-qualification/model-ci.yml	6	paths	(empty)
+docs/research/guest-io-qualification/model-ci.yml	19	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/model-ci.yml	20	runs-on	ubuntu-24.04
+docs/research/guest-io-qualification/model-ci.yml	22	uses	actions/checkout@v6
+docs/research/guest-io-qualification/model-ci.yml	27	run	|
+docs/research/guest-io-qualification/model-ci.yml	32	run	|
+docs/research/guest-io-qualification/model-ci.yml	37	run	python3 -B docs/research/guest-io-qualification/baseline_reproduction.py --baseline-checkout build/tmp/io1b-reviewed --output baseline-false-passes.json
+docs/research/guest-io-qualification/model-ci.yml	39	run	python3 -B docs/research/guest-io-qualification/followup_reproduction.py --reviewed-checkout build/tmp/io1b-intermediate --output baseline-followup-findings.json
+docs/research/guest-io-qualification/model-ci.yml	40	uses	actions/upload-artifact@v4
+docs/research/guest-io-qualification/model-ci.yml	41	if	always()
+docs/research/guest-io-qualification/model-ci.yml	48	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/model-ci.yml	49	runs-on	ubuntu-24.04
+docs/research/guest-io-qualification/model-ci.yml	58	uses	actions/checkout@v6
+docs/research/guest-io-qualification/model-ci.yml	63	run	"python3 -B docs/research/guest-io-qualification/capture.py --kind model --profile ""$IO1B_PROFILE"" --compiler g++ --expected-revision ""$IO1B_REVISION"" --output ""build/tmp/io1b-capture-$IO1B_PROFILE"""
+docs/research/guest-io-qualification/model-ci.yml	65	run	"python3 -B docs/research/guest-io-qualification/model_controls.py ""build/tmp/io1b-capture-$IO1B_PROFILE/receipt.json"" --output ""build/tmp/io1b-capture-$IO1B_PROFILE/model-controls.json"""
+docs/research/guest-io-qualification/model-ci.yml	67	if	always()
+docs/research/guest-io-qualification/model-ci.yml	68	run	|
+docs/research/guest-io-qualification/model-ci.yml	84	uses	actions/upload-artifact@v4
+docs/research/guest-io-qualification/model-ci.yml	85	if	always()
+docs/research/guest-io-qualification/model-ci.yml	92	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/model-ci.yml	93	runs-on	ubuntu-24.04-arm
+docs/research/guest-io-qualification/model-ci.yml	95	uses	actions/checkout@v6
+docs/research/guest-io-qualification/model-ci.yml	98	uses	./.github/actions/llvm
+docs/research/guest-io-qualification/model-ci.yml	100	run	|
+docs/research/guest-io-qualification/model-ci.yml	103	if	failure()
+docs/research/guest-io-qualification/model-ci.yml	104	run	|
+docs/research/guest-io-qualification/model-ci.yml	119	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/model-ci.yml	120	runs-on	ubuntu-24.04
+docs/research/guest-io-qualification/model-ci.yml	122	uses	actions/checkout@v6
+docs/research/guest-io-qualification/model-ci.yml	127	run	|
+docs/research/guest-io-qualification/model-ci.yml	131	uses	actions/upload-artifact@v4
+docs/research/guest-io-qualification/model-ci.yml	132	if	always()
+docs/research/guest-io-qualification/validation-ci.yml	3	on	(empty)
+docs/research/guest-io-qualification/validation-ci.yml	4	pull_request	(empty)
+docs/research/guest-io-qualification/validation-ci.yml	5	branches	[main]
+docs/research/guest-io-qualification/validation-ci.yml	6	paths	(empty)
+docs/research/guest-io-qualification/validation-ci.yml	19	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/validation-ci.yml	20	runs-on	ubuntu-24.04
+docs/research/guest-io-qualification/validation-ci.yml	22	uses	actions/checkout@v6
+docs/research/guest-io-qualification/validation-ci.yml	29	run	|
+docs/research/guest-io-qualification/validation-ci.yml	35	run	|
+docs/research/guest-io-qualification/validation-ci.yml	39	run	python3 -B docs/research/guest-io-qualification/preserve_history.py --output build/tmp/io1b1-validation/preservation.json
+docs/research/guest-io-qualification/validation-ci.yml	41	run	|
+docs/research/guest-io-qualification/validation-ci.yml	68	run	|
+docs/research/guest-io-qualification/validation-ci.yml	73	if	always()
+docs/research/guest-io-qualification/validation-ci.yml	74	run	|
+docs/research/guest-io-qualification/validation-ci.yml	86	uses	actions/upload-artifact@v4
+docs/research/guest-io-qualification/validation-ci.yml	87	if	always()
+docs/research/guest-io-qualification/validation-ci.yml	94	if	github.event.pull_request.number == 64
+docs/research/guest-io-qualification/validation-ci.yml	95	runs-on	ubuntu-24.04-arm
+docs/research/guest-io-qualification/validation-ci.yml	97	uses	actions/checkout@v6
+docs/research/guest-io-qualification/validation-ci.yml	100	uses	./.github/actions/llvm
+docs/research/guest-io-qualification/validation-ci.yml	102	run	|
+docs/research/guest-io-qualification/windows-ci.yml	5	on	(empty)
+docs/research/guest-io-qualification/windows-ci.yml	6	pull_request	(empty)
+docs/research/guest-io-qualification/windows-ci.yml	7	paths	(empty)
+docs/research/guest-io-qualification/windows-ci.yml	16	runs-on	windows-2022
+docs/research/guest-io-qualification/windows-ci.yml	20	shell	pwsh
+docs/research/guest-io-qualification/windows-ci.yml	21	run	git config --global core.autocrlf false
+docs/research/guest-io-qualification/windows-ci.yml	22	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/guest-io-qualification/windows-ci.yml	27	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/guest-io-qualification/windows-ci.yml	32	shell	pwsh
+docs/research/guest-io-qualification/windows-ci.yml	33	run	|
+docs/research/guest-io-qualification/windows-ci.yml	48	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-io-qualification/windows-ci.yml	49	if	always()
+docs/research/guest-networking-qualification/capture-workflow.yml	3	on	(empty)
+docs/research/guest-networking-qualification/capture-workflow.yml	4	pull_request	(empty)
+docs/research/guest-networking-qualification/capture-workflow.yml	5	paths	(empty)
+docs/research/guest-networking-qualification/capture-workflow.yml	14	runs-on	windows-2022
+docs/research/guest-networking-qualification/capture-workflow.yml	18	shell	pwsh
+docs/research/guest-networking-qualification/capture-workflow.yml	19	run	git config --global core.autocrlf false
+docs/research/guest-networking-qualification/capture-workflow.yml	20	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/guest-networking-qualification/capture-workflow.yml	25	shell	pwsh
+docs/research/guest-networking-qualification/capture-workflow.yml	26	run	|
+docs/research/guest-networking-qualification/capture-workflow.yml	29	uses	actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+docs/research/guest-networking-qualification/capture-workflow.yml	34	shell	pwsh
+docs/research/guest-networking-qualification/capture-workflow.yml	35	run	|
+docs/research/guest-networking-qualification/capture-workflow.yml	52	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-networking-qualification/capture-workflow.yml	53	if	always()
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	8	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	9	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	10	run	python3 -B cmake/ci_host.py record
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	11	uses	actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	12	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	17	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	18	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	21	run	|
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	28	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	29	if	always()
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	40	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	41	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	42	run	|
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	50	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	51	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	52	run	python3 -B cmake/ci_host.py record
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	53	uses	actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	54	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	59	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	60	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	63	run	|
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	70	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	71	if	always()
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	82	if	${{ !cancelled() }}
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	83	shell	bash
+docs/research/guest-networking-qualification/darwin-ci-steps.yml	84	run	|
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	4	if	${{ !cancelled() }}
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	5	shell	bash
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	8	run	|
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	12	if	${{ !cancelled() }}
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	13	shell	bash
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	16	run	|
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	21	if	${{ !cancelled() }}
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	22	shell	bash
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	25	run	|
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	30	if	${{ !cancelled() }}
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	31	shell	bash
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	32	run	|
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	37	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-resource-qualification/darwin-ci-steps.yml	38	if	always()
+docs/research/guest-resource-qualification/windows-ci.yml	5	on	(empty)
+docs/research/guest-resource-qualification/windows-ci.yml	6	pull_request	(empty)
+docs/research/guest-resource-qualification/windows-ci.yml	7	paths	(empty)
+docs/research/guest-resource-qualification/windows-ci.yml	16	runs-on	windows-2022
+docs/research/guest-resource-qualification/windows-ci.yml	20	shell	pwsh
+docs/research/guest-resource-qualification/windows-ci.yml	21	run	git config --global core.autocrlf false
+docs/research/guest-resource-qualification/windows-ci.yml	22	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/guest-resource-qualification/windows-ci.yml	26	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/guest-resource-qualification/windows-ci.yml	31	shell	pwsh
+docs/research/guest-resource-qualification/windows-ci.yml	32	run	|
+docs/research/guest-resource-qualification/windows-ci.yml	49	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/guest-resource-qualification/windows-ci.yml	50	if	always()
+docs/research/multi-image-reference-qualification/capture-recipe.yml	11	if	${{ !cancelled() && steps.native.outcome == 'success' }}
+docs/research/multi-image-reference-qualification/capture-recipe.yml	12	run	>-
+docs/research/multi-image-reference-qualification/capture-recipe.yml	15	uses	actions/upload-artifact@v4
+docs/research/multi-image-reference-qualification/capture-recipe.yml	16	if	${{ !cancelled() && steps.native.outcome == 'success' }}
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	6	on	(empty)
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	7	pull_request	(empty)
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	8	paths	(empty)
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	17	runs-on	windows-2022
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	20	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	24	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	30	shell	pwsh
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	33	run	>-
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	37	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-component-sourcing/windows-reference-workflow.yml	38	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	6	on	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	7	pull_request	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	8	paths	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	17	runs-on	macos-26
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	24	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	28	uses	actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	34	uses	./.github/actions/native-setup
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	39	run	"echo ""SDKROOT=$(xcrun --sdk macosx --show-sdk-path)"" >> ""$GITHUB_ENV"""
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	41	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	45	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	51	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	54	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	61	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	62	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	67	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	68	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	73	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	74	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	78	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	79	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	84	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	85	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	90	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-darwin.yml	91	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	8	on	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	9	pull_request	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	10	paths	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	18	runs-on	windows-2022
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	21	run	git config --global core.autocrlf false
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	22	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	26	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	31	shell	pwsh
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	32	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	41	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	47	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	50	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	51	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	60	runs-on	macos-26
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	67	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	71	uses	actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	75	uses	./.github/actions/native-setup
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	80	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	84	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	89	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	90	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	94	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	95	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	97	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-prefixed-nop.yml	98	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	6	on	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	7	pull_request	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	8	paths	(empty)
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	16	runs-on	windows-2022
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	19	run	git config --global core.autocrlf false
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	20	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	24	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	29	shell	pwsh
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	30	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	41	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	48	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	51	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	59	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	60	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	66	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	67	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	73	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	74	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	83	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	84	runs-on	macos-26
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	91	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	95	uses	actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	99	uses	./.github/actions/native-setup
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	104	run	"echo ""SDKROOT=$(xcrun --sdk macosx --show-sdk-path)"" >> ""$GITHUB_ENV"""
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	106	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	110	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	116	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	119	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	126	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	127	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	132	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	133	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	138	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	139	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	143	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	144	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	149	if	${{ !cancelled() }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	150	run	>-
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	155	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	156	if	always()
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	175	if	${{ !cancelled() && needs.windows.result == 'success' }}
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	176	runs-on	ubuntu-24.04
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	179	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	183	uses	actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	187	run	make provision-fixtures
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	189	run	|
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	197	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-leaf-qualification/reference-workflow-windows-wine.yml	198	if	always()
+docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	5	shell	bash
+docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	8	run	|
+docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	44	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	45	if	always()
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	6	on	(empty)
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	7	pull_request	(empty)
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	8	paths	(empty)
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	17	runs-on	windows-2022
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	20	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	24	uses	actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	29	shell	pwsh
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	32	run	|
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	45	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	46	if	always()
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	53	runs-on	ubuntu-24.04
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	56	uses	actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	61	run	docker build --platform linux/amd64 --target reference -t forge-rtp2b-reference -f tests/differential/toolchain/Dockerfile tests/differential
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	65	run	|
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	92	uses	actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	93	if	always()

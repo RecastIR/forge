@@ -1,0 +1,265 @@
+"""Rebuild the TOOL.0 tables from the pinned Git objects, without running repository code.
+Run from the Forge root. With no option compare the published bytes. --output DIR writes there.
+"""
+import argparse
+import ast
+import collections
+import csv
+import fnmatch
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+
+REV = "67db398bc3939d45ea206eb7a12df852a5bb76f8"
+HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path)
+args = parser.parse_args()
+components = json.loads((HERE / "components.json").read_text())
+records = {}
+for item in subprocess.check_output(["git", "ls-tree", "-rzl", REV]).split(b"\0"):
+    if item:
+        fields, raw = item.split(b"\t", 1)
+        mode, kind, oid, size = fields.decode().split()
+        records[raw.decode()] = (mode, oid, int(size))
+
+def owner(path):
+    for c in components:
+        if any(fnmatch.fnmatchcase(path, pattern) for pattern in c["paths"]):
+            return c["id"]
+    return "context"
+
+def language(p):
+    if p.name == "CMakeLists.txt" or p.suffix == ".cmake":
+        return "CMake"
+    if p.name in {"Makefile","Dockerfile"}:
+        return p.name
+    if p.name in {"go.mod","conan.lock","CMakePresets.json","requirements-build.txt",".clang-format",".clang-tidy","CODEOWNERS"} or str(p).startswith("conan/profiles/"):
+        return "configuration"
+    if p.suffix == ".txt" and p.stem.endswith((".py",".go")):
+        return "archived source"
+    return {".go":"Go",".py":"Python",".sh":"shell",".yml":"YAML",".cpp":"C++",".c":"C",".h":"header",".s":"assembly",".S":"assembly",".ll":"LLVM IR",".in":"template"}.get(p.suffix,"data")
+
+types={p:language(PurePosixPath(p)) for p in records}
+owners={p:owner(p) for p in records}
+def role(p):
+    name = PurePosixPath(p).name
+    if owners[p]=="context":
+        return "outside tooling"
+    if p.endswith(".md"):
+        return "documentation"
+    if types[p]=="archived source" or owners[p] in {"frozen-source","build1-snapshots","host-snapshots","net-snapshots"}:
+        return "retained snapshot"
+    if name.startswith("test_") or name.endswith("_test.go"):
+        return "test/control"
+    if types[p] in {"C","C++","header","assembly","LLVM IR","template"}:
+        return "native harness, fixture or generated input"
+    if types[p]=="data":
+        return "retained binary" if records[p][0]=="100755" else "input or retained artifact"
+    if types[p]=="YAML" and p.startswith("docs/"):
+        return "research workflow recipe"
+    return "tool source or configuration"
+
+def table(name, headings, values):
+    stream=io.StringIO(newline="")
+    writer=csv.writer(stream,delimiter="\t",lineterminator="\n")
+    writer.writerow(headings)
+    for row in values:
+        writer.writerow([value if value != "" else "(empty)" for value in row])
+    data=stream.getvalue().encode()
+    if args.output:
+        (args.output / name).write_bytes(data)
+    elif (HERE / name).read_bytes()!=data:
+        raise SystemExit("table mismatch: "+name)
+    print(f"{name}: {len(values)} rows")
+
+paths=[(p,*records[p],owners[p],types[p],role(p)) for p in sorted(records)]
+assert len(paths)==3085
+for suffix,total in [(".py",264),(".go",117),(".sh",7)]:
+    selected=[p for p in records if p.endswith(suffix)]
+    assert len(selected)==total and all(owners[p] not in {"context","other-evidence"} for p in selected)
+assert set(owners.values())=={c["id"] for c in components}|{"context"}
+table("paths.tsv",["path","mode","blob","bytes","component","language_or_format","role"],paths)
+
+# Read immutable objects in a batch. Large binary evidence is inventoried by blob above.
+sources=sorted(p for p in records if (types[p] not in {"data","archived source"} or p.endswith(".md")) and records[p][2]<2_000_000 and owners[p]!="context")
+# Include the root reproduction guides among documentary witnesses.
+sources+=sorted(p for p in records if p.endswith(".md") and p not in sources and (p.count("/")<=1 or p.startswith("tests/")))
+ids=[records[p][1] for p in sources]
+raw=subprocess.check_output(["git","cat-file","--batch"],input=("\n".join(ids)+"\n").encode())
+b=io.BytesIO(raw)
+contents={}
+for p,oid in zip(sources,ids):
+    label,kind,size=b.readline().split()
+    assert label.decode()==oid and kind==b"blob"
+    contents[p]=b.read(int(size)).decode("utf-8",errors="replace")
+    assert b.read(1)==b"\n"
+
+modules=collections.defaultdict(list)
+named=collections.defaultdict(list)
+for p in sources:
+    q=PurePosixPath(p)
+    if q.suffix==".py" and owners[p] not in {"frozen-source","build1-snapshots","host-snapshots","net-snapshots"}:
+        modules[q.stem].append(p)
+    if q.suffix in {".py",".sh",".cmake",".go"}:
+        named[q.name].append(p)
+edges=set()
+steps=[]
+embedded=[]
+
+def edge(src,line,kind,target):
+    if target!=src:
+        edges.add((src,line,kind,target))
+def resolve(src, name, candidates):
+    nearby=str(PurePosixPath(src).parent/name)
+    return nearby if nearby in candidates else candidates[0] if len(candidates)==1 else None
+
+for src,body in contents.items():
+    ext=PurePosixPath(src).suffix
+    if ext==".py" and owners[src] not in {"frozen-source","build1-snapshots","host-snapshots","net-snapshots"}:
+        for node in ast.walk(ast.parse(body,src)):
+            if isinstance(node,(ast.Import,ast.ImportFrom)):
+                names=[a.name for a in node.names] if isinstance(node,ast.Import) else [node.module or ""]
+                for name in names:
+                    top=name.split(".")[0]
+                    target=resolve(src,top+".py",modules[top])
+                    if target:
+                        edge(src,node.lineno,"import (same-dir or unique module name)",target)
+    for n,line in enumerate(body.splitlines(),1):
+        if ext in {".yml",".yaml"}:
+            m=re.match(r"^(\s*)(?:-\s+)?(on|push|pull_request|workflow_dispatch|branches|paths|run|uses|shell|working-directory|runs-on|if):\s*(.*)$",line)
+            if m:
+                key,value=m[2],m[3].strip()
+                steps.append((src,n,key,value))
+                if key=="uses":
+                    target=value.removeprefix("./").split("#")[0].strip()+"/action.yml"
+                    if target in records:
+                        edge(src,n,"uses composite",target)
+        if ext==".go" and '"github.com/RecastIR/forge/tools/internal/research"' in line:
+            edge(src,n,"Go package import","tools/internal/research/")
+        if ext in {".sh",".yml",".py",".cmake"} or PurePosixPath(src).name in {"CMakeLists.txt","Makefile","Dockerfile"}:
+            if re.search(r"<<-?\s*['\"]?[A-Za-z_]+|\bpython(?:3(?:\.\d+)?)?\s+(?:-B\s+)?-c\b|\b(?:program|script)\s*=.*(?:import |from )",line):
+                embedded.append((src,n,line.strip()))
+        if src==".github/actions/shared-scalar-qualification/action.yml" and re.search(r"go (run|test) ./shared-scalar",line):
+            edge(src,n,"working-directory Go command","tools/shared-scalar/")
+        if src=="tests/differential/qualification_evidence.py" and "= research_module(" in line:
+            name=re.search(r', "([\w.]+)"\)',line)[1]
+            edge(src,n,"dynamic research module","docs/research/guest-instruction-qualification/"+name)
+        if src=="tests/CMakeLists.txt" and "test_${memory_suite}.py" in line:
+            values=re.search(r"foreach\(memory_suite ([^)]*)\)",body)[1].split()
+            for stem in values:
+                target="tests/integration/test_"+stem+".py"
+                assert target in records
+                edge(src,n,"CMake foreach expansion",target)
+        for tok in re.findall(r"[A-Za-z_0-9./-]+\.(?:py|sh|cmake|go)\b",line):
+            name=PurePosixPath(tok).name
+            exact=tok.removeprefix("./")
+            candidates=named[name]
+            target=exact if exact in records else resolve(src,name,candidates)
+            if not target:
+                targets=[p for p in candidates if p.endswith("/"+exact.lstrip("/"))]
+                target=targets[0] if len(targets)==1 else None
+            if target:
+                edge(src,n,"documentation reference" if ext==".md" else "literal reference (inspect use)",target)
+table("references.tsv",["source","line","kind","target"],sorted(edges))
+table("workflow-steps.tsv",["source","line","key","value_or_block_marker"],sorted(steps))
+table("embedded.tsv",["source","line","inline command or heredoc witness"],sorted(embedded))
+registry=json.loads(subprocess.check_output(["git","show",REV+":tests/differential/qualification-associations.json"]))
+active={a["observation_contract"] for f in registry["forms"] for a in f["associations"] if "observation_contract" in a}
+bindings=collections.defaultdict(set)
+for contract in registry["observation_contracts"]:
+    for path in contract["sources"]:
+        assert path in records
+        bindings[path].add(contract["id"])
+table("contract-bindings.tsv",["declared source","component","retained contracts","selected contracts","selected IDs"],
+      [(p,owners[p],len(ids),len(ids&active),",".join(sorted(ids&active))) for p,ids in sorted(bindings.items())])
+print("Baseline",REV)
+# List, never extract or run, historical producer code in the baseline containers.
+import gzip
+import hashlib
+import lzma
+import tarfile
+import zipfile
+
+archived=[]
+containers=[]
+def source_member(name):
+    return name.endswith((".py",".py.txt",".go",".go.txt",".sh",".ps1",".cmd",".bat",".cmake",".yml",".yaml",".c",".cpp",".h",".s",".S",".ll")) or PurePosixPath(name).name in {"Dockerfile","Makefile","CMakeLists.txt"}
+
+def inspect_container(name, blob, depth=0):
+    if depth>8:
+        raise ValueError("nested archive depth: "+name)
+    def member(path,size,open_stream):
+        nested=path.endswith((".zip",".tar.xz",".zip.xz",".tar.gz",".tgz",".py.gz",".go.gz",".sh.gz"))
+        candidate=source_member(path)
+        if not (candidate or nested or not PurePosixPath(path).suffix):
+            return
+        with open_stream() as stream:
+            first=stream.read(2)
+            if not (candidate or nested or first==b"#!"):
+                return
+            if size>128*1024*1024:
+                raise ValueError("oversized member "+path)
+            data=first+stream.read()
+        if nested:
+            inspect_container(name+"!"+path,data,depth+1)
+        elif candidate or first==b"#!":
+            archived.append((name,path,len(data),hashlib.sha256(data).hexdigest()))
+    if name.endswith(".zip.xz"):
+        blob=lzma.decompress(blob)
+    if name.endswith((".zip",".zip.xz")):
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+            info=[a for a in archive.infolist() if not a.is_dir()]
+            containers.append((name,"ZIP",len(info)))
+            for a in info:
+                member(a.filename,a.file_size,lambda:archive.open(a))
+    elif name.endswith((".tar.xz",".tar.gz",".tgz")):
+        with tarfile.open(fileobj=io.BytesIO(blob),mode="r:*") as archive:
+            info=[a for a in archive if a.isfile()]
+            containers.append((name,"TAR",len(info)))
+            for a in info:
+                member(a.name,a.size,lambda:archive.extractfile(a))
+    else:
+        data=gzip.decompress(blob)
+        short=PurePosixPath(name).name.removesuffix(".gz")
+        containers.append((name,"gzip source",1))
+        archived.append((name,short,len(data),hashlib.sha256(data).hexdigest()))
+for p,(mode,oid,size) in sorted(records.items()):
+    if p.endswith((".zip",".tar.xz",".zip.xz",".tar.gz",".tgz",".py.gz",".go.gz",".sh.gz")):
+        inspect_container(p,subprocess.check_output(["git","cat-file","blob",oid]))
+table("archive-index.tsv",["container (! separates nested members)","format","regular/nondirectory members"],sorted(containers))
+table("archived-sources.tsv",["container","source or script member","bytes","sha256"],sorted(archived))
+# Check the historical receipts and successor ledger against the owning files.
+def git_bytes(path):
+    return subprocess.check_output(["git","cat-file","blob",records[path][1]])
+def document(path):
+    return json.loads(git_bytes(path))
+ci5="docs/research/compilation-validation/ci5/"
+local=document(ci5+"local-results.json")
+ordinary=document(ci5+"ordinary-48582123207.json")
+hosted_members={artifact+"/"+name: digest for artifact,item in ordinary["artifacts"].items()
+                for name,digest in item.get("retained_members_sha256",{}).items()}
+for filename,manifest,members in [("local-validation.zip",local,local["raw_members_sha256"]),
+                                   ("ordinary-48582123207.zip",ordinary,hosted_members)]:
+    data=git_bytes(ci5+filename)
+    assert hashlib.sha256(data).hexdigest()==manifest["archive_sha256"]
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        assert len(z.namelist())==len(members) and set(z.namelist())==set(members)
+        assert all(hashlib.sha256(z.read(n)).hexdigest()==h for n,h in members.items())
+    print(filename, len(members), "member digests verified")
+successors=document(ci5+"successors.json")
+assert hashlib.sha256(git_bytes(ci5+"successors.json")).hexdigest()==local["approval_inventory_sha256"]
+baseline=document("tests/differential/qualification-baseline.json")
+historical={r["id"]:r["contract_sha256"] for r in baseline["observation_contracts"]}
+forms={r["id"]:r["contract_sha256"] for r in baseline["required_forms"]}
+assert len(successors["transitions"])==18 and len(successors["changed_forms"])==23
+for row in successors["transitions"]:
+    assert historical[row["from_id"]]==row["from_sha256"] and historical[row["to_id"]]==row["to_sha256"]
+    assert row["to_id"] in active
+assert all(forms[r["id"]]==r["to_sha256"] for r in successors["changed_forms"])
+groups=document("tests/integration/lift-inventory.json")
+assert [(k,len(cases),sum(len(v["subtests"]) for v in cases.values())) for k,cases in groups.items()]==[
+    ("lift_general",18,90),("lift_cyclic_state",1,117),("lift_writable_code",8,37)]
+print("18 successor transitions, 23 form digests, 27 lift cases and 244 subtests verified")
