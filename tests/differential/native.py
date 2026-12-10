@@ -1,14 +1,13 @@
 """Compile a generated module through the Forge CMake project and observe its harness."""
-from contextlib import contextmanager, nullcontext, suppress
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
-import errno
 import os
 from pathlib import Path
 import platform
 import selectors
 import shutil
-import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -18,6 +17,7 @@ from manifests import SUITE
 
 from docker_wine import EXECUTION_TIMEOUT
 from protocol import STREAM_LIMIT
+from process_owner import CleanupFailure, ProcessOwner
 
 current_worker = ContextVar("differential_worker", default=None)
 
@@ -35,21 +35,6 @@ class ExecutionFailure(ValueError):
         super().__init__(message)
         self.outcome = outcome
         self.status = status
-
-
-def kill_group(process):
-    with suppress(ProcessLookupError):
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-            return
-        except PermissionError as error:
-            if error.errno != errno.EPERM or platform.system() != "Darwin":
-                raise
-        # macOS can report EPERM when the only group member is exiting.
-        # Reap it if possible, then signal the group again for any descendants.
-        with suppress(subprocess.TimeoutExpired):
-            process.wait(timeout=0.1)
-        os.killpg(process.pid, signal.SIGKILL)
 
 
 class ActiveProcesses:
@@ -73,23 +58,37 @@ class ActiveProcesses:
         with self.lock:
             self.cancelled = True
             for process in self.processes:
-                kill_group(process)
+                process.terminate_group()
 
 
 @contextmanager
 def supervised(args, **options):
     worker = current_worker.get()
     stop = worker.stop if worker is not None else None
-    with subprocess.Popen(args, start_new_session=True, **options) as process:
-        try:
-            if stop is not None:
-                stop.add(process)
-            yield process
-        finally:
-            if stop is not None:
+    process = ProcessOwner(args, **options)
+    primary = None
+    try:
+        if stop is not None:
+            stop.add(process)
+        yield process
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        cleanup = process.close()
+        if stop is not None:
+            try:
                 stop.remove(process)
-            kill_group(process)
-            process.wait()
+            except Exception as error:
+                cleanup["status"] = "unconfirmed"
+                cleanup["errors"].append(f"active-process registration release: {error}")
+        if cleanup["status"] != "confirmed":
+            failure = CleanupFailure(cleanup)
+            if primary is None:
+                raise failure
+            primary.cleanup = cleanup
+            primary.add_note(str(failure))
+            print(str(failure), file=sys.stderr)
 
 
 def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT):

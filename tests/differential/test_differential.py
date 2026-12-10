@@ -14,12 +14,14 @@ import subprocess
 import sys
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import differential as diff
 import lift_diagnostics
 import startup
+import process_owner
 from artifacts import TASK3_PUBLISHER, reference
 from comparison import Observation, differences
 from protocol import Capture
@@ -1378,10 +1380,11 @@ with (work / 'lock').open('w') as lock:
 
     def test_output_limit_survives_macos_group_cleanup(self):
         def signal_group(pid, sig):
-            self.assertEqual(sig, signal.SIGKILL)
             if killpg.call_count == 1:
+                self.assertEqual(sig, signal.SIGKILL)
                 raise PermissionError(errno.EPERM, "group leader exiting")
-            # The retry must follow reaping, even if the child has already exited.
+            # Only a nondestructive absence probe may follow reaping.
+            self.assertEqual(sig, 0)
             with self.assertRaises(ChildProcessError):
                 os.waitpid(pid, os.WNOHANG)
             raise ProcessLookupError(errno.ESRCH, "group has disappeared")
@@ -1391,18 +1394,198 @@ with (work / 'lock').open('w') as lock:
             with self.assertRaises(diff.native.ExecutionFailure) as failure:
                 self.python("import os; os.write(2, b'x' * 33); os._exit(0)", limit=32)
         self.assertEqual(killpg.call_count, 2)
-        self.assertEqual(killpg.call_args_list[0], killpg.call_args_list[1])
+        self.assertEqual(failure.exception.cleanup["status"], "unconfirmed")
+        self.assertIn("group leader exiting", str(failure.exception.cleanup["errors"]))
         self.assertEqual(failure.exception.outcome, "output_limit")
         self.assertEqual((self.work / "stderr.bin").read_bytes(), b"x" * 32)
 
     def test_persistent_group_permission_error(self):
         denied = PermissionError(errno.EPERM, "cannot signal group")
         with patch.object(diff.native.platform, "system", return_value="Darwin"), \
+                patch.object(process_owner, "_darwin_group_members", side_effect=lambda pid: (pid, pid + 1)), \
                 patch.object(os, "killpg", side_effect=denied) as killpg:
-            with self.assertRaises(PermissionError) as failure:
+            with self.assertRaises(diff.native.CleanupFailure) as failure:
                 self.python("pass")
-        self.assertIs(failure.exception, denied)
+        self.assertIn("cannot signal group", str(failure.exception))
         self.assertEqual(killpg.call_count, 2)
+
+    def test_signal_precedes_reap_on_success_and_failure(self):
+        real_killpg, real_wait = os.killpg, subprocess.Popen.wait
+        events = []
+
+        def group(pid, sig):
+            events.append(("group", sig))
+            return real_killpg(pid, sig)
+
+        def wait(process, *args, **kwargs):
+            events.append(("reap", process.pid))
+            return real_wait(process, *args, **kwargs)
+
+        for status in (0, 7):
+            events.clear()
+            with patch.object(os, "killpg", side_effect=group), patch.object(subprocess.Popen, "wait", wait):
+                with diff.native.supervised([sys.executable, "-c", f"raise SystemExit({status})"]) as owner:
+                    self.assertEqual(owner.wait(timeout=5), status)
+                    self.assertIs(owner.close(), owner.close())
+                    owner.terminate_group()  # Late cancellation must do nothing.
+            reaps = [i for i, event in enumerate(events) if event[0] == "reap"]
+            self.assertEqual(len(reaps), 1)
+            self.assertTrue(all(i < reaps[0] for i, e in enumerate(events)
+                                if e == ("group", signal.SIGKILL)))
+            self.assertEqual(owner.cleanup["status"], "confirmed")
+
+    def test_exception_retires_child_and_preserves_primary(self):
+        primary = RuntimeError("observer failed")
+        with self.assertRaises(RuntimeError) as failure:
+            with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as owner:
+                raise primary
+        self.assertIs(failure.exception, primary)
+        self.assertEqual(owner.cleanup["status"], "confirmed")
+        self.assertTrue(owner.cleanup["direct_reaped"])
+
+    def test_registration_release_error_does_not_bypass_retirement(self):
+        stop = diff.native.ActiveProcesses()
+        token = diff.native.current_worker.set(SimpleNamespace(stop=stop))
+        self.addCleanup(diff.native.current_worker.reset, token)
+        primary = RuntimeError("original observer failure")
+        with patch.object(stop, "remove", side_effect=RuntimeError("release failed")), \
+                self.assertRaises(RuntimeError) as failure:
+            with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as owner:
+                raise primary
+        self.assertIs(failure.exception, primary)
+        self.assertTrue(owner.cleanup["direct_reaped"] and owner.cleanup["group_empty"])
+        self.assertEqual(primary.cleanup["status"], "unconfirmed")
+        self.assertIn("release failed", str(primary.cleanup["errors"]))
+        stop.processes.clear()
+
+    def test_darwin_exited_leader_query_and_denied_membership(self):
+        for denied in (False, True):
+            owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+            self.addCleanup(owner.close)
+            self.assertTrue(owner._observe(5))
+            owner._exited = True
+            query = PermissionError("membership denied") if denied else None
+            real_killpg = os.killpg
+            with patch.object(process_owner.sys, "platform", "darwin"), \
+                    patch.object(process_owner, "_darwin_group_members", return_value=(owner.pid,), side_effect=query), \
+                    patch.object(os, "killpg", wraps=real_killpg) as group:
+                result = owner.close()
+            self.assertEqual(result["status"], "unconfirmed" if denied else "confirmed")
+            if not denied:
+                self.assertTrue(all(call.args[1] == 0 for call in group.call_args_list))
+            else:
+                self.assertIn("membership denied", str(result["errors"]))
+
+    def test_unconfirmed_probe_cannot_publish_success(self):
+        real_killpg = os.killpg
+
+        def probe(pid, sig):
+            if sig == 0:
+                raise PermissionError("probe denied")
+            return real_killpg(pid, sig)
+
+        with patch.object(os, "killpg", side_effect=probe), self.assertRaises(diff.native.CleanupFailure) as failure:
+            self.python("pass")
+        self.assertIn("probe denied", str(failure.exception))
+        self.assertTrue(failure.exception.cleanup["direct_reaped"])
+        self.assertEqual(failure.exception.cleanup["returncode"], 0)
+
+    def test_darwin_exit_observation_does_not_reap(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.addCleanup(owner.close)
+        with patch.object(process_owner.sys, "platform", "darwin"), \
+                patch.object(process_owner.select, "kqueue", create=True) as queue, \
+                patch.object(process_owner.select, "kevent", create=True), \
+                patch.multiple(process_owner.select, KQ_FILTER_PROC=1, KQ_EV_ADD=2,
+                               KQ_EV_ONESHOT=4, KQ_NOTE_EXIT=8, KQ_EV_ERROR=16, create=True):
+            control = queue.return_value.__enter__.return_value.control
+            control.return_value = []
+            self.assertFalse(owner._observe(0))
+            control.return_value = [SimpleNamespace(flags=0, fflags=8, data=0)]
+            self.assertTrue(owner._observe(0))
+            control.side_effect = ProcessLookupError(errno.ESRCH, "already exited")
+            self.assertTrue(owner._observe(0))
+            control.side_effect = PermissionError(errno.EPERM, "cannot observe")
+            with self.assertRaises(PermissionError):
+                owner._observe(0)
+        self.assertIsNone(owner.returncode)
+
+    def test_constructor_exception_after_spawn_retires_resources(self):
+        original = subprocess.Popen.__init__
+        children = []
+        primary = RuntimeError("after spawn")
+
+        def fail(process, *args, **options):
+            original(process, *args, **options)
+            children.append(process)
+            raise primary
+
+        with patch.object(subprocess.Popen, "__init__", fail), self.assertRaises(RuntimeError) as failure:
+            process_owner.ProcessOwner([sys.executable, "-c", "import time; time.sleep(60)"],
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertIs(failure.exception, primary)
+        self.assertEqual(primary.cleanup["status"], "confirmed")
+        self.assertEqual(len(children), 1)
+        self.assertEqual(children[0].returncode, -signal.SIGKILL)
+        self.assertTrue(children[0].stdout.closed and children[0].stderr.closed)
+
+    def test_detected_lost_identity_is_never_signalled(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        # Deliberately violate the exclusive-reaping precondition on our child.
+        os.waitpid(owner.pid, 0)
+        real_group = os.killpg
+
+        def group(pid, sig):
+            self.assertEqual(sig, 0)
+            return real_group(pid, sig)
+
+        with patch.object(process_owner.sys, "platform", "linux"), \
+                patch.object(os, "waitid", side_effect=ChildProcessError(), create=True), \
+                patch.object(os, "WNOWAIT", 0, create=True), \
+                patch.object(os, "WEXITED", 0, create=True), \
+                patch.object(os, "P_PID", 1, create=True), \
+                patch.object(os, "killpg", side_effect=group), patch.object(os, "kill") as kill:
+            with self.assertRaises(ChildProcessError):
+                owner.wait(0)
+            result = owner.close()
+            kill.assert_not_called()
+        self.assertEqual(result["status"], "unconfirmed")
+
+    def test_cancellation_racing_reap_cannot_signal_released_group(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        self.addCleanup(owner.close)
+        entered, requested = threading.Event(), threading.Event()
+        events = []
+        real_wait, real_group = subprocess.Popen.wait, os.killpg
+
+        def cancel():
+            if entered.wait(5):
+                requested.set()
+                owner.terminate_group()
+
+        def wait(process, *args, **options):
+            entered.set()
+            self.assertTrue(requested.wait(5))
+            result = real_wait(process, *args, **options)
+            events.append("reaped")
+            return result
+
+        def group(pid, sig):
+            if sig:
+                self.assertNotIn("reaped", events)
+            return real_group(pid, sig)
+
+        thread = threading.Thread(target=cancel)
+        thread.start()
+        try:
+            with patch.object(subprocess.Popen, "wait", wait), patch.object(os, "killpg", side_effect=group):
+                self.assertEqual(owner.wait(5), 0)
+                thread.join(5)
+                self.assertFalse(thread.is_alive())
+        finally:
+            entered.set()
+            thread.join(5)
+        self.assertEqual(owner.cleanup["status"], "confirmed")
 
 
 if __name__ == "__main__":

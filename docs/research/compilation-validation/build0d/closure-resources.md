@@ -31,3 +31,13 @@ no byte count or billing total is inferred. Local command timings and environmen
 are in [closure-validation.md](closure-validation.md). The selected final ordinary
 run has not started: add its actual unique job intervals after publication,
 including any failed observations, without overwriting these historical totals.
+
+The subsequent D04 implementation used local tests only: full differential
+controls (70 total, 69 passed and one existing filesystem-dependent skip),
+76 qualification controls, 282 compilation discovery cases, 257 summary cases,
+10 qualification scalability controls and 12 batch-accounting controls passed.
+These overlap in test inventory and are not independent qualification campaigns.
+[Exact commands, unittest durations, failures and environment](owner-validation.json)
+are retained with the disposable Linux reaper and raw logs. Native allocation
+consumption added by this work remains zero. PR #98's external merge blocked
+the planned final ordinary publication; no run was dispatched.

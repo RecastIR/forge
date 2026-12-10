@@ -1,9 +1,22 @@
 # BUILD.0d.3 — Acceptance and integration-readiness review
 
-Prepared December 10, 2026. **Not accepted; merge and INT.2b acceptance handoff
-remain blocked.** D01–D04 are pending. This report supersedes earlier pending
-summaries only as a current status report, not as approval or correction of a
-historical failure. [Decision request](maintainer-decisions.md).
+Prepared December 10, 2026. **D01–D04 approved within their recorded scopes;
+merge and INT.2b acceptance handoff remain blocked by D04 conditions.** See the
+[exact approval record](maintainer-decisions.md) and [implemented owner correction](owner-correction.md).
+Exact successor review and final ordinary qualification are outstanding. This
+report does not correct a historical failure or authorize merge.
+
+## Publication blocker: external merge
+
+A fresh GitHub REST read before publication showed PR #98 was merged by `ziflex`
+on **2026-12-10 at 13:51:31 UTC**, at original head
+`7f8601270e6b475f408456155b251c8c3323566e`, producing merge commit
+`14c470735f4421f6de1149c8076a51a7138435c7`. This agent did not merge it, push
+the correction, or dispatch ordinary CI. The original draft/unmerged publication
+requirement can no longer be fulfilled through that PR. The corrected owner,
+integrated receipts and approval records remain local pending a successor
+publication target in the same BUILD slot. No third active task was created.
+The external merge does not qualify the new owner or satisfy D04.
 
 ## Preserved qualification
 
@@ -53,10 +66,10 @@ replay omissions remain in the original reports and archives.
 
 | Risk | Evidence and remaining uncertainty | Disposition |
 | --- | --- | --- |
-| F1, intermittent correctness | Original nested failure: “Guest thread access or destruction violated its lifetime contract”; exact predicate unknown. Ordinary CI and focused sanitizer reconfiguration passed. | D01 pending; original failure remains failed. No actionable runtime defect established by this review. Never label infrastructure noise or corrected. |
-| F2, lift deadline | Historical 90.0371 s watchdog-censored failure. Latest Sanitize passed at 75.0182 s, with 14.9818 s headroom. | D02 pending; cumulative execution cost is credible, historical time distribution and individual cause unknown. |
-| Summary performance | Original four values 26.7358, 13.8613, 16.0428, 17.0148 s; median 16.5288 s. Latest pair median 24.9000 s; all-six median 20.11675 s, maximum 26.7358 s. | D03 pending for the two new values only. Descriptive observations, not a statistically controlled latency distribution. |
-| Differential process owner | Successful leader can be reaped before group signalling; retained controlled observation confirms ordering only. | D04 pending; blocking recommendation and [corrective handoff](differential-owner-handoff.md). No observed misdirected signal or leak. |
+| F1, intermittent correctness | Original nested failure: “Guest thread access or destruction violated its lifetime contract”; exact predicate unknown. Ordinary CI and focused sanitizer reconfiguration passed. | D01 approved, scoped residual risk; original failure remains failed. No actionable runtime defect established by this review. Never label infrastructure noise or corrected. |
+| F2, lift deadline | Historical 90.0371 s watchdog-censored failure. Latest Sanitize passed at 75.0182 s, with 14.9818 s headroom. | D02 approved, scoped residual risk; cumulative execution cost is credible, historical time distribution and individual cause unknown. |
+| Summary performance | Original four values 26.7358, 13.8613, 16.0428, 17.0148 s; median 16.5288 s. Latest pair median 24.9000 s; all-six median 20.11675 s, maximum 26.7358 s. | D03 approved for the two new values only. Descriptive observations, not a statistically controlled latency distribution. |
+| Differential process owner | Successful leader can be reaped before group signalling; retained controlled observation confirms ordering only. | D04 approved blocking correction; [corrective handoff](differential-owner-handoff.md). No observed misdirected signal or leak. |
 
 The complete lift case timings stay in `derived/dev-lift.json` and
 `derived/sanitize-lift.json` in the ordinary archive, with original CTest XML.
@@ -67,7 +80,7 @@ Attempts are not successful process creation or retirement counts.
 
 ## Memory and Resource Safety
 
-Production runtime and compiler sources are unchanged. Review of core
+Production runtime and compiler sources are unchanged; the differential test owner is corrected separately. Review of core
 `withInstance`, thread creation/removal, Win32 last-error access and sleep, and
 the runtime test agrees with the [previous lifetime analysis](failure-localization.md):
 each access/removal is locked, retirement between set/get is legal, the latch
@@ -91,19 +104,21 @@ authorized. Lift and summary retain every oracle, historical validation and the
 
 1. The original successful tested merge remains immutable historical evidence.
 2. The integrated evidence chain and this amendment change research records
-   only; source applicability is checked separately by [verify-closure.py](verify-closure.py).
-   All eighteen active contracts are unchanged. An owner correction would
-   invalidate this evidence-only assessment and require reviewed successors.
+   only at `b9b27c0`. The subsequent owner correction changes test infrastructure
+   and thirteen active observation contracts. Original source applicability is
+   therefore historical, not final-head qualification. The five managed contracts
+   are unchanged; exact successors require explicit review.
 3. No ordinary workflow on this amended revision has run. It is **not run**,
    not passed or skipped. Historic evidence does not satisfy that requirement.
 4. The maintainer selected one final ordinary CI run after all final changes
    in this task's December 10 publication-policy reply. The visible ruleset
    only prohibits deletion/non-fast-forward updates; classic branch protection
    was inaccessible (403). Do not infer absent requirements. Keep existing CI
-   and protections, publish once decisions/corrections are settled, and verify
+   and protections, publish once decisions and implementation changes are settled, and verify
    the final head, tested merge, all required stages and aggregate gate.
 
-PR #98 stays draft and unmerged. Do not push an intermediate head merely to
+The original instruction was to keep PR #98 draft and unmerged; the external
+merge above supersedes that achievable state. Do not push an intermediate head merely to
 start CI. Record eventual final-run results in the PR and existing evidence
 authority with precise source applicability; do not mislabel an evidence-only
 receipt amendment as the tested commit. A final failure or incomplete required
@@ -114,8 +129,8 @@ stage blocks integration. No additional dedicated native experiments.
 **Accepted BUILD revision: none yet.** Candidate implementation is `7f860127`;
 the final evidence/correction revision and final-head CI receipt remain pending.
 INT.2b may inspect the ordinary and focused receipts above, but must not treat
-this review as BUILD acceptance. Required closure: D01–D04, any blocking owner
-correction and successor review, final ordinary CI, and publication of all
+this review as BUILD acceptance. Required closure: fulfilment of approved D01–D04 conditions, exact owner
+successor review, final ordinary CI, and publication of all
 acceptance evidence in PR #98. Do not expand the affected differential path
 onto self-hosted macOS until corrected or independently established safe.
 No INT.3 and no third active development task. Merge requires separate authority.

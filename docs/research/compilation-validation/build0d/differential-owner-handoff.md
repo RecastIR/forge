@@ -2,7 +2,9 @@
 
 ## Finding and priority
 
-**Blocking recommendation, D04 pending.** `tests/differential/native.py` owns
+**Historical finding; D04 blocking correction approved December 10, 2026.**
+The [correction](owner-correction.md) is implemented locally and awaits exact
+successor review and native qualification. This section describes the old owner. `tests/differential/native.py` owns
 subprocess groups through `supervised`, `kill_group` and `ActiveProcesses`.
 `command_status` and `execute` can reap the leader using `wait()` before
 `supervised` requests SIGKILL on its numeric group. The Darwin EPERM branch

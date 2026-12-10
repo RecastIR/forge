@@ -1,4 +1,5 @@
 """Read-only BUILD.0d.3 receipt and source-applicability audit; not qualification."""
+import argparse
 import hashlib
 import io
 import json
@@ -38,6 +39,9 @@ def archive(name, manifest, expected):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--owner-correction", action="store_true")
+    correction = parser.parse_args().owner_correction
     assert git("rev-parse", HEAD + "^{tree}") == git("rev-parse", MERGE + "^{tree}")
     assert git("rev-parse", ORDINARY + "^") == HEAD
     assert git("rev-parse", FOCUSED + "^") == ORDINARY
@@ -48,8 +52,12 @@ def main():
     ]:
         subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
     changed = git("diff", "--name-only", HEAD, "--", ".", ":(exclude)docs/research/compilation-validation/build0d").splitlines()
-    assert not changed, changed
-    assert not git("diff", HEAD, "--", "runtime", "compiler", "tests", ".github", "cmake")
+    permitted = {"tests/differential/native.py", "tests/differential/process_owner.py",
+                 "tests/differential/test_differential.py", "tests/differential/README.md",
+                 "tests/differential/qualification-associations.json",
+                 "tests/differential/qualification-baseline.json"} if correction else set()
+    assert set(changed) <= permitted, changed
+    assert not git("diff", HEAD, "--", "runtime", "compiler", ".github", "cmake")
     ordinary = json.loads((HERE / "ordinary-48538871675-manifest.json").read_text())
     focused = json.loads((HERE / "f1-48547316321-manifest.json").read_text())
     assert ordinary["head"] == focused["tested_source"] == HEAD
@@ -117,12 +125,28 @@ def main():
     affected = [c["id"] for c in associations["observation_contracts"]
                 if c["id"] in active_ids and "tests/differential/native.py" in c["sources"]]
     assert len(affected) == 13
-    print(json.dumps({"status": "passed", "scope": "receipt integrity and evidence-only source applicability; not native qualification",
+    if correction:
+        original = json.loads(git("show", HEAD + ":tests/differential/qualification-associations.json"))
+        current = {c["id"]: c for c in associations["observation_contracts"]}
+        assert all(current[c["id"]] == c for c in original["observation_contracts"])
+        transitions = json.loads((HERE / "owner-contract-transitions.json").read_text())
+        assert len(transitions["transitions"]) == 13
+        for row in transitions["transitions"]:
+            for side in ("from", "to"):
+                value = current[row[side + "_id"]]
+                digest = hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                assert digest == row[side + "_sha256"]
+            for path, digest in current[row["to_id"]]["sources"].items():
+                assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    scope = ("historical receipt integrity; corrected owner requires fresh native qualification" if correction
+             else "receipt integrity and evidence-only source applicability; not native qualification")
+    print(json.dumps({"status": "passed", "scope": scope,
                       "reviewed_source": HEAD, "tested_merge": MERGE,
                       "evidence_parent": FOCUSED, "archives": receipts,
                       "historical_archive_identities_verified": historical,
                       "active_contracts": active, "differential_owner_contracts": affected,
-                      "pending_decisions": ["BUILD0D-D01", "BUILD0D-D02", "BUILD0D-D03", "BUILD0D-D04"]}, indent=2))
+                      "pending_decisions": [] if correction else ["BUILD0D-D01", "BUILD0D-D02", "BUILD0D-D03", "BUILD0D-D04"],
+                      "remaining_conditions": ["exact successor review", "final ordinary CI", "final publication"] if correction else []}, indent=2))
 
 
 if __name__ == "__main__":

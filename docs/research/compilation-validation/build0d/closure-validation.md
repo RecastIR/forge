@@ -1,4 +1,4 @@
-# BUILD.0d.3 local validation and limitations
+# BUILD.0d.3 evidence-only checkpoint validation and limitations
 
 December 10, 2026, Linux x86-64 Cloud workspace, Python 3.12. This is an
 evidence/documentation review; no production code, workflow, selection,
@@ -39,3 +39,5 @@ Review of final scope must keep the ordinary and focused evidence in the final
 PR, decisions pending until explicitly approved, historical failures failed,
 and all original archive bytes unchanged. Owner correction and reviewed contract
 successors remain blocking follow-up work in the existing BUILD slot.
+
+This is the historical `b9b27c0` checkpoint. See [owner-correction.md](owner-correction.md) and [owner-validation.json](owner-validation.json) for subsequent correction validation; D01–D04 are now approved within their scopes.

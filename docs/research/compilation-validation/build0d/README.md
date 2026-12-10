@@ -1,13 +1,15 @@
 # BUILD.0d — Compilation qualification cost and reliability
 
-## BUILD.0d.3 — Acceptance review, decisions pending
+## BUILD.0d.3 — Decisions approved; owner qualification pending
 
 The [closure review](closure.md) integrates the successful ordinary and focused
 receipts and records the [maintainer decisions required](maintainer-decisions.md),
 [differential-owner corrective handoff](differential-owner-handoff.md),
 [local validation](closure-validation.md) and [resource accounting](closure-resources.md).
-No residual risk has been accepted by this task assignment. Merge and INT.2b
-acceptance handoff remain blocked; PR #98 stays draft. Earlier checkpoints below
+D01–D04 were explicitly approved in the subsequent maintainer reply; the
+[owner correction](owner-correction.md) still needs exact successor review and
+native qualification. Merge and INT.2b acceptance handoff remain blocked; PR #98 was externally merged before this correction was published; see the
+[publication blocker](closure.md#publication-blocker-external-merge). Earlier checkpoints below
 retain their original scopes and outcomes.
 
 ## BUILD.0d.2 — Qualification remains open
