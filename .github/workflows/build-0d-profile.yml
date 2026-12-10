@@ -1,0 +1,133 @@
+name: BUILD.0d.1 matched native summary measurements
+
+# This diagnostic branch is separate from the PR and ordinary workflow.
+# Only its first update from the reviewed evidence checkpoint is eligible.
+on:
+  push:
+    branches: ['research/build-0d-native-48457315159']
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  profile:
+    if: github.repository == 'RecastIR/forge' && github.event.before == '81d4b1e0b17845429a0c382af11793e32cc13806' && github.run_attempt == 1
+    name: Matched native summary
+    runs-on: macos-26
+    timeout-minutes: 15
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      EVIDENCE: build/tmp/b0d/evidence
+      DRIVER: docs/research/compilation-validation/build0d/profile_campaign.py
+    steps:
+      - name: Start the allocation clock
+        run: |
+          echo "FORGE_FIRST_STEP=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.10'
+          architecture: arm64
+      - name: Record the allocation, plan and runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$EVIDENCE"
+          python -B "$DRIVER" --plan
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" > "$EVIDENCE/initial-jobs.json"
+          python -B - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+          root = Path(os.environ['EVIDENCE'])
+          job, = json.loads((root / 'initial-jobs.json').read_text())['jobs']
+          started = int(datetime.datetime.fromisoformat(job['started_at']).timestamp())
+          if not job.get('runner_id') or job['head_sha'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('Runner identity not confirmed')
+          with open(os.environ['GITHUB_ENV'], 'a') as stream:
+              print('FORGE_STARTED_SECONDS=' + str(min(started, int(os.environ['FORGE_FIRST_STEP']))), file=stream)
+          PY
+      - name: Validate the native host
+        run: |
+          python -B cmake/ci_host.py record | tee "$EVIDENCE/host.json"
+          python -B - <<'PY'
+          import json, os, platform, subprocess, sys
+          from pathlib import Path
+          root = Path(os.environ['EVIDENCE'])
+          host = json.loads((root / 'host.json').read_text())
+          observed = {k: os.getenv(k) for k in ('GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_REF', 'RUNNER_NAME', 'RUNNER_ARCH', 'FORGE_STARTED_SECONDS')}
+          observed.update(python=platform.python_version(), implementation=platform.python_implementation(),
+                          interpreter=sys.executable, git=subprocess.check_output(['git','--version'], text=True).strip(),
+                          cmake_version=host['cmake'].splitlines()[0])
+          expected = dict(os='26.7.2', os_build='25G332', image_version='20261130.0538.1', cpu=3,
+                          memory=7516192768, python='3.12.10', git='git version 2.56.1', implementation='CPython',
+                          profile_sha256='4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76',
+                          cmake_version='cmake version 4.5.1')
+          actual = host | observed
+          (root / 'environment.json').write_text(json.dumps(actual, indent=2) + '\n')
+          mismatch = {k: (v, actual.get(k)) for k,v in expected.items() if actual.get(k) != v}
+          if mismatch:
+              raise SystemExit(f'Environment mismatch (expected, observed) {mismatch}')
+          PY
+      - name: Prepare two independent frozen sources and capture histories
+        timeout-minutes: 5
+        run: |
+          git fetch --no-tags origin \
+            2eeb9ebf71a980068490abc70602b061ef30b84e \
+            177c453b4dca0a7f27564e66b593a573ac11a276 \
+            673631e7b10f39d49969e6c7e7625307581adc48 \
+            a36f45fc547cafec611944129648a08d11ed9e95
+          for role in before reviewed; do
+            target="build/tmp/b0d/$role"
+            revision=cc591629aa864ebe3d7fdba9ea71fc079ccfc401
+            if [[ "$role" == reviewed ]]; then
+              revision=fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184
+            fi
+            git clone --local --no-hardlinks --no-checkout "$GITHUB_WORKSPACE" "$target"
+            git -C "$target" checkout --detach "$revision"
+            git -C "$target" rev-parse HEAD 'HEAD^{tree}' > "$EVIDENCE/$role-source.txt"
+          done
+      - name: Measure six serial complete suites
+        run: |
+          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+            "$(command -v python)" -B "$DRIVER" 2>&1 | tee "$EVIDENCE/campaign.log"
+      - name: Retire private checkouts and index receipts
+        if: always()
+        run: |
+          mkdir -p "$EVIDENCE"
+          python3 -B - <<'PY'
+          import hashlib, json, os, shutil, time
+          from pathlib import Path
+          root = Path(os.environ['EVIDENCE'])
+          start = time.time()
+          errors = {}
+          for role in ['before','reviewed']:
+              target = root.parent / role
+              if target.exists():
+                  try:
+                      shutil.rmtree(target)
+                  except OSError as exc:
+                      errors[role] = str(exc)
+          (root / 'retirement.json').write_text(json.dumps(dict(started=start, finished=time.time(), errors=errors)) + '\n')
+          hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in sorted(root.rglob('*')) if p.is_file()}
+          (root / 'sha256.json').write_text(json.dumps(hashes, indent=2) + '\n')
+          if errors:
+              raise SystemExit(str(errors))
+          PY
+      - name: Preserve observations and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: build0d1-summary-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/tmp/b0d/evidence/
+          if-no-files-found: error
+          retention-days: 30
