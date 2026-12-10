@@ -7,6 +7,8 @@ import signal
 import stat
 import struct
 import sys
+import time
+from types import MappingProxyType
 import unicodedata
 import unittest
 
@@ -1247,19 +1249,30 @@ class WritableCode(Case):
                         "tail jump requires immutable target code"),
     }
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Only the pristine fixture's input coordinates are common. Each oracle
+        # still analyzes its own image, including every permission mutation.
+        started = time.monotonic()
+        print("lift fixture WritableCode start", file=sys.stderr, flush=True)
+        fixture = FIXTURES / "writable-code.exe"
+        cls.original = fixture.read_bytes()
+        module = cls().report(fixture)["modules"][0]
+        cls.exports = MappingProxyType({name: int(entry["rva"], 16) for entry in module["exports"]
+                                        for name in entry["names"]})
+        cls.section_rvas = MappingProxyType({row["name"]: int(row["rva"], 16) for row in module["sections"]})
+        cls.permissions = MappingProxyType({row["name"]: row["permissions"] for row in module["sections"]})
+        print(f"lift fixture WritableCode end wall={time.monotonic() - started:.4f}s", file=sys.stderr, flush=True)
+
     def setUp(self):
         super().setUp()
-        self.original = (FIXTURES / "writable-code.exe").read_bytes()
         self.layout = Layout(self.original)
-        module = self.report(FIXTURES / "writable-code.exe")["modules"][0]
-        self.exports = {name: int(entry["rva"], 16) for entry in module["exports"]
-                        for name in entry["names"]}
-        self.sections = {section["name"]: section for section in module["sections"]}
 
     def image(self, writable):
         data = bytearray(self.original)
         if writable:
-            flags = self.layout.section_header(int(self.sections[writable]["rva"], 16)) + 36
+            flags = self.layout.section_header(self.section_rvas[writable]) + 36
             struct.pack_into("<I", data, flags, self.layout.u32(flags) | IMAGE_SCN_MEM_WRITE)
         image = self.dir / "writable-code.exe"
         image.write_bytes(data)
@@ -1273,12 +1286,15 @@ class WritableCode(Case):
         return p, output
 
     def test_permissions_are_independent_evidence(self):
-        self.assertEqual(self.sections[".wcode"]["permissions"], "r-x")
-        self.assertEqual(self.sections[".text"]["permissions"], "r-x")
-        self.assertEqual(self.sections[".data"]["permissions"], "rw-")
+        self.assertEqual(self.permissions[".wcode"], "r-x")
+        self.assertEqual(self.permissions[".text"], "r-x")
+        self.assertEqual(self.permissions[".data"], "rw-")
         for root, target, _, _ in self.INVENTORY.values():
             section = self.layout.section_header(self.exports[target or root])
-            self.assertEqual(section, self.layout.section_header(int(self.sections[".wcode"]["rva"], 16)))
+            self.assertEqual(section, self.layout.section_header(self.section_rvas[".wcode"]))
+        pristine = (FIXTURES / "writable-code.exe").read_bytes()
+        self.assertNotEqual(self.image(".wcode").read_bytes(), pristine)
+        self.assertEqual(self.image(None).read_bytes(), pristine)
 
     def test_immutable_code_is_admitted(self):
         image = self.image(None)
@@ -1416,10 +1432,56 @@ class WritableCode(Case):
                 self.assertTrue(observed.writable_code)
 
 
+class LiftResult(unittest.TextTestResult):
+    """Flush whole progress lines so a CTest timeout retains the current case."""
+    attempts = 0
+
+    @classmethod
+    def audit(cls, event, _args):
+        if event == "subprocess.Popen":
+            cls.attempts += 1
+
+    def startTestRun(self):
+        super().startTestRun()
+        self.begin = time.monotonic()
+        self.initial_attempts = self.attempts
+
+    def stopTestRun(self):
+        super().stopTestRun()
+        print(f"lift total wall={time.monotonic() - self.begin:.4f}s "
+              f"direct_attempts={self.attempts - self.initial_attempts}", file=self.stream, flush=True)
+
+    def startTest(self, test):
+        # Avoid TextTestResult's unfinished "... " prefix while paths are logged.
+        unittest.TestResult.startTest(self, test)
+        self.started = time.monotonic()
+        self.cpu = os.times()
+        self.before = self.attempts
+        print(f"lift start +{self.started - self.begin:.4f}s {test.id()}", file=self.stream, flush=True)
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is None and isinstance(test, WritableCode):
+            print(f"lift path +{time.monotonic() - self.started:.4f}s direct_attempts={self.attempts - self.before} "
+                  f"{subtest.id()}", file=self.stream, flush=True)
+
+    def stopTest(self, test):
+        super().stopTest(test)
+        end = time.monotonic()
+        cpu = os.times()
+        children = (cpu.children_user - self.cpu.children_user) + (cpu.children_system - self.cpu.children_system)
+        print(f"lift end +{end - self.begin:.4f}s wall={end - self.started:.4f}s child_cpu={children:.4f}s "
+              f"direct_attempts={self.attempts - self.before}", file=self.stream, flush=True)
+
+
 if __name__ == "__main__":
     # WritableCode runs with Lift, so the CTest registration that observation contracts bind stays unchanged.
     cases = {"discovery": (Discovery,), "lift": (Lift, WritableCode)}[SUITE]
     loader = unittest.defaultTestLoader
     suite = unittest.TestSuite(loader.loadTestsFromTestCase(case) for case in cases)
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    result_class = LiftResult if SUITE == "lift" else unittest.TextTestResult
+    if SUITE == "lift":
+        # The hook lives only in this suite's dedicated Python process.
+        sys.addaudithook(LiftResult.audit)
+    result = unittest.TextTestRunner(verbosity=2, resultclass=result_class).run(suite)
     sys.exit(not result.wasSuccessful())
