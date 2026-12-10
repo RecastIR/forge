@@ -1,0 +1,531 @@
+{
+  "artifacts": [
+    {
+      "archive_bytes": 11066198,
+      "archive_retained_in_bundle": false,
+      "archive_sha256": "a9765bee88a78bf71bb3f767d99049b03746eda3a5fd35519157d7c18db79adc",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16346183230/zip",
+      "expires_at": "2026-12-16T23:23:08Z",
+      "github_digest": "sha256:a9765bee88a78bf71bb3f767d99049b03746eda3a5fd35519157d7c18db79adc",
+      "id": 16346183230,
+      "name": "native-timings-dev-a1",
+      "retained_members": [
+        {
+          "bytes": 3810,
+          "member": "exec-retirement/run-a5vt7ttm/producer.json",
+          "path": "16346183230/exec-retirement/run-a5vt7ttm/producer.json",
+          "sha256": "9caf5a62dd96f083410a0be3be42690e515edd9870128f977939a301eb3a89b2"
+        },
+        {
+          "bytes": 75456,
+          "member": "inventory.json",
+          "path": "16346183230/inventory.json",
+          "sha256": "903afc3468ec5b54f1896f10340745faaf82f2e4cd6d229a3d52fc7111b6ffdd"
+        },
+        {
+          "bytes": 2621,
+          "member": "producer.json",
+          "path": "16346183230/producer.json",
+          "sha256": "efe2cc1da8c92bd237059f405e27e71899d32783ba0df522ee424b17944162ec"
+        },
+        {
+          "bytes": 622648,
+          "member": "required-tests.xml",
+          "path": "16346183230/required-tests.xml",
+          "sha256": "0f1c44dd37b2d8f29e476a808a6947b98216023e652e3072bc63062153cd8075"
+        },
+        {
+          "bytes": 133,
+          "member": "stages.tsv",
+          "path": "16346183230/stages.tsv",
+          "sha256": "53643bc15a47aa5852cfe65903e2b02a27f6d3b523f659433c60be953bfa0294"
+        }
+      ],
+      "run_id": 48425406448
+    },
+    {
+      "archive_bytes": 127218,
+      "archive_retained_in_bundle": true,
+      "archive_sha256": "2659e54d202d5eb808834d1102a646747d083a1610e9446672cef75664d9bece",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16344554966/zip",
+      "expires_at": "2026-12-16T23:32:38Z",
+      "github_digest": "sha256:2659e54d202d5eb808834d1102a646747d083a1610e9446672cef75664d9bece",
+      "id": 16344554966,
+      "name": "native-diagnostics-sanitize-a1",
+      "retained_members": [
+        {
+          "bytes": 670121,
+          "member": "sanitize/Testing/Temporary/LastTest.log",
+          "path": "16344554966/sanitize/Testing/Temporary/LastTest.log",
+          "sha256": "17ce590bea3da07e16cb5e02ba201641c6272d36d7fcbbba23ecf42651f87f40"
+        },
+        {
+          "bytes": 35,
+          "member": "sanitize/Testing/Temporary/LastTestsFailed.log",
+          "path": "16344554966/sanitize/Testing/Temporary/LastTestsFailed.log",
+          "sha256": "2dc9faf7977318fdf4640663f336d2e3c0dcc760a073927abc6544c8e440a6b3"
+        },
+        {
+          "bytes": 619626,
+          "member": "sanitize/required-tests.xml",
+          "path": "16344554966/sanitize/required-tests.xml",
+          "sha256": "5e5a23cb811832be1de7289180da147c7c3e6e46e3fafca763f9a635ffde30ab"
+        }
+      ],
+      "run_id": 48425406448
+    },
+    {
+      "archive_bytes": 129146,
+      "archive_retained_in_bundle": true,
+      "archive_sha256": "92c03804c45e3ffe17700e96b5314579c39d0d714f4ca379469e9890021d8f08",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16352197235/zip",
+      "expires_at": "2026-12-17T00:43:59Z",
+      "github_digest": "sha256:92c03804c45e3ffe17700e96b5314579c39d0d714f4ca379469e9890021d8f08",
+      "id": 16352197235,
+      "name": "native-diagnostics-dev-a1",
+      "retained_members": [
+        {
+          "bytes": 677231,
+          "member": "dev/Testing/Temporary/LastTest.log",
+          "path": "16352197235/dev/Testing/Temporary/LastTest.log",
+          "sha256": "ef601989f64aa885c016bbb1fe6cde05c7485c2b7c8cadd2b21fac58b4544e1a"
+        },
+        {
+          "bytes": 35,
+          "member": "dev/Testing/Temporary/LastTestsFailed.log",
+          "path": "16352197235/dev/Testing/Temporary/LastTestsFailed.log",
+          "sha256": "2dc9faf7977318fdf4640663f336d2e3c0dcc760a073927abc6544c8e440a6b3"
+        },
+        {
+          "bytes": 626523,
+          "member": "dev/required-tests.xml",
+          "path": "16352197235/dev/required-tests.xml",
+          "sha256": "7e924d3b74aa91cd7f6fb4584ef8826065a1244ac975115c3f065071884338be"
+        }
+      ],
+      "run_id": 48438425888
+    },
+    {
+      "archive_bytes": 32882894,
+      "archive_retained_in_bundle": false,
+      "archive_sha256": "9833709975ea23c305c483ecdc1ff3c9bdce540f3d902888edc907093f083a1e",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16352094271/zip",
+      "expires_at": "2026-12-17T00:54:48Z",
+      "github_digest": "sha256:9833709975ea23c305c483ecdc1ff3c9bdce540f3d902888edc907093f083a1e",
+      "id": 16352094271,
+      "name": "native-timings-sanitize-a1",
+      "retained_members": [
+        {
+          "bytes": 3856,
+          "member": "exec-retirement/run-522v7y9z/producer.json",
+          "path": "16352094271/exec-retirement/run-522v7y9z/producer.json",
+          "sha256": "da1b78a365127ccf4f4dbe0a886d9ed7d5b4c2a39bfb3912518c4d341748b333"
+        },
+        {
+          "bytes": 78869,
+          "member": "inventory.json",
+          "path": "16352094271/inventory.json",
+          "sha256": "0c977a9d8c5661f5e3eae61230141f739c6641faf6ccce6a1f1bf5c3eb9d29ae"
+        },
+        {
+          "bytes": 2601,
+          "member": "producer.json",
+          "path": "16352094271/producer.json",
+          "sha256": "f4ff137065cfc81f0273f1181050fa5db806546a31167bdc6e4b0aaf5433cce5"
+        },
+        {
+          "bytes": 632257,
+          "member": "required-tests.xml",
+          "path": "16352094271/required-tests.xml",
+          "sha256": "18d60679676fb239498a5bf7d2825b160012959e8800329a4cfd5cec8cacc1b7"
+        },
+        {
+          "bytes": 158,
+          "member": "stages.tsv",
+          "path": "16352094271/stages.tsv",
+          "sha256": "77c53c786b0c4ab9cdbde243bd9d468f26fa05db46d5e8d2988cf684c8ffd4ca"
+        }
+      ],
+      "run_id": 48438425888
+    },
+    {
+      "archive_bytes": 11067992,
+      "archive_retained_in_bundle": false,
+      "archive_sha256": "8d2cd5e11b76468765012cb687e623c583a8d82cca2e48e4b3a1b78e63c40d68",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16345589654/zip",
+      "expires_at": "2026-12-16T23:28:13Z",
+      "github_digest": "sha256:8d2cd5e11b76468765012cb687e623c583a8d82cca2e48e4b3a1b78e63c40d68",
+      "id": 16345589654,
+      "name": "native-timings-dev-a1",
+      "retained_members": [
+        {
+          "bytes": 3772,
+          "member": "exec-retirement/run-9a_8ajxw/producer.json",
+          "path": "16345589654/exec-retirement/run-9a_8ajxw/producer.json",
+          "sha256": "5197b254ed98b9e7a9dc1567d4f2a8b16ede407ad55908c11caf36e2ea4dc9b5"
+        },
+        {
+          "bytes": 77430,
+          "member": "inventory.json",
+          "path": "16345589654/inventory.json",
+          "sha256": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884"
+        },
+        {
+          "bytes": 2621,
+          "member": "producer.json",
+          "path": "16345589654/producer.json",
+          "sha256": "b9aa145080b923f1f9fe312b4e8ca0ea7a4687b40a5d872925d565478c37dc95"
+        },
+        {
+          "bytes": 632024,
+          "member": "required-tests.xml",
+          "path": "16345589654/required-tests.xml",
+          "sha256": "262bcb6e3e58ebe1948d481a691bad419b2d3254f1dc16b4e13099d2aae9da19"
+        },
+        {
+          "bytes": 133,
+          "member": "stages.tsv",
+          "path": "16345589654/stages.tsv",
+          "sha256": "37dd80ce02d703ad1521dc0ea9de37c365fa8b5ca3d5615c3fc19d3df14f3a62"
+        }
+      ],
+      "run_id": 48426558754
+    },
+    {
+      "archive_bytes": 32882560,
+      "archive_retained_in_bundle": false,
+      "archive_sha256": "bc4fb6e23dba0ddf7fe93470f4dc87eb796269e527b2a892590b5bd4d6fb50bc",
+      "download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16348302669/zip",
+      "expires_at": "2026-12-16T23:52:26Z",
+      "github_digest": "sha256:bc4fb6e23dba0ddf7fe93470f4dc87eb796269e527b2a892590b5bd4d6fb50bc",
+      "id": 16348302669,
+      "name": "native-timings-sanitize-a1",
+      "retained_members": [
+        {
+          "bytes": 3818,
+          "member": "exec-retirement/run-0m0jhze7/producer.json",
+          "path": "16348302669/exec-retirement/run-0m0jhze7/producer.json",
+          "sha256": "ac888014ab9dd9ec6682dd54061270920e5d778c0671f1afcda01fc7c703b88b"
+        },
+        {
+          "bytes": 78869,
+          "member": "inventory.json",
+          "path": "16348302669/inventory.json",
+          "sha256": "0c977a9d8c5661f5e3eae61230141f739c6641faf6ccce6a1f1bf5c3eb9d29ae"
+        },
+        {
+          "bytes": 2601,
+          "member": "producer.json",
+          "path": "16348302669/producer.json",
+          "sha256": "a456c533cc8d457c8dcbd70e1c1191daa5462e26ca32e4eedbac085effdcdf41"
+        },
+        {
+          "bytes": 632258,
+          "member": "required-tests.xml",
+          "path": "16348302669/required-tests.xml",
+          "sha256": "0dbf68eff40c057d0b402be47c9f343ac5e1726ca7cd0dcadb08eb895334b966"
+        },
+        {
+          "bytes": 157,
+          "member": "stages.tsv",
+          "path": "16348302669/stages.tsv",
+          "sha256": "1fe2edc56e87f350959888d1e1fb4a26c39afce28df83ced4ffb19a9d7f06f70"
+        }
+      ],
+      "run_id": 48426558754
+    }
+  ],
+  "members": [
+    {
+      "bytes": 6888,
+      "path": "0476ca01e6f2a508dec56ed28c8ab5f6dc2f8c00-compilation-tree.json",
+      "sha256": "b6637defd98035b50ad472448af02017df7f4d2a581f6df84593ab72802e479a"
+    },
+    {
+      "bytes": 211111,
+      "path": "148642986487.log",
+      "sha256": "e2256c3139b0dc06e5b4c1055adc217a4b3cf3f8d3af8ec0d2af0235da310bf8"
+    },
+    {
+      "bytes": 334859,
+      "path": "148642986789.log",
+      "sha256": "bb86eaed23c68cebbe8b5bc96b9f1542538ec0b13ddd472401df662611fbdddf"
+    },
+    {
+      "bytes": 335627,
+      "path": "148693591100.log",
+      "sha256": "84d5c411f4e99190c61b4cb70c0aafe9ff9d38b89e6e905ff63befa00eee767d"
+    },
+    {
+      "bytes": 211734,
+      "path": "148693591384.log",
+      "sha256": "3b5200c06ed8a9e36079a07436ae14c62ef8a12e5d330f87d83201a102d74493"
+    },
+    {
+      "bytes": 316109,
+      "path": "148739505637.log",
+      "sha256": "d910003f5c9d33a7779637b48129c7b82fca4f4070fd53639dfd96f921bcb141"
+    },
+    {
+      "bytes": 194601,
+      "path": "148739505660.log",
+      "sha256": "a77a13209a7498bc56956c5d1bf62d9fab528d85f71a7c23877015e65d24536a"
+    },
+    {
+      "bytes": 214772,
+      "path": "148744493185.log",
+      "sha256": "57073b728eceaa161c0bd2ca71cdbff7cc4763ce44d58d80d0582f01654b3ec2"
+    },
+    {
+      "bytes": 343193,
+      "path": "148744493268.log",
+      "sha256": "50f97234f6eba830f317b20e32e7e0a7e8a6fa4dd0ff5fe4cbc81e2f1f92f950"
+    },
+    {
+      "bytes": 78723,
+      "path": "148759267894.log",
+      "sha256": "cb14952e3054585430ab58d5d823ef3151da451e4e7fc71a153f4ef1b1aa62e2"
+    },
+    {
+      "bytes": 220179,
+      "path": "148785348707.log",
+      "sha256": "b8f83cda720e84941e9e762ac506ef1733a740623246ebff95783bd36e40c1d9"
+    },
+    {
+      "bytes": 213026,
+      "path": "148785348762.log",
+      "sha256": "719062ee0e24c76e0a3add63524822b9c7959628815db9b7afd364b5cf9f41a4"
+    },
+    {
+      "bytes": 79053,
+      "path": "148803262796.log",
+      "sha256": "efc6ec62a87177cea3b49591bcaa03558dccfa0f465a7b694f9de8023ca9c270"
+    },
+    {
+      "bytes": 670121,
+      "path": "16344554966/sanitize/Testing/Temporary/LastTest.log",
+      "sha256": "17ce590bea3da07e16cb5e02ba201641c6272d36d7fcbbba23ecf42651f87f40"
+    },
+    {
+      "bytes": 35,
+      "path": "16344554966/sanitize/Testing/Temporary/LastTestsFailed.log",
+      "sha256": "2dc9faf7977318fdf4640663f336d2e3c0dcc760a073927abc6544c8e440a6b3"
+    },
+    {
+      "bytes": 619626,
+      "path": "16344554966/sanitize/required-tests.xml",
+      "sha256": "5e5a23cb811832be1de7289180da147c7c3e6e46e3fafca763f9a635ffde30ab"
+    },
+    {
+      "bytes": 127218,
+      "path": "16344554966.zip",
+      "sha256": "2659e54d202d5eb808834d1102a646747d083a1610e9446672cef75664d9bece"
+    },
+    {
+      "bytes": 3772,
+      "path": "16345589654/exec-retirement/run-9a_8ajxw/producer.json",
+      "sha256": "5197b254ed98b9e7a9dc1567d4f2a8b16ede407ad55908c11caf36e2ea4dc9b5"
+    },
+    {
+      "bytes": 77430,
+      "path": "16345589654/inventory.json",
+      "sha256": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884"
+    },
+    {
+      "bytes": 2621,
+      "path": "16345589654/producer.json",
+      "sha256": "b9aa145080b923f1f9fe312b4e8ca0ea7a4687b40a5d872925d565478c37dc95"
+    },
+    {
+      "bytes": 632024,
+      "path": "16345589654/required-tests.xml",
+      "sha256": "262bcb6e3e58ebe1948d481a691bad419b2d3254f1dc16b4e13099d2aae9da19"
+    },
+    {
+      "bytes": 133,
+      "path": "16345589654/stages.tsv",
+      "sha256": "37dd80ce02d703ad1521dc0ea9de37c365fa8b5ca3d5615c3fc19d3df14f3a62"
+    },
+    {
+      "bytes": 3810,
+      "path": "16346183230/exec-retirement/run-a5vt7ttm/producer.json",
+      "sha256": "9caf5a62dd96f083410a0be3be42690e515edd9870128f977939a301eb3a89b2"
+    },
+    {
+      "bytes": 75456,
+      "path": "16346183230/inventory.json",
+      "sha256": "903afc3468ec5b54f1896f10340745faaf82f2e4cd6d229a3d52fc7111b6ffdd"
+    },
+    {
+      "bytes": 2621,
+      "path": "16346183230/producer.json",
+      "sha256": "efe2cc1da8c92bd237059f405e27e71899d32783ba0df522ee424b17944162ec"
+    },
+    {
+      "bytes": 622648,
+      "path": "16346183230/required-tests.xml",
+      "sha256": "0f1c44dd37b2d8f29e476a808a6947b98216023e652e3072bc63062153cd8075"
+    },
+    {
+      "bytes": 133,
+      "path": "16346183230/stages.tsv",
+      "sha256": "53643bc15a47aa5852cfe65903e2b02a27f6d3b523f659433c60be953bfa0294"
+    },
+    {
+      "bytes": 3818,
+      "path": "16348302669/exec-retirement/run-0m0jhze7/producer.json",
+      "sha256": "ac888014ab9dd9ec6682dd54061270920e5d778c0671f1afcda01fc7c703b88b"
+    },
+    {
+      "bytes": 78869,
+      "path": "16348302669/inventory.json",
+      "sha256": "0c977a9d8c5661f5e3eae61230141f739c6641faf6ccce6a1f1bf5c3eb9d29ae"
+    },
+    {
+      "bytes": 2601,
+      "path": "16348302669/producer.json",
+      "sha256": "a456c533cc8d457c8dcbd70e1c1191daa5462e26ca32e4eedbac085effdcdf41"
+    },
+    {
+      "bytes": 632258,
+      "path": "16348302669/required-tests.xml",
+      "sha256": "0dbf68eff40c057d0b402be47c9f343ac5e1726ca7cd0dcadb08eb895334b966"
+    },
+    {
+      "bytes": 157,
+      "path": "16348302669/stages.tsv",
+      "sha256": "1fe2edc56e87f350959888d1e1fb4a26c39afce28df83ced4ffb19a9d7f06f70"
+    },
+    {
+      "bytes": 3856,
+      "path": "16352094271/exec-retirement/run-522v7y9z/producer.json",
+      "sha256": "da1b78a365127ccf4f4dbe0a886d9ed7d5b4c2a39bfb3912518c4d341748b333"
+    },
+    {
+      "bytes": 78869,
+      "path": "16352094271/inventory.json",
+      "sha256": "0c977a9d8c5661f5e3eae61230141f739c6641faf6ccce6a1f1bf5c3eb9d29ae"
+    },
+    {
+      "bytes": 2601,
+      "path": "16352094271/producer.json",
+      "sha256": "f4ff137065cfc81f0273f1181050fa5db806546a31167bdc6e4b0aaf5433cce5"
+    },
+    {
+      "bytes": 632257,
+      "path": "16352094271/required-tests.xml",
+      "sha256": "18d60679676fb239498a5bf7d2825b160012959e8800329a4cfd5cec8cacc1b7"
+    },
+    {
+      "bytes": 158,
+      "path": "16352094271/stages.tsv",
+      "sha256": "77c53c786b0c4ab9cdbde243bd9d468f26fa05db46d5e8d2988cf684c8ffd4ca"
+    },
+    {
+      "bytes": 677231,
+      "path": "16352197235/dev/Testing/Temporary/LastTest.log",
+      "sha256": "ef601989f64aa885c016bbb1fe6cde05c7485c2b7c8cadd2b21fac58b4544e1a"
+    },
+    {
+      "bytes": 35,
+      "path": "16352197235/dev/Testing/Temporary/LastTestsFailed.log",
+      "sha256": "2dc9faf7977318fdf4640663f336d2e3c0dcc760a073927abc6544c8e440a6b3"
+    },
+    {
+      "bytes": 626523,
+      "path": "16352197235/dev/required-tests.xml",
+      "sha256": "7e924d3b74aa91cd7f6fb4584ef8826065a1244ac975115c3f065071884338be"
+    },
+    {
+      "bytes": 129146,
+      "path": "16352197235.zip",
+      "sha256": "92c03804c45e3ffe17700e96b5314579c39d0d714f4ca379469e9890021d8f08"
+    },
+    {
+      "bytes": 46158,
+      "path": "48398325448-jobs.json",
+      "sha256": "b2e66cca3680a7ba5d6244f467702454b06eff612da4dbb55ea738a038e91ac6"
+    },
+    {
+      "bytes": 11744,
+      "path": "48398325448-run.json",
+      "sha256": "bebfe66b0ecabaa6870c6a10829237aa92c470d3dbc5d10ac5b0a864f9942b6a"
+    },
+    {
+      "bytes": 45502,
+      "path": "48412475259-jobs.json",
+      "sha256": "d09c18b6dd08effa83e3d6ccefc45f6a77e080c43db3ec43475192a05913773f"
+    },
+    {
+      "bytes": 14307,
+      "path": "48412475259-run.json",
+      "sha256": "a323cde94d11aa76ed184c977162f574ff8716545f8f82cd60898a527269cfef"
+    },
+    {
+      "bytes": 20324,
+      "path": "48425406448-artifacts.json",
+      "sha256": "c12c25d8130f2b4838b5b7a838f8d4693b36fb54afcdc7c632dde39f6559c499"
+    },
+    {
+      "bytes": 42029,
+      "path": "48425406448-jobs.json",
+      "sha256": "0146d618853a94580a1f447ace5272522158908d94b2a97e204a7e842760c8fa"
+    },
+    {
+      "bytes": 12194,
+      "path": "48425406448-run.json",
+      "sha256": "1b8ddbc300e45bb6392b8076f73a0c4b69c0926377af3e729f32864e272a64e1"
+    },
+    {
+      "bytes": 26894,
+      "path": "48426558754-artifacts.json",
+      "sha256": "c80d580277b06b039921ab3d16920df133a8e5d3d1c02f11918d93d59363ac42"
+    },
+    {
+      "bytes": 45855,
+      "path": "48426558754-jobs.json",
+      "sha256": "1237b52fac8fd2b13f646a7621b694161dd05f13a4e3665ce4cb2fbfb76efbfb"
+    },
+    {
+      "bytes": 11718,
+      "path": "48426558754-run.json",
+      "sha256": "b0f746f5b3d806ac42f385c40a188be667b5af8cd22558a9af7438c770b77347"
+    },
+    {
+      "bytes": 18974,
+      "path": "48438425888-artifacts.json",
+      "sha256": "849d6710cbb29df3da4bf81f4e873eca934ff5108e70297e7777914c79f83e82"
+    },
+    {
+      "bytes": 42590,
+      "path": "48438425888-jobs.json",
+      "sha256": "91b75a0d88d1da7c4bc55b7435b77ab4fc2745a252a4cf3f16eb10b3e783d045"
+    },
+    {
+      "bytes": 12192,
+      "path": "48438425888-run.json",
+      "sha256": "47fe4d3e8d39413edd363bf1d0efca7de564a700b3197d8572a925176d8ef74f"
+    },
+    {
+      "bytes": 25051,
+      "path": "authoritative-hosted-suite-inventory.txt",
+      "sha256": "fce764b258c18a11b7093efd1538a05b744c099a712f032c909ad1dcc7a4c001"
+    },
+    {
+      "bytes": 6888,
+      "path": "d827b80919cb776dd08b473cc8f2b180ca3be337-compilation-tree.json",
+      "sha256": "b6637defd98035b50ad472448af02017df7f4d2a581f6df84593ab72802e479a"
+    },
+    {
+      "bytes": 51265,
+      "path": "hosted-comparison.json",
+      "sha256": "385c494c1852116a5ab088b79a35b0ccf56c76fed19b5a224eb0254f3c975751"
+    },
+    {
+      "bytes": 369414,
+      "path": "recent-runs.json",
+      "sha256": "316c9f0dc04e36ef8bd36d7854d5957766ed7fbc59e1a273bea9a18632ef6a9f"
+    }
+  ],
+  "purpose": "SHA-256 receipt index for BUILD.0d historical investigation; no qualification outcome is asserted"
+}

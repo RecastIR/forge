@@ -12,16 +12,16 @@ import contextlib
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
+from types import MappingProxyType
 import unittest
 from unittest import mock
 
 import contracts
-from evidence_fixtures import completion, synthetic_build1a_history_sources, write_json, write_native_experiment, write_rows
+from evidence_fixtures import (GitFixture, completion, native_records, synthetic_build1a_history_sources,
+                               write_json, write_native_experiment, write_rows)
 import summarize
 import verify
 
@@ -392,14 +392,35 @@ class SummaryTests(unittest.TestCase):
                 self.assertFalse(result["large_application_scenarios"]["series"])
 
 
+class CaptureHistoryFixture:
+    """Class-owned immutable inputs, copied before any capture test can mutate them."""
+
+    def __init__(self, cleanup):
+        temporary = tempfile.TemporaryDirectory()
+        cleanup(temporary.cleanup)
+        self.history = GitFixture(Path(temporary.name) / "history")
+        self.history.initialize()
+        manifest = native_records()[0]
+        self.producer_names = frozenset(manifest["producer_sha256"]) | frozenset(contracts.BUILD1A_PRODUCERS)
+        sources = synthetic_build1a_history_sources(self.producer_names)
+        sources.update({"compiler/probe.cpp": b"baseline compiler\n",
+                        "tests/CMakeLists.txt": b"add_executable(driver driver.cpp)\n"})
+        self.sources = MappingProxyType(sources)
+        self.baseline = self.history.commit(self.sources, "audited baseline")
+        self.revision = self.history.commit({"compiler/probe.cpp": b"measured compiler\n"}, "capture")
+
+
 class CaptureVerifierTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.history_fixture = CaptureHistoryFixture(cls.addClassCleanup)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.repository = self.root / "history"
-        self.repository.mkdir()
-        self.git("-c", "init.defaultBranch=main", "init", "-q")
+        self.history_fixture.history.restore(self.repository)
         self.workflow = ".github/workflows/compilation-scalability-native.yml"
         self.directory = self.root / "capture"
         self.manifest, rows, _ = write_native_experiment(self.directory)
@@ -419,20 +440,17 @@ class CaptureVerifierTests(unittest.TestCase):
         patch = mock.patch.object(contracts, "hosted_matrix_contract", side_effect=fixture_matrix_contract)
         patch.start()
         self.addCleanup(patch.stop)
-        producer_names = set(self.manifest["producer_sha256"]) | set(contracts.BUILD1A_PRODUCERS)
+        producer_names = self.history_fixture.producer_names
         # Synthetic captures use the reviewed BUILD.1a source bytes and explicit
         # release records. Today's compiler cannot replace that pinned contract.
-        sources = {name: raw.decode() for name, raw in synthetic_build1a_history_sources(producer_names).items()}
-        sources.update({"compiler/probe.cpp": "baseline compiler\n",
-                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n"})
-        self.baseline = self.commit(sources, "audited baseline")
-        self.revision = self.commit({"compiler/probe.cpp": "measured compiler\n"}, "capture")
+        sources = self.history_fixture.sources
+        self.baseline, self.revision = self.history_fixture.baseline, self.history_fixture.revision
         self.manifest.update({
             "schema": "forge.compilation-experiment.v1", "measurement_revision": self.revision,
             "audited_baseline": self.baseline, "native_darwin_arm64": True,
             "run_id": "123", "run_attempt": "2", "git_status": {"returncode": 0, "stdout": ""},
             "source_sha256": dict(contracts.BUILD1A_SOURCE_CONTRACT),
-            "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"].encode()).hexdigest()
+            "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
                                 for name in producer_names}})
         (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
         from test_profile_compatibility import release_record
@@ -463,21 +481,10 @@ class CaptureVerifierTests(unittest.TestCase):
         self.refresh_capture()
 
     def git(self, *args):
-        environment = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
-                       "GIT_AUTHOR_NAME": "Forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
-                       "GIT_COMMITTER_NAME": "Forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid"}
-        return subprocess.run(["git", "-C", str(self.repository), *args], env=environment,
-                              capture_output=True, check=True, text=True,
-                              timeout=contracts.GIT_TIMEOUT_SECONDS).stdout.strip()
+        return GitFixture(self.repository).git(*args).decode()
 
     def commit(self, files, message):
-        for name, text in files.items():
-            path = self.repository / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", message)
-        return self.git("rev-parse", "HEAD")
+        return GitFixture(self.repository).commit({name: text.encode() for name, text in files.items()}, message)
 
     def refresh_capture(self):
         self.capture["retained_file_sha256"] = {
