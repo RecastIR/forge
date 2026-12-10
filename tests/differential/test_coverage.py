@@ -21,7 +21,7 @@ import coverage_report as coverage
 import differential as diff
 import native_oracles
 from lift_evidence_fixtures import add_lift_stream, configured
-from lift_inventory import PREFIX
+from lift_inventory import PREFIX, inventory as lift_inventory
 from evidence import native_tools
 from test_differential import ArtifactSetup
 from test_native_differential import mandatory_tests, run_mandatory
@@ -967,6 +967,33 @@ fi''')):
                    CTEST_PARALLEL_LEVEL="1", PRESET_CALL=str(repo / "make-call"), JUNIT_FIXTURE=str(fixture),
                    FAIL_RELEASE="no", OMIT_RELEASE_REPORT="no")
         return repo, tools / "test-forge.sh", env
+
+    def test_lift_partition_rejects_a_duplicate_assignment(self):
+        groups = lift_inventory()
+        groups["lift_general"].update(groups["lift_cyclic_state"])
+        with patch.object(Path, "read_bytes", return_value=json.dumps(groups).encode()):
+            with self.assertRaisesRegex(ValueError, "duplicate case assignment"):
+                lift_inventory()
+
+    def test_lift_runner_rejects_new_discovery_and_real_unittest_skips(self):
+        directory = diff.SUITE.parent / "integration"
+        runner = str(directory / "test_functions.py")
+        for mutation, message in (
+                ("unittest.TestLoader.getTestCaseNames = lambda self, cls: ['test_unassigned']",
+                 "discovery differs"),
+                ("unittest.TestCase._callSetUp = lambda self: self.skipTest('mandatory control')", "skipped")):
+            with self.subTest(mutation=mutation):
+                # The cyclic case is intercepted before its first command, so
+                # these controls require neither built PE images nor a compiler.
+                code = ("import runpy,sys,unittest\n" + mutation +
+                        "\nsys.path.insert(0, sys.argv.pop(1))\nsys.argv.pop(0)\n"
+                        "runpy.run_path(sys.argv[0], run_name='__main__')")
+                result = subprocess.run([sys.executable, "-B", "-c", code, str(directory), runner,
+                                         "lift_cyclic_state", "/unused/forge", "/unused/fixtures", "/unused/readobj"],
+                                        text=True, capture_output=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertNotIn('lift record ["complete"', result.stderr)
 
     def test_preset_launcher_scope(self):
         repo, script, env = self.preset_environment()
