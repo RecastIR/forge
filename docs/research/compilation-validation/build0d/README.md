@@ -8,8 +8,9 @@ receipts and records the [maintainer decisions required](maintainer-decisions.md
 [local validation](closure-validation.md) and [resource accounting](closure-resources.md).
 D01–D04 were explicitly approved in the subsequent maintainer reply; the
 [owner correction](owner-correction.md) still needs exact successor review and
-native qualification. Merge and INT.2b acceptance handoff remain blocked; PR #98 was externally merged before this correction was published; see the
-[publication blocker](closure.md#publication-blocker-external-merge). Earlier checkpoints below
+native qualification. Merge and INT.2b acceptance handoff remain blocked; PR #98 was externally merged before this correction was published. The
+maintainer authorized a successor draft PR in the same BUILD slot; see the
+[publication checkpoint](publication.md). Earlier checkpoints below
 retain their original scopes and outcomes.
 
 ## BUILD.0d.2 — Qualification remains open

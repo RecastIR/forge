@@ -6,7 +6,7 @@ merge and INT.2b acceptance handoff remain blocked by D04 conditions.** See the
 Exact successor review and final ordinary qualification are outstanding. This
 report does not correct a historical failure or authorize merge.
 
-## Publication blocker: external merge
+## Historical publication blocker: external merge
 
 A fresh GitHub REST read before publication showed PR #98 was merged by `ziflex`
 on **2026-12-10 at 13:51:31 UTC**, at original head
@@ -16,7 +16,9 @@ the correction, or dispatch ordinary CI. The original draft/unmerged publication
 requirement can no longer be fulfilled through that PR. The corrected owner,
 integrated receipts and approval records remain local pending a successor
 publication target in the same BUILD slot. No third active task was created.
-The external merge does not qualify the new owner or satisfy D04.
+The external merge does not qualify the new owner or satisfy D04. The later
+maintainer reply “Yes please” authorizes the [successor publication](publication.md)
+and one final ordinary run in the same BUILD slot.
 
 ## Preserved qualification
 

@@ -106,3 +106,6 @@ requirement can no longer be fulfilled through that PR. The corrected owner,
 integrated receipts and approval records remain local pending a successor
 publication target in the same BUILD slot. No third active task was created.
 The external merge does not qualify the new owner or satisfy D04.
+
+The publication-target blocker was subsequently resolved by the maintainer
+authorizing a new draft PR and one final ordinary run; see [publication.md](publication.md).
