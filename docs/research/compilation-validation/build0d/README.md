@@ -1,5 +1,13 @@
 # BUILD.0d — Compilation qualification cost and reliability
 
+## BUILD.0d.2 — Qualification remains open
+
+The [failure investigation](failure-localization.md) covers the nested
+runtime assertion, [lift work inventory](lift-inventory.md), Linux controls,
+preserved evidence and scoped performance recommendation. The [PR](https://github.com/RecastIR/forge/pull/98)
+records subsequent publication checks and maintainer decisions. The sections
+below retain the earlier assessments in their original context.
+
 ## Authorized profiling complete, acceptance still blocked
 
 The [authorized native campaign](profile-48532833683.md) ran all six planned

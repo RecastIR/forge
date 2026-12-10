@@ -22,5 +22,9 @@
   "profile-analysis-48532833683.zip": {
     "bytes": 303205,
     "sha256": "108d7a710f02fdd2ace60092474fc1b8ff9b6cfba087632bffb87a897973ca5e"
+  },
+  "local-failure-controls.zip": {
+    "bytes": 21180,
+    "sha256": "61a3331f3cee674135491a07ec8628dac3af8de3182c649872e8740b0b35f14f"
   }
 }
