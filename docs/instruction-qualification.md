@@ -753,3 +753,43 @@ campaigns with exact inputs, fresh references, independent baseline/O2 records,
 failure replay and measured cost tiers. Its new domains remain supplemental;
 adoption into reviewed observations requires the existing transition mechanism. These
 tasks extend the current owners; CPU.3b is not a prerequisite universal framework.
+
+<a id="int2-proposed-reporting-precision"></a>
+<a id="int2-reporting-precision"></a>
+
+## INT.2 accepted reporting precision
+
+**Accepted on December 9, 2026 (EST), within INT2-D09/D10's documented scopes
+and exclusions; INT-R009/R011.** The
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+supersedes only the pending reporting/investigation status in the
+[prepared amendment](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/instruction-qualification.md#int2-proposed-reporting-precision).
+CPU-D9, association ownership, observed form scopes, predecessor contracts,
+reviewed transitions and all existing gates remain unchanged. The accepted
+cross-owner vocabulary is documented in the existing
+[evidence contract](research/evidence-revisions.md#int2-accepted-cross-owner-reporting-and-restoration-contract).
+It does not create a second instruction qualification authority, qualify a new
+claim or authorize dependency narrowing.
+
+Keep implementation admission, observation/sequence claims, instruction-form
+claims and application claims distinct. A passed named projection does not
+qualify all effects or encodings admitted by a selector. Historical support
+inventories and supplemental Linux/randomized campaigns cannot stand in for
+required macOS ARM64/reference configurations. Source-current structural
+associations alone consume no execution evidence.
+
+INT.2 records exact completed-run producer identities, thirteen ordinary and
+five managed selections, environment applicability and outstanding obligations in
+[qualification reconciliation](research/architecture-integration/int2/qualification-reconciliation.md).
+That analytical record never rebinds earlier observations to later revisions.
+A new CI.4c observation contract retains its predecessor and requires applicable
+execution; unchanged production code does not erase observer/build changes.
+
+Observe contract-transition fan-out and review/runner cost before revising
+source scopes. Shared immutable identities or derived indices may reduce
+storage duplication without reducing the dependency set. A narrower recipe/
+fixture boundary must retain every relevant semantic, observer, compiler,
+configuration and build dependency and pass relevant-change controls before
+separate owner approval. D10 accepts investigation, not removal or narrowing of
+current dependencies. No registry migration, validator or CI-gate change is made
+here; required execution and any consumer-specific implementation remain open.

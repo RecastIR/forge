@@ -652,7 +652,7 @@ and C lacks consumers. Pass an owned immutable admitted view to the recovery
 owner; derive the same MC settings through the x86 specialization. Retain the
 shared operand/proof path and legitimate ISA constants. Add no register engine,
 feature selector or native-target dependency.
-[Full alternatives](../guest-architecture.md#alternatives-and-recommendation)
+[Full alternatives](../guest-architecture.md#alternatives-and-accepted-scope)
 
 **Acceptance, owner and dependencies.** Accept D explicitly; compiler target/
 admission, recovery and lifting owners implement it after HOST's seam lands.
