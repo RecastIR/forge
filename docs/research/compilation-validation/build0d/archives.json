@@ -10,5 +10,9 @@
   "native-receipts.zip": {
     "bytes": 6242458,
     "sha256": "65074903c86bbe47c88c49b7a72cc10861ad4aeedde1f218455d289eee2a2244"
+  },
+  "publication-48464197662.zip": {
+    "bytes": 1669806,
+    "sha256": "ee4c6aaab26824fd117fae621b071f7f50e437b4bc9bff468e4a64d7fee1a747"
   }
 }
