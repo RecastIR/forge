@@ -413,6 +413,7 @@ class ArtifactTests(ArtifactSetup):
         for code, options, outcome, original in (
                 ("pass", {}, "completed", 0),
                 ("raise SystemExit(7)", {}, "harness_error", 7),
+                ("raise SystemExit(42)", {"require_zero": False}, "nonzero_exit", 42),
                 ("import os; os.kill(os.getpid(), 15)", {}, "signaled", -signal.SIGTERM),
                 (sleeper, {"timeout": 0}, "timeout", None),
                 ("import os; os.write(1, b'xx'); " + sleeper, {"limit": 1}, "output_limit", None)):
@@ -1560,6 +1561,31 @@ with (work / 'lock').open('w') as lock:
                 self.assertTrue(all(call.args[1] == 0 for call in group.call_args_list))
             else:
                 self.assertIn("membership denied", str(result["errors"]))
+
+    def test_darwin_descendants_settle_before_leader_reap(self):
+        owner = process_owner.ProcessOwner([sys.executable, "-c", "pass"])
+        self.addCleanup(owner.close)
+        self.assertTrue(owner._observe(5))
+        owner._exited = True
+        events = []
+
+        def members(pid):
+            events.append("members")
+            return (pid,) if events.count("members") == 3 else (pid, pid + 1)
+
+        def signal_group(pid, sig):
+            events.append("signal" if sig else "absence")
+            if not sig:
+                self.assertIsNotNone(owner.returncode)
+                raise ProcessLookupError()
+
+        with patch.object(process_owner.sys, "platform", "darwin"), \
+                patch.object(process_owner, "_darwin_group_members", side_effect=members), \
+                patch.object(os, "killpg", side_effect=signal_group):
+            cleanup = owner.close()
+            owner.terminate_group()
+        self.assertEqual(events, ["members", "signal", "members", "members", "absence"])
+        self.assertEqual(cleanup["status"], "confirmed")
 
     def test_unconfirmed_probe_cannot_publish_success(self):
         real_killpg = os.killpg

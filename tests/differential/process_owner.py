@@ -52,6 +52,7 @@ class ProcessOwner:
         self._exited = False
         self.cancelled = False
         self._signals_finished = False
+        self._group_had_descendants = False
         self._errors = []
         self.cleanup = None
         owner = self
@@ -170,13 +171,16 @@ class ProcessOwner:
             sole_exited = False
             if self._exited and sys.platform == "darwin":
                 try:
-                    sole_exited = _darwin_group_members(self.pid) == (self.pid,)
+                    members = _darwin_group_members(self.pid)
+                    sole_exited = members == (self.pid,)
+                    self._group_had_descendants = any(pid != self.pid for pid in members)
                 except Exception as error:
                     self._errors.append(f"Darwin group membership: {error}")
             if not sole_exited:
                 self._send("killpg", os.killpg, self.pid, signal.SIGKILL)
             # Also covers a constructor exception before setsid completed.
             self._send("kill", os.kill, self.pid, signal.SIGKILL)
+            self._signals_finished = True
 
     def close(self):
         with self._lock, cleanup_stops():
@@ -189,7 +193,15 @@ class ProcessOwner:
                                      "errors": self._errors}
             try:
                 self._terminate_group()
-                self._signals_finished = True
+                # On Darwin a retiring orphan can leave a zombie-only group
+                # after leader reap. Keep its identity reserved while known
+                # descendants settle, within the original cleanup budget.
+                if self._group_had_descendants and not self._errors:
+                    try:
+                        while time.monotonic() < deadline and _darwin_group_members(self.pid) != (self.pid,):
+                            time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+                    except Exception as error:
+                        self._errors.append(f"Darwin group settlement: {error}")
                 try:
                     result["returncode"] = self._process.wait(timeout=max(0, deadline - time.monotonic()))
                     result["direct_reaped"] = True

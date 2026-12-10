@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "4b56495848c1ffdddc0ba36caed4eed1b941ed626624ea866dbb8a26a95089ce"
+      "contract_sha256": "89bce06a92ee0972662f164664e40c3a84eee2c0b9e2b486c81a0fb6ed7f0069"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "80a0b31e4fa2437fe7691b5af5cbeee665201749723f4f295431eb52185b3b7a"
+      "contract_sha256": "0feffa67190dcdb5db84340f1f8ca011c29937e92b93edd8fbeac653048fdab2"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "cbb4ff6630c31181b6d59e3639899f0e52fa9aee79a9397dad169578dea05a09"
+      "contract_sha256": "73cce55a1af38d547fbc027d78ef7efe1ae211722b546157941ba0a3eccddec9"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "da44b2d02e4920a9d2bd5137d04cfc2600b16f98f49e6e810dab37a36528d4db"
+      "contract_sha256": "a3c7bf752860488fe60693fd002255b99ec3d3cbced8a14b25b5042f5ec6ba0b"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "5004f91b51076f30db5764f33c1f38793171099bf75bb7925b39c3f0a32134ea"
+      "contract_sha256": "57a72ac4835605ba8df1b45a2440c115e7bef495f3039aeb7c91c71aa9165cf6"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "09e8583a9ef49ffaff9054c2d5e45617da7227a7856d41255f42bb6524879614"
+      "contract_sha256": "272d129e0eb4b51364279f7d7bb768226fc3ae6820ca0469d4f5429b90f5d825"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "546bcff861a74fbfc0b9be4935246be56bc44c78fe770818a181dea1f2c55057"
+      "contract_sha256": "1f7359aadd3d53ffeca9e80cba575458037d22a7ecf30abcc80d42347cd13c91"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "f79fd680dafeaf2ae96c79a8c9fab97e667a3839682ea3e2a2c7110c48fab3e4"
+      "contract_sha256": "dc31898de4edfd04026eb43ecbb8baa64695700408c16c02649cc8d72e4eeb7a"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "20f000cc18fe0a9137e22c1a67d47e1f9018e9ba3b3b64b4f0dbe0ac4a034441"
+      "contract_sha256": "69f2daed5da254f2dbdcfaf5b54ac30cdb38cc3023a5e367e637be75fc530aba"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "b2c16e0994795b70d073db68857f74992edc13a1f14285ae3bddd3f038f81d56"
+      "contract_sha256": "e90f395a27f9b36c9b5a290cc5429a4bca63f9ea3d57cd8b9de1eebd5f76da65"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "3993602bfcdb4ea4457fcab9b0142be23514231bdfbe983e35381e69e498dd7d"
+      "contract_sha256": "ca20428eb44a7154f91e559bfa8f58c359e41d542ff089ce7017b536d8e340e1"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
@@ -71,27 +71,27 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "cc2fd1d07e825348f0b4cd025138219f01c395f6f5cde76c0e65450d9faa0f24"
+      "contract_sha256": "9c68917bf947f55882238e75837e2d58a62f9f8702ce11c0591df7f891e10223"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "01c64e759be9c6cefc9c63651c696fce2129a827d7a50f25201fa111e05d9cea"
+      "contract_sha256": "96ce237caba9771eb9774b411c33161cf293584bbcea864cf383a6ecbe5bbbc5"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "2d385315fd93c9035447ec1c9d9d6f577a2e746a70a6530e90234b1014dce76f"
+      "contract_sha256": "62b37d886dc53a81af8db9915d58572eed0ad5258ca06a2e90dc2118f02d1e6f"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "e964e903738344ee6b3e3fb60a307ab17b44523b61129c2169713ca477f6eea1"
+      "contract_sha256": "86d59bc345569c853820738fa64401ca620c1396e2f789ad82a364d5c4cc5732"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "c815f94eb6bfb5639fd165d72f4314bf7964bea3c2a85f2ecdf0dcc3f00bc51a"
+      "contract_sha256": "3ee3b4791dbbf87079584e3c686e4013808bfa270b7de705c91d6dd5f242eebd"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "cb642763653f739a0c07ff93a8339c7efbde43f77af0dda97bec7bbc22939b81"
+      "contract_sha256": "ed0d79e87be42937cf5c8232f0cfedfcc0045e995ccf06f7c481c9b70549e9ff"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
@@ -103,7 +103,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "c4292bccabc0dcfa43beee842615b1ecd53b46716448dd6d12605830eef8fc50"
+      "contract_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0"
     }
   ],
   "changes": [
@@ -3622,6 +3622,330 @@
       "from_sha256": "f5025ceb45645b4d4315f791ac09c3fd448ab47be252b8f88d358f0aeadc7e63",
       "to_sha256": "c4292bccabc0dcfa43beee842615b1ecd53b46716448dd6d12605830eef8fc50",
       "reason": "BUILD.0d.3a preserves the observed command outcome independently of retirement through native reporting and requires confirmed cleanup for qualification. Inputs, fixtures, configurations, comparisons and observation obligations are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "4b56495848c1ffdddc0ba36caed4eed1b941ed626624ea866dbb8a26a95089ce",
+      "to_sha256": "89bce06a92ee0972662f164664e40c3a84eee2c0b9e2b486c81a0fb6ed7f0069",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "33cc8e60225033315ccbc91235df49e3d9e6613e095cc28d36c05f49f89c0034",
+      "to_sha256": "89bce06a92ee0972662f164664e40c3a84eee2c0b9e2b486c81a0fb6ed7f0069",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "9cb592a4e940b24e29a0409beb181290925007b77fba37fbc8012f78acc45dc6",
+      "to_sha256": "89bce06a92ee0972662f164664e40c3a84eee2c0b9e2b486c81a0fb6ed7f0069",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "80a0b31e4fa2437fe7691b5af5cbeee665201749723f4f295431eb52185b3b7a",
+      "to_sha256": "0feffa67190dcdb5db84340f1f8ca011c29937e92b93edd8fbeac653048fdab2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "30895b5fd01051c644a00dfc067bfdc6b0ef0ad86bfc09fc81ca0fad3de1cde7",
+      "to_sha256": "0feffa67190dcdb5db84340f1f8ca011c29937e92b93edd8fbeac653048fdab2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "9463e79a70aaa9440f9ed6832e55a6803d913a07578bf09c99c9e09ab472a194",
+      "to_sha256": "0feffa67190dcdb5db84340f1f8ca011c29937e92b93edd8fbeac653048fdab2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "cbb4ff6630c31181b6d59e3639899f0e52fa9aee79a9397dad169578dea05a09",
+      "to_sha256": "73cce55a1af38d547fbc027d78ef7efe1ae211722b546157941ba0a3eccddec9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "cafa9b58166c633d91d6f22a4bcc53dced8f29af2d38b9029aa77c19c6ab7c0f",
+      "to_sha256": "73cce55a1af38d547fbc027d78ef7efe1ae211722b546157941ba0a3eccddec9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "2e76e7d4dddd0058b84b02c0389a1f430b0c9032f37eb0f1f5a3657f9696cea7",
+      "to_sha256": "73cce55a1af38d547fbc027d78ef7efe1ae211722b546157941ba0a3eccddec9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "da44b2d02e4920a9d2bd5137d04cfc2600b16f98f49e6e810dab37a36528d4db",
+      "to_sha256": "a3c7bf752860488fe60693fd002255b99ec3d3cbced8a14b25b5042f5ec6ba0b",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "63e465c3b6508e8afbd1bb580fe8c91c66f9e6cd67b96ec99b690cfba8c3b6b4",
+      "to_sha256": "a3c7bf752860488fe60693fd002255b99ec3d3cbced8a14b25b5042f5ec6ba0b",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "c7df8a72f2d36857c749fbf2f4d7e2daeaf049dcd76e2faf3dc2ee901c5a2729",
+      "to_sha256": "a3c7bf752860488fe60693fd002255b99ec3d3cbced8a14b25b5042f5ec6ba0b",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "5004f91b51076f30db5764f33c1f38793171099bf75bb7925b39c3f0a32134ea",
+      "to_sha256": "57a72ac4835605ba8df1b45a2440c115e7bef495f3039aeb7c91c71aa9165cf6",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "16c6d0f1bc371b8fb2ea576383cefc133d968b3b09bf7d0f8dc056d21f3340d2",
+      "to_sha256": "57a72ac4835605ba8df1b45a2440c115e7bef495f3039aeb7c91c71aa9165cf6",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "a7d71938874c0a514ed3e9f030bb6b5312a6b8c6ce31542df79abd5cadc34cf9",
+      "to_sha256": "57a72ac4835605ba8df1b45a2440c115e7bef495f3039aeb7c91c71aa9165cf6",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "09e8583a9ef49ffaff9054c2d5e45617da7227a7856d41255f42bb6524879614",
+      "to_sha256": "272d129e0eb4b51364279f7d7bb768226fc3ae6820ca0469d4f5429b90f5d825",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "d09945a1f3124185567fa9abb29601f1f9252b8013a044d34fa29fd51e8dce7c",
+      "to_sha256": "272d129e0eb4b51364279f7d7bb768226fc3ae6820ca0469d4f5429b90f5d825",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "595f59cc49eb125c80f9ca0c71dd84ded22982c2a9ca8c4c6410130a02cf7275",
+      "to_sha256": "272d129e0eb4b51364279f7d7bb768226fc3ae6820ca0469d4f5429b90f5d825",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "546bcff861a74fbfc0b9be4935246be56bc44c78fe770818a181dea1f2c55057",
+      "to_sha256": "1f7359aadd3d53ffeca9e80cba575458037d22a7ecf30abcc80d42347cd13c91",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "b72a5a5ebd3336749dfb61ac374abcb50a5d40cccbd091cc9bc7a91a2bd10711",
+      "to_sha256": "1f7359aadd3d53ffeca9e80cba575458037d22a7ecf30abcc80d42347cd13c91",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "054b49eedc7ddbd76130480bf5589ed7d035b195804778937d913a1749482eaf",
+      "to_sha256": "1f7359aadd3d53ffeca9e80cba575458037d22a7ecf30abcc80d42347cd13c91",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "f79fd680dafeaf2ae96c79a8c9fab97e667a3839682ea3e2a2c7110c48fab3e4",
+      "to_sha256": "dc31898de4edfd04026eb43ecbb8baa64695700408c16c02649cc8d72e4eeb7a",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "c600e0a2049afc36717961dffed0b3b843722b4d9ffaa30983c1a2ef9d58a7eb",
+      "to_sha256": "dc31898de4edfd04026eb43ecbb8baa64695700408c16c02649cc8d72e4eeb7a",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "4e93580edc42a2c4c0d64bd6d761233abe0121a0b1872639dd72a896da90026d",
+      "to_sha256": "dc31898de4edfd04026eb43ecbb8baa64695700408c16c02649cc8d72e4eeb7a",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "20f000cc18fe0a9137e22c1a67d47e1f9018e9ba3b3b64b4f0dbe0ac4a034441",
+      "to_sha256": "69f2daed5da254f2dbdcfaf5b54ac30cdb38cc3023a5e367e637be75fc530aba",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "ddebbe70026452e65fa6d00e9441778a3c1847b60bb4e60c15ada300901bf3d3",
+      "to_sha256": "69f2daed5da254f2dbdcfaf5b54ac30cdb38cc3023a5e367e637be75fc530aba",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "46bcb7d036e6c691b5e242106395799fe9795dd957380c7ecf4db9351b80faed",
+      "to_sha256": "69f2daed5da254f2dbdcfaf5b54ac30cdb38cc3023a5e367e637be75fc530aba",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "b2c16e0994795b70d073db68857f74992edc13a1f14285ae3bddd3f038f81d56",
+      "to_sha256": "e90f395a27f9b36c9b5a290cc5429a4bca63f9ea3d57cd8b9de1eebd5f76da65",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "ec6670c7dbb0ac7ad7b14ff4654f416fd30d673fa93406b896d09535f2794b19",
+      "to_sha256": "e90f395a27f9b36c9b5a290cc5429a4bca63f9ea3d57cd8b9de1eebd5f76da65",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "779b8d2a5fd7efb6cba1e7dce35be411cacc75d28caf413b5a11bf38e1255236",
+      "to_sha256": "e90f395a27f9b36c9b5a290cc5429a4bca63f9ea3d57cd8b9de1eebd5f76da65",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "3993602bfcdb4ea4457fcab9b0142be23514231bdfbe983e35381e69e498dd7d",
+      "to_sha256": "ca20428eb44a7154f91e559bfa8f58c359e41d542ff089ce7017b536d8e340e1",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "986734608499091ac93bddd7c3e6ed2e1ca698f57d2dc54e1dad6b5878f64b59",
+      "to_sha256": "ca20428eb44a7154f91e559bfa8f58c359e41d542ff089ce7017b536d8e340e1",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "a92acf1f9499d445435bf3f724687a36525d967c2d83ff2343e062200765d50c",
+      "to_sha256": "ca20428eb44a7154f91e559bfa8f58c359e41d542ff089ce7017b536d8e340e1",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "cc2fd1d07e825348f0b4cd025138219f01c395f6f5cde76c0e65450d9faa0f24",
+      "to_sha256": "9c68917bf947f55882238e75837e2d58a62f9f8702ce11c0591df7f891e10223",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "15a75ba153296b198011327fd2353a1f35d9eae88505d241567af011276267b8",
+      "to_sha256": "9c68917bf947f55882238e75837e2d58a62f9f8702ce11c0591df7f891e10223",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "be6b87a52a1df7cd5731f022ec154e1cd9434ca7653f74b7d2eccb66663c8c85",
+      "to_sha256": "9c68917bf947f55882238e75837e2d58a62f9f8702ce11c0591df7f891e10223",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "01c64e759be9c6cefc9c63651c696fce2129a827d7a50f25201fa111e05d9cea",
+      "to_sha256": "96ce237caba9771eb9774b411c33161cf293584bbcea864cf383a6ecbe5bbbc5",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "c7cb8b90e169501b647a056295671b299a3bc7a7992ae2b2cf28c22d82e30ec0",
+      "to_sha256": "96ce237caba9771eb9774b411c33161cf293584bbcea864cf383a6ecbe5bbbc5",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "7204889a5357f6f8bc3d3afcfb5b49a50bb1b8eefeb4ee8f0aa34560ab1900d7",
+      "to_sha256": "96ce237caba9771eb9774b411c33161cf293584bbcea864cf383a6ecbe5bbbc5",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "2d385315fd93c9035447ec1c9d9d6f577a2e746a70a6530e90234b1014dce76f",
+      "to_sha256": "62b37d886dc53a81af8db9915d58572eed0ad5258ca06a2e90dc2118f02d1e6f",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "1defdac13b6ec1c52800863f72f18adee429055e0e8f2b80c498cc9856615e0e",
+      "to_sha256": "62b37d886dc53a81af8db9915d58572eed0ad5258ca06a2e90dc2118f02d1e6f",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "51425245f56efe8a3721ea1efd6aebdb1c10499e4cae9f753ae2152b45612cbd",
+      "to_sha256": "62b37d886dc53a81af8db9915d58572eed0ad5258ca06a2e90dc2118f02d1e6f",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "e964e903738344ee6b3e3fb60a307ab17b44523b61129c2169713ca477f6eea1",
+      "to_sha256": "86d59bc345569c853820738fa64401ca620c1396e2f789ad82a364d5c4cc5732",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "485c68d748f1825015685f940dab00d8bde6e0540bea9c3525578c2b7e5c7c69",
+      "to_sha256": "86d59bc345569c853820738fa64401ca620c1396e2f789ad82a364d5c4cc5732",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "e9e16f947f1f2eceb307b8be8d5a6ce6d622a2f2e2032159b22596a72453bd69",
+      "to_sha256": "86d59bc345569c853820738fa64401ca620c1396e2f789ad82a364d5c4cc5732",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "c815f94eb6bfb5639fd165d72f4314bf7964bea3c2a85f2ecdf0dcc3f00bc51a",
+      "to_sha256": "3ee3b4791dbbf87079584e3c686e4013808bfa270b7de705c91d6dd5f242eebd",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "aeec37bda422905bdfa8a722483b43bf3ccd54b3a8ce1644df626abcdc242444",
+      "to_sha256": "3ee3b4791dbbf87079584e3c686e4013808bfa270b7de705c91d6dd5f242eebd",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "f0e290bb54aacad0b02142175ea265b9390382936b6cb2600e7427fdf97f0f5e",
+      "to_sha256": "3ee3b4791dbbf87079584e3c686e4013808bfa270b7de705c91d6dd5f242eebd",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "cb642763653f739a0c07ff93a8339c7efbde43f77af0dda97bec7bbc22939b81",
+      "to_sha256": "ed0d79e87be42937cf5c8232f0cfedfcc0045e995ccf06f7c481c9b70549e9ff",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "36a447165da97effb2e785a5220889310a1f3320461dfdba331ebf8ffb71c88f",
+      "to_sha256": "ed0d79e87be42937cf5c8232f0cfedfcc0045e995ccf06f7c481c9b70549e9ff",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "437bb62c6c12a9f7548a64c94c3461d6c3bb66f222e49d4ea76c955dbe47ea81",
+      "to_sha256": "ed0d79e87be42937cf5c8232f0cfedfcc0045e995ccf06f7c481c9b70549e9ff",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "c4292bccabc0dcfa43beee842615b1ecd53b46716448dd6d12605830eef8fc50",
+      "to_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "f5025ceb45645b4d4315f791ac09c3fd448ab47be252b8f88d358f0aeadc7e63",
+      "to_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4b701da8b1f6a88236a37ce18e47f3f1fc8d5e1d3097239dd41dc53891055c0c",
+      "to_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
     }
   ],
   "observation_contracts": [
@@ -3965,6 +4289,12 @@
       "id": "ordinary.arithmetic.flag_add.build0d3a.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "7a32d4dd9dab86403126d2cbdbfc7b88b8c820067a94827c5fb0ec1575cfecdc",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.build0d3a.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "8b7c1f32fa52846c6f60317de239676da30a7b3c44a3a2b668423d40b271e376",
       "active": true
     },
     {
@@ -4085,6 +4415,12 @@
       "id": "ordinary.arithmetic.observe_add_byte.build0d3a.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "881f3e1195792a6fecd8baf36c7590b7b03cd8dfe44bea8de0fcb9ea9b128369",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.build0d3a.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "5d6cd3ccf060522752d9c8682c3a67e63f6dedb3ed46e768eff41b0dfaec28d0",
       "active": true
     },
     {
@@ -4187,6 +4523,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "4a37331a7989f70f4273a94e4c1716f79ab847a34316eb16b0505b3249e7bcf1",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "56af133ea51a49ee12984f0e5ce02c1d5287d2ff29ca3d7e644bcb4e9f41e107",
       "active": true
     },
     {
@@ -4289,6 +4631,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "0884594069ab7d64a673e61c3d75ab8d09f23ee79355a8438097d8b6d5acb45d",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "a86aacde9751273ff7993f79c957035a5497aa3f59fac2aeab63c8d3c2d77af9",
       "active": true
     },
     {
@@ -4391,6 +4739,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "0c0dc3e2f032ff7d550d7549d9a600efe76cdd03e2dab95a40fc956d3a4f75d3",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "6393f71a0b85e23bc7b560cde631bf162f5f4c8e635a00246f8d47c5406abb68",
       "active": true
     },
     {
@@ -4493,6 +4847,12 @@
       "id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "b302a4172825cff9e415152e42000cd0efd2a67ca76acac41a7d9ee51d267b9c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "f1a5f40189e9d56fbd2da37a17b084c4182ad54d63f6590c684be1ce86bff1a4",
       "active": true
     },
     {
@@ -4595,6 +4955,12 @@
       "id": "ordinary.arithmetic.sequence_alias.build0d3a.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "4500d250a18f262e5d85c044d1bd8c0acc35dfa990541ff97da612a21990c036",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "eaf67a366196e62c68aa827facd2b2cd7d3cf1dc7793369b4082ecad17451d2d",
       "active": true
     },
     {
@@ -4679,6 +5045,12 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "146a460178da085700743f8e5adde9faf450ddc3bfd18637bc60019b51b58a2d",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "f5c9912c242713e73cc5bab4deae527d36fa41120732eb8c1cf8da6907a6d78e",
       "active": true
     },
     {
@@ -4763,6 +5135,12 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "1cfa7e9df74e0792f13226ae8618b83d0c43c2a5ca2a8a78262e5f85daf3391d",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "fade96de4aea903a86ce98300d89bffa8493ee06dc89ef6341035bf3d8173546",
       "active": true
     },
     {
@@ -4847,6 +5225,12 @@
       "id": "ordinary.arithmetic.sequence_join.build0d3a.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "dd285979f8342daaa815477c0258757fe19e9c6a788fa49551391be48dd7841a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "82b9bbe1747e7e2b8ad201b3675f3623e66208b05baae809b9eabc07d05a9659",
       "active": true
     },
     {
@@ -4931,6 +5315,12 @@
       "id": "ordinary.arithmetic.sequence_shift.build0d3a.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "f78d71089802873b5a00acf407c2a648d6d4242e316a1e228132d9ee0aa63581",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "bd6b25d17d0c34f2c2436f9bb2eb10b776181e451e9fab5f2e0132b05ba082d0",
       "active": true
     },
     {
@@ -5015,6 +5405,12 @@
       "id": "ordinary.arithmetic.sequence_stack.build0d3a.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "612821ca72472b6888b1da3f7a922ff01666a7fc9bcaf07b1045f529bfe86112",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.build0d3a.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "dbcf902862de96085d58adbaf501e4f2f2595bc5ce645d9547764bc12e021ed8",
       "active": true
     },
     {
@@ -5099,6 +5495,12 @@
       "id": "ordinary.arithmetic.shift_dword.build0d3a.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "480ca48d1dbbf9262610bb44fd0b300090321d1648d4ccc1b936850efad6ad6c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.build0d3a.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
       "active": true
     },
     {
@@ -8746,6 +9148,318 @@
       "to_id": "ordinary.arithmetic.shift_dword.build0d3a.v1",
       "to_sha256": "480ca48d1dbbf9262610bb44fd0b300090321d1648d4ccc1b936850efad6ad6c",
       "reason": "BUILD.0d.3a preserves the observed command outcome independently of retirement through native reporting and requires confirmed cleanup for qualification. Inputs, fixtures, configurations, comparisons and observation obligations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.ci4c1.v1",
+      "from_sha256": "43960770db5eeb4fa69bf02e8abc54dce33bbf734b965666beca33c7d456e392",
+      "to_id": "ordinary.arithmetic.flag_add.build0d3a.v2",
+      "to_sha256": "8b7c1f32fa52846c6f60317de239676da30a7b3c44a3a2b668423d40b271e376",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.build0d3.v1",
+      "from_sha256": "2c054738bbf59366b258bf748eded7aa122847427cfbe497731388adf8c6b399",
+      "to_id": "ordinary.arithmetic.flag_add.build0d3a.v2",
+      "to_sha256": "8b7c1f32fa52846c6f60317de239676da30a7b3c44a3a2b668423d40b271e376",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.build0d3a.v1",
+      "from_sha256": "7a32d4dd9dab86403126d2cbdbfc7b88b8c820067a94827c5fb0ec1575cfecdc",
+      "to_id": "ordinary.arithmetic.flag_add.build0d3a.v2",
+      "to_sha256": "8b7c1f32fa52846c6f60317de239676da30a7b3c44a3a2b668423d40b271e376",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.ci4c1.v1",
+      "from_sha256": "e29c197d1e3cc7ed9e06875287cdca43e06017b52d4cceb917ba70bcfd22d2a2",
+      "to_id": "ordinary.arithmetic.observe_add_byte.build0d3a.v2",
+      "to_sha256": "5d6cd3ccf060522752d9c8682c3a67e63f6dedb3ed46e768eff41b0dfaec28d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.build0d3.v1",
+      "from_sha256": "8237eed64716e3df3a365d3f5bf27bcce03614eff7e61978f07ea02aa1b88e47",
+      "to_id": "ordinary.arithmetic.observe_add_byte.build0d3a.v2",
+      "to_sha256": "5d6cd3ccf060522752d9c8682c3a67e63f6dedb3ed46e768eff41b0dfaec28d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.build0d3a.v1",
+      "from_sha256": "881f3e1195792a6fecd8baf36c7590b7b03cd8dfe44bea8de0fcb9ea9b128369",
+      "to_id": "ordinary.arithmetic.observe_add_byte.build0d3a.v2",
+      "to_sha256": "5d6cd3ccf060522752d9c8682c3a67e63f6dedb3ed46e768eff41b0dfaec28d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.ci4c1.v1",
+      "from_sha256": "286615ce70e01280360981cdf026a23e2bf5597a7d2c392a24ce7944890f6c40",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v2",
+      "to_sha256": "56af133ea51a49ee12984f0e5ce02c1d5287d2ff29ca3d7e644bcb4e9f41e107",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
+      "from_sha256": "e593b6c73850410e2ef44225d8fcbacd46aa9ca3d848bcd2123b611958c7cf49",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v2",
+      "to_sha256": "56af133ea51a49ee12984f0e5ce02c1d5287d2ff29ca3d7e644bcb4e9f41e107",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v1",
+      "from_sha256": "4a37331a7989f70f4273a94e4c1716f79ab847a34316eb16b0505b3249e7bcf1",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.build0d3a.v2",
+      "to_sha256": "56af133ea51a49ee12984f0e5ce02c1d5287d2ff29ca3d7e644bcb4e9f41e107",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.ci4c1.v1",
+      "from_sha256": "3c01121a36cbdd5c2a0f5983cc7b1cdd8fea05372fa0608655ede3b5bf5e3726",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v2",
+      "to_sha256": "a86aacde9751273ff7993f79c957035a5497aa3f59fac2aeab63c8d3c2d77af9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
+      "from_sha256": "32784c35593823275df6cd202fab059030cf80e2436942f2e90f862e5b700d9a",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v2",
+      "to_sha256": "a86aacde9751273ff7993f79c957035a5497aa3f59fac2aeab63c8d3c2d77af9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v1",
+      "from_sha256": "0884594069ab7d64a673e61c3d75ab8d09f23ee79355a8438097d8b6d5acb45d",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.build0d3a.v2",
+      "to_sha256": "a86aacde9751273ff7993f79c957035a5497aa3f59fac2aeab63c8d3c2d77af9",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.ci4c1.v1",
+      "from_sha256": "e6b7d2e4357f6e337c1609b4db90fd19875e4a272be3a0c26bc476e9e4c37115",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v2",
+      "to_sha256": "6393f71a0b85e23bc7b560cde631bf162f5f4c8e635a00246f8d47c5406abb68",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
+      "from_sha256": "30bb7a55ad813c2f4f6eb5bac4d0370b9cc43ac00a4bc40c01a86e93244297be",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v2",
+      "to_sha256": "6393f71a0b85e23bc7b560cde631bf162f5f4c8e635a00246f8d47c5406abb68",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v1",
+      "from_sha256": "0c0dc3e2f032ff7d550d7549d9a600efe76cdd03e2dab95a40fc956d3a4f75d3",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.build0d3a.v2",
+      "to_sha256": "6393f71a0b85e23bc7b560cde631bf162f5f4c8e635a00246f8d47c5406abb68",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.ci4c1.v1",
+      "from_sha256": "6e46ac51273b0666faa7a420351640883795a807d94e985d7cf9e69f051d19d8",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v2",
+      "to_sha256": "f1a5f40189e9d56fbd2da37a17b084c4182ad54d63f6590c684be1ce86bff1a4",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
+      "from_sha256": "9f979ce494ccddf788f384ab2df73e070f25fb4026cd041d8b204b2bb39b0b2c",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v2",
+      "to_sha256": "f1a5f40189e9d56fbd2da37a17b084c4182ad54d63f6590c684be1ce86bff1a4",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v1",
+      "from_sha256": "b302a4172825cff9e415152e42000cd0efd2a67ca76acac41a7d9ee51d267b9c",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.build0d3a.v2",
+      "to_sha256": "f1a5f40189e9d56fbd2da37a17b084c4182ad54d63f6590c684be1ce86bff1a4",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.ci4c1.v1",
+      "from_sha256": "548f55845956a2ce80f73bb427ee785218a6a5116c8658c7d360493089b3cf6e",
+      "to_id": "ordinary.arithmetic.sequence_alias.build0d3a.v2",
+      "to_sha256": "eaf67a366196e62c68aa827facd2b2cd7d3cf1dc7793369b4082ecad17451d2d",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.build0d3.v1",
+      "from_sha256": "1daf725118bb006cf7d07aea467c5ea77847d609cbd43eb2e2ad48852826a546",
+      "to_id": "ordinary.arithmetic.sequence_alias.build0d3a.v2",
+      "to_sha256": "eaf67a366196e62c68aa827facd2b2cd7d3cf1dc7793369b4082ecad17451d2d",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.build0d3a.v1",
+      "from_sha256": "4500d250a18f262e5d85c044d1bd8c0acc35dfa990541ff97da612a21990c036",
+      "to_id": "ordinary.arithmetic.sequence_alias.build0d3a.v2",
+      "to_sha256": "eaf67a366196e62c68aa827facd2b2cd7d3cf1dc7793369b4082ecad17451d2d",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.ci4c1.v1",
+      "from_sha256": "d12971be82e6edd38f0c42c0e3954ee81ac78cb6cb8a709307d7be02ec7473da",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v2",
+      "to_sha256": "f5c9912c242713e73cc5bab4deae527d36fa41120732eb8c1cf8da6907a6d78e",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
+      "from_sha256": "5a8e32e7251188dd06a12db2191d5d313701121115b19a028fc655272e8da7dd",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v2",
+      "to_sha256": "f5c9912c242713e73cc5bab4deae527d36fa41120732eb8c1cf8da6907a6d78e",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v1",
+      "from_sha256": "146a460178da085700743f8e5adde9faf450ddc3bfd18637bc60019b51b58a2d",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.build0d3a.v2",
+      "to_sha256": "f5c9912c242713e73cc5bab4deae527d36fa41120732eb8c1cf8da6907a6d78e",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.ci4c1.v1",
+      "from_sha256": "27c0a32cff79c0a89e43aa9c6b4daabbccfbf6b8b7fd3db2a53c3a0ac24b7549",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v2",
+      "to_sha256": "fade96de4aea903a86ce98300d89bffa8493ee06dc89ef6341035bf3d8173546",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
+      "from_sha256": "c18a6eb63812523086c7438f0ce18189af2b053788f97ae6dce4049f726ad5d2",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v2",
+      "to_sha256": "fade96de4aea903a86ce98300d89bffa8493ee06dc89ef6341035bf3d8173546",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v1",
+      "from_sha256": "1cfa7e9df74e0792f13226ae8618b83d0c43c2a5ca2a8a78262e5f85daf3391d",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.build0d3a.v2",
+      "to_sha256": "fade96de4aea903a86ce98300d89bffa8493ee06dc89ef6341035bf3d8173546",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.ci4c1.v1",
+      "from_sha256": "2ac15e4c3dadeb098e8255af35f9ab0110d927a23184526bb9a0c8a06f0dff10",
+      "to_id": "ordinary.arithmetic.sequence_join.build0d3a.v2",
+      "to_sha256": "82b9bbe1747e7e2b8ad201b3675f3623e66208b05baae809b9eabc07d05a9659",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.build0d3.v1",
+      "from_sha256": "18b7dcd02f7996776893b30d0a48b3096f2e053a5f85b190d80896eb2e83c570",
+      "to_id": "ordinary.arithmetic.sequence_join.build0d3a.v2",
+      "to_sha256": "82b9bbe1747e7e2b8ad201b3675f3623e66208b05baae809b9eabc07d05a9659",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.build0d3a.v1",
+      "from_sha256": "dd285979f8342daaa815477c0258757fe19e9c6a788fa49551391be48dd7841a",
+      "to_id": "ordinary.arithmetic.sequence_join.build0d3a.v2",
+      "to_sha256": "82b9bbe1747e7e2b8ad201b3675f3623e66208b05baae809b9eabc07d05a9659",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.ci4c1.v1",
+      "from_sha256": "c925b3e29a861e33a45cf0ba629bb6feb86d89cbbd35d523d768f7e483efc221",
+      "to_id": "ordinary.arithmetic.sequence_shift.build0d3a.v2",
+      "to_sha256": "bd6b25d17d0c34f2c2436f9bb2eb10b776181e451e9fab5f2e0132b05ba082d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.build0d3.v1",
+      "from_sha256": "d290bac3f47acca4888ba2d48ee18e8400564f5f67e8d73f66f6126d52c2841e",
+      "to_id": "ordinary.arithmetic.sequence_shift.build0d3a.v2",
+      "to_sha256": "bd6b25d17d0c34f2c2436f9bb2eb10b776181e451e9fab5f2e0132b05ba082d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.build0d3a.v1",
+      "from_sha256": "f78d71089802873b5a00acf407c2a648d6d4242e316a1e228132d9ee0aa63581",
+      "to_id": "ordinary.arithmetic.sequence_shift.build0d3a.v2",
+      "to_sha256": "bd6b25d17d0c34f2c2436f9bb2eb10b776181e451e9fab5f2e0132b05ba082d0",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.ci4c1.v1",
+      "from_sha256": "9f36c45e3abb215db1d3a32ae7a4e6bf75dd4062d3907674f17e723c58f562c1",
+      "to_id": "ordinary.arithmetic.sequence_stack.build0d3a.v2",
+      "to_sha256": "dbcf902862de96085d58adbaf501e4f2f2595bc5ce645d9547764bc12e021ed8",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.build0d3.v1",
+      "from_sha256": "99a809a7fb7c9a027afac339f556987ef5db79de375787256a132e825fc1b886",
+      "to_id": "ordinary.arithmetic.sequence_stack.build0d3a.v2",
+      "to_sha256": "dbcf902862de96085d58adbaf501e4f2f2595bc5ce645d9547764bc12e021ed8",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.build0d3a.v1",
+      "from_sha256": "612821ca72472b6888b1da3f7a922ff01666a7fc9bcaf07b1045f529bfe86112",
+      "to_id": "ordinary.arithmetic.sequence_stack.build0d3a.v2",
+      "to_sha256": "dbcf902862de96085d58adbaf501e4f2f2595bc5ce645d9547764bc12e021ed8",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.ci4c1.v1",
+      "from_sha256": "2f86f5df90d2a3b259848701d31614ffb249908c788c50838b0c18d916337816",
+      "to_id": "ordinary.arithmetic.shift_dword.build0d3a.v2",
+      "to_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.build0d3.v1",
+      "from_sha256": "8231a5b16115b9408f991ed2770ce9d4d08f248bfa1324bc665f2dde546b663b",
+      "to_id": "ordinary.arithmetic.shift_dword.build0d3a.v2",
+      "to_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.build0d3a.v1",
+      "from_sha256": "480ca48d1dbbf9262610bb44fd0b300090321d1648d4ccc1b936850efad6ad6c",
+      "to_id": "ordinary.arithmetic.shift_dword.build0d3a.v2",
+      "to_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
+      "reason": "Bounded Darwin settlement of known descendants before leader reap and one destructive signal sequence per owner. All observation selections, independent references, comparisons and configurations are preserved."
     }
   ]
 }
