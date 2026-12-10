@@ -1,0 +1,41 @@
+DLL	symbol	IAT slot RVA (both)	binding requirement	native symbol or data cell	scope
+KERNEL32.dll	DeleteCriticalSection	0xc190	process	forge_rt_delete_critical_section	image only; outside recovered root
+KERNEL32.dll	EnterCriticalSection	0xc198	process	forge_rt_enter_critical_section	image only; outside recovered root
+KERNEL32.dll	GetLastError	0xc1a0	instance	forge_rt_get_last_error	image only; outside recovered root
+KERNEL32.dll	GetStartupInfoA	0xc1a8	process	forge_rt_get_startup_info_a	image only; outside recovered root
+KERNEL32.dll	InitializeCriticalSection	0xc1b0	process	forge_rt_initialize_critical_section	image only; outside recovered root
+KERNEL32.dll	LeaveCriticalSection	0xc1b8	process	forge_rt_leave_critical_section	image only; outside recovered root
+KERNEL32.dll	SetUnhandledExceptionFilter	0xc1c0	process	forge_rt_set_unhandled_exception_filter	image only; outside recovered root
+KERNEL32.dll	Sleep	0xc1c8	instance	forge_rt_sleep	image only; outside recovered root
+KERNEL32.dll	TlsGetValue	0xc1d0	process	forge_rt_tls_get_value	image only; outside recovered root
+KERNEL32.dll	VirtualProtect	0xc1d8	process	forge_rt_virtual_protect	image only; outside recovered root
+KERNEL32.dll	VirtualQuery	0xc1e0	process	forge_rt_virtual_query	image only; outside recovered root
+KERNEL32.dll	__C_specific_handler	0xc1e8	SEH metadata personality / no ordinary service binding	-	image only; outside recovered root
+msvcrt.dll	__getmainargs	0xc1f8	process	forge_rt_msvcrt_getmainargs	image only; outside recovered root
+msvcrt.dll	__initenv	0xc200	process CRT data	FORGE_RT_CRT_INITENV	image only; outside recovered root
+msvcrt.dll	__iob_func	0xc208	process	forge_rt_msvcrt_iob_func	image only; outside recovered root
+msvcrt.dll	__set_app_type	0xc210	process	forge_rt_msvcrt_set_app_type	image only; outside recovered root
+msvcrt.dll	__setusermatherr	0xc218	process	forge_rt_msvcrt_setusermatherr	image only; outside recovered root
+msvcrt.dll	_acmdln	0xc220	process CRT data	FORGE_RT_CRT_ACMDLN	image only; outside recovered root
+msvcrt.dll	_amsg_exit	0xc228	process	forge_rt_msvcrt_amsg_exit	image only; outside recovered root
+msvcrt.dll	_cexit	0xc230	process	forge_rt_msvcrt_cexit	image only; outside recovered root
+msvcrt.dll	_commode	0xc238	process CRT data	FORGE_RT_CRT_COMMODE	image only; outside recovered root
+msvcrt.dll	_fileno	0xc240	no function binding	-	image only; outside recovered root
+msvcrt.dll	_fmode	0xc248	process CRT data	FORGE_RT_CRT_FMODE	image only; outside recovered root
+msvcrt.dll	_initterm	0xc250	process	forge_rt_msvcrt_initterm	image only; outside recovered root
+msvcrt.dll	_onexit	0xc258	process	forge_rt_msvcrt_onexit	image only; outside recovered root
+msvcrt.dll	_setmode	0xc260	no function binding	-	image only; outside recovered root
+msvcrt.dll	abort	0xc268	process	forge_rt_msvcrt_abort	image only; outside recovered root
+msvcrt.dll	calloc	0xc270	process	forge_rt_msvcrt_calloc	image only; outside recovered root
+msvcrt.dll	exit	0xc278	process	forge_rt_msvcrt_exit	image only; outside recovered root
+msvcrt.dll	fflush	0xc280	no function binding	-	image only; outside recovered root
+msvcrt.dll	fprintf	0xc288	no function binding	-	image only; outside recovered root
+msvcrt.dll	free	0xc290	process	forge_rt_msvcrt_free	image only; outside recovered root
+msvcrt.dll	fwrite	0xc298	process	forge_rt_msvcrt_fwrite	image only; outside recovered root
+msvcrt.dll	malloc	0xc2a0	process	forge_rt_msvcrt_malloc	image only; outside recovered root
+msvcrt.dll	memcpy	0xc2a8	instance	forge_rt_msvcrt_memcpy	image only; outside recovered root
+msvcrt.dll	memset	0xc2b0	no function binding	-	image only; outside recovered root
+msvcrt.dll	signal	0xc2b8	no function binding	-	image only; outside recovered root
+msvcrt.dll	strlen	0xc2c0	instance	forge_rt_msvcrt_strlen	image only; outside recovered root
+msvcrt.dll	strncmp	0xc2c8	instance	forge_rt_msvcrt_strncmp	image only; outside recovered root
+msvcrt.dll	vfprintf	0xc2d0	process	forge_rt_msvcrt_vfprintf	image only; outside recovered root

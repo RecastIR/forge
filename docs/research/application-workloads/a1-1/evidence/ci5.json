@@ -1,0 +1,170 @@
+{
+  "base": "26a1a5cf0860b71ebe5c26213e073cd1571e7efa",
+  "producer": "dcff2634f211f7c288114670b4ae92854caf0bf5",
+  "aggregate": "48629001790-3-dcff2634f211f7c288114670b4ae92854caf0bf5",
+  "source_artifact": 16458130729,
+  "archive_sha256": "f10e6db6036b612f57289254bda22cbeb08590aaed148978c97b3a27f0e3401b",
+  "coverage_sha256": "1d32228c6199e630004a52691aef57a7e50cfae330c91c1534fcd14be128a861",
+  "producers": {
+    "debug": {
+      "run_id": "48629001790-3-dcff2634f211f7c288114670b4ae92854caf0bf5",
+      "artifact_id": "16455549590",
+      "fixture_artifact_id": "16447665946",
+      "native_tools": {
+        "forge": "69bc8612d585a25da83dca4922a3524eda40f2e50f1315e2184e0613ae4a7606",
+        "recovery_contract": "88abacdc2e0e3db88b6dd3cb30841a1afbd23033ea04e49686f124290581cad5",
+        "lift_contract": "b2daa2c50b64822245896701aaf056e378f72acb493c263354a98dfee49bfbdb"
+      }
+    },
+    "release": {
+      "run_id": "48629001790-1-dcff2634f211f7c288114670b4ae92854caf0bf5",
+      "artifact_id": "16448869653",
+      "fixture_artifact_id": "16447665946",
+      "native_tools": {
+        "forge": "d36a30c7d5b83017be76e57d46a6b582e49dabe368b5abd405da648b9e93226f",
+        "recovery_contract": "91aa1413bf22ef02cee6c66e5ff5019035a361411fb7421b2f64955d8ff022db",
+        "lift_contract": "04205458967ba2c206c7b7e709f59487f6470d92da33af90799905b4660d8b77"
+      }
+    },
+    "negative": {
+      "run_id": "48629001790-1-dcff2634f211f7c288114670b4ae92854caf0bf5",
+      "artifact_id": "16450473309",
+      "fixture_artifact_id": "16447665946",
+      "native_tools": {
+        "forge": "d36a30c7d5b83017be76e57d46a6b582e49dabe368b5abd405da648b9e93226f",
+        "recovery_contract": "91aa1413bf22ef02cee6c66e5ff5019035a361411fb7421b2f64955d8ff022db",
+        "lift_contract": "04205458967ba2c206c7b7e709f59487f6470d92da33af90799905b4660d8b77"
+      }
+    }
+  },
+  "owner_reports": {
+    "qualification": {
+      "sha256": "55a3aa769bc0436a10f8153e87346f9c53aec3b40d2c65fa33c263b4323a84c0",
+      "mode": "hosted-ordinary",
+      "forms": {
+        "x86-64.add.r8-r8.low-byte.leaf": "partial",
+        "x86-64.mov.ah-dl.leaf": "partial",
+        "x86-64.mov.ax-dx.leaf": "partial",
+        "x86-64.mov.eax-edx.leaf": "partial",
+        "x86-64.shr.r32-cl.leaf": "partial",
+        "x86-64.sequence.cmp-mov-lea-jb.leaf": "unqualified",
+        "x86-64.observation.stack-overlap-readback.leaf": "unqualified",
+        "x86-64.observation.differential-flag-add": "qualified",
+        "x86-64.observation.differential-shift-dword": "qualified",
+        "x86-64.shr.m32-cl.unsupported": "unknown",
+        "x86-64.observation.differential-observe-add-byte": "qualified",
+        "x86-64.observation.differential-observe-mov-ah": "qualified",
+        "x86-64.observation.differential-observe-mov-ax": "qualified",
+        "x86-64.observation.differential-observe-mov-eax": "qualified",
+        "x86-64.observation.differential-observe-shr-dword": "qualified",
+        "x86-64.sequence.differential-sequence-alias": "qualified",
+        "x86-64.sequence.differential-sequence-carry-borrow": "qualified",
+        "x86-64.sequence.differential-sequence-flag-preserve": "qualified",
+        "x86-64.sequence.differential-sequence-shift": "qualified",
+        "x86-64.sequence.differential-sequence-join": "qualified",
+        "x86-64.sequence.differential-sequence-stack": "qualified",
+        "x86-64.observation.managed-scalar-faults": "unqualified",
+        "x86-64.observation.managed-exact-width": "unqualified",
+        "x86-64.sequence.managed-prior-store": "unqualified",
+        "x86-64.observation.managed-rep-progress": "unqualified",
+        "x86-64.observation.managed-crossing-rejection": "unqualified"
+      }
+    },
+    "cpu3c-independent": {
+      "sha256": "fb189852d7110f6615e43c6b7341950acf92eaaece32129c6dc1f61abf4758a2",
+      "mode": "independent-pilot",
+      "forms": {
+        "x86-64.add.r8-r8.low-byte.leaf": "partial",
+        "x86-64.mov.ah-dl.leaf": "partial",
+        "x86-64.mov.ax-dx.leaf": "partial",
+        "x86-64.mov.eax-edx.leaf": "partial",
+        "x86-64.shr.r32-cl.leaf": "partial",
+        "x86-64.sequence.cmp-mov-lea-jb.leaf": "partial",
+        "x86-64.observation.stack-overlap-readback.leaf": "partial",
+        "x86-64.observation.differential-flag-add": "unqualified",
+        "x86-64.observation.differential-shift-dword": "unqualified",
+        "x86-64.shr.m32-cl.unsupported": "unknown",
+        "x86-64.observation.differential-observe-add-byte": "unqualified",
+        "x86-64.observation.differential-observe-mov-ah": "unqualified",
+        "x86-64.observation.differential-observe-mov-ax": "unqualified",
+        "x86-64.observation.differential-observe-mov-eax": "unqualified",
+        "x86-64.observation.differential-observe-shr-dword": "unqualified",
+        "x86-64.sequence.differential-sequence-alias": "unqualified",
+        "x86-64.sequence.differential-sequence-carry-borrow": "unqualified",
+        "x86-64.sequence.differential-sequence-flag-preserve": "unqualified",
+        "x86-64.sequence.differential-sequence-shift": "unqualified",
+        "x86-64.sequence.differential-sequence-join": "unqualified",
+        "x86-64.sequence.differential-sequence-stack": "unqualified",
+        "x86-64.observation.managed-scalar-faults": "unqualified",
+        "x86-64.observation.managed-exact-width": "unqualified",
+        "x86-64.sequence.managed-prior-store": "unqualified",
+        "x86-64.observation.managed-rep-progress": "unqualified",
+        "x86-64.observation.managed-crossing-rejection": "unqualified"
+      }
+    },
+    "cpu3e-memory-events": {
+      "sha256": "8a571df09338dd2c6f6d736dc9d37a4494a5b9cf46ece0c87d9b8c89e50b1c0a",
+      "mode": "managed-memory-events",
+      "forms": {
+        "x86-64.add.r8-r8.low-byte.leaf": "unqualified",
+        "x86-64.mov.ah-dl.leaf": "unqualified",
+        "x86-64.mov.ax-dx.leaf": "unqualified",
+        "x86-64.mov.eax-edx.leaf": "unqualified",
+        "x86-64.shr.r32-cl.leaf": "unqualified",
+        "x86-64.sequence.cmp-mov-lea-jb.leaf": "unqualified",
+        "x86-64.observation.stack-overlap-readback.leaf": "unqualified",
+        "x86-64.observation.differential-flag-add": "unqualified",
+        "x86-64.observation.differential-shift-dword": "unqualified",
+        "x86-64.shr.m32-cl.unsupported": "unknown",
+        "x86-64.observation.differential-observe-add-byte": "unqualified",
+        "x86-64.observation.differential-observe-mov-ah": "unqualified",
+        "x86-64.observation.differential-observe-mov-ax": "unqualified",
+        "x86-64.observation.differential-observe-mov-eax": "unqualified",
+        "x86-64.observation.differential-observe-shr-dword": "unqualified",
+        "x86-64.sequence.differential-sequence-alias": "unqualified",
+        "x86-64.sequence.differential-sequence-carry-borrow": "unqualified",
+        "x86-64.sequence.differential-sequence-flag-preserve": "unqualified",
+        "x86-64.sequence.differential-sequence-shift": "unqualified",
+        "x86-64.sequence.differential-sequence-join": "unqualified",
+        "x86-64.sequence.differential-sequence-stack": "unqualified",
+        "x86-64.observation.managed-scalar-faults": "qualified",
+        "x86-64.observation.managed-exact-width": "qualified",
+        "x86-64.sequence.managed-prior-store": "qualified",
+        "x86-64.observation.managed-rep-progress": "qualified",
+        "x86-64.observation.managed-crossing-rejection": "qualified"
+      }
+    },
+    "cpu3c-failure-control": {
+      "sha256": "23743a4bf67e8c6e8a5850b6033fbad5f82238953803d1dd635afbdefbcc3406",
+      "mode": "independent-pilot",
+      "forms": {
+        "x86-64.add.r8-r8.low-byte.leaf": "partial",
+        "x86-64.mov.ah-dl.leaf": "failed",
+        "x86-64.mov.ax-dx.leaf": "partial",
+        "x86-64.mov.eax-edx.leaf": "partial",
+        "x86-64.shr.r32-cl.leaf": "partial",
+        "x86-64.sequence.cmp-mov-lea-jb.leaf": "partial",
+        "x86-64.observation.stack-overlap-readback.leaf": "partial",
+        "x86-64.observation.differential-flag-add": "unqualified",
+        "x86-64.observation.differential-shift-dword": "unqualified",
+        "x86-64.shr.m32-cl.unsupported": "unknown",
+        "x86-64.observation.differential-observe-add-byte": "unqualified",
+        "x86-64.observation.differential-observe-mov-ah": "unqualified",
+        "x86-64.observation.differential-observe-mov-ax": "unqualified",
+        "x86-64.observation.differential-observe-mov-eax": "unqualified",
+        "x86-64.observation.differential-observe-shr-dword": "unqualified",
+        "x86-64.sequence.differential-sequence-alias": "unqualified",
+        "x86-64.sequence.differential-sequence-carry-borrow": "unqualified",
+        "x86-64.sequence.differential-sequence-flag-preserve": "unqualified",
+        "x86-64.sequence.differential-sequence-shift": "unqualified",
+        "x86-64.sequence.differential-sequence-join": "unqualified",
+        "x86-64.sequence.differential-sequence-stack": "unqualified",
+        "x86-64.observation.managed-scalar-faults": "unqualified",
+        "x86-64.observation.managed-exact-width": "unqualified",
+        "x86-64.sequence.managed-prior-store": "unqualified",
+        "x86-64.observation.managed-rep-progress": "unqualified",
+        "x86-64.observation.managed-crossing-rejection": "unqualified"
+      }
+    }
+  }
+}

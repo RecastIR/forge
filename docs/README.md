@@ -36,6 +36,9 @@ for Apple Silicon.
 These reports describe the revisions, fixtures, and environments studied. See
 the user guides above for current support.
 
+[First upstream workload: zlib Adler-32 (A1.1)](research/application-workloads/a1-1/README.md)
+records the reproducible Windows images, selected-root requirements and A1.2 entry conditions.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 

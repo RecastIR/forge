@@ -1,0 +1,25 @@
+{
+  "commit": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf",
+  "files": {
+    "LICENSE": {
+      "git_blob": "ab8ee6f71428c3e4646b12b64ad387cde33462e5",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+    },
+    "adler32.c": {
+      "git_blob": "04b81d29bad1691878648d7ae1680726abd905e4",
+      "sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211"
+    },
+    "zconf.h": {
+      "git_blob": "62adc8d8431f2f9149ae0b1583915e21a28dd8b5",
+      "sha256": "f5134250a67d57459234b63858f0d9d3ef8dcc48e9e1028d3f4fdcf6eae677ae"
+    },
+    "zlib.h": {
+      "git_blob": "8d4b932eaf6a0fbb8133b3ab49ba5ef587059fa0",
+      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c"
+    },
+    "zutil.h": {
+      "git_blob": "48dd7febae65eeeaad7794f0a9317bcd054c107f",
+      "sha256": "dddb2dc7a1dc339ecf2c8e089b366f08bb731c0839c7110240d17ce731bb4fea"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "inspected_main": "26a1a5cf0860b71ebe5c26213e073cd1571e7efa",
+  "host": "Darwin arm64 macOS 26.7.3 (25G342)",
+  "docker": "Docker Desktop 29.10.1; aarch64 LinuxKit 7.0.14; Rosetta /run/rosetta/rosetta in amd64 process maps",
+  "image": "sha256:d1b734828f626e4c55d084481085d82afa29c149baa99b633ea069e9296b9a97",
+  "container": "Debian 12 bookworm linux/amd64",
+  "raw_receipts_sha256": "48d797b7c420ba7976391dd77b5634dfc369feb58008c12beafd28a790d4f78c",
+  "runs": [
+    {
+      "directory": "Debug-1",
+      "wall_seconds": 5.07,
+      "docker_client_max_rss_bytes": 32784384,
+      "result": "Upstream combine sign conversions fatal"
+    },
+    {
+      "directory": "Debug-A",
+      "wall_seconds": 4.64,
+      "docker_client_max_rss_bytes": 31817728,
+      "pe_sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "pe_bytes": 128017,
+      "result": "Linked, evidence collector tried to read GNU ld synthetic dll stuff"
+    },
+    {
+      "directory": "Debug-2",
+      "wall_seconds": 5.09,
+      "docker_client_max_rss_bytes": 32276480,
+      "pe_sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "pe_bytes": 128017,
+      "container_peak_bytes": 96342016,
+      "result": "passed"
+    },
+    {
+      "directory": "Debug-3",
+      "wall_seconds": 5.21,
+      "docker_client_max_rss_bytes": 32784384,
+      "pe_sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "pe_bytes": 128017,
+      "container_peak_bytes": 98840576,
+      "result": "passed"
+    },
+    {
+      "directory": "Release-1",
+      "wall_seconds": 5.35,
+      "docker_client_max_rss_bytes": 32882688,
+      "pe_sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+      "pe_bytes": 120037,
+      "container_peak_bytes": 124416000,
+      "result": "passed"
+    },
+    {
+      "directory": "Release-2",
+      "wall_seconds": 5.31,
+      "docker_client_max_rss_bytes": 32505856,
+      "pe_sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+      "pe_bytes": 120037,
+      "container_peak_bytes": 121499648,
+      "result": "passed"
+    },
+    {
+      "directory": "Debug-checkout",
+      "wall_seconds": 9.06,
+      "docker_client_max_rss_bytes": 32849920,
+      "pe_sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "pe_bytes": 128017,
+      "container_peak_bytes": 250413056,
+      "result": "passed"
+    },
+    {
+      "directory": "Release-checkout",
+      "wall_seconds": 5.22,
+      "docker_client_max_rss_bytes": 32522240,
+      "pe_sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+      "pe_bytes": 120037,
+      "container_peak_bytes": 121896960,
+      "result": "passed"
+    }
+  ]
+}
