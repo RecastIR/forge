@@ -1,0 +1,97 @@
+name: BUILD.0d.2 nested runtime diagnostics
+
+# This diagnostic branch is separate from the PR and ordinary workflow.
+# Only its first update from the reviewed evidence checkpoint is eligible.
+on:
+  push:
+    branches: ['research/build-0d2-f1-48538871675']
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  runtime:
+    if: github.repository == 'RecastIR/forge' && github.event.before == '7f8601270e6b475f408456155b251c8c3323566e' && github.run_attempt == 1
+    name: F1 runtime-only nested checks
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      FORGE_MACOS_ROLE: dev
+      FROZEN: 7f8601270e6b475f408456155b251c8c3323566e
+      FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      CTEST_PARALLEL_LEVEL: '3'
+      FORGE_TEST_PROVISIONING: '1'
+    steps:
+      - name: Start the allocation clock
+        run: |
+          echo "FORGE_FIRST_STEP=$(date +%s)" >> "$GITHUB_ENV"
+          echo "OBS=$RUNNER_TEMP/f1-evidence" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/f1-evidence"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Freeze inputs and record the allocated job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$FROZEN"
+          git diff --name-status HEAD^ HEAD > "$OBS/dispatch.txt"
+          cp .github/workflows/build-0d2-f1.yml "$OBS/"
+          cp docs/research/compilation-validation/build0d/f1_{campaign,worker}.py "$OBS/"
+          cp docs/research/compilation-validation/build0d/f1_environment.json "$OBS/"
+          git checkout --detach "$FROZEN"
+          git rev-parse HEAD 'HEAD^{tree}' > "$OBS/frozen.txt"
+          test "$(git rev-parse 'HEAD^{tree}')" = 187d50137faeee692ed60fca2baea4aae47e30c1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" > "$OBS/initial-jobs.json"
+          python3 -B "$OBS/f1_campaign.py" plan
+      - uses: ./.github/actions/native-setup
+        id: setup
+        with:
+          presets: dev
+          compiler-cache: 'true'
+      - name: Observe at most three fresh nested configurations
+        env:
+          FORGE_TEST_CCACHE: ${{ steps.setup.outputs.ccache }}
+        run: |
+          cp "$RUNNER_TEMP/forge-host.json" "$RUNNER_TEMP/forge-toolchain.txt" "$OBS/"
+          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+            "$(command -v python)" -B "$OBS/f1_campaign.py" run 2>&1 | tee "$OBS/campaign.log"
+      - name: Check directory retirement and index available evidence
+        if: always()
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import os, time, hashlib, json, shutil
+          root = Path(os.environ['OBS'])
+          private = Path("build/tmp/f1-private")
+          leftover = private.exists()
+          try:
+              if leftover:
+                  shutil.rmtree(private)
+          finally:
+              (root / "retirement.json").write_text(json.dumps(dict(time=time.time(), fallback=leftover,
+                  retired=not private.exists(), first_step=os.getenv("FORGE_FIRST_STEP")), indent=2))
+              hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in sorted(root.rglob("*")) if p.is_file()}
+              (root / "sha256.json").write_text(json.dumps(hashes, indent=2))
+          if leftover:
+              raise SystemExit("Private tree required fallback retirement")
+          PY
+      - name: Preserve complete or partial F1 records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: build0d2-f1-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/f1-evidence/
+          if-no-files-found: error
+          retention-days: 30
