@@ -1,0 +1,17 @@
+{
+  "all_source_identity_checks_passed": true,
+  "implementation_head": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+  "implementation_tree": "ba7842a345c5ddaa433f72aac93ca5a3b4954aef",
+  "local_head": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+  "local_status": "",
+  "method": "Read existing Git objects with git rev-parse and git show; no suite execution or source changes.",
+  "observed_at": "2026-12-10T02:43:03.657794+00:00",
+  "repository": "RecastIR/forge",
+  "reviewed_tree": "ba7842a345c5ddaa433f72aac93ca5a3b4954aef",
+  "tested_producer": "8e2768f30a85cc94c8d389ddaa46eaa2f98e3a67",
+  "tested_producer_parents": [
+    "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+    "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184"
+  ],
+  "tested_producer_tree": "ba7842a345c5ddaa433f72aac93ca5a3b4954aef"
+}
