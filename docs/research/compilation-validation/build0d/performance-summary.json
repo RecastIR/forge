@@ -1,0 +1,494 @@
+{
+  "baseline-final": {
+    "children_cpu_seconds": {
+      "count": 3,
+      "maximum": 3.106248,
+      "median": 3.0373660000000005,
+      "minimum": 2.959813,
+      "p95_nearest_rank": 3.106248
+    },
+    "children_peak_rss_bytes": {
+      "count": 3,
+      "maximum": 118751232,
+      "median": 118546432,
+      "minimum": 117903360,
+      "p95_nearest_rank": 118751232
+    },
+    "class_cleanup_wall_seconds": {
+      "count": 3,
+      "maximum": 2.951400028905482e-05,
+      "median": 2.769999946394819e-05,
+      "minimum": 2.6618999072525185e-05,
+      "p95_nearest_rank": 2.951400028905482e-05
+    },
+    "class_setup_wall_seconds": {
+      "count": 3,
+      "maximum": 2.5137136060002376,
+      "median": 2.4053861299994423,
+      "minimum": 2.3752492710000297,
+      "p95_nearest_rank": 2.5137136060002376
+    },
+    "collection_wall_seconds": {
+      "count": 3,
+      "maximum": 0.06943104199990557,
+      "median": 0.047217135999972015,
+      "minimum": 0.04285165000010238,
+      "p95_nearest_rank": 0.06943104199990557
+    },
+    "condition": "BUILD.0d final observer baseline; fresh processes, no concurrent local validation; OS caches uncontrolled",
+    "group_wall_seconds": {
+      "test_calibration_evidence": {
+        "count": 3,
+        "maximum": 0.33429970199995296,
+        "median": 0.31639054300103453,
+        "minimum": 0.27428042699943944,
+        "p95_nearest_rank": 0.33429970199995296
+      },
+      "test_inventory": {
+        "count": 3,
+        "maximum": 0.3041798569988714,
+        "median": 0.29254213999979584,
+        "minimum": 0.27408997099951193,
+        "p95_nearest_rank": 0.3041798569988714
+      },
+      "test_ledger_evidence": {
+        "count": 3,
+        "maximum": 2.274215958000241,
+        "median": 2.1616938289989776,
+        "minimum": 2.128607005000049,
+        "p95_nearest_rank": 2.274215958000241
+      },
+      "test_observations": {
+        "count": 3,
+        "maximum": 0.34370373700039636,
+        "median": 0.3367669889998979,
+        "minimum": 0.319887591999759,
+        "p95_nearest_rank": 0.34370373700039636
+      },
+      "test_profile_compatibility": {
+        "count": 3,
+        "maximum": 0.041941547000305945,
+        "median": 0.039774661000365086,
+        "minimum": 0.033778220999693076,
+        "p95_nearest_rank": 0.041941547000305945
+      },
+      "test_profile_validation": {
+        "count": 3,
+        "maximum": 1.836214220000329,
+        "median": 1.7314936739999212,
+        "minimum": 1.7006918560000486,
+        "p95_nearest_rank": 1.836214220000329
+      },
+      "test_summary": {
+        "count": 3,
+        "maximum": 1.5706931919996805,
+        "median": 1.544007325000166,
+        "minimum": 1.5024052969997683,
+        "p95_nearest_rank": 1.5706931919996805
+      },
+      "test_validation_budget": {
+        "count": 3,
+        "maximum": 0.6892289039997195,
+        "median": 0.6581872689998818,
+        "minimum": 0.6527554210003927,
+        "p95_nearest_rank": 0.6892289039997195
+      },
+      "test_verification": {
+        "count": 3,
+        "maximum": 0.7420246550002503,
+        "median": 0.5718196889999945,
+        "minimum": 0.5713536550006211,
+        "p95_nearest_rank": 0.7420246550002503
+      }
+    },
+    "host": {
+      "cpu_count": 9,
+      "machine": "x86_64",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "release": "6.18.64",
+      "system": "Linux"
+    },
+    "inputs_sha256": "7cc13847d796eccc14330158cb6f3b93aad25109fbbf372e371ab07162cebd93",
+    "operations": {
+      "contracts.resolve_contract": 116,
+      "inventory.inspect_inventory": 108,
+      "summarize.digest": 4282,
+      "summarize.summarize": 27,
+      "summarize.validate_row": 815,
+      "validate_calibration.validate_calibrations": 55,
+      "validate_observations.validate_run": 840,
+      "verify.historical": 25,
+      "verify.reconcile_ledger": 49,
+      "verify.verify_capture": 26
+    },
+    "phase_wall_seconds": {
+      "body": {
+        "count": 3,
+        "maximum": 4.348538222001025,
+        "median": 4.227607901002784,
+        "minimum": 4.003238247001036,
+        "p95_nearest_rank": 4.348538222001025
+      },
+      "cleanup": {
+        "count": 3,
+        "maximum": 0.046424455997339464,
+        "median": 0.046086484999705135,
+        "minimum": 0.04308777200367331,
+        "p95_nearest_rank": 0.046424455997339464
+      },
+      "setup": {
+        "count": 3,
+        "maximum": 1.0777644260028865,
+        "median": 1.0744215020006322,
+        "minimum": 1.0402814850001505,
+        "p95_nearest_rank": 1.0777644260028865
+      },
+      "teardown": {
+        "count": 3,
+        "maximum": 0.00033250500109716086,
+        "median": 0.0003069949977998476,
+        "minimum": 0.00026615400065566064,
+        "p95_nearest_rank": 0.00033250500109716086
+      }
+    },
+    "process_samples": [
+      7.769368260999954,
+      8.022337682999932,
+      8.293098548999978
+    ],
+    "process_wall_seconds": {
+      "count": 3,
+      "maximum": 8.293098548999978,
+      "median": 8.022337682999932,
+      "minimum": 7.769368260999954,
+      "p95_nearest_rank": 8.293098548999978
+    },
+    "profiler_sha256": "0472f78cac24bcce47a29b8561558b728c83f0d5aade1baf8c6b69b15c22891d",
+    "self_cpu_seconds": {
+      "count": 3,
+      "maximum": 5.017333000000001,
+      "median": 4.626225,
+      "minimum": 4.561522,
+      "p95_nearest_rank": 5.017333000000001
+    },
+    "self_peak_rss_bytes": {
+      "count": 3,
+      "maximum": 118751232,
+      "median": 118546432,
+      "minimum": 117903360,
+      "p95_nearest_rank": 118751232
+    },
+    "status": "passed",
+    "subprocesses": {
+      "git.add": 53,
+      "git.cat-file": 28,
+      "git.commit": 53,
+      "git.diff": 2,
+      "git.init": 29,
+      "git.merge-base": 24,
+      "git.rev-parse": 501,
+      "git_launch_attempts": 690,
+      "subprocess_launch_attempts": 713
+    },
+    "suite_samples": [
+      7.601377810000031,
+      7.823994886000037,
+      8.149689884000054
+    ],
+    "suite_wall_seconds": {
+      "count": 3,
+      "maximum": 8.149689884000054,
+      "median": 7.823994886000037,
+      "minimum": 7.601377810000031,
+      "p95_nearest_rank": 8.149689884000054
+    },
+    "watchdog_seconds": 30.0
+  },
+  "baseline_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+  "candidate-final": {
+    "children_cpu_seconds": {
+      "count": 3,
+      "maximum": 2.826831,
+      "median": 2.755668,
+      "minimum": 2.694871,
+      "p95_nearest_rank": 2.826831
+    },
+    "children_peak_rss_bytes": {
+      "count": 3,
+      "maximum": 118460416,
+      "median": 117952512,
+      "minimum": 117739520,
+      "p95_nearest_rank": 118460416
+    },
+    "class_cleanup_wall_seconds": {
+      "count": 3,
+      "maximum": 0.0036202659996433795,
+      "median": 0.0034591090009143954,
+      "minimum": 0.0032164709998596663,
+      "p95_nearest_rank": 0.0036202659996433795
+    },
+    "class_setup_wall_seconds": {
+      "count": 3,
+      "maximum": 2.5936249349997524,
+      "median": 2.452574120000463,
+      "minimum": 2.416612823000378,
+      "p95_nearest_rank": 2.5936249349997524
+    },
+    "collection_wall_seconds": {
+      "count": 3,
+      "maximum": 0.03293141300014213,
+      "median": 0.027061470000035115,
+      "minimum": 0.02404247200001919,
+      "p95_nearest_rank": 0.03293141300014213
+    },
+    "condition": "BUILD.0d final observer candidate; fresh processes, no concurrent local validation; OS caches uncontrolled",
+    "group_wall_seconds": {
+      "test_calibration_evidence": {
+        "count": 3,
+        "maximum": 0.34287246899998536,
+        "median": 0.3330165760003183,
+        "minimum": 0.3139372520001871,
+        "p95_nearest_rank": 0.34287246899998536
+      },
+      "test_inventory": {
+        "count": 3,
+        "maximum": 0.3707667459989352,
+        "median": 0.31621333599991885,
+        "minimum": 0.2671100820000447,
+        "p95_nearest_rank": 0.3707667459989352
+      },
+      "test_ledger_evidence": {
+        "count": 3,
+        "maximum": 2.221444942999824,
+        "median": 2.1277154649999375,
+        "minimum": 2.111972498999876,
+        "p95_nearest_rank": 2.221444942999824
+      },
+      "test_observations": {
+        "count": 3,
+        "maximum": 0.35254617299960955,
+        "median": 0.2912698749989886,
+        "minimum": 0.28031859799966696,
+        "p95_nearest_rank": 0.35254617299960955
+      },
+      "test_profile_compatibility": {
+        "count": 3,
+        "maximum": 0.03760400899977867,
+        "median": 0.03686032699920361,
+        "minimum": 0.0355062110002109,
+        "p95_nearest_rank": 0.03760400899977867
+      },
+      "test_profile_validation": {
+        "count": 3,
+        "maximum": 1.9148090440007763,
+        "median": 1.863499140001295,
+        "minimum": 1.8489284250001674,
+        "p95_nearest_rank": 1.9148090440007763
+      },
+      "test_summary": {
+        "count": 3,
+        "maximum": 1.2890212849999898,
+        "median": 1.2056217909996576,
+        "minimum": 1.2047616259999359,
+        "p95_nearest_rank": 1.2890212849999898
+      },
+      "test_validation_budget": {
+        "count": 3,
+        "maximum": 0.6929418269996859,
+        "median": 0.6176476399996318,
+        "minimum": 0.5715554790003807,
+        "p95_nearest_rank": 0.6929418269996859
+      },
+      "test_verification": {
+        "count": 3,
+        "maximum": 0.09346538799968584,
+        "median": 0.08778950599980817,
+        "minimum": 0.08583662199976061,
+        "p95_nearest_rank": 0.09346538799968584
+      }
+    },
+    "host": {
+      "cpu_count": 9,
+      "machine": "x86_64",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "release": "6.18.64",
+      "system": "Linux"
+    },
+    "inputs_sha256": "f289fb879408c66a533abf9afca6c549c394a006f49c99cfe8cc4bcfce1703bc",
+    "operations": {
+      "contracts.resolve_contract": 117,
+      "inventory.inspect_inventory": 109,
+      "summarize.digest": 4325,
+      "summarize.summarize": 28,
+      "summarize.validate_row": 817,
+      "validate_calibration.validate_calibrations": 56,
+      "validate_observations.validate_run": 842,
+      "verify.historical": 26,
+      "verify.reconcile_ledger": 50,
+      "verify.verify_capture": 27
+    },
+    "phase_wall_seconds": {
+      "body": {
+        "count": 3,
+        "maximum": 4.067462398998259,
+        "median": 3.9359306709977773,
+        "minimum": 3.9009766360004505,
+        "p95_nearest_rank": 4.067462398998259
+      },
+      "cleanup": {
+        "count": 3,
+        "maximum": 0.048528951999060155,
+        "median": 0.04632660799597943,
+        "minimum": 0.04241525099610044,
+        "p95_nearest_rank": 0.048528951999060155
+      },
+      "setup": {
+        "count": 3,
+        "maximum": 0.4540562849992966,
+        "median": 0.4515427969990924,
+        "minimum": 0.4458960169988586,
+        "p95_nearest_rank": 0.4540562849992966
+      },
+      "teardown": {
+        "count": 3,
+        "maximum": 0.000338559000283567,
+        "median": 0.0002920549998179922,
+        "minimum": 0.0002809140019053302,
+        "p95_nearest_rank": 0.000338559000283567
+      }
+    },
+    "process_samples": [
+      7.38328087900004,
+      7.076040443000011,
+      7.039221041000019
+    ],
+    "process_wall_seconds": {
+      "count": 3,
+      "maximum": 7.38328087900004,
+      "median": 7.076040443000011,
+      "minimum": 7.039221041000019,
+      "p95_nearest_rank": 7.38328087900004
+    },
+    "profiler_sha256": "0472f78cac24bcce47a29b8561558b728c83f0d5aade1baf8c6b69b15c22891d",
+    "self_cpu_seconds": {
+      "count": 3,
+      "maximum": 4.331016999999999,
+      "median": 4.147335,
+      "minimum": 4.12239,
+      "p95_nearest_rank": 4.331016999999999
+    },
+    "self_peak_rss_bytes": {
+      "count": 3,
+      "maximum": 118460416,
+      "median": 117952512,
+      "minimum": 117739520,
+      "p95_nearest_rank": 118460416
+    },
+    "status": "passed",
+    "subprocesses": {
+      "git.add": 16,
+      "git.cat-file": 34,
+      "git.commit": 16,
+      "git.diff": 2,
+      "git.init": 5,
+      "git.merge-base": 25,
+      "git.rev-parse": 483,
+      "git_launch_attempts": 581,
+      "subprocess_launch_attempts": 606
+    },
+    "suite_samples": [
+      7.261340920999828,
+      6.951053425000055,
+      6.930412649000118
+    ],
+    "suite_wall_seconds": {
+      "count": 3,
+      "maximum": 7.261340920999828,
+      "median": 6.951053425000055,
+      "minimum": 6.930412649000118,
+      "p95_nearest_rank": 7.261340920999828
+    },
+    "watchdog_seconds": 30.0
+  },
+  "direct": {
+    "baseline": {
+      "system_seconds": {
+        "count": 3,
+        "maximum": 1.265,
+        "median": 1.22,
+        "minimum": 1.161,
+        "p95_nearest_rank": 1.265
+      },
+      "user_seconds": {
+        "count": 3,
+        "maximum": 6.262,
+        "median": 5.853,
+        "minimum": 5.662,
+        "p95_nearest_rank": 6.262
+      },
+      "wall_seconds": {
+        "count": 3,
+        "maximum": 7.629,
+        "median": 7.109,
+        "minimum": 6.97,
+        "p95_nearest_rank": 7.629
+      },
+      "watchdog_headroom_seconds": 22.371000000000002
+    },
+    "candidate": {
+      "system_seconds": {
+        "count": 3,
+        "maximum": 1.126,
+        "median": 1.102,
+        "minimum": 0.953,
+        "p95_nearest_rank": 1.126
+      },
+      "user_seconds": {
+        "count": 3,
+        "maximum": 5.567,
+        "median": 5.536,
+        "minimum": 5.482,
+        "p95_nearest_rank": 5.567
+      },
+      "wall_seconds": {
+        "count": 3,
+        "maximum": 6.775,
+        "median": 6.713,
+        "minimum": 6.589,
+        "p95_nearest_rank": 6.775
+      },
+      "watchdog_headroom_seconds": 23.225
+    },
+    "command": "/usr/bin/timeout --kill-after=2s 30s python3 -B tests/benchmarks/compilation/test_summary.py -v",
+    "scope": "Actual ordinary entrypoint; bash time includes interpreter and timeout utility. Alternating baseline/candidate order across three planned pairs. OS caches uncontrolled. No profiling guards or function timing hooks. RSS and subprocess counts are reported separately by the existing profiler."
+  },
+  "inventory_comparison": {
+    "added": [
+      "test_verification.HistoricalContractTests.test_observer_fixture_copies_only_the_mutated_row_without_reducing_inventory",
+      "test_validation_budget.FixtureConstructionTests.test_batch_setup_only_launches_the_fresh_history_check",
+      "test_validation_budget.FixtureConstructionTests.test_capture_setup_does_not_rebuild_the_input_repository",
+      "test_validation_budget.FixtureConstructionTests.test_partial_restore_is_cleaned_after_fixture_setup_failure",
+      "test_validation_budget.FixtureConstructionTests.test_restorations_keep_objects_references_and_worktrees_private",
+      "test_profile_validation.ProfileValidationTests.test_failed_class_fixture_keeps_inventory_failure_and_cleanup_observations",
+      "test_profile_validation.ProfileValidationTests.test_worker_timings_preserve_fixture_and_custom_case_order"
+    ],
+    "baseline_count": 250,
+    "candidate_count": 257,
+    "direct_matches_profiled_inventory": true,
+    "loaded_equals_executed": true,
+    "missing": [],
+    "original_relative_order_preserved": true
+  },
+  "local_investigation_consumption": {
+    "direct_attempts": 6,
+    "direct_wall_seconds": 41.785,
+    "profile_attempts": 19,
+    "profile_campaigns": 9,
+    "profile_process_wall_seconds": 168.34788102099975,
+    "profile_status_counts": {
+      "passed": 19
+    },
+    "scope": "All original/preliminary/final profiler attempts and final direct pairs retained here; excludes other agents' focused controls and the initial unavailable-/usr/bin/time command which executed no suite."
+  },
+  "scope": "Linux supplemental before/after measurements; full raw records in local-observations.tar.xz"
+}

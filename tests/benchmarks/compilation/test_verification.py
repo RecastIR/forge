@@ -160,25 +160,41 @@ class HistoricalContractTests(unittest.TestCase):
         with self.assertRaisesRegex(verify.MissingEvidence, "requires retained workflow"):
             verify.provenance_records(Path("unused"), capture, contracts.resolve_contract(self.manifest), {})
 
+    def observer_rows(self):
+        # Keep the complete identity inventory for the consumer's uniqueness
+        # check. Only this selected row is mutable; copying all 188 unrelated
+        # process/sample histories adds work without adding mutation isolation.
+        rows = list(self.results)
+        index = next(index for index, row in enumerate(rows) if row["id"] == "recursive-100000-O2-r1")
+        rows[index] = copy.deepcopy(rows[index])
+        return rows, rows[index]
+
+    def test_observer_fixture_copies_only_the_mutated_row_without_reducing_inventory(self):
+        rows, selected = self.observer_rows()
+        self.assertEqual(rows, self.results)
+        self.assertEqual([row["id"] for row in rows], [row["id"] for row in self.results])
+        self.assertEqual(sum(row is not original for row, original in zip(rows, self.results)), 1)
+        selected["receipt"]["cleanup"]["observations"][1]["members"][0]["state"] = "changed test input"
+        later, fresh = self.observer_rows()
+        self.assertEqual(later, self.results)
+        self.assertEqual(fresh["receipt"]["cleanup"]["observations"][1]["members"][0]["state"], "?<E")
+
     def test_delayed_cleanup_sequence_cannot_be_changed(self):
-        rows = copy.deepcopy(self.results)
-        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        rows, row = self.observer_rows()
         # Zero RSS with a different state is no longer the retained discovery.
         row["receipt"]["cleanup"]["observations"][1]["members"][0]["state"] = "Z"
         with self.assertRaisesRegex(ValueError, "cleanup state sequence"):
             verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))
 
     def test_cleanup_cannot_enter_compilation_samples(self):
-        rows = copy.deepcopy(self.results)
-        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        rows, row = self.observer_rows()
         receipt = row["receipt"]
         receipt["samples"][-1]["scan_end_unix_ns"] = receipt["cleanup"]["observations"][0]["scan_end_unix_ns"]
         with self.assertRaisesRegex(ValueError, "cleanup observations entered"):
             verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))
 
     def test_signal_failure_is_not_qualified(self):
-        rows = copy.deepcopy(self.results)
-        row = next(row for row in rows if row["id"] == "recursive-100000-O2-r1")
+        rows, row = self.observer_rows()
         row["receipt"]["cleanup"]["group_kill_sent"] = False
         with self.assertRaisesRegex(ValueError, "timeout/cleanup outcome"):
             verify.observer_qualification(Path("unused"), self.capture, rows, contracts.resolve_contract(self.manifest))

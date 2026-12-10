@@ -2,6 +2,7 @@
 
 import ctypes
 import json
+import math
 import os
 from pathlib import Path
 import select
@@ -332,7 +333,91 @@ class ProfileValidationTests(unittest.TestCase):
         self.assertEqual(measurement["tests"]["loaded"], 1)
         self.assertEqual(measurement["tests"]["run"], 1)
         self.assertEqual(measurement["subprocesses"]["subprocess_launch_attempts"], 1)
+        observations = measurement["test_observations"]
+        self.assertEqual(observations["loaded_ids"], ["__main__.Sample.test_process"])
+        self.assertEqual(observations["executed_ids"], observations["loaded_ids"])
+        self.assertEqual(len(observations["collection"]), 1)
+        self.assertEqual([phase["phase"] for phase in observations["tests"][0]["phases"]],
+                         ["setup", "body", "teardown", "cleanup"])
         self.assertTrue((directory / "stderr.txt").read_text().endswith("OK\n"))
+
+    def test_worker_timings_preserve_fixture_and_custom_case_order(self):
+        result, _ = self.run_script(
+            "import unittest\n"
+            "events = []\n"
+            "class Sample(unittest.TestCase):\n"
+            "    @classmethod\n"
+            "    def setUpClass(cls):\n"
+            "        events.append('class setup ' + cls.__name__)\n"
+            "        cls.addClassCleanup(events.append, 'class cleanup ' + cls.__name__)\n"
+            "    @classmethod\n"
+            "    def tearDownClass(cls):\n"
+            "        events.append('class teardown ' + cls.__name__)\n"
+            "    def setUp(self):\n"
+            "        events.append('setup ' + self._testMethodName)\n"
+            "        self.addCleanup(events.append, 'cleanup ' + self._testMethodName)\n"
+            "    def tearDown(self):\n"
+            "        events.append('teardown ' + self._testMethodName)\n"
+            "    def test_z(self):\n"
+            "        events.append('body test_z')\n"
+            "        unittest.FunctionTestCase(lambda: events.append('nested body')).run(unittest.TestResult())\n"
+            "    def test_a(self):\n"
+            "        events.append('body test_a')\n"
+            "class Derived(Sample):\n"
+            "    pass\n"
+            "suite = unittest.TestSuite([Sample('test_z'), Sample('test_a'), Derived('test_a')])\n"
+            "result = unittest.TextTestRunner().run(suite)\n"
+            "expected = []\n"
+            "for cls, tests in (('Sample', ('test_z', 'test_a')), ('Derived', ('test_a',))):\n"
+            "    expected.append('class setup ' + cls)\n"
+            "    for test in tests:\n"
+            "        expected.extend(phase + ' ' + test for phase in ('setup', 'body', 'teardown', 'cleanup'))\n"
+            "    expected.extend(('class teardown ' + cls, 'class cleanup ' + cls))\n"
+            "expected.insert(expected.index('body test_z') + 1, 'nested body')\n"
+            "assert events == expected, events\n"
+            "raise SystemExit(not result.wasSuccessful())\n")
+        self.assert_measured_success(result)
+        observed = result["measurement"]["test_observations"]
+        expected = ["__main__.Sample.test_z", "__main__.Sample.test_a", "__main__.Derived.test_a"]
+        self.assertEqual(observed["loaded_ids"], expected)
+        self.assertEqual(observed["executed_ids"], expected)
+        self.assertEqual([item["id"] for item in observed["tests"]], expected)
+        self.assertEqual([item["phase"] for item in observed["class_fixtures"]],
+                         ["setUpClass", "tearDownClass", "doClassCleanups"] * 2)
+        self.assertEqual([item["class_id"] for item in observed["class_fixtures"]],
+                         ["__main__.Sample"] * 3 + ["__main__.Derived"] * 3)
+        samples = [*observed["tests"], *observed["class_fixtures"]]
+        for item in observed["tests"]:
+            self.assertEqual([phase["phase"] for phase in item["phases"]],
+                             ["setup", "body", "teardown", "cleanup"])
+            samples.extend(item["phases"])
+        for sample in samples:
+            for name in ("wall_seconds", "self_cpu_seconds", "children_cpu_seconds"):
+                self.assertTrue(math.isfinite(sample[name]) and sample[name] >= 0, (name, sample))
+
+    def test_failed_class_fixture_keeps_inventory_failure_and_cleanup_observations(self):
+        result, directory = self.run_script(
+            "import unittest\n"
+            "class Sample(unittest.TestCase):\n"
+            "    @classmethod\n"
+            "    def setUpClass(cls):\n"
+            "        cls.addClassCleanup(print, 'retained class cleanup')\n"
+            "        raise RuntimeError('fixture construction failure')\n"
+            "    def test_unreached(self):\n"
+            "        raise AssertionError('must not execute after failed class setup')\n"
+            "unittest.main()\n")
+        self.assertNotEqual(result["status"], "passed")
+        self.assertEqual(result["measurement"]["tests"]["loaded"], 1)
+        self.assertEqual(result["measurement"]["tests"]["run"], 0)
+        self.assertEqual(result["measurement"]["tests"]["errors"], 1)
+        observed = result["measurement"]["test_observations"]
+        self.assertEqual(observed["loaded_ids"], ["__main__.Sample.test_unreached"])
+        self.assertEqual(observed["executed_ids"], [])
+        self.assertEqual(observed["tests"], [])
+        self.assertEqual([item["phase"] for item in observed["class_fixtures"]],
+                         ["setUpClass", "doClassCleanups"])
+        self.assertIn("fixture construction failure", (directory / "stderr.txt").read_text())
+        self.assertIn("retained class cleanup", (directory / "stdout.txt").read_text())
 
     def test_failed_suite_is_retained_as_failed(self):
         result, directory = self.run_script(
