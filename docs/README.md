@@ -37,7 +37,7 @@ These reports describe the revisions, fixtures, and environments studied. See
 the user guides above for current support.
 
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
-maps current tooling owners and proposes the first developer-tooling task.
+records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
 The IO.1a, IO.1b, FS.1 and NET.1 reports below remain historical investigations
 at their audited revisions. Their proposals and open gates are reconciled by
