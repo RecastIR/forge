@@ -1,0 +1,296 @@
+{
+  "archive": {
+    "bytes": 1479888,
+    "sha256": "1d2cc9dd4172b5f10c943c32fd12195e0be09f5b9018013e923f5748aa08c988"
+  },
+  "attempt": 1,
+  "head": "7f8601270e6b475f408456155b251c8c3323566e",
+  "jobs": {
+    "attempt": 1,
+    "elapsed": 2585,
+    "head": "7f8601270e6b475f408456155b251c8c3323566e",
+    "id": 48538871675,
+    "jobs": 14,
+    "mac": 5198,
+    "per": [
+      [
+        "macos-presets",
+        1459
+      ],
+      [
+        "macos-sanitize",
+        2266
+      ],
+      [
+        "macos-dev",
+        1473
+      ]
+    ],
+    "result": "success",
+    "skips": [
+      "wine-query-capture",
+      "legacy-windows-capture"
+    ],
+    "total": 6155
+  },
+  "members": {
+    "artifacts/cpu3c-reference-inputs-a1/input.json": {
+      "bytes": 55509,
+      "sha256": "79bea3ec370b19c7f1d8cb544aed1d51c292b448594133178573eb6bc5f0a4ff"
+    },
+    "artifacts/cpu3c-reference-inputs-a1/receipt.json": {
+      "bytes": 8659,
+      "sha256": "4875d11c293eaced52e3fc29bfad69b96820d77777ee6d34125e33e65d973b7e"
+    },
+    "artifacts/cpu3c-target-outcomes-a1/control/receipt.json": {
+      "bytes": 92006,
+      "sha256": "a0117638e6ec5a2a80f8817750420ebb7e77bc04083167318b42250c4e5e85d2"
+    },
+    "artifacts/cpu3c-target-outcomes-a1/ordinary/receipt.json": {
+      "bytes": 95372,
+      "sha256": "78c5b99011f52c416b1eede5b5a4c55e84ea8a5196bbbba0b82f8144ac6bfe60"
+    },
+    "artifacts/cpu3c-windows-reference-a1/receipt.json": {
+      "bytes": 23610,
+      "sha256": "6c0804350a2d770db1a33899be6c47dd032f10215b86b612b292c9b7c18930ae"
+    },
+    "artifacts/native-timings-dev-a1/inventory.json": {
+      "bytes": 77430,
+      "sha256": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884"
+    },
+    "artifacts/native-timings-dev-a1/memory-events.json": {
+      "bytes": 1341286,
+      "sha256": "065ef1208beb36a8b277d4b2a8158ac27d0a0e6e62d34f84b963d42293ac7210"
+    },
+    "artifacts/native-timings-dev-a1/producer.json": {
+      "bytes": 2621,
+      "sha256": "ae67355725044d7ca8d8a78278d4e5aca327ffb5a0d531a9008fc984023a8f50"
+    },
+    "artifacts/native-timings-dev-a1/required-tests.xml": {
+      "bytes": 642995,
+      "sha256": "762680adbae6891097b9eb5cf2e6c4b79f22f79f49f9a0adc890d292dc11d7fb"
+    },
+    "artifacts/native-timings-dev-a1/stages.tsv": {
+      "bytes": 133,
+      "sha256": "42f7c74a9b18a69064d37cfb8a0b5661b542c2f6c17fe6d6466a21777ce7dc9d"
+    },
+    "artifacts/native-timings-sanitize-a1/inventory.json": {
+      "bytes": 78869,
+      "sha256": "0c977a9d8c5661f5e3eae61230141f739c6641faf6ccce6a1f1bf5c3eb9d29ae"
+    },
+    "artifacts/native-timings-sanitize-a1/memory-events.json": {
+      "bytes": 1344536,
+      "sha256": "c8095a1884bcd906ad71bc26f1720341fb79a328409f6e456083b2c7f6235eb8"
+    },
+    "artifacts/native-timings-sanitize-a1/producer.json": {
+      "bytes": 2601,
+      "sha256": "d35c6dedc655410d89767580de1e65a5e5083c69b80d9023f610ba928706a01c"
+    },
+    "artifacts/native-timings-sanitize-a1/required-tests.xml": {
+      "bytes": 645421,
+      "sha256": "56580e76008635258509dd7c6abc4fd64b2a5edcff1e09b912bbf05e9b56b9ad"
+    },
+    "artifacts/native-timings-sanitize-a1/stages.tsv": {
+      "bytes": 158,
+      "sha256": "071c4b9aae98c5d663c2a01e8aaffe78aa928b706a0063c922645fcaea9736f6"
+    },
+    "artifacts/quality-diagnostics-linux.zip": {
+      "bytes": 3379,
+      "sha256": "a28967fbf44b1cdfb14478c392c980da7b729130becd8b132115ffacff88ba50"
+    },
+    "artifacts/quality-presets-a1.zip": {
+      "bytes": 4920,
+      "sha256": "3bc1ed279a0b5984c5dc5217c961b595aaa99087bd7a42d6f70911da174e7e86"
+    },
+    "artifacts/regression-coverage.zip": {
+      "bytes": 972459,
+      "sha256": "3f608b2dfa679ccbf5e06783f85dfd55eeec7717859c3de9cf5097aeb9e6a114"
+    },
+    "derived/dev-lift.json": {
+      "bytes": 4859,
+      "sha256": "a610919426b5af2c13f74fb4faf2e83ee56a55fef7ce260966a79ebe537ddcbc"
+    },
+    "derived/inline-traceback.txt": {
+      "bytes": 2160,
+      "sha256": "898f19560725bbcf6c193f50c82e39ff41b09448dc3bd2f0bacf7c99179e2f12"
+    },
+    "derived/sanitize-lift.json": {
+      "bytes": 4876,
+      "sha256": "e934f4bcde218357a16374f12fd5dc2061d0651d8e030687ad0d57093dbcdcf6"
+    },
+    "independent-linux/format-all.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-linux/format-standard.log": {
+      "bytes": 261,
+      "sha256": "dec6c895e0feac1a4aa6097e00dec45f2cf81d4ae9788196b1a54c569f24c8f4"
+    },
+    "independent-linux/lift.log": {
+      "bytes": 616,
+      "sha256": "7909ac63bf719b45b5bfda85e3051139dddd13200351e29f32e4f935a76cc69d"
+    },
+    "independent-linux/lint-standard.log": {
+      "bytes": 141,
+      "sha256": "5f13ae6821a39320188074538cc7786764fdb2692d198f84218eb38049353812"
+    },
+    "independent-linux/local-timing.json": {
+      "bytes": 154,
+      "sha256": "cecbdfd0e6dd28714b3345941e7e2971746f43126020cb95ca317b9fc493a400"
+    },
+    "independent-linux/native-helpers.log": {
+      "bytes": 1898,
+      "sha256": "ebc341ab6fa506cafc3c82aa1d85a86e016950fa511e71d8dd66f368a2a33baa"
+    },
+    "independent-linux/nested.log": {
+      "bytes": 218,
+      "sha256": "b4482662d4e02657b9f597a1d459a6431567c136729e79703c3cb74ed00657a2"
+    },
+    "independent-linux/observer.log": {
+      "bytes": 101,
+      "sha256": "24adfeb2dae484b7f27d9b3649d299f249b1ed81b2b44db02d4c1ddd845cc4c1"
+    },
+    "independent-linux/owner-probe.log": {
+      "bytes": 154,
+      "sha256": "4cc6f4ee32bc88980ed4ca201e8a7294bdede572151b6c7455eb9538ae0aa958"
+    },
+    "independent-linux/owner-probe.py": {
+      "bytes": 798,
+      "sha256": "f0a97e88d5341d72490c342b062b136b2f34ee78a83c29ca342ec35153cf9cb0"
+    },
+    "independent-linux/owners.log": {
+      "bytes": 383,
+      "sha256": "59980b19944c50db8d60ef0ddf3b0fa9cc8f2b6aa66f4d5e2fa6568ebb06718a"
+    },
+    "independent-linux/paired-probes.log": {
+      "bytes": 20617,
+      "sha256": "15fc9c079517e77891387bd6f68a8224cffe90f4a23405a9afef0bf0041ef45a"
+    },
+    "independent-linux/retained-replay.log": {
+      "bytes": 444,
+      "sha256": "5835a7742115b7e500f331b8bd711be7aba47d77b844fac40bbee46d2d54d6b3"
+    },
+    "independent-linux/rt-ctest.log": {
+      "bytes": 966,
+      "sha256": "2a7082b78bce47f00e87dbb0ae07308a3e5305941160499b097a1894a3b09100"
+    },
+    "independent-linux/runtime-tidy.log": {
+      "bytes": 262,
+      "sha256": "784f3b7feedbd7e3a25ecc7a844dd8fdc8316b09cbcad5ff875ca0fab08bbb5c"
+    },
+    "independent-linux/summary.log": {
+      "bytes": 357,
+      "sha256": "9ddd1331f315ab4565b88c329abed954963725b437305b0ef9dea96b3b380dff"
+    },
+    "independent-linux/writable.log": {
+      "bytes": 1350,
+      "sha256": "c63067de8d6bebacde512711cf7b9b0181879fe0291b4210cdb3ecf74cbdb70f"
+    },
+    "logs/macos-dev.log": {
+      "bytes": 323559,
+      "sha256": "42b5e9f8ae051fb3ae52b22c788c9e668cdc5f4132c29d6d72dcf70b2b085b4c"
+    },
+    "logs/macos-sanitize.log": {
+      "bytes": 214078,
+      "sha256": "f17f70b7f79f23ca84e75cb2ca843bd58f05f9bdf51886f359f13aede5a6f055"
+    },
+    "logs/regression-gate.log": {
+      "bytes": 64472,
+      "sha256": "f2f1ebc6c09b58ea44377398eb4b030c252ad1fd9b8544dbcbf61b31af680241"
+    },
+    "workflow.json": {
+      "bytes": 101867,
+      "sha256": "9a75bb2771d9da9cd4972b89ddb078a473c2d9659109e4de3402b20b120cb068"
+    }
+  },
+  "run": 48538871675,
+  "scope": "Selected ordinary run observations and independent local controls. The GitHub metadata was serialized as JSON. Logs are connector-decoded text. The other recorded artifacts are byte-exact ZIPs or the member selections listed here. The managed memory JSON alone cannot reproduce binary replay.",
+  "tested_merge": "5369a7a6f19204d60c8eb9e2fbf0498c7533171b",
+  "tree": "187d50137faeee692ed60fca2baea4aae47e30c1",
+  "verified_downloads": {
+    "cpu3c-reference-inputs-a1": {
+      "bytes": 13098,
+      "id": 16405425757,
+      "original_members": 7,
+      "retained_members": [
+        "input.json",
+        "receipt.json"
+      ],
+      "sha256": "fabb028cdee3abf3cb9caa6a6d4e246790b0f12dd0bdf922e55cbfcff0b20bc0",
+      "whole_zip": false
+    },
+    "cpu3c-target-outcomes-a1": {
+      "bytes": 223996,
+      "id": 16405280935,
+      "original_members": 101,
+      "retained_members": [
+        "control/receipt.json",
+        "ordinary/receipt.json"
+      ],
+      "sha256": "1756afb3b29c86ce5e421ada808add5473c2abad35413ca3ecfe67ed9dea987e",
+      "whole_zip": false
+    },
+    "cpu3c-windows-reference-a1": {
+      "bytes": 3491,
+      "id": 16404756725,
+      "original_members": 1,
+      "retained_members": [
+        "receipt.json"
+      ],
+      "sha256": "76f00bc4b876b66b8b07f9aa1d3256b16e58878e288e7678423f341685bcd1b9",
+      "whole_zip": false
+    },
+    "native-timings-dev-a1": {
+      "bytes": 11069464,
+      "id": 16404382740,
+      "original_members": 285,
+      "retained_members": [
+        "producer.json",
+        "inventory.json",
+        "stages.tsv",
+        "required-tests.xml",
+        "memory-events.json"
+      ],
+      "sha256": "50c021c3722acdf603f550e1eee07cf59e4d03b1b9615444c5e9d8225aa478b5",
+      "whole_zip": false
+    },
+    "native-timings-sanitize-a1": {
+      "bytes": 32884902,
+      "id": 16406046659,
+      "original_members": 285,
+      "retained_members": [
+        "producer.json",
+        "inventory.json",
+        "stages.tsv",
+        "required-tests.xml",
+        "memory-events.json"
+      ],
+      "sha256": "b80a2c5d41e3b2854ace462df8e418d193f620734d763c0561e1f0716332e65b",
+      "whole_zip": false
+    },
+    "quality-diagnostics-linux": {
+      "bytes": 3379,
+      "id": 16403197629,
+      "original_members": 2,
+      "retained_members": [],
+      "sha256": "a28967fbf44b1cdfb14478c392c980da7b729130becd8b132115ffacff88ba50",
+      "whole_zip": true
+    },
+    "quality-presets-a1": {
+      "bytes": 4920,
+      "id": 16404886275,
+      "original_members": 2,
+      "retained_members": [],
+      "sha256": "3bc1ed279a0b5984c5dc5217c961b595aaa99087bd7a42d6f70911da174e7e86",
+      "whole_zip": true
+    },
+    "regression-coverage": {
+      "bytes": 972459,
+      "id": 16405573380,
+      "original_members": 5,
+      "retained_members": [],
+      "sha256": "3f608b2dfa679ccbf5e06783f85dfd55eeec7717859c3de9cf5097aeb9e6a114",
+      "whole_zip": true
+    }
+  }
+}
