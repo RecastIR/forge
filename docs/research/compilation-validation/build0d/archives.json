@@ -18,5 +18,9 @@
   "profile-48532833683.zip": {
     "bytes": 1028232,
     "sha256": "43813d3a492f47a3affc8825bcff9fcd7f72eabdcbc6b859a9457cd5730e1551"
+  },
+  "profile-analysis-48532833683.zip": {
+    "bytes": 303205,
+    "sha256": "108d7a710f02fdd2ace60092474fc1b8ff9b6cfba087632bffb87a897973ca5e"
   }
 }
