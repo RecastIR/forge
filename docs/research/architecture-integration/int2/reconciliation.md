@@ -1089,3 +1089,28 @@ For example R002 naming is a required semantic input to R001 artifact identity;
 it has no reverse prerequisite on implementing a unit or cache. The typed acyclic implementation/prerequisite graph is
 [dependency-analysis.md](dependency-analysis.md); it eliminates such
 artificial cycles while retaining actual correctness conditions.
+
+## INT.2a evidence and acceptance addendum
+
+The original thirty finding records, twenty-three item IDs and their scoped
+dispositions above are preserved. INT.2a addresses the durability of the later
+evidence used by INT-R009/INT-R010/INT-R011/INT-R021 without reopening settled
+research or treating a combined item as blanket closure of its original findings.
+
+[Evidence preservation](evidence-preservation.md) retains all eight original
+retirement comparisons and complete native/reference/source inputs; replay gives
+40 matching observations per cell and byte-identical outputs. The existing
+comparator's standalone historical-identity limit and mandatory pinned-input/
+original-result checks are explicit. CPU/MEM supporting evidence has narrower
+inspection/integrity capability than this complete retirement replay closure.
+
+The chronological qualification addendum separately records successful exact-main
+run 48426558754 and unsuccessful INT.1b publication run 48425406448. Earlier
+publication-time observations remain history. Only the exact-main ordinary-gate
+wait is discharged; no general capability or compound-failure finding is closed.
+
+All twelve material architectural scopes have explicit **pending** acceptance
+dispositions in the decision register; no approval reference/date is invented.
+No canonical pending scope is promoted to accepted. The JSON peer's `int2a`
+section contains this additive readiness/provenance record; original finding and
+item objects remain unchanged from reviewed `e4edf297`.

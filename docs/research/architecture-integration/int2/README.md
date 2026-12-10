@@ -24,6 +24,23 @@ finding was reported. Consolidation is not closure. Each original has a scoped
 disposition, and implementation, qualification and empirical obligations remain
 open where the proposed contract alone cannot discharge them.
 
+## INT.2a evidence-preservation update
+
+The expiring evidence is now retained in existing owner locations. All eight
+original comparison outputs survive unchanged; all eight replay offline with
+40 matches and byte-identical results. Four complete native inventories and
+historical source inputs preserve all required scenarios. The focused
+[evidence-preservation report](evidence-preservation.md) records original artifact
+metadata, derived-package identity, exact commands, eleven bounded negative
+controls and the standalone comparator's historical-selection limitation.
+
+The previously incomplete exact-main run 48426558754 has now passed its sixteen
+jobs and bounded ordinary/managed claim acceptance. The chronological addendum
+keeps the earlier status and distinguishes PR #96's failed publication checks.
+All twelve material decision scopes remain explicitly pending approval. Neither
+audit is changed, and the 132-capability handoff remains intact. Integration and
+ordinary publication readiness are tracked separately from evidence success.
+
 ## Inputs and authority
 
 | Input | Immutable revision |
@@ -128,6 +145,7 @@ assigned here.
 | [reconciliation.md](reconciliation.md) | All original findings, consolidated facts, uncertainty and dispositions |
 | [reconciliation.json](reconciliation.json) | Machine-readable bidirectional register with original severity/confidence and scoped dependencies |
 | [qualification-reconciliation.md](qualification-reconciliation.md) | Exact runs, artifact provenance, historical restoration, applicability and outstanding observations |
+| [evidence-preservation.md](evidence-preservation.md) | Durable original inputs/results, offline replay, identity controls and retention limits |
 | [decision-register.md](decision-register.md) | Authority, recommendations, alternatives, consequences and acceptance status |
 | [architecture-amendments.md](architecture-amendments.md) | Changes prepared in existing owner contracts and remaining obligations |
 | [simplification.md](simplification.md) | Retain, simplify or defer each proposed mechanism with its trigger and guarantees |
@@ -152,7 +170,9 @@ Complete the applicable publication checks and obtain explicit authorization
 before merging INT.2. Leave this PR draft and unmerged until then.
 
 INT.2 requests no dedicated workflow, rerun, native qualification or campaign.
-Its publication commit uses `[skip ci]` to avoid new native execution under this
+Its original reviewed publication commit used `[skip ci]` to avoid new native execution under this
 assignment's resource restriction. Skipped or pending publication checks are
 not successful qualification. [Coverage](coverage.md) records the actual local
-checks and zero newly requested hosted runner consumption.
+checks and original zero newly requested hosted runner consumption. INT.2a
+ordinary publication and any resulting runner use are recorded separately in
+coverage; a prior skipped publication does not satisfy its required checks.

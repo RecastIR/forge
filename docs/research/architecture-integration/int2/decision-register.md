@@ -20,6 +20,42 @@ is deliberately not inferred from any of them.
 | Deferred | A deferred capability remains unsupported under its current gate. Deferral removes an artificial planning prerequisite, never an admission check. |
 | Superseded | Historical observations remain intact. Only a specifically identified status or proposal is superseded; acceptance of a replacement must be recorded before it becomes normative. |
 
+## INT.2a explicit acceptance dispositions
+
+The maintainer's INT.2a section 7 recommends the exact scopes below and expressly
+says those recommendations are **not implicit acceptance**. At this checkpoint,
+all twelve material scopes remain **proposed, awaiting explicit maintainer
+approval**. For every row: **accepted scope: none; approval reference: none;
+acceptance date: not applicable**. The already authorized production restrictions
+and delivery constraints remain in force; they do not confer acceptance on an
+unselected implementation or on the full D01–D12 proposal set.
+
+This table is the concrete approval target. Acceptance may name individual IDs
+or all twelve with these exact scopes and exclusions. A later response must be
+recorded verbatim or linked, dated, and applied only to the approved rows and
+existing owners. Until then no pending owner language is promoted to accepted.
+
+| Decision | Exact recommended acceptance scope | Explicit exclusions | Remaining implementation / qualification conditions |
+| --- | --- | --- | --- |
+| INT2-D01 | Shared source identity, proof context, native realization and unique definition ownership | No persistent identity registry, byte-only native deduplication, mandatory shared-block implementation or cross-snapshot reuse. | Owner handoffs and bounded serial/shared consumers remain unimplemented; require proof invalidation, unit equivalence and mixed-snapshot rejection. |
+| INT2-D02 | Guest-visible startup naming as a semantic artifact dependency | No cache implementation or change to current default/override behavior. | Bind consumed naming in future support dependencies; qualify renamed identical inputs and explicit overrides. |
+| INT2-D03 | One authoritative image-admitted guest interpretation | No new guest/native target or blanket ARCH3 acceptance. | Connect every decoder/recovery path to admitted guest state; qualify native/default/mismatched-image refusal and lifetime independence. |
+| INT2-D04 | Complete shared-access invariants and ownership; representation remains unresolved | No additional guest concurrency and no selection of direct, mediated or hybrid implementation. | Keep the single-chain gate; owner-specific all-alias, mixed-width, transition, lifetime and ordering experiments remain necessary. |
+| INT2-D05 | Separation of primary guest outcome, settlement, cleanup and environment integrity | No unversioned ABI change, early completion with unsettled work, or guest reentry. | Design/implement the owned internal record and compatible public access separately; qualify success/fault plus cleanup failure and unsafe/unknown reuse refusal. |
+| INT2-D06 | Profile-specific entry, termination and continuation boundaries; empirical questions remain open | No settlement of unobserved Windows lifecycle semantics and no narrowing of arbitrary selected-function results. | Keep full-width selected-function ABI; CI.4c C02–C04 and any consumer-specific continuation/state/retirement evidence remain outstanding. |
+| INT2-D07 | Provider state-domain coherence and bounded frozen two-image composition | No general dynamic loader, unload/discovery, provider registry, cross-image callback or guest concurrency. | Implement/qualify the frozen EXE plus import-/entry-/TLS-free provider consumer, exact callable/data bindings, failure rollback and retirement. |
+| INT2-D08 | Explicitly bounded first synchronous filesystem profile | No general asynchronous I/O, unrestricted filesystem compatibility or hard cancellation guarantee. | FS-P1 and applicable IO.2a MD01–07/11–13 only; prove whole-call memory stability A or require B/reject, then qualify sharing, partial effects and settlement. |
+| INT2-D09 | Common evidence vocabulary using existing owner validators | No replacement qualification framework, parallel authority, retrospective outcome change or applicability waiver. | Document mappings; add only a consumer-required owner adapter. Hosted-context and complete-inventory requirements remain. |
+| INT2-D10 | Investigation of qualification dependency precision; no dependency-scope reduction authorized | No narrowing of source/build/observer/compiler/configuration dependencies. | Measure cost and relevant/unrelated invalidation; any later narrowing requires separate complete-scope review and negative controls. |
+| INT2-D11 | Architecture-driven design, application-driven delivery and the two-task limit | No support claim for the proposed first application and no candidate build/roadmap launch in INT.2a. | INT.3 still selects and inventories the actual binary, bounded slices and qualification obligations; current correctness/admission gates remain. |
+| INT2-D12 | Demand-driven expansion and the documented simplification and deferral direction | No waiver of any correctness obligation or unsupported-profile admission. | Each deferred mechanism remains excluded until a concrete consumer and its owner acceptance, implementation and qualification justify expansion. |
+
+All fifteen prepared amendments remain mapped in
+[architecture-amendments.md](architecture-amendments.md). Evidence preservation
+and factual qualification addenda proceed independently of this approval. No
+PR merge, successful CI result or publication action supplies the missing
+maintainer approval. Detailed original alternatives and obligations follow.
+
 ## Decisions proposed for maintainer acceptance
 
 ### INT2-D01 — Shared source interpretation, qualified native realization

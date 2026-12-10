@@ -2962,5 +2962,217 @@
       "item": "INT-R006",
       "resolution": "Selected-function full-width return is intentional. Raw PE-entry hypothesis remains empirical; merging CI.4c did not authorize global narrowing."
     }
-  ]
+  ],
+  "int2a": {
+    "reviewed_revision": "e4edf297fc6bb7c364982bbc9dae425fed8ecda8",
+    "main_revision_inspected": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+    "original_findings_and_items_preserved": true,
+    "evidence_preservation_report": "evidence-preservation.md",
+    "preservation_inventory": "../../managed-fault-retirement-qualification/int2a-preservation.json",
+    "validation_record": "../../managed-fault-retirement-qualification/int2a-validation.json",
+    "retained_evidence_bytes": 6787075,
+    "comparison_matrix": {
+      "required_cells": 8,
+      "reproduced_cells": 8,
+      "matches_per_cell": 40,
+      "original_outputs_preserved": true,
+      "byte_identical_outputs": true,
+      "requires_expiring_artifacts": false
+    },
+    "negative_controls": {
+      "total": 11,
+      "comparator_rejections": 7,
+      "pinned_original_result_rejections": 4,
+      "standalone_comparator_historical_identity_limit": true,
+      "acceptance_predicates_modified": false
+    },
+    "subsequent_main_ci": {
+      "run_id": 48426558754,
+      "attempt": 1,
+      "producer_revision": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+      "conclusion": "success",
+      "required_jobs_succeeded": 16,
+      "ordinary_named_claims": 13,
+      "managed_named_claims": 5,
+      "broader_capabilities_inferred": false
+    },
+    "decision_dispositions": [
+      {
+        "id": "INT2-D01",
+        "recommended_scope": "Shared source identity, proof context, native realization and unique definition ownership",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No persistent identity registry, byte-only native deduplication, mandatory shared-block implementation or cross-snapshot reuse.",
+        "outstanding_implementation_and_qualification": "Owner handoffs and bounded serial/shared consumers remain unimplemented; require proof invalidation, unit equivalence and mixed-snapshot rejection."
+      },
+      {
+        "id": "INT2-D02",
+        "recommended_scope": "Guest-visible startup naming as a semantic artifact dependency",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No cache implementation or change to current default/override behavior.",
+        "outstanding_implementation_and_qualification": "Bind consumed naming in future support dependencies; qualify renamed identical inputs and explicit overrides."
+      },
+      {
+        "id": "INT2-D03",
+        "recommended_scope": "One authoritative image-admitted guest interpretation",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No new guest/native target or blanket ARCH3 acceptance.",
+        "outstanding_implementation_and_qualification": "Connect every decoder/recovery path to admitted guest state; qualify native/default/mismatched-image refusal and lifetime independence."
+      },
+      {
+        "id": "INT2-D04",
+        "recommended_scope": "Complete shared-access invariants and ownership; representation remains unresolved",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No additional guest concurrency and no selection of direct, mediated or hybrid implementation.",
+        "outstanding_implementation_and_qualification": "Keep the single-chain gate; owner-specific all-alias, mixed-width, transition, lifetime and ordering experiments remain necessary."
+      },
+      {
+        "id": "INT2-D05",
+        "recommended_scope": "Separation of primary guest outcome, settlement, cleanup and environment integrity",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No unversioned ABI change, early completion with unsettled work, or guest reentry.",
+        "outstanding_implementation_and_qualification": "Design/implement the owned internal record and compatible public access separately; qualify success/fault plus cleanup failure and unsafe/unknown reuse refusal."
+      },
+      {
+        "id": "INT2-D06",
+        "recommended_scope": "Profile-specific entry, termination and continuation boundaries; empirical questions remain open",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No settlement of unobserved Windows lifecycle semantics and no narrowing of arbitrary selected-function results.",
+        "outstanding_implementation_and_qualification": "Keep full-width selected-function ABI; CI.4c C02\u2013C04 and any consumer-specific continuation/state/retirement evidence remain outstanding."
+      },
+      {
+        "id": "INT2-D07",
+        "recommended_scope": "Provider state-domain coherence and bounded frozen two-image composition",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No general dynamic loader, unload/discovery, provider registry, cross-image callback or guest concurrency.",
+        "outstanding_implementation_and_qualification": "Implement/qualify the frozen EXE plus import-/entry-/TLS-free provider consumer, exact callable/data bindings, failure rollback and retirement."
+      },
+      {
+        "id": "INT2-D08",
+        "recommended_scope": "Explicitly bounded first synchronous filesystem profile",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No general asynchronous I/O, unrestricted filesystem compatibility or hard cancellation guarantee.",
+        "outstanding_implementation_and_qualification": "FS-P1 and applicable IO.2a MD01\u201307/11\u201313 only; prove whole-call memory stability A or require B/reject, then qualify sharing, partial effects and settlement."
+      },
+      {
+        "id": "INT2-D09",
+        "recommended_scope": "Common evidence vocabulary using existing owner validators",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No replacement qualification framework, parallel authority, retrospective outcome change or applicability waiver.",
+        "outstanding_implementation_and_qualification": "Document mappings; add only a consumer-required owner adapter. Hosted-context and complete-inventory requirements remain."
+      },
+      {
+        "id": "INT2-D10",
+        "recommended_scope": "Investigation of qualification dependency precision; no dependency-scope reduction authorized",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No narrowing of source/build/observer/compiler/configuration dependencies.",
+        "outstanding_implementation_and_qualification": "Measure cost and relevant/unrelated invalidation; any later narrowing requires separate complete-scope review and negative controls."
+      },
+      {
+        "id": "INT2-D11",
+        "recommended_scope": "Architecture-driven design, application-driven delivery and the two-task limit",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No support claim for the proposed first application and no candidate build/roadmap launch in INT.2a.",
+        "outstanding_implementation_and_qualification": "INT.3 still selects and inventories the actual binary, bounded slices and qualification obligations; current correctness/admission gates remain."
+      },
+      {
+        "id": "INT2-D12",
+        "recommended_scope": "Demand-driven expansion and the documented simplification and deferral direction",
+        "status": "proposed-awaiting-explicit-maintainer-approval",
+        "accepted_scope": null,
+        "maintainer_approval_reference": null,
+        "acceptance_date": null,
+        "explicit_exclusions": "No waiver of any correctness obligation or unsupported-profile admission.",
+        "outstanding_implementation_and_qualification": "Each deferred mechanism remains excluded until a concrete consumer and its owner acceptance, implementation and qualification justify expansion."
+      }
+    ],
+    "canonical_amendments": {
+      "prepared_count": 15,
+      "newly_accepted_count": 0,
+      "owner_documents_changed_by_int2a": 0,
+      "status": "pending scoped approval"
+    },
+    "audit_integration_simulation": {
+      "read_only_branch_simulation": true,
+      "no_refs_or_working_tree_changed": true,
+      "no_github_merges": true,
+      "steps": [
+        {
+          "step": "INT.1a",
+          "left": "cc591629aa864ebe3d7fdba9ea71fc079ccfc401",
+          "right": "1933248ec72dbe4ebc17f22b78f7b52dbb31be6a",
+          "tree": "d2f766d5338714eed6566106edeef1ab26a83383",
+          "conflicts": false
+        },
+        {
+          "step": "INT.1b",
+          "left": "77fdc26f27fa803dcf04a5079efc27b822739486",
+          "right": "2132dfffb85b8f19c5fbd5c8d060067eccb885ed",
+          "tree": "c07788430bc3a9b8ad2d2fb6edd13a0c3361fa40",
+          "conflicts": false
+        },
+        {
+          "step": "INT.2-reviewed",
+          "left": "634a84a918f27022060a721250b1968511f1a6f7",
+          "right": "e4edf297fc6bb7c364982bbc9dae425fed8ecda8",
+          "tree": "08724fd7f8ee6c15a16f89ba3d45da0c00a55b54",
+          "conflicts": false
+        }
+      ],
+      "audit_trees": {
+        "int1a": "8aa97ac5f7232dba8c58e892b216721878f6d860",
+        "int1b": "fbdadf7ee34534ce620316b427f083c69eeea9ff"
+      },
+      "reviewed_INT2_paths_preserved": 28,
+      "wall_seconds": 0.1373489649995463
+    },
+    "publication_blockers": {
+      "INT.1a": "applicable checks and merge authorization outstanding",
+      "INT.1b": "run 48425406448 attempt 1 failed Sanitize and regression acceptance; no rerun requested",
+      "INT.2": "decision approval, actual audit integration/reconciliation, applicable publication checks and merge authorization outstanding"
+    },
+    "handoff": {
+      "capability_count": 132,
+      "all_rows_preserved": true,
+      "independent_bounded_slices": 6,
+      "first_candidate": "upstream zlib adler32_z, conditional on INT.3 selection and actual binary inventory",
+      "candidate_built": false,
+      "roadmap_started": false
+    },
+    "dedicated_hosted_experiments": 0,
+    "hosted_reruns": 0,
+    "local_native_executions": 0
+  }
 }

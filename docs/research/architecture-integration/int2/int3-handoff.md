@@ -277,3 +277,34 @@ The final plan should carry bounded task scope, acceptance obligations and runne
 cost as explicit fields and respect the maximum of two active tasks. It must not
 invent immediate work for every deferred row, freeze delivery until all horizontal
 tracks finish, or reinterpret a delivery preference as a hard dependency.
+
+## INT.2a handoff verification
+
+All **132 capability rows** retain exactly their reviewed IDs, dispositions,
+conditional consumers and restrictions. No row is removed, reordered, silently
+qualified or converted from a proposal to accepted architecture. The new evidence
+preservation and exact-main CI addendum refine evidence availability only; they
+do not erase implementation debt, targeted research, deliberate restrictions or
+deferred capabilities. All twelve material decisions remain proposed pending
+explicit acceptance, separately from already authorized constraints.
+
+The six independent bounded slices and every attached condition remain:
+
+1. Serial compilation units with exclusive-body admission can precede shared-block
+   recovery; complete owned summaries, ABI/dependencies and equivalence remain.
+2. Synchronous filesystem operations can precede general async I/O; FS-P1 sharing,
+   operand lifetime, partial-effect and settlement obligations remain.
+3. Frozen two-image composition can precede dynamic loading; explicit binding,
+   domain coherence, one shared data instance, rollback and retirement remain.
+4. A real compiled-C workload can precede general ISA coverage; its exact binary
+   inventory and independent bounded qualification are mandatory.
+5. Single-threaded applications can proceed with managed guest concurrency
+   restricted; every admitted memory/lifetime/callback boundary still applies.
+6. Selected graphical workloads can precede a general graphics layer; their
+   concrete provider, affinity, resources, events and shutdown must qualify.
+
+Upstream zlib `adler32_z` remains the recommended first candidate, conditional on
+INT.3 selection and actual source/toolchain/binary inventory. It was not built.
+No final roadmap, implementation task or additional native experiment is launched.
+The nine-step integration sequence in baseline.md remains the prerequisite for
+the agreed INT.3 handoff. Draft readiness is not completed integration.

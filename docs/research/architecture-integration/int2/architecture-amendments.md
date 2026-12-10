@@ -248,3 +248,26 @@ IDs recorded in baseline.md; record accepted IDs and scope in each owner and the
 decision register; run applicable publication checks; merge INT.2 only after
 authorization. Remaining empirical questions retain their admission restrictions.
 The reconciliation register itself never becomes another normative architecture.
+
+## INT.2a finalization readiness
+
+All **AM01–AM15** retain their original prepared owner locations, rationale,
+rejected alternatives, existing production restrictions, and remaining
+implementation/qualification obligations. None of the fifteen canonical owner
+files is changed by INT.2a while material approval remains outstanding. Their
+reviewed contents also survive the conflict-free simulated integration with both
+audit snapshots. No separate canonical architecture is introduced.
+
+The concrete approval target is the decision register's exact D01–D12 scope and
+exclusion table. All material acceptance references and dates are currently
+absent. Consequently **zero material amendments are newly finalized as accepted**.
+Previously authorized constraints and factual corrections keep their narrower
+original status; neither publication nor green CI expands that authority.
+
+Following an explicit scoped approval, update the corresponding owning sections
+and this register in the same PR, remove pending wording only for approved
+scope, identify each replacement contract and explicitly superseded incompatible
+proposal, and preserve unresolved empirical questions. Recheck all fifteen
+locations together against actual main containing the audit snapshots. Add the
+shared documentation-index navigation only when that approved integration is
+being finalized. Until then the present map/README provide review navigation.

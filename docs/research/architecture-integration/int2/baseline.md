@@ -160,3 +160,46 @@ After maintainer acceptance and audit merges, compare the two directory tree
 objects above against their merged paths, reconcile INT.2 with the resulting
 main revision, and record actual decision acceptance before any INT.2 merge.
 Neither an ordinary green run nor this reconciliation authorizes that merge.
+
+## INT.2a integration readiness
+
+INT.2a continues from reviewed PR #97 head
+`e4edf297fc6bb7c364982bbc9dae425fed8ecda8`. Fresh remote inspection found main
+still at `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`; there is no intervening main
+commit to reconcile. PRs #95/#96/#97 remain open, draft and unmerged. #95 and
+#96 still have their exact reviewed heads and directory tree identities above.
+Their complete diffs are ten files exclusively in `int1a/` and thirteen files
+exclusively in `int1b/`; neither changes a canonical contract or shared index.
+
+A local `git merge-tree --write-tree` simulation of main → INT.1a → INT.1b →
+reviewed INT.2 found no conflicts. It wrote disposable Git objects only: no
+branch ref, worktree, PR state or main integration was changed. The two-audit
+tree is `c07788430bc3a9b8ad2d2fb6edd13a0c3361fa40`; the reviewed INT.2 integration
+tree is `08724fd7f8ee6c15a16f89ba3d45da0c00a55b54`. Both audit directory IDs and
+all 28 reviewed INT.2 paths remain byte-identical in that simulated result.
+This is a readiness check, not authorization to merge or a replacement for
+reconciling the actual resulting main after authorized audit integration.
+
+| PR | Preserved head | Publication / integration disposition |
+| --- | --- | --- |
+| #95 INT.1a | `1933248ec72dbe4ebc17f22b78f7b52dbb31be6a` | Unchanged reviewed snapshot; applicable publication checks and maintainer merge authorization remain required. A skipped publication is not a passing check. |
+| #96 INT.1b | `2132dfffb85b8f19c5fbd5c8d060067eccb885ed` | Its own run 48425406448 failed Sanitize and regression acceptance; main's success does not replace it. No rerun or branch repair is performed here. |
+| #97 INT.2 | Reviewed `e4edf297fc6bb7c364982bbc9dae425fed8ecda8`, followed by INT.2a | Evidence preserved; all twelve material decisions pending; ordinary publication status is recorded separately in coverage. Remains draft and unmerged. |
+
+### Authorized integration sequence still required
+
+1. Preserve the evidence and verify the eight original comparisons — completed;
+   see [preservation](evidence-preservation.md).
+2. Obtain explicit acceptance for the precise D01–D12 scopes — pending.
+3. Finalize only approved canonical amendments — blocked on step 2; all fifteen
+   prepared locations remain available for review.
+4. Review/authorize merging INT.1a and INT.1b and resolve applicable publication
+   gates — pending; neither audit is changed or merged by this task.
+5. Reconcile INT.2 against actual main containing both audit snapshots — pending
+   their authorized integration; the local conflict-free simulation is preliminary.
+6. Verify both audit directory identities and final INT.2 integration scope
+   against that main — preliminary checks pass; final check remains required.
+7. Complete applicable publication checks — independently tracked in coverage;
+   neither `[skip ci]` nor another revision's green run is sufficient.
+8. Obtain explicit authorization to merge INT.2 — pending; no automatic merge.
+9. Proceed to INT.3 only after the agreed integration boundary — not launched.

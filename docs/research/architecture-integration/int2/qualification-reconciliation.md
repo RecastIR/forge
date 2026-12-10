@@ -374,3 +374,75 @@ not INT.2 runner consumption. Historical checks do not authenticate unretained
 binaries beyond their existing receipt scope. CI artifacts can expire; the
 immutable IDs, digests and existing replay interface above identify the evidence
 used, and missing future downloads must be reported as unavailable.
+
+## INT.2a chronological addendum
+
+This later observation preserves the earlier 18:35 EST cutoff above. On the
+subsequent API inspection (2026-12-10 00:01 UTC, December 9 19:01 EST),
+[main run 48426558754](https://github.com/RecastIR/forge/actions/runs/48426558754)
+had completed successfully at 23:54:48 UTC, attempt 1. Its actual tested revision
+is `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`, independently recorded by its
+native producers and regression report. All sixteen jobs succeeded, including
+macos-dev, macos-sanitize, macos-presets, Windows/reference stages and the
+[regression gate](https://github.com/RecastIR/forge/actions/runs/48426558754/job/148770616570).
+No later applicable run appeared in the inspected recent-run inventory.
+
+The original regression archive `16348013329`, Dev archive `16345589654` and
+Sanitize archive `16348302669` were downloaded, fully digest-verified and selected
+into existing owner retention. Their complete metadata and retained members are
+in [evidence preservation](evidence-preservation.md). Original archive and
+selected package identities are distinct. Main's own `coverage.json` reports
+revision/run `48426558754-1-cc591629aa864ebe3d7fdba9ea71fc079ccfc401`, target
+`macos-arm64`, ordinary gate and named acceptance passed, zero validation
+errors, 93 fixtures and 75 enabled cases. Its original ordinary acceptance list
+contains the same thirteen exact claims above, all qualified. Its managed report
+contains the same five exact qualified claims with both required captures.
+All eighteen active observation contracts use their `.ci4c1.v1` successors;
+the old `.memg10ci.v1` records remain historical and are not relabeled.
+
+Both main native receipts are Debug, with distinct Dev/Sanitize preset and
+instrumentation identities. Each JUnit inventory reports 79 tests, zero failures
+and zero skips, and preserves the relevant MEM.G10 and guest_process test output.
+The original environment/toolchain inventories remain in the producer records.
+`generated_objects_sanitized` is false. The original bound runtime/harness/compiler
+sanitizer configuration is not a claim of instrumented generated guest objects.
+
+This discharges the **previously outstanding exact-main ordinary CI acceptance
+at `cc59162` for those bounded claims**, separately from source-current CI.4c
+evidence. It does not rebind old observations, qualify this documentation PR's
+future producer, create another retirement matrix cell, qualify general ISA or
+CPU.3f native randomized campaigns, admit concurrent guest execution, establish
+complete sharing or cleanup-failure behavior, or prove application compatibility.
+
+The existing CI.4c archive validator was run again and returned exit 0 with
+zero experiments, environments, interpretations and runner minutes. The ordinary
+input artifact is still preparation only. C02–C04 and lifecycle research remain
+provisional; no research dispatch or rerun occurred.
+
+Separately, [INT.1b run 48425406448](https://github.com/RecastIR/forge/actions/runs/48425406448)
+at PR head `2132dfff` finished with failure. Its Sanitize log records
+`compilation_scalability_summary` timing out at 30.05 seconds, with one failed
+CTest out of 76; `/bin/ps: Operation not permitted` also appears, but this
+co-occurrence alone is not a proven root cause. Regression acceptance failed
+with missing full-suite evidence and a failed managed gate. These original logs
+are retained. The successful main run is not a substitute publication result
+for #96. Repair/rerun/merge authorization remains outside this evidence task.
+
+### Durable support for the original INT.2 conclusions
+
+The original eight comparison JSON outputs, full four native inventories,
+Windows/Wine records and exact source closure are now durably retained under
+the existing EXEC evidence directory. All eight were reproduced offline with
+40 matches and exact byte equality; no expiring artifact is a replay prerequisite.
+All native records and scenario inventories remain complete. Seven negative
+controls fail the comparator and four coherent identity substitutions fail the
+mandatory comparison with their pinned original result. The standalone
+comparator's historical-selection limitation is explicitly documented; it is not
+silently described as enforcing an expected producer or reference by itself.
+
+The supporting CPU owner package preserves complete original report inventories,
+native test/producer receipts and applicability outputs. It supports historical
+inspection and integrity, not full offline hosted owner requalification with
+omitted executable/object payloads. No hosted execution context was spoofed.
+Existing resource/IO/FS evidence remains in its owner location with original
+failed outcomes and current source limitations unchanged.

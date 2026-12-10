@@ -209,3 +209,76 @@ workflow or gate. Any skipped/pending publication checks remain unqualified;
 the cited earlier runs belong to their actual producers. Before eventual merge,
 the maintainer must accept material decisions, preserve both audit snapshots,
 reconcile the resulting main and complete applicable publication checks.
+
+## INT.2a validation and publication
+
+INT.2a is the focused evidence-preservation follow-up to reviewed `e4edf297`.
+The earlier INT.2 results and `[skip ci]` publication history above remain
+historical facts. This follow-up updates the nine requested reconciliation
+documents, adds evidence-preservation.md and retains evidence in existing EXEC
+and CPU locations. It does not change any production source, ABI implementation,
+qualification predicate/registry, workflow, independent audit snapshot or
+canonical owner proposal pending approval.
+
+| Check | Actual result / limitation |
+| --- | --- |
+| Artifact availability and complete-byte verification | All ten original artifacts available and unexpired; all ten match fresh API sizes/digests. Three subsequent-main artifacts downloaded and verified. |
+| Exact retained inventory | Four ZIPs, 815 directly inventoried members; full 166-file native runs and complete five-report original regression ZIPs preserved. All per-member and package hashes checked. |
+| Eight original results | Original JSON bytes retained separately from new replay outputs; no regeneration or summary substitution. |
+| Clean offline comparator replay | 8/8 passed, 40 matching observations each; every result byte-identical to its original. Only documented retained files/source closure present; no artifact download or hosted-context impersonation. |
+| Existing v3 owner scenario replay | Four native runs each pass 36 records / 18 scenario contracts / 196 input occurrences. No native executable run. |
+| Bounded negative controls | Eleven complete-procedure rejections: seven by the unchanged comparator, four by pinned original-result `cmp`. Standalone comparator identity limit explicitly retained. |
+| Subsequent CI reconciliation | Exact-main run 48426558754 attempt 1 passed all 16 jobs and its bounded ordinary/managed named acceptance. INT.1b's own failed Sanitize/regression run remains unresolved. |
+| CI.4c retained research | Existing validator exit 0 for zero experiments/environments/interpretations/minutes. No lifecycle qualification inferred. |
+| Audit integration simulation | No conflicts; exact independent audit directory identities and all reviewed INT.2 owner changes preserved. No branch/PR merged. |
+| Independent evidence review | Rechecked all 13 source archive digests, 705 selected artifact members, 815 retained member hashes, complete native inventories and eight original/replay pairs; requested and verified inclusion of replay-output archive checksums. |
+| Architectural acceptance | Twelve precise material scopes pending; no approval reference/date invented, no owner status promoted. |
+| Application and INT.3 work | 132 capability rows and six conditioned slices preserved; no candidate build, roadmap or new track. |
+
+Evidence plus provenance, replay results and checksums occupies **6,787,075
+bytes (6.473 MiB)**. Original artifacts reverified:
+89,982,163 bytes; additional downloads: 44,932,868 bytes. Final package-selection
+pass used 1.254399 seconds wall / 1.156161 seconds process CPU, 94,164 KiB peak
+RSS. Eight comparison subprocesses used 0.925223 seconds wall / 0.921177 seconds
+child CPU. Four owner replays used 0.194280 seconds wall. Eleven comparator
+controls used 0.989053 seconds wall. The full identified replay/control interval
+was 2.594771 seconds wall. These measured phases are not total task wall-time
+claims. Full commands/outputs and environment limits are in the owner validation
+record linked by evidence-preservation.md.
+
+**Dedicated hosted experiments/reruns: 0. Local native executions, candidate
+builds and broad campaigns: 0.** Historical runs inspected here are not charged
+as new INT.2a executions. Ordinary PR publication is separate: this task permits
+ordinary checks but does not authorize dedicated experiments or reruns. Its
+actual run/revision/results and runner usage must be recorded after publication;
+pending, failed or skipped checks are never represented as passed. At this local
+prepublication checkpoint no INT.2a hosted allocation has been requested.
+
+Remaining review/integration requirements are explicit maintainer approval of
+the twelve scopes, scoped canonical finalization, audit publication/merge
+authorization, reconciliation with actual integrated main, applicable checks and
+separate INT.2 merge authorization. PR #97 stays draft and unmerged.
+
+### INT.2a document and dependency verification
+
+The focused integrated check passed: 14 reconciliation deliverables, all 30
+originals and 23 items, 12 decision IDs/dispositions, exact original severity and
+confidence, 132 capability IDs with every reviewed row byte-preserved, 26
+scenarios, and both acyclic dependency graphs (26 register edges and 46 planning
+edges). All 169 local links/fragments and 120 immutable references to 36 Git
+objects resolve. The complete PR scope is 36 documentation/evidence files:
+14 reconciliation files, 15 original owner amendments and 7 new owner evidence
+files. The INT.2a delta changes no canonical owner file. Original JSON finding
+and item bytes are retained; the new readiness section is additive.
+
+The exact shell block published in evidence-preservation.md was independently
+executed from a second clean temporary directory and passed all eight comparator
+calls and byte comparisons. This additional instruction-verification run used
+1.204583 seconds wall / 1.204564 seconds child CPU. The integrated
+document check used 0.511021 seconds wall / 0.241385 seconds self
+CPU / 0.254263 seconds child CPU. These inexpensive checks are separate
+from the preserved first replay/control measurements. An initial narrow
+capability parser omitted two taxonomy prefixes; using the full exact-ID grammar
+confirmed all 132 rows without editing any capability. `git diff --check` and
+all six retained-file checksum checks pass. No native build or broad test suite
+was required for this documentation/evidence-only delta.
