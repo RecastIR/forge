@@ -225,13 +225,8 @@ event/provider bridge may precede a broad graphics layer. Each bounded slice
 still requires its applicable accepted contract, implementation and qualification.
 Deferral never waives a correctness obligation or admits an unsupported profile.
 
-Keep at most two active development tasks project-wide. Original INT.2 had no
-parallel implementation task; the current INT.2b assignment uses the two slots
-for **INT.2b and BUILD.0d**, with BUILD.0d receiving hosted macOS priority.
-INT.3 will derive the task sequence from the
-[integration handoff](research/architecture-integration/int2/int3-handoff.md)
-after the remaining controlled integration gates are satisfied. Accepted
-planning principles establish no application compatibility, authorize no
-candidate build or final schedule in INT.2b, and do not accept unrelated earlier
-proposals. Upstream zlib `adler32_z` remains a recommendation subject to INT.3
-selection and actual compiled-binary inventory.
+Keep at most two active development tasks project-wide. Follow-ups consume their
+parent slot. The [integration record](research/architecture-integration/int2/integration-readiness.md)
+records the handoff between assignments. The [application roadmap](research/architecture-integration/int3/README.md)
+owns current workload selection, ordering and runner dependencies. Each production
+expansion requires applicable evidence from the existing architectural owners.

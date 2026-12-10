@@ -1,5 +1,66 @@
 # INT.2b architectural acceptance and integration readiness
 
+## INT.2c integration record · December 10, 2026
+
+**Architecture integration is complete at `9e85c3480c8ee4b53716a939a7c674a3bffad593`.**
+The maintainer selected one open INT.3 documentation PR for this closeout and the roadmap.
+GitHub records `ziflex` merging each architecture PR. The December 9 approval applies
+to the decision scopes. The individual merge events establish the publication history.
+
+| Integration order | Reviewed head | Result on main | Verified publication scope |
+| --- | --- | --- | --- |
+| [BUILD.0d #98](https://github.com/RecastIR/forge/pull/98) | `7f8601270e6b475f408456155b251c8c3323566e` | `14c470735f4421f6de1149c8076a51a7138435c7` | Accepted implementation baseline. Its ordinary CI producer is recorded in [BUILD applicability](qualification-reconciliation.md#build-applicability-after-integration). |
+| [INT.1a #95](https://github.com/RecastIR/forge/pull/95) | `1933248ec72dbe4ebc17f22b78f7b52dbb31be6a` | `9db50ab82b3fec84b3ed1e5e88fd485e71b83cee` | 10 audit files. Integrated subtree `8aa97ac5f7232dba8c58e892b216721878f6d860`. Ordinary CI held at reviewed head. |
+| [INT.1b #96](https://github.com/RecastIR/forge/pull/96) | `2132dfffb85b8f19c5fbd5c8d060067eccb885ed` | `92f28a49d9c745d36f3628e314206398add555e1` | 13 audit files. Integrated subtree `fbdadf7ee34534ce620316b427f083c69eeea9ff`. Historical Sanitize summary timeout and aggregate failure remain recorded. |
+| [INT.2 #97](https://github.com/RecastIR/forge/pull/97) | `28f8502f9b74129ff6e0f07ad49b7f19efdb532e` | `9e85c3480c8ee4b53716a939a7c674a3bffad593` | Final head `2c50751c5214f7800e12e6f506407cbba3b56da2` incorporated #96's resulting main. All 39 documentation and evidence paths retain their reviewed blobs and modes. Final head and published main have identical complete trees. |
+
+### Acceptance by dimension
+
+| Dimension | Disposition |
+| --- | --- |
+| Architectural consistency | The decision register and 15 mapped owner amendments retain the 12 approved scopes. #98's implementation and the audit publications introduced no competing owner requirement in those amendments. Original findings, dependencies and exclusions remain traceable. |
+| Documentation integrity and publication | Both audit snapshots and INT.2 are published. The scoped checks below cover the integrated contents. At the December 10 inspection, the effective main rules prohibited deletion and non-fast-forward updates. GitHub listed zero required status contexts. The ordinary #97 run had no final conclusion at the inspection cutoff. [CI producer](https://github.com/RecastIR/forge/actions/runs/48597154527/attempts/1) |
+| Implementation readiness | INT.3 can plan the A1 candidate. CI.5 integration and a qualified implementation baseline precede workload implementation. [Roadmap](../int3/README.md) |
+| Native qualification | #98's accepted tested merge, #96's failed run, #97's ordinary run and #99's failed tested merge have separate producers and scopes. [Qualification record](qualification-reconciliation.md#build-applicability-after-integration) |
+| Production capability admission | Existing owner contracts govern exact binary, form, profile, independent observation and runner requirements. This documentation publication adds zero admitted capabilities. |
+
+### Verification against integrated main
+
+Compare each audit's directory object at its reviewed head, first integrated commit and
+final main with `git rev-parse REV:docs/research/architecture-integration/DIR`.
+Inspect `git diff --name-status PARENT MERGE` for each publication. For #97, compare
+each of its 39 paths with `git ls-tree` at reviewed head and published main, then run
+`git diff --exit-code 2c50751 9e85c34`. The #95, #96 and #97 inventories contain documentation and
+retained evidence exclusively. Executables, build configuration, workflows, test
+predicates, admission mechanisms and qualification registries have zero changed paths.
+
+The traceability check matches 30 audit finding IDs, severities and confidence levels
+to 23 reconciliation items in both directions. The 26 register dependencies and
+46 typed planning edges, 12 decisions, 15 owner mappings, 26 scenarios and 132 ordered
+capability IDs survive integration. The [amendment map](architecture-amendments.md#amendment-map)
+locates the normative text for each decision. The [dependency register](dependency-analysis.md#typed-edge-register)
+retains the conditions for each planning edge.
+
+The [offline replay procedure](evidence-preservation.md#exact-offline-replay-commands)
+passed on integrated main. The seven retained files match the reviewed Git objects.
+`sha256sum -c` verified all six entries in the checksum file. Exact member sets,
+sizes and SHA-256 digests matched for all 815 files in the four ZIPs
+(677 retirement, 26 historical source, 60 supporting and 52 replay). All eight
+baseline/CI.4c × Dev/Sanitize × Windows/Wine comparisons matched their original
+output and archived replay byte-for-byte. These comparisons execute the retained
+comparator on historical data. Native execution remains attributable to the original producers.
+
+A local structural check covered Markdown tables, relative file links, heading and
+line fragments in the published architecture scope and roadmap. It parsed the
+audit, reconciliation and preservation JSON and resolved immutable Forge source
+links against the cited Git objects. The upstream zlib commit, source, headers and
+license blobs were checked against its Git tree. The PR diff is limited to Markdown.
+Use the existing documentation CI hold for this publication while CI.5 owns the
+native allocation. The hold supplies no native result.
+
+The following INT.2b sections preserve the sequence and pending states as observed
+before these integrations.
+
 ## Scope and current checkpoint
 
 This is an integration record within the existing INT.2 analytical package.
@@ -107,6 +168,8 @@ coordinated against BUILD.0d and the two-slot budget. Re-running an older attemp
 does not test a later BUILD.0d-integrated head/base.
 
 ## Controlled integration sequence
+
+Historical INT.2b checklist. The [INT.2c record](#acceptance-by-dimension) gives the disposition after publication.
 
 | Step | Required action | Current state / evidence to record |
 | --- | --- | --- |
