@@ -1,5 +1,16 @@
 # INT.3 architectural handoff
 
+## Handoff from integrated main
+
+The [December 10 integration record](integration-readiness.md#acceptance-by-dimension)
+closes the audit publication and architecture reconciliation steps at `9e85c348`.
+The [INT.3 roadmap](../int3/README.md) selects zlib 1.3.1 Adler-32 and carries this
+document's 132 dispositions and six bounded delivery choices forward. The next
+implementation deliverables are a reproducible PE inventory and an independent
+selected-computation comparison. CI.5 and qualification of the implementation
+baseline gate their start. Earlier INT.2b readiness statements below describe
+the pre-integration checkpoint.
+
 ## Readiness and authority
 
 INT.2 supplies accepted architectural contracts in the existing owners and a
@@ -285,6 +296,8 @@ bounded application path proceeds. Conversely, a genuine hard correctness
 prerequisite cannot be removed because it is expensive or blocks a desired demo.
 
 ## Integration conditions before the final roadmap
+
+These were the conditions at INT.2b. See the [integrated handoff](#handoff-from-integrated-main) for their disposition.
 
 The [eleven-step controlled sequence](integration-readiness.md#controlled-integration-sequence)
 is authoritative for integration status. Its first two steps—explicit D01–D12

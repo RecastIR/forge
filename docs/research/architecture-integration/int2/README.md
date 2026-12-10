@@ -1,5 +1,13 @@
 # INT.2 — Architectural convergence and decision reconciliation
 
+## Integrated architecture and INT.3
+
+The [INT.2c closeout](integration-readiness.md#acceptance-by-dimension) records
+publication of both independent audits and INT.2 on December 10, 2026. The
+[INT.3 roadmap](../int3/README.md) identifies the first real workload and the
+qualification prerequisites. The review and readiness statements below retain
+their INT.2b publication cutoff.
+
 ## Review status
 
 **Architectural acceptance is recorded: 12 accepted decision scopes, 0 pending

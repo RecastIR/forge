@@ -1,5 +1,40 @@
 # Qualification reconciliation
 
+## BUILD applicability after integration
+
+On December 10, 2026 the architecture closeout inspected integrated main
+`9e85c3480c8ee4b53716a939a7c674a3bffad593` and the still-open BUILD successor.
+Use the dates and tested revisions below when applying the older status entries.
+
+| Publication | Tested producer and applicable result |
+| --- | --- |
+| INT.1b #96 | [48425406448, attempt 1](https://github.com/RecastIR/forge/actions/runs/48425406448/attempts/1), merge `d827b80919cb776dd08b473cc8f2b180ca3be337`. Sanitize's compilation-summary timeout and downstream gate failed. No production source changed in the audit. |
+| BUILD.0d #98 | [48538871675, attempt 1](https://github.com/RecastIR/forge/actions/runs/48538871675/attempts/1), merge `5369a7a6f19204d60c8eb9e2fbf0498c7533171b`, same tree as reviewed head `7f860127`. Three macOS roles, required CTests, independent references and the aggregate passed. Two capture jobs were skipped. Integrated as `14c47073`. |
+| INT.2 #97 | [48597154527, attempt 1](https://github.com/RecastIR/forge/actions/runs/48597154527/attempts/1) tested `3a2d0b3d7e7d4cccfb7984239ee6a241eec7c512` for head `2c50751c` against `92f28a49`. At the closeout inspection, macOS work was outstanding. The [checkout receipt](https://github.com/RecastIR/forge/actions/runs/48597154527/job/149332869898) identifies the producer. |
+| Differential process owner #99 | [48582123207, attempt 1](https://github.com/RecastIR/forge/actions/runs/48582123207/attempts/1), head `77e190165c2fd0dde1b921a60917441f9497885a`, tested merge `58980c153065480bb9fd8c3e641b6bc2e2275ba3`. Dev passed 79/79. Sanitize passed 78/79 and exhausted the 90 s lift watchdog at 90.0316 s. The aggregate failed. Release's 75 eligible fixtures and 150 retired variants retain their scope. Required hosted Debug evidence was unavailable, with 0/13 ordinary claims accepted and five managed claims lacking the required producer. [Owner assessment](https://github.com/RecastIR/forge/pull/99) |
+
+**Retained risks and decisions.** The historical intermittent runtime-contract failure
+(F1) has an unresolved predicate. Preserve all 64 trials, assertions, timing and
+diagnostics. Recurrence fails qualification. The historical 90.0371 s lift timeout,
+the later passing #98 qualification and the 90.0316 s #99 recurrence are distinct
+observations. Keep all 27 cases, independent oracle calls and the watchdog.
+The approved summary deviations cover only the recorded samples: the original
+four, then 23.2187/26.5813 s for the reviewed implementation, 25.0718/15.3216 s
+(median 20.1967 s) for 48565946312, and 20.9959/18.6750 s (median 19.83545 s)
+for 48582123207. The 257 controls, median ≤15 s, individual <20 s and 30 s
+watchdog continue to apply. [Original four samples](../../compilation-validation/build0d/publication-48464197662.md)
+· [Scoped maintainer decisions](https://github.com/RecastIR/forge/blob/77e190165c2fd0dde1b921a60917441f9497885a/docs/research/compilation-validation/build0d/maintainer-decisions.md)
+· [Final sample disposition](https://github.com/RecastIR/forge/pull/99)
+
+**Implementation gate.** CI.5 owns execution-policy correction in the infrastructure
+slot. Preserve the primary exit, signal, interruption or timeout separately from child
+reaping, group absence and cleanup errors. Reserve the leader through destructive
+signaling and fail qualification on unconfirmed retirement. Exact successor approval
+covers the identities reviewed. Integration and complete applicable native evidence
+are still required for the corrected observer. Keep the existing restriction on
+expanding self-hosted use. CI.5 retains the runner allocation for that work.
+[Process-owner evidence](https://github.com/RecastIR/forge/blob/77e190165c2fd0dde1b921a60917441f9497885a/docs/research/compilation-validation/build0d/compound-outcomes.md)
+
 This report reconciles INT-R004, INT-R005, INT-R006, INT-R009, INT-R010,
 INT-R011, INT-R014 and INT-R021. Its conclusions concern named observations and
 exact producers. The existing owner validators, claims and ledgers retain
