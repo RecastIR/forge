@@ -104,9 +104,12 @@ class ArtifactSetup(unittest.TestCase):
             compiler_input.write_bytes(b"optimized " + ir.read_bytes())
         return work / "harness", compiler_input
 
-    def execute_fixture(self, exe, args, work):
+    def execute_fixture(self, exe, args, work, *, retirement=None):
         (work / "stdout.bin").write_bytes(self.wanted.stdout)
         (work / "stderr.bin").write_bytes(self.wanted.stderr)
+        if retirement is not None:
+            retirement.update(status="confirmed", group=123, direct_reaped=True, group_empty=True,
+                              exit_observed=True, returncode=self.wanted.exit_code, errors=[])
         return self.wanted
 
     def prepare_exports(self, config):
@@ -396,6 +399,84 @@ class ArtifactTests(ArtifactSetup):
         self.assertEqual(result["status"], "infrastructure_failure")
         self.assertEqual(result["failure_categories"], ["unsupported_lifting_capability"])
         self.assertEqual(result["stages"]["lifting"], "failed")
+
+    def test_compound_execution_reaches_case_and_suite(self):
+        execute = diff.native.execute
+        killpg = os.killpg
+
+        def deny_probe(pid, sig):
+            if sig == 0:
+                raise PermissionError("injected absence probe denial")
+            return killpg(pid, sig)
+
+        sleeper = "import time; time.sleep(30)"
+        for code, options, outcome, original in (
+                ("pass", {}, "completed", 0),
+                ("raise SystemExit(7)", {}, "harness_error", 7),
+                ("import os; os.kill(os.getpid(), 15)", {}, "signaled", -signal.SIGTERM),
+                (sleeper, {"timeout": 0}, "timeout", None),
+                ("import os; os.write(1, b'xx'); " + sleeper, {"limit": 1}, "output_limit", None)):
+            def observe(exe, args, work, **capture):
+                return execute(sys.executable, ["-c", code], work, **options, **capture)
+
+            with self.subTest(outcome=outcome), patch.object(os, "killpg", side_effect=deny_probe), \
+                    patch.object(diff, "analyze", return_value=self.selected), \
+                    patch.object(diff, "lift", self.lift_fixture), patch.object(diff.native, "build", self.build_fixture), \
+                    patch.object(diff.native, "execute", observe):
+                status, suite = self.invoke(self.case["fixture_id"])
+                self.assertEqual((status, suite["status"]), (1, "failed"))
+                case = diff.read_json(self.root / "output/debug/unit/enabled/result.json")
+                for row in case["variants"].values():
+                    self.assertEqual(row["status"], "infrastructure_failure")
+                    self.assertEqual((row["execution_outcome"], row["native_process_status"]), (outcome, original))
+                    cleanup = row["cleanup"]
+                    self.assertEqual(cleanup["status"], "unconfirmed")
+                    self.assertTrue(cleanup["direct_reaped"])
+                    self.assertFalse(cleanup["group_empty"])
+                    self.assertIn("injected absence probe denial", str(cleanup["errors"]))
+                    self.assertEqual(cleanup["returncode"], -signal.SIGKILL if original is None else original)
+
+    def test_compound_observer_interrupt_and_build_reports(self):
+        killpg = os.killpg
+
+        def probe(pid, sig):
+            if not sig:
+                raise PermissionError("injected retirement denial")
+            return killpg(pid, sig)
+
+        def build(ir, harness, work, config, variant):
+            diff.native.phase("configuration", [sys.executable, "-c", "raise SystemExit(6)"],
+                              work / "compilation.log")
+
+        for mode in ("build", "observer", "interrupt"):
+            def observe(exe, args, work, **capture):
+                with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(30)"]):
+                    if mode == "interrupt":
+                        raise KeyboardInterrupt("injected user stop")
+                    raise RuntimeError("injected observer exception")
+
+            with self.subTest(mode=mode), patch.object(os, "killpg", side_effect=probe), \
+                    patch.object(diff, "analyze", return_value=self.selected), patch.object(diff, "lift", self.lift_fixture), \
+                    patch.object(diff.native, "build", build if mode == "build" else self.build_fixture), \
+                    patch.object(diff.native, "execute", observe):
+                if mode == "interrupt":
+                    with self.assertRaisesRegex(KeyboardInterrupt, "injected user stop"):
+                        self.invoke(self.case["fixture_id"])
+                else:
+                    self.assertEqual(self.invoke(self.case["fixture_id"])[0], 1)
+                folder = self.root / "output/debug"
+                suite = diff.read_json(folder / "suite.json")
+                case = diff.read_json(folder / suite["cases"][0]["report"])
+                row = case["variants"]["baseline"]
+                self.assertEqual((suite["status"], row["status"]), ("failed", "infrastructure_failure"))
+                self.assertEqual(row["cleanup"]["status"], "unconfirmed")
+                self.assertTrue(row["cleanup"]["direct_reaped"])
+                expected = {"build": ("nonzero_exit", 6, "ExecutionFailure"),
+                            "interrupt": ("interrupted", None, "KeyboardInterrupt"),
+                            "observer": ("observer_failure", None, "RuntimeError")}
+                self.assertEqual((row["execution_outcome"], row["native_process_status"], row["error_type"]),
+                                 expected[mode])
+                self.assertIn(row["original_diagnostic"], row["diagnostic"])
 
     def test_preflight_errors_do_not_launch_lift(self):
         missing_rows = dict(schema_version=1, functions=[])
@@ -1146,7 +1227,7 @@ with (work / 'ready').open('w') as locked:
             ready.touch()
             executable.touch()
 
-            def timeout_build(args, stdout, stderr, *, timeout):
+            def timeout_build(args, stdout, stderr, *, timeout, check=False):
                 self.assertEqual(timeout, 360)
                 self.assertFalse(executable.exists())
                 self.assertFalse(ready.exists())
@@ -1255,14 +1336,15 @@ with (work / 'ready').open('w') as locked:
         configurations = []
         builds = []
 
-        def configure_status(args, stdout, stderr, *, timeout):
+        def configure_status(args, stdout, stderr, *, timeout, check=False):
             self.assertEqual(timeout, 180)
             tree = args[args.index("-B") + 1]
             config = next(arg.partition("=")[2] for arg in map(str, args) if arg.startswith("-DCMAKE_BUILD_TYPE="))
             configurations.append(tree)
             if len(configurations) == 1:
                 stderr.write(b"transient configuration failure\n")
-                return 1
+                stderr.flush()
+                raise native.ExecutionFailure("nonzero_exit", "cmake exited 1", 1)
             (tree / "tests").mkdir()
             (tree / "tests" / f"native-inputs-{config}.txt").touch()
             return 0
@@ -1316,7 +1398,10 @@ with (work / 'ready').open('w') as locked:
         self.addCleanup(diff.native.current_worker.reset, token)
         with diff.native.supervised([sys.executable, "-c", "import time; time.sleep(60)"]) as active:
             processes.cancel()
-            self.assertEqual(active.wait(timeout=5), -signal.SIGKILL)
+            with self.assertRaises(KeyboardInterrupt):
+                active.wait(timeout=5)
+            self.assertEqual(active.cleanup["returncode"], -signal.SIGKILL)
+            self.assertFalse(active.cleanup["exit_observed"])
         with self.assertRaises(KeyboardInterrupt), diff.native.supervised(
                 [sys.executable, "-c", "import time; time.sleep(60)"]):
             self.fail("a cancelled worker launched a new command")
@@ -1498,7 +1583,7 @@ with (work / 'lock').open('w') as lock:
                 patch.object(process_owner.select, "kevent", create=True), \
                 patch.multiple(process_owner.select, KQ_FILTER_PROC=1, KQ_EV_ADD=2,
                                KQ_EV_ONESHOT=4, KQ_NOTE_EXIT=8, KQ_EV_ERROR=16, create=True):
-            control = queue.return_value.__enter__.return_value.control
+            control = queue.return_value.control
             control.return_value = []
             self.assertFalse(owner._observe(0))
             control.return_value = [SimpleNamespace(flags=0, fflags=8, data=0)]
@@ -1508,6 +1593,7 @@ with (work / 'lock').open('w') as lock:
             control.side_effect = PermissionError(errno.EPERM, "cannot observe")
             with self.assertRaises(PermissionError):
                 owner._observe(0)
+            self.assertEqual(queue.return_value.close.call_count, 4)
         self.assertIsNone(owner.returncode)
 
     def test_constructor_exception_after_spawn_retires_resources(self):

@@ -184,6 +184,9 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
         failed_stage(evidence, stages, "native_execution", diff.NATIVE_STAGES)
     require(evidence.get("execution_outcome") == "completed", "native execution outcome contradicts stage")
 
+    cleanup = field(evidence, "cleanup", dict)
+    require(diff.native.confirmed_cleanup(cleanup, evidence["native_exit_code"]),
+            "native execution lacks confirmed retirement for its observed exit")
     actual = Observation(field(evidence, "native_exit_code", int),
                          read_file(work / "stdout.bin", STREAM_LIMIT), read_file(work / "stderr.bin", STREAM_LIMIT))
     mismatch = differences(wanted, actual)
@@ -197,18 +200,21 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
 
 def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_forge):
     name = row["fixture_id"]
-    require(field(record, "schema_version", int) == 1 and record["fixture_id"] == name
+    require(field(record, "schema_version", int) == 2 and record["fixture_id"] == name
             and record["build_config"] == row["config"] and record["run_id"] == run_id,
             "case identity or run ID mismatch")
     require((entry["status"], entry["scope"]) == (record["status"], record["scope"]),
             "suite and case disagree")
+    if record["status"] == "passed":
+        require("cleanup" not in record, "successful case has contradictory command failure evidence")
     stages = field(record, "stages", dict)
     row["stages"] = stages
     if record["status"] in {"infrastructure_failure", "behavioral_failure"}:
         # Retain the producer's original diagnostic even when a later identity
         # check prevents treating it as validated qualification evidence.
         row["recorded_failure"] = {key: record[key] for key in
-                                   ("status", "diagnostic", "failure_categories") if key in record}
+                                   ("status", "diagnostic", "failure_categories", "execution_outcome", "native_process_status",
+                                    "error_type", "original_diagnostic", "cleanup", "variants") if key in record}
     require(record["binary_sha256"] == row["binary_sha256"] and record["reference"] == row["reference"]
             and stages["reference_validation"] == "passed", "PE or validated reference identity mismatch")
     if case is None or "blocked_reason" in case:

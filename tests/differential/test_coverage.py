@@ -703,7 +703,8 @@ class CoverageTests(ArtifactSetup):
             for name in ("stdout", "stderr", "exit_code"):
                 with self.subTest(variant=variant, name=name):
                     if name == "exit_code":
-                        changed = dict(record["variants"][variant], native_exit_code=7)
+                        evidence = record["variants"][variant]
+                        changed = dict(evidence, native_exit_code=7, cleanup=dict(evidence["cleanup"], returncode=7))
                         variants = dict(record["variants"], **{variant: changed})
                         diff.write_json(folder / "result.json", dict(record, variants=variants))
                     else:
@@ -717,6 +718,23 @@ class CoverageTests(ArtifactSetup):
                     diff.write_json(folder / "result.json", record)
                     if name != "exit_code":
                         (folder / variant / (name + ".bin")).write_bytes(getattr(self.wanted, name))
+
+    def test_success_requires_observed_and_confirmed_retirement(self):
+        folder = self.output / "release/unit/enabled"
+        path = folder / "result.json"
+        original = diff.read_json(path)
+        for changed in (None, {"status": "unconfirmed"}, {"direct_reaped": False}, {"group_empty": False},
+                        {"exit_observed": False}, {"errors": ["denied"]}, {"returncode": -9}):
+            with self.subTest(changed=changed):
+                record = diff.read_json(path)
+                row = record["variants"]["baseline"]
+                if changed is None:
+                    del row["cleanup"]
+                else:
+                    row["cleanup"].update(changed)
+                diff.write_json(path, record)
+                self.assertEqual(self.report()["gate"], "failed")
+                diff.write_json(path, original)
 
     def test_missing_and_stale_variant(self):
         folder = self.output / "release/unit/enabled"
@@ -793,10 +811,10 @@ class CoverageTests(ArtifactSetup):
                             raise ValueError("compile failed")
                         return self.build_fixture(ir, harness, work, config, variant)
 
-                    def execute(exe, args, work):
+                    def execute(exe, args, work, **capture):
                         if work.name == failed and stage == "execution":
                             raise diff.native.ExecutionFailure("timeout", "deadline")
-                        return self.execute_fixture(exe, args, work)
+                        return self.execute_fixture(exe, args, work, **capture)
 
                     self.assertEqual(self.run_config("release", build=build, execute=execute), 1)
                     suite = diff.read_json(self.output / "release/suite.json")

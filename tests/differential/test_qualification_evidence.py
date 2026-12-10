@@ -599,10 +599,10 @@ class OrdinaryFailureAccountingTests(unittest.TestCase):
                         raise ValueError("synthetic native compiler failed")
                     return self.fixture.build_fixture(ir, harness, work, config, current)
 
-                def execute(exe, args, work):
+                def execute(exe, args, work, **capture):
                     if work.name == variant and stage == "native_execution":
                         raise differential.native.ExecutionFailure("timeout", "synthetic deadline")
-                    return self.fixture.execute_fixture(exe, args, work)
+                    return self.fixture.execute_fixture(exe, args, work, **capture)
 
                 self.assertEqual(self.fixture.run_config("release", build=build, execute=execute), 1)
                 needs = self.fixture.needs()

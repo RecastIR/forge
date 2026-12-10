@@ -274,6 +274,23 @@ be exclusive and SIGCHLD must have its default disposition. Descendants must
 remain in the owned process group; deliberate detachment is outside this
 boundary. [Correction, controls and qualification status](../../docs/research/compilation-validation/build0d/owner-correction.md)
 
+Case `result.json` version 2 records one `execution_outcome` per owned attempt.
+For a native failure, `native_process_status` is the signed original exit status
+or JSON null. A successful execution keeps the existing `native_exit_code`.
+The `cleanup` object records `status`, `group`, `direct_reaped`, `group_empty`,
+`errors`, the reap `returncode` and whether exit was observed before destructive
+cleanup (`exit_observed`). A launch that acquired no resource records
+`not_applicable`. Timeout and overflow can have a null original status and a
+negative reap status. A denied absence probe fails qualification even after an
+observed zero exit. Group IDs are specific to the invocation.
+
+CPU.3f experiment v3 records the same retirement facts per batch and validates
+them when reconstructing the observed prefix and incomplete summary. A process
+interruption retains the partial batch result before propagating the stop. Use
+the original producer and source bindings to replay v1 differential cases and
+v1/v2 campaigns. Historical missing retirement facts remain unknown.
+[Compound-outcome investigation](../../docs/research/compilation-validation/build0d/compound-outcomes.md)
+
 Use `python3 -B tests/differential/test_differential.py` for the Wine-free comparator, validator, supervisor and runner tests. With the full local artifacts available, `python3 -B tests/differential/test_native_differential.py` lifts and runs the weighted case twice in fresh directories and compares the generated IR and process observations. It checks instrumented harness linking with Unix Makefiles and Xcode. In private IR copies, it changes a return value in only one variant, truncates the right operand of the signed comparison, injects invalid IR, replaces signed word extension with zero extension, changes the indexed stack load’s stride from four bytes to one, and renames the callable wrapper to exercise mismatch, compilation, and link failures. It also sends a private baseline IR copy into a nonterminating loop, checks the native deadline and the independently passing O2 execution, and tests a failed harness invocation and a mismatched PE. The image provenance test changes one table element in a private copy of the Release PE, lifts it, removes the file, and checks the independently compiled baseline and O2 observations against the corresponding change to the Wine result. The continuation boundary tests run the same linked fixture with two additional inputs. Mode 3 reads an unmapped address derived from the continuation and mode 4 tries to overwrite its instruction bytes. The Wine probe checks for `STATUS_ACCESS_VIOLATION`, and the native probe checks for an isolated `SIGTRAP` in both variants and configurations. Isolated setter and getter bodies test runtime failures with null, zero, retired and foreign contexts. Balanced guest frames of 8, 32 and 40 bytes distinguish insufficient shadow space, misalignment and a successful call. The negative reports live under `build/differential/negative-tests/`.
 
 ### Inspecting image selection and resolver work

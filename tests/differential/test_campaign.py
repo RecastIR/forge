@@ -184,15 +184,77 @@ class BatchAccounting(unittest.TestCase):
     def test_actual_timeout_and_output_budget(self):
         with tempfile.TemporaryDirectory() as folder:
             executable = Path(folder) / "test-only-timeout"
-            executable.write_text("#!/usr/bin/env python3\nimport time\nprint('3',flush=True)\ntime.sleep(10)\n")
+            executable.write_text("#!/bin/sh\nprintf '3\\n'\nexec /bin/sleep 10\n")
             executable.chmod(0o700)
-            result = execution.execute_batch(executable, [[1, 2], [3, 4]], timeout=0.1)
+            # Expire the observation after reading the prefix. Darwin may take
+            # longer than the former 100 ms just to start a fresh executable.
+            now = execution.time.monotonic
+            offset = 0
+
+            def read_prefix(fd, size):
+                nonlocal offset
+                data = os.read(fd, size)
+                if data:
+                    offset = 5
+                return data
+
+            with patch.object(execution, "os", wraps=os) as transport, patch.object(execution, "time") as clock:
+                transport.read.side_effect = read_prefix
+                clock.monotonic.side_effect = lambda: now() + offset
+                result = execution.execute_batch(executable, [[1, 2], [3, 4]], timeout=5)
             self.assertEqual(result["process_status"], "timeout")
+            self.assertIsNone(result["exit_code"])
+            self.assertFalse(result["cleanup"]["exit_observed"])
             self.assertEqual(result["observations"], [3])
             executable.write_text("#!/usr/bin/env python3\nprint('a'*8192,flush=True)\n")
             result = execution.execute_batch(executable, [[1, 2]], limit=1024)
             self.assertEqual(result["process_status"], "output-limit")
             self.assertLessEqual(len(bytes.fromhex(result["stdout_hex"])), 1024)
+
+    def test_full_batch_with_unconfirmed_cleanup_cannot_pass_replay(self):
+        definition = campaign.definition("cpuq_add8", 2, 0)
+        killpg = os.killpg
+
+        def deny_probe(pid, sig):
+            if not sig:
+                raise PermissionError("injected group probe denial")
+            return killpg(pid, sig)
+
+        with tempfile.TemporaryDirectory() as folder:
+            executable = Path(folder) / "bounded-test-command"
+            executable.write_text("#!/bin/sh\nprintf '%x\\n' " + str(definition["expected"][0]) + "\n")
+            executable.chmod(0o700)
+            with patch.object(os, "killpg", side_effect=deny_probe):
+                result = execution.observe_batches(definition, executable, batch_size=1)
+        row, = result["batches"]
+        self.assertEqual((row["process_status"], row["exit_code"]), ("completed", 0))
+        self.assertEqual((row["status"], row["cleanup"]["status"]), ("incomplete", "unconfirmed"))
+        self.assertEqual([r["status"] for r in result["rows"]], ["completed", "not-attempted"])
+        execution.validate_batch_evidence(definition, result, require_cleanup=True)
+        row["status"] = "completed"
+        with self.assertRaises(ValueError):
+            execution.validate_batch_evidence(definition, result, require_cleanup=True)
+        del row["cleanup"]
+        with self.assertRaisesRegex(ValueError, "missing producer batch cleanup"):
+            execution.validate_batch_evidence(definition, result, require_cleanup=True)
+
+    def test_interrupt_keeps_batch_boundary_and_retirement(self):
+        definition = campaign.definition("cpuq_add8", 2, 0)
+        with tempfile.TemporaryDirectory() as folder:
+            executable = Path(folder) / "test-interrupt"
+            executable.write_text("#!/bin/sh\nexec sleep 30\n")
+            executable.chmod(0o700)
+            with patch.object(execution.selectors.DefaultSelector, "select", side_effect=KeyboardInterrupt("stop")), \
+                    patch.object(os, "killpg", side_effect=PermissionError("denied")), \
+                    self.assertRaises(KeyboardInterrupt) as stopped:
+                execution.observe_batches(definition, executable, batch_size=1)
+        result = stopped.exception.batch_result
+        batch, = result["batches"]
+        self.assertEqual((batch["process_status"], batch["exit_code"], batch["error"]), ("interrupted", None, "stop"))
+        self.assertEqual(batch["cleanup"]["status"], "unconfirmed")
+        self.assertTrue(batch["cleanup"]["direct_reaped"])
+        self.assertEqual(result["rows"][1]["status"], "not-attempted")
+        execution.validate_batch_evidence(definition, result, require_cleanup=True)
 
     def test_semantic_mismatch_preserved(self):
         definition = campaign.definition("cpuq_add8", 2, 0)

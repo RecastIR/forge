@@ -16,7 +16,8 @@ import time
 import campaign
 
 sys.path.insert(0, str(campaign.ROOT / "tests/differential/reference"))
-from native import supervised
+from memory_events import file_identity
+from native import CleanupFailure, confirmed_cleanup, supervised
 from unicorn_reference import ReferenceCode, execute
 
 
@@ -30,9 +31,11 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
     streams = {"stdout": bytearray(), "stderr": bytearray()}
     started = time.monotonic()
     status, exit_code, error = "not-started", None, None
+    process = interruption = None
+    error_type = None
+    cleanup = {"status": "not_applicable"}
     before = after = None
     try:
-        from memory_events import file_identity
         before = file_identity(Path(executable))
         with tempfile.TemporaryFile() as source:
             source.write(data)
@@ -64,42 +67,85 @@ def execute_batch(executable, inputs, *, timeout=10, limit=65536):
                     if status == "running":
                         try:
                             exit_code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
-                            status = "completed" if exit_code >= 0 else "signaled"
+                            status = "signaled" if exit_code < 0 else "exited" if exit_code else "completed"
                         except subprocess.TimeoutExpired:
                             status = "timeout"
-                # The supervising context kills on timeout/output-limit and
-                # waits; preserve that actual outcome after it has reaped.
-            exit_code = process.returncode
+            cleanup = process.cleanup
+    except (Exception, KeyboardInterrupt) as failure:
+        cleanup = getattr(failure, "cleanup", None) or (process.cleanup if process else None) or cleanup
+        error, error_type = str(failure), type(failure).__name__
+        if isinstance(failure, KeyboardInterrupt):
+            interruption = failure
+            status = "interrupted"
+        elif not isinstance(failure, CleanupFailure) or status == "running":
+            status = "observer-failure" if process is not None else "unavailable"
+    try:
         after = file_identity(Path(executable))
-        if before != after:
-            status = "executable-changed"
     except OSError as failure:
-        status, error = "unavailable", str(failure)
-        # Launch failure does not imply that the linked file disappeared. Keep
-        # its actual post-attempt identity when available (e.g. EACCES).
-        try:
-            after = file_identity(Path(executable))
-        except OSError:
-            pass
+        if error is None:
+            error, error_type = str(failure), type(failure).__name__
     row = campaign.parse_batch(inputs, bytes(streams["stdout"]), bytes(streams["stderr"]), exit_code, status)
     row.update(stdin=data.decode(), elapsed_seconds=time.monotonic() - started,
                executable=str(executable), executable_before=before, executable_after=after,
-               timeout_seconds=timeout, output_limit_bytes=limit)
+               timeout_seconds=timeout, output_limit_bytes=limit, cleanup=cleanup)
+    settle_batch(row)
+    if before != after and after is not None:
+        row["identity_error"] = "executable changed during execution"
     if error is not None:
-        row["error"] = error
+        row.update(error=error, error_type=error_type)
+    if interruption is not None:
+        interruption.batch = row
+        raise interruption
     return row
+
+
+def settle_batch(row):
+    cleanup = row["cleanup"]
+    campaign.require(isinstance(cleanup, dict) and cleanup.get("status") in
+                     ("confirmed", "unconfirmed", "not_applicable"), "invalid batch cleanup")
+    if cleanup["status"] == "not_applicable":
+        campaign.require(row["process_status"] in ("unavailable", "interrupted") and row["exit_code"] is None,
+                         "owned batch lacks retirement evidence")
+    else:
+        for key in ("direct_reaped", "group_empty", "exit_observed"):
+            campaign.require(type(cleanup.get(key)) is bool, "missing batch retirement observation: " + key)
+        campaign.require(isinstance(cleanup.get("errors"), list) and
+                         all(isinstance(error, str) for error in cleanup["errors"]), "invalid batch cleanup diagnostics")
+        code = cleanup.get("returncode")
+        campaign.require("returncode" in cleanup and (type(code) is int if cleanup["direct_reaped"] else code is None),
+                         "invalid batch reap status")
+        if cleanup["status"] == "confirmed":
+            campaign.require(cleanup["direct_reaped"] and cleanup["group_empty"] and not cleanup["errors"],
+                             "confirmed batch cleanup contradicts retirement evidence")
+        original = row["exit_code"]
+        if original is not None:
+            campaign.require(type(original) is int and cleanup["exit_observed"] and code == original,
+                             "original status differs from observed exit")
+        if row["process_status"] in ("completed", "signaled", "exited"):
+            campaign.require(original is not None and (original < 0) == (row["process_status"] == "signaled"),
+                             "batch termination classification contradicts observed status")
+    if (not confirmed_cleanup(cleanup, row["exit_code"])
+            or row["executable_before"] is None or row["executable_before"] != row["executable_after"]):
+        row.update(status="incomplete", attempted_input_count=None)
 
 
 def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
     campaign.require(type(batch_size) is int and 1 <= batch_size <= campaign.MAX_BATCH, "invalid batch size")
     rows, batches = [], []
     stop = False
+    interruption = None
     inputs = definition["inputs"]
     for first in range(0, len(inputs), batch_size):
         if stop:
             break
         pairs = inputs[first:first + batch_size]
-        batch = execute_batch(executable, pairs)
+        try:
+            batch = execute_batch(executable, pairs)
+        except KeyboardInterrupt as error:
+            if not hasattr(error, "batch"):
+                raise
+            interruption = error
+            batch = error.batch
         batch["first_index"] = first
         batches.append(batch)
         for offset, pair in enumerate(pairs):
@@ -115,7 +161,11 @@ def observe_batches(definition, executable, *, batch_size=campaign.MAX_BATCH):
     summary = campaign.validate_matrix(definition, rows)
     if any(row["status"] != "completed" for row in batches):
         summary["status"] = "failed" if summary["failures"] else "incomplete"
-    return {"rows": rows, "batches": batches, "summary": summary}
+    result = {"rows": rows, "batches": batches, "summary": summary}
+    if interruption is not None:
+        interruption.batch_result = dict(result, campaign_identity=definition["identity"], executable=str(executable))
+        raise interruption
+    return result
 
 
 def observe_reference(definition, code):
@@ -151,7 +201,7 @@ def missing(definition, reason, *, preparation=None, status="unavailable"):
     return result
 
 
-def validate_batch_evidence(definition, result):
+def validate_batch_evidence(definition, result, *, require_cleanup=False):
     """Bind retained streams, input ranges, per-input rows and summary."""
     inputs, expected_rows = definition["inputs"], []
     stopped = False
@@ -166,9 +216,14 @@ def validate_batch_evidence(definition, result):
         stdin = "".join(f"{a:x} {b:x}\n" for a, b in pairs)
         campaign.require(batch["stdin"] == stdin, "batch input stream differs from ordered generated inputs")
         campaign.require(batch["process_status"] in ("completed", "signaled", "timeout", "output-limit",
-                         "executable-changed", "unavailable", "exited"), "invalid retained batch process status")
+                         "executable-changed", "unavailable", "exited", "interrupted", "observer-failure"), "invalid retained batch process status")
         parsed = campaign.parse_batch(pairs, bytes.fromhex(batch["stdout_hex"]), bytes.fromhex(batch["stderr_hex"]),
                                       batch["exit_code"], batch["process_status"])
+        if require_cleanup or "cleanup" in batch:
+            campaign.require("cleanup" in batch, "missing producer batch cleanup")
+            parsed.update(cleanup=batch["cleanup"], executable_before=batch["executable_before"],
+                          executable_after=batch["executable_after"])
+            settle_batch(parsed)
         for key, value in parsed.items():
             campaign.require(batch.get(key) == value, "batch outcome differs from retained streams: " + key)
         for offset, pair in enumerate(pairs):

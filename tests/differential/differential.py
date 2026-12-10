@@ -416,9 +416,10 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
 
         stage = "native_execution"
         with timed(timings, stage):
-            actual = native.execute(executable, args, work)
+            retirement = {}
+            actual = native.execute(executable, args, work, retirement=retirement)
         report["native_exit_code"] = actual.exit_code
-        report["execution_outcome"] = "completed"
+        report.update(execution_outcome="completed", cleanup=retirement)
         stages[stage] = "passed"
 
         stage = "comparison"
@@ -430,19 +431,19 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
             stages[stage] = "failed"
         else:
             report["status"] = stages[stage] = "passed"
-    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as error:
-        if isinstance(error, native.ExecutionFailure):
-            report["execution_outcome"] = error.outcome
-            if error.status is not None:
-                report["native_process_status"] = error.status
+    except (Exception, KeyboardInterrupt) as error:
+        report.update(native.failure_facts(error))
         report.update(status="infrastructure_failure", diagnostic=str(error),
                       failure_categories=[stage + "_failure"])
         stages[stage] = "failed"
+        if isinstance(error, KeyboardInterrupt):
+            error.variant_report = report
+            raise
     return report
 
 
 def run_case(manifest, case, config, binaries, references, forge, work, timings):
-    report = dict(schema_version=1, fixture_id=manifest.case["id"], build_config=config,
+    report = dict(schema_version=2, fixture_id=manifest.case["id"], build_config=config,
                   status="uncovered", scope=None)
     enabled = case is not None and "blocked_reason" not in case
     report.update(run_id=os.environ.get("FORGE_TEST_RUN_ID"), stages={"reference_validation": "not_run"})
@@ -486,12 +487,12 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
         identity["canonical_ir_sha256"] = file_sha256(ir)
         stages[stage] = "passed"
 
-        variants = {}
+        variants = report["variants"] = {}
+        stage = "native_compilation"
         for variant in VARIANTS:
             variant_work = work / variant
             variants[variant] = run_variant(ir, case["harness"], manifest.case["args"], wanted,
                                             variant_work, identity, variant, timings)
-        report["variants"] = variants
         for name in NATIVE_STAGES:
             states = [r["stages"][name] for r in variants.values()]
             stages[name] = "failed" if "failed" in states else "not_run" if "not_run" in states else "passed"
@@ -503,11 +504,20 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
             report["diagnostic"] = "\n".join(f"{v}: {r.get('diagnostic', r['status'])}" for v, r in failures.items())
         else:
             report["status"] = "passed"
-    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as error:
+    except (Exception, KeyboardInterrupt) as error:
+        report.update(native.failure_facts(error))
         capability = isinstance(error, Unsupported)
         report.update(status="infrastructure_failure", diagnostic=str(error),
                       failure_categories=["unsupported_lifting_capability" if capability else stage + "_failure"])
         stages[stage] = "failed"
+        if isinstance(error, KeyboardInterrupt):
+            variant = getattr(error, "variant_report", None)
+            if variant:
+                report["variants"][variant["variant"]] = variant
+                report["stages"].update(variant["stages"])
+                report["failure_categories"] = variant["failure_categories"]
+            write_json(work / "result.json", report)
+            raise
     return report
 
 
@@ -588,6 +598,18 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             print(f"- {line}", file=stream)
 
 
+def index_result(summary, name, result):
+    status = result["status"]
+    summary["cases"].append(dict(fixture_id=name, status=status, scope=result["scope"],
+                                 report=name + "/result.json"))
+    summary["passed"] += status == "passed"
+    summary["uncovered"] += status == "uncovered"
+    summary["blocked"] += status == "blocked"
+    summary["executed"] += any(v.get("execution_outcome") == "completed"
+                               and v["stages"]["native_execution"] != "not_run"
+                               for v in result.get("variants", {}).values())
+
+
 def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, output=OUTPUT,
         forge=DEFAULT_FORGE, suite=SUITE, jobs=1, step_summary=None, record_tools=False, standalone_cmake=False):
     if config not in ("debug", "release") or (fixture is not None and not FIXTURE_ID.fullmatch(fixture)):
@@ -615,6 +637,7 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
         summary = dict(schema_version=1, build_config=config, selection=fixture or "all",
                        status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
                        run_id=os.environ.get("FORGE_TEST_RUN_ID"))
+        selected = []
         try:
             if record_tools:
                 summary.update(stage_inputs(forge))
@@ -628,14 +651,8 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
             for manifest in selected:
                 name = manifest.case["id"]
                 result = read_json(folder / name / "result.json")
+                index_result(summary, name, result)
                 status = result["status"]
-                summary["cases"].append(dict(fixture_id=name, status=status, scope=result["scope"],
-                                             report=name + "/result.json"))
-                summary["passed"] += status == "passed"
-                summary["uncovered"] += status == "uncovered"
-                summary["blocked"] += status == "blocked"
-                summary["executed"] += any(v.get("execution_outcome") == "completed"
-                                           for v in result.get("variants", {}).values())
                 label = f"{status.upper()} {name} [{config}]"
                 print(f"{label} {result['scope']}" if result["scope"] else label)
                 if "stages" in result:
@@ -655,6 +672,18 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
                 raise ValueError("zero differential cases executed")
             if summary["passed"] + summary["uncovered"] + summary["blocked"] == len(selected):
                 summary["status"] = "passed"
+        except KeyboardInterrupt as error:
+            # The pool has joined. Each interrupted worker settled its own child.
+            summary.update(status="failed", cases=[], executed=0, passed=0, uncovered=0, blocked=0)
+            for manifest in selected:
+                name = manifest.case["id"]
+                path = folder / name / "result.json"
+                if path.is_file():
+                    result = read_json(path)
+                    index_result(summary, name, result)
+            summary.update(diagnostic=str(error) or "differential run interrupted")
+            write_json(summary_path, summary)
+            raise
         except (OSError, ValueError) as error:
             summary["diagnostic"] = str(error)
             print(error, file=sys.stderr)

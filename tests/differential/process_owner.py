@@ -4,7 +4,7 @@ Only this owner may reap its direct child; SIGCHLD must retain its default
 disposition. Descendants must remain in the new session's process group.
 This is not containment for executables that deliberately detach.
 """
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import errno
 import os
 from pathlib import Path
@@ -22,7 +22,7 @@ from profile_ownership import CLEANUP_SECONDS, _darwin_group_members
 
 class CleanupFailure(ValueError):
     def __init__(self, result):
-        super().__init__(f"differential cleanup unconfirmed (command returncode={result['returncode']}): "
+        super().__init__(f"differential cleanup unconfirmed (reap returncode={result['returncode']}): "
                          + "; ".join(result["errors"]))
         self.cleanup = result
 
@@ -50,6 +50,7 @@ class ProcessOwner:
         self._lock = threading.RLock()
         self._process = None
         self._exited = False
+        self.cancelled = False
         self._signals_finished = False
         self._errors = []
         self.cleanup = None
@@ -64,6 +65,9 @@ class ProcessOwner:
             OwnedProcess(args, start_new_session=True, **options)
         except BaseException as error:
             if getattr(self._process, "pid", None) is not None:
+                # Popen may reap a failed exec before raising its launch error.
+                if self.returncode is not None:
+                    self._signals_finished = True
                 error.cleanup = self.close()
                 if error.cleanup["status"] != "confirmed":
                     error.add_note(str(CleanupFailure(error.cleanup)))
@@ -90,7 +94,7 @@ class ProcessOwner:
         timeout = None if timeout is None else max(0, timeout)
         deadline = None if timeout is None else time.monotonic() + max(0, timeout)
         if sys.platform == "darwin":
-            with select.kqueue() as queue:
+            with closing(select.kqueue()) as queue:
                 event = select.kevent(self.pid, filter=select.KQ_FILTER_PROC,
                                      flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT,
                                      fflags=select.KQ_NOTE_EXIT)
@@ -120,14 +124,31 @@ class ProcessOwner:
             time.sleep(0.001 if deadline is None else min(0.001, max(0, deadline - time.monotonic())))
 
     def wait(self, timeout=None):
-        if self.cleanup is None:
-            if not self._observe(timeout):
-                raise subprocess.TimeoutExpired(self._process.args, timeout)
-            self._exited = True
-            self.close()
-        if self.cleanup["status"] != "confirmed":
-            raise CleanupFailure(self.cleanup)
-        return self.returncode
+        if self.cleanup is None and not self._observe(timeout):
+            raise subprocess.TimeoutExpired(self._process.args, timeout)
+        with self._lock:
+            if self.cleanup is None:
+                self._exited = True
+                self.close()
+            if self.cancelled:
+                raise KeyboardInterrupt("differential worker cancelled")
+            if not self.cleanup["direct_reaped"]:
+                raise CleanupFailure(self.cleanup)
+            if not self._exited:
+                raise ValueError("command was closed before observing its exit")
+            return self.returncode
+
+    def terminate_group(self):
+        with self._lock:
+            if self._signals_finished or self.cancelled:
+                return
+            # Reserve a natural exit already visible at the cancellation boundary.
+            try:
+                self._exited = self._exited or self._observe(0)
+            except OSError as error:
+                self._errors.append(f"cancellation exit observation: {error}")
+            self.cancelled = not self._exited
+            self._terminate_group()
 
     def _send(self, operation, function, identity, sig):
         try:
@@ -137,8 +158,8 @@ class ProcessOwner:
         except Exception as error:
             self._errors.append(f"{operation}({identity}, {sig}): {error}")
 
-    def terminate_group(self):
-        """Cancellation may signal only while close still reserves the leader."""
+    def _terminate_group(self):
+        """Signal only while close still reserves the leader."""
         with self._lock:
             if self._signals_finished:
                 return
@@ -164,9 +185,10 @@ class ProcessOwner:
             deadline = time.monotonic() + CLEANUP_SECONDS
             result = self.cleanup = {"status": "unconfirmed", "group": self.pid,
                                      "direct_reaped": False, "group_empty": False,
-                                     "returncode": None, "errors": self._errors}
+                                     "returncode": None, "exit_observed": self._exited and not self.cancelled,
+                                     "errors": self._errors}
             try:
-                self.terminate_group()
+                self._terminate_group()
                 self._signals_finished = True
                 try:
                     result["returncode"] = self._process.wait(timeout=max(0, deadline - time.monotonic()))
