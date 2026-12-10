@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites><testsuite name="outer"><testsuite name="inner">
+<testcase name="zeta" status="run"><system-out></system-out></testcase>
+<testcase name="alpha" status="odd"><failure>bad &amp; escaped</failure><system-err>é &lt; Ω&#13;&#10;next</system-err></testcase>
+</testsuite></testsuite></testsuites>
