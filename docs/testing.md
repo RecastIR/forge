@@ -58,6 +58,33 @@ environment active and Conan packages cached, run it explicitly with
 `FORGE_TEST_PROVISIONING=1 ctest --preset dev -R '^build_provisioning$' --output-on-failure`.
 The full native gate enables it automatically.
 
+### Reading native test failures
+
+When the standalone runtime build in `build_config` fails, inspect
+`Testing/Temporary/runtime-only-*.log` in the outer preset's failed native
+diagnostics. The JSON record captures the original commands, separate output
+streams and exit codes, including the configured CTest inventories. It also
+records selected cache entries, compiler and link rules, compile commands,
+test executable hashes and available CTest logs before the private build is
+removed. Files describe the state at failure. Use the ordered commands to
+distinguish the initial build from the sanitizer reconfiguration. A null
+return code means no completed command was observed. Missing files and
+capture errors leave those observations unavailable.
+
+The `runtime_contract` failure lines identify the operation, expected and
+observed result, and applicable timer, process or last-error details. A
+retirement trial number is one-based. An output slot from a failed getter
+does not establish guest state. The final line reports instance destruction
+even when an earlier check failed.
+
+For `lift`, inspect `required-tests.xml` or `LastTest.log`. Start and end
+times are relative to the unittest run. End records include setup through
+cleanup, waited-child CPU and direct Python subprocess launch attempts.
+Writable-code path times and counts are cumulative within the case. Class
+fixture work is included in the suite total. Attempts include launch errors
+and exclude descendants. Use the original unittest and CTest results for
+pass/fail. A partial trace identifies the last observed progress only.
+
 ## Hosted macOS runners
 
 `compilation_scalability_summary` retains a 30-second infrastructure watchdog.

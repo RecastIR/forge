@@ -1,4 +1,9 @@
-# Compilation validation reliability (BUILD.0c / BUILD.0c.1)
+# Compilation validation reliability (BUILD.0c / BUILD.0c.1 / BUILD.0d)
+
+The [BUILD.0d follow-up](compilation-validation/build0d/README.md) retains the
+later INT.1b/INT.2a watchdog receipts, the unchanged 250-case baseline, bounded
+before/after measurements and the correction to repeated test-fixture work.
+It preserves the earlier contracts below and keeps native acceptance explicit.
 
 BUILD.0c investigates the `compilation_scalability_summary` CTest watchdog at
 baseline `7cfd438fa77baa7feff14261b03a206b8738ffe5`, including merged PR #76.

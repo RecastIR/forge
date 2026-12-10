@@ -1,0 +1,30 @@
+{
+  "hosted-receipts.zip": {
+    "bytes": 1282204,
+    "sha256": "7e4b8b16a34af2a5e01e5b2ce63295dac01ba97140e9a4abe8e07fb0e39c9289"
+  },
+  "local-observations.tar.xz": {
+    "bytes": 1314352,
+    "sha256": "8e30f725a18f03eb6736f02866dad0623d2454ff8d3df11cb92671245f1bba2e"
+  },
+  "native-receipts.zip": {
+    "bytes": 6242458,
+    "sha256": "65074903c86bbe47c88c49b7a72cc10861ad4aeedde1f218455d289eee2a2244"
+  },
+  "publication-48464197662.zip": {
+    "bytes": 1669806,
+    "sha256": "ee4c6aaab26824fd117fae621b071f7f50e437b4bc9bff468e4a64d7fee1a747"
+  },
+  "profile-48532833683.zip": {
+    "bytes": 1028232,
+    "sha256": "43813d3a492f47a3affc8825bcff9fcd7f72eabdcbc6b859a9457cd5730e1551"
+  },
+  "profile-analysis-48532833683.zip": {
+    "bytes": 303205,
+    "sha256": "108d7a710f02fdd2ace60092474fc1b8ff9b6cfba087632bffb87a897973ca5e"
+  },
+  "local-failure-controls.zip": {
+    "bytes": 21180,
+    "sha256": "61a3331f3cee674135491a07ec8628dac3af8de3182c649872e8740b0b35f14f"
+  }
+}
