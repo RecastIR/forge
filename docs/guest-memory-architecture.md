@@ -863,6 +863,89 @@ The mapping revocation and mutation completion rows are an explicit Forge contra
 
 These rows cover memory. CONC.1 lists the other gates for enabling concurrency, including guest-thread state, waits and diagnostics for unsupported forms, which are outside this document. [CONC.1 enablement gates](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#before-enabling-concurrent-execution)
 
+<a id="int2-proposed-shared-access-boundary"></a>
+<a id="int2-shared-access-boundary"></a>
+
+### INT.2 accepted shared-access boundary
+
+**Accepted contract: INT2-D04, INT-R004.** The maintainer accepted these
+invariants and owning responsibilities on **2026-12-09 (EST)** in the
+[explicit approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+They are normative requirements on a future mechanism; acceptance selects no
+mechanism and enables no additional managed guest execution chain. The existing
+[current guarantees](#current-guarantees) remain the production admission rule.
+The [INT.2 decision register](research/architecture-integration/int2/decision-register.md)
+records the exact scope, exclusions and remaining obligations. CONC.1 and CONC.2a remain
+historical investigations with their original decisions and evidence intact.
+
+**Accepted invariant.** For each potentially conflicting physical byte range,
+every admitted participant must use one compatible, qualified access discipline
+throughout its actual access. That discipline must preserve the selected guest
+events, atomicity and ordering; valid LLVM/native object semantics; current MEM
+access authority; and backing lifetime. If complete participation, lifetime or
+access semantics cannot be established, sharing that range is rejected. Separate
+logical backing IDs, a retained allocation, a helper-local lock, or an atomic
+instruction on one route does not establish this invariant.
+
+This is a contract over the existing memory owners and consumers, not a
+requirement for a new persistent population registry or an atomic mirror of
+guest memory. A bounded implementation may enforce a closed population with
+immutable profile facts and existing admission state. It must still demonstrate
+how all access routes obey those facts.
+
+| Authority | Accepted responsibility at the shared-access boundary |
+| --- | --- |
+| MEM | Own canonical allocation/backing/view and page authority; identify each alias and offset; enforce permission, revocation, incarnation and storage-retirement requirements. Coordinate a transition with CONC and EXEC instead of independently making a range shareable. |
+| CPU | Specify each admitted event's width, range, alignment, atomicity, order, partial effects and compiler-preservation requirements. Emit only operations compatible with the selected population; preserve truthful alias, alignment and call-effect metadata. |
+| CONC | Own the selected all-participant discipline and its admission/transition protocol, including private-to-shared changes. Define coordination with guest synchronization; an ordering or visibility experiment does not establish scheduling fairness. |
+| EXEC | Own guest-thread and activation admission, effect publication, quiescence acknowledgement and refusal of reentry after the seal. Acknowledgement must exclude subsequent access under old authority without claiming a resumable CPU context. |
+| IO and RTP | Declare every native copy, helper, callback and retained user that can touch the bytes; use the selected discipline or private staging. A service lock cannot protect generated accesses that bypass it. Retained native work keeps original bindings and settles before its grant expires. |
+| HOST and storage lender | Supply true native storage-object lifetime, alignment and compiler-ABI facts. Disclose or prevent physical aliases outside MEM's view. Arbitrary external native writers remain inadmissible unless the profile can enforce their participation. |
+
+The participant set includes direct LLVM accesses, runtime checked accesses,
+bulk copies, diagnostics that read live bytes, aliases at other guest VAs and
+external native users. Guest synchronization operations must publish the required
+data and metadata effects through the same discipline. Stack return/origin marks
+must remain coherent with their bytes under the
+[stack metadata contract](#stack-bytes-and-metadata-under-concurrency); atomic
+data alone does not establish it.
+
+**Accepted transition rule.** Before changing a private population to shared, or
+changing its width/alias/representation assumptions, close incompatible access
+admission and invalidate dependent direct-access proofs. EXEC must establish
+quiescence of existing consumers; IO/RTP must settle or safely stage any native
+users; MEM/HOST must establish the destination storage-object and alias contract.
+Only then may the new population be published and access re-admitted. A consumer
+must not retain an old pointer or a still-valid-looking private proof across this
+transition. An external participant that cannot be stopped or bound to the new
+discipline prevents the transition. No protocol may wait for its own unreleased
+grant, or hold a lock required by a participant reporting quiescence.
+
+| Candidate | What it could establish | Remaining boundary and present disposition |
+| --- | --- | --- |
+| Homogeneous direct atomic population | The existing CONC.2a candidate preserves declared aligned same-range, same-width scalar events when every helper uses the qualified implementation. | Requires enforced all-alias membership, native object lifetimes, compiler/ABI interoperation and applicable native evidence. It excludes arbitrary mixed-width overlap and copies; it is not a general byte-memory representation. Conditional research candidate only. |
+| Fully mediated shared accesses | A common serialization protocol over owned byte storage could include overlapping sizes, runtime copies and metadata without racing ordinary native accesses. | Every bypass must be excluded; guest event/fault granularity, atomic operations, ordering, blocking/progress and cost need specification and observation. A function call or private helper lock alone is insufficient. Candidate, not an implemented fallback. |
+| Hybrid private/direct and mediated shared populations | Proven private accesses can stay direct; a shared population can use a mediated discipline, with a later proved homogeneous direct subset if useful. | Requires the transition protocol, complete alias and consumer accounting, and compatibility at every boundary. No concurrent ordinary-byte/direct-atomic mixture is assumed sound. Candidate pending the distinguishing experiments. |
+| Narrow compiler-specific byte-storage bridge | A documented pinned-compiler contract might permit efficient direct/runtime interoperation beyond typed scalar storage. | Requires an exact object-lifetime, overlap and lowering argument plus native qualification; casts and identical generated instructions are insufficient. Investigate only for a concrete consumer that the simpler candidates cannot serve. |
+
+The smallest useful next comparison uses one small canonical backing, two alias
+views and a controlled sequence of aligned scalar accesses, an overlapping byte
+or dword access, and a runtime copy. For each candidate, first prove which routes
+can be admitted and inspect the pinned O0/O2 lowering; then observe only its
+admitted schedules on the required native and independent guest-reference
+environments. A forced pause between validation and dereference, followed by
+transition/revocation, distinguishes a complete authority protocol from a
+validation-only check. A private-to-shared transition with an outstanding helper
+and an unregistered external alias must reject or drain before publication.
+Result accounting must preserve guest-permitted tearing and ordering outcomes,
+not invent universal mixed-width atomicity.
+
+These are proposed experiments, **not executed by INT.2**. Their detailed scope,
+prerequisites and resource ceilings belong in the
+[decision register](research/architecture-integration/int2/decision-register.md).
+A successful homogeneous scalar capture can satisfy its own prerequisite; it
+cannot discharge the all-alias, mixed-width, object-lifetime or retirement gates.
+
 ### Coverage of CONC.1 memory requirements
 
 CONC.1 names eight requirements that current memory work must preserve without implementing concurrency. Each maps to existing contracts below. *Covered* means the contract already stated it. *Clarified* means this revision made it explicit. [CONC.1 requirements](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#requirements-current-mem-work-should-preserve)
@@ -878,7 +961,12 @@ CONC.1 names eight requirements that current memory work must preserve without i
 | MEM-C7 | Stack identity and incarnation, independent safety metadata, scoped privacy proofs | [Target stack contract](#target-stack-contract), [stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency), [proof scope](#proof-scope-and-observers) | Clarified | Stack identity: **Planned (MEM.3)**. Shared-stack policy: CONC.4c |
 | MEM-C8 | Existing managed admission restriction and embedding obligations | [Current guarantees](#current-guarantees), [runtime concurrency boundary](runtime-architecture.md#guest-memory-concurrency-boundary), [native C ABI](runtime-architecture.md#native-c-abi-v1) | Covered. **Current.** | Lifting the restriction: CONC.5 |
 
-No requirement is left without an owning contract. The remaining gaps are implementation gaps: the **Planned** items in the last column do not exist yet, and the column names the milestone that adds each one.
+The table assigns the CONC.1 memory requirements to owners; it does not establish
+that a complete shared-access mechanism has been selected. The **Planned** items
+remain implementation gaps, while all-alias participation, native object
+lifetime and population transitions retain the unresolved mechanism and
+qualification questions described above. No historical milestone label in this
+table authorizes concurrent execution.
 
 ### Bounded execution leases (conceptual evaluation)
 

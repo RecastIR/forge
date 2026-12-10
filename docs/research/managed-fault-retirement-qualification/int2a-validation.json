@@ -1,0 +1,914 @@
+{
+  "scope": "Historical data replay; no native execution and no hosted-context impersonation",
+  "isolated_directory": "/workspace/scratch/1710b59a725b/offline-replay",
+  "inputs": {
+    "retirement": {
+      "path": "docs/research/managed-fault-retirement-qualification/int2a-retirement-evidence.zip",
+      "bytes": 1876747,
+      "sha256": "a7323f4dc8b86a7f891da9ecc00628d4644e49c38cb337a313fb516b20a6ba3f",
+      "files": 677,
+      "expanded_bytes": 11418998
+    },
+    "sources": {
+      "path": "docs/research/managed-fault-retirement-qualification/int2a-historical-sources.zip",
+      "bytes": 153848,
+      "sha256": "472d63fc830f8419bce1d37c20046b75c323d32cdf29b295823414291a3fd848",
+      "files": 26,
+      "expanded_bytes": 537019
+    },
+    "supporting": {
+      "path": "docs/research/guest-instruction-qualification/evidence/int2a-supporting-evidence.zip",
+      "bytes": 4151036,
+      "sha256": "1b9f0d60a1d9835fb081f94a85059115179d45fa89f0532631ce72edca3e8261",
+      "files": 60,
+      "expanded_bytes": 16288121
+    }
+  },
+  "environment": {
+    "system": "linux",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "hosted_context_variables_removed": true,
+    "network_calls_in_replay": 0,
+    "original_workflow_archives_present": false,
+    "full_repository_checkout_present": false
+  },
+  "comparisons": [
+    {
+      "cell": "baseline-dev-windows",
+      "original_sha256": "cbc895f3ea4051993c2aca0b44746d0806573ca15ed6809f3e1af293bec36448",
+      "reproduced_sha256": "cbc895f3ea4051993c2aca0b44746d0806573ca15ed6809f3e1af293bec36448",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "run_id": "48412475259",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "dev",
+      "sanitizers_requested": false,
+      "reference_sha256": "5eaa40ee8b7dc04e03a5eecf6619c4be8c2960cd6bc10b291fc75cada55827a8",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "a38827287e61a4f25b38a31c61f742a3fac823fe2d3f2a032169b84d0b9674c5",
+      "wall_seconds": 0.13329831399823888,
+      "child_cpu_seconds": 0.13225900000000002
+    },
+    {
+      "cell": "baseline-dev-wine",
+      "original_sha256": "b161241ac151074d1797854561a9c2f8702ed9de0f4740d175f600e000166174",
+      "reproduced_sha256": "b161241ac151074d1797854561a9c2f8702ed9de0f4740d175f600e000166174",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "run_id": "48412475259",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "dev",
+      "sanitizers_requested": false,
+      "reference_sha256": "f2e0bbd1828d4edee79f048331c69b253669283887dc2a2ec645964a9fd31c48",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "a38827287e61a4f25b38a31c61f742a3fac823fe2d3f2a032169b84d0b9674c5",
+      "wall_seconds": 0.13472464799997397,
+      "child_cpu_seconds": 0.134052
+    },
+    {
+      "cell": "baseline-sanitize-windows",
+      "original_sha256": "079ba8f519e08f28a57f874025900724163b71749f8bb1c11cde18169da715c7",
+      "reproduced_sha256": "079ba8f519e08f28a57f874025900724163b71749f8bb1c11cde18169da715c7",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "run_id": "48412475259",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "sanitize",
+      "sanitizers_requested": true,
+      "reference_sha256": "5eaa40ee8b7dc04e03a5eecf6619c4be8c2960cd6bc10b291fc75cada55827a8",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "2cf801acea1ba91efd7239d7f3b2a32a77ced62d645d053ec79578871fad33af",
+      "wall_seconds": 0.11447706300168647,
+      "child_cpu_seconds": 0.11414400000000002
+    },
+    {
+      "cell": "baseline-sanitize-wine",
+      "original_sha256": "9e329b6b92c07e5875e6811e9f72976d77a25ed71bc34893187d89ca8b548929",
+      "reproduced_sha256": "9e329b6b92c07e5875e6811e9f72976d77a25ed71bc34893187d89ca8b548929",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "9f292d082051d93e8e5ef4d34335fce8ecc363fc",
+      "run_id": "48412475259",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "sanitize",
+      "sanitizers_requested": true,
+      "reference_sha256": "f2e0bbd1828d4edee79f048331c69b253669283887dc2a2ec645964a9fd31c48",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "2cf801acea1ba91efd7239d7f3b2a32a77ced62d645d053ec79578871fad33af",
+      "wall_seconds": 0.08995973900164245,
+      "child_cpu_seconds": 0.08962500000000002
+    },
+    {
+      "cell": "ci4c-dev-windows",
+      "original_sha256": "3640326c6df86478a2cc16e6a681ef6c17a8c6b0349e4980a0f976a83154e06e",
+      "reproduced_sha256": "3640326c6df86478a2cc16e6a681ef6c17a8c6b0349e4980a0f976a83154e06e",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "39dd33d1e32ea6fbf4d25c3a33ba5f219325f858",
+      "run_id": "48413697546",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "dev",
+      "sanitizers_requested": false,
+      "reference_sha256": "4e1827dcc205f4413fc2231a9a1da3aadd70b61af3a26fe0647eba6966ad2e42",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "ec04653d42d029a51bb8e36b1902eec44806245247665e5a996dfbcf751099b3",
+      "wall_seconds": 0.15683940000235452,
+      "child_cpu_seconds": 0.15651299999999996
+    },
+    {
+      "cell": "ci4c-dev-wine",
+      "original_sha256": "f261c4cd37101c77e91923bdfeea5f4122cb457b548c0c0caa7e9ca589867d7a",
+      "reproduced_sha256": "f261c4cd37101c77e91923bdfeea5f4122cb457b548c0c0caa7e9ca589867d7a",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "39dd33d1e32ea6fbf4d25c3a33ba5f219325f858",
+      "run_id": "48413697546",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "dev",
+      "sanitizers_requested": false,
+      "reference_sha256": "1cb4368609b72d17e305a2a9c19fcfa8c3489ee8d822997e7876e39f2cb78b33",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "ec04653d42d029a51bb8e36b1902eec44806245247665e5a996dfbcf751099b3",
+      "wall_seconds": 0.09841188599966699,
+      "child_cpu_seconds": 0.09774700000000011
+    },
+    {
+      "cell": "ci4c-sanitize-windows",
+      "original_sha256": "6992988d9abc7018d682edb703820f87f4d094be4c48072606db59f54556f05e",
+      "reproduced_sha256": "6992988d9abc7018d682edb703820f87f4d094be4c48072606db59f54556f05e",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "39dd33d1e32ea6fbf4d25c3a33ba5f219325f858",
+      "run_id": "48413697546",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "sanitize",
+      "sanitizers_requested": true,
+      "reference_sha256": "4e1827dcc205f4413fc2231a9a1da3aadd70b61af3a26fe0647eba6966ad2e42",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "743c2c2640a55b67d69e2917a3772bee5bce54ce5e110e2723ff4549f584c16d",
+      "wall_seconds": 0.10112544100047671,
+      "child_cpu_seconds": 0.10082500000000003
+    },
+    {
+      "cell": "ci4c-sanitize-wine",
+      "original_sha256": "45a3aa7c8cf853d7bf5d64fce69aa9c521bce7982150486ec28e266e08450201",
+      "reproduced_sha256": "45a3aa7c8cf853d7bf5d64fce69aa9c521bce7982150486ec28e266e08450201",
+      "byte_identical": true,
+      "matching_observations": 40,
+      "native_records": 36,
+      "producer_revision": "39dd33d1e32ea6fbf4d25c3a33ba5f219325f858",
+      "run_id": "48413697546",
+      "run_attempt": "1",
+      "configuration": "Debug",
+      "preset": "sanitize",
+      "sanitizers_requested": true,
+      "reference_sha256": "1cb4368609b72d17e305a2a9c19fcfa8c3489ee8d822997e7876e39f2cb78b33",
+      "comparator_sha256": "6fac7c337f750ac2154274f0d45f82031aeecfe35beeb2127486c794cf4ecbb9",
+      "native_manifest_sha256": "743c2c2640a55b67d69e2917a3772bee5bce54ce5e110e2723ff4549f584c16d",
+      "wall_seconds": 0.09638668999832589,
+      "child_cpu_seconds": 0.09601200000000001
+    }
+  ],
+  "owner_scenario_replay": [
+    {
+      "cell": "baseline-dev",
+      "records": 36,
+      "scenario_contracts": 18,
+      "input_occurrences": 196,
+      "result": "passed",
+      "owner_source": "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/integration/execution_observation.py",
+      "wall_seconds": 0.04920785200010869
+    },
+    {
+      "cell": "baseline-sanitize",
+      "records": 36,
+      "scenario_contracts": 18,
+      "input_occurrences": 196,
+      "result": "passed",
+      "owner_source": "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/integration/execution_observation.py",
+      "wall_seconds": 0.048817407001479296
+    },
+    {
+      "cell": "ci4c-dev",
+      "records": 36,
+      "scenario_contracts": 18,
+      "input_occurrences": 196,
+      "result": "passed",
+      "owner_source": "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/integration/execution_observation.py",
+      "wall_seconds": 0.05067125799905625
+    },
+    {
+      "cell": "ci4c-sanitize",
+      "records": 36,
+      "scenario_contracts": 18,
+      "input_occurrences": 196,
+      "result": "passed",
+      "owner_source": "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/integration/execution_observation.py",
+      "wall_seconds": 0.04558330900181318
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "missing-record",
+      "mutation": "Delete one required record, retaining the original manifest.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: native directory contains missing, extra or mixed-run files",
+      "wall_seconds": 0.06757890399967437
+    },
+    {
+      "control": "missing-configuration",
+      "mutation": "Remove the required native configuration directory.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: native evidence requires one retained run directory",
+      "wall_seconds": 0.06968123899787315
+    },
+    {
+      "control": "substituted-producer",
+      "mutation": "Replace producer revision without rewriting its manifest.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: producer.json: native retained bytes differ from manifest",
+      "wall_seconds": 0.07307531199694495
+    },
+    {
+      "control": "coherent-substituted-producer",
+      "mutation": "Replace producer revision and coherently recompute all internal producer/record/manifest digests.",
+      "comparator_exit": 0,
+      "original_result_cmp_exit": 1,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "pinned original result comparison",
+      "diagnostic": "cmp rejects changed producer/reference/configuration binding",
+      "wall_seconds": 0.10207800399803091
+    },
+    {
+      "control": "changed-reference-identity",
+      "mutation": "Change independent reference producer manifest identity; original stream observations unchanged.",
+      "comparator_exit": 0,
+      "original_result_cmp_exit": 1,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "pinned original result comparison",
+      "diagnostic": "cmp rejects changed producer/reference/configuration binding",
+      "wall_seconds": 0.12212071599788032
+    },
+    {
+      "control": "mixed-producer-observations",
+      "mutation": "Insert a CI.4c record into the baseline native inventory.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: direct-baseline-raw.record.json: native retained bytes differ from manifest",
+      "wall_seconds": 0.07739842899900395
+    },
+    {
+      "control": "altered-reference-output",
+      "mutation": "Change reference return from 42 to 43 with coherently updated raw stream and decoded observation.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: native guest-visible observations differ from the independent reference",
+      "wall_seconds": 0.09673813699919265
+    },
+    {
+      "control": "truncated-reference-record",
+      "mutation": "Truncate a required 120-byte reference record to 119 bytes and update its byte digest.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: missing, truncated or additional retirement reference record",
+      "wall_seconds": 0.10756362699976307
+    },
+    {
+      "control": "incomplete-scenario-inventory",
+      "mutation": "Delete one declared native scenario from the required 36-record inventory.",
+      "comparator_exit": 1,
+      "original_result_cmp_exit": null,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "existing comparator",
+      "diagnostic": "ValueError: native record inventory is incomplete, duplicated or mixed",
+      "wall_seconds": 0.07778777499697753
+    },
+    {
+      "control": "wrong-native-configuration",
+      "mutation": "Supply the complete, internally valid baseline Sanitize capture to the Dev matrix cell.",
+      "comparator_exit": 0,
+      "original_result_cmp_exit": 1,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "pinned original result comparison",
+      "diagnostic": "cmp rejects changed producer/reference/configuration binding",
+      "wall_seconds": 0.09354463599811425
+    },
+    {
+      "control": "wrong-reference-association",
+      "mutation": "Supply the complete Wine capture to the Windows matrix cell.",
+      "comparator_exit": 0,
+      "original_result_cmp_exit": 1,
+      "replay_boundary_result": "rejected",
+      "rejection_layer": "pinned original result comparison",
+      "diagnostic": "cmp rejects changed producer/reference/configuration binding",
+      "wall_seconds": 0.10148668100009672
+    }
+  ],
+  "standalone_comparator_limit": "The existing comparator validates complete run contents and numerical comparison, but does not pin a caller-selected historical matrix cell. Exact original result comparison is mandatory after every invocation.",
+  "smallest_owner_specific_followup": "If EXEC needs a single-command historical replay interface, add reviewed expected producer/run/attempt/preset and reference identity inputs to the existing EXEC owner interface, preserving all current checks. No correction implemented by INT.2a.",
+  "commands": [
+    {
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay/retirement",
+      "exit_code": 0,
+      "wall_seconds": 0.01847163999991608,
+      "child_cpu_seconds": 0.017415,
+      "stdout": "baseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/fixture.exe: OK\nbaseline-dev/exec-retirement/run-00kbv93c/fixture.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/manifest.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/producer.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/fixture.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/fixture.exe: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/manifest.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/producer.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/fixture.exe: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/fixture.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/manifest.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/producer.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/fixture.exe: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/fixture.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/manifest.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/producer.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.selected.ll: OK\nbaseline-exec/execution-retirement-windows.json: OK\nci4c-exec/execution-retirement-windows.json: OK\nbaseline-wine/execution-retirement-wine.json: OK\nci4c-wine/execution-retirement-wine.json: OK\noriginal-results/baseline-dev-windows.json: OK\noriginal-results/baseline-dev-wine.json: OK\noriginal-results/baseline-sanitize-windows.json: OK\noriginal-results/baseline-sanitize-wine.json: OK\noriginal-results/ci4c-dev-windows.json: OK\noriginal-results/ci4c-dev-wine.json: OK\noriginal-results/ci4c-sanitize-windows.json: OK\noriginal-results/ci4c-sanitize-wine.json: OK\noriginal-results/INT2-evidence-validation-log.json: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay/sources",
+      "exit_code": 0,
+      "wall_seconds": 0.0029980120016261935,
+      "child_cpu_seconds": 0.0027389999999999984,
+      "stdout": "baseline/producer.commit: OK\nbaseline/tests/integration/test_process.py: OK\nbaseline/tests/integration/execution_observation.py: OK\nbaseline/tests/support/process.cpp: OK\nbaseline/tests/support/abi_services.h: OK\nbaseline/tests/fixtures/executable-execution-retirement.s: OK\nbaseline/tests/fixtures/execution-retirement-reference.s: OK\nbaseline/tests/fixtures/generate.py: OK\nbaseline/tests/differential/reference/execution_retirement.py: OK\nbaseline/tests/differential/reference/crt_streams.py: OK\nbaseline/tests/differential/reference/provider_pair.py: OK\nbaseline/tests/differential/reference/lifecycle.py: OK\nbaseline/tests/differential/reference/protocol.py: OK\nci4c/producer.commit: OK\nci4c/tests/integration/test_process.py: OK\nci4c/tests/integration/execution_observation.py: OK\nci4c/tests/support/process.cpp: OK\nci4c/tests/support/abi_services.h: OK\nci4c/tests/fixtures/executable-execution-retirement.s: OK\nci4c/tests/fixtures/execution-retirement-reference.s: OK\nci4c/tests/fixtures/generate.py: OK\nci4c/tests/differential/reference/execution_retirement.py: OK\nci4c/tests/differential/reference/crt_streams.py: OK\nci4c/tests/differential/reference/provider_pair.py: OK\nci4c/tests/differential/reference/lifecycle.py: OK\nci4c/tests/differential/reference/protocol.py: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "hash-object",
+        "-t",
+        "commit",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/producer.commit"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0034176070003013592,
+      "child_cpu_seconds": 0.003176,
+      "stdout": "9f292d082051d93e8e5ef4d34335fce8ecc363fc\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-exec/execution-retirement-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-dev-windows",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-dev/exec-retirement/run-00kbv93c"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.13329831399823888,
+      "child_cpu_seconds": 0.13225900000000002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-dev-windows/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0026310869980079588,
+      "child_cpu_seconds": 0.002054000000000014,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-wine/execution-retirement-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-dev-wine",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-dev/exec-retirement/run-00kbv93c"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.13472464799997397,
+      "child_cpu_seconds": 0.134052,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-dev-wine/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0014489470013359096,
+      "child_cpu_seconds": 0.0011089999999999989,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-exec/execution-retirement-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-sanitize-windows",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-sanitize/exec-retirement/run-oa3g0ql1"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.11447706300168647,
+      "child_cpu_seconds": 0.11414400000000002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-sanitize-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-sanitize-windows/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.001518068998848321,
+      "child_cpu_seconds": 0.001222999999999988,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-wine/execution-retirement-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-sanitize-wine",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/baseline-sanitize/exec-retirement/run-oa3g0ql1"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.08995973900164245,
+      "child_cpu_seconds": 0.08962500000000002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-sanitize-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/baseline-sanitize-wine/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0014458510013355408,
+      "child_cpu_seconds": 0.0010360000000000369,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "hash-object",
+        "-t",
+        "commit",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/producer.commit"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0016293469998345245,
+      "child_cpu_seconds": 0.0013630000000000586,
+      "stdout": "39dd33d1e32ea6fbf4d25c3a33ba5f219325f858\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-exec/execution-retirement-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-dev-windows",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-dev/exec-retirement/run-pt0qyvin"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.15683940000235452,
+      "child_cpu_seconds": 0.15651299999999996,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/ci4c-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-dev-windows/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0014080149994697422,
+      "child_cpu_seconds": 0.0011349999999999694,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-wine/execution-retirement-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-dev-wine",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-dev/exec-retirement/run-pt0qyvin"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.09841188599966699,
+      "child_cpu_seconds": 0.09774700000000011,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/ci4c-dev-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-dev-wine/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.001326495999819599,
+      "child_cpu_seconds": 0.0010389999999999566,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-exec/execution-retirement-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-sanitize-windows",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-sanitize/exec-retirement/run-ldj0j5ok"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.10112544100047671,
+      "child_cpu_seconds": 0.10082500000000003,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/ci4c-sanitize-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-sanitize-windows/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0019215940010326449,
+      "child_cpu_seconds": 0.001721000000000028,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/ci4c/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-wine/execution-retirement-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-sanitize-wine",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/ci4c-sanitize/exec-retirement/run-ldj0j5ok"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.09638668999832589,
+      "child_cpu_seconds": 0.09601200000000001,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/ci4c-sanitize-wine.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/results/ci4c-sanitize-wine/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.0012494619986682665,
+      "child_cpu_seconds": 0.0010449999999999904,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-record/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-record/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-record/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.06757890399967437,
+      "child_cpu_seconds": 0.06728799999999993,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 296, in compare\n    retained = native_run(native)\n               ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 190, in native_run\n    require({path.name for path in directory.iterdir()} == names | {\"manifest.json\"},\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 153, in require\n    raise ValueError(message)\nValueError: native directory contains missing, extra or mixed-run files\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-configuration/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-configuration/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/missing-configuration/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.06968123899787315,
+      "child_cpu_seconds": 0.06925500000000001,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 296, in compare\n    retained = native_run(native)\n               ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 158, in native_run\n    require(directory.is_dir() and not directory.is_symlink(), \"native evidence requires one retained run directory\")\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 153, in require\n    raise ValueError(message)\nValueError: native evidence requires one retained run directory\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/substituted-producer/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/substituted-producer/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/substituted-producer/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.07307531199694495,
+      "child_cpu_seconds": 0.07277399999999981,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 296, in compare\n    retained = native_run(native)\n               ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 199, in native_run\n    require(len(data) == files[name][\"bytes\"] and hashlib.sha256(data).hexdigest() == files[name][\"sha256\"],\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 153, in require\n    raise ValueError(message)\nValueError: producer.json: native retained bytes differ from manifest\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/coherent-substituted-producer/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/coherent-substituted-producer/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/coherent-substituted-producer/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.10207800399803091,
+      "child_cpu_seconds": 0.10167700000000016,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/coherent-substituted-producer/output/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.0017009540024446324,
+      "child_cpu_seconds": 0.0011349999999999971,
+      "stdout": "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json /workspace/scratch/1710b59a725b/offline-replay/negative/coherent-substituted-producer/output/execution-retirement-comparison.json differ: byte 3127, line 58\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/changed-reference-identity/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/changed-reference-identity/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/changed-reference-identity/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.12212071599788032,
+      "child_cpu_seconds": 0.12128000000000005,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/changed-reference-identity/output/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.0017329010006505996,
+      "child_cpu_seconds": 0.0012190000000001366,
+      "stdout": "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json /workspace/scratch/1710b59a725b/offline-replay/negative/changed-reference-identity/output/execution-retirement-comparison.json differ: byte 39970, line 2158\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/mixed-producer-observations/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/mixed-producer-observations/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/mixed-producer-observations/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.07739842899900395,
+      "child_cpu_seconds": 0.07671000000000011,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 296, in compare\n    retained = native_run(native)\n               ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 199, in native_run\n    require(len(data) == files[name][\"bytes\"] and hashlib.sha256(data).hexdigest() == files[name][\"sha256\"],\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 153, in require\n    raise ValueError(message)\nValueError: direct-baseline-raw.record.json: native retained bytes differ from manifest\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/altered-reference-output/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/altered-reference-output/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/altered-reference-output/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.09673813699919265,
+      "child_cpu_seconds": 0.09640799999999988,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 370, in compare_retained\n    raise ValueError(\"native guest-visible observations differ from the independent reference\")\nValueError: native guest-visible observations differ from the independent reference\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/truncated-reference-record/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/truncated-reference-record/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/truncated-reference-record/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.10756362699976307,
+      "child_cpu_seconds": 0.10691300000000004,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 304, in compare\n    actual = decode(captured_bytes(case[\"stdout\"]))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 68, in decode\n    raise ValueError(\"missing, truncated or additional retirement reference record\")\nValueError: missing, truncated or additional retirement reference record\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/incomplete-scenario-inventory/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/incomplete-scenario-inventory/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/incomplete-scenario-inventory/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.07778777499697753,
+      "child_cpu_seconds": 0.07729400000000003,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 381, in <module>\n    compare_retained(arguments.compare_native, arguments.source, arguments.output)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 364, in compare_retained\n    result = compare(native, json.loads(reference_bytes))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 296, in compare\n    retained = native_run(native)\n               ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 176, in native_run\n    require(type(inventory) is list and all(type(name) is str for name in inventory)\n  File \"/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py\", line 153, in require\n    raise ValueError(message)\nValueError: native record inventory is incomplete, duplicated or mixed\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-native-configuration/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-native-configuration/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-native-configuration/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.09354463599811425,
+      "child_cpu_seconds": 0.09307999999999977,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-native-configuration/output/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.0036621110011765268,
+      "child_cpu_seconds": 0.0011760000000000104,
+      "stdout": "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json /workspace/scratch/1710b59a725b/offline-replay/negative/wrong-native-configuration/output/execution-retirement-comparison.json differ: byte 308, line 7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/1710b59a725b/offline-replay/sources/baseline/tests/differential/reference/execution_retirement.py",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-reference-association/reference.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-reference-association/output",
+        "--compare-native",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-reference-association/native"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 0,
+      "wall_seconds": 0.10148668100009672,
+      "child_cpu_seconds": 0.1011790000000003,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json",
+        "/workspace/scratch/1710b59a725b/offline-replay/negative/wrong-reference-association/output/execution-retirement-comparison.json"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay",
+      "exit_code": 1,
+      "wall_seconds": 0.0013151620005373843,
+      "child_cpu_seconds": 0.001048000000000049,
+      "stdout": "/workspace/scratch/1710b59a725b/offline-replay/retirement/original-results/baseline-dev-windows.json /workspace/scratch/1710b59a725b/offline-replay/negative/wrong-reference-association/output/execution-retirement-comparison.json differ: byte 39970, line 2158\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay/retirement",
+      "exit_code": 0,
+      "wall_seconds": 0.01578134499868611,
+      "child_cpu_seconds": 0.015520999999999785,
+      "stdout": "baseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/before_call-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/callback-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/direct-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/exit_root-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/fixture.exe: OK\nbaseline-dev/exec-retirement/run-00kbv93c/fixture.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/indirect-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/manifest.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/producer.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/repeat_down-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime-optimized.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-baseline.selected.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-raw.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.record.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.stdout: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.contract.json: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized-traced.stderr: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.observed.ll: OK\nbaseline-dev/exec-retirement/run-00kbv93c/runtime_then_fault-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/before_call-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/callback-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/direct-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/exit_root-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/fixture.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/fixture.exe: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/indirect-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/manifest.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/producer.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/repeat_down-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime-optimized.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-baseline.selected.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-raw.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.record.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.stderr: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized-traced.stdout: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.contract.json: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.observed.ll: OK\nci4c-dev/exec-retirement/run-pt0qyvin/runtime_then_fault-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/before_call-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/callback-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/direct-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/exit_root-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/fixture.exe: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/fixture.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/indirect-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/manifest.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/producer.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/repeat_down-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-baseline.selected.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-raw.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.record.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.stderr: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized-traced.stdout: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.contract.json: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.observed.ll: OK\nbaseline-sanitize/exec-retirement/run-oa3g0ql1/runtime_then_fault-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/before_call-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/callback-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/direct-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/exit_root-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/fixture.exe: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/fixture.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/indirect-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/manifest.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/producer.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/repeat_down-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime-optimized.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.selected.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-baseline.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-raw.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.record.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.stderr: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.contract.json: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.observed.ll: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized-traced.stdout: OK\nci4c-sanitize/exec-retirement/run-ldj0j5ok/runtime_then_fault-optimized.selected.ll: OK\nbaseline-exec/execution-retirement-windows.json: OK\nci4c-exec/execution-retirement-windows.json: OK\nbaseline-wine/execution-retirement-wine.json: OK\nci4c-wine/execution-retirement-wine.json: OK\noriginal-results/baseline-dev-windows.json: OK\noriginal-results/baseline-dev-wine.json: OK\noriginal-results/baseline-sanitize-windows.json: OK\noriginal-results/baseline-sanitize-wine.json: OK\noriginal-results/ci4c-dev-windows.json: OK\noriginal-results/ci4c-dev-wine.json: OK\noriginal-results/ci4c-sanitize-windows.json: OK\noriginal-results/ci4c-sanitize-wine.json: OK\noriginal-results/INT2-evidence-validation-log.json: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/workspace/scratch/1710b59a725b/offline-replay/sources",
+      "exit_code": 0,
+      "wall_seconds": 0.003643806998297805,
+      "child_cpu_seconds": 0.0033730000000001814,
+      "stdout": "baseline/producer.commit: OK\nbaseline/tests/integration/test_process.py: OK\nbaseline/tests/integration/execution_observation.py: OK\nbaseline/tests/support/process.cpp: OK\nbaseline/tests/support/abi_services.h: OK\nbaseline/tests/fixtures/executable-execution-retirement.s: OK\nbaseline/tests/fixtures/execution-retirement-reference.s: OK\nbaseline/tests/fixtures/generate.py: OK\nbaseline/tests/differential/reference/execution_retirement.py: OK\nbaseline/tests/differential/reference/crt_streams.py: OK\nbaseline/tests/differential/reference/provider_pair.py: OK\nbaseline/tests/differential/reference/lifecycle.py: OK\nbaseline/tests/differential/reference/protocol.py: OK\nci4c/producer.commit: OK\nci4c/tests/integration/test_process.py: OK\nci4c/tests/integration/execution_observation.py: OK\nci4c/tests/support/process.cpp: OK\nci4c/tests/support/abi_services.h: OK\nci4c/tests/fixtures/executable-execution-retirement.s: OK\nci4c/tests/fixtures/execution-retirement-reference.s: OK\nci4c/tests/fixtures/generate.py: OK\nci4c/tests/differential/reference/execution_retirement.py: OK\nci4c/tests/differential/reference/crt_streams.py: OK\nci4c/tests/differential/reference/provider_pair.py: OK\nci4c/tests/differential/reference/lifecycle.py: OK\nci4c/tests/differential/reference/protocol.py: OK\n",
+      "stderr": ""
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 2.594771178002702,
+    "comparison_wall_seconds": 0.9252231810023659,
+    "comparison_child_cpu_seconds": 0.9211770000000001,
+    "owner_replay_wall_seconds": 0.1942798260024574,
+    "negative_control_wall_seconds": 0.9890534599835519,
+    "process_cpu_seconds": 0.699462,
+    "max_rss_kib": 16720,
+    "hosted_experiment_runner_minutes": 0
+  }
+}

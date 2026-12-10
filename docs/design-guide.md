@@ -194,3 +194,44 @@ permits one publication attempt; its destructor removes staging on abandonment,
 success or failure. This is an in-process lifetime boundary, not a persistent
 compilation artifact or a new lowering path.
 [Lifetime qualification](research/compilation-backend-lifetimes.md)
+
+## Architecture-driven design, application-driven delivery
+
+**Accepted INT2-D11/D12 direction, December 9, 2026 (EST), with the documented
+conditions and exclusions.** The
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+finalizes the scoped delivery, simplification and deferral direction prepared in
+[INT.2b](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/design-guide.md#architecture-driven-design-application-driven-delivery).
+The INT.2 assignment had already authorized the planning principle:
+**architectural invariants determine how capabilities are implemented;
+representative applications determine which capabilities are delivered first.**
+Windows x64 → native macOS ARM64 remains the sole production target. Preserve
+immutable executable admission, managed execution restrictions and independent
+fail-closed qualification. Cost or runner scarcity never waives those boundaries.
+
+Use a frozen application's actual code, runtime dependencies and observations to
+select bounded work. Entire horizontal tracks need not finish before a workload
+inside the admitted profile can be qualified. A constrained real upstream
+component qualifies only that exact component/build/driver/corpus; it does not
+establish general library or application compatibility. Conceptual distinctions
+do not mandate one allocation, registry or framework per concept.
+
+Expand a mechanism only for an identified consumer and obligation. Preserve
+ownership, source/proof distinctions and evidence dependencies without requiring
+persistent objects for every concept. Serial compilation units may precede
+parallel scheduling; exact-snapshot regeneration may precede general caches;
+scoped synchronous operations may precede async infrastructure; and a concrete
+event/provider bridge may precede a broad graphics layer. Each bounded slice
+still requires its applicable accepted contract, implementation and qualification.
+Deferral never waives a correctness obligation or admits an unsupported profile.
+
+Keep at most two active development tasks project-wide. Original INT.2 had no
+parallel implementation task; the current INT.2b assignment uses the two slots
+for **INT.2b and BUILD.0d**, with BUILD.0d receiving hosted macOS priority.
+INT.3 will derive the task sequence from the
+[integration handoff](research/architecture-integration/int2/int3-handoff.md)
+after the remaining controlled integration gates are satisfied. Accepted
+planning principles establish no application compatibility, authorize no
+candidate build or final schedule in INT.2b, and do not accept unrelated earlier
+proposals. Upstream zlib `adler32_z` remains a recommendation subject to INT.3
+selection and actual compiled-binary inventory.

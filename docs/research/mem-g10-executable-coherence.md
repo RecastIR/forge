@@ -1,6 +1,29 @@
 # MEM.G10 — Executable-content immutability and compiled-code coherence
 
-**Status: MEM.G10a implementation corrected; production qualification outstanding.**
+**Historical status before INT.2: MEM.G10a implementation corrected; production qualification outstanding.**
+**INT.2 evidence addendum:** the corrected integrated baseline wait is now
+discharged for the inspected immutable-executable admission profile by existing
+run [48412475259](https://github.com/RecastIR/forge/actions/runs/48412475259) at
+`9f292d082051d93e8e5ef4d34335fce8ecc363fc`. CI.4c run
+[48413697546](https://github.com/RecastIR/forge/actions/runs/48413697546) supplies
+separately produced observations at its exact tested merge; source applicability
+and exact-main hosted acceptance remain distinct. The
+[INT.2 reconciliation](architecture-integration/int2/qualification-reconciliation.md)
+records the actual inventories, producers, instrumentation, current-main cutoff
+and limitations. This is no claim of executable mutation, uncontrolled physical
+alias safety, future application support or a new native run. All original
+observations and earlier status chronology below remain unchanged.
+
+**INT.2b acceptance addendum, December 9, 2026 (EST):** the
+[scoped architectural approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+finalizes the corresponding owner contracts, including the D09 reporting
+distinctions. It supplies no new native observation, current-source
+requalification or admission expansion. The
+[publication-status addendum](architecture-integration/int2/qualification-reconciliation.md#int2b-publication-status-addendum)
+keeps main and each PR's exact producer and publication result separate.
+All original MEM.G10 observations, evidence packages, producer identities and
+the earlier addendum above retain their historical meaning.
+
 The authoritative contract is
 [Executable-content stability](../guest-memory-architecture.md#executable-content-stability-contract).
 Sections 1–8 retain the original MEM.G10 observations and their limitations; they
