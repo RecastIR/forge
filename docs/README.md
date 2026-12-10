@@ -17,7 +17,7 @@ for Apple Silicon.
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
 - [Host platform contracts](host-architecture.md) separates guest interpretation, native target and build-machine responsibilities, native ABI/product validation, and runtime host mechanisms while retaining the macOS ARM64 production target.
-- [Binary transformation contracts](binary-transformation.md) defines PATCH.1's exact input/plan/stage identities, finite precompilation edit profile, provenance, rollback and qualification requirements. Its bounded model is research only; production integration and executable-content enforcement remain PATCH.2 owner gates.
+- [Binary transformation contracts](binary-transformation.md) records INT2-D01/D02/D12's accepted identity/provenance/deferral scope and the remaining PATCH.1 proposed edit profile, rollback and qualification requirements. Its bounded model is research only; production integration and executable-content enforcement remain PATCH.2 owner gates.
 - [Guest machine, platform and ABI composition](guest-architecture.md) records the accepted ARCH.1/ARCH.2 boundaries and INT2-D03's narrow admitted-guest handoff, with other ARCH.3 proposals and ARCH.4 implementation still outstanding. Its [current inventory](research/guest-composition-inventory.md), [integration handoffs](research/guest-composition-integration.md), [walkthroughs and rejection matrix](research/guest-composition-current-walkthroughs.md) and [decision ledger](research/guest-composition-decisions.md) distinguish maintainer acceptance, pending work and implemented behavior.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
@@ -43,7 +43,8 @@ observations and bounded models do not establish implemented file or socket
 support. The [resource/operation dispositions](research/guest-io-reconciliation/resource-operation-dispositions.md),
 [filesystem/network dispositions](research/guest-io-reconciliation/filesystem-network-dispositions.md)
 and [consumer walkthroughs](research/guest-io-reconciliation/consumer-walkthroughs.md)
-provide the trace from source recommendations to the scoped accepted first-file and remaining proposed composition.
+provide the trace from source recommendations to the scoped accepted first-file
+and remaining proposed composition.
 
 - [Binary lifting evaluation](binary-lifting-evaluation.md)
 - [Conventional MinGW startup and reference results](../tests/differential/fixtures/startup/README.md)
@@ -52,7 +53,7 @@ provide the trace from source recommendations to the scoped accepted first-file 
 - [Open-source runtime components, licensing and custom providers](research/runtime-component-sourcing-research.md)
 - [Comparative qualification of reusable leaf runtime components](research/runtime-leaf-qualification.md)
 - [Historical evidence integrity and current applicability](research/evidence-revisions.md)
-- [Architectural convergence and integration readiness (INT.2)](research/architecture-integration/int2/README.md) records the independent audits, preserved evidence, all twelve explicitly accepted decisions and fifteen finalized owner amendments. The [INT.2b readiness record](research/architecture-integration/int2/integration-readiness.md) separates architectural acceptance, outstanding publication checks, merge authorization and the finalized INT.3 handoff; it is analytical navigation, not another architectural authority.
+- [Architectural convergence and integration readiness (INT.2)](research/architecture-integration/int2/README.md) records the independent audits, preserved evidence, twelve explicitly accepted decision scopes and fifteen finalized owner amendments. The [INT.2b readiness record](research/architecture-integration/int2/integration-readiness.md) separates completed architectural acceptance from outstanding BUILD.0d integration, publication checks, merge authorization and the INT.3 start boundary; existing component documents remain the architectural authorities.
 - [Stateful runtime component qualification](research/runtime-stateful-qualification.md)
 - [Multi-image reference fixture qualification (RTP.4a.0)](research/multi-image-reference-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)

@@ -755,14 +755,21 @@ adoption into reviewed observations requires the existing transition mechanism. 
 tasks extend the current owners; CPU.3b is not a prerequisite universal framework.
 
 <a id="int2-proposed-reporting-precision"></a>
+<a id="int2-reporting-precision"></a>
 
-## INT.2 reporting precision
+## INT.2 accepted reporting precision
 
-**Accepted INT2-D09/D10 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R009/R011).** CPU-D9,
-association ownership, observed form scopes and all existing gates remain
-unchanged. The accepted cross-owner vocabulary is documented in the existing
-[evidence contract](research/evidence-revisions.md#int2-cross-owner-reporting-and-restoration-contract).
-It does not create a second instruction qualification authority.
+**Accepted on December 9, 2026 (EST), within INT2-D09/D10's documented scopes
+and exclusions; INT-R009/R011.** The
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+supersedes only the pending reporting/investigation status in the
+[prepared amendment](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/instruction-qualification.md#int2-proposed-reporting-precision).
+CPU-D9, association ownership, observed form scopes, predecessor contracts,
+reviewed transitions and all existing gates remain unchanged. The accepted
+cross-owner vocabulary is documented in the existing
+[evidence contract](research/evidence-revisions.md#int2-accepted-cross-owner-reporting-and-restoration-contract).
+It does not create a second instruction qualification authority, qualify a new
+claim or authorize dependency narrowing.
 
 Keep implementation admission, observation/sequence claims, instruction-form
 claims and application claims distinct. A passed named projection does not
@@ -782,5 +789,7 @@ Observe contract-transition fan-out and review/runner cost before revising
 source scopes. Shared immutable identities or derived indices may reduce
 storage duplication without reducing the dependency set. A narrower recipe/
 fixture boundary must retain every relevant semantic, observer, compiler,
-configuration and build dependency and pass relevant-change controls. No registry
-migration, validator or CI-gate change is made here.
+configuration and build dependency and pass relevant-change controls before
+separate owner approval. D10 accepts investigation, not removal or narrowing of
+current dependencies. No registry migration, validator or CI-gate change is made
+here; required execution and any consumer-specific implementation remain open.

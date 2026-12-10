@@ -13,6 +13,10 @@ accepted for this follow-up; its decision text remains unchanged. The
 from the new indirect-candidate experiment and stronger validation of the retained
 production specimen. This does not begin REC.2 or adopt a production change.
 
+**INT.2b acceptance:** the [accepted BUILD handoff](#int2-accepted-build-handoff)
+records explicit approval of INT2-D01's shared source, proof-context and native
+realization mapping. The original REC pilot results and D1–D11 text are unchanged.
+
 **Recommend a hybrid representation:** immutable, context-bound instruction
 identities underpin a shared block graph; function and region views organize that
 graph without owning each instruction exclusively. Keep a function's entry,
@@ -196,7 +200,13 @@ identity and ordering; REC consumes the applicable record and records conflicts.
 
 ### 4.3 BUILD identity reconciliation
 
-BUILD.1 originally proposed instruction identity including image/body identity and body-relative regions. INT2-D01 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)) supersedes that proposal as general source identity: **use an admitted image/interpretation instruction anchor for shared source identity, and retain body membership as an analysis view.** Entry-specific proofs and logical-body identities remain valid. The original rationale is retained at the [reviewed revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/block-oriented-code-recovery.md#43-build-identity-reconciliation).
+BUILD.1's earlier proposal included image/body identity in each instruction and
+body-relative regions. **INT2-D01 now accepts an interpretation-qualified source
+instruction anchor, with body membership retained as an analysis view.** The
+[accepted BUILD amendment](compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment)
+supersedes those earlier requirements within that owner, preserving their original
+rationale and provenance. Entry-specific proof contexts and logical-body identities
+remain valid concepts; source sharing does not establish proof interchangeability.
 
 BUILD's unique native-definition rule can still hold: a native definition has one
 owner even when several definitions are qualified realizations of the same source
@@ -330,15 +340,16 @@ execution status; none is promoted by a successful structural comparison.
 | ARCH | Guest addresses, mode and ABI differ from native target layout; no second guest admitted. | Name architecture/decode context on each interpretation. | Exact mode/profile identifier and future mixed-mode consumers remain ARCH work. |
 | MEM | Canonical snapshot/backing authority, checked addresses, sealed-image and content/mapping distinctions. | Reference input content and admissible code extents; report stale content evidence. | Runtime code invalidation, authority revocation and execution retirement are not supplied by a REC hash. |
 | CPU | Production selectors/proofs plus adopted CPU-QD and CPU-D9 qualification. | Present recovered instruction/sequence obligations and missing evidence. | Qualify shared-entry state and effects before new production admission. |
-| REC | Existing compiler recovery owns source structure and target evidence. | Propose shared instruction/block graph, provenance, frontier/conflict states and revisions. | D1–D11 direction already accepted in REC.1a; production representation is unchanged here. |
+| REC | Existing compiler recovery owns source structure and target evidence. | The REC.1a-accepted D1–D11 direction specifies shared instruction/block graph, provenance, frontier/conflict states and revisions. | Production representation and its execution qualification remain future work. |
 | EXEC | Current native activation/protected-return and tagged terminal propagation. | Describe transfer and continuation requirements without selecting scheduling or resumption. | Shared-tail activation proof, exceptional exits and any future block entry mechanism. |
-| BUILD | Current emission/publication owners; proposed semantic snapshots, units and dependency records. | Publish recovery facts/invalidations to the BUILD-owned dependency model. | Apply the accepted D01 identity mapping; implement and qualify source-to-native realization/partition mapping. |
+| BUILD | Current emission/publication owners; proposed semantic snapshots, units and dependency records. | Publish recovery facts/invalidations to the BUILD-owned dependency model. | Implement and qualify the accepted INT2-D01 source/proof/native-realization mapping; native cloning and partitioning retain their gates. |
 | PATCH | Current input snapshots; proposed original/derived identities and fail-closed annotations. | Consume applicable annotations as evidence; preserve their conflicts and provenance. | Annotation trust, precedence and transformation-stage schema remain PATCH-owned. |
 | RTP | Shared service catalogue and adopted provider ownership direction. | Keep imported destinations as bindings and effect obligations. | Provider composition cannot be inferred from recovered names or addresses. |
 
 No detailed EXEC/CONC lease, carrier, context-capture or resumption proposal is
-adopted here. Merged BUILD/ARCH/PATCH research also retains its original proposal
-status. The newer MEM implementation state at this baseline does not rewrite
+adopted here. Merged BUILD/ARCH/PATCH research retains its original proposal
+status outside explicitly accepted INT.2 scopes in the respective owner documents.
+The newer MEM implementation state at this baseline does not rewrite
 older investigations' historical observations.
 
 **Recovery and compilation units may differ.** BUILD can group several recovered
@@ -448,8 +459,12 @@ problem remains separate from REC graph memory.
 
 ## 10. Decision recommendations D1–D11
 
-All decisions below are **Proposed REC**. Evidence supports the stated bounded
-claim; confidence is not an execution-support label.
+The entries below retain their original REC.1 recommendation wording and bounded
+evidence. REC.1a accepted their D1–D11 direction; INT2-D01 additionally accepts the
+BUILD identity handoff in §4.3. References below to a proposed or future BUILD
+amendment preserve the original decision rationale and now resolve to that
+accepted mapping. Implementation and qualification remain separate; confidence
+is not an execution-support label.
 
 ### D1 — Fundamental recovery unit
 
@@ -474,6 +489,8 @@ instability or ambiguity. Content-sensitive identity is conservative and costs
 hashing/storage; a whole-image change need not ultimately invalidate every
 unaffected instruction, but fine-grained reuse is not demonstrated. **Dependencies:**
 ARCH, input/MEM identity, PATCH and BUILD's accepted INT2-D01 identity amendment.
+The [earlier proposed dependency and rationale](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/block-oriented-code-recovery.md#d2--recovery-identity)
+remain historical; this changes the dependency's acceptance status only.
 **Confidence:** high for the distinctions, medium for the final schema.
 **Open:** relocation/context granularity and exact dependency records.
 
@@ -634,10 +651,20 @@ into the experimental decoder.
 [revng]: https://docs.rev.ng/references/artifacts/
 
 <a id="int2-proposed-build-handoff"></a>
+<a id="int2-build-handoff"></a>
 
-## INT.2 BUILD handoff
+## INT.2 accepted BUILD handoff
 
-**Accepted INT2-D01 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R001/R012).** REC D1–D11's accepted shared-source direction remains unchanged. The §4.3 BUILD handoff follows [BUILD's owning identity contract](compilation-unit-contracts.md#int2-source-and-native-identity-amendment). No unrelated BUILD1 proposal is accepted, no production capability is enabled and no REC pilot evidence is modified.
+**Accepted INT2-D01 (INT-R001/R012), December 9, 2026 (EST).** The
+[explicit maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+accepts the shared source, proof-context, native-realization and unique-definition
+mapping in [BUILD's owning identity contract](compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment).
+It resolves §4.3's former pending architectural handoff; implementation and
+qualification remain open. REC D1–D11's accepted direction and pilot evidence stay
+unchanged. This does not adopt the remaining BUILD1 proposals, require native
+deduplication or authorize cross-snapshot reuse. The
+[decision record](architecture-integration/int2/decision-register.md) retains
+the remaining obligations and empirical questions.
 
 REC owns admitted instruction interpretations, graph/view revisions, entry
 origins and unresolved/conflicting edges. Analysis owns context-qualified proof

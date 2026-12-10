@@ -622,23 +622,31 @@ The recovery contract test exercises call-site order, fallthrough continuations,
 - **Broad transformations.** A custom semantic IR, pass registry, plugin framework, ML/LLM integration and automated modernization remain future decisions. Revisit them when a specific transformation, its required facts, and its success and failure criteria can be named.
 
 <a id="int2-proposed-integration-boundaries"></a>
+<a id="int2-integration-boundaries"></a>
 
-## INT.2 integration boundaries
+## INT.2 accepted integration boundaries
 
-**Accepted INT2-D01/D02/D03/D07 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** These requirements bind future consumers to the existing owners; the current compiler and all implementation and qualification gates are unchanged.
+**Accepted INT2-D01/D02/D03/D07, December 9, 2026 (EST).** The
+[explicit maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+accepts the source/proof/native identity mapping, consumed startup naming,
+image-admitted guest handoff and coherent provider state domains with frozen
+two-image composition. The [decision record](research/architecture-integration/int2/decision-register.md)
+retains their conditions, exclusions and open implementation, qualification and
+empirical obligations. These requirements reconcile existing owner contracts
+without changing the current compiler or authorizing a general dynamic loader.
 
 Guest-only compiler admission binds an immutable interpretation to the same
 parsed image before recovery constructs its decoder. HOST's native target
 resolution neither supplies guest-image proof nor needs to run for inspection/
 recovery alone. The concrete handoff is specified in
-[guest architecture](guest-architecture.md#int2-admitted-guest-handoff).
+[guest architecture](guest-architecture.md#int2-accepted-admitted-guest-handoff).
 
 REC instruction identity describes interpreted source, not function ownership.
 Function/region and block views can change when roots or graph knowledge grow.
 Analysis proof contexts describe incoming states and all positive/negative
 dependencies. BUILD uniquely owns each context-qualified native realization.
 The complete mapping and split/new-root/conflict/cross-unit rules remain in
-[BUILD's identity contract](research/compilation-unit-contracts.md#int2-source-and-native-identity-amendment);
+[BUILD's identity contract](research/compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment);
 this guide introduces no second identity schema.
 
 The source basename currently becomes an emitted guest startup default.
@@ -649,8 +657,11 @@ admission and new analysis. Unchanged instruction bytes do not preserve proofs
 when roots, bindings or other semantic knowledge change.
 
 A bounded serial unit implementation may preserve current exclusive-body
-admission. A frozen two-image consumer may introduce image-qualified callable
-and data bindings under one address space and managed chain without a general
-dynamic loader. In either case, full eager-import/closure checks, executable
+admission. The frozen two-image scope is one executable and one provider with
+no imports, entry point or TLS, under one address space and managed chain.
+Its image-qualified callable/data bindings and coherent state domains follow
+the [provider owner](runtime-provider-architecture.md); no general dynamic loader
+or provider framework is authorized. In either case, full eager-import/closure checks, executable
 stability, terminal propagation, ABI compatibility and atomic publication remain
-requirements. These are proposed implementation boundaries, not enabled paths.
+requirements. These are accepted architectural requirements for future
+implementation; each path still needs its applicable implementation and qualification.

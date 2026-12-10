@@ -221,6 +221,20 @@ The original INT.2 sole-task statement does not override the explicit INT.2b
 assignment of BUILD.0d as its parallel task. No speculative integration tree is
 treated as an actual merge or as evidence for a future head.
 
-## INT.2b accepted architecture checkpoint
+## INT.2b explicit acceptance checkpoint
 
-On December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)), the maintainer explicitly accepted D01–D12 within their documented scopes and exclusions against `9d5c1b6a19c83015917cdc4da493b66acdd75c69`. The preparation and INT.2a checkpoints above remain historical. All fifteen owner amendments are finalized in #97; no production, qualification or audit snapshot change is authorized. Main remained `cc591629aa864ebe3d7fdba9ea71fc079ccfc401` at finalization inspection. BUILD.0d is now [#98](https://github.com/RecastIR/forge/pull/98), with ordinary run [48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159) in progress when inspected. The current [integration sequence](integration-readiness.md#controlled-integration-sequence) still requires its validated and authorized integration, separately authorized audit integration, actual-main reconciliation, final-head publication checks and separate #97 merge authorization. No PR is merged.
+The published preparation at `9d5c1b6a19c83015917cdc4da493b66acdd75c69`
+was followed by explicit maintainer approval of D01–D12 within their documented
+scopes, conditions and exclusions. The [approval receipt](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+was created at `2026-12-10T02:29:49Z`, dated December 9, 2026 (EST).
+The twelve accepted dispositions and fifteen finalized canonical amendments
+supersede the earlier pending status only. All earlier cutoffs, original
+research results, producer identities and historical JSON checkpoints remain.
+
+Architecture approval is separate from BUILD.0d native acceptance, publication
+checks and merge authorization. BUILD PR #98 remains its owner's integration
+prerequisite; no BUILD branch change is imported here. No audit branch or main
+revision is changed. The current live CI and integration records, not these
+historical cutoffs, determine the next controlled step. After authorized BUILD
+and audit integration, reconcile against actual resulting main and verify both
+preserved audit directory identities before #97's final publication checks.

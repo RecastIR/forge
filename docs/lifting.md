@@ -194,7 +194,14 @@ on stderr. Normal completion adds no diagnostic. See the
 [runtime lifecycle](runtime-architecture.md#12f--process-lifecycle-integration)
 for full selected-root results and fault handling. The standalone adapter maps
 its admitted run result to host process status under the current single-chain
-profile. This does not establish complete Windows process-termination semantics. The accepted [INT2-D06 profile-specific boundary](runtime-architecture.md#int2-completion-and-retirement-contract) preserves full-width selected-function results and does not settle CI.4c's unobserved Windows lifecycle questions.
+profile. This does not establish complete Windows process-termination semantics.
 [CI.4c](research/entry-lifecycle-semantics.md) records documented raw-entry and
 thread-exit hypotheses; its retained native/Wine lifecycle observations remain
 pending. Selected-function returns keep their full width.
+
+The profile-specific boundary is accepted under **INT2-D06**, approved on
+**2026-12-09 (EST)** in the
+[maintainer decision](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [runtime completion contract](runtime-architecture.md#int2-accepted-completion-and-retirement-contract)
+owns its normative requirements. This acceptance supplies no missing CI.4c
+C02–C04 observations and changes no standalone adapter or public ABI.

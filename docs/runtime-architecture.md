@@ -706,12 +706,21 @@ The conventional MinGW startup comparison tracks eight Debug and eight Release i
 Additional guest callback signatures, exception dispatch, TLS initialization and additional CRT services each need their own compatibility fixtures. Revisit thread-local CRT state when managed execution supports another guest thread. Additional host backends, generic service managers, per-DLL libraries and internal CMake object libraries have no role in these moves. Reconsider packaging only for a demonstrated build or distribution requirement.
 
 <a id="int2-proposed-completion-and-retirement-contract"></a>
+<a id="int2-completion-and-retirement-contract"></a>
 
-## INT.2 completion and retirement contract
+## INT.2 accepted completion and retirement contract
 
-**Accepted INT2-D05/D06 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R005/R006/R015).** These are the owner requirements for future completion/retirement and profile-specific entry consumers, not implemented behavior. They supersede any interpretation that lets fallible settlement replace the retained primary observation or treats a selected-function result as a universal process status. Preserve the current public ABI and its failure projection; no new result accessor, unversioned ABI change, guest reentry, unobserved CI.4c conclusion or new execution mode is authorized.
+**Accepted contract: INT2-D05 and INT2-D06; INT-R005, INT-R006 and INT-R015.**
+The maintainer accepted the completion, retirement, entry and continuation
+boundaries below on **2026-12-09 (EST)** in the
+[explicit approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [INT.2 decision register](research/architecture-integration/int2/decision-register.md)
+records the exact scope and remaining obligations. These are normative design
+requirements; the current implementation gaps below remain. Acceptance changes
+no public ABI, implements no result accessor, adopts none of CI.4c's provisional
+C02–C04 conclusions and enables no new execution mode.
 
-The required completion facts distinguish the facts below within the existing
+The accepted completion contract distinguishes the facts below within the existing
 execution/process owner. These are dimensions of one owned completion, not
 independent terminal authorities or a requirement for one state machine per fact.
 

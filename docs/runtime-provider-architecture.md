@@ -4,6 +4,13 @@
 
 **Status.** RTP.3, architecture specification. This document changes no compiler, runtime, CLI, ABI, admission or publication behavior. It was written against Forge `main` at [`b9feb779f6cc146fddf017b0db46f9b6fcebc2ac`](https://github.com/RecastIR/forge/commit/b9feb779f6cc146fddf017b0db46f9b6fcebc2ac), December 6, 2026. That revision includes RTP.1 (#43), RTP.1a (#45), RTP.2a (#46), RTP.2b (#47), MEM.1b.1 (#44), the prefixed-NOP follow-up (#48), the evidence-revision model (#51) and the multibyte NOP admission contract (#49).
 
+**INT.2b acceptance.** The coherent state-domain rule and frozen two-image
+boundary are accepted under **INT2-D07**, approved on **2026-12-09 (EST)** in the
+[maintainer decision](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [accepted amendment](#int2-accepted-provider-and-frozen-composition-amendment)
+defines the exact scope and exclusions. Other RTP.3 proposals remain pending;
+acceptance establishes no production multi-image support or qualification.
+
 **The question.** How can Forge compose a translated application with independently sourced runtime implementations without conflicting state ownership, ambiguous bindings, unsupported execution effects or unnecessary maintenance obligations?
 
 **The answer in brief.**
@@ -21,6 +28,7 @@ Every contract below carries one of these labels.
 | --- | --- |
 | **Current** | Implemented at the audited revision. A source or test anchor identifies the evidence. |
 | **Planned (task)** | An accepted target of the named task. It is not implemented. |
+| **Accepted design (INT.2)** | A normative requirement within the explicitly accepted INT.2 scope. Implementation and qualification remain separate obligations. |
 | **Proposed** | A recommendation of this document. It needs maintainer approval and is recorded in the [decision register](#architectural-decision-register). |
 | **Deferred** | Outside the first implementation slice. It needs its own task and consumer. |
 | **Needs evidence** | Waits on a Windows reference observation, a measurement or a concrete input. |
@@ -180,7 +188,7 @@ flowchart LR
 - A provider implementation can have several artifacts. An artifact can be instantiated in many processes.
 - A guest image form supplies an image content. A native form supplies none.
 - An image content can have more than one occurrence. Each occurrence is separate even when the bytes are identical.
-- **Accepted INT2-D07 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)):** provider selection is per coherent state/effect domain within a runtime occurrence, as specified under [component selection](#component-selection). Several image occurrences can share an occurrence, and disjoint stateless components can use different implementations. This replaces the earlier occurrence-wide cardinality proposal; it does not create or split guest state.
+- **Accepted design (INT2-D07):** provider selection is per coherent state/effect domain within a runtime occurrence, as specified under [component selection](#component-selection). Several image occurrences can share an occurrence, and disjoint stateless components can use different implementations. This supersedes the earlier occurrence-wide cardinality proposal only in this scope; it does not create or split guest state. [Approval and historical rationale](#int2-accepted-provider-and-frozen-composition-amendment)
 - Which guest objects share a runtime occurrence is a property of the original composition. Neither the provider implementation nor a configured selection decides it. [Sharing and isolation](#sharing-and-isolation-come-from-the-guest)
 - Each state domain belongs to exactly one runtime occurrence, or to platform compatibility, or to core.
 - A qualification record supports a combination of contract, artifact, profile and environment. It is not a property of an upstream project name.
@@ -280,7 +288,7 @@ Three consequences follow.
 | **Runtime occurrence** | It is the scope the selection rule applies within, not a unit of implementation. Components that share a domain in the occurrence resolve to the same provider. Components whose semantic and state-ownership closures are disjoint may be provided independently. | Legacy MSVCRT's heap, errno, streams and termination registry share domains and resolve together. Forge's checked `strcmp` in the same occurrence is independent of them. |
 | **Complete library or family** | A guest image is selected as a unit. Its own code owns all its state. | A provider DLL bound as form C. |
 
-**The selection rule. Accepted within INT2-D07.** A composition is valid only if, for every state domain, every operation in the composition that touches that domain within one runtime occurrence resolves to the same provider implementation and the same occurrence.
+**The selection rule. Accepted design (INT2-D07).** A composition is valid only if, for every state domain, every operation in the composition that touches that domain within one runtime occurrence resolves to the same provider implementation and the same occurrence, subject to the explicit qualified transfer/borrow contracts below.
 
 The rule has three corollaries.
 
@@ -292,7 +300,7 @@ The rule constrains each domain, not each runtime occurrence. An occurrence does
 
 ### Sharing and isolation come from the guest
 
-**Proposed.** The runtime-occurrence structure of a composition is established from the original guest composition. It is not chosen by configuration.
+**Accepted design (INT2-D07).** The runtime-occurrence structure of a composition is established from the original guest composition. It is not chosen by configuration. This rule does not admit a general loader or selection framework.
 
 - **Evidence.** Which importers share an occurrence follows from which module each importer resolves to under the selected profile's loader semantics, and from what state each image holds in its own memory. Inspection already resolves each import per importing directory and reports ambiguity. [Dependency resolution](inspection.md#dependency-resolution)
 - **Legitimately shared state stays shared.** An EXE and a DLL that share one CRT instance can exchange allocations, FILE objects, runtime-specific handles and other state. They keep one runtime occurrence.
@@ -300,7 +308,7 @@ The rule constrains each domain, not each runtime occurrence. An occurrence does
 - **A selection requests an implementation.** It applies to a runtime occurrence as the original composition defines it. It never determines which guest objects share state.
 - **Splitting is not implied.** Creating separate runtime occurrences where the original shares one requires evidence that the original guest semantics permit independent occurrences, or a separately supported and qualified compatibility transformation. No such transformation is specified, and none is in the implementation scope.
 - **Merging is not implied.** Independently owned runtime domains are never merged because one implementation serves both.
-- **Conflict, not duplication.** Where two explicit selections would split a required shared runtime occurrence, the composition is rejected as a conflict. State is never silently duplicated.
+- **Conflict, not duplication.** Where two explicit selections would split a coherent state domain shared within a runtime occurrence, the composition is rejected as a conflict. State is never silently duplicated. Independent implementations for disjoint closures do not create this conflict.
 
 ### State ownership matrix
 
@@ -423,9 +431,9 @@ An input that needs no override passes through steps 4 and 5 with nothing to do.
 ### Precedence and scope
 
 - A selection requests an implementation for a requirement. Its scope states which requirements it covers. It decides nothing else.
-- Selection scope is independent of runtime occurrence. The occurrence a requirement belongs to comes from the original composition. A selection applies to that occurrence as a whole. [Sharing and isolation](#sharing-and-isolation-come-from-the-guest)
+- Selection scope is independent of runtime occurrence. The occurrence a requirement belongs to comes from the original composition. A selection covers its coherent state/effect closure across all importers that share that domain. Disjoint closures may use different implementations within the same occurrence. [Accepted sharing and isolation rule](#sharing-and-isolation-come-from-the-guest)
 - An explicit selection takes precedence over a default for its declared scope.
-- Selections that would give one required shared runtime occurrence two implementations are a composition conflict. Forge neither duplicates the state nor merges domains to make them fit.
+- Selections that would give one coherent state domain incompatible owners are a composition conflict. Forge neither duplicates the state nor merges domains to make them fit. Merely using different implementations for disjoint domains is permitted by the accepted rule.
 - Selecting an artifact does not establish what behavior the application requires. An ambiguous semantic requirement stays ambiguous until evidence, or an explicit and recorded statement of the required contract, resolves it.
 - An override cannot change an observed guest ABI. It cannot discard a required dependency.
 - An explicit selection that cannot satisfy its requirement is reported as a conflict. Forge does not substitute another implementation.
@@ -438,7 +446,7 @@ An input that needs no override passes through steps 4 and 5 with nothing to do.
 | Several compatible providers exist | Policy names at most one qualified default per guest contract and profile. Other providers are used only when selected explicitly. Two defaults for one contract are a policy defect and are reported as ambiguous. Search order never decides. |
 | No qualified default exists | The requirement stays unresolved. The existing unsupported-import diagnostic identifies the module, symbol and slot. Nothing is published. |
 | Multiple selections claim the same state | Conflict. Both selections and the contested domain are reported. |
-| Selections would split a shared runtime occurrence | Conflict. The occurrence, its importers and the competing selections are reported. No state is duplicated. |
+| Selections would split a coherent domain shared within a runtime occurrence | Conflict. The domain, occurrence, importers and competing selections are reported. No state is duplicated. Disjoint closures may use different implementations. |
 | The required behavior cannot be inferred | The requirement is reported as ambiguous with the candidates and the evidence that would decide. Selecting an artifact does not resolve it. A recorded statement of the required contract, or evidence, does. |
 | A provider requires an unavailable capability | Unsupported capability. The diagnostic names the provider and the capability. The explicit choice is preserved in the report. |
 | Explicit configuration contradicts observed PE evidence | Conflict. The observed fact and the override are both shown. The observation is not overwritten. |
@@ -494,7 +502,7 @@ The plan is the single output of selection. **Proposed.** It is an immutable val
 - Byte-identical output across unqualified toolchain or host changes is not promised.
 - A lockfile or equivalent reproducibility record is **Deferred** to Blueprint integration. Until then the plan's identity is its inputs.
 
-**Proposed.** One resolved composition yields one native artifact, and one process registers one artifact, as today. A multi-image composition extends the artifact through a new descriptor version. The exact representation and versioning are RTP.4a specification work. Reusing compilation results across compositions later is a caching question. It does not require several independently registered runtime artifacts. [P10](#proposed-decisions) · [U1](#tradeoffs-and-recommended-resolutions)
+**Accepted design for the frozen pair (INT2-D07); proposed for wider compositions.** One resolved composition yields one native artifact, and one process registers one artifact, as today. A multi-image composition extends the artifact through a new descriptor version. The exact representation and versioning are RTP.4a specification work. Reusing compilation results across compositions later is a caching question. It does not require several independently registered runtime artifacts. [P10](#decision-scope-after-int2-acceptance) · [U1](#tradeoffs-and-recommended-resolutions)
 
 ## Memory, allocation and storage contracts
 
@@ -613,6 +621,16 @@ Six responsibilities are distinct.
 
 These are responsibilities. They are not a universally prescribed Windows event sequence. Which procedures a request triggers, and in what order, belongs to the selected Windows and runtime semantics.
 
+Here terminal execution-result publication is the internal execution seal, not
+public managed completion. The
+[accepted EXEC completion contract](runtime-architecture.md#int2-accepted-completion-and-retirement-contract)
+requires primary-outcome preservation and settlement of Forge-owned native and
+provider obligations before public completion. Finish-only endpoint grants stay
+live until permitted native provider finishing completes. Unknown settlement
+does not permit early EXITED/FAULTED return, guest reentry or unsafe release.
+The current cleanup-failure projection and its missing qualification remain
+explicit in that owner contract; these requirements change no public ABI.
+
 **A published terminal result ends guest execution.** Once Forge publishes a terminal execution result:
 
 - Guest continuations stop.
@@ -632,7 +650,7 @@ Guest-visible termination procedures therefore run **before** final publication,
 | `_cexit` | The same handlers. | None. It returns to the guest. |
 | A returning guest callback | The callback itself. | None. The dispatcher validates the return and the service continues. |
 | A terminal guest callback | The callback's own terminal action. | The result that action published stands. The dispatch loop stops. `exit` publishes no second result. |
-| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. CI.4c records a documented raw-PE-entry/thread-exit hypothesis involving EAX; native/Wine lifecycle observations remain pending. It does not redefine arbitrary selected-function returns or establish complete Windows process termination ([CI.4c](research/entry-lifecycle-semantics.md), [INT.2 boundary](#int2-provider-and-frozen-composition-amendment)). |
+| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. CI.4c records a documented raw-PE-entry/thread-exit hypothesis involving EAX; native/Wine lifecycle observations remain pending. It does not redefine arbitrary selected-function returns or establish complete Windows process termination ([CI.4c](research/entry-lifecycle-semantics.md), [INT.2 boundary](#int2-accepted-provider-and-frozen-composition-amendment)). |
 | `abort`, `_amsg_exit` | None. Registered handlers are skipped. | Each publishes its exit code. |
 | A guest fault or unsupported outcome | None. | The fault or unsupported result. Earlier effects remain. Later ones do not run. |
 
@@ -887,8 +905,8 @@ Each row is a deterministic rejection before publication. None triggers a fallba
 | Wrong guest architecture | The artifact's machine differs from the requirement's. The real ARM64 PE that exports `strcmp` (SHA-256 `959e6c45ed6a02c1016d16ce284be6bda999f782467200dc8e0024aa11e31f92`) cannot satisfy an x64 requirement. | **Implemented** as inspection: an incompatible file in the winning directory is reported as `incompatible`. **Proposed** as a provider rejection. |
 | Missing export | A required symbol or ordinal is absent from the selected artifact, or it is present with the wrong kind: a function where data is required, or the reverse. | **Proposed.** Inspection reads exports. It does not bind them. |
 | Incompatible ABI | The required calling convention or layout differs from what the provider offers. A matching machine field and export name do not settle this. | **Implemented** for native adapters: the catalogue rejects unsupported value types and conventions. **Proposed** for guest exports. |
-| Conflicting state owners | Two selections claim one domain, or one family is split across owners. | **Proposed.** RTP.2b's metadata validator models the rule. It is research material, not a resolver. [Modeled cases](research/runtime-stateful-qualification/composition-results.json) |
-| Selections that split a shared runtime occurrence | Two importers share one occurrence in the original composition, and the configuration selects a different provider for each. | **Proposed.** Composition conflict. No state is duplicated. |
+| Conflicting state owners | Two selections claim one domain, or a coherent family is split across incompatible owners. | **Accepted design (INT2-D07).** RTP.2b's metadata validator models the rule. It is research material, not a resolver. [Modeled cases](research/runtime-stateful-qualification/composition-results.json) |
+| Selections that split a shared state domain | Two importers share one domain in the original composition, and configuration selects incompatible owners for it. | **Accepted design (INT2-D07).** Composition conflict. No state is duplicated. Different implementations for disjoint closures within the occurrence are permitted. |
 | Unsatisfied required capability | The provider needs a capability Forge lacks: DLL lifting, a callback signature, FP state, a loader event. | **Implemented** for each individual gate, for example `ENTRY_DLL` and `unsupportedType`. **Proposed** as a composition diagnostic that names provider and capability together. |
 | Demonstrated behavioral incompatibility | Retained evidence contradicts the required contract. Raw musl `strcmp` selected for the exact-return legacy MSVCRT profile is the example. | **Proposed.** Rejected for that contract. An acceptance of unqualified behavior cannot override it. |
 | Unqualified behavior without acceptance | The evidence is insufficient and the configuration records no acceptance. | **Proposed.** Rejected, with the missing evidence named. |
@@ -897,9 +915,15 @@ Each row is a deterministic rejection before publication. None triggers a fallba
 
 ## Initial implementation boundary
 
-**Accepted INT2-D07 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** The [frozen two-image contract](#frozen-two-image-contract) supersedes blanket MEM.4 planning dependencies only for the first frozen pair. Preserve all actual stack, probe, startup and other consumer requirements; all broader RTP proposals retain their separate status.
-
-**Accepted bounded direction (D07; not implemented).** The smallest useful production slice is one EXE plus one bounded import-/entry-/TLS-free guest provider image, with explicit function and data bindings: one process, one authoritative address space, two image occurrences, one managed chain. RTP.4a requires the actual [consumer-specific guarantees](#frozen-two-image-contract), not completion of MEM.4 merely by track name.
+**Accepted design (INT2-D07).** The first bounded production candidate is one
+EXE plus one import-, entry- and TLS-free guest provider, with explicit function
+and data bindings: one process, one authoritative address space, two image
+occurrences and one managed chain. Its
+[consumer-specific prerequisites](#accepted-frozen-two-image-boundary)
+supersede the earlier blanket MEM.4 prerequisite for this pair throughout this
+document. Current production still rejects the additional image. Actual
+stack/probe/startup requirements remain prerequisites of consumers that need
+them; the broader memory roadmap is unchanged.
 
 The sequence follows the order the evidence supports.
 
@@ -987,11 +1011,19 @@ These stay private to the compiler or to managed process composition until a sec
 
 A1–A11 in [accepted direction](#accepted-direction) are not proposals of this document and need no further approval here.
 
-### Proposed decisions
+<a id="proposed-decisions"></a>
 
-The P decisions below retain their historical rationale. INT2-D07 accepts the domain-coherence portion of P1 and the bounded frozen-pair scope of P12 only; their accepted replacement requirements are in this document. Other P decisions and unrelated portions remain proposed.
+### Decision scope after INT.2 acceptance
 
-**P1. Provider selection granularity — domain coherence accepted within D07.**
+The P1–P12 entries preserve RTP.3's alternatives, rationale and provenance.
+Only the coherent-domain relationships and frozen-pair requirements stated in
+the [accepted INT2-D07 amendment](#int2-accepted-provider-and-frozen-composition-amendment)
+are normative. P12's first-pair direction is updated to that boundary below.
+All remaining P-decision scope still requires maintainer approval; D07 does not
+accept RTP.3's entire register or authorize the proposed general resolver,
+selection input, native adapter, loader lifecycle or later profile machinery.
+
+**P1. Provider selection granularity.**
 - *Direction:* the state domain is the unit of selection. A single operation is selectable only if it passes the stateless test. A guest image is selected whole. A selection applies to a runtime occurrence as the original composition defines it.
 - *Evidence:* RTP.2b's ownership closure. RTP.2a's retained `crtStrcmp`.
 - *Alternatives:* selection per import name. Selection per whole library only. Selection per importer.
@@ -1068,8 +1100,9 @@ The P decisions below retain their historical rationale. INT2-D07 accepts the do
 - *Why not:* one flag conflates five questions. Two outcomes cannot tell missing evidence from contradicting evidence. A second format divides the evidence.
 - *Consequences:* a provider's qualification is tied to exact revisions and goes stale visibly. Historical integrity, applicability, behavioral assessment, admission, trust and rights are reported separately.
 
-**P12. Initial implementation scope — frozen-pair scope accepted within D07.**
-- *Direction:* RTP.4a implements one EXE plus one purpose-built provider image with function and data bindings, using the `provider-pair` fixture. The fixture contains a relocation-dependent pointer and a deterministic need to rebase. No CRT, no selection input, and no initialization roots or loader-controlled termination in the first slice. The earlier blanket MEM.4 prerequisite is superseded only for the frozen pair by its actual admitted access, binding, sealing, lifetime, rollback and retirement requirements. Later consumers retain actual stack/probe requirements.
+**P12. Initial implementation scope — accepted only for the frozen first pair (INT2-D07).**
+
+- *Direction:* the first RTP.4a candidate is one EXE plus one purpose-built import-, entry- and TLS-free provider image with function and data bindings, using the `provider-pair` fixture. The fixture contains a relocation-dependent pointer and a deterministic need to rebase. No CRT, selection input, initialization roots or loader-controlled termination is admitted in this slice. The [actual consumer-specific prerequisites](#accepted-frozen-two-image-boundary) replace the earlier blanket MEM.4 dependency only for this pair; implementation and target qualification remain outstanding.
 - *Evidence:* RTP.2a and RTP.2b produced no adoptable candidate. The existing generator already builds DLL fixtures.
 - *Alternatives:* start with the MinGW table family. Start with a complete open-source CRT. Start with a selection framework. A fixture with RIP-relative code only.
 - *Why not:* the first is deferred by its own qualification. The second hides binding defects behind unrelated dependencies. The third has no consumer. The fourth passes without any base-relocation processing.
@@ -1077,33 +1110,41 @@ The P decisions below retain their historical rationale. INT2-D07 accepts the do
 
 ### Tradeoffs and recommended resolutions
 
-Each row records the original recommended resolution. U5's frozen-pair prerequisite is reconciled by D07 below; unrelated tradeoffs remain pending.
+Each row preserves a recommended resolution for maintainer review, except the
+bounded first-pair portions of U1, U3 and U5, which now record INT2-D07.
 
 | # | Question | Recommended resolution | Status |
 | --- | --- | --- | --- |
-| U1 | One artifact, or several artifacts per process? | One resolved composition produces one native artifact and one process registration. This is the initial implementation direction. Separately cached compilation results remain possible later and do not require several independently registered runtime artifacts. | Recommended. The exact artifact representation and versioning remain RTP.4a specification work. |
+| U1 | One artifact, or several artifacts per process? | One resolved composition produces one native artifact and one process registration. This is the initial implementation direction. Separately cached compilation results remain possible later and do not require several independently registered runtime artifacts. | Accepted direction for the frozen pair under INT2-D07; wider composition scope remains proposed. The exact artifact representation and versioning remain RTP.4a specification work. |
 | U2 | How is a failed guest initialization classified, and what cleanup follows? | Apply the [initialization outcomes](#initialization-outcomes): a reported failure is not a fault, and host rollback is not loader cleanup. The exact guest-visible attach-failure and cleanup behavior depends on Windows reference evidence. | Deferred to the reference-qualified second RTP.4a slice. |
-| U3 | When must two function addresses be equal? | Preserve guest-observable equality where the resolved target identity and the selected contract require it. | Recommended as a rule. API-set, forwarder and native alias resolution are not implemented or specified until an input needs them. |
+| U3 | When must two function addresses be equal? | Preserve guest-observable equality where the resolved target identity and the selected contract require it. | Accepted for the frozen pair's exact named bindings and relocation identity under INT2-D07. API-set, forwarder and native alias resolution remain unimplemented and unspecified until an input needs them. |
 | U4 | May an unqualified provider be used? | Keep an explicit acceptance route for insufficiently qualified alternatives, within the [acceptance limits](#acceptance-of-unqualified-behavior). Demonstrated incompatibility stays distinct and is rejected. Distribution rights need their own assessment. | Recommended. |
-| U5 | May the `provider-pair` fixture and its references be prepared before MEM.4 completes? | Yes, as a separate reference-only task. This does not enable DLL lifting or weaken admission. The previous blanket implementation prerequisite is superseded for the frozen pair only by the accepted D07 consumer-specific contract. | D07 scope accepted; original reference preparation and its evidence retain their own status. |
+| U5 | May the `provider-pair` fixture and its references be prepared before MEM.4 completes? | Reference-only preparation already completed in RTP.4a.0 without enabling production DLL lifting or weakening admission. INT2-D07 now replaces the original blanket MEM.4 implementation prerequisite for the frozen pair with its actual memory, ownership and execution obligations. The historical separation of reference preparation from production qualification remains. | Accepted only within the [frozen-pair boundary](#accepted-frozen-two-image-boundary). All required target observations remain outstanding. |
 | U6 | Is a per-symbol override of a guest image's export supported? | No production implementation until a concrete consumer demonstrates the need. Any future override must preserve the complete semantic and state-ownership closure. | Deferred. |
 | U7 | Where does domain knowledge for native services live? | Alongside the existing binding authority, when an actual consumer requires it. No second service catalogue and no unused metadata structure. | Deferred to that consumer. |
 
 ## Staged implementation roadmap
 
-The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3 → MEM.4.** At the audited revision MEM.1a is the accepted specification and MEM.1b.1 is merged. The rest of MEM.1b and MEM.2a through MEM.4 are pending. EXEC.1 and EXEC.2a are complete as research and qualification. CONC.1 is complete as research. No provider requirement reorders these or expands the memory roadmap.
+The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3 → MEM.4.** At the audited revision MEM.1a is the accepted specification and MEM.1b.1 is merged. The rest of MEM.1b and MEM.2a through MEM.4 are pending. EXEC.1 and EXEC.2a are complete as research and qualification. CONC.1 is complete as research. These are the historical memory-track milestones; INT2-D07 neither reorders them nor makes the entire sequence a prerequisite of the frozen pair.
 
-**Proposed provider sequence.**
+**Provider sequence within the accepted first-pair boundary.** Implementation
+tasks are future work; later composition scopes remain proposed.
 
-1. Preserve accepted RTP.3 direction and D07's scoped P1/P12 and U5 acceptance. Any additional consumer-specific RTP decisions remain separate.
+1. Apply accepted INT2-D07; obtain separate approval for any additional RTP.3 scope required by a later consumer.
 2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only. Done by RTP.4a.0. [Report](research/multi-image-reference-qualification.md)
-3. Establish the frozen pair's actual access, sealing, alias, lifetime and settlement prerequisites; complete stack/probe work only if this consumer requires it.
+3. Establish and qualify the frozen pair's actual memory, ownership and execution prerequisites.
 4. Specify the bounded RTP.4a implementation.
 5. Implement and qualify the first EXE-plus-DLL composition.
 6. Qualify a separate DLL initialization and termination slice.
 7. Proceed toward actual runtime preservation.
 
-The reference-only preparation in [U5](#tradeoffs-and-recommended-resolutions) does not admit execution. Steps 4 to 6 retain their actual consumer prerequisites; for the first frozen RTP.4a pair, D07 supersedes blanket MEM.4 ordering only. Later runtime/startup consumers still require the stack/probe/recovery support they actually use. RTP.2c remains conditional on an accepted provider that requires reproducible packaging.
+Step 2 is retained reference-only work, as recorded in
+[U5](#tradeoffs-and-recommended-resolutions). Steps 3–5 use the accepted
+[frozen-pair prerequisites](#accepted-frozen-two-image-boundary), with no blanket
+MEM.4 dependency. Step 6 remains outside that acceptance and requires its actual
+startup/stack/probe support and independent lifecycle evidence before admission.
+RTP.2c remains conditional on an accepted provider that requires reproducible
+packaging.
 
 ### Provider requirements mapped to existing work
 
@@ -1121,9 +1162,9 @@ Task identifiers that do not already exist are proposals.
 
 | Task | Concrete consumer | Prerequisites | Smallest reviewable scope | Acceptance criteria | Negative controls | Architectural risk | Intentionally excluded |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Provider-pair fixture and references** (reference-only; proposed as RTP.4a.0) | RTP.4a. | Bounded P12/U5 scope accepted under D07; original reference qualification remains independently recorded. | The two fixture sources and their generator entries. PE-inspection assertions for the shared preferred base and the `DIR64` relocation. Windows and Wine receipts. An assertion that Forge still rejects the provider with `ENTRY_DLL` and does not publish the application. | Exit status 42 and consistent reported addresses on Windows and on Wine, with separate receipts. The stripped-relocation and decoy-pointer controls behave as specified on both. No production compiler or runtime file changes. Existing suites and gates unchanged. | Stripped relocations at the conflicting base. Decoy `provider_total_ref`. | A fixture encoding that the later implementation cannot meet. | DLL lifting. Any admission, publication or runtime change. Any change to RTP.4a's prerequisites. |
-| **RTP.4a — specification** | The `provider-pair` composition. | Accepted RTP.3 direction and D07 scope, plus stable MEM.2a ownership contracts and any separately required consumer-specific decisions. | A specification PR for the artifact version, image-qualified recovery, callable and data target representation, and registration changes. | Each fact in the [resolved plan](#resolved-compilation-plan) has one representation. One artifact, one registration. Existing descriptor versions unaffected. | — | A representation that cannot express two occurrences of one image content. | Implementation. Initialization roots. |
-| **RTP.4a — first EXE-plus-DLL composition** | The `provider-pair` composition. | The RTP.4a specification and all applicable [frozen-pair guarantees](#frozen-two-image-contract); actual stack/probe needs if demanded, not blanket MEM.4 completion. | The implementation of slice one. | The original entry executes. Every row of the [test requirements](#what-the-reference-and-forge-tests-must-establish) holds at baseline and O2. Host acquisition rollback and retry on registration failure. Existing suites unchanged. | All fixture negative controls. | Duplicate state. Missing or doubled relocation. Stale callable addresses. Image-ambiguous diagnostics. | Selection input. CRT providers. Cross-image callbacks. Forwarders, ordinals, API sets. Dynamic loading. Initialization roots and loader-controlled termination. |
+| **Provider-pair fixture and references** (reference-only; completed as RTP.4a.0) | RTP.4a. | Historical prerequisite: approval of P12 and U5. | The two fixture sources and their generator entries. PE-inspection assertions for the shared preferred base and the `DIR64` relocation. Windows and Wine receipts. An assertion that Forge still rejects the provider with `ENTRY_DLL` and does not publish the application. | Exit status 42 and consistent reported addresses on Windows and on Wine, with separate receipts. The stripped-relocation and decoy-pointer controls behave as specified on both. No production compiler or runtime file changes. Existing suites and gates unchanged. | Stripped relocations at the conflicting base. Decoy `provider_total_ref`. | A fixture encoding that the later implementation cannot meet. | DLL lifting. Any admission, publication or runtime change. The reference task itself changed no RTP.4a implementation prerequisites; the later INT2-D07 decision supplies the scoped replacement. |
+| **RTP.4a — specification** | The frozen `provider-pair` composition. | Accepted INT2-D07 boundary and stable applicable memory ownership contracts; separate approval for any additional RTP.3 choice the specification needs. | A specification PR for the artifact version, image-qualified recovery, callable and data target representation, and registration changes. | Each fact in the [resolved plan](#resolved-compilation-plan) has one representation. One artifact, one registration. Existing descriptor versions unaffected. | — | A representation that cannot express two occurrences of one image content. | Implementation. Initialization roots. |
+| **RTP.4a — first EXE-plus-DLL composition** | The frozen `provider-pair` composition. | The RTP.4a specification and the [accepted consumer-specific prerequisites](#accepted-frozen-two-image-boundary); no blanket MEM.4 dependency. | The implementation of slice one: one EXE and one import-, entry- and TLS-free provider. | The original entry executes. Every row of the [test requirements](#what-the-reference-and-forge-tests-must-establish) holds at baseline and O2. Host acquisition rollback and retry on registration failure. Existing suites unchanged. | All fixture negative controls. | Duplicate state. Missing or doubled relocation. Stale callable addresses. Image-ambiguous diagnostics. | Selection input. CRT providers. Cross-image callbacks. Forwarders, ordinals, API sets. Dynamic loading. Initialization roots, TLS and loader-controlled termination. |
 | **RTP.4a — DLL initialization and termination slice** | A `provider-pair` variant with a DLL entry. | The first composition. A Windows reference for attach order, attach failure, detach and loader cleanup. | One DLL entry root with success and reported-failure variants, and the loader-controlled termination procedure the reference requires. | Each [initialization outcome](#initialization-outcomes) is observed and classified as specified. Termination procedures run before final publication. No guest code runs after a published result. | A routine that faults. A routine that requests process termination. A routine that returns failure. A termination procedure reached after a fault must not run. | Running guest code after publication. Treating host rollback as loader cleanup. | TLS callbacks. Thread attach and detach. Dynamic loading. General loader support. A generic lifecycle dispatcher. New execution-result types. |
 | **RTP.4b — Original runtime preservation** | One licensed application whose runtime is embedded or app-local. | For an embedded runtime: MEM.4 and the instruction coverage the input needs. For an app-local runtime image: RTP.4a. In both cases the platform, callback and exception capabilities that application needs, and a rights disposition for the fixture. | Embedded runtime first, since it needs no multi-image support. An app-local runtime image second. | The same original startup and observations as the reference. Heap, data and TLS ownership preserved. The original sharing and isolation between images preserved. Per-stage receipts with the first concrete blocker. | A build with a recognized routine rebound, to show the mixed-ownership rejection. | Broadening into unbounded Windows compatibility. Inheriting Wine differences silently. | Any substitution of the original runtime. Distribution. |
 | **RTP.2c — Conditional provider build reproducibility** | An accepted provider that requires reproducible packaging. **None exists.** | Such a provider, with its behavioral assessment and rights disposition established. | Not scheduled. | Two clean builds with explained differences. Import, export, data and root inventories. Notices. An update rehearsal. No downloads in ordinary builds. | A changed toolchain or header input must change the artifact identity. | Presenting a leaf subset as a full runtime. | Packaging a rejected or deferred RTP.2 candidate. |
@@ -1135,11 +1176,13 @@ No other task is justified by this specification. No RTP.2c work is manufactured
 
 ## Memory and Resource Safety
 
-This document changes no memory, lifetime or access behavior. The following states how the proposed architecture preserves the existing guarantees.
+This document changes no memory, lifetime or access behavior. The following
+states how the architecture preserves existing guarantees; accepted first-pair
+requirements remain unimplemented and unqualified where indicated.
 
 | Area | Owner and borrowers | Why the architecture is sound | Evidence and limits |
 | --- | --- | --- | --- |
-| **Ownership** | Core owns reservations, backing lifetimes and mappings. Each image occurrence owns its writable backing. Each runtime occurrence owns its policy and objects. | The selection rule gives every mutable object and release obligation one owner. A selection cannot split a shared occurrence or merge independent ones. Providers get no mapping registry. Exported data has one storage identity. | Current for one image and one native CRT occurrence. Multi-image ownership is proposed and unexercised. |
+| **Ownership** | Core owns reservations, backing lifetimes and mappings. Each image occurrence owns its writable backing. Each runtime occurrence owns its policy and objects. | The selection rule gives every mutable object and release obligation one owner. A selection cannot split a shared state domain or merge independent ones. Providers get no mapping registry. Exported data has one storage identity. | Current for one image and one native CRT occurrence. Frozen-pair ownership is accepted design under INT2-D07; its target implementation and qualification remain outstanding. |
 | **Borrow lifetimes** | Services borrow guest memory through checked copies and the instruction-scoped resolver. | A provider uses only the existing access authority. A retained guest address is a value with no authority. A native pointer never outlives its scope. | Scoped contiguous borrows are planned for MEM.2b and are not relied on here. |
 | **Callback transitions** | A callback borrows the current managed invocation. The dispatcher belongs to the compiled call site. | Borrows and low-level locks end before guest entry. The callback reacquires the current view. Targets are matched against proved sets. | Current for same-image initializer and termination callbacks. Cross-image and arbitrary-signature callbacks are excluded. |
 | **Failure rollback** | The staged occurrence owns every registration-time acquisition. | Composition validation completes at compile time. Registration stays all-or-nothing, and a failed candidate is destroyed whole. That is host acquisition rollback. It is distinct from guest-visible loader cleanup, and it cannot undo guest initialization effects. A reported initialization failure, a guest fault, an unsupported outcome and a guest-requested termination are separate guest outcomes. | Current for registration. The retry-after-late-failure path is tested for one image and is a required negative control for RTP.4a. Guest initialization outcomes are unexercised and wait for a Windows reference. |
@@ -1148,10 +1191,23 @@ This document changes no memory, lifetime or access behavior. The following stat
 No guest address is converted to a native pointer by anything specified here, no production source changes, and no admission or publication gate is weakened.
 
 <a id="int2-proposed-provider-and-frozen-composition-amendment"></a>
+<a id="int2-provider-and-frozen-composition-amendment"></a>
 
-## INT.2 provider and frozen composition amendment
+## INT.2 accepted provider and frozen composition amendment
 
-**Accepted INT2-D07 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R007/R020).** The domain-level selection rule supersedes occurrence-wide cardinality; the frozen first pair is the bounded implementation direction. Only the applicable portions of P1/P12 and U5 are reconciled; other P choices remain proposed. Original rationale remains available at the [reviewed revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/runtime-provider-architecture.md). The snapshot-representation and pending-result-loop corrections remain factual; no provider behavior is implemented.
+**Accepted contract: INT2-D07; INT-R007/R020.** The maintainer approved the
+coherent state-domain relationships and frozen first-pair boundary below on
+**2026-12-09 (EST)** in the
+[explicit approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [INT.2 decision register](research/architecture-integration/int2/decision-register.md)
+records its conditions and remaining obligations. This supersedes the earlier
+occurrence-wide cardinality proposal with the domain-level rule motivated by A4
+and Component selection, and supersedes the blanket MEM.4 prerequisite only for
+the frozen pair. The
+[reviewed earlier wording](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/runtime-provider-architecture.md)
+preserves those proposals, P12/U5 rationale and their provenance. The other
+P-decision scopes remain proposed. Snapshot-representation and pending-result-
+loop corrections remain factual corrections, not new provider behavior.
 
 | Concept | Authoritative relationship |
 | --- | --- |
@@ -1190,14 +1246,20 @@ Examples distinguish the cardinalities:
    preserve native finish-only endpoint dependencies until their provider
    finishes, then release those grants and native owners. A provider cannot wait
    for a grant it must itself relinquish. Failures follow
-   [EXEC's accepted completion contract](runtime-architecture.md#int2-completion-and-retirement-contract),
+   [EXEC's accepted completion contract](runtime-architecture.md#int2-accepted-completion-and-retirement-contract),
    not a new provider terminal authority.
 
 <a id="frozen-two-image-acceptance-candidate"></a>
+<a id="frozen-two-image-contract"></a>
 
-### Frozen two-image contract
+### Accepted frozen two-image boundary
 
-The earlier blanket MEM.4 prerequisites for the frozen first pair in the Initial implementation boundary, P12, U5, staged roadmap and RTP.4a table are superseded only for that pair. Their historical rationale is preserved at the reviewed revision above. Actual stack/probe/startup work remains necessary when the consumer requires it. **The accepted requirement is consumer-specific**: admitted immutable executable backing,
+The earlier blanket MEM.4 prerequisites for the frozen first pair are
+**superseded within this scope** in Initial implementation boundary, P12, U5,
+the staged roadmap and the RTP.4a first-composition table. Their historical
+rationale is retained at the immutable reviewed link above. Actual
+stack/probe/startup work remains necessary if a particular consumer needs it.
+**The accepted consumer-specific requirements are** admitted immutable executable backing,
 correct writable data aliases and relocations, one address-space authority,
 bounded shared execution context, live owner/borrow scopes, fault propagation,
 rollback and retirement, each qualified for the pair. General dynamic mapping,

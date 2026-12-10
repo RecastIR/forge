@@ -13,7 +13,13 @@ The immutable inputs are the
 and [INT.1b capability inventory](https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/capability-matrix.md).
 Current evidence applicability is determined separately in
 [qualification reconciliation](qualification-reconciliation.md). Material new
-contracts under INT2-D01–D12 are explicitly accepted (December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576))). The graph and its conditions remain unchanged. Acceptance satisfies only each approved architectural scope; implementation, qualification and consumer-specific decisions remain separate. Existing production restrictions remain authoritative.
+contracts in INT2-D01–D12 have [explicit maintainer acceptance](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+dated December 9, 2026 (EST), within the exact recorded scopes and exclusions.
+Decision edges for those scopes are discharged; their implementation and
+qualification edges remain. Edges requiring unselected mechanisms, stronger
+cross-snapshot compatibility, narrower qualification dependencies, concurrency
+or other future consumer contracts remain open. The registers retain all 26 reconciliation edges
+and 46 typed planning edges and does not infer support from architectural approval.
 
 | Edge class | Meaning |
 | --- | --- |
@@ -69,7 +75,7 @@ The producer and consumer columns define the directed graph checked for cycles.
 | INT-E015 | Measured rebuild cost | Persistent cache selection | Delivery-order preference | Keep exact regeneration until persistence is useful; durability, interruption and dependency checks apply if selected. |
 | INT-E016 | Owned derived input and original protection | Production precompile transformation | Implementation dependency | PATCH/PE create separately owned immutable bytes; normal parsing/recovery/CPU/MEM admission and source publication protection remain authoritative. |
 | INT-E017 | Accepted bounded PATCH contract | Production precompile transformation | Architectural decision dependency | INT-R019; first unmodified application has no PATCH dependency. Native changed/unchanged effects still require separate qualification. |
-| INT-E018 | Accepted IO.2a first-file choices | Synchronous file implementation | Architectural decision dependency | INT2-D08 accepts the existing bounded first-file path, sharing, cursor, rights, partial-effect and terminal choices. Acceptance is not implementation or qualification. |
+| INT-E018 | Accepted IO.2a first-file choices | Synchronous file implementation | Architectural decision dependency | INT2-D08 accepts the existing FS-P1 portions of MD01–07/11–13: bounded path, sharing, cursor, rights, partial-effect and terminal choices. The decision gate is discharged only for that scope; implementation and qualification remain. |
 | INT-E019 | Typed file owner and sharing domain | Synchronous file implementation | Implementation dependency | Ordinary binding/incarnation, native ownership, bidirectional sharing, captured-stream conflicts and same-open cursor are required from the first open. |
 | INT-E020 | Whole-call memory stability contract | Synchronous file implementation | Hard correctness dependency | IO option A must cover content/permissions/backing/stack and exclude callback/reentry/conflicting host mutation; stage bounded bytes and keep independent output obligations. Its implementation can arrive with the consumer; INT-E023 gates the qualified support claim. |
 | INT-E021 | Original-binding MEM access | Retained IO implementation | Conditional dependency | Required when whole-call stability cannot be established or an operand survives invocation/mutation. A storage pin or reused VA cannot substitute. |
@@ -103,8 +109,8 @@ The producer and consumer columns define the directed graph checked for cycles.
 
 | Question | Conclusion | Conditions and remaining obligations |
 | --- | --- | --- |
-| Can serial units precede shared-block recovery? | **Yes.** | Preserve current exclusive-body admission; freeze existing global proofs; provide owned summaries, one artifact ABI/support owner and exact native definition ownership; qualify actual cross-unit effects. Adopt the shared-source mapping before units consume shared graphs. |
-| Can synchronous files precede general asynchronous operations? | **Yes.** | Accept IO.2a's exact first profile; prove whole-call stability A, no callback/reentry or conflicting mutation, scoped grants/staging, real sharing/cursor/native ownership and eventual-return settlement. No bounded-cancellation promise is implied. |
+| Can serial units precede shared-block recovery? | **Yes.** | Preserve current exclusive-body admission; freeze existing global proofs; provide owned summaries, one artifact ABI/support owner and exact native definition ownership; qualify actual cross-unit effects. The shared-source mapping is accepted; its implementation is still required before units consume shared graphs. |
+| Can synchronous files precede general asynchronous operations? | **Yes.** | D08 accepts IO.2a's exact first profile; prove whole-call stability A or require B/reject, no callback/reentry or conflicting mutation, scoped grants/staging, real sharing/cursor/native ownership and eventual-return settlement. No bounded-cancellation promise is implied. |
 | Can bounded provider composition precede general dynamic loading? | **Yes.** | Freeze two exact images and all imports/data bindings before admission; define initialization/rollback/state-domain/retirement. Reject discovery, unload and unsupported loader/TLS behavior. |
 | Can real compiled-C qualification precede general CPU coverage? | **Yes.** | Inventory the actual emitted closure and meet every applicable per-form and application observation; preserve unsupported neighbors. A checksum component establishes neither all C programs nor the complete library. |
 | Can single-threaded applications proceed while concurrency remains restricted? | **Yes.** | Admit only the existing primary chain and compatible services; no guest-visible or hidden provider worker may introduce unqualified shared access or callback reentry. Compiler/native housekeeping workers are evaluated by their actual participation. |
@@ -129,7 +135,7 @@ defining each artifact's final identity in terms of itself.
 new admission, settle work that does not require finishing, keep explicitly
 owned finishing endpoints live, finish natively without guest reentry, then
 settle dependent work and retire resources before publication. The lifecycle
-proposal owns failure and integrity facts (INT-R005/R007/R008). This permits
+accepted D05 contract owns failure and integrity facts (INT-R005/R007/R008). This permits
 endpoint retention, not renewed operand authority.
 
 **Callback and revocation waits require an actual transition protocol.** A future

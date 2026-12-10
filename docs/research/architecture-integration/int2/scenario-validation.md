@@ -1,17 +1,21 @@
 # Reconciled architectural walkthroughs
 
-These are analytical validations of the original proposed contracts, not newly executed experiments. They revisit every scenario in the immutable
+These are analytical validations of the scoped accepted contracts, not newly executed
+experiments. They revisit every scenario in the immutable
 [INT.1a walkthrough at its reviewed revision](https://github.com/RecastIR/forge/blob/1933248ec72dbe4ebc17f22b78f7b52dbb31be6a/docs/research/architecture-integration/int1a/scenario-walkthroughs.md),
 against current main `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`, and add the eight
 required INT.2 cases. The original descriptions, evidence and verdicts are not
 rewritten. Decision IDs below refer to the [decision register](decision-register.md);
 reconciliation IDs refer to [the findings register](reconciliation.md).
 
-**Status rule.** The original scenario observations and verdicts are preserved at their original cutoff. INT2-D01–D12 are now accepted (December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576))); any reference below to awaiting acceptance of those exact scopes is historical, not a remaining gate. Neither consistency nor acceptance grants production implementation or qualification. The
-[qualification reconciliation](qualification-reconciliation.md) separately records
-which later ordinary CI observations discharge historical evidence gaps, their
-source applicability, and the remaining obligations. No scenario silently
-transfers a baseline execution to CI.4c or the INT.2 documentation revision.
+**Status rule.** The [explicit D01–D12 approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+dated December 9, 2026 (EST) accepts the recorded architectural scopes. These
+26 walkthroughs check consistency, ownership and earliest unsupported boundaries;
+they do not execute a scenario or establish implementation or qualification.
+Unselected mechanisms and broader prior proposals retain their separate gates.
+The [qualification reconciliation](qualification-reconciliation.md) separately
+records later ordinary CI observations, exact source applicability and remaining
+obligations; no scenario silently inherits another producer or profile.
 
 ## Scenario index
 
@@ -29,7 +33,7 @@ transfers a baseline execution to CI.4c or the INT.2 documentation revision.
 | S10 | A-S10: duplicate resource and close concurrently | Generic guest duplication absent; original-resource/pending-publication contract retained. |
 | S11 | A-S11: shared instruction/block recovery | D01 reconciles source and realization identities; production shared-body admission absent. |
 | S12 | A-S12: partitioned compilation and calls | Serial exclusive-body units are independent; owned summary and unit implementation absent. |
-| S13 | A-S13: precompilation transformation | Optional bounded contract proposed; derived-input production seam absent. |
+| S13 | A-S13: precompilation transformation | Bounded identity/provenance scope accepted; specific edit contract and derived-input production seam remain absent. |
 | S14 | A-S14: partial recompilation after change | Exact-snapshot assembly remains conservative; cross-snapshot reuse deferred. |
 | S15 | A-S15: executable mutation rejection | Existing immutable-content admission retained; qualification remains scope-specific. |
 | S16 | A-S16: Windows x86 guest | Rejected and deliberately deferred. |
@@ -39,7 +43,7 @@ transfers a baseline execution to CI.4c or the INT.2 documentation revision.
 | S20 | Added: guest fault then cleanup failure | Preserve guest cause; no guest reentry or invented successful retirement. |
 | S21 | Added: shared source with different incoming proofs | One source identity, distinct proof-qualified native realizations unless equivalence is proved. |
 | S22 | Added: new entry after semantic summary | Invalidate affected closure/proofs and dependent realizations despite unchanged bytes. |
-| S23 | Added: stateless plus stateful providers | Multiple services permitted in proposal; coherent shared state domains remain unique. |
+| S23 | Added: stateless plus stateful providers | Multiple services permitted within accepted D07 scope; coherent shared state domains remain unique. |
 | S24 | Added: source relocation changes executable name | Content can stay equal; consumed default startup/support identity changes. |
 | S25 | Added: unrelated build edit changes observation scope | Preserve historical integrity; conservative current inapplicability until reviewed discharge or fresh evidence. |
 | S26 | Added: real workload requires executable mutation | Reject incompatible profile; no local bypass or implied new execution architecture. |
@@ -150,7 +154,7 @@ another access through retired stack authority.
 **Boundary and evidence:** The integrated retirement stage and its exact claim
 scope are reconciled separately in qualification-reconciliation.md. That evidence
 does not establish selective unwind, SEH, general resumability, or combined
-cleanup failure. Those require D05/D06 acceptance plus their actual consumer,
+cleanup failure. D05/D06 acceptance preserves the gates for an actual consumer,
 state/effect mapping and new independent observations.
 [EXEC qualification owner](../../managed-fault-retirement-qualification.md)
 
@@ -195,12 +199,12 @@ object lifetime, alias transitions or external native participation. The smalles
 distinguishing candidate experiments are proposed in D04. Single-chain admission
 remains until all relevant contracts, implementations and native/reference
 obligations qualify; removing RUNNING checks would not establish them.
-[Proposed MEM amendment](../../../guest-memory-architecture.md#int2-proposed-shared-access-boundary)
+[Accepted MEM amendment](../../../guest-memory-architecture.md#int2-accepted-shared-access-boundary)
 
 ## S08 — Synchronous filesystem I/O through guest memory
 
 **Decisions and identities:** D08; INT-R008. General file services are absent;
-standard-output `WriteFile` is a different current consumer. The bounded proposal
+standard-output `WriteFile` is a different current consumer. The accepted bounded first-file contract
 captures a path into owned staging, reserves capacity/publication authority,
 immediately owns a native open, admits pinned object identity/share claims and
 publishes a typed guest binding. Path spelling and fd numbers are not resource
@@ -213,8 +217,9 @@ the consumed prefix and cannot replay the native read. Binding removal blocks
 new use while admitted grants settle; sharing remains until effect-capable use
 ends, then native ownership retires.
 
-**Boundary and evidence:** D08 and applicable IO.2a decisions need acceptance,
-then implementation/qualification of the selected regular-file slice. With no
+**Boundary and evidence:** D08 accepts the FS-P1 portions of IO.2a MD01–07/11–13;
+implementation/qualification of that read-only regular-file slice remain. Prove
+whole-call stability A for all operands or require B/reject. With no
 escaping work, callbacks or conflicting authority mutation, no general scheduler,
 async engine, cancellation manager or provider framework is prerequisite.
 Shared-domain synchronization and actual translated buffer/error/partial-effect
@@ -268,7 +273,7 @@ observation into a passing current capability.
 
 **Decisions and identities:** D01; INT-R001/R012. The existing specimen's two
 entries share a RET; current exclusive-body recovery conservatively rejects it.
-The proposed model gives the unchanged instruction one admitted source identity,
+The accepted D01 model gives the unchanged instruction one admitted source identity,
 with graph membership and function/region views over it. A block split changes
 graph projection, not unchanged instruction bytes.
 
@@ -279,8 +284,8 @@ source equality alone never establishes native interchangeability. An entry
 inside another instruction is a decode conflict, not an ordinary block split.
 New roots revoke affected proofs and downstream realization eligibility.
 
-**Boundary and evidence:** The proposed mapping removes the identity contradiction
-after acceptance but does not implement shared recovery. Require both call orders,
+**Boundary and evidence:** The accepted mapping resolves the identity contradiction
+at contract level but does not implement shared recovery. Require both call orders,
 distinct incoming-state controls, contradictory decode rejection, correct native
 definition ownership and baseline/O2 reference equivalence. Serial units retaining
 the current exclusive-body restriction need not wait for this capability.
@@ -419,7 +424,7 @@ or host-class hierarchy is required merely to retain the separation.
 ## S18 — Large multi-image application
 
 **Decisions and identities:** D01/D03/D05/D07/D11/D12; INT-R007/R012/R016–R020.
-Current production stops at absent cross-image binding/execution. A proposed
+Current production stops at absent cross-image binding/execution. The accepted bounded
 frozen two-image plan binds image roles/content, bases, callable/data imports,
 provider requirements and state domains before native generation. Runtime
 occurrences own distinct mutable storage; live occurrence tokens are not cache keys.
@@ -452,7 +457,7 @@ completion. Known-consumed release and unknown retirement have different resourc
 consequences. Do not reuse an affected environment whose integrity is unknown.
 
 **Boundary and evidence:** Current code can replace the guest result, so this
-policy is proposed and unimplemented. A controlled owner-seam failure must verify
+policy is accepted under D05 and unimplemented. A controlled owner-seam failure must verify
 the primary snapshot, secondary error, public projection, no later guest effects
 and safe ownership/readmission refusal. An ordinary passing finish cannot close
 this scenario; no in-place public ABI expansion is authorized.
@@ -494,7 +499,7 @@ not per source address. Joining knowledge must conservatively lose unsupported
 facts rather than import A's guarantee into B.
 
 **Boundary and evidence:** Current exclusive-body admission may reject the shape;
-the proposed mapping does not bypass that. Qualify both entries/call orders,
+the accepted mapping does not bypass that. Qualify both entries/call orders,
 different defined/opaque state, shared-tail effects and rejection when B needs
 an unproved value. Native deduplication is optional; cloning preserves the
 conceptual distinction without a persistent identity registry.
@@ -536,8 +541,8 @@ create duplicate process state. A failed initializer unwinds acquired resources
 without retiring an uncreated instance or running post-seal guest code. Finishing
 retains only its declared endpoint dependencies before final retirement.
 
-**Boundary and evidence:** This repairs cardinality at the contract level after
-acceptance; production composition remains absent. Qualify mixed services,
+**Boundary and evidence:** D07 repairs cardinality at the accepted contract level;
+production composition remains absent. Qualify mixed services,
 cross-service state identity, independent-domain isolation, incompatible overrides,
 partial-init rollback and last-user retirement. A global provider package registry
 or blueprint system is unnecessary for a frozen explicit two-image plan.
@@ -612,7 +617,7 @@ is deliberately deferred or replaced by another bounded workload.
 All eighteen original scenarios and all eight additional scenarios have a
 disposition, named decisions/owners, identity and invalidation behavior, failure
 or retirement boundaries, earliest missing production mechanism and remaining
-qualification obligation. The reconciled proposals reveal no necessary cycle
+qualification obligation. The scoped accepted contracts reveal no necessary cycle
 between serial units and shared recovery, synchronous files and asynchronous
 operations, frozen composition and general loading, or terminal execution and a
 universal continuation framework. Their conditions remain explicit above and in

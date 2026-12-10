@@ -73,7 +73,10 @@ integration's contracts and observations.
 and profiler cleanup, ARCH.3's architectural reconciliation, and BUILD.1a's
 detached publication identity and owned backend handoff. ARCH.3 records explicit
 maintainer acceptance of ARCH.1/ARCH.2; its own ARCH3-D01–D12 recommendations
-remain pending and ARCH.4 production integration remains unimplemented.
+were pending at that integration. The later narrow
+[INT2-D03 acceptance](guest-architecture.md#int2-accepted-admitted-guest-handoff)
+adopts the image-admitted guest handoff; remaining ARCH3 dispositions and the
+unimplemented ARCH.4 production integration are unchanged.
 The HOST merge preserves those implemented BUILD ownership boundaries together
 with actual ABI binding validation and snapshot-bound archive admission.
 Current applicability follows the
@@ -87,12 +90,12 @@ historical contracts in the unchanged
 
 | Owner | Applicable baseline and consequence for HOST.1 |
 | --- | --- |
-| ARCH | [ARCH.1 D-A1–D-A8 and ARCH.2 ARCH2-D01–D18](guest-architecture.md#status-and-scope) are explicitly accepted architectural directions, preserving guest machine/mode, platform, per-boundary ABI and format composition separately from HOST's native target. ARCH3-D01–D12 integration recommendations remain pending; ARCH.4 is unimplemented. Acceptance does not admit PE32 or x86 guests. |
+| ARCH | [ARCH.1 D-A1–D-A8 and ARCH.2 ARCH2-D01–D18](guest-architecture.md#status-and-scope) are explicitly accepted architectural directions, preserving guest machine/mode, platform, per-boundary ABI and format composition separately from HOST's native target. INT2-D03 accepts only the bounded image-admitted handoff; other ARCH3 dispositions remain pending and ARCH.4 is unimplemented. Acceptance does not admit PE32 or x86 guests. |
 | CPU | [Instruction qualification](instruction-qualification.md), including CPU-D9 and CPU-QI, is adopted. Existing selectors and forms remain the instruction admission authority. Current integration includes CPU.3c independent-reference/architectural observers and [CPU.3d's six bounded sequence claims](research/cpu3d-implementation.md). HOST preserves their semantics, scopes and required configurations. Sequence success cannot certify participating instruction forms; the [observation transitions](#existing-evidence-contracts) preserve producer-specific history and require fresh current execution. |
 | MEM | [Guest memory architecture](guest-memory-architecture.md), through MEM.2a.4 / #67, owns logical allocations, backing identity, views, page state, transactions and commitment accounting. Current ordinary C++ storage stays in use. Sparse native backing remains MEM.2b work. |
 | EXEC / CONC | Current [managed execution](runtime-architecture.md) and tagged outcomes are implemented; [EXEC.1](research/guest-execution-state-research.md) and [CONC.1](research/concurrent-guest-execution-research.md) describe broader proposed transitions. Preserve one managed chain. Native threads, SEH and host TLS do not admit guest concurrency, resumable snapshots or exception dispatch. |
 | RTP | [Provider architecture](runtime-provider-architecture.md) owns provider identity, state domains and future composition. The existing service catalogue and native C adapters remain authoritative. A host OS change cannot select another guest CRT or enable direct API passthrough. |
-| IO / FS | [IO.1a](research/guest-resource-architecture.md), [IO.1b](research/guest-io-execution-architecture.md) and [FS.1](research/guest-filesystem-architecture.md) remain historical research. Merged [IO.2a](guest-io-architecture.md) reconciles resource, operation, filesystem and networking proposals, with its architectural acceptance and implementation gates still explicit. It implements no general resource tables, filesystem operations or asynchronous engine. Existing standard-output contracts remain the concrete HOST consumer. |
+| IO / FS | [IO.1a](research/guest-resource-architecture.md), [IO.1b](research/guest-io-execution-architecture.md) and [FS.1](research/guest-filesystem-architecture.md) remain historical research. [INT2-D08](guest-io-architecture.md#int2-accepted-first-file-scope) accepts only IO.2a's bounded FS-P1 first-file portions of MD01–MD07 and MD11–MD13. MD08–MD10 and wider IO.2a proposals remain pending; implementation and qualification gates remain open. Acceptance implements no filesystem operations, general resource framework or asynchronous engine. Existing standard-output contracts remain the concrete HOST consumer. |
 | NET | [NET.1/NET.1a](research/guest-networking-architecture.md) is accepted research in the HOST.1a reconciled base; it was absent at the original HOST.1 baseline. Native socket-backed output supplies no guest socket identity, Winsock API or networking admission. Consume the accepted contracts only at a concrete guest networking consumer. |
 | BUILD | [BUILD.0c](research/compilation-validation-reliability.md) bounds validation work and owns profiler cleanup. [BUILD.1a](research/compilation-backend-lifetimes.md) implements detached `PublicationIdentity` and the owned `NativeCompilation` handoff, releasing frontend/LLVM owners before backend tools. [BUILD.1 contracts](research/compilation-unit-contracts.md) still govern future semantic snapshots, partitioned compilation, persistent artifacts and caching; those mechanisms remain unimplemented. HOST contributes native identity and admission requirements to these owners. |
 | COMP | [COMP.2/COMP.2a](research/pcrecomp-comparative-investigation.md) supports explicit guest-width marshalling and normal same-ISA recompilation. Its corrected observer experiments are not Forge CPU evidence. Application-specific patches, annotations and native delegation remain separate owners. |
@@ -156,13 +159,13 @@ maintain independent copies of its triple, CPU/features and codegen settings.
 The accepted
 [ARCH.2 composition direction](guest-architecture.md#2-composition-and-one-source-of-configuration-truth)
 keeps guest selection separate from HOST's native-target result.
-[ARCH.3's proposed ARCH.4 integration](guest-architecture.md#9-first-production-representation-and-arch4)
-recommends extending the existing `GuestInterpretation` seam for compiler
+[INT2-D03's accepted ARCH.4 handoff](guest-architecture.md#9-first-production-representation-and-arch4)
+requires extending the existing `GuestInterpretation` seam for compiler
 admission and recovery, with no sibling mutable guest profile. Its eventual
 relationship to RTP's proposed resolved compilation plan preserves one owner
-for selected guest facts. ARCH3-D01–D12 still require acceptance and ARCH.4 is
-not implemented; no profile registry, legacy-artifact reinterpretation or
-additional resolver is introduced by this merge.
+for selected guest facts. The remaining ARCH3-D01–D12 dispositions retain their
+acceptance gates and ARCH.4 is not implemented; no profile registry,
+legacy-artifact reinterpretation or additional resolver is introduced by this merge.
 
 The current profile is Windows / PE32+ / AMD64 long mode with the existing
 bounded Windows x64 guest ABI, producing macOS / ARM64 / Darwin native ABI /
@@ -516,8 +519,10 @@ startup archive; embedded clients need not link native `main`.
 
 HOST contributes required inputs to BUILD and RTP. It does not create a cache,
 provider lockfile, persistent unit format or instruction-qualification ledger.
-The merged [BUILD.1 identity proposal](research/compilation-unit-contracts.md#2-identity-domains)
-continues to distinguish semantic snapshot, native unit and final assembly.
+The existing [BUILD identity owner](research/compilation-unit-contracts.md#2-identity-domains)
+distinguishes semantic snapshot, native unit and final assembly. INT2-D01/D02
+accept only its mapped source/native identity and consumed startup-name scope;
+the remaining BUILD.1 mechanisms retain their proposal and implementation gates.
 
 | Owner/boundary | Facts to bind when consumed | Incompatibility consequence |
 | --- | --- | --- |
@@ -530,12 +535,20 @@ continues to distinguish semantic snapshot, native unit and final assembly.
 | Qualification | Guest input/observer/comparison contracts, producer revision, build environment, resolved target, runtime/provider identities, execution OS/architecture, every required stage/configuration | Retain failure, skip or blocked outcome; derive status through the existing evidence owner. |
 
 Canonical persistent encoding and cache invalidation belong to BUILD.3. Physical
-paths, native pointers and wall-clock timestamps are provenance rather than semantic identity, except for consumed guest-visible naming as specified below. **INT2-D02 accepted (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)):** an
+paths, native pointers and wall-clock timestamps are provenance rather than
+content identity. **Accepted INT2-D02, December 9, 2026 (EST):** the
+[explicit maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+establishes the consumed-name exception to any blanket path-independence claim. An
 explicitly selected or path-derived guest-visible executable name is a semantic
 startup input, even though its physical source path is not content identity.
 Bind the consumed default/override in its support/startup dependency; preserve
 physical publication protection separately. See the
-[BUILD amendment](research/compilation-unit-contracts.md#int2-source-and-native-identity-amendment).
+[BUILD amendment](research/compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment)
+and [decision record](research/architecture-integration/int2/decision-register.md)
+for conditions, implementation and qualification obligations. The earlier
+unqualified wording remains historical at the
+[common audit baseline](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/host-architecture.md).
+This changes no current default, publication protection, cache or ABI.
 The implementation must not claim that merely listing these future inputs
 supplies a persistent artifact system.
 

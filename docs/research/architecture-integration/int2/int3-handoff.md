@@ -2,7 +2,15 @@
 
 ## Readiness and authority
 
-INT.2 supplies the accepted architectural direction and finalized owner amendments. All twelve decision scopes were approved on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576). The [decision register](decision-register.md) records exact scope and exclusions; the [reconciliation register](reconciliation.md) supplies analytical traceability, not another authority. Acceptance is not implementation or qualification. No start or roadmap is authorized until the controlled integration boundary.
+INT.2 supplies accepted architectural contracts in the existing owners and a
+disposition for every original finding. **INT2-D01–D12 are explicitly accepted
+within their documented scopes, conditions and exclusions** by the
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576) dated December 9, 2026 (EST).
+All fifteen canonical amendments are finalized. The
+[decision register](decision-register.md) records that approval and the remaining
+implementation, qualification and empirical obligations; the
+[reconciliation register](reconciliation.md) supplies analytical traceability.
+INT.3 must use the canonical owners and preserve broader unselected-profile gates.
 
 Preserve the assignment's eight authorized constraints: the sole Windows x64 to
 macOS ARM64 production target; immutable executable admission; present managed
@@ -15,7 +23,16 @@ dates or speculative task identifiers are assigned here.
 
 ### INT.2b handoff state
 
-**Finalized planning input; INT.3 is not ready to start.** D01–D12 accepted and fifteen owner amendments finalized. All 132 capability rows are preserved, with implementation, qualification and consumer-specific decisions still open. [BUILD.0d / #98](https://github.com/RecastIR/forge/pull/98) validation and authorized integration, audit publication/merges, actual-main reconciliation, final-head publication and separate #97 merge authorization remain required. No final roadmap or candidate build has started.
+**Accepted handoff prepared; INT.3 is not ready to start.** Architectural
+approval and canonical finalization are complete. All 132 capability IDs, their
+ordering and their conditional implementation/qualification boundaries remain;
+the acceptance-dependent updates below discharge only the approved decision
+scope. They establish no implemented or qualified capability.
+The [current integration sequence](integration-readiness.md#controlled-integration-sequence)
+still requires BUILD.0d's validated and separately authorized integration,
+audit publication disposition and separately authorized audit merges, reconciliation
+against actual resulting main, and final-head publication checks before separate
+#97 merge authorization. No roadmap or candidate build was started.
 
 The six independently deliverable slices and every condition in
 [dependency analysis](dependency-analysis.md) remain: serial units with sufficient
@@ -32,8 +49,8 @@ subject to INT.3 selection and actual compiled-binary inventory.
 | --- | --- |
 | [Baseline](baseline.md) | Retain the shared audit baseline, both exact reviewed audit revisions, current main and CI.4c delta. Reconcile again against resulting main after audit integration. |
 | [Qualification reconciliation](qualification-reconciliation.md) | Use exact run/producer/claim/configuration applicability. Do not repeat historical “blocked” language where applicable later evidence closed a bounded claim; do not generalize that evidence to omitted profiles. |
-| [Decision register](decision-register.md) | Carry recommendation, alternatives, consequences and explicit acceptance status into each prospective consumer. |
-| [Canonical amendments](architecture-amendments.md) | Apply only approved material changes in their existing owner documents. Keep proposal wording explicit until acceptance. |
+| [Decision register](decision-register.md) | Carry exact accepted scope, alternatives, consequences and remaining obligations into each prospective consumer. |
+| [Canonical amendments](architecture-amendments.md) | Consume the fifteen finalized amendments in their existing owners; preserve pending status for broader prior proposals and unselected mechanisms. |
 | [Dependency analysis](dependency-analysis.md) | Schedule the smallest real handoff; distinguish correctness, decision, implementation, qualification, conditional, consumer and preference edges. |
 | [Application selection](application-driven-delivery.md) | Select a frozen workload/build/observer and record actual closure before assuming which horizontal capability matters first. |
 | [Simplification](simplification.md) | Keep concepts necessary for ownership and evidence while deferring registries, schedulers, caches and broad compatibility machinery without a consumer. |
@@ -52,18 +69,18 @@ provenance and confidence.
 | Commitment/decommitment — INT-R014 | Existing MEM allocation/backing/page-state authority is sufficient for a bounded private-memory implementation. Complete transactional commit, zeroing, decommit/recommit and public adapter only for the selected profile. | Native Windows transition/error behavior and ARM64 rollback/clearing/access observations; residency and retained-backing accounts remain distinct. | First workload needing dynamic committed pages; not a prerequisite for a fixed bounded static-buffer workload. |
 | Guest stack growth/probing — INT-R014 | Existing target stack ownership is sufficient direction; the instruction-specific retry/partial-effect contract needs acceptance before implementation. | Guard transition, probes, exactly-once prior effects, exhaustion and reference/native outcomes. | Actual compiled-C stack demand, not an assumption that all C requires growth. |
 | Native stack exhaustion — INT-R014/R015 | Preserve ordinary native calls. A supported depth/headroom policy needs targeted qualification; a universal dispatcher is not selected. | Bounded native recursion/headroom and orderly terminal/cleanup observations; guest stack success cannot discharge it. | Deeper-call or recursive workload beyond existing bounds. |
-| Recovery closure and indirect control — INT-R001/R012 | Preserve sound finite closure and conflict rejection. Source/realization mapping is proposed; implement only the shared-tail or target pattern demanded by the chosen binary. | Independent realistic compiler specimen, both traversal/call orders, unknown/forged targets, incoming-state proof changes and native effects. | A binary requiring the shape. No promise of arbitrary whole-binary recovery. |
+| Recovery closure and indirect control — INT-R001/R012 | Preserve sound finite closure and conflict rejection. Source/realization mapping is accepted under D01; implement only the shared-tail or target pattern demanded by the chosen binary. | Independent realistic compiler specimen, both traversal/call orders, unknown/forged targets, incoming-state proof changes and native effects. | A binary requiring the shape. No promise of arbitrary whole-binary recovery. |
 | Floating/vector/x87 state — INT-R003/R013 | Select a bounded feature/state/ABI/effect contract before adding demanded forms. No general FP/vector implementation exists. | Defined result, rounding/status, lanes/preservation, faults and baseline/optimized comparisons against independent reference. | An actual reachable instruction/provider or query requirement; scalar A1 can exclude it explicitly. |
 | Guest exceptions and continuation — INT-R006/R015 | Terminal execution is distinct from SEH/unwind/resumption. A concrete consumer requires a coherent state/handler/borrow-retirement design. | Windows handler order, state restoration, partial effects and native abandoned-scope cleanup; no generic host-fault recovery assumed. | Selected exception, nonlocal transfer, callback or retry profile. |
 | Guest thread lifecycle — INT-R004/R005/R020 | Existing primary-chain identity does not implement guest creation/scheduling. Complete shared-access, state, wait and retirement contracts first. | Complete all-alias/access-population and native lifecycle evidence, then actual translated thread observations. | First concurrent workload; single-chain applications remain independent. |
 | Startup and termination — INT-R006/R007/R020 | Existing bounded CRT and selected-root behavior remain. Resolve consumer-specific runtime closure and preserve full-width selected results. | CI.4c process-lifecycle hypotheses remain empirical until retained native observations establish them; do not manufacture a DWORD/cleanup policy. | A2 or a raw PE-entry completion claim, not a reason to narrow every embedding result. |
 | Static versus dynamic TLS — INT-R020 | Primary-thread dynamic TLS exists in a bounded profile. Loader TLS templates/index/callbacks and multiple-thread state are separate missing contracts/implementation. | Native loader order, identity, failure and retirement observations for the exact build; old dynamic TLS evidence cannot qualify loader TLS. | Exact PE/TLS inventory of the chosen compiler/runtime. |
-| Multi-image/provider closure — INT-R007 | Accept coherent domain/cardinality and the frozen two-image plan; implement callable/data binding, initialization/rollback and occurrence retirement. | Translate provider-pair against its independent reference; observe rebase, shared state, decoys and failed construction/publication. | Frozen composition may precede dynamic loading, packages and general registries. |
-| Synchronous files — INT-R008 | IO.2a already supplies a bounded recommendation. Accept applicable choices, then implement typed owner/domain/cursor/scoped adapter. No scheduler or async engine is required. | Prove whole-call memory stability A, sharing from first open, independent outputs, partial effects, actual translated Windows/native behavior and terminal settlement. | Selected FS-P1 local ordinary-file profile; no general namespace or bounded cancellation claim. |
+| Multi-image/provider closure — INT-R007 | Use the accepted coherent domain/cardinality and frozen two-image plan; implement callable/data binding, initialization/rollback and occurrence retirement. | Translate provider-pair against its independent reference; observe rebase, shared state, decoys and failed construction/publication. | Frozen composition may precede dynamic loading, packages and general registries. |
+| Synchronous files — INT-R008 | D08 accepts the FS-P1 portions of IO.2a MD01–07/11–13. Implement typed owner/domain/cursor/scoped adapter; No scheduler or async engine is required. | Prove whole-call memory stability A or require B/reject; qualify sharing from first open, independent outputs, partial effects, actual translated Windows/native behavior and terminal settlement. | Selected FS-P1 local ordinary-file profile; no general namespace or bounded cancellation claim. |
 | Networking — INT-R008/R020 | Retain existing NET/IO proposed owner boundaries. Select one controlled peer and exact startup/socket/error/readiness contract before production adapter work. | Windows/native partial progress, close/shutdown, consumed errors, epochs, independent buffers and applicable refusal controls. | Networked consumer; files are a delivery preference, not a universal TCP correctness dependency. |
 | Window/event/callback processing — INT-R015/R017 | Missing consumer-specific integration contract. Choose API/provider, native thread affinity, guest admission, buffer/handle ownership and quit policy. | Deterministic event/input trace, callback identity and reentry, shutdown and repeated resource retirement. | First one-window program; independent of broad graphics compatibility. |
 | Graphics/audio — INT-R017 | External mechanisms can be evaluated for a selected bridge; no provider is accepted as a drop-in implementation. | Rendering/state or sample observations, resource/synchronization/failure semantics and native deployment for the exact provider. | Actual selected workload; broad D3D or universal audio abstraction remains deferred. |
-| Resource exhaustion — INT-R005/R018 | Existing owner-local failure rules remain; compose limits through the real consumer and preserve primary outcome plus cleanup/integrity under the proposed policy. | Fault injection at owned acquisition/publication/retirement boundaries, counts/RSS with limits and cleanup to baseline. | Every newly owned resource has bounded negatives; large-scale budgets wait for a meaningful workload. |
+| Resource exhaustion — INT-R005/R018 | Existing owner-local failure rules remain; compose limits through the real consumer and preserve primary outcome plus cleanup/integrity under the accepted D05 policy. | Fault injection at owned acquisition/publication/retirement boundaries, counts/RSS with limits and cleanup to baseline. | Every newly owned resource has bounded negatives; large-scale budgets wait for a meaningful workload. |
 | Long-duration correctness — INT-R018 | Application observation principles are specified; no new general automation framework. | Named late checkpoints, deliberate late-error detection, repeated lifecycle, resource drift and full-history versus save replay as applicable. | A runnable consumer with meaningful long-lived state. |
 | Packaging/deployment — INT-R017/R020 | Current native product checks remain. A specific distributable application needs an exact package/dependency/resource and deployment contract. | Clean-environment launch and load/signing/dependency failure separation; selected provider notices and asset identities. | Distribution, not initial local controlled A1 execution. |
 | Executable-content immutability — INT-R021 | Authorized invariant retained. Reject JIT/unpacking/self-modifying requirements outside the profile; precompile PATCH cannot bypass it. | Existing bounded G10 evidence only within actual admission scope; any later strategic expansion needs new explicit architecture and independent coherence evidence. | Every admitted artifact; a mutation-dependent priority application demands a maintainer strategy decision, not a permissive local fix. |
@@ -87,7 +104,7 @@ reading when used for planning:
    RMW and atomic expansions remain separate.
 2. **BIN-02's second-profile advice versus INT-A-F002:** additional targets remain
    deferred, but a native-only default cannot attest image admission today. The
-   bounded admitted-guest handoff proposal (INT-R003/INT2-D03) repairs the current
+   accepted bounded admitted-guest handoff (INT-R003/INT2-D03) addresses the current
    provenance seam without requiring another guest or host. Existing valid
    sole-profile execution need not wait for a general platform framework.
 
@@ -103,7 +120,10 @@ This analytical mapping adds no capability authority or support percentage.
 
 Disposition vocabulary: **Keep** means the current bounded architecture is
 sufficient; **Implement** means a named implementation gap remains; **Decide**
-means a material amendment/consumer contract must be accepted before use. D01–D12 acceptance satisfies only their scoped architectural decision component; any additional consumer-specific decision remains open;
+means a material consumer contract or expansion still requires separate acceptance;
++**Accepted design** means only the recorded D01–D12 scope has approval;
+**Accepted investigation** authorizes only the stated precision investigation,
+without selecting or performing a dependency narrowing;
 **Investigate** identifies a remaining empirical/semantic question; **Defer**
 keeps the capability excluded until a consumer justifies it; **Qualify** requires
 applicable observations for the stated new/expanded claim. Several may apply to
@@ -117,21 +137,21 @@ the table does not declare all broad matrix rows qualified from ordinary CI.
 | Capability | Reconciliation | Disposition | Scope and remaining requirement |
 | --- | --- | --- | --- |
 | BIN-01 — PE loading and validation | INT-R009/INT-R012 | Keep; Qualify expansion | Retain AMD64 PE32+ validation; add only demanded loader shapes and intended-gate negative observations. |
-| BIN-02 — Guest machine, platform and ABI selection | INT-R003 | Keep; Decide; Implement | Preserve sole guest profile; carry image-admitted interpretation through recovery without native TargetMachine or a second target. |
-| BIN-03 — Image identity and byte authority | INT-R001/INT-R002/INT-R022 | Keep; Decide | Current snapshot/physical protection remains; future semantic identities and guest startup naming need explicit dependencies. |
+| BIN-02 — Guest machine, platform and ABI selection | INT-R003 | Keep; Accepted design; Implement | Preserve sole guest profile; implement the accepted image-admitted interpretation through recovery without native TargetMachine or a second target. |
+| BIN-03 — Image identity and byte authority | INT-R001/INT-R002/INT-R022 | Keep; Accepted design | Current snapshot/physical protection remains; D01/D02 accept source/proof/native distinctions and consumed guest startup naming as explicit dependencies. Future consumers still must implement and qualify them. |
 | BIN-04 — Relocations | INT-R007/INT-R012 | Keep; Qualify expansion | Current admitted DIR64 scope; additional relocation/module shapes require checked footprint and independent rebase observations. |
-| BIN-05 — Imports and imported function binding | INT-R007/INT-R020 | Keep; Decide; Implement | All eager imports must bind; guest provider callable/data binding needs a frozen accepted composition. |
+| BIN-05 — Imports and imported function binding | INT-R007/INT-R020 | Keep; Accepted design; Decide expansion; Implement | All eager imports must bind; D07 accepts only the frozen EXE/provider composition. Implement exact guest callable/data binding; broader runtime or loader closure needs its own consumer contract. |
 | BIN-06 — Executable regions and content stability | INT-R021 | Keep; Qualify | Immutable code for the full applicable lifetime; current named G10 scope only, no runtime mutation support. |
 | BIN-07 — Architecture feature admission | INT-R003/INT-R009 | Keep; Decide; Qualify expansion | Decoder recognition remains separate from support; guest query/state promises need an actual consumer contract. |
 | BIN-08 — Unsupported-profile rejection and diagnostics | INT-R009/INT-R012 | Keep; Qualify expansion | Preserve distinct malformed/unsupported/conflicting outcomes and no partial successful publication at each new boundary. |
-| BIN-09 — Binary transformations | INT-R019 | Decide; Defer; Implement; Qualify | Approve bounded original/derived/provenance contract only for a specific precompile edit; no general engine. |
-| BIN-10 — Multiple images and module composition | INT-R007 | Decide; Implement; Qualify | Frozen two-image plan first when demanded; callable/data identity and rollback cannot be inferred from inspection. |
+| BIN-09 — Binary transformations | INT-R019 | Accepted design; Decide consumer; Defer; Implement; Qualify | D01/D02/D12 accept the bounded original/derived/provenance and identity distinctions. A specific precompile edit still needs its exact applicability contract; no general engine or blanket PATCH register acceptance. |
+| BIN-10 — Multiple images and module composition | INT-R007 | Accepted design; Implement; Qualify | D07 accepts the frozen EXE plus import-/entry-/TLS-free provider plan; callable/data identity, shared state and rollback still require implementation and independent observations. |
 | BIN-11 — Loader metadata, resource directories and startup policy | INT-R020 | Keep; Decide expansion; Implement | Current loader policy remains; real PE inventory selects TLS/load-config/manifest needs and their evidence. |
 | BIN-12 — Large PE input and adversarial metadata budgets | INT-R016/INT-R018 | Keep; Investigate | Keep explicit parser/recovery budgets; measure actual input/graph/global memory before raising them. |
 | REC-01 — Instruction decoding | INT-R003/INT-R009 | Keep; Qualify expansion | Keep pinned decoder and independent admission checks; recognition alone never supplies form qualification. |
 | REC-02 — Entry discovery | INT-R012 | Keep; Decide expansion; Implement | Current exact eligible roots remain; new root evidence must be explicit and independently rejected when invalid. |
 | REC-03 — Function recovery | INT-R012 | Keep; Implement; Qualify | Preserve bounded inferred leaves; implement only demanded new recovery shape with frame/effect closure. |
-| REC-04 — Shared blocks across function views | INT-R001/INT-R012 | Decide; Implement; Qualify | Shared source tails need context-qualified proofs/realizations and both call-order native observations. |
+| REC-04 — Shared blocks across function views | INT-R001/INT-R012 | Accepted design; Decide mechanism; Implement; Qualify | D01 accepts source identity distinct from graph/proof contexts and native realizations. Shared-tail recovery remains absent; select the actual mechanism and qualify both call orders and incoming-state effects. |
 | REC-05 — Overlapping instruction interpretations | INT-R001/INT-R012 | Keep; Qualify expansion | Continue conflicting-interpretation rejection; shared identical bytes do not authorize overlapping decodes. |
 | REC-06 — Control-flow recovery | INT-R012 | Keep; Implement; Qualify | Demand actual missing edges; retain unknown remainder and fail-closed publication until closure exists. |
 | REC-07 — Direct calls and direct tail transfers | INT-R001/INT-R012 | Keep; Qualify expansion | Admitted calls/tails remain; cross-unit or broader recursive-tail shapes require shared ABI/frame/effect evidence. |
@@ -143,7 +163,7 @@ the table does not declare all broad matrix rows qualified from ordinary CI.
 | REC-13 — Unwind metadata interpretation | INT-R015 | Keep; Defer expansion | Metadata can support recovery; executing unwind or handlers needs a separate consumer contract. |
 | REC-14 — Exception-related control flow | INT-R015 | Defer; Decide; Investigate; Implement; Qualify | SEH/unwind/continuation remains absent; select one consumer before defining execution and cleanup. |
 | REC-15 — Recovery completeness and rejection | INT-R012 | Keep; Qualify | Require exact admitted root/import/code/data/callback closure; never promote partial readiness to executable success. |
-| REC-16 — Persistent recovered-code identity and invalidation | INT-R001/INT-R016 | Decide; Defer implementation | Reconcile source/graph/proof/realization identity now; persistent graph/artifact reuse waits for a real consumer. |
+| REC-16 — Persistent recovered-code identity and invalidation | INT-R001/INT-R016 | Accepted design; Defer implementation | The source/graph/proof/realization mapping is accepted; persistent graph/artifact reuse waits for a real consumer and complete reviewed compatibility/invalidation obligations. |
 | CPU-01 — Architectural registers | INT-R013/INT-R015 | Keep; Decide expansion | Keep bounded GPR/origin model; materialize only state needed by a named FP/retry/exception consumer. |
 | CPU-02 — Subregister behavior | INT-R009 | Keep; Qualify expansion | Current named subregister observations are bounded; add actual encoding/register neighbors per demanded form. |
 | CPU-03 — Arithmetic flags and direction flag | INT-R009/INT-R013 | Keep; Qualify expansion | Preserve definedness and retained raw excluded bits; broader RFLAGS or new consumers need exact obligations. |
@@ -190,18 +210,18 @@ the table does not declare all broad matrix rows qualified from ordinary CI.
 | EXEC-07 — TLS and guest TEB/TIB | INT-R020 | Keep; Decide; Implement; Qualify | Dynamic primary TLS is distinct from static loader TLS, callbacks, fiber state and new guest threads. |
 | EXEC-08 — Synchronization and waits | INT-R004/INT-R020 | Keep bounded profile; Decide expansion | Same-owner critical sections/Sleep remain; contention and new wait objects require lifecycle/progress contract. |
 | EXEC-09 — Process termination and CRT cleanup | INT-R005/INT-R006/INT-R020 | Keep; Decide expansion; Qualify | Retain existing termination order; raw entry research, loader detach and future retained settlement are separate. |
-| EXEC-10 — Fault propagation and primary-outcome retention | INT-R005 | Decide; Implement; Qualify | Preserve primary outcome separately from cleanup/integrity without changing public ABI in place. |
+| EXEC-10 — Fault propagation and primary-outcome retention | INT-R005 | Accepted design; Implement; Qualify | D05 accepts primary outcome separate from settlement, cleanup and integrity; implement and qualify compound failures with compatible public access. An ABI extension needs separate versioned acceptance. |
 | EXEC-11 — Structured exception handling and exception delivery | INT-R015 | Defer; Decide; Investigate; Implement; Qualify | Filter-address exchange is not SEH; complete one consumer's state/dispatch/cleanup contract first. |
 | EXEC-12 — Stack unwinding and nonlocal transfers | INT-R015 | Defer; Decide; Investigate; Implement; Qualify | Unwind/nonlocal transfer needs optimized-frame and abandoned-borrow mapping; native metadata alone is insufficient. |
 | EXEC-13 — Callbacks and reentry | INT-R015/INT-R017 | Keep; Decide expansion; Qualify | Existing same-chain callbacks remain; each new bridge needs provenance, thread, lifetime and terminal boundaries. |
 | EXEC-14 — Concurrent guest execution | INT-R004 | Defer; Decide; Investigate; Implement; Qualify | Concurrent guest execution stays rejected until complete shared discipline and thread lifecycle qualify. |
 | EXEC-15 — Resource retirement and occurrence close | INT-R005/INT-R008 | Keep; Decide expansion; Qualify | Current owners retire in order; retained IO and cleanup-integrity policy cannot create a second terminal authority. |
 | OS-01 — CRT startup and termination compatibility | INT-R006/INT-R007/INT-R020 | Keep; Implement; Qualify | Select one real CRT build's startup/allocator/stream/termination closure; no full runtime claim. |
-| OS-02 — Runtime provider selection and composition | INT-R007 | Decide; Implement; Qualify | Frozen provider domains/table before package/Blueprint systems; current catalogue remains authoritative. |
+| OS-02 — Runtime provider selection and composition | INT-R007 | Accepted design; Implement; Qualify | D07 accepts coherent state-domain selection and frozen composition. Implement the bounded binding/initialization/retirement path; current catalogue remains authoritative and package/Blueprint systems stay deferred. |
 | OS-03 — Imported function and data binding | INT-R007/INT-R020 | Keep; Implement; Qualify expansion | Current native callable/CRT cells remain; guest-image callable/data exports need exact binding and identity. |
-| OS-04 — Guest resource handles and native resources | INT-R008 | Decide; Implement; Qualify | First typed ordinary-file resource retains grants, incarnation, native owner and last-reference semantics. |
+| OS-04 — Guest resource handles and native resources | INT-R008 | Accepted design; Decide expansion; Implement; Qualify | D08 accepts only first-file portions of typed resource/grant/native ownership and last-reference rules. Implement that slice; generic duplication and broader resource families retain their own contracts. |
 | OS-05 — Dynamic modules and loader services | INT-R007/INT-R020 | Defer; Decide; Investigate | Dynamic loading/unloading is separate from frozen composition; TLS/DllMain/active-use gates remain. |
-| OS-06 — Filesystem operations and path namespace | INT-R008 | Decide; Implement; Qualify | Accept IO.2a FS-P1 profile; whole-call stability A can avoid retained-access B for its exact scope. |
+| OS-06 — Filesystem operations and path namespace | INT-R008 | Accepted design; Implement; Qualify | D08 accepts IO.2a FS-P1 read-only ordinary-file scope: sharing, cursor, staged bounded transfers, partial effects and settlement. Prove whole-call stability A for every operand or require B/reject; no general filesystem or async support. |
 | OS-07 — Networking and Winsock | INT-R008/INT-R020 | Decide; Implement; Qualify | Select controlled loopback socket profile; DNS/TLS/async are separate demands, not inferred support. |
 | OS-08 — Time and clocks | INT-R020 | Defer; Decide; Investigate; Implement; Qualify | Sleep is not a guest clock model; select units/epoch/wrap/monotonic policy with consumer. |
 | OS-09 — Randomness and entropy services | INT-R020 | Defer; Decide; Implement; Qualify | Selected entropy API can use a native provider through checked buffers and exact error/effect policy. |
@@ -226,13 +246,13 @@ the table does not declare all broad matrix rows qualified from ordinary CI.
 | BUILD-01 — LLVM IR generation | INT-R009/INT-R012/INT-R016 | Keep; Implement expansion; Qualify | Current monolithic IR remains valid route for A1; unit implementation is optional until needed. |
 | BUILD-02 — Native target lowering | INT-R003/INT-R009 | Keep; Qualify expansion | Keep exact Darwin ARM64 target/ABI/deployment validation and current ordinary evidence scope. |
 | BUILD-03 — Optimization correctness | INT-R009 | Keep; Qualify expansion | Independent baseline/optimized outcomes remain per claim; LLVM verification does not prove application semantics. |
-| BUILD-04 — Compilation-unit decomposition | INT-R001/INT-R016 | Decide; Implement; Qualify | Serial exclusive-body units can precede shared recovery; owned summaries/ABI/support/real translated equivalence required. |
+| BUILD-04 — Compilation-unit decomposition | INT-R001/INT-R016 | Accepted design; Decide consumer; Implement; Qualify | D01 settles source/proof/native ownership. Serial exclusive-body units can precede shared recovery; select the bounded unit consumer and provide owned summaries/ABI/support plus real translated equivalence. |
 | BUILD-05 — Native object generation | INT-R009/INT-R016 | Keep; Qualify expansion | Validate real native object/provenance; compilation is not execution qualification. |
 | BUILD-06 — Native linking | INT-R003/INT-R009/INT-R016 | Keep; Implement expansion; Qualify | Selected archive/member/deployment checks remain; multi-unit assembly needs compatible manifests and effects. |
-| BUILD-07 — Artifact and input publication identity | INT-R001/INT-R002 | Keep; Decide expansion | Physical publication protection remains separate from future semantic key and guest-name dependencies. |
-| BUILD-08 — Dependency tracking | INT-R001/INT-R002/INT-R016 | Decide; Implement | Owned complete positive/negative dependencies before reuse; current whole-request regeneration remains conservative. |
+| BUILD-07 — Artifact and input publication identity | INT-R001/INT-R002 | Keep; Accepted design; Decide expansion | D01/D02 retain physical publication protection separately from semantic dependencies, including consumed guest naming. No cache or default-name behavior change is implemented; broader publication promises need a consumer. |
+| BUILD-08 — Dependency tracking | INT-R001/INT-R002/INT-R016 | Accepted design; Implement | D01/D02 require owned complete positive/negative dependencies and consumed naming before reuse; current whole-request regeneration remains conservative. |
 | BUILD-09 — Partial recompilation | INT-R016 | Defer; Decide; Implement; Qualify | Persistent partial recompilation waits for correct measured units and complete exact-snapshot products. |
-| BUILD-10 — Artifact invalidation | INT-R001/INT-R002/INT-R019 | Defer implementation; Decide | No cache exists to invalidate today; reject cross-snapshot reuse until stronger dependency contract qualifies. |
+| BUILD-10 — Artifact invalidation | INT-R001/INT-R002/INT-R019 | Accepted design; Defer implementation; Decide expansion | The source/proof/transformation and naming dependency distinctions are accepted. No cache exists; reject cross-snapshot reuse until a separately accepted complete compatibility relation qualifies. |
 | BUILD-11 — Reproducible publication | INT-R016/INT-R020 | Keep; Decide expansion; Qualify | Atomic visibility remains bounded; durability, resume and distributable packages are separate consumer contracts. |
 | BUILD-12 — Memory-budgeted compilation | INT-R016/INT-R018 | Investigate; Implement when justified | Measure whole pipeline and failure bounds before adding memory scheduler; unit size alone cannot bound it. |
 | BUILD-13 — Large-binary scalability | INT-R012/INT-R016/INT-R018 | Investigate; Qualify | Historical synthetic compile frontier is not large-application execution/capacity evidence. |
@@ -240,10 +260,10 @@ the table does not declare all broad matrix rows qualified from ordinary CI.
 | CPU-22 — Independent reference execution and exact provenance | INT-R009/INT-R010 | Keep; Qualify expansion | Keep independent references/exact producer chain and required-stage availability; add oracle only for missing obligation. |
 | CPU-23 — Deterministic and seeded campaign generation | INT-R009 | Keep bounded prototype; Qualify expansion | Seeded deterministic methodology is not a complete native campaign; require exact admitted scope and configurations. |
 | CPU-24 — Failure reproduction and reduction | INT-R009 | Keep bounded prototype; Defer expansion | Use retained category-preserving reduction on actual failures; original failure and unavailable backend remain explicit. |
-| CPU-25 — Observation contracts, historical replay and source invalidation | INT-R010/INT-R011 | Keep; Decide precision work | Immutable history and reviewed successors remain; narrowed scope cannot drop semantic/build/observer dependencies. |
+| CPU-25 — Observation contracts, historical replay and source invalidation | INT-R010/INT-R011 | Keep; Accepted investigation; Decide narrowing | D09/D10 retain immutable history, reviewed successors and existing evidence authorities. Precision investigation is accepted; any narrowing still needs separate complete-scope review and negative controls for semantic/build/observer dependencies. |
 | CPU-26 — Qualification scalability and evidence retention | INT-R011 | Keep; Investigate | Measure fan-out, reviewer time, renewal cost and storage alongside evaluator performance before redesign. |
-| INT-01 — Guest/native/build-host composition and future extensibility | INT-R003 | Decide; Implement current seam; Defer targets | Admitted guest/native separation is useful now; another host/guest and registries remain excluded. |
-| INT-02 — Reproducible precompilation binary transformation | INT-R019/INT-R021 | Decide; Defer; Implement; Qualify | Finite immutable precompile consumer only, with original/derived identity and ordinary admission. |
+| INT-01 — Guest/native/build-host composition and future extensibility | INT-R003 | Accepted design; Implement current seam; Defer targets | D03 accepts authoritative image-admitted guest interpretation separate from native configuration. Implement and qualify the current seam; another host/guest and registries remain excluded. |
+| INT-02 — Reproducible precompilation binary transformation | INT-R019/INT-R021 | Accepted design; Decide consumer; Defer; Implement; Qualify | D01/D02/D12 accept bounded content/transformation identity and provenance. A finite immutable precompile consumer still needs exact applicability, ordinary admission and independent effects; no general framework. |
 | INT-03 — Application observation, checkpoints and failure diagnosis | INT-R009/INT-R018 | Implement; Qualify | Select first real frozen workload and independent outputs; later checkpoints detect actual late effects. |
 | INT-04 — Application distribution and native dependency packaging | INT-R017/INT-R020 | Defer; Decide; Implement; Qualify | Exact deployable package/provider/resource profile when distribution is needed; Mach-O publication is not turnkey packaging. |
 | INT-05 — Provider reuse suitability and supply identity | INT-R007/INT-R020 | Keep; Decide consumer; Qualify | Existing catalogue/archive identity remains; each external component needs exact supply, ABI/effect/lifetime closure. |
@@ -266,7 +286,15 @@ prerequisite cannot be removed because it is expensive or blocks a desired demo.
 
 ## Integration conditions before the final roadmap
 
-Architectural decisions and scoped owner amendments are finalized in #97. Complete the [controlled integration sequence](integration-readiness.md#controlled-integration-sequence), including BUILD.0d validated and authorized integration, independent audit publication/authorized merges, actual-main reconciliation, exact audit tree checks, applicable final-head qualification and separate #97 merge authorization. The unresolved mechanism and empirical questions retain their restricted profiles.
+The [eleven-step controlled sequence](integration-readiness.md#controlled-integration-sequence)
+is authoritative for integration status. Its first two steps—explicit D01–D12
+approval and scoped canonical finalization—are complete. BUILD.0d validation and
+authorized integration remain ahead of audit publication disposition and separate
+#95/#96 merge authorization. Preserve the reviewed audit trees when those merges
+are authorized, reconcile #97 against actual resulting main, recheck both tree
+identities and owner consistency, complete applicable final-head publication,
+then obtain separate authorization for #97. No merge or INT.3 start is authorized
+by the architectural approval.
 
 The final plan should carry bounded task scope, acceptance obligations and runner
 cost as explicit fields and respect the maximum of two active tasks. It must not
@@ -275,12 +303,17 @@ tracks finish, or reinterpret a delivery preference as a hard dependency.
 
 ## INT.2a handoff verification
 
+**Historical checkpoint at reviewed INT.2a; its pending-decision status is
+superseded by the INT.2b acceptance record above.** The following records what
+INT.2a preserved before explicit approval.
+
 All **132 capability rows** retain exactly their reviewed IDs, dispositions,
 conditional consumers and restrictions. No row is removed, reordered, silently
 qualified or converted from a proposal to accepted architecture. The new evidence
 preservation and exact-main CI addendum refine evidence availability only; they
 do not erase implementation debt, targeted research, deliberate restrictions or
-deferred capabilities. At the INT.2a cutoff all twelve decisions remained pending. This historical check precedes the explicit INT.2b approval above.
+deferred capabilities. All twelve material decisions remain proposed pending
+explicit acceptance, separately from already authorized constraints.
 
 The six independent bounded slices and every attached condition remain:
 
@@ -300,4 +333,23 @@ The six independent bounded slices and every attached condition remain:
 Upstream zlib `adler32_z` remains the recommended first candidate, conditional on
 INT.3 selection and actual source/toolchain/binary inventory. It was not built.
 No final roadmap, implementation task or additional native experiment is launched.
-The current eleven-step sequence in integration-readiness.md controls the agreed INT.3 start. Draft readiness is not completed integration.
+At the INT.2a cutoff, the nine-step sequence in baseline.md was the handoff
+prerequisite. INT.2b now follows the eleven-step sequence linked above, including
+BUILD.0d integration. Accepted handoff readiness is not completed integration.
+
+## INT.2b acceptance-dependent capability updates
+
+The eighteen capability rows listed here change only their decision disposition
+or clarify its exact accepted scope. Their IDs/order, unresolved implementation,
+qualification, empirical work and unsupported-profile conditions remain explicit.
+All other capability rows retain their prior text. This is analytical handoff
+metadata, not a qualification registry or support promotion.
+
+| Accepted scope | Capability rows |
+| --- | --- |
+| D01–D03 identity and admitted interpretation | BIN-02, BIN-03, REC-04, REC-16, BUILD-04, BUILD-07, BUILD-08, BUILD-10, INT-01 |
+| D01/D02/D12 bounded transformation identity | BIN-09, INT-02 |
+| D05 primary outcome and cleanup/integrity | EXEC-10 |
+| D07 coherent provider domains and frozen pair | BIN-05, BIN-10, OS-02 |
+| D08 bounded synchronous first-file scope | OS-04, OS-06 |
+| D09/D10 existing evidence authorities and precision investigation | CPU-25 |

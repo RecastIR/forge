@@ -2,10 +2,16 @@
 
 ## Status and scope
 
-**IO.2a contract, accepted only within INT2-D08 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** The first-file portions of MD01–07/11–13 and their corresponding IO-A and invariant requirements are normative for FS-P1. MD08–10, unrelated networking/async and broader filesystem uses remain proposed. This is the existing canonical I/O owner; no new production support follows. It selects a composition of IO.1a/1a.1,
-IO.1b/1b.1, FS.1/1a and NET.1/1a; merging those investigations did not adopt their
-proposals. This document enables no additional API or target. Windows x64 →
-macOS ARM64 remains the sole implementation target.
+**IO.2a contract with bounded INT.2 acceptance.** The first-file portions of
+MD01–MD07 and MD11–MD13, and only their corresponding IO-A contracts, are
+accepted under **INT2-D08**, approved on **2026-12-09 (EST)** in the
+[maintainer decision](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [accepted first-file scope](#int2-accepted-first-file-scope) is normative
+design for FS-P1 read-only synchronous files. MD08–MD10 and all unrelated IO.2a
+scope remain pending. The original IO.1a/1a.1, IO.1b/1b.1, FS.1/1a and NET.1/1a
+investigations retain their history; merging them did not adopt their proposals.
+Acceptance implements no additional API or target. Windows x64 → macOS ARM64
+remains the sole implementation target.
 
 Reconciliation baseline: **`d506ded76d20c8575bbf78373a9eb147659e0770`**, fetched
 from `main` on December 8, 2026. All four corrected research packages are present
@@ -15,12 +21,13 @@ producer preservation, source applicability and validation are in the
 Statements about current production mean that revision, not a research
 document's older use of the word “current.”
 
-The recommendation is **Windows-owned typed resource state, concrete native
-owners, scoped synchronous operations, and a small acquisition/publication
-protocol**. Start with an owned ordinary file, then a translated synchronous
-file consumer. Add Winsock occurrence state and a nonblocking TCP consumer
-afterward. Server acceptance and UDP are separate milestones. Neither the file
-nor TCP milestone depends on a general asynchronous engine.
+The accepted first-file direction is **Windows-owned typed resource state,
+concrete native owners, scoped synchronous operations, and a small
+acquisition/publication protocol**. Start with an owned ordinary file, then a translated synchronous
+file consumer. Winsock occurrence state, a nonblocking TCP consumer, server
+acceptance and UDP remain separate proposed milestones. Neither the bounded
+file direction nor the proposed TCP direction depends on a general asynchronous
+engine.
 
 This specification owns I/O composition only. The [runtime](runtime-architecture.md),
 [MEM](guest-memory-architecture.md), [EXEC](research/guest-execution-state-research.md),
@@ -35,7 +42,7 @@ Any necessary change to one of them requires that track's review.
 
 | Record | Purpose and authority |
 | --- | --- |
-| This document | Decisions, invariants, profiles and implementation gates; first-file scope accepted by D08, other proposals remain pending |
+| This document | Accepted first-file decisions/invariants and their still-open implementation gates, plus explicitly pending wider IO.2a recommendations; exact partial acceptance is recorded below |
 | [Resource/operation dispositions](research/guest-io-reconciliation/resource-operation-dispositions.md) | Every original IO decision, invariant, risk and verification gate mapped to a disposition |
 | [Filesystem/network dispositions](research/guest-io-reconciliation/filesystem-network-dispositions.md) | FS proposals/invariants/gates and NET decisions/invariants/gates mapped without rewriting their histories |
 | [Consumer walkthroughs](research/guest-io-reconciliation/consumer-walkthroughs.md) | Design validation of IO-C01–IO-C13; **not** execution evidence |
@@ -45,13 +52,22 @@ Any necessary change to one of them requires that track's review.
 
 There are five distinct claim classes: verified current source behavior;
 qualified native reference behavior; bounded logical-model results;
-recommended architecture; and unverified future implementation. Historical
+architecture with its explicit accepted or recommended status; and unverified
+future implementation. Historical
 qualification supports a recommendation only within its recorded scope. A
 walkthrough, merge, checksum or documentation check closes no production gate.
 
 ## Decision ledger
 
-The original ledger recommendations below are accepted only to the extent required by the bounded first-file profile in [INT.2 first-file acceptance scope](#int2-first-file-acceptance-scope). Corresponding IO-A requirements are normative in that scope, not blanket acceptance of networking, retained operations or wider filesystem behavior. Original source-item dispositions and rationale remain historical; “Adopt” beyond the D08 scope remains a recommendation.
+The [first-file acceptance table](#int2-accepted-first-file-scope) identifies the
+accepted portions of the entries below by existing maintainer choice and IO-A
+identifier. Those portions are normative design requirements; other uses and
+extensions remain **recommended, pending acceptance**. In particular, D08
+accepts neither IO-A10's retained-operation extension nor IO-A16–IO-A18's network
+contracts. Source-item dispositions retain the original Adopt, Refine,
+Consolidate, Defer, Reject, External dependency and Requires maintainer decision
+classifications. Historical “Adopt” classifications alone are not approval; the
+explicit bounded INT2-D08 record supplies acceptance for first-file scope.
 
 | ID | Selected decision | Contract |
 | --- | --- | --- |
@@ -451,7 +467,7 @@ descriptor aliases are outside cooperative enforcement.
 | Profile | Selected capability | Preconditions and excluded neighbors |
 | --- | --- | --- |
 | FS-P0 | Existing standard-stream services unchanged | No general table/path/import contract implied |
-| FS-P1 | CreateFileW OPEN_EXISTING, synchronous ReadFile, CloseHandle; GENERIC_READ first | Explicit local case-insensitive APFS roots, ordinary regular files, full two-way sharing and original-binding memory A; translated read result checked through existing output |
+| FS-P1 | CreateFileW OPEN_EXISTING, synchronous ReadFile, CloseHandle; GENERIC_READ first | Explicit local case-insensitive APFS roots, ordinary regular files, full two-way sharing and qualified memory A (otherwise qualified MEM B or rejection); translated read result checked through existing output |
 | FS-P2 | GENERIC_WRITE/read-write and bounded synchronous WriteFile, same-open duplication when its API order is qualified | Exact write/count/partial-failure and cursor contracts; same-open duplication shares one native owner/cursor/share claim |
 | FS-P3 | CREATE_NEW exclusive creation | Parent-name intent, unidentified-creation/import exclusion, retained identity and publication-failure effects; no automatic delete on failed publication |
 | Later | Other dispositions, seek/size/flush and richer filesystem operations | The named source gates and IO-G15 remain; no comprehensive filesystem milestone is bundled into FS-P1 |
@@ -1034,7 +1050,9 @@ without a semantic need.
 
 ## Invariant ledger
 
-These consolidated invariants are canonical composition requirements where applicable to the accepted D08 first-file profile. Their other-profile applications remain proposed.
+These consolidated invariants are canonical composition requirements where
+applicable to the accepted D08 first-file profile. Their other-profile
+applications remain proposed.
 The individual source ledgers remain traceable in the two disposition matrices;
 none is discarded because its consumer is deferred.
 
@@ -1073,7 +1091,7 @@ dispositions, including requirements broader than the first milestones.
 
 | Gate | Required acceptance evidence / owner | Scope/status |
 | --- | --- | --- |
-| IO-G01 | Exact dependency package equality, historical producer restoration, applicable existing qualification and source-delta review | Historical checks recorded as passed with explicit restoration-helper limitation; architectural acceptance pending |
+| IO-G01 | Exact dependency package equality, historical producer restoration, applicable existing qualification and source-delta review | Historical checks recorded as passed with explicit restoration-helper limitation; INT2-D08 first-file architecture accepted, wider IO.2a scope pending. Acceptance supplies no new implementation or qualification evidence. |
 | IO-G02 | Codec widths/high bits/sentinels/legacy route, family lookup, generation/slot exhaustion, invalid/foreign/retired grants and explicit interop | First binding consumer; source IO-V02 and native/translated ABI tests; OPEN |
 | IO-G03 | Acquisition/duplication vs source close/target cutoff; capacity failures and once-only ownership; consuming/nonconsuming guest close; qualified native close/error ownership | First owned file/socket; IO-I14/15, IO-V04/13, FS-G13/14, NET-V01/02/07; OPEN |
 | IO-G04 | Full A execution/embedding/content/stack audit and checked-copy tests; independent outputs, overlap, late write-realization exhaustion/effect preservation; otherwise MEM B | Every first synchronous consumer; IO-EV and NET-V06; OPEN. B absent, not an assumed prerequisite for proven A |
@@ -1099,26 +1117,36 @@ ordering and isolates maintainer acceptance choices. It deliberately stops
 before a full IO.2b task backlog.
 
 <a id="int2-proposed-first-file-acceptance-scope"></a>
+<a id="int2-first-file-acceptance-scope"></a>
 
-## INT.2 first-file acceptance scope
+## INT.2 accepted first-file scope
 
-**Accepted INT2-D08 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R008).** The first-file portions of MD01–07/11–13 and corresponding IO-A contracts below are accepted; MD08–10 remain independently pending. No IO-G02–IO-G17 implementation or qualification gate is closed by acceptance. Original IO/FS/NET research, failed observations and the historical IO.2a maintainer register remain unchanged.
+**Accepted contract: INT2-D08; INT-R008.** The maintainer approved the bounded
+first-file portions of MD01–MD07 and MD11–MD13 below on **2026-12-09 (EST)** in the
+[explicit approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576).
+The [INT.2 decision register](research/architecture-integration/int2/decision-register.md)
+records conditions, exclusions and remaining obligations. This supersedes the
+earlier all-pending status only for the stated portions and corresponding IO-A
+contracts. The
+[reviewed earlier recommendation](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/guest-io-architecture.md)
+preserves its rationale and provenance. Original IO/FS/NET research and failed
+observations remain unchanged. Acceptance closes none of IO-G02–IO-G17.
 
-| Existing maintainer choice | INT.2 accepted first-file disposition (other portions pending) |
-| --- | --- |
-| MD01 namespace/budgets | Accept the ordinary HANDLE portion, existing legacy tokens and typed/incarnation/exhaustion requirements for first files. SOCKET allocation is deferred to its consumer; do not allocate a general table merely for future symmetry. Limits remain milestone policy. |
-| MD02 filesystem profile | Accept FS-P1 only: local case-insensitive APFS, explicit mapped drive-absolute bounded ASCII paths, ordinary regular files, read-only OPEN_EXISTING first. CREATE_NEW/destructive opens remain separate. |
-| MD03 synchronous blocking | Accept initiating-carrier eventual-return execution, no hard latency/cancellation guarantee, close BUSY until settlement. Regular file access is not assumed nonblocking. |
-| MD04 sharing/imports | Accept cooperative domain, bidirectional pending/live share checks and conservative captured-stream overlap exclusion from the first open. No claims over unrelated host processes or unidentified external aliases. |
-| MD05 cursor | Accept one explicit 64-bit cursor per private ordinary open with positioned I/O; same-open duplication shares it when added, independent opens do not. Existing captured streams keep their native position contract. |
-| MD06 ownership | Accept scoped acquisition/publication reservation and operation grants, separate semantic/native obligations and exactly-once release; no persistent async record for a synchronous call. |
-| MD07 memory | Accept whole-call stability A plus owned bounded staging only for a consumer that qualifies A; otherwise require MEM B or reject before admission. Staging alone never authorizes later guest output. |
-| MD08 Winsock/error | Independently pending; not a file prerequisite. Preserve existing guest error ownership. |
-| MD09 TCP/readiness | Independently pending; no socket transport or general readiness engine required for files. |
-| MD10 UDP sequencing | Independently pending; not an architectural dependency of files or a mandatory project-wide total order. |
-| MD11 outcomes/effects | Accept scoped captured native outcomes and API-specific error/output precedence, preservation of partial external effects and explicit unsupported/exhaustion channels. |
-| MD12 terminal guarantee | Accept scoped file/native/provider settlement before public terminal completion; retain no guest reentry after seal and the accepted INT2-D05 EXEC cleanup/integrity facts. Unknown settlement cannot be reported as successful retirement. |
-| MD13 infrastructure | Accept only mechanisms required by the actual file consumer; preserve component ownership and both runtime archives. No general provider/service/resource framework. |
+| Existing maintainer choice | Corresponding IO-A scope | INT.2 disposition |
+| --- | --- | --- |
+| MD01 namespace/budgets | IO-A02/A03, first files only | Accepted: ordinary HANDLE portion, existing legacy tokens and typed/incarnation/exhaustion requirements. SOCKET allocation is deferred to its consumer; do not allocate a general table merely for future symmetry. Limits remain milestone policy. |
+| MD02 filesystem profile | IO-A11/A12/A13, FS-P1 only | Accepted: local case-insensitive APFS, explicit mapped drive-absolute bounded ASCII paths, ordinary regular files, read-only OPEN_EXISTING first. CREATE_NEW/destructive opens remain separate. |
+| MD03 synchronous blocking | IO-A08 and applicable IO-A21 synchronization | Accepted: initiating-carrier eventual-return execution, no hard latency/cancellation guarantee, close BUSY until settlement. Regular file access is not assumed nonblocking. |
+| MD04 sharing/imports | IO-A12/A15/A19, first-file obligations | Accepted: cooperative domain, bidirectional pending/live share checks and conservative captured-stream overlap exclusion from the first open. No claims over unrelated host processes or unidentified external aliases. |
+| MD05 cursor | IO-A14, ordinary-file cursor boundary | Accepted: one explicit 64-bit cursor per private ordinary open with positioned I/O; same-open duplication shares it when added, independent opens do not. Existing captured streams keep their native position contract. |
+| MD06 ownership | IO-A04/A05/A06/A07, preserving IO-A01 owners | Accepted: scoped acquisition/publication reservation and operation grants, separate semantic/native obligations and exactly-once release; no persistent async record for a synchronous call. |
+| MD07 memory | IO-A09, first-file A/B admission | Accepted: whole-call stability A plus owned bounded staging only for a consumer that qualifies A; otherwise require MEM B or reject before admission. Staging alone never authorizes later guest output. |
+| MD08 Winsock/error | IO-A16 | Independently pending; not a file prerequisite. Preserve existing guest error ownership. |
+| MD09 TCP/readiness | IO-A17 TCP portion and IO-A18 | Independently pending; no socket transport or general readiness engine required for files. |
+| MD10 UDP sequencing | IO-A17 UDP milestone | Independently pending; not an architectural dependency of files or a mandatory project-wide total order. |
+| MD11 outcomes/effects | IO-A20, first files only | Accepted: scoped captured native outcomes and API-specific error/output precedence, preservation of partial external effects and explicit unsupported/exhaustion channels. |
+| MD12 terminal guarantee | IO-A22, first-file settlement | Accepted: scoped file/native/provider settlement before public terminal completion; retain no guest reentry after seal and [EXEC's accepted cleanup/integrity contract](runtime-architecture.md#int2-accepted-completion-and-retirement-contract). Unknown settlement cannot be reported as successful retirement. |
+| MD13 infrastructure | IO-A23/A24, actual first-file needs | Accepted: only mechanisms required by the actual file consumer; preserve component ownership and both runtime archives. No general provider/service/resource framework. |
 
 The concrete first translated chain remains
 `CreateFileW(OPEN_EXISTING, GENERIC_READ)` → bounded synchronous `ReadFile` →
@@ -1126,7 +1154,8 @@ The concrete first translated chain remains
 flags/path/sharing domain. It still needs typed binding/resource storage,
 native acquisition, FS object/share/cursor ownership, path admission and
 translated service/ABI support. These are implementation obligations under the
-accepted contract, not a reason to reopen all IO architecture.
+accepted contract, not a reason to reopen all IO architecture. The contract
+itself implements or qualifies none of this chain.
 
 A must cover the entire native call, output copy and embedding interval:
 no conflicting host/lender mutation, no guest reentry/callback, stable stack/

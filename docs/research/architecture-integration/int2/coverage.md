@@ -2,6 +2,14 @@
 
 ## Scope
 
+**Current acceptance:** D01–D12 are approved within their exact scopes and all
+fifteen owner amendments are finalized. The sections below preserve the original
+INT.2, INT.2a, preparation and connector-only publication cutoffs. Current resumed
+checkout validation is recorded at the end of this report; older pending-status
+and environment limitations are historical, not current gates.
+
+### Original INT.2 scope
+
 INT.2 is documentation, architecture and retained-evidence reconciliation.
 The branch starts at `cc591629aa864ebe3d7fdba9ea71fc079ccfc401`. Its intended
 publication scope is thirteen reconciliation files and fifteen existing owning
@@ -283,7 +291,11 @@ confirmed all 132 rows without editing any capability. `git diff --check` and
 all six retained-file checksum checks pass. No native build or broad test suite
 was required for this documentation/evidence-only delta.
 
-## INT.2b validation and resources
+## INT.2b preparation validation and resources
+
+**Historical preparation at `9d5c1b6a19c83015917cdc4da493b66acdd75c69`,
+before explicit acceptance.** The following records its actual observations;
+the accepted finalization and resumed-checkout results follow separately.
 
 INT.2b prepares acceptance and controlled integration from reviewed
 `7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf`. It does not infer architectural
@@ -401,7 +413,12 @@ excluded. These start/end elapsed sums are neither CPU nor billed time, and
 none is new INT.2b consumption. Exact failures and producers are in the
 [publication addendum](qualification-reconciliation.md#int2b-publication-status-addendum).
 
-## INT.2b accepted-scope finalization and validation
+## Historical INT.2b connector-only finalization checkpoint
+
+Published at [`b5e32e3`](https://github.com/RecastIR/forge/commit/b5e32e3fc3e512d07e6232c4e90c124755a95adb).
+The following is the original session report; its checkout/replay limitation is
+superseded by the resumed local validation below. Its measurements and original
+cutoff remain historical.
 
 The preparation results above are historical. On December 9, 2026 EST the
 maintainer [explicitly approved D01–D12](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
@@ -453,3 +470,115 @@ without changing workflows, predicates or required checks. Zero new hosted
 allocations, workflows, reruns, native experiments or candidate builds
 requested. The accepted integration boundary and all outstanding gates are
 in [integration readiness](integration-readiness.md).
+
+## INT.2b resumed checkout finalization
+
+The executable checkout is available for this continuation. It retains the
+reviewed INT.2a evidence, preparation `9d5c1b6…` and the published connector-only
+acceptance checkpoint `b5e32e3…` as distinct history. The continuation reconciles
+the latter publication before updating the same PR; it does not replace or
+relabel that session's observations. Current machine-readable records reside in
+`int2b_finalization`; `int2a`, preparation `int2b`, and
+`int2b_published_acceptance` retain their respective historical meanings.
+
+All twelve acceptance records carry the exact approved scope, reference/date,
+conditions/exclusions, implementation and qualification obligations, unresolved
+empirical questions and existing owners. All fifteen canonical amendments are
+finalized, including earlier conflicting clauses rather than only appended
+status labels. No entire earlier ARCH3, BUILD, RTP, IO or PATCH proposal register
+is accepted beyond the named scope.
+
+The reconciliation preserves all 30 original findings and their original
+severity/confidence/conclusions/provenance, all 23 item identities and all twelve
+decisions. Current canonical-correction dispositions reflect acceptance only.
+All 132 capability IDs/order and all 26 scenarios remain. Eighteen capability
+rows discharge or clarify only the approved decision scope; their exact
+before/after dispositions and reasons are recorded in the existing JSON register.
+The other 114 capability rows remain byte-identical to preparation. No row is
+promoted to implemented or qualified. Both dependency graphs preserve their
+26 reconciliation edges and 46 typed planning edges, endpoints and classes;
+accepted decision gates are distinguished from still-open consumer mechanisms.
+
+### Fresh historical replay and preservation
+
+The exact unchanged shell block in [evidence preservation](evidence-preservation.md)
+was extracted and executed again with `bash -x` in a clean temporary directory,
+after removing inherited hosted-context variables. Its SHA-256 remains
+`8a911295c81d9caec3f2dc31e5d04df63a411593a52390962e347d9cd61a93cd`.
+The unchanged owner comparator, original packages and original outputs are the
+only comparison authorities. Fresh outputs use a separate temporary directory.
+
+| Check | Resumed-checkout result |
+| --- | --- |
+| Eight historical comparisons | **8/8 pass**, each with 40 matches and 36 native records. Every output is byte-identical to its original result and retained INT.2a replay. |
+| Retained packages and source provenance | All four packages / 815 members, six checksum entries, 24 historical source blobs and two raw producer commit identities pass. |
+| Nested original regression evidence | All three complete retained original ZIP identities/exact member sets and 15 report-member hashes pass. |
+| Post-replay preservation | All 703 extracted retirement/source members rechecked; all seven retained repository files unchanged. Original negative controls and every previous output remain unchanged; no controls rerun. |
+| Independent audits | Reviewed INT.1a tree `8aa97ac5f7232dba8c58e892b216721878f6d860` and INT.1b tree `fbdadf7ee34534ce620316b427f083c69eeea9ff` remain exact; neither branch/directory edited. |
+
+Historical data replay establishes
+preservation and reproducibility of those observations, not new native execution
+or current-source qualification. Derived subsets cannot reconstruct omitted
+original containers; package/member identity plus pinned original-result
+comparison remain necessary. No comparator or historical evidence framework was added.
+
+### Local validation and resources
+
+A separate one-off documentation check outside the repository verifies accepted
+scope/obligation equality against preparation, original finding metadata,
+historical checkpoint equality, capability updates, scenario inventory, both
+dependency graphs, owner references, immutable source objects, audit/evidence
+identities, links/anchors, Markdown/JSON formatting and documentation-only scope.
+It is not a qualification validator. The final measured result is recorded in
+the current JSON validation entry and the completed check table below.
+
+| Measured phase | Wall seconds | CPU seconds | Maximum RSS |
+| --- | ---: | ---: | ---: |
+| Exact documented shell replay | 0.923657158 | 0.918895 child CPU | 22,152 KiB child maximum |
+| Replay/integrity coordinator, including that shell interval | 1.071506337 | 0.138975104 process CPU | 22,152 KiB |
+| Separate result and nested original ZIP verification | 0.188307661 | 0.188282768 process CPU | 38,036 KiB |
+
+Do not add the overlapping coordinator and shell wall intervals. These measure
+bounded validation phases, not total task duration. Independent document review
+checked the complete canonical changes and reconciled the intervening published
+revision. It retained the latter's IO invariant-ledger status, RTP binding-pipeline
+domain cardinality, REC D2 dependency status and conditional MEM.3/MEM.4 mapping.
+Published fragment aliases remain valid; current links use accepted headings.
+
+No C++ formatting/lint, build, sanitizer or native suite was run for this
+documentation-only continuation. No additional native research, ordinary workflow,
+rerun, artifact download, application build or development track was requested.
+BUILD.0d owns compilation-test reliability and native performance acceptance.
+Publication retains `[skip ci]` and leaves final-head ordinary checks outstanding.
+
+### Completed document check
+
+The final consolidated local check passed **241 checks, zero errors and zero
+warnings** before inserting this measured report and refreshing live CI status.
+It used
+`python /workspace/scratch/77132f011402/int2b-finalization-check/validate_finalization.py`
+in final mode. The one-off script and intermediate receipts remain outside the
+repository; the measured result is retained in `int2b_finalization.document_validation`.
+
+| Check group | Verified result |
+| --- | --- |
+| Acceptance and obligations | 12 exact approved scopes with complete reference/date, owner and remaining obligation fields; broader registers not promoted. |
+| Historical traceability | 30 original findings, 23 items; exact historical INT.2a/preparation objects and five published acceptance checkpoint fields. |
+| Handoff and dependencies | 132 ordered capability IDs, 18 documented acceptance updates, 26 scenarios, 26 reconciliation edges and 46 planning edges across seven classes; both graphs acyclic. |
+| Owners and preservation | All 15 owner approval citations; seven exact evidence blobs; both exact audit directory trees. |
+| Documentation references | 1,911 local links/fragments and 301 immutable Git references resolve. Other external URLs enumerated without a generic crawl. |
+| Formatting and scope | 350 Markdown tables / 3,674 rows; valid JSON; `git diff --check` passes; 31 documentation paths only, including one related-owner link correction. |
+
+The check took **2.071540136 s wall**, **1.852265135 s process CPU** plus
+**0.246937 s child CPU**, with **37,936 KiB maximum RSS**. The first final pass
+found two historical commit objects unavailable locally; fetching those exact
+revisions resolved all 17 affected citations without changing their targets.
+A narrow post-report link/format/scope pass checks the final publication tree;
+historical comparisons and native execution are not repeated.
+
+Independent review covered all fifteen canonical owners and the current
+analytical records. Current acceptance is kept separate from the historical
+pending status in each earlier checkpoint. Review confirmed no remaining material
+scope contradiction, no implementation/qualification promotion, and no INT.3 start.
+The live publication record now includes BUILD's failed Dev job and still-running
+Sanitize job at 22:02:19 EST; INT.2b does not diagnose or repair BUILD-owned failures.

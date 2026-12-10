@@ -496,4 +496,46 @@ The [integration record](integration-readiness.md) retains each pending action.
 
 ## INT.2b architectural acceptance and BUILD.0d coordination
 
+**Historical publication at `b5e32e3fc3e512d07e6232c4e90c124755a95adb`.**
+
 The maintainer accepted D01–D12 on December 9, 2026 EST ([maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)). D09 establishes reporting distinctions and D10 permits investigation, not removal or narrowing of any existing dependency. No historical receipt, source-applicability assessment, original outcome, qualification registry or predicate changes. The previous in-progress or failed run cutoffs remain history. [BUILD.0d PR #98](https://github.com/RecastIR/forge/pull/98), head `fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184`, has ordinary run [48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159) in progress at finalization inspection. Its results and eventual source-applicability changes are not assumed or independently regenerated here. This documentation-only finalization holds CI for BUILD.0d's priority; all applicable final-head checks remain outstanding. Preserve original producer identity and reassess after authorized integration.
+
+## INT.2b current publication checkpoint
+
+**Heads inspected December 9, 2026, 21:55:12 EST / December 10, 02:55:12 UTC;
+BUILD and #97 publication refreshed at 22:02:19 EST / 03:02:19 UTC.**
+This updates live publication status only. It does not rewrite any original
+producer, result, source-applicability conclusion or required qualification.
+All four PRs below are draft, open and unmerged. Main and both audit heads still
+match the task-preparation revisions. The intervening #97 acceptance publication
+is preserved as the parent of this continuation.
+
+| Publication | Exact inspected revision | Remaining publication obligation |
+| --- | --- | --- |
+| Main | `cc591629aa864ebe3d7fdba9ea71fc079ccfc401` | [48426558754](https://github.com/RecastIR/forge/actions/runs/48426558754), attempt 1, passed for this exact main. It qualifies no other head. |
+| INT.1a #95 | `1933248ec72dbe4ebc17f22b78f7b52dbb31be6a` | No workflow returned for this head; reviewed publication skipped ordinary CI. Establish its revision-specific publication treatment after BUILD.0d, before separately authorized merge. |
+| INT.1b #96 | `2132dfffb85b8f19c5fbd5c8d060067eccb885ed` | [48425406448](https://github.com/RecastIR/forge/actions/runs/48425406448), attempt 1, remains failed. Sanitize's 30.05 s compilation timeout and downstream gate failure retain their original tested producer. Resolve applicable publication evidence after BUILD.0d. |
+| INT.2a #97 historical execution | `7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf` | [48438425888](https://github.com/RecastIR/forge/actions/runs/48438425888), attempt 1, remains failed at tested merge `0476ca01e6f2a508dec56ed28c8ab5f6dc2f8c00`. Dev's 30.02 s compilation timeout and missing-producer/control/gate failures above remain visible. |
+| #97 preparation and acceptance publication | Preparation `9d5c1b6a19c83015917cdc4da493b66acdd75c69`; acceptance `b5e32e3fc3e512d07e6232c4e90c124755a95adb` | Both were published with `[skip ci]`; no passing final-head publication is claimed. This documentation continuation keeps the hold. After BUILD and audit integration, reconcile actual main, verify audit identities/owner scope and coordinate applicable final-head checks. |
+| BUILD.0d #98 | `fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184` | [48457315159](https://github.com/RecastIR/forge/actions/runs/48457315159), attempt 1, remains **in progress**, with macOS Dev **failed** and Sanitize running. Native acceptance and authorized integration remain BUILD-owned prerequisites. |
+
+At the latest cutoff, eleven listed BUILD jobs succeeded, including the combined
+macOS presets job [148849297491](https://github.com/RecastIR/forge/actions/runs/48457315159/job/148849297491).
+macOS Dev [148850135759](https://github.com/RecastIR/forge/actions/runs/48457315159/job/148850135759)
+**failed**; its failed steps are `Run ./.github/actions/native-test`,
+`Observe independent CPU baseline, O2 and Unicorn outcomes`, and
+`Retain deliberate target failure with independent CPU reference`.
+Sanitize [148850135755](https://github.com/RecastIR/forge/actions/runs/48457315159/job/148850135755)
+was still running; two listed capture jobs were skipped. The overall run had no
+final conclusion. This status observation does not diagnose a new cause or
+establish native performance headroom. BUILD.0d / its BUILD.0d.1 follow-up own
+the failure investigation and acceptance assessment; INT.2b neither duplicates
+that work nor imports the unmerged branch. No workflow was returned for #97's
+`b5e32e3…` publication head.
+
+When BUILD's validated correction is explicitly integrated, inspect the actual
+merged source-applicability contracts and retain original producers. No
+qualification metadata is regenerated here. Neither the local historical replay
+nor an eventual BUILD pass supplies #95/#96/#97 revision-specific publication
+evidence. Steps 3–11 of the [controlled sequence](integration-readiness.md#controlled-integration-sequence)
+remain applicable, with separate audit and #97 merge authorizations outstanding.

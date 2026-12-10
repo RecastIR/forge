@@ -3,7 +3,7 @@
 This is an analytical traceability record, not another normative architecture.
 All 30 original findings retain their IDs, severity, confidence and immutable
 reviewed sources. They map bidirectionally to 23 reconciliation items.
-A disposition applies only to its stated scope; a proposed amendment does
+A disposition applies only to its stated scope; an accepted architectural amendment does
 not close implementation or qualification. No new production defect was
 demonstrated by this documentation/evidence reconciliation.
 
@@ -14,7 +14,14 @@ peer: [reconciliation.json](reconciliation.json).
 
 ## INT.2b disposition checkpoint
 
-All 30 original findings and 23 reconciliation items are retained, with immutable source, severity, confidence and reverse mappings. The maintainer approved D01–D12 on December 9, 2026 (EST), [maintainer approval record](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); scoped canonical corrections are accepted, not implementation or qualification closure. The disposition summary and detailed acceptance labels reflect this approval; original observations, alternatives and earlier cutoff text remain historical. See [decision register](decision-register.md#int2b-approval-checkpoint) and [integration readiness](integration-readiness.md).
+All 30 original findings and all 23 reconciliation items remain. Explicit
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576) on **2026-12-09 (EST)** accepts the offered
+D01–D12 scopes. The current analytical disposition `Canonical correction
+accepted` replaces `Canonical correction proposed` only for those approved
+contracts. It closes no implementation, qualification or empirical obligation.
+Original IDs, severity/confidence, source conclusions, audit snapshots and
+scoped original-specific evidence limitations remain intact. Earlier INT.2a
+and INT.2b preparation checkpoints remain historical in the JSON register.
 
 ## Original finding coverage
 
@@ -97,7 +104,7 @@ with an observed current production defect.
 
 **Classification:** Architectural contradiction; Missing architectural contract.
 **Disposition:** Canonical correction accepted; Implementation required; Qualification required.
-**Scope of disposition:** The contradiction has a proposed replacement; neither missing production shared recovery nor scalable compilation is closed.
+**Scope of disposition:** The architectural identity contradiction has an accepted canonical replacement; missing production shared recovery, scalable compilation and qualification remain open.
 
 **Confirmed facts:**
 
@@ -117,15 +124,15 @@ with an observed current production defect.
 | Application relevance | Shared compiler-emitted tails and larger compilations; not a universal prerequisite for the first fixed-buffer workload. |
 | Authoritative owner | REC owns source/graph; analysis owns proofs; BUILD owns realizations, units and artifacts; PATCH owns transformation provenance. |
 
-**Proposed resolution:** Recommend the complete mapping in the BUILD owner amendment. Keep exact-snapshot assembly; serial complete-body units may retain exclusive-body admission before shared recovery.
+**Resolution and remaining scope:** Use the accepted BUILD owner mapping. Keep exact-snapshot assembly; serial complete-body units may retain exclusive-body admission before shared recovery.
 
 **Dependencies:** [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R002](#int-r002) — Conditional dependency: Only support/startup artifacts consuming the guest-visible name; no persistent cache prerequisite.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D01/D02 accepted within recorded scopes; implementation and qualification remain required.
 
 **Decision links:** INT2-D01, INT2-D02.
 
-**Required follow-up:** Accept INT2-D01; implement only a selected REC or unit consumer; qualify its actual translated behavior.
+**Required follow-up:** Implement only a selected REC or unit consumer under accepted D01; qualify its actual translated behavior.
 
 **Existing contract/source scope:** [docs/research/compilation-unit-contracts.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/compilation-unit-contracts.md), [docs/research/block-oriented-code-recovery.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/block-oriented-code-recovery.md), [docs/program-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/program-architecture.md), [docs/binary-transformation.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/binary-transformation.md).
 
@@ -140,7 +147,7 @@ with an observed current production defect.
 
 **Classification:** Missing architectural contract; Documentation inconsistency.
 **Disposition:** Canonical correction accepted; Qualification required.
-**Scope of disposition:** Future-key ambiguity addressed by proposed contract, not a demonstrated current output defect.
+**Scope of disposition:** Future-key ambiguity is resolved by the accepted semantic-naming contract; no current output defect or cache implementation is claimed.
 
 **Confirmed facts:**
 
@@ -159,15 +166,15 @@ with an observed current production defect.
 | Application relevance | Command-line utilities observing argv[0], command line or startup data. |
 | Authoritative owner | BUILD support dependencies; RTP/Win32 process inputs; HOST publication. |
 
-**Proposed resolution:** Keep current defaults and overrides; bind semantic projections where consumed rather than every physical path.
+**Resolution and remaining scope:** Keep current defaults and overrides; bind semantic projections where consumed rather than every physical path.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D02 accepted; current defaults/overrides unchanged and consumer qualification remains required.
 
 **Decision links:** INT2-D02.
 
-**Required follow-up:** Accept INT2-D02 and preserve the dependency in the first support/cache consumer.
+**Required follow-up:** Preserve accepted D02 dependencies in the first support/cache consumer and qualify its consumed naming behavior.
 
 **Existing contract/source scope:** [docs/research/compilation-unit-contracts.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/compilation-unit-contracts.md), [docs/host-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/host-architecture.md), [docs/runtime-provider-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/runtime-provider-architecture.md).
 
@@ -202,15 +209,15 @@ with an observed current production defect.
 | Application relevance | Useful current integrity correction; probing runtime libraries are conditional future consumers. |
 | Authoritative owner | Compiler guest admission and ARCH; CPU state/features; RTP compatibility; HOST native composition. |
 
-**Proposed resolution:** Recommend narrow ARCH.4 Alternative D; defer complete profile objects and new feature services until a concrete requirement.
+**Resolution and remaining scope:** Use the accepted narrow ARCH.4 Alternative D handoff; defer complete profile objects and new feature services until a concrete requirement.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** Narrow INT2-D03 accepted; no blanket ARCH3 or new feature-profile acceptance.
 
 **Decision links:** INT2-D03.
 
-**Required follow-up:** Accept narrow INT2-D03; implement current decoder handoff; separately select feature/state semantics if demanded.
+**Required follow-up:** Implement the accepted current decoder handoff; separately select feature/state semantics if demanded.
 
 **Existing contract/source scope:** [docs/guest-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/guest-architecture.md), [docs/host-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/host-architecture.md), [docs/program-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/program-architecture.md).
 
@@ -245,15 +252,15 @@ with an observed current production defect.
 | Application relevance | Concurrent and retained-operation applications; single-threaded workloads can proceed. |
 | Authoritative owner | MEM authority and storage; CONC discipline; CPU events; EXEC quiescence; IO/RTP participation; HOST/lender physical facts. |
 
-**Proposed resolution:** Retain restriction; compare narrowly defined candidates through the MEM amendment experiments before selecting a general mechanism.
+**Resolution and remaining scope:** Retain restriction; compare narrowly defined candidates through the MEM amendment experiments before selecting a general mechanism.
 
 **Dependencies:** [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Single-chain restriction authorized; invariant accepted under D04; mechanism empirically unresolved.
+**Acceptance:** INT2-D04 invariants and ownership accepted; single-chain restriction retained; general representation remains unselected and empirically unresolved.
 
 **Decision links:** INT2-D04.
 
-**Required follow-up:** Accept responsibility/invariant scope; choose exact experiment and budget; retain rejection until mechanism and applicable evidence exist.
+**Required follow-up:** Select any concrete shared-access mechanism and separately authorize its exact experiment/budget; retain rejection until applicable implementation and evidence exist.
 
 **Existing contract/source scope:** [docs/guest-memory-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/guest-memory-architecture.md), [docs/research/shared-scalar-memory/semantics.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/shared-scalar-memory/semantics.md), [docs/runtime-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/runtime-architecture.md).
 
@@ -268,7 +275,7 @@ with an observed current production defect.
 
 **Classification:** Missing architectural contract; Missing implementation; Qualification deficiency.
 **Disposition:** Canonical correction accepted; Implementation required; Qualification required.
-**Scope of disposition:** New CI evidence improves ordinary retirement status but does not resolve the completion architecture or compound failures.
+**Scope of disposition:** Completion and settlement ownership is accepted; current implementation behavior and compound-failure qualification remain unresolved.
 
 **Confirmed facts:**
 
@@ -288,15 +295,15 @@ with an observed current production defect.
 | Application relevance | Every application benefits from causal diagnostics; retained-work expansions cannot ignore the gap. |
 | Authoritative owner | EXEC primary result and admission; process owner aggregates facts; MEM/IO/RTP/HOST own retirement facts. |
 
-**Proposed resolution:** Recommend INT2-D05: retain primary cause, report secondary failure, block unsafe/unknown reuse, preserve no guest reentry and owner-specific finishing.
+**Resolution and remaining scope:** Apply accepted INT2-D05: retain primary cause, report secondary failure, block unsafe/unknown reuse, preserve no guest reentry and owner-specific finishing.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D05 accepted as design obligations; public ABI unchanged; implementation and compound-failure qualification remain open.
 
 **Decision links:** INT2-D05.
 
-**Required follow-up:** Accept lifecycle policy; identify a safe failure seam; choose additive/versioned diagnostic API only for a real consumer; qualify both compound outcomes.
+**Required follow-up:** Identify a safe failure seam; choose an additive/versioned diagnostic API only for a real consumer; qualify both compound outcomes under accepted D05.
 
 **Existing contract/source scope:** [docs/runtime-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/runtime-architecture.md), [docs/guest-io-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/guest-io-architecture.md), [docs/research/managed-fault-retirement-qualification.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/managed-fault-retirement-qualification.md).
 
@@ -311,7 +318,7 @@ with an observed current production defect.
 
 **Classification:** Missing architectural contract; Unresolved empirical question; Documentation inconsistency.
 **Disposition:** Canonical correction accepted; Targeted research required.
-**Scope of disposition:** No finding closed by CI.4c merge or the successful ordinary workflow; original Medium confidence retained.
+**Scope of disposition:** Profile boundaries and full-width selected-function preservation are accepted; CI.4c C02–C04 remain empirically unresolved and original Medium confidence is retained.
 
 **Confirmed facts:**
 
@@ -331,11 +338,11 @@ with an observed current production defect.
 | Application relevance | Necessary profile clarification for A2; A1 can use a clearly specified selected-function boundary. |
 | Authoritative owner | EXEC/Win32 lifecycle; RTP CRT semantics; HOST host exit mapping; CI observer. |
 
-**Proposed resolution:** Treat documented Windows hypotheses as provisional empirical inputs. Reject applying raw-entry width-defect prose to arbitrary selected functions; correct canonical wording.
+**Resolution and remaining scope:** Treat documented Windows hypotheses as provisional empirical inputs. Reject applying raw-entry width-defect prose to arbitrary selected functions; correct canonical wording.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Profile boundary accepted under D06; ABI preservation required; empirical C02–C04 remain unresolved.
+**Acceptance:** INT2-D06 profile boundaries accepted; empirical CI.4c C02–C04 interpretations remain provisional and unresolved.
 
 **Decision links:** INT2-D06.
 
@@ -354,7 +361,7 @@ with an observed current production defect.
 
 **Classification:** Architectural contradiction; Missing implementation; Qualification deficiency.
 **Disposition:** Canonical correction accepted; Implementation required; Qualification required.
-**Scope of disposition:** Recommended contradiction resolution is complete; production multi-image support and native qualification remain open.
+**Scope of disposition:** The domain-cardinality contradiction has an accepted canonical replacement; production multi-image support and native qualification remain open.
 
 **Confirmed facts:**
 
@@ -374,15 +381,15 @@ with an observed current production defect.
 | Application relevance | A bounded A4 branch and future CRT reuse; not required for first single-image A1. |
 | Authoritative owner | RTP selection/domain contract; compiler closure/binding; managed composition; MEM/EXEC core authorities. |
 
-**Proposed resolution:** Recommend domain-level cardinality and the frozen pair. Replace blanket MEM.4 wait with the actual access/sealing/lifetime guarantees that the pair must demonstrate.
+**Resolution and remaining scope:** Apply accepted domain-level cardinality and the frozen pair; its prerequisites are the actual access/sealing/lifetime guarantees it must demonstrate, replacing the blanket MEM.4 wait only in that scope.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R005](#int-r005) — Architectural decision dependency: Preserve applicable seal, settlement and integrity invariants; do not require a general completion-envelope implementation before a bounded consumer using existing safe lifetimes. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D07 domain/frozen-pair scope accepted; general loader/provider framework excluded; implementation and qualification remain open.
 
 **Decision links:** INT2-D07.
 
-**Required follow-up:** Accept INT2-D07; implement only bounded image-qualified binding/ownership; retain all unsupported lifecycle/dynamic-loading gates.
+**Required follow-up:** Implement only the accepted bounded image-qualified binding/ownership; retain all unsupported lifecycle and dynamic-loading gates.
 
 **Existing contract/source scope:** [docs/runtime-provider-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/runtime-provider-architecture.md), [docs/program-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/program-architecture.md).
 
@@ -397,7 +404,7 @@ with an observed current production defect.
 
 **Classification:** Missing implementation; Qualification deficiency; Missing architectural contract.
 **Disposition:** Canonical correction accepted; Implementation required; Qualification required.
-**Scope of disposition:** Adequate proposed architecture permits bounded implementation after acceptance; historical model validation is not file support.
+**Scope of disposition:** The bounded first-file architecture is accepted; implementation and target qualification remain required, and historical model validation is not file support.
 
 **Confirmed facts:**
 
@@ -417,15 +424,15 @@ with an observed current production defect.
 | Application relevance | A3 filesystem utility; A1/A2 need not wait for it. |
 | Authoritative owner | IO/FS semantics; MEM authority; HOST native owners; EXEC invocation; RTP finish dependencies. |
 
-**Proposed resolution:** Recommend FS-P1 and applicable MD01–07/11–13. Require full sharing/ownership and memory A, or B if A cannot be proved. General concurrency/scheduler/retained async/cancellation/provider framework not required.
+**Resolution and remaining scope:** Apply accepted FS-P1 and applicable first-file MD01–07/11–13 portions. Require full sharing/ownership and memory A, or B/reject if A cannot be proved. General concurrency/scheduler/retained async/cancellation/provider framework is not a prerequisite.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Preserve applicable seal, settlement and integrity invariants; do not require a general completion-envelope implementation before a bounded consumer using existing safe lifetimes. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D08 first-file portions of MD01–07/11–13 accepted; MD08–10 and unrelated broader IO decisions remain pending.
 
 **Decision links:** INT2-D08.
 
-**Required follow-up:** Accept applicable IO.2a choices; implement with first consumer and qualify IO-G02–G10 plus applicable integration gates; keep networking choices pending.
+**Required follow-up:** Implement accepted first-file IO.2a portions with the consumer and qualify IO-G02–G10 plus applicable integration gates; keep networking and broader choices pending.
 
 **Existing contract/source scope:** [docs/guest-io-architecture.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/guest-io-architecture.md), [docs/research/guest-io-reconciliation/readiness-and-handoffs.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/guest-io-reconciliation/readiness-and-handoffs.md).
 
@@ -461,7 +468,7 @@ with an observed current production defect.
 | Application relevance | Establishes honest A0 planning input and leaves demanded missing obligations visible for A1 onward. |
 | Authoritative owner | Existing CPU/MEM/EXEC validators and CI receipts; CONC retains specialized obligations. |
 
-**Proposed resolution:** Record claim-level results, producer/artifact identities, six applicability dimensions and limits in qualification-reconciliation.md; do not close whole B001/B005/A004 from bounded success.
+**Resolution and remaining scope:** Record claim-level results, producer/artifact identities, six applicability dimensions and limits in qualification-reconciliation.md; do not close whole B001/B005/A004 from bounded success.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
@@ -504,11 +511,11 @@ with an observed current production defect.
 | Application relevance | Reliable planning and review without unnecessarily repeating native experiments. |
 | Authoritative owner | Existing historical evidence contract with each validator's owner. |
 
-**Proposed resolution:** Document exact restoration and owner-result mapping. Represent unavailable applicability as unsupported/unknown, never implicit qualified.
+**Resolution and remaining scope:** Document exact restoration and owner-result mapping. Represent unavailable applicability as unsupported/unknown, never implicit qualified.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
-**Acceptance:** Historical missing-object discrepancy reconciled factually; reporting/restoration vocabulary accepted under D09.
+**Acceptance:** Historical missing-object discrepancy reconciled factually; INT2-D09 reporting/restoration scope accepted; owner gates unchanged.
 
 **Decision links:** INT2-D09.
 
@@ -547,11 +554,11 @@ with an observed current production defect.
 | Application relevance | Improves sustainability without using runner limits to weaken requirements. |
 | Authoritative owner | Observation owners and CI; BUILD recipe identity. |
 
-**Proposed resolution:** Measure fan-out/bytes/time/RSS/review/native minutes and adversarial dependency controls before choosing an extraction or normalization.
+**Resolution and remaining scope:** Measure fan-out/bytes/time/RSS/review/native minutes and adversarial dependency controls before choosing an extraction or normalization.
 
 **Dependencies:** [INT-R010](#int-r010) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D10 investigation boundary accepted; no dependency narrowing or qualification mechanism change authorized.
 
 **Decision links:** INT2-D10.
 
@@ -589,7 +596,7 @@ with an observed current production defect.
 | Application relevance | A1 may expose the first useful recovery gap; does not require general arbitrary-binary recovery upfront. |
 | Authoritative owner | REC with CPU/EXEC and RTP for cross-image closure. |
 
-**Proposed resolution:** Use exact application root/import inventory and D01 mapping; retain unresolved remainder, never derive completeness from traces.
+**Resolution and remaining scope:** Use exact application root/import inventory and D01 mapping; retain unresolved remainder, never derive completeness from traces.
 
 **Dependencies:** [INT-R001](#int-r001) — Conditional dependency: Only a shared-source or new realization consumer; existing exclusive recovery remains usable. [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
@@ -631,7 +638,7 @@ with an observed current production defect.
 | Application relevance | Conditional for numerical, media, runtime or graphical applications; fixed integer A1 can avoid it honestly. |
 | Authoritative owner | CPU semantics/state; ARCH selection; EXEC faults; RTP adapter effects. |
 
-**Proposed resolution:** Select consumer before designing all state; defer unused x87/wider vectors while preserving explicit exclusions.
+**Resolution and remaining scope:** Select consumer before designing all state; defer unused x87/wider vectors while preserving explicit exclusions.
 
 **Dependencies:** [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R015](#int-r015) — Conditional dependency: Only when the selected FP/vector profile needs exceptions, unwind or continuation; terminal-only FP does not wait for general SEH.
 
@@ -674,7 +681,7 @@ with an observed current production defect.
 | Application relevance | First workload may fit current buffers/stack, or reveal a precise prerequisite; no universal A1 blocker asserted. |
 | Authoritative owner | MEM backing/commitment; EXEC activation/native recursion policy; CPU access/probe effects. |
 
-**Proposed resolution:** Map to existing MEM obligations, preserve checked failure, explicitly distinguish guest stack from native stack. Correct CPU-19 in reconciliation only, retaining audit snapshot.
+**Resolution and remaining scope:** Map to existing MEM obligations, preserve checked failure, explicitly distinguish guest stack from native stack. Correct CPU-19 in reconciliation only, retaining audit snapshot.
 
 **Dependencies:** [INT-R005](#int-r005) — Conditional dependency: Only when the chosen memory/stack consumer introduces new retirement or continuation semantics.
 
@@ -697,7 +704,7 @@ with an observed current production defect.
 
 **Classification:** Missing architectural contract; Missing implementation; Deliberate compatibility limitation.
 **Disposition:** Targeted research required; Implementation required; Qualification required; Deferred with justification.
-**Scope of disposition:** Architectural boundary is proposed; full continuation mechanism is not claimed solved.
+**Scope of disposition:** The profile-specific continuation boundary is accepted; no full continuation mechanism, implementation or target qualification is supplied.
 
 **Confirmed facts:**
 
@@ -716,11 +723,11 @@ with an observed current production defect.
 | Application relevance | C++/GUI/runtime consumers may require it; console integer workloads need not wait. |
 | Authoritative owner | EXEC transitions/cleanup; CPU guest state; REC handler/target evidence; RTP callback policy. |
 
-**Proposed resolution:** Preserve ordinary native calls; defer each broader mechanism until its consumer-specific contract and references exist.
+**Resolution and remaining scope:** Preserve ordinary native calls; defer each broader mechanism until its consumer-specific contract and references exist.
 
 **Dependencies:** [INT-R005](#int-r005) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R003](#int-r003) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D06 boundary and D12 deferral direction accepted; consumer-specific continuation decisions and evidence remain required.
 
 **Decision links:** INT2-D06, INT2-D12.
 
@@ -758,11 +765,11 @@ with an observed current production defect.
 | Application relevance | Useful when selected workload costs justify it; not necessary before a small A1 run. |
 | Authoritative owner | BUILD compilation and HOST publication; REC/CPU semantic producers. |
 
-**Proposed resolution:** Accept D01 mapping and existing bounded BUILD recommendations only as needed; measure global costs, not just module RSS.
+**Resolution and remaining scope:** Apply accepted D01 mapping and only the bounded BUILD recommendations needed by a selected consumer; measure global costs, not just module RSS.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Accept the source/proof/native ownership mapping for the exclusive-body subset and coherent summaries; shared-block production recovery is not required for serial units.
 
-**Acceptance:** Accepted within the linked INT2 decision scope; no production or qualification acceptance inferred.
+**Acceptance:** INT2-D01 identity mapping and D11/D12 delivery boundaries accepted; actual unit consumer design, implementation and qualification remain open.
 
 **Decision links:** INT2-D01, INT2-D12.
 
@@ -799,7 +806,7 @@ with an observed current production defect.
 | Application relevance | A5/A6 conditional path; avoid scheduling general graphics before a runnable consumer. |
 | Authoritative owner | RTP application/provider integration; EXEC callbacks; HOST event facilities; IO resources. |
 
-**Proposed resolution:** Assign application-facing integration responsibility to RTP with EXEC/HOST/IO co-owners; choose a small observable consumer in INT.3 or later.
+**Resolution and remaining scope:** Assign application-facing integration responsibility to RTP with EXEC/HOST/IO co-owners; choose a small observable consumer in INT.3 or later.
 
 **Dependencies:** [INT-R015](#int-r015) — Conditional dependency: Only required new callback/foreign-thread/continuation behavior of the chosen graphical pilot.
 
@@ -841,7 +848,7 @@ with an observed current production defect.
 | Application relevance | A1 begins finite repeat/resource accounting; richer A6/A7 obligations grow with runnable consumers. |
 | Authoritative owner | Application qualification with MEM/EXEC/BUILD/IO owners. |
 
-**Proposed resolution:** Require exact input/scenario identities and observe correctness with resources over time; keep unknown future cost explicit.
+**Resolution and remaining scope:** Require exact input/scenario identities and observe correctness with resources over time; keep unknown future cost explicit.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
@@ -864,7 +871,7 @@ with an observed current production defect.
 
 **Classification:** Missing implementation; Qualification deficiency; Deliberate compatibility limitation.
 **Disposition:** Canonical correction accepted; Deferred with justification.
-**Scope of disposition:** A model pass or G10 pass is not production transformation support.
+**Scope of disposition:** The bounded identity/provenance/invalidation/deferral scope is accepted; a model or G10 pass is not production transformation support.
 
 **Confirmed facts:**
 
@@ -883,15 +890,15 @@ with an observed current production defect.
 | Application relevance | Optional compatibility path, not required for first real workload. |
 | Authoritative owner | PATCH with PE input, REC, BUILD and MEM owner gates. |
 
-**Proposed resolution:** Prepare narrow identity/provenance amendment; defer production implementation and broad substitution/instrumentation until justified.
+**Resolution and remaining scope:** Apply the accepted narrow identity/provenance amendment; defer production implementation and broad substitution/instrumentation until justified.
 
 **Dependencies:** [INT-R001](#int-r001) — Architectural decision dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation. [INT-R002](#int-r002) — Conditional dependency: Only transformed support/startup products that consume a semantic executable name. [INT-R021](#int-r021) — Hard correctness dependency: Acceptance and preservation of the referenced applicable owner contract; not completion of the entire track or all its implementation.
 
-**Acceptance:** Scoped PATCH identity/provenance/invalidation and deferral accepted under D01/D02/D12; other PATCH choices pending; implementation deliberately deferred.
+**Acceptance:** INT2-D01/D02/D12 bounded PATCH identity/provenance/deferral scope accepted; remaining PATCH choices pending and implementation deferred.
 
 **Decision links:** INT2-D01, INT2-D12.
 
-**Required follow-up:** Choose static transformation consumer before implementation; obtain explicit narrow acceptance and target evidence.
+**Required follow-up:** Choose a concrete static transformation consumer before implementation; obtain any additional consumer-specific acceptance and actual target evidence.
 
 **Existing contract/source scope:** [docs/binary-transformation.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/binary-transformation.md), [docs/research/compilation-unit-contracts.md](https://github.com/RecastIR/forge/blob/cc591629aa864ebe3d7fdba9ea71fc079ccfc401/docs/research/compilation-unit-contracts.md).
 
@@ -925,7 +932,7 @@ with an observed current production defect.
 | Application relevance | Application inventory drives first needed family; avoid assuming every command-line workload needs the same runtime. |
 | Authoritative owner | RTP runtime closure and provider state; Win32 platform; EXEC lifecycle; MEM storage; HOST mechanisms. |
 
-**Proposed resolution:** Freeze candidate binary/build/dependencies and classify each required closure element as implemented, implementable, research or excluded.
+**Resolution and remaining scope:** Freeze candidate binary/build/dependencies and classify each required closure element as implemented, implementable, research or excluded.
 
 **Dependencies:** [INT-R003](#int-r003) — Conditional dependency: Only provider feature/guest-profile consumers beyond existing fixed agreement. [INT-R006](#int-r006) — Conditional dependency: Only startup/termination profiles beyond the preserved selected-function result. [INT-R007](#int-r007) — Conditional dependency: Only multi-image or selected provider composition; a new catalogue service need not wait.
 
@@ -969,7 +976,7 @@ with an observed current production defect.
 | Application relevance | Candidate selection must inventory code mutation; a static build variant may be viable without promising the original application. |
 | Authoritative owner | MEM/REC executable admission; EXEC lifetime; maintainer strategic profile. |
 
-**Proposed resolution:** Preserve requirement as explicitly authorized; record incompatibility and strategic decision boundary rather than silently weaken admission.
+**Resolution and remaining scope:** Preserve requirement as explicitly authorized; record incompatibility and strategic decision boundary rather than silently weaken admission.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
@@ -1010,7 +1017,7 @@ with an observed current production defect.
 | Application relevance | Avoids false readiness assumptions for provider/reuse work. |
 | Authoritative owner | PE input source truth; RTP documentation; BUILD future artifact consumer. |
 
-**Proposed resolution:** Correct RTP Current representation and retain digest as proposed when needed.
+**Resolution and remaining scope:** Correct RTP Current representation and retain digest as proposed when needed.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
@@ -1051,7 +1058,7 @@ with an observed current production defect.
 | Application relevance | Prevents an incorrect future provider adaptation. |
 | Authoritative owner | EXEC terminal predicate; RTP provider contract. |
 
-**Proposed resolution:** State directly: stop on nonzero terminal kind; continue only while pending and next dispatch is admitted.
+**Resolution and remaining scope:** State directly: stop on nonzero terminal kind; continue only while pending and next dispatch is admitted.
 
 **Dependencies:** No separate reconciliation decision prerequisite; existing owner invariants still apply.
 
@@ -1096,6 +1103,10 @@ artificial cycles while retaining actual correctness conditions.
 
 ## INT.2a evidence and acceptance addendum
 
+**Historical INT.2a checkpoint.** Its original evidence and review cutoff remain
+preserved; the later INT.2b approval changes only the current acceptance-dependent
+dispositions recorded above and in `int2b_finalization`.
+
 The original thirty finding records, twenty-three item IDs and their scoped
 dispositions above are preserved. INT.2a addresses the durability of the later
 evidence used by INT-R009/INT-R010/INT-R011/INT-R021 without reopening settled
@@ -1113,8 +1124,9 @@ run 48426558754 and unsuccessful INT.1b publication run 48425406448. Earlier
 publication-time observations remain history. Only the exact-main ordinary-gate
 wait is discharged; no general capability or compound-failure finding is closed.
 
-All twelve material architectural scopes have explicit **pending** acceptance
-dispositions in the decision register; no approval reference/date is invented.
-No canonical pending scope is promoted to accepted. The JSON peer's `int2a`
-section contains this additive readiness/provenance record; original finding and
-item objects remain unchanged from reviewed `e4edf297`.
+At the INT.2a checkpoint all twelve material architectural scopes had explicit
+**pending** acceptance dispositions; no approval reference/date was invented and
+no canonical pending scope was promoted. The JSON peer's unchanged `int2a`
+section retains that readiness/provenance record. Original finding and item
+objects were unchanged from reviewed `e4edf297` at that cutoff. INT.2b's later
+scoped acceptance does not rewrite the historical finding conclusions or evidence.

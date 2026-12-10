@@ -14,7 +14,15 @@ and limitations. This is no claim of executable mutation, uncontrolled physical
 alias safety, future application support or a new native run. All original
 observations and earlier status chronology below remain unchanged.
 
-**INT.2b acceptance boundary:** D11/D12 do not extend executable-content support or change this evidence's producer identity, applicability or original outcomes. The exact-main later success and distinct failed PR publication results remain in the [chronological qualification addendum](architecture-integration/int2/qualification-reconciliation.md#int2b-publication-status-addendum).
+**INT.2b acceptance addendum, December 9, 2026 (EST):** the
+[scoped architectural approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+finalizes the corresponding owner contracts, including the D09 reporting
+distinctions. It supplies no new native observation, current-source
+requalification or admission expansion. The
+[publication-status addendum](architecture-integration/int2/qualification-reconciliation.md#int2b-publication-status-addendum)
+keeps main and each PR's exact producer and publication result separate.
+All original MEM.G10 observations, evidence packages, producer identities and
+the earlier addendum above retain their historical meaning.
 
 The authoritative contract is
 [Executable-content stability](../guest-memory-architecture.md#executable-content-stability-contract).

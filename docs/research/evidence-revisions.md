@@ -111,13 +111,21 @@ digests that the records bind.
 - Keep research validation opt-in. Only the hermetic mechanism tests run in CTest.
 
 <a id="int2-proposed-cross-owner-reporting-and-restoration-contract"></a>
+<a id="int2-cross-owner-reporting-and-restoration-contract"></a>
 
-## INT.2 cross-owner reporting and restoration contract
+## INT.2 accepted cross-owner reporting and restoration contract
 
-**Accepted INT2-D09/D10 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R009/R010/R011).** Existing
-validators remain the evidence authorities; no validator, registry, CI gate or
-historical store changes in INT.2. The accepted vocabulary describes their
-results without treating similarly named commands or exit codes as identical.
+**Accepted on December 9, 2026 (EST), within INT2-D09/D10's documented scopes
+and exclusions; INT-R009/R010/R011.** The
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+supersedes the pending status of the
+[prepared amendment](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/evidence-revisions.md#int2-proposed-cross-owner-reporting-and-restoration-contract)
+only for common reporting/restoration vocabulary and investigation of dependency
+precision. Existing validators remain the evidence authorities; no validator,
+registry, CI gate or historical store changes in INT.2b. The accepted vocabulary
+describes their results without treating similarly named commands or exit codes
+as identical. No implementation, empirical observation or current qualification
+is supplied by architectural acceptance.
 
 | Dimension | Required distinctions |
 | --- | --- |
@@ -173,5 +181,7 @@ Measure contract-transition fan-out, digest/registry size, validation time/RSS,
 review effort, recapture/runner cost and relevant-change detection. Demonstrate
 relevant semantic/observer/compiler/configuration/build edits still invalidate
 while genuinely unrelated edits do not. Preserve every historical contract,
-explicit successor transition and current execution gate. No source-scope
-narrowing is adopted by this proposal.
+explicit successor transition and current execution gate. INT2-D10 accepts the
+investigation boundary only: no source-scope dependency is removed or narrowed.
+Any later narrowing requires separate owner approval supported by complete
+dependency review, relevant-change controls and preserved historical replay.

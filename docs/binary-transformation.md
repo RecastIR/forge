@@ -1,7 +1,10 @@
 # Binary identity and reproducible transformation contracts
 
-**PATCH.1 with PATCH.1a corrections — contract for review; no production patch support.**
-This is the authoritative PATCH owner. INT2-D01/D02/D12 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)) accept the bounded identity, provenance, conservative invalidation and demand-driven deferral scope specified in the INT.2 amendment; other PATCH.1 decisions remain proposed.
+**PATCH.1 with PATCH.1a corrections — bounded INT.2 identity/adoption scope
+accepted; remaining PATCH.1 proposals retain review status; no production patch support.**
+This remains the authoritative PATCH owner. INT2-D01/D02/D12 accept only the
+[identity and adoption clarification below](#int2-accepted-identity-and-adoption-clarification);
+they do not adopt the entire PATCH-D01–D16 register or the proposed PATCH.2 profile.
 The initial implementation remains PATCH.2 work. Windows x64 → macOS ARM64 is
 the sole production target; the research model below admits no executable.
 
@@ -12,7 +15,8 @@ correctness contract of the original program.
 The [PATCH.0 investigation](research/binary-modification-preservation.md),
 [source audit](research/binary-modification-contracts.md) and
 [ecosystem assessment](research/binary-modification-ecosystem.md) remain historical
-research. This document records the original recommended dispositions below, superseded only within the accepted INT.2 scope. Their original
+research. This document records the PATCH.1 recommended dispositions below and
+the separately accepted INT.2 scope. Their original
 experiments and [PATCH.0a replay](research/binary-modification-replay-validation.md)
 are unchanged. New bounded specifications, retained observations and reproduction
 commands are in [the PATCH.1 experiment guide](research/binary-modification/patch1/README.md).
@@ -56,8 +60,14 @@ it supplies none of the missing production integrations in this table.
 
 ## 2. Decision dispositions
 
-“Adopt” below is the original recommended PATCH.1 disposition. INT2-D01/D02/D12 accept only the identity/provenance/invalidation and deferral scope in the INT.2 amendment; no blanket PATCH-D01–D16 acceptance, production implementation or native qualification follows. The identifiers retain their PATCH.0 meanings; no parallel
-decision numbering replaces them.
+“Adopt” in the historical PATCH.1 table below records a recommended bounded
+architectural requirement, subject to its PATCH.1 review gate. The explicit
+INT2-D01/D02/D12 acceptance is limited to source/content/proof/native identity
+separation, original/derived/ordered-plan provenance, consumed startup naming and
+demand-driven adoption with all existing correctness obligations preserved.
+It does not promote every PATCH-D01–D16 row, select the full PATCH.2 profile or
+supply production implementation/native qualification. The identifiers retain
+their PATCH.0 meanings; no parallel decision numbering replaces them.
 
 | Decision / disposition | Authoritative owner and scope | Invariant and failure behavior | Evidence | PATCH.2 or later obligation |
 | --- | --- | --- | --- | --- |
@@ -89,6 +99,9 @@ canonical 64-character string with the string length prefix. The caller must
 still compare lengths and validate the supported
 identity algorithm/version. Filenames, timestamps, paths and application labels
 are provenance metadata, never substitutes for content identity.
+An explicitly selected or path-derived guest-visible startup name is separately
+bound where consumed under INT2-D02; it does not become a content digest or replace
+the original physical publication protection.
 
 `ImageIdentity` binds content, executable/module role, observed PE32+ format,
 AMD64 machine, and selected Windows x64 guest interpretation. The selected
@@ -145,7 +158,8 @@ and stage provenance, equal final content, and no implied BUILD reuse decision.
 | Original/derived file content | Input snapshot plus exact digest/length | New content is separately retained; original reference stays available. |
 | Guest image interpretation | PE/admission owner: content, machine, guest profile, observed loader facts, contracts | Reparse the complete derived image; do not reuse observations from the original. |
 | Loaded image/occurrence | MEM/runtime: interpretation, load configuration, mappings, occurrence and lifetimes | Content digest is not an allocation/backing/view identity or execution capability. |
-| Recovered function/instruction | REC: image, roots, entry kinds, extents, decoder, CFG and evidence | Same RVA or body bytes do not establish equivalent recovery. |
+| Source instruction | REC: admitted interpretation, checked location, exact consumed extent/bytes and decoding/semantic context | Changed source inputs change interpretation; adding a root alone need not rename unchanged source. |
+| Recovered graph/function projection | REC: roots, entry kinds, graph membership, edges and evidence; analysis owns incoming-state and other proof contexts | Same RVA or unchanged instruction bytes do not establish equivalent graph knowledge, proofs or native realizations. |
 | Semantic analysis snapshot | Analysis: complete recovery, caller/proof/effect dependencies and completeness | Recompute; unchanged bodies can receive different caller facts. |
 | Compilation unit/native object/link artifact | BUILD with HOST/RTP: snapshot, plan, target, providers, toolchain, dependencies, exact products | Whole-request regeneration initially; no PATCH artifact key. |
 | Qualification configuration | CPU/application owners: exact original/derived input, applicable plan and successful receipt, transformation contract, artifact, state, observer, references and comparison policy | Original and modified observations are separately applicable; equal derived content does not erase provenance requirements. |
@@ -452,8 +466,10 @@ not merely a research document's acceptance.
 
 PATCH owns transformation identity and provenance. BUILD retains native artifact
 identity, dependency validity, compatibility and publication policy. The current
-BUILD.1 designs remain proposals outside the accepted INT2-D01/D02 source/realization/name contract; this contract does not adopt their entire
-manifest, partitioning or cache architecture.
+BUILD.1 designs remain proposals; this contract does not adopt their entire
+manifest, partitioning or cache architecture. The narrow INT2-D01/D02
+[accepted mapping](research/compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment)
+governs source/proof/native identity and consumed startup naming within that owner.
 
 | Consumer | Required derived-input dependency | Initial invalidation rule |
 | --- | --- | --- |
@@ -726,12 +742,26 @@ runtime mutation, plugins, new targets and commercial workloads remain outside
 this handoff.
 
 <a id="int2-proposed-identity-and-adoption-clarification"></a>
+<a id="int2-identity-and-adoption-clarification"></a>
 
-## INT.2 identity and adoption clarification
+## INT.2 accepted identity and adoption clarification
 
-**Accepted INT2-D01/D02/D12 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R001/R019/R021).** The bounded separation of original input, immutable derived input, ordered plan, provenance and conservative invalidation is normative within this scope. Other PATCH.1/1a adoption wording describes historical recommendations; no entire PATCH decision register is accepted. A concrete transformation consumer must justify implementation. General substitution, instrumentation and runtime executable mutation remain outside this contract.
+**Accepted INT2-D01/D02/D12 (INT-R001/R019/R021), December 9, 2026 (EST).**
+The [explicit maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+accepts the bounded separation of original input, immutable derived input,
+ordered plan and provenance, the source/proof/native mapping, consumed startup
+naming and demand-driven expansion. A concrete transformation consumer must
+justify implementation; no correctness obligation is waived. This supersedes
+the former pending INT.2 status and limits broader adoption wording in the
+original PATCH.1/1a text to its review scope. It does not adopt the full
+PATCH-D01–D16 register. The original rationale and provenance remain at the
+[common audit baseline](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/binary-transformation.md)
+and in the unchanged historical research. General substitution, instrumentation,
+runtime executable mutation and unsupported profiles remain excluded. The
+[decision record](research/architecture-integration/int2/decision-register.md)
+retains remaining implementation, qualification and empirical obligations.
 
-Use the [reconciled BUILD mapping](research/compilation-unit-contracts.md#int2-source-and-native-identity-amendment):
+Use the [accepted BUILD mapping](research/compilation-unit-contracts.md#int2-accepted-source-and-native-identity-amendment):
 same bytes under the same admitted interpretation can retain content/source
 identity, while different transformation plans retain distinct provenance.
 A location shared by different recovery roots does not imply interchangeable

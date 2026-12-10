@@ -3,13 +3,15 @@
 ## Authority and purpose
 
 **Architecture-driven design, application-driven delivery** is authorized by the
-INT.2 assignment (INT2-D11). Architectural invariants determine how a capability
+INT.2 assignment and explicitly accepted under INT2-D11 on December 9, 2026 (EST). Architectural invariants determine how a capability
 is implemented; a representative application's actual dependencies determine
 which capability is useful next. Windows x64 to native macOS ARM64, immutable
 executable content, managed single-chain execution and independent fail-closed
-qualification remain the production boundaries. These principles do not accept
-the material proposals in the [decision register](decision-register.md), select
-a final application binary, or authorize another implementation track.
+qualification remain the production boundaries. The
+[maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576) separately accepts D01–D12
+within the [decision register](decision-register.md)'s exact scopes. D11/D12 do
+not select a final application binary, establish compatibility or authorize
+another implementation track.
 
 This document converts the independent
 [INT.1b application assessment](https://github.com/RecastIR/forge/blob/2132dfffb85b8f19c5fbd5c8d060067eccb885ed/docs/research/architecture-integration/int1b/application-readiness.md)
@@ -29,7 +31,7 @@ calculation can need no filesystem; a graphical pilot may need no GPU API.
 | A0 | Existing controlled fixtures and qualification baseline | Exact selected instruction, sequence, memory, lifecycle and native-product observations | Existing evidence is claim- and producer-specific; [qualification reconciliation](qualification-reconciliation.md) owns the current conclusions. A0 does not certify an application. |
 | A1 | Real fixed-buffer compiled-C workload | A frozen upstream algorithm in a reproducible Windows x64 PE, deterministic corpus and independent reference outputs | Exact emitted instruction/recovery/stack closure, no assumed CRT, file, thread, FP or vector support. |
 | A2 | CRT-dependent command-line utility | Actual startup, argv/environment, output/error handling, allocator and termination of one toolchain/runtime profile | Runtime dependency closure, selected-function versus process-result semantics, callbacks and any static TLS must be explicit. |
-| A3 | Filesystem-dependent utility | Open/read/write/close effects, cursor, error precedence, file bytes and sharing/retirement for selected API profile | Proposed IO.2a choices need acceptance; ordinary synchronous files can precede async operations, but sharing and memory authority apply from the first open. |
+| A3 | Filesystem-dependent utility | Open/read/write/close effects, cursor, error precedence, file bytes and sharing/retirement for selected API profile | D08 accepts the FS-P1 read-only first-file portions of IO.2a MD01–07/11–13. Writes/creation and broader profiles need their own admission; ordinary synchronous files can precede async operations, with sharing and memory authority from the first open. |
 | A4 | Bounded multi-image **or** concurrent application | Frozen EXE/provider pair with cross-image state, **or** a selected guest-thread scenario with complete memory/lifetime observations | These are independent branches. Frozen composition does not require dynamic loading. Concurrency requires the unresolved all-access discipline and its native evidence. |
 | A5 | Small graphical application | One chosen event/callback/window provider, deterministic input, state/pixel checkpoints and shutdown | A software-rendered single-window profile may precede a general graphics compatibility layer; thread affinity, callbacks and buffer ownership cannot be omitted. |
 | A6 | Small open-source game | Exact source/build/assets, finite scenario set, repeatable input, state/save/frame or audio observations | Only admitted modes and dependencies are claimed. Optional network, audio or worker features cannot silently inherit another profile's result. |
@@ -111,7 +113,7 @@ An application observation binds the exact binary/dependency set, admitted
 profile, transformation provenance if any, semantic startup configuration,
 runtime providers, native target/toolchain, input/scenario and comparison policy.
 Physical file identity and output publication identity remain separate from the
-guest-visible executable name. The [identity proposals](decision-register.md)
+guest-visible executable name. The [accepted identity contracts](decision-register.md)
 govern those distinctions; an application manifest consumes them and creates no
 competing persistent registry.
 
@@ -119,7 +121,7 @@ competing persistent registry.
 | --- | --- |
 | Results and side effects | Compare full relevant output, stdout/stderr, process or selected-root result, filesystem effects, API-state or pixels as applicable. Preserve API-defined partial effects and normalization rules. |
 | Rejection and failure | Cover unsupported neighbors, malformed inputs, missing dependencies, resource limits and selected runtime failures. Confirm the intended gate, no partial successful publication and no false successful prior output. |
-| Lifecycle | Observe initialization, work, guest sealing, owner-specific settlement/finishing, retirement and public completion. Separate guest outcome from cleanup and environment integrity under the proposed completion contract. |
+| Lifecycle | Observe initialization, work, guest sealing, owner-specific settlement/finishing, retirement and public completion. Separate guest outcome from cleanup and environment integrity under the accepted D05 completion contract; implementation and compound-failure evidence remain open. |
 | Resource consumption | Record host RSS with its measurement limits, guest commitment, live/retained bytes, handles/resources, pending operations and cleanup to a defined baseline. Counters from one domain do not establish another domain's bound. |
 | Repeated execution | Distinguish fresh occurrences, repeated calls allowed by an existing profile and unsupported reentry. Repeat construction/work/retirement to expose leaked authority and state drift. |
 | Checkpoints | Use deterministic input/event identities and independently meaningful state or output checkpoints. Retain order and the history required to reach them. A still-running process is not a success oracle. |
@@ -145,5 +147,7 @@ selected graphical pilot have independent bounded paths documented in
 
 INT.3 should turn an accepted consumer and its observed blockers into a plan
 within the authorized maximum of two active development tasks project-wide.
-INT.2 is the sole active task during reconciliation. These documents provide
-conditions and choices, not an implementation sequence or speculative task IDs.
+INT.2b and BUILD.0d occupy the two current slots, with BUILD.0d receiving hosted
+macOS priority. These documents provide conditions and choices; INT.3 starts only
+after the [agreed integration boundary](integration-readiness.md). No final
+implementation sequence or speculative task IDs are assigned here.

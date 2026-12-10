@@ -2,10 +2,16 @@
 
 ## Status and scope
 
-**BUILD.1 research proposal with accepted INT.2 identity requirements (D01/D02).** Other BUILD.1 choices remain proposed. The original research was audited against `main`
+**BUILD.1 research proposal**, audited against `main`
 `20b0d8d984ec8a35e253c034d59194d252bf93bb`. This document specifies interfaces
 required before production partitioning. It changes no compiler or runtime ABI,
 admission rule, supported instruction, memory policy or execution transition.
+
+**INT.2b acceptance:** INT2-D01/D02's source/native identity and consumed startup
+name requirements are accepted within the [amendment below](#int2-accepted-source-and-native-identity-amendment).
+The remaining BUILD1 proposals retain their existing dispositions; acceptance
+supplies neither production partitioning nor a qualified reuse mechanism.
+
 The [architecture](compilation-unit-architecture.md) owns the stage plan and
 implementation sequence; the [decision ledger](compilation-unit-decisions.md)
 and [qualification plan](compilation-unit-qualification.md) own their respective
@@ -57,7 +63,9 @@ the entire `AnalyzedImage` or every CFG.
 The names below are conceptual contract names, not a committed cache format or
 public C++ API. Persistent key encoding and storage belong to BUILD.3. Every
 durable identity is versioned, deterministic and independent of native pointers,
-path spelling, unordered-container iteration and worker scheduling. Canonical
+physical path spelling, unordered-container iteration and worker scheduling.
+A guest-visible name derived from a path is a semantic dependency of the
+consumer that uses it, as specified in the accepted amendment below. Canonical
 ordering preserves semantically meaningful order and edge multiplicity; sorting
 must not erase either. Hashes identify retained content, not its semantic validity.
 
@@ -93,15 +101,22 @@ identity and must not become a reusable code-cache key.
 
 ### 2.2. Recovered code and evidence
 
-**Accepted INT2-D01/D02 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)).** The earlier body-qualified source rows and general complete-body membership rule are superseded by the [source/native identity contract](#int2-source-and-native-identity-amendment). Body/region membership remains a view and an initial serial exclusive-body admission policy, not general source identity. The original rationale and table are retained at the [reviewed historical revision](https://github.com/RecastIR/forge/blob/9d5c1b6a19c83015917cdc4da493b66acdd75c69/docs/research/compilation-unit-contracts.md#22-recovered-code-and-evidence). Other BUILD1 proposals remain pending.
+**Accepted INT2-D01 scope:** source instructions are independent of exclusive
+body membership; graph views, proof contexts and native realizations retain their
+own dependencies. The [accepted source/native amendment](#int2-accepted-source-and-native-identity-amendment)
+supersedes the earlier body-qualified Instruction/Region rows and the general
+complete-body membership requirement in §2.4. The original proposal's rationale
+and [audit-baseline text](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/research/compilation-unit-contracts.md)
+remain historical. This scoped acceptance does not adopt the remaining BUILD1
+decision register or change current exclusive-body admission.
 
-| Entity | Proposed identity and evidence |
+| Entity | Identity and evidence within the accepted source/native mapping |
 | --- | --- |
 | Admitted root | Guest location, selected entry kind/contract, admission origin and recovery policy; roots include actually admitted callback/lifecycle origins, not every discoverable function |
 | Logical body | Image interpretation plus exact admitted entry and recovery kind. Its identity names the body; a separate revision binds instruction extents, CFG and proof dependencies |
-| Region | Purpose-qualified graph/view revision and checked recovered instruction ranges; retain entry/region role and distinguish an inferred leaf's decode window from the extents claimed. Membership never owns source bytes |
-| Instruction | Admitted image interpretation, checked source location, exact bytes/extent and decoder/semantics interpretation independent of body membership. Incoming-state assumptions belong to proof contexts, not source identity. LLVM names are optional derived diagnostics |
-| Edge | Source body/block/instruction, transfer kind, destination identity, edge ordinal when needed, continuation where applicable, and evidence identity |
+| Region | Purpose-qualified view over the admitted graph and checked source-instruction ranges, with its entry, ABI, unwind and activation obligations. For inferred leaves, distinguish the decode window from the instruction extents actually claimed; membership is not exclusive source ownership |
+| Instruction | Admitted interpretation, checked source location, exact consumed bytes/extent and decoding/semantic context. Body membership and incoming-state proofs are separate; LLVM names are optional derived diagnostics |
+| Edge | Source instruction and graph/block view, transfer kind, destination identity, edge ordinal when needed, continuation where applicable, and evidence identity |
 | Recovery evidence | Owned origin locations/ranges, observed metadata, decoded producer, table slot or callback registration, claimed target inventory and exact rule/version |
 | Assumption or proof | Proposition and scope, prerequisites, producer/version, positive dependencies, absence/negative dependencies, and revocation state |
 
@@ -138,8 +153,8 @@ convergence epochs may support implementation, but an epoch number without the
 bound content/inputs does not authorize reuse. Failed or incomplete snapshots may
 be retained for diagnostics; they cannot authorize executable assembly.
 
-**Initial compatibility rule:** every body, shared-support artifact and plan in one
-assembly names exactly the same snapshot identity. Any mismatch rejects assembly,
+**Initial compatibility rule:** every native realization, shared-support artifact
+and plan in one assembly names exactly the same snapshot identity. Any mismatch rejects assembly,
 even if native symbol names and LLVM types happen to match. The producer cannot
 retag an old object with a new snapshot merely to make it pass.
 
@@ -156,10 +171,10 @@ so BUILD.2 and the first conservative BUILD.3 do not depend on it.
 | Domain | Proposed contract |
 | --- | --- |
 | Logical unit | Stable plan-local name for a compilation responsibility; its human-readable name is not proof of cache compatibility |
-| Membership | Canonically ordered set of complete admitted native realizations under one coherent snapshot; each emitted definition has exactly one unit owner. The initial serial profile may retain exclusive complete-body admission |
+| Membership | Canonically ordered set of complete admitted native realizations owned by that unit; every native definition has exactly one owner. Complete exclusive bodies remain sufficient for the initial serial profile |
 | Partition plan | Snapshot, policy/version, explicit parameters/resource limits and deterministic membership map; shared support has its own role |
-| Consumed summaries | Complete, identified semantic records required by member realizations, including transitive proof dependencies and relevant negative dependencies; bind consumed guest-visible startup naming in support/artifact requests |
-| Execution contract | Entry profile, context-layout descriptor/fingerprint, exact body invocation signature, guest contract revisions and service/runtime ABI identities |
+| Consumed summaries | Complete, identified semantic records required by member realizations, including transitive proof dependencies and relevant negative dependencies |
+| Execution contract | Entry profile, context-layout descriptor/fingerprint, exact realization invocation signature, guest contract revisions and service/runtime ABI identities |
 | Native configuration | Host target triple/architecture, data layout, ABI, deployment target, features, relocation/code model, optimization pipeline, tool identities and relevant flags |
 | Unit build request | The bound membership, consumed facts, execution contract, native configuration and toolchain/lowering identity; canonical inputs can precede LLVM emission |
 | Generated unit artifact | Exact object or bitcode bytes and format, plus producing request, verification outcome, required/provided native symbols and semantic dependencies |
@@ -170,6 +185,11 @@ request must change. Repartitioning may change symbols' owning object and native
 layout without changing guest semantics. Do not make a process's image occurrence
 part of an on-disk code artifact's identity; bind allowed occurrence requirements
 through the execution/image contract instead.
+
+The membership distinction above is accepted under INT2-D01. The remaining unit
+and manifest mechanisms remain proposed BUILD work. Their body-oriented examples
+describe the initial exclusive-body profile; they do not require exclusive source
+ownership for a future qualified shared-source realization.
 
 ## 3. Semantic-summary publication
 
@@ -509,13 +529,17 @@ borrows. Future concurrent invocation remains CONC/EXEC work.
 
 ### 6.1. Symbol and native-object contract
 
-Use deterministic artifact-private symbol names derived from the admitted native realization identity (including its proof and execution/native configuration context), with a canonical namespace/version. In the initial exclusive-body serial profile a body-qualified realization may supply the name. The full manifest
-retains the unambiguous identity; any shortened spelling must have checked
+Use deterministic artifact-private symbol names derived from native realization
+identity and execution profile, with a canonical namespace/version. The full
+manifest retains the unambiguous identity; any shortened spelling must have checked
 collision handling. RVA alone is insufficient once an artifact contains more than
-one image. Physical paths and worker IDs do not enter native symbol naming. Consumed guest-visible startup names remain semantic support dependencies, not native symbol identity.
+one image. Physical paths and worker IDs do not enter native symbol identity;
+consumed guest-visible startup names remain separate semantic dependencies.
 
-Each admitted native realization has exactly one strong definition; distinct proof-qualified realizations may share source bytes. In the initial exclusive-body serial profile this gives one definition per admitted body. Other units declare the exact agreed
-signature and ABI attributes. Shared support likewise has one definition for each
+Each native realization has exactly one strong definition and one owning unit.
+The initial exclusive-body profile can use one realization per admitted body;
+shared source can require distinct context-qualified realizations. Other units
+declare the exact agreed signature and ABI attributes. Shared support likewise has one definition for each
 required role. Use external linkage across LLVM modules with the target's
 appropriate hidden/private visibility where compatible with the existing exported
 entry ABI; internal linkage cannot satisfy another object's reference. Do not use
@@ -541,7 +565,7 @@ in-memory form first. BUILD.3 owns durable encoding and cache keys.
 | Plan | Partition policy/version/parameters, canonical membership, support roles, oversized-unit decisions and expected unit set |
 | Execution and runtime | Context descriptor/fingerprint, exact invocation ABI, runtime/artifact/service contract versions and selected resource requirements |
 | Native configuration | Target/data layout/features/deployment target, optimization configuration and exact LLVM/backend/linker/runtime inputs |
-| Unit receipts | Request identity, exact object digest/size/format, verification success, member native realizations (complete bodies for the initial exclusive-body profile), provided/required symbols and consumed dependencies |
+| Unit receipts | Request identity, exact object digest/size/format, verification success, member realizations, provided/required symbols and consumed dependencies |
 | Support receipts | Exact support artifact identity, shared image and initialization roles, callback/entry bindings and compatible execution contract |
 | Assembly result | Complete ordered inputs and native tool invocation, all validation outcomes, final output identity and publication completion |
 
@@ -556,7 +580,8 @@ Before linking, the coordinator validates:
 
 1. One complete plan for the selected immutable inputs and coherent snapshot;
    all required units/support roles are present with successful verified receipts.
-2. Exact set equality between planned and provided native realization definitions; no missing, duplicate, unexpected or contradictory definition ownership. The initial serial exclusive-body plan is the complete-body special case.
+2. Exact set equality between planned and provided native realization definitions;
+   no missing, duplicate, unexpected or contradictory definition ownership.
 3. Every required guest-body, support, callback and service dependency resolves
    through an explicitly compatible provider; unreachable claims retain their proof.
 4. Identical snapshot and execution-profile identities under the initial rule;
@@ -654,12 +679,27 @@ explicit downstream dependencies rather than prerequisites to compiling the
 currently admitted single-image profile serially into multiple native objects.
 
 <a id="int2-proposed-source-and-native-identity-amendment"></a>
+<a id="int2-source-and-native-identity-amendment"></a>
 
-## INT.2 source and native identity amendment
+## INT.2 accepted source and native identity amendment
 
-**Accepted INT2-D01/D02 (2026-12-09 EST; [maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576); INT-R001/R002/R016/R019).** This contract supersedes §2.2's earlier body-qualified source identity and scopes §2.4's former complete-body membership rule to the initial exclusive-body serial profile. No new recovery, reuse or emission capability is granted. The original proposal is preserved at the [common audit baseline](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/research/compilation-unit-contracts.md). No blanket BUILD1 acceptance, persistent registry, byte-only native deduplication or cross-snapshot reuse follows.
+**Accepted INT2-D01/D02 (INT-R001/R002/R016/R019), December 9, 2026 (EST).**
+The [explicit maintainer approval](https://github.com/RecastIR/forge/pull/97#issuecomment-7572871576)
+accepts shared source identity, proof contexts, native realizations, unique native
+definition ownership and consumed guest-visible startup naming. These requirements
+supersede §2.2's former body-qualified source rows and §2.4's general complete-body
+membership rule within this existing BUILD owner. They grant no new recovery,
+reuse or emission capability and do not accept the remaining BUILD1 proposals.
+The original proposal and rationale are preserved at
+[the common audit baseline](https://github.com/RecastIR/forge/blob/9f292d082051d93e8e5ef4d34335fce8ecc363fc/docs/research/compilation-unit-contracts.md).
+The [decision record](architecture-integration/int2/decision-register.md)
+retains the conditions, exclusions, implementation and qualification obligations,
+and unresolved empirical questions. No persistent identity registry, mandatory
+shared recovery, byte-only native deduplication or cross-snapshot reuse is selected.
 
-### Identity and responsibility mapping
+<a id="proposed-identity-and-responsibility-mapping"></a>
+
+### Accepted identity and responsibility mapping
 
 | Concept | Meaning and authoritative owner | What changes or invalidates it |
 | --- | --- | --- |
