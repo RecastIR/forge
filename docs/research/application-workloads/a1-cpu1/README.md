@@ -1,10 +1,12 @@
-# A1.CPU.1 — IMUL32rri implementation and qualification candidate
+# A1.CPU.1 — IMUL32rri implementation and qualification
 
-This candidate adds the exact three-operand dword immediate multiply demanded by
-both [frozen A1.1 binaries](../a1-1/README.md). It is **not yet qualified**: ordinary
-hosted macOS ARM64 and independent native Windows observations, contract-transition
-review and allocation authorization remain required. No zlib workload execution
-or A1.2 comparison is claimed. The scope follows the accepted
+This change adds the exact three-operand dword immediate multiply demanded by
+both [frozen A1.1 binaries](../a1-1/README.md). The exact instruction claim is
+**qualified** by the [authorized ordinary run](hosted-qualification.md): all eight
+required configurations and all retained mandatory gates passed on attempt 1.
+The maintainer approved the implementation and contract transitions before
+allocation. No zlib workload execution or A1.2 comparison is claimed. The scope
+follows the accepted
 [INT.3 roadmap](../../architecture-integration/int3/README.md) and retains the
 [A1.2 entry conditions](../a1-1/handoff.md).
 
@@ -70,19 +72,23 @@ No unrelated historical contract is regenerated.
    result is consumed in memory; there is no successful-summary-file importer.
    Missing either Windows configuration blocks the instruction claim. Local
    mathematical, Linux x64 and ARM64 code-generation checks are supplemental.
-6. **Actual evidence.** See [validation](validation.md) and
-   [the finite byte inventory](evidence/inventory.json). No hosted evidence exists
-   for this candidate yet. Retained failures remain failures, including local
-   provisioning/space failures. The hosted gate explicitly selects the actual
-   instruction ID with repeatable `--require-qualified`; the previous thirteen
+6. **Actual evidence.** See [local validation](validation.md),
+   [the finite byte inventory](evidence/inventory.json), and the
+   [hosted acceptance record](hosted-qualification.md). Ordinary run 48685094788,
+   attempt 1, qualified the exact instruction under producer
+   `266b3377029bb005b3edf36969c9b497425c5a00`. Retained failures remain failures,
+   including local provisioning/space failures. The hosted gate explicitly selects
+   the actual instruction ID with repeatable `--require-qualified`; the previous thirteen
    ordinary and five managed selections are unchanged.
 7. **Associations and review.** Six required effects cover product, zero extension,
    CF/OF, distinct-source preservation, all other initialized GPRs and RSP. Every
    effect requires all eight configuration/reference combinations. Shared bound
    test/build/coverage files require eighteen successors and update twenty-three
    existing associated form digests. Their semantic inputs, projections, reference
-   roles, configurations and exact comparison policies are preserved. Review of
-   each old/new identity is pending. The new observer contract is
+   roles, configurations and exact comparison policies are preserved. The maintainer
+   explicitly approved each old/new identity before allocation; the dated
+   [approval record](hosted-qualification.md#approval-and-producer-identity)
+   supplements the unchanged pre-approval inventory. The new observer contract is
    `ordinary.arithmetic.imul_immediate.a1cpu1.v1`. Historical producer applicability
    remains separate from present source applicability.
 
@@ -151,13 +157,16 @@ summary suite remain with their existing owners. No TOOL.2a branch was supplied.
 
 ## Publication and remaining acceptance
 
-Commit and push the validated candidate before requesting allocation. Before a
-PR, inspect current main, open PRs and running workflows. Obtain maintainer review
-of the explicit contract transitions and authorization for **one ordinary hosted
-qualification run**. Then open the dedicated draft PR and run the existing ordinary
-pipeline, retaining its actual producer/attempt and failures. No additional macOS
-experiment or automatic retry is authorized. Keep the PR draft and unmerged.
+The reviewed candidate was committed and pushed before allocation. Following
+maintainer approval and a fresh main/PR/workflow preflight, dedicated draft
+[PR #104](https://github.com/RecastIR/forge/pull/104) triggered **one ordinary hosted
+qualification run**. All eight new instruction configurations and the retained
+ordinary/managed obligations were established by their existing owners. Actual
+producer identities, raw evidence, resources and preserved limitations are in
+[the acceptance record](hosted-qualification.md).
 
-Acceptance remains pending until all eight new instruction configurations and the
-retained ordinary/managed obligations are established by their owners. Static
-recognition and successful lowering do not complete A1.CPU.1.
+No additional experiment or automatic retry was performed. The records-only
+publication does not allocate another run or change the tested implementation.
+Keep the PR draft and unmerged until separately authorized. Instruction
+qualification does not establish complete zlib workload support; the A1.CPU.2 and
+A1.EXEC.1 handoffs above remain separate.

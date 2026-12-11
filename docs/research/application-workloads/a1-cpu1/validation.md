@@ -1,5 +1,11 @@
 # Local validation, failures and resource use
 
+This is the retained **pre-allocation local record**. Its failures, resource
+readings and limitations remain unchanged. Subsequent maintainer approval and
+the single ordinary hosted run are recorded in
+[hosted-qualification.md](hosted-qualification.md); later hosted success does not
+rewrite the local outcomes below.
+
 The local host is Debian 13 x86-64 in Cloud, with GCC 14.2 and the pinned upstream
 LLVM 23.1.5 Linux X64 package. It is not the production macOS ARM64 environment.
 Archive SHA-256 was verified as
