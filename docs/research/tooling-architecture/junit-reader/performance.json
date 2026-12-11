@@ -1,0 +1,1646 @@
+{
+  "host": {
+    "system": "Darwin",
+    "arch": "arm64",
+    "version": "25.6.0",
+    "macos": "26.7.3",
+    "logical_cpus": 12,
+    "go": "go version go1.27.4 darwin/arm64",
+    "python": "3.12.16"
+  },
+  "build": {
+    "cold_ns": [
+      2123539417,
+      2027208708,
+      2016386917,
+      2029974833,
+      2021614458
+    ],
+    "warm_ns": [
+      87616833,
+      86395583,
+      87278000,
+      88536958,
+      83477875
+    ],
+    "bytes": 4261650
+  },
+  "help_invocation_ns": {
+    "go": [
+      253269750,
+      4229958,
+      3657000,
+      3874000,
+      3242792,
+      3738209,
+      3421375,
+      3709500,
+      3274375,
+      3785000,
+      3500209,
+      4232709,
+      3287750,
+      3781125,
+      3372917,
+      3826542,
+      3434000,
+      3644916,
+      3259042,
+      3710458
+    ],
+    "python": [
+      43039459,
+      32429208,
+      27779584,
+      27314250,
+      27207500,
+      27961916,
+      27973167,
+      27572292,
+      27733958,
+      28446959,
+      28559709,
+      27997667,
+      27907334,
+      28270084,
+      27679459,
+      27215458,
+      27789959,
+      27392666,
+      26886167,
+      27361917
+    ]
+  },
+  "report_operations": [
+    {
+      "id": "ci5_dev",
+      "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+      "member": "dev/required-tests.xml",
+      "archive_sha256": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
+      "member_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "bytes": 682309,
+      "process_ns": {
+        "go": [
+          11604875,
+          11408833,
+          11166625,
+          10997500,
+          10456667,
+          11164917,
+          10797333,
+          11441417,
+          10725084,
+          11699125,
+          11129458,
+          11396209,
+          10945834,
+          11371833,
+          11044708,
+          11195416,
+          10690791,
+          10921625,
+          10717708,
+          10890583
+        ],
+        "python": [
+          33397542,
+          32555208,
+          33649500,
+          32733209,
+          32023542,
+          32401667,
+          33144084,
+          33333416,
+          34790542,
+          34397833,
+          33706375,
+          32884917,
+          32838459,
+          31821541,
+          33868250,
+          33574625,
+          32552792,
+          32880458,
+          32494459,
+          31980167
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          10485760,
+          10371072,
+          10485760
+        ],
+        "python": [
+          22396928,
+          22413312,
+          22544384
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 6106225.0,
+            "allocated_bytes": 1168576,
+            "allocations": 2387
+          },
+          {
+            "ns": 5198402.0,
+            "allocated_bytes": 1170341,
+            "allocations": 2387
+          },
+          {
+            "ns": 5111970.0,
+            "allocated_bytes": 1164144,
+            "allocations": 2386
+          },
+          {
+            "ns": 5132989.0,
+            "allocated_bytes": 1168657,
+            "allocations": 2387
+          },
+          {
+            "ns": 5229172.0,
+            "allocated_bytes": 1170340,
+            "allocations": 2387
+          }
+        ],
+        "project": [
+          {
+            "ns": 5314044.0,
+            "allocated_bytes": 1880639,
+            "allocations": 2623
+          },
+          {
+            "ns": 5307398.0,
+            "allocated_bytes": 1881308,
+            "allocations": 2623
+          },
+          {
+            "ns": 5253403.0,
+            "allocated_bytes": 1881539,
+            "allocations": 2623
+          },
+          {
+            "ns": 5259504.0,
+            "allocated_bytes": 1877903,
+            "allocations": 2623
+          },
+          {
+            "ns": 5336174.0,
+            "allocated_bytes": 1882992,
+            "allocations": 2623
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 680734.0,
+            "allocated_bytes": 18504,
+            "allocations": 488
+          },
+          {
+            "ns": 674267.0,
+            "allocated_bytes": 18269,
+            "allocations": 488
+          },
+          {
+            "ns": 673987.0,
+            "allocated_bytes": 18328,
+            "allocations": 488
+          },
+          {
+            "ns": 678496.0,
+            "allocated_bytes": 18328,
+            "allocations": 488
+          },
+          {
+            "ns": 677077.0,
+            "allocated_bytes": 18387,
+            "allocations": 488
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          1935783,
+          1952086,
+          1937835,
+          1926649,
+          2003600
+        ],
+        "project": [
+          2084344,
+          2070257,
+          2076468,
+          2095378,
+          2072960
+        ],
+        "serialize": [
+          2232143,
+          2235947,
+          2198988,
+          2173950,
+          2144397
+        ]
+      }
+    },
+    {
+      "id": "pre_ci5_dev",
+      "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+      "member": "native-timings-dev-a1/required-tests.xml",
+      "archive_sha256": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+      "member_sha256": "6934b88855e3d207959d77d68c25879d2300e26d20cee19436f2f79503f3a84e",
+      "bytes": 643380,
+      "process_ns": {
+        "go": [
+          10561708,
+          10650583,
+          10478292,
+          11193041,
+          10125417,
+          10855667,
+          9981083,
+          10578500,
+          10037208,
+          10744583,
+          10211792,
+          10468334,
+          9830583,
+          11073833,
+          10095625,
+          10754166,
+          10613250,
+          11026375,
+          10238875,
+          10809416
+        ],
+        "python": [
+          31124917,
+          33861500,
+          33202875,
+          32569542,
+          33717584,
+          32935042,
+          31099792,
+          33222333,
+          32313500,
+          31379000,
+          31072667,
+          30892542,
+          31386000,
+          31947417,
+          32104375,
+          33171000,
+          32440875,
+          32423833,
+          32172625,
+          33335000
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          10256384,
+          10305536,
+          10485760
+        ],
+        "python": [
+          21331968,
+          21430272,
+          21381120
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 5484169.0,
+            "allocated_bytes": 1164096,
+            "allocations": 2328
+          },
+          {
+            "ns": 4963743.0,
+            "allocated_bytes": 1166488,
+            "allocations": 2328
+          },
+          {
+            "ns": 4934745.0,
+            "allocated_bytes": 1160074,
+            "allocations": 2327
+          },
+          {
+            "ns": 5105337.0,
+            "allocated_bytes": 1164432,
+            "allocations": 2328
+          },
+          {
+            "ns": 5073843.0,
+            "allocated_bytes": 1166119,
+            "allocations": 2328
+          }
+        ],
+        "project": [
+          {
+            "ns": 5069081.0,
+            "allocated_bytes": 1847724,
+            "allocations": 2560
+          },
+          {
+            "ns": 5044280.0,
+            "allocated_bytes": 1844339,
+            "allocations": 2559
+          },
+          {
+            "ns": 5026125.0,
+            "allocated_bytes": 1847734,
+            "allocations": 2560
+          },
+          {
+            "ns": 5042250.0,
+            "allocated_bytes": 1846964,
+            "allocations": 2560
+          },
+          {
+            "ns": 4920488.0,
+            "allocated_bytes": 1849854,
+            "allocations": 2560
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 633694.0,
+            "allocated_bytes": 17574,
+            "allocations": 476
+          },
+          {
+            "ns": 637803.0,
+            "allocated_bytes": 7667,
+            "allocations": 476
+          },
+          {
+            "ns": 631764.0,
+            "allocated_bytes": 17466,
+            "allocations": 476
+          },
+          {
+            "ns": 625389.0,
+            "allocated_bytes": 17363,
+            "allocations": 476
+          },
+          {
+            "ns": 633511.0,
+            "allocated_bytes": 17466,
+            "allocations": 476
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          1833792,
+          1816349,
+          1830578,
+          1843967,
+          1832204
+        ],
+        "project": [
+          1969283,
+          1987468,
+          1980982,
+          1983514,
+          1984633
+        ],
+        "serialize": [
+          2153151,
+          2118161,
+          2086678,
+          2120282,
+          2092035
+        ]
+      }
+    },
+    {
+      "id": "release",
+      "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+      "member": "diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "archive_sha256": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+      "member_sha256": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66",
+      "bytes": 347369,
+      "process_ns": {
+        "go": [
+          7425833,
+          7393125,
+          6718041,
+          7519542,
+          7360416,
+          8341250,
+          7083959,
+          8040375,
+          7044708,
+          7732334,
+          6817416,
+          7633584,
+          7174958,
+          7766000,
+          7116709,
+          7647208,
+          7860583,
+          7659625,
+          7606875,
+          7488458
+        ],
+        "python": [
+          29425917,
+          29126917,
+          28642458,
+          28975833,
+          29451625,
+          28900625,
+          30253541,
+          30140958,
+          29201500,
+          28382375,
+          30345042,
+          29883875,
+          29869834,
+          30171375,
+          29269000,
+          28720750,
+          28971458,
+          28908583,
+          29386791,
+          28743375
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          8159232,
+          8339456,
+          8077312
+        ],
+        "python": [
+          18251776,
+          18251776,
+          18333696
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 3057737.0,
+            "allocated_bytes": 1071936,
+            "allocations": 252
+          },
+          {
+            "ns": 2590212.0,
+            "allocated_bytes": 1072697,
+            "allocations": 252
+          },
+          {
+            "ns": 2630526.0,
+            "allocated_bytes": 1073190,
+            "allocations": 252
+          },
+          {
+            "ns": 2660110.0,
+            "allocated_bytes": 1075431,
+            "allocations": 253
+          },
+          {
+            "ns": 2642500.0,
+            "allocated_bytes": 1072124,
+            "allocations": 252
+          }
+        ],
+        "project": [
+          {
+            "ns": 2679266.0,
+            "allocated_bytes": 1424832,
+            "allocations": 276
+          },
+          {
+            "ns": 2634431.0,
+            "allocated_bytes": 1427272,
+            "allocations": 276
+          },
+          {
+            "ns": 2706592.0,
+            "allocated_bytes": 1428887,
+            "allocations": 276
+          },
+          {
+            "ns": 2738218.0,
+            "allocated_bytes": 1429345,
+            "allocations": 276
+          },
+          {
+            "ns": 2741863.0,
+            "allocated_bytes": 1427573,
+            "allocations": 276
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 406997.0,
+            "allocated_bytes": 3717,
+            "allocations": 44
+          },
+          {
+            "ns": 399662.0,
+            "allocated_bytes": 3550,
+            "allocations": 44
+          },
+          {
+            "ns": 404439.0,
+            "allocated_bytes": 3579,
+            "allocations": 44
+          },
+          {
+            "ns": 402176.0,
+            "allocated_bytes": 3504,
+            "allocations": 44
+          },
+          {
+            "ns": 401433.0,
+            "allocated_bytes": 748,
+            "allocations": 44
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          841272,
+          840558,
+          837732,
+          850865,
+          843362
+        ],
+        "project": [
+          854788,
+          855512,
+          856567,
+          874368,
+          813592
+        ],
+        "serialize": [
+          923606,
+          865860,
+          895350,
+          892529,
+          933806
+        ]
+      }
+    },
+    {
+      "id": "a1_dev",
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "archive_sha256": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+      "member_sha256": "0bb6b46b8c4698a7833b8fd001adc2267f571e88f60fa5227e9777ce40a771ad",
+      "bytes": 690705,
+      "process_ns": {
+        "go": [
+          11527458,
+          11541750,
+          11250208,
+          11735542,
+          10820667,
+          11472500,
+          10900208,
+          11686875,
+          11059458,
+          11422958,
+          10986667,
+          11901166,
+          10830792,
+          11911750,
+          11973542,
+          11620959,
+          10616167,
+          12314000,
+          11132209,
+          11750042
+        ],
+        "python": [
+          35231834,
+          35676208,
+          36394041,
+          35762416,
+          35227750,
+          35330666,
+          34970083,
+          36123542,
+          34470542,
+          34742375,
+          34447208,
+          35323042,
+          34916292,
+          34227292,
+          33225625,
+          33072583,
+          35004583,
+          34329083,
+          33562500,
+          33322083
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          9814016,
+          10649600,
+          10403840
+        ],
+        "python": [
+          22396928,
+          22495232,
+          22511616
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 5430343.0,
+            "allocated_bytes": 1169756,
+            "allocations": 2471
+          },
+          {
+            "ns": 5416171.0,
+            "allocated_bytes": 1169498,
+            "allocations": 2471
+          },
+          {
+            "ns": 5402942.0,
+            "allocated_bytes": 1167719,
+            "allocations": 2470
+          },
+          {
+            "ns": 5395056.0,
+            "allocated_bytes": 1167708,
+            "allocations": 2470
+          },
+          {
+            "ns": 5412397.0,
+            "allocated_bytes": 1164167,
+            "allocations": 2470
+          }
+        ],
+        "project": [
+          {
+            "ns": 5565798.0,
+            "allocated_bytes": 1894409,
+            "allocations": 2716
+          },
+          {
+            "ns": 5525002.0,
+            "allocated_bytes": 1896339,
+            "allocations": 2716
+          },
+          {
+            "ns": 5505325.0,
+            "allocated_bytes": 1886144,
+            "allocations": 2714
+          },
+          {
+            "ns": 5449317.0,
+            "allocated_bytes": 1881731,
+            "allocations": 2714
+          },
+          {
+            "ns": 5492440.0,
+            "allocated_bytes": 1887152,
+            "allocations": 2715
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 702642.0,
+            "allocated_bytes": 19412,
+            "allocations": 506
+          },
+          {
+            "ns": 703647.0,
+            "allocated_bytes": 19228,
+            "allocations": 506
+          },
+          {
+            "ns": 696294.0,
+            "allocated_bytes": 8148,
+            "allocations": 506
+          },
+          {
+            "ns": 701826.0,
+            "allocated_bytes": 19227,
+            "allocations": 506
+          },
+          {
+            "ns": 699333.0,
+            "allocated_bytes": 19227,
+            "allocations": 506
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          2026704,
+          2040436,
+          2049737,
+          2014860,
+          2031153
+        ],
+        "project": [
+          2191429,
+          2169583,
+          2179286,
+          2189326,
+          2214207
+        ],
+        "serialize": [
+          2360147,
+          2376099,
+          2332069,
+          2359887,
+          2366471
+        ]
+      }
+    },
+    {
+      "id": "a1_sanitize",
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "archive_sha256": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+      "member_sha256": "60996b4e795b0456595486298e4ce0b94216f1f4203fda15fc412f0bdaecc592",
+      "bytes": 691091,
+      "process_ns": {
+        "go": [
+          11437833,
+          11880542,
+          11190542,
+          11923167,
+          10846584,
+          11792375,
+          10668542,
+          11180125,
+          10834083,
+          11226459,
+          10870208,
+          11913416,
+          10819416,
+          12015958,
+          11050417,
+          11212583,
+          10740375,
+          11939791,
+          10851917,
+          11885083
+        ],
+        "python": [
+          33917375,
+          34895167,
+          34407084,
+          33558416,
+          34039625,
+          34332250,
+          33755625,
+          34257125,
+          33673333,
+          34365125,
+          33708083,
+          34091834,
+          34444334,
+          35385584,
+          33781916,
+          37021666,
+          34212083,
+          34437625,
+          34392125,
+          34816667
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          10715136,
+          9945088,
+          10534912
+        ],
+        "python": [
+          22577152,
+          22495232,
+          22478848
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 5472371.0,
+            "allocated_bytes": 1167916,
+            "allocations": 2472
+          },
+          {
+            "ns": 5469770.0,
+            "allocated_bytes": 1171211,
+            "allocations": 2472
+          },
+          {
+            "ns": 5443464.0,
+            "allocated_bytes": 1169444,
+            "allocations": 2471
+          },
+          {
+            "ns": 5412069.0,
+            "allocated_bytes": 1169691,
+            "allocations": 2472
+          },
+          {
+            "ns": 5399004.0,
+            "allocated_bytes": 1165886,
+            "allocations": 2471
+          }
+        ],
+        "project": [
+          {
+            "ns": 5505044.0,
+            "allocated_bytes": 1891414,
+            "allocations": 2716
+          },
+          {
+            "ns": 5503596.0,
+            "allocated_bytes": 1899901,
+            "allocations": 2717
+          },
+          {
+            "ns": 5527026.0,
+            "allocated_bytes": 1893937,
+            "allocations": 2717
+          },
+          {
+            "ns": 5546219.0,
+            "allocated_bytes": 1892472,
+            "allocations": 2716
+          },
+          {
+            "ns": 5545175.0,
+            "allocated_bytes": 1889634,
+            "allocations": 2716
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 701954.0,
+            "allocated_bytes": 19414,
+            "allocations": 506
+          },
+          {
+            "ns": 699167.0,
+            "allocated_bytes": 19227,
+            "allocations": 506
+          },
+          {
+            "ns": 701304.0,
+            "allocated_bytes": 19294,
+            "allocations": 506
+          },
+          {
+            "ns": 710823.0,
+            "allocated_bytes": 19358,
+            "allocations": 506
+          },
+          {
+            "ns": 702825.0,
+            "allocated_bytes": 19227,
+            "allocations": 506
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          2062732,
+          2017026,
+          2022026,
+          2062292,
+          2045440
+        ],
+        "project": [
+          2202225,
+          2182919,
+          2198275,
+          2171171,
+          2170739
+        ],
+        "serialize": [
+          2415265,
+          2420272,
+          2379154,
+          2381287,
+          2357032
+        ]
+      }
+    },
+    {
+      "id": "a1_release",
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "archive_sha256": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+      "member_sha256": "cfd28313024b2b9df5d2fecf9535213d11695db9962b26eec0be32e56e2d6ee3",
+      "bytes": 347371,
+      "process_ns": {
+        "go": [
+          8490084,
+          7626875,
+          7166667,
+          8132625,
+          7626166,
+          8823417,
+          7290750,
+          8362042,
+          7015917,
+          8370292,
+          7376042,
+          7754958,
+          7799500,
+          7793083,
+          7205459,
+          7770042,
+          7145583,
+          8240334,
+          7313834,
+          8264875
+        ],
+        "python": [
+          31053708,
+          31058375,
+          30190416,
+          30902708,
+          31029375,
+          31160875,
+          31242416,
+          31476000,
+          32543792,
+          32780708,
+          30754416,
+          30619083,
+          31002083,
+          30742875,
+          31259542,
+          31669083,
+          30569250,
+          30556625,
+          30477375,
+          30984334
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          8175616,
+          8339456,
+          8142848
+        ],
+        "python": [
+          18300928,
+          18481152,
+          18448384
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 2706195.0,
+            "allocated_bytes": 1073361,
+            "allocations": 252
+          },
+          {
+            "ns": 2712352.0,
+            "allocated_bytes": 1072106,
+            "allocations": 252
+          },
+          {
+            "ns": 2698593.0,
+            "allocated_bytes": 1077191,
+            "allocations": 253
+          },
+          {
+            "ns": 2702051.0,
+            "allocated_bytes": 1075773,
+            "allocations": 253
+          },
+          {
+            "ns": 2699320.0,
+            "allocated_bytes": 1075779,
+            "allocations": 253
+          }
+        ],
+        "project": [
+          {
+            "ns": 2754453.0,
+            "allocated_bytes": 1427614,
+            "allocations": 276
+          },
+          {
+            "ns": 2742962.0,
+            "allocated_bytes": 1427339,
+            "allocations": 276
+          },
+          {
+            "ns": 2750651.0,
+            "allocated_bytes": 1423366,
+            "allocations": 275
+          },
+          {
+            "ns": 2754083.0,
+            "allocated_bytes": 1422251,
+            "allocations": 275
+          },
+          {
+            "ns": 2726779.0,
+            "allocated_bytes": 1427233,
+            "allocations": 276
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 408988.0,
+            "allocated_bytes": 3707,
+            "allocations": 44
+          },
+          {
+            "ns": 404030.0,
+            "allocated_bytes": 3560,
+            "allocations": 44
+          },
+          {
+            "ns": 404167.0,
+            "allocated_bytes": 3588,
+            "allocations": 44
+          },
+          {
+            "ns": 401977.0,
+            "allocated_bytes": 748,
+            "allocations": 44
+          },
+          {
+            "ns": 401394.0,
+            "allocated_bytes": 3569,
+            "allocations": 44
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          841767,
+          818947,
+          848089,
+          828937,
+          831528
+        ],
+        "project": [
+          855799,
+          866075,
+          856028,
+          860868,
+          864642
+        ],
+        "serialize": [
+          984551,
+          897661,
+          947869,
+          941211,
+          941135
+        ]
+      }
+    },
+    {
+      "id": "a1_cpu2_dev",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "member_sha256": "c57a25e3274b54a80b36ff05ae437a8ef544edcf1bbdf194e520722491523242",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "bytes": 756093,
+      "process_ns": {
+        "go": [
+          12421708,
+          12337458,
+          11958417,
+          13068167,
+          12066250,
+          12795083,
+          11359291,
+          12369084,
+          11918584,
+          13044708,
+          12432834,
+          12636083,
+          11941125,
+          12241250,
+          11380375,
+          12630042,
+          12358667,
+          12404709,
+          12336375,
+          12014250
+        ],
+        "python": [
+          34448000,
+          34814417,
+          34300834,
+          35466375,
+          35334209,
+          35992875,
+          35061666,
+          35626791,
+          34392875,
+          35197500,
+          36086125,
+          35605208,
+          36251958,
+          36029542,
+          35124209,
+          36283709,
+          35174750,
+          35460000,
+          34309833,
+          34537709
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          11911168,
+          12320768,
+          12042240
+        ],
+        "python": [
+          24821760,
+          24985600,
+          24952832
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 6018586.0,
+            "allocated_bytes": 1175721,
+            "allocations": 2529
+          },
+          {
+            "ns": 5971118.0,
+            "allocated_bytes": 1175445,
+            "allocations": 2529
+          },
+          {
+            "ns": 6080039.0,
+            "allocated_bytes": 1171519,
+            "allocations": 2528
+          },
+          {
+            "ns": 5847133.0,
+            "allocated_bytes": 1176726,
+            "allocations": 2529
+          },
+          {
+            "ns": 5792595.0,
+            "allocated_bytes": 1171995,
+            "allocations": 2528
+          }
+        ],
+        "project": [
+          {
+            "ns": 5896858.0,
+            "allocated_bytes": 1954328,
+            "allocations": 2777
+          },
+          {
+            "ns": 5955675.0,
+            "allocated_bytes": 1959117,
+            "allocations": 2778
+          },
+          {
+            "ns": 6023171.0,
+            "allocated_bytes": 1965179,
+            "allocations": 2779
+          },
+          {
+            "ns": 6056801.0,
+            "allocated_bytes": 1954177,
+            "allocations": 2777
+          },
+          {
+            "ns": 6036636.0,
+            "allocated_bytes": 1955205,
+            "allocations": 2778
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 736361.0,
+            "allocated_bytes": 23096,
+            "allocations": 519
+          },
+          {
+            "ns": 746592.0,
+            "allocated_bytes": 22879,
+            "allocations": 518
+          },
+          {
+            "ns": 741766.0,
+            "allocated_bytes": 8342,
+            "allocations": 518
+          },
+          {
+            "ns": 745343.0,
+            "allocated_bytes": 8343,
+            "allocations": 518
+          },
+          {
+            "ns": 742810.0,
+            "allocated_bytes": 22878,
+            "allocations": 518
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          2186036,
+          2289796,
+          2236535,
+          2196242,
+          2228883
+        ],
+        "project": [
+          2382215,
+          2276744,
+          2272682,
+          2273365,
+          2272806
+        ],
+        "serialize": [
+          2493754,
+          2475574,
+          2471326,
+          2483178,
+          2572496
+        ]
+      }
+    },
+    {
+      "id": "a1_cpu2_sanitize",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "member_sha256": "4c1c0ee4604ec77e258360ff1f9664d8f7507d8130c72de570eaa73735982c5a",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "bytes": 756477,
+      "process_ns": {
+        "go": [
+          12205125,
+          12064334,
+          11511459,
+          12154459,
+          11780917,
+          11983333,
+          11720416,
+          13000292,
+          12104375,
+          12442875,
+          11522292,
+          12405292,
+          11205041,
+          12545417,
+          11769041,
+          12431291,
+          11951500,
+          12315125,
+          12363458,
+          12179583
+        ],
+        "python": [
+          33558292,
+          33842500,
+          34691542,
+          35647500,
+          34962291,
+          34479667,
+          34192125,
+          35286042,
+          37106458,
+          36942958,
+          35172458,
+          35666042,
+          35126792,
+          36943500,
+          35194459,
+          36317125,
+          35399333,
+          35314625,
+          35520000,
+          36563666
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          10584064,
+          12206080,
+          11878400
+        ],
+        "python": [
+          24985600,
+          25001984,
+          25001984
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 5958439.0,
+            "allocated_bytes": 1167878,
+            "allocations": 2528
+          },
+          {
+            "ns": 5915094.0,
+            "allocated_bytes": 1170871,
+            "allocations": 2528
+          },
+          {
+            "ns": 5944790.0,
+            "allocated_bytes": 1172732,
+            "allocations": 2529
+          },
+          {
+            "ns": 5948910.0,
+            "allocated_bytes": 1171504,
+            "allocations": 2528
+          },
+          {
+            "ns": 5859838.0,
+            "allocated_bytes": 1174599,
+            "allocations": 2529
+          }
+        ],
+        "project": [
+          {
+            "ns": 5993348.0,
+            "allocated_bytes": 1968220,
+            "allocations": 2779
+          },
+          {
+            "ns": 5949842.0,
+            "allocated_bytes": 1963984,
+            "allocations": 2779
+          },
+          {
+            "ns": 5898871.0,
+            "allocated_bytes": 1959092,
+            "allocations": 2778
+          },
+          {
+            "ns": 5977369.0,
+            "allocated_bytes": 1962617,
+            "allocations": 2778
+          },
+          {
+            "ns": 5998259.0,
+            "allocated_bytes": 1960272,
+            "allocations": 2779
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 751714.0,
+            "allocated_bytes": 23190,
+            "allocations": 519
+          },
+          {
+            "ns": 740524.0,
+            "allocated_bytes": 22878,
+            "allocations": 518
+          },
+          {
+            "ns": 745105.0,
+            "allocated_bytes": 22877,
+            "allocations": 518
+          },
+          {
+            "ns": 736632.0,
+            "allocated_bytes": 8342,
+            "allocations": 518
+          },
+          {
+            "ns": 742267.0,
+            "allocated_bytes": 22699,
+            "allocations": 518
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          2199192,
+          2210586,
+          2213097,
+          2210226,
+          2208242
+        ],
+        "project": [
+          2377478,
+          2387590,
+          2367385,
+          2357497,
+          2346056
+        ],
+        "serialize": [
+          2495308,
+          2483435,
+          2474465,
+          2477799,
+          2474954
+        ]
+      }
+    },
+    {
+      "id": "a1_cpu2_release",
+      "testcases": 7,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "member_sha256": "5ecd5697cb757a772809462f4f7e664c93326cecb6f67b9e280345220c09e94f",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "bytes": 347372,
+      "process_ns": {
+        "go": [
+          8316333,
+          8289292,
+          7641917,
+          8321500,
+          7693583,
+          8221833,
+          7627917,
+          8173792,
+          7208250,
+          8248708,
+          8145084,
+          8644250,
+          7487583,
+          8500667,
+          7702750,
+          7838083,
+          7297667,
+          8006500,
+          7557583,
+          8256541
+        ],
+        "python": [
+          31485042,
+          32247791,
+          31689792,
+          32203708,
+          31491333,
+          32245083,
+          31446542,
+          31390875,
+          30529792,
+          31294167,
+          31068875,
+          31734167,
+          31556083,
+          32283000,
+          32158458,
+          31451375,
+          30928375,
+          30944792,
+          31145000,
+          31028000
+        ]
+      },
+      "peak_rss_bytes": {
+        "go": [
+          8273920,
+          8306688,
+          8290304
+        ],
+        "python": [
+          18382848,
+          18333696,
+          18333696
+        ]
+      },
+      "go_in_process": {
+        "parse": [
+          {
+            "ns": 2727654.0,
+            "allocated_bytes": 1074221,
+            "allocations": 253
+          },
+          {
+            "ns": 2694482.0,
+            "allocated_bytes": 1074518,
+            "allocations": 253
+          },
+          {
+            "ns": 2711118.0,
+            "allocated_bytes": 1071799,
+            "allocations": 252
+          },
+          {
+            "ns": 2706090.0,
+            "allocated_bytes": 1072085,
+            "allocations": 252
+          },
+          {
+            "ns": 2700957.0,
+            "allocated_bytes": 1071304,
+            "allocations": 252
+          }
+        ],
+        "project": [
+          {
+            "ns": 2730002.0,
+            "allocated_bytes": 1426767,
+            "allocations": 276
+          },
+          {
+            "ns": 2762208.0,
+            "allocated_bytes": 1421922,
+            "allocations": 275
+          },
+          {
+            "ns": 2750341.0,
+            "allocated_bytes": 1427147,
+            "allocations": 276
+          },
+          {
+            "ns": 2728980.0,
+            "allocated_bytes": 1423356,
+            "allocations": 275
+          },
+          {
+            "ns": 2742998.0,
+            "allocated_bytes": 1425961,
+            "allocations": 276
+          }
+        ],
+        "serialize": [
+          {
+            "ns": 410811.0,
+            "allocated_bytes": 3738,
+            "allocations": 44
+          },
+          {
+            "ns": 407275.0,
+            "allocated_bytes": 3618,
+            "allocations": 44
+          },
+          {
+            "ns": 402621.0,
+            "allocated_bytes": 748,
+            "allocations": 44
+          },
+          {
+            "ns": 404458.0,
+            "allocated_bytes": 3550,
+            "allocations": 44
+          },
+          {
+            "ns": 405601.0,
+            "allocated_bytes": 3618,
+            "allocations": 44
+          }
+        ]
+      },
+      "python_in_process_ns": {
+        "parse": [
+          844639,
+          840307,
+          840710,
+          847114,
+          834372
+        ],
+        "project": [
+          861596,
+          856461,
+          856290,
+          864579,
+          880290
+        ],
+        "serialize": [
+          953546,
+          937772,
+          934469,
+          945893,
+          933856
+        ]
+      }
+    }
+  ],
+  "frozen_replay_ns": [
+    4513017000,
+    4441876500,
+    4371793500
+  ],
+  "combined_validation_ns": [
+    11253727250,
+    11063895250,
+    11059262083
+  ]
+}
