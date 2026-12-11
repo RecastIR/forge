@@ -4,8 +4,10 @@
 Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality
 and independent Windows fixture references passed, but both native differential
 configurations and their mandatory negative-test stage were not run. See the
-[complete third outcome](hosted-qualification-third.md). No retry or further allocation
-is authorized. The exact shared test-only correction is admitted and locally validated;
+[complete third outcome](hosted-qualification-third.md). A subsequent conditional
+failed-job rerun authorization is [blocked at preflight](failed-job-rerun-preflight.md):
+cancelled-job selection and the exclusive allocation window remain unconfirmed.
+No rerun was triggered. The exact shared test-only correction is admitted and locally validated;
 its [provenance and authorization](authorized-correction.md) are retained. The
 [first](hosted-qualification.md) and [second](hosted-qualification-second.md) failed
 allocations remain unchanged. No observations are combined to claim qualification,
@@ -186,7 +188,9 @@ All three authorized ordinary runs have settled. Their failed acceptance and act
 observations are retained separately. Actual main's TOOL.2a research-only merge is
 integrated without changing the 19 approved identities. CPU2 overlapped the second
 run; the third allocation held CPU2 and had no overlapping run. Its exclusive window
-ended at settlement. No retry or further allocation is authorized.
+ended at settlement. The later conditional failed-job rerun remains unconsumed:
+the [preflight record](failed-job-rerun-preflight.md) identifies its job-selection
+limitation and the newly queued CPU2 allocation. No fresh allocation is authorized.
 
 A1.2 still requires successful corrective ordinary qualification and all retained
 ordinary/managed acceptance. Actual native macOS ARM64 baseline/O2 observations and

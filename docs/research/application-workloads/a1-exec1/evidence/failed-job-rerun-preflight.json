@@ -1,0 +1,167 @@
+{
+  "observed_at_utc": "2026-12-11T17:36:52.121254+00:00",
+  "disposition": "blocked at preflight; no failed-job rerun requested",
+  "authority": "One conditional failed-job rerun of workflow 48826002312 only; no fresh allocation, automatic retry, code/contract/validator change, merge or A1.2.",
+  "workflow": {
+    "id": 48826002312,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "trigger": "2d7b497c6855c6593c03584df2385f7980206531"
+  },
+  "source": {
+    "inspected_head": "a4039ccc4bdd6e50d0088b877962d35b47e3110e",
+    "tested_producer": "1da74f031d48a856d1e0f5870c08b13732402725",
+    "corrected_candidate": "e63455745315cb6211de898e6e7d8f78f79464ed",
+    "candidate_and_producer_tree": "e6955a05e2157210a773108e4435f9169f9d896d",
+    "integration_base": "699f6fab47661722377cbd0d5a6c012d49cde258",
+    "documentation_only_changes": [
+      "docs/README.md",
+      "docs/research/application-workloads/a1-exec1/README.md",
+      "docs/research/application-workloads/a1-exec1/evidence/third-hosted-archive.json",
+      "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.sha256",
+      "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.tar.xz",
+      "docs/research/application-workloads/a1-exec1/evidence/third-hosted-run.json",
+      "docs/research/application-workloads/a1-exec1/hosted-qualification-third.md"
+    ],
+    "approved_contracts": 19,
+    "bound_files": 90,
+    "bindings_match": true,
+    "approved_digests": {
+      "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+      "tests/differential/qualification-associations.json": "c2ce7c93f3e3b06524e4ef59e85888c9577b70bfb637546f8214c7c0d3559a73",
+      "tests/differential/qualification-baseline.json": "367fa00ccff10c2d19e9b567910a06f26aa9eabd341dfbe7a04f3c27d71e1fd8"
+    },
+    "imported_path": "tests/differential/reference/test_entry_lifecycle.py",
+    "import_blob": "2edb7d5a838e1f22af4ef0337f7a49328ac05360",
+    "additional_successors_required": false
+  },
+  "capacity": {
+    "service_status": {
+      "indicator": "none",
+      "description": "All Systems Operational"
+    },
+    "actions": [
+      {
+        "id": "br0l2tvcx85d",
+        "name": "Actions",
+        "status": "operational",
+        "created_at": "2019-11-13T18:02:19.432Z",
+        "updated_at": "2026-12-10T17:28:16.168Z",
+        "position": 7,
+        "description": "Workflows, Compute and Orchestration for GitHub Actions",
+        "showcase": true,
+        "start_date": null,
+        "group_id": null,
+        "page_id": "kctbh9vrtdwd",
+        "group": false,
+        "only_show_if_degraded": false
+      }
+    ],
+    "status_page_updated_at": "2026-12-11T16:04:26.618Z",
+    "unresolved_incidents": 0,
+    "limitation": "No live availability or reservation API for the standard hosted macOS ARM64 pool was available. Global operational status is not a pool-capacity confirmation. No probe job allocated."
+  },
+  "reuse": {
+    "policy": "docs/testing.md:154-156; coverage_report.py verify_analysis and hosted_report preserve actual producer attempts within the same workflow ID and revision",
+    "tests": "qualification-reuse-tests.log: three existing regression tests passed",
+    "limitation": "Policy and regression validation only; no new native observation or aggregate acceptance."
+  },
+  "required_fresh_jobs": [
+    "macos-dev",
+    "macos-sanitize",
+    "legacy-windows-capture",
+    "wine-query-capture",
+    "windows-integer-reference",
+    "windows-executable-reference",
+    "regression-gate"
+  ],
+  "eligible_successful_siblings": [
+    "runners",
+    "windows-fixtures",
+    "quality-linux",
+    "macos-presets",
+    "dynamic-tls-windows",
+    "dynamic-tls-wine",
+    "critical-section-windows",
+    "critical-section-wine",
+    "matherr-windows"
+  ],
+  "selection": {
+    "status": "not verified",
+    "documentation": "https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs",
+    "finding": "GitHub documents dependent-job reruns and retained sibling outputs, but the inspected failed-job endpoint and documentation do not explicitly establish inclusion of capacity-cancelled jobs. No API selection preview exists; the signed-out browser exposed no rerun confirmation.",
+    "cancelled_jobs": [
+      {
+        "name": "macos-dev",
+        "id": 150129396600
+      },
+      {
+        "name": "macos-sanitize",
+        "id": 150129396751
+      }
+    ],
+    "consequence": "Do not use a gate-only rerun or claim cancellation is equivalent to failure. No individual-job or full-run substitute was requested."
+  },
+  "scheduling": {
+    "exclusive_window_confirmed": false,
+    "active_runs": [
+      {
+        "id": 48836006383,
+        "status": "queued",
+        "branch": "codex/a1-cpu2-memory-operands",
+        "head": "7c41d58fc68def643dc1d8d7888fa26411bcb1db",
+        "created_at": "2026-12-11T17:25:05Z"
+      }
+    ],
+    "cpu2_head": "7c41d58fc68def643dc1d8d7888fa26411bcb1db",
+    "hold_comment": "https://github.com/RecastIR/forge/pull/107#issuecomment-7629067796",
+    "disposition": "CPU2 allocation hold restated; no CPU2 run cancelled or changed by this task. Maintainer coordination remains required."
+  },
+  "resources": {
+    "new_workflow_attempts": 0,
+    "new_macos_allocations": 0,
+    "new_guest_executions": 0,
+    "automatic_retries": 0,
+    "dedicated_campaigns": 0,
+    "unchanged_historical_totals": {
+      "ordinary_runs": 3,
+      "macos_jobs_requested": 9,
+      "macos_jobs_assigned": 7,
+      "macos_jobs_cancelled_unassigned": 2,
+      "automatic_workflow_retries": 0,
+      "dedicated_experiments": 0,
+      "aggregate_assigned_job_elapsed_seconds": 13806.0,
+      "aggregate_assigned_macos_job_elapsed_seconds": 10989.0,
+      "aggregate_unassigned_macos_queue_seconds": 1802.0,
+      "summed_workflow_elapsed_seconds": 7062.0,
+      "scope": "Resource accounting only; no qualification observations are combined across runs."
+    }
+  },
+  "historical_files_sha256": {
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-archive.json": "ae5dbd2d7e3c822055501e5dc1ad1310c371537f79af0ef732a11a43f5927186",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.sha256": "4fa24ee1f7477dc00a30da40184d3aee0d267c6940cd2c362ad04ac0d3e2f716",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.tar.xz": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-run.json": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-archive.json": "d4690f327b9bad6d278c91eb179f0f26c67cc894dc22a16da97df5579b6f9a94",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.sha256": "a23b533444cd3bfe43c091a28475383ea52247b174581f3cd6332c2898de297a",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.tar.xz": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-run.json": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-archive.json": "0b7987753a49f42e556f50043be7488a55dc0d9404986276ed06ebd5960ac2ab",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.sha256": "c228cf23de395168de0acec746ec6b03ee3f1d288d6863bb3e4e0d9ea56e9123",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.tar.xz": "3ae65b3cbf587cf5de64bd4b793812beb9081fcef659f675e83282efad3143ec",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-run.json": "ced471d45bde8c4f2c40457f3a87d507953dc6684c42e27438861a2490ff5e23",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification.md": "368530747c711a979f982693145eded67bad675f380a1e1827459d87f0e7acc9",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-second.md": "5a114e2f03216736a3f773b847e9ce2207c9c6b3d101d1e878a427953b8737b6",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-third.md": "d58c512b503ad2815a2c8ab571cb9f15034059d0fe4a701b2b9bcb00c9952f94"
+  },
+  "local_validation": {
+    "regression_tests": "3 passed",
+    "structural": "passed",
+    "historical_replay": "passed",
+    "formatting": "passed",
+    "diff_check": "passed",
+    "limitation": "No native re-execution; historical replay is not current native qualification."
+  },
+  "memory_and_resource_safety": "Read-only API/status checks and three existing synthetic validator regressions. No guest backing, activation or process was created; no sanitizer-instrumentation claim. Historical archives and resource records remain unchanged."
+}
