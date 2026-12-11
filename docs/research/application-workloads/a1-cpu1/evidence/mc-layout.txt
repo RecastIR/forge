@@ -1,0 +1,25 @@
+	imull	$65521, %eax, %eax              # <MCInst #1842 IMUL32rri
+                                        #  <MCOperand Reg:EAX>
+                                        #  <MCOperand Reg:EAX>
+                                        #  <MCOperand Imm:65521>>
+                                        # imm = 0xFFF1
+	imull	$65521, %edx, %edx              # <MCInst #1842 IMUL32rri
+                                        #  <MCOperand Reg:EDX>
+                                        #  <MCOperand Reg:EDX>
+                                        #  <MCOperand Imm:65521>>
+                                        # imm = 0xFFF1
+	imull	$4294967295, %ecx, %eax         # <MCInst #1842 IMUL32rri
+                                        #  <MCOperand Reg:EAX>
+                                        #  <MCOperand Reg:ECX>
+                                        #  <MCOperand Imm:4294967295>>
+                                        # imm = 0xFFFFFFFF
+	imull	$2147483648, %ecx, %eax         # <MCInst #1842 IMUL32rri
+                                        #  <MCOperand Reg:EAX>
+                                        #  <MCOperand Reg:ECX>
+                                        #  <MCOperand Imm:2147483648>>
+                                        # imm = 0x80000000
+	imull	$65521, %r10d, %r9d             # <MCInst #1842 IMUL32rri
+                                        #  <MCOperand Reg:R9D>
+                                        #  <MCOperand Reg:R10D>
+                                        #  <MCOperand Imm:65521>>
+                                        # imm = 0xFFF1

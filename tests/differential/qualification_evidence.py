@@ -51,10 +51,10 @@ CONFIGURATIONS = {
                          "profile": "CPU.3a supplementary native Linux x64"},
 }
 for build in ("debug", "release"):
-    for variant in ("baseline", "o2", "wine"):
+    for variant in ("baseline", "o2", "wine", "windows"):
         CONFIGURATIONS[f"differential-{build}-{variant}"] = {
-            "role": "reference" if variant == "wine" else "target",
-            "variant": "reference" if variant == "wine" else variant,
+            "role": "reference" if variant in {"wine", "windows"} else "target",
+            "variant": "reference" if variant in {"wine", "windows"} else variant,
             "profile": f"Ordinary differential {build} fixture / {variant}",
         }
 for preset in ("dev", "sanitize"):
@@ -113,8 +113,11 @@ ORDINARY_OBSERVATIONS = {
                                   "sequence-join-source-preservation", "sequence-join-adc-flags-six"),
     "arithmetic/sequence_stack": ("sequence-stack-call-readback", "sequence-stack-adjacent-slot",
                                    "sequence-stack-adc-result", "sequence-stack-adc-flags-six"),
+    "arithmetic/imul_immediate": ("imul-result32", "imul-zero-extension", "imul-cf-of",
+                                  "imul-source-preservation", "imul-gpr-preservation", "imul-stack-preservation"),
 }
 ORDINARY_LIMITATIONS = {
+    "arithmetic/imul_immediate": "Twenty explicit IMUL32rri vectors and 17 projections per vector; arithmetic undefined flags are excluded. No memory-source or neighboring width/encoding claim.",
     "arithmetic/flag_add": "The ADD destination byte is not returned.",
     "arithmetic/shift_dword": "AF/OF are not observed; zero-count flags use the ordinary fixture's CMP inputs.",
     "arithmetic/observe_add_byte": "Only CL <- CL+DL, its complete RCX parent, RDX source, initialized R8 and six arithmetic flags are projected.",
@@ -317,7 +320,8 @@ def ordinary_cases():
             definition = definitions.get((name, build))
             if definition is None or "blocked_reason" in definition:
                 raise ValueError(f"ordinary qualification case is not enabled: {name}/{build}")
-            for variant in ("baseline", "o2", "wine"):
+            for variant in (("baseline", "o2", "wine", "windows") if name == "arithmetic/imul_immediate"
+                            else ("baseline", "o2", "wine")):
                 configuration = f"differential-{build}-{variant}"
                 configurations[configuration] = {
                     "role": CONFIGURATIONS[configuration]["role"],
@@ -1609,5 +1613,15 @@ def load_hosted_cases(report):
                     native_host=host, fixture_build=fixture_build, binary_sha256=row["binary_sha256"],
                     reference=row["reference"], validated_result_sha256=row["validated_result_sha256"],
                     variant=variant, variant_artifacts=row["variant_artifacts"].get(variant))
+    for build, reference in report.get("imul_windows", {}).items():
+        pilot.require(build in {"debug", "release"} and reference["source_revision"] == revision
+                      and reference["fixture_artifact_id"] in fixture_artifacts,
+                      "IMUL Windows reference differs from ordinary producer")
+        outcome = cases["differential/arithmetic/imul_immediate"]["configurations"][f"differential-{build}-windows"]
+        outcome.update(status="passed", historical_status="passed",
+                       source_applicability={"status": "unchanged", "recorded_revision": revision,
+                                             "target_revision": revision, "scope": list(source_scope)},
+                       reason="Coverage owner reopened native Windows raw streams, exact PE and retired Job evidence.")
+        outcome["provenance"].update(reference)
     pilot.require(len(fixture_artifacts) == 1, "ordinary cases use different fixture artifact publications")
     return cases, metadata

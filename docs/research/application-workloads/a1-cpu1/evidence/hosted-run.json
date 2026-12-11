@@ -1,0 +1,954 @@
+{
+  "scope": "Acceptance record derived from retained source-owner reports, not a new instruction registry or evidence importer.",
+  "approval": {
+    "approved_revision": "ba5ef219f5344266fa62675b62f8e6370e04f00a",
+    "authorization_source": "User instruction in this task, received 2026-12-11",
+    "approval": "Reviewed implementation; all eighteen observation-contract successors; associated twenty-three existing form transitions; new IMUL instruction and observation contracts within documented scopes, conditions and exclusions.",
+    "authorized_execution": "One ordinary hosted qualification run; draft PR; leave unmerged.",
+    "restrictions": [
+      "All eight IMUL execution/reference configurations required",
+      "Exact x86-64.imul.r32-r32-imm32 instruction claim required",
+      "All existing mandatory qualification gates retained",
+      "Preserve local failures and unresolved limitations",
+      "No assertion, reference, process-retirement or budget weakening",
+      "No additional dedicated experiments or automatic retries"
+    ],
+    "transition_inventory_sha256": "148feada852c237ee1ea80fa029c41fba07ba51611a67bee2e4afb9db43e8351",
+    "associations_sha256": "6686bd61367f118fc3833ed2cb252bcbc42c7f21db23527030b82962e909ddb2",
+    "qualification_baseline_sha256": "b64cc255d564e1076e7ac25c3c2919e99f7ac8c0592b5cf3a71a0f29b69ade5d"
+  },
+  "baseline": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "implementation_revision": "f8331d0085618a66e2eba4621494c965ecb94a1e",
+  "approved_branch_head": "ba5ef219f5344266fa62675b62f8e6370e04f00a",
+  "tested_producer": "266b3377029bb005b3edf36969c9b497425c5a00",
+  "owner_run_id": "48685094788-1-266b3377029bb005b3edf36969c9b497425c5a00",
+  "pr": "https://github.com/RecastIR/forge/pull/104",
+  "run": {
+    "id": 48685094788,
+    "attempt": 1,
+    "url": "https://github.com/RecastIR/forge/actions/runs/48685094788",
+    "created_at": "2026-12-11T00:50:30Z",
+    "completed_observed_at": "2026-12-11T01:31:41Z",
+    "conclusion": "success"
+  },
+  "instruction_claim": {
+    "id": "x86-64.imul.r32-r32-imm32",
+    "kind": "instruction",
+    "status": "qualified",
+    "required_obligations": [
+      {
+        "id": "imul32rri.result",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      },
+      {
+        "id": "imul32rri.upper",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      },
+      {
+        "id": "imul32rri.flags",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      },
+      {
+        "id": "imul32rri.source",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      },
+      {
+        "id": "imul32rri.gprs",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      },
+      {
+        "id": "imul32rri.stack",
+        "configurations": {
+          "differential-debug-baseline": "passed",
+          "differential-debug-o2": "passed",
+          "differential-debug-wine": "passed",
+          "differential-debug-windows": "passed",
+          "differential-release-baseline": "passed",
+          "differential-release-o2": "passed",
+          "differential-release-wine": "passed",
+          "differential-release-windows": "passed"
+        }
+      }
+    ]
+  },
+  "selected_claims": [
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "status": "qualified"
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "status": "qualified"
+    }
+  ],
+  "gates": {
+    "ordinary": "passed",
+    "combined": "passed",
+    "negative_tests": "passed",
+    "errors": [],
+    "fixture_count": 94,
+    "enabled_case_count": 76
+  },
+  "original_cpu_failure_control": {
+    "form": "x86-64.mov.ah-dl.leaf",
+    "status": "failed",
+    "outcomes": {
+      "forge-baseline": {
+        "status": "failed",
+        "execution_status": "failed"
+      },
+      "forge-o2": {
+        "status": "missing",
+        "execution_status": "passed"
+      },
+      "unicorn": {
+        "status": "missing",
+        "execution_status": "passed"
+      },
+      "native-windows-x64": {
+        "status": "passed",
+        "execution_status": "passed"
+      },
+      "native-linux-x64": {
+        "status": "missing",
+        "execution_status": null
+      }
+    }
+  },
+  "ctests": {
+    "dev": {
+      "summary": {
+        "name": "(empty)",
+        "tests": "84",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "670",
+        "timestamp": "2026-12-11T01:06:14"
+      },
+      "stages_tsv": "stage\tseconds\texit_code\ndev Debug CMake configure\t6.5\t0\ndev Debug build\t567.2\t0\ndev Debug CTest\t671.1\t0\ndebug\t1246\t0\ndev_oracles\t0\t0\n",
+      "focused": [
+        {
+          "name": "integer_semantics",
+          "classname": "integer_semantics",
+          "time": "0.0454415",
+          "status": "run"
+        },
+        {
+          "name": "compilation_scalability_summary",
+          "classname": "compilation_scalability_summary",
+          "time": "21.8695",
+          "status": "run"
+        },
+        {
+          "name": "windows_differential_runner",
+          "classname": "windows_differential_runner",
+          "time": "5.35643",
+          "status": "run"
+        },
+        {
+          "name": "imul_reference",
+          "classname": "imul_reference",
+          "time": "0.325086",
+          "status": "run"
+        },
+        {
+          "name": "imul_observations",
+          "classname": "imul_observations",
+          "time": "0.0556085",
+          "status": "run"
+        },
+        {
+          "name": "build_config",
+          "classname": "build_config",
+          "time": "533.118",
+          "status": "run"
+        },
+        {
+          "name": "imul_contract",
+          "classname": "imul_contract",
+          "time": "0.179247",
+          "status": "run"
+        },
+        {
+          "name": "lift_contract",
+          "classname": "lift_contract",
+          "time": "0.23235",
+          "status": "run"
+        }
+      ]
+    },
+    "sanitize": {
+      "summary": {
+        "name": "(empty)",
+        "tests": "84",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "1401",
+        "timestamp": "2026-12-11T01:05:12"
+      },
+      "stages_tsv": "stage\tseconds\texit_code\nsanitize Debug CMake configure\t6.7\t0\nsanitize Debug build\t506.2\t0\nsanitize Debug CTest\t1401.3\t0\nsanitize\t1915\t0\nsanitize_oracles\t0\t0\n",
+      "focused": [
+        {
+          "name": "integer_semantics",
+          "classname": "integer_semantics",
+          "time": "0.13128",
+          "status": "run"
+        },
+        {
+          "name": "compilation_scalability_summary",
+          "classname": "compilation_scalability_summary",
+          "time": "24.3",
+          "status": "run"
+        },
+        {
+          "name": "windows_differential_runner",
+          "classname": "windows_differential_runner",
+          "time": "3.93642",
+          "status": "run"
+        },
+        {
+          "name": "imul_reference",
+          "classname": "imul_reference",
+          "time": "0.416636",
+          "status": "run"
+        },
+        {
+          "name": "imul_observations",
+          "classname": "imul_observations",
+          "time": "0.0957239",
+          "status": "run"
+        },
+        {
+          "name": "build_config",
+          "classname": "build_config",
+          "time": "563.309",
+          "status": "run"
+        },
+        {
+          "name": "imul_contract",
+          "classname": "imul_contract",
+          "time": "0.314236",
+          "status": "run"
+        },
+        {
+          "name": "lift_contract",
+          "classname": "lift_contract",
+          "time": "0.483877",
+          "status": "run"
+        }
+      ]
+    }
+  },
+  "hosts": {
+    "dev": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261207.0551.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.3",
+      "os_build": "25G342",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "sanitize": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261130.0538.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.2",
+      "os_build": "25G332",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "presets": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261207.0551.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.3",
+      "os_build": "25G342",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    }
+  },
+  "resources": {
+    "ordinary_runs": 1,
+    "attempts": 1,
+    "macos_allocations": 3,
+    "dedicated_experiments": 0,
+    "automatic_retries": 0,
+    "workflow_elapsed_seconds": 2471.0,
+    "aggregate_job_elapsed_seconds": 6495.0,
+    "aggregate_macos_job_elapsed_seconds": 5403.0,
+    "jobs": [
+      {
+        "name": "windows-fixtures",
+        "job_id": 149645645390,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:32Z",
+        "completed_at": "2026-12-11T00:55:03Z",
+        "elapsed_seconds": 271.0,
+        "runner_name": "GitHub Actions 1000006600",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "name": "dynamic-tls-windows",
+        "job_id": 149645645777,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:32Z",
+        "completed_at": "2026-12-11T00:51:03Z",
+        "elapsed_seconds": 31.0,
+        "runner_name": "GitHub Actions 1000006603",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "name": "matherr-windows",
+        "job_id": 149645645790,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:32Z",
+        "completed_at": "2026-12-11T00:51:02Z",
+        "elapsed_seconds": 30.0,
+        "runner_name": "GitHub Actions 1000006601",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "name": "critical-section-windows",
+        "job_id": 149645645821,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:32Z",
+        "completed_at": "2026-12-11T00:51:02Z",
+        "elapsed_seconds": 30.0,
+        "runner_name": "GitHub Actions 1000006602",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "name": "runners",
+        "job_id": 149645645847,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:34Z",
+        "completed_at": "2026-12-11T00:50:46Z",
+        "elapsed_seconds": 12.0,
+        "runner_name": "GitHub Actions 1000006605",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ]
+      },
+      {
+        "name": "quality-linux",
+        "job_id": 149645645923,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:50:34Z",
+        "completed_at": "2026-12-11T00:52:07Z",
+        "elapsed_seconds": 93.0,
+        "runner_name": "GitHub Actions 1000006604",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ]
+      },
+      {
+        "name": "critical-section-wine",
+        "job_id": 149645911087,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:51:04Z",
+        "completed_at": "2026-12-11T00:52:07Z",
+        "elapsed_seconds": 63.0,
+        "runner_name": "GitHub Actions 1000006606",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "name": "dynamic-tls-wine",
+        "job_id": 149645916218,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:51:06Z",
+        "completed_at": "2026-12-11T00:52:01Z",
+        "elapsed_seconds": 55.0,
+        "runner_name": "GitHub Actions 1000006607",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "name": "macos-presets",
+        "job_id": 149646448174,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:52:11Z",
+        "completed_at": "2026-12-11T01:19:20Z",
+        "elapsed_seconds": 1629.0,
+        "runner_name": "GitHub Actions 1000006608",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "name": "macos-sanitize",
+        "job_id": 149647904282,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:55:06Z",
+        "completed_at": "2026-12-11T01:30:52Z",
+        "elapsed_seconds": 2146.0,
+        "runner_name": "GitHub Actions 1000006609",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "name": "macos-dev",
+        "job_id": 149647904292,
+        "conclusion": "success",
+        "started_at": "2026-12-11T00:55:05Z",
+        "completed_at": "2026-12-11T01:22:13Z",
+        "elapsed_seconds": 1628.0,
+        "runner_name": "GitHub Actions 1000006610",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "name": "windows-integer-reference",
+        "job_id": 149661140144,
+        "conclusion": "success",
+        "started_at": "2026-12-11T01:22:16Z",
+        "completed_at": "2026-12-11T01:23:34Z",
+        "elapsed_seconds": 78.0,
+        "runner_name": "GitHub Actions 1000006621",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "name": "windows-executable-reference",
+        "job_id": 149661140219,
+        "conclusion": "success",
+        "started_at": "2026-12-11T01:22:16Z",
+        "completed_at": "2026-12-11T01:26:55Z",
+        "elapsed_seconds": 279.0,
+        "runner_name": "GitHub Actions 1000006622",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "name": "wine-query-capture",
+        "job_id": 149661140224,
+        "conclusion": "success",
+        "started_at": "2026-12-11T01:22:16Z",
+        "completed_at": "2026-12-11T01:23:16Z",
+        "elapsed_seconds": 60.0,
+        "runner_name": "GitHub Actions 1000006623",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "name": "legacy-windows-capture",
+        "job_id": 149661140460,
+        "conclusion": "success",
+        "started_at": "2026-12-11T01:22:15Z",
+        "completed_at": "2026-12-11T01:22:59Z",
+        "elapsed_seconds": 44.0,
+        "runner_name": "GitHub Actions 1000006620",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "name": "regression-gate",
+        "job_id": 149665214722,
+        "conclusion": "success",
+        "started_at": "2026-12-11T01:30:54Z",
+        "completed_at": "2026-12-11T01:31:40Z",
+        "elapsed_seconds": 46.0,
+        "runner_name": "GitHub Actions 1000006628",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      }
+    ],
+    "limitations": "Job elapsed intervals overlap. They are not CPU time or billed minutes. Whole-job CPU, peak RSS and monetary cost were not measured. Original local resource measurements and failed attempts remain unchanged."
+  },
+  "artifacts": [
+    {
+      "id": 16476457991,
+      "name": "tested-macos-arm64-sanitize-a1",
+      "size_in_bytes": 40115102,
+      "github_digest": "sha256:7fc6ab903570d9081251c0fb945008bb4c86ee7c2f77a77c53e08281dea85fbf",
+      "download_sha256": null,
+      "retained_path": null,
+      "expires_at": "2026-12-18T01:28:50Z"
+    },
+    {
+      "id": 16476441855,
+      "name": "windows-query-observations",
+      "size_in_bytes": 6293,
+      "github_digest": "sha256:0f602874fd861784c3596c49e181b7ee44e390969473dceb64f38070828f8055",
+      "download_sha256": "0f602874fd861784c3596c49e181b7ee44e390969473dceb64f38070828f8055",
+      "retained_path": "artifacts/windows-query-observations",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16476303903,
+      "name": "macos-arm64-differential-debug-a1",
+      "size_in_bytes": 2848141,
+      "github_digest": "sha256:8d6e766c91a4868412b7e15b540a8d3483f6725f67309b967df655843eae7edd",
+      "download_sha256": "8d6e766c91a4868412b7e15b540a8d3483f6725f67309b967df655843eae7edd",
+      "retained_path": "artifacts/macos-arm64-differential-debug-a1",
+      "expires_at": "2026-12-18T01:30:31Z"
+    },
+    {
+      "id": 16476287169,
+      "name": "macos-arm64-differential-negative-a1",
+      "size_in_bytes": 242964,
+      "github_digest": "sha256:50cf5a6f8911e9f1befdcfea3a8fb7d1deffff389c63773fd71c1bd1afab4657",
+      "download_sha256": "50cf5a6f8911e9f1befdcfea3a8fb7d1deffff389c63773fd71c1bd1afab4657",
+      "retained_path": "artifacts/macos-arm64-differential-negative-a1",
+      "expires_at": "2026-12-18T01:22:01Z"
+    },
+    {
+      "id": 16476072907,
+      "name": "entry-lifecycle-inputs",
+      "size_in_bytes": 31148,
+      "github_digest": "sha256:18c40727ae10ff663e7466d466a840cbe58645e27669a7c553a757d1e7588304",
+      "download_sha256": "18c40727ae10ff663e7466d466a840cbe58645e27669a7c553a757d1e7588304",
+      "retained_path": "artifacts/entry-lifecycle-inputs",
+      "expires_at": "2026-12-18T01:18:08Z"
+    },
+    {
+      "id": 16476056576,
+      "name": "windows-crt-abort-observations",
+      "size_in_bytes": 8482,
+      "github_digest": "sha256:9daa84b017757b65362856f68b0bd16f7ee2a1c3694986d0543640f8239b0ba0",
+      "download_sha256": "9daa84b017757b65362856f68b0bd16f7ee2a1c3694986d0543640f8239b0ba0",
+      "retained_path": "artifacts/windows-crt-abort-observations",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16476043076,
+      "name": "cpu3c-target-outcomes-a1",
+      "size_in_bytes": 224026,
+      "github_digest": "sha256:8d1cd63f3f15611a9fe3fdac94047815863f8c6661dea9d390e6fde0f54776d5",
+      "download_sha256": "8d1cd63f3f15611a9fe3fdac94047815863f8c6661dea9d390e6fde0f54776d5",
+      "retained_path": "artifacts/cpu3c-target-outcomes-a1",
+      "expires_at": "2026-12-18T01:17:59Z"
+    },
+    {
+      "id": 16476033015,
+      "name": "abort-inputs",
+      "size_in_bytes": 4030,
+      "github_digest": "sha256:a9b6634f11835159da3820f38934e4d2d567df47e3145d319b2f23fca4c93afa",
+      "download_sha256": "a9b6634f11835159da3820f38934e4d2d567df47e3145d319b2f23fca4c93afa",
+      "retained_path": "artifacts/abort-inputs",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475998228,
+      "name": "query-inputs",
+      "size_in_bytes": 9336,
+      "github_digest": "sha256:974efa3e3066075b898bcdc9d04687cd85f7b28e5ed874435c2f326d2608d914",
+      "download_sha256": "974efa3e3066075b898bcdc9d04687cd85f7b28e5ed874435c2f326d2608d914",
+      "retained_path": "artifacts/query-inputs",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475949539,
+      "name": "wine-query-observations",
+      "size_in_bytes": 5396,
+      "github_digest": "sha256:c4ad9a2ff3cfd2dc5cfad22b83f3d082368ae5ea5dad1e4d33c3b78c3ae76256",
+      "download_sha256": "c4ad9a2ff3cfd2dc5cfad22b83f3d082368ae5ea5dad1e4d33c3b78c3ae76256",
+      "retained_path": "artifacts/wine-query-observations",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475891921,
+      "name": "legacy-windows-observations",
+      "size_in_bytes": 9476,
+      "github_digest": "sha256:3490bd4eeb50c3fb4bcc2b82ba97427646a57f2fda5f3532bd365c6b034cc647",
+      "download_sha256": "3490bd4eeb50c3fb4bcc2b82ba97427646a57f2fda5f3532bd365c6b034cc647",
+      "retained_path": "artifacts/legacy-windows-observations",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475888738,
+      "name": "macos-arm64-differential-release-a1",
+      "size_in_bytes": 2087593,
+      "github_digest": "sha256:074bd93d90ac2f5a392b2e22e0fc075fe2f8c73a007b9c7f1ef4604aa84fb388",
+      "download_sha256": "074bd93d90ac2f5a392b2e22e0fc075fe2f8c73a007b9c7f1ef4604aa84fb388",
+      "retained_path": "artifacts/macos-arm64-differential-release-a1",
+      "expires_at": "2026-12-18T01:19:10Z"
+    },
+    {
+      "id": 16475858562,
+      "name": "executable-reference-inputs",
+      "size_in_bytes": 119523,
+      "github_digest": "sha256:2bbdf76ca508404d9bb8ca65aa82416d5c24a55a693e0fcddfc4ce1f0b37dc73",
+      "download_sha256": "2bbdf76ca508404d9bb8ca65aa82416d5c24a55a693e0fcddfc4ce1f0b37dc73",
+      "retained_path": "artifacts/executable-reference-inputs",
+      "expires_at": "2026-12-18T01:18:02Z"
+    },
+    {
+      "id": 16475841932,
+      "name": "quality-presets-a1",
+      "size_in_bytes": 6029,
+      "github_digest": "sha256:814c256311b4645ef8ee6ae485d04d026f9e7c0bddf87bbc287b3af7ab74451e",
+      "download_sha256": "814c256311b4645ef8ee6ae485d04d026f9e7c0bddf87bbc287b3af7ab74451e",
+      "retained_path": "artifacts/quality-presets-a1",
+      "expires_at": "2026-12-18T01:18:59Z"
+    },
+    {
+      "id": 16475821712,
+      "name": "native-timings-dev-a1",
+      "size_in_bytes": 11074786,
+      "github_digest": "sha256:e21dae666919c0c6ffa4e085ef6a323073b417aa15c42de61aeaad3eaeb9b9ad",
+      "download_sha256": "e21dae666919c0c6ffa4e085ef6a323073b417aa15c42de61aeaad3eaeb9b9ad",
+      "retained_path": "artifacts/native-timings-dev-a1",
+      "expires_at": "2026-12-18T01:17:30Z"
+    },
+    {
+      "id": 16475813454,
+      "name": "cpu3c-reference-inputs-a1",
+      "size_in_bytes": 13104,
+      "github_digest": "sha256:6b0121a95a7f00111ad0e42a4db05d18689b093da42793dd205abe57da4ecee1",
+      "download_sha256": "6b0121a95a7f00111ad0e42a4db05d18689b093da42793dd205abe57da4ecee1",
+      "retained_path": "artifacts/cpu3c-reference-inputs-a1",
+      "expires_at": "2026-12-18T01:17:43Z"
+    },
+    {
+      "id": 16475753838,
+      "name": "diagnostics-presets-a1",
+      "size_in_bytes": 979213,
+      "github_digest": "sha256:59d57ba01543fe6cffa456bf289af29339de6c044273f0aafb4af4fb6466b7ce",
+      "download_sha256": "59d57ba01543fe6cffa456bf289af29339de6c044273f0aafb4af4fb6466b7ce",
+      "retained_path": "artifacts/diagnostics-presets-a1",
+      "expires_at": "2026-12-18T01:19:00Z"
+    },
+    {
+      "id": 16475698744,
+      "name": "tested-macos-arm64-dev-a1",
+      "size_in_bytes": 32154892,
+      "github_digest": "sha256:493e59f23ae7b17d379626b2f0add3e30f10f3104a82f41ec0aeebae3109efd2",
+      "download_sha256": null,
+      "retained_path": null,
+      "expires_at": "2026-12-18T01:17:38Z"
+    },
+    {
+      "id": 16475624110,
+      "name": "regression-coverage",
+      "size_in_bytes": 1182160,
+      "github_digest": "sha256:fbb15687e627cf095e6c3926ffb21822e4cdfe05f7210832bb5c3e6721c60b69",
+      "download_sha256": "fbb15687e627cf095e6c3926ffb21822e4cdfe05f7210832bb5c3e6721c60b69",
+      "retained_path": "artifacts/regression-coverage",
+      "expires_at": "2026-12-18T01:31:35Z"
+    },
+    {
+      "id": 16475473077,
+      "name": "cpu3c-windows-reference-a1",
+      "size_in_bytes": 3503,
+      "github_digest": "sha256:a8b47234670812ae878f6717157935cfa39c75c01e40835a4de9038bf8b554c7",
+      "download_sha256": "a8b47234670812ae878f6717157935cfa39c75c01e40835a4de9038bf8b554c7",
+      "retained_path": "artifacts/cpu3c-windows-reference-a1",
+      "expires_at": "2026-12-18T01:22:40Z"
+    },
+    {
+      "id": 16475267770,
+      "name": "termination-inputs",
+      "size_in_bytes": 13889,
+      "github_digest": "sha256:b00b59ca0620fe5dbd61f5c74af3b9c079efb85c49c597821f61ccab736aa131",
+      "download_sha256": "b00b59ca0620fe5dbd61f5c74af3b9c079efb85c49c597821f61ccab736aa131",
+      "retained_path": "artifacts/termination-inputs",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475264264,
+      "name": "native-timings-sanitize-a1",
+      "size_in_bytes": 32889342,
+      "github_digest": "sha256:e9313d6bd9ac475d9780d7b558115422464cd7bfd71d81246fe5e31a4e2b8462",
+      "download_sha256": "e9313d6bd9ac475d9780d7b558115422464cd7bfd71d81246fe5e31a4e2b8462",
+      "retained_path": "artifacts/native-timings-sanitize-a1",
+      "expires_at": "2026-12-18T01:28:39Z"
+    },
+    {
+      "id": 16475223506,
+      "name": "execution-retirement-windows-a1",
+      "size_in_bytes": 1924,
+      "github_digest": "sha256:aa2e6023c3c162024401bd0ad78aa5fe028c994b0d04b22e568e200f36beed38",
+      "download_sha256": "aa2e6023c3c162024401bd0ad78aa5fe028c994b0d04b22e568e200f36beed38",
+      "retained_path": "artifacts/execution-retirement-windows-a1",
+      "expires_at": "2026-12-18T01:22:42Z"
+    },
+    {
+      "id": 16475183604,
+      "name": "imul-windows-a1",
+      "size_in_bytes": 4854,
+      "github_digest": "sha256:d4f3fd9d610794f60ce68aab3cbd76670c1cd582491d9b540f46247d0e452c44",
+      "download_sha256": "d4f3fd9d610794f60ce68aab3cbd76670c1cd582491d9b540f46247d0e452c44",
+      "retained_path": "artifacts/imul-windows-a1",
+      "expires_at": "2026-12-18T01:22:47Z"
+    },
+    {
+      "id": 16475129254,
+      "name": "wine-crt-stream-observations-a1",
+      "size_in_bytes": 55900,
+      "github_digest": "sha256:9bb91dc194e6ae7eb064229d7f9456c6cf889d4d0c225880c277810b0a66bf2e",
+      "download_sha256": "9bb91dc194e6ae7eb064229d7f9456c6cf889d4d0c225880c277810b0a66bf2e",
+      "retained_path": "artifacts/wine-crt-stream-observations-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16475063961,
+      "name": "windows-crt-stream-observations-a1",
+      "size_in_bytes": 98652,
+      "github_digest": "sha256:e65cd88ff196a0bc40a0cdacb615718ddb0bc5bf4818a446be1e4d572cd800ae",
+      "download_sha256": "e65cd88ff196a0bc40a0cdacb615718ddb0bc5bf4818a446be1e4d572cd800ae",
+      "retained_path": "artifacts/windows-crt-stream-observations-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16474670903,
+      "name": "amsg-observer",
+      "size_in_bytes": 106954,
+      "github_digest": "sha256:9a1c3b0d4d96c8ec00a40b8cc089a46f3d42fb7476f1180399be02c19b239702",
+      "download_sha256": "9a1c3b0d4d96c8ec00a40b8cc089a46f3d42fb7476f1180399be02c19b239702",
+      "retained_path": "artifacts/amsg-observer",
+      "expires_at": "2026-12-18T00:54:57Z"
+    },
+    {
+      "id": 16474559380,
+      "name": "matherr-wine-a1",
+      "size_in_bytes": 1008,
+      "github_digest": "sha256:3d6f4eac60fba024eb6e915a17199be1e47bc34a8527a825b4b8abc1fb4e4aa1",
+      "download_sha256": "3d6f4eac60fba024eb6e915a17199be1e47bc34a8527a825b4b8abc1fb4e4aa1",
+      "retained_path": "artifacts/matherr-wine-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16474341448,
+      "name": "dynamic-tls-windows-a1",
+      "size_in_bytes": 19711,
+      "github_digest": "sha256:8dad527ddbc0c2bd4527c1bf8b5290591ca805d1f31263b46fed032d40e7815f",
+      "download_sha256": "8dad527ddbc0c2bd4527c1bf8b5290591ca805d1f31263b46fed032d40e7815f",
+      "retained_path": "artifacts/dynamic-tls-windows-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16473972673,
+      "name": "matherr-reference-a1",
+      "size_in_bytes": 7854,
+      "github_digest": "sha256:93025eea0222885a87f6d01ef4ae01d8d74f04242dca106108fdf77565593a49",
+      "download_sha256": "93025eea0222885a87f6d01ef4ae01d8d74f04242dca106108fdf77565593a49",
+      "retained_path": "artifacts/matherr-reference-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16473939089,
+      "name": "critical-section-windows-a1",
+      "size_in_bytes": 7022,
+      "github_digest": "sha256:58740f120781700c1eccf8b4fb52e09b88088f78643e6f4db30b7b01ba03963c",
+      "download_sha256": "58740f120781700c1eccf8b4fb52e09b88088f78643e6f4db30b7b01ba03963c",
+      "retained_path": "artifacts/critical-section-windows-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16473679736,
+      "name": "dynamic-tls-wine-a1",
+      "size_in_bytes": 12037,
+      "github_digest": "sha256:e78a5e8389ce6009e6dd2d05b12db581fece6c4e230a37df4f883210577b4831",
+      "download_sha256": "e78a5e8389ce6009e6dd2d05b12db581fece6c4e230a37df4f883210577b4831",
+      "retained_path": "artifacts/dynamic-tls-wine-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    },
+    {
+      "id": 16473509980,
+      "name": "quality-diagnostics-linux",
+      "size_in_bytes": 3379,
+      "github_digest": "sha256:2464f3cfbfec17ee4e43df79625c82310bbf60fa5a7fe674ad7447a4532bf9c4",
+      "download_sha256": "2464f3cfbfec17ee4e43df79625c82310bbf60fa5a7fe674ad7447a4532bf9c4",
+      "retained_path": "artifacts/quality-diagnostics-linux",
+      "expires_at": "2026-12-18T00:52:02Z"
+    },
+    {
+      "id": 16472744343,
+      "name": "windows-x64-inputs",
+      "size_in_bytes": 18697712,
+      "github_digest": "sha256:18698d8e498325ce41e59cc3dab5ad98f2f33edcba4e8d4daa6706e5d3fa6c6f",
+      "download_sha256": "18698d8e498325ce41e59cc3dab5ad98f2f33edcba4e8d4daa6706e5d3fa6c6f",
+      "retained_path": "artifacts/windows-x64-inputs",
+      "expires_at": "2026-12-18T00:54:58Z"
+    },
+    {
+      "id": 16472718973,
+      "name": "critical-section-wine-a1",
+      "size_in_bytes": 944,
+      "github_digest": "sha256:f1969bf930c2f2b9d1ef8953aaf7af51e60895c9a51e507d6b57fc949516ba96",
+      "download_sha256": "f1969bf930c2f2b9d1ef8953aaf7af51e60895c9a51e507d6b57fc949516ba96",
+      "retained_path": "artifacts/critical-section-wine-a1",
+      "expires_at": "2027-03-11T00:50:30Z"
+    }
+  ],
+  "report_sha256": {
+    "coverage.json": "6fc2da40eaeca3b3fa205dab666c643845040b84fcd9925a2cb71a1fa5df7959",
+    "cpu3c-failure-control.json": "6a9fa73b34a692903e8442f10cc2793631e48e65e1745d6770a49501b457d242",
+    "cpu3c-independent.json": "6652d71441baafe4bde84fcde49e73c478aabe0f95897403fb01044dbc0d8591",
+    "cpu3e-memory-events.json": "0cf0263298e75e0d3e20dff03e738a565f498fb552206c2cf2f88d928d9ff606",
+    "qualification.json": "dfad374694fe90f2e5e924d9f31b549ba03f1da92f375037ae6d4a7a2c1050cd"
+  },
+  "publication": "Subsequent records-only commit uses [skip ci] to avoid an unauthorized second allocation. It is not a new tested producer. Approved implementation and bound source hashes remain unchanged."
+}

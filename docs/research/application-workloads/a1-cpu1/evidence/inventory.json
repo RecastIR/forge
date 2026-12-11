@@ -1,0 +1,324 @@
+{
+  "implementation_revision": "f8331d0085618a66e2eba4621494c965ecb94a1e",
+  "implementation_baseline": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "observation_scope": "Static classification and lowering candidate; independent native qualification pending",
+  "observer_sha256": "f9b3839eefb8aa481237a5b3e6660a59c2f85664daf7f11249b0d6d0b8c4f7b5",
+  "workloads": {
+    "Debug": {
+      "pe_sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "root_rva": "0x1530",
+      "selected_sites": 415,
+      "imul_sites": 5,
+      "unrecognized_before": 14,
+      "unrecognized_after": 9,
+      "graph_and_calls": "byte-identical except exact IMUL classifier disposition",
+      "metadata_source": "A1.1 immutable image receipt; rechecked against fresh LLVM and identical PE",
+      "ledger_sha256": "15d306ad7149d0ce0973cc3d805fed9dba5ff8a72a0a8193dd74da3107a15489"
+    },
+    "Release": {
+      "pe_sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+      "root_rva": "0x1530",
+      "selected_sites": 309,
+      "imul_sites": 5,
+      "unrecognized_before": 5,
+      "unrecognized_after": 0,
+      "graph_and_calls": "byte-identical except exact IMUL classifier disposition",
+      "metadata_source": "A1.1 immutable image receipt; rechecked against fresh LLVM and identical PE",
+      "ledger_sha256": "23db7b685c2792b03a09efe2bb01b34913f58360a609627fc9facd45405f2b0a"
+    }
+  },
+  "fixtures": {
+    "debug": {
+      "pe_sha256": "3de0e8dfa4dc07fa0a912b7b3c7bc8333086d1e9be968d1ef70cb8954e53b63a",
+      "root_rva": "0x17e0",
+      "sites": [
+        {
+          "case": "zero-source",
+          "rva": "0x1970",
+          "bytes": "69 c1 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xffffffff"
+        },
+        {
+          "case": "zero-immediate",
+          "rva": "0x1a30",
+          "bytes": "69 c1 00 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x0"
+        },
+        {
+          "case": "positive",
+          "rva": "0x1ae5",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "negative-source",
+          "rva": "0x1ba5",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "negative-immediate",
+          "rva": "0x1c5a",
+          "bytes": "69 c1 fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfffffffd"
+        },
+        {
+          "case": "both-negative",
+          "rva": "0x1d1a",
+          "bytes": "69 c1 fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfffffffd"
+        },
+        {
+          "case": "positive-boundary",
+          "rva": "0x1dcf",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        },
+        {
+          "case": "negative-boundary",
+          "rva": "0x1e8f",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        },
+        {
+          "case": "positive-overflow",
+          "rva": "0x1f44",
+          "bytes": "69 c1 02 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x2"
+        },
+        {
+          "case": "negative-overflow",
+          "rva": "0x2004",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "minimum-negated",
+          "rva": "0x20b9",
+          "bytes": "69 c1 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xffffffff"
+        },
+        {
+          "case": "immediate-sign-bit",
+          "rva": "0x2179",
+          "bytes": "69 c1 00 00 00 80",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x80000000"
+        },
+        {
+          "case": "immediate-positive-full",
+          "rva": "0x222e",
+          "bytes": "69 c1 ff ff ff 7f",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x7fffffff"
+        },
+        {
+          "case": "workload-overflow",
+          "rva": "0x22ee",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "workload-fit",
+          "rva": "0x23a3",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "workload-negative",
+          "rva": "0x2463",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "alias-eax",
+          "rva": "0x2518",
+          "bytes": "69 c0 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, eax, 0xffffffff"
+        },
+        {
+          "case": "alias-edx-workload",
+          "rva": "0x25d8",
+          "bytes": "69 d2 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul edx, edx, 0xfff1"
+        },
+        {
+          "case": "extended-registers",
+          "rva": "0x2698",
+          "bytes": "45 69 ca fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul r9d, r10d, 0xfffffffd"
+        },
+        {
+          "case": "same-low-result",
+          "rva": "0x2759",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        }
+      ]
+    },
+    "release": {
+      "pe_sha256": "d5748e4dd4981e13f6bcb1699e0dc4f37d3d14c8a777d75cc0342a2d248079f8",
+      "root_rva": "0x1580",
+      "sites": [
+        {
+          "case": "zero-source",
+          "rva": "0x1710",
+          "bytes": "69 c1 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xffffffff"
+        },
+        {
+          "case": "zero-immediate",
+          "rva": "0x17d0",
+          "bytes": "69 c1 00 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x0"
+        },
+        {
+          "case": "positive",
+          "rva": "0x1885",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "negative-source",
+          "rva": "0x1945",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "negative-immediate",
+          "rva": "0x19fa",
+          "bytes": "69 c1 fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfffffffd"
+        },
+        {
+          "case": "both-negative",
+          "rva": "0x1aba",
+          "bytes": "69 c1 fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfffffffd"
+        },
+        {
+          "case": "positive-boundary",
+          "rva": "0x1b6f",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        },
+        {
+          "case": "negative-boundary",
+          "rva": "0x1c2f",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        },
+        {
+          "case": "positive-overflow",
+          "rva": "0x1ce4",
+          "bytes": "69 c1 02 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x2"
+        },
+        {
+          "case": "negative-overflow",
+          "rva": "0x1da4",
+          "bytes": "69 c1 03 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x3"
+        },
+        {
+          "case": "minimum-negated",
+          "rva": "0x1e59",
+          "bytes": "69 c1 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xffffffff"
+        },
+        {
+          "case": "immediate-sign-bit",
+          "rva": "0x1f19",
+          "bytes": "69 c1 00 00 00 80",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x80000000"
+        },
+        {
+          "case": "immediate-positive-full",
+          "rva": "0x1fce",
+          "bytes": "69 c1 ff ff ff 7f",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x7fffffff"
+        },
+        {
+          "case": "workload-overflow",
+          "rva": "0x208e",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "workload-fit",
+          "rva": "0x2143",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "workload-negative",
+          "rva": "0x2203",
+          "bytes": "69 c1 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0xfff1"
+        },
+        {
+          "case": "alias-eax",
+          "rva": "0x22b8",
+          "bytes": "69 c0 ff ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, eax, 0xffffffff"
+        },
+        {
+          "case": "alias-edx-workload",
+          "rva": "0x2378",
+          "bytes": "69 d2 f1 ff 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul edx, edx, 0xfff1"
+        },
+        {
+          "case": "extended-registers",
+          "rva": "0x2438",
+          "bytes": "45 69 ca fd ff ff ff",
+          "opcode": "IMUL32rri",
+          "operands": "imul r9d, r10d, 0xfffffffd"
+        },
+        {
+          "case": "same-low-result",
+          "rva": "0x24f9",
+          "bytes": "69 c1 01 00 00 00",
+          "opcode": "IMUL32rri",
+          "operands": "imul eax, ecx, 0x1"
+        }
+      ]
+    }
+  }
+}

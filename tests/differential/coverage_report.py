@@ -672,6 +672,48 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     return report
 
 
+def imul_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
+    """Reopen the additive native reference; ordinary producer validation stays authoritative."""
+    from reference import imul
+
+    try:
+        needs = json.loads(raw_needs, object_pairs_hook=unique_keys)
+        job = needs["windows-integer-reference"]
+        outputs = job["outputs"]
+        require(job["result"] == "success" and outputs["imul_reference_outcome"] == "success",
+                "IMUL native Windows reference stage did not succeed")
+        run_id = outputs["imul_evidence_run_id"]
+        current, producer = RUN_ID.fullmatch(report["run_id"]), RUN_ID.fullmatch(run_id)
+        require(current and producer and current[1] == producer[1]
+                and int(producer[2]) <= int(current[2]) and producer[3] == current[3] == report["revision"],
+                "IMUL native Windows producer identity differs")
+        artifact = outputs["imul_reference_artifact_id"]
+        fixture = needs["windows-fixtures"]["outputs"]["fixture_artifact_id"]
+        require(ARTIFACT_ID.fullmatch(artifact) and ARTIFACT_ID.fullmatch(fixture) and artifact != fixture,
+                "IMUL native Windows artifact identity is invalid")
+        other_artifacts = set()
+        for name, dependency in needs.items():
+            require(isinstance(dependency, dict), "IMUL reference has a malformed producer dependency")
+            for key, value in field(dependency, "outputs", dict).items():
+                if key.endswith("artifact_id") and (name, key) != ("windows-integer-reference", "imul_reference_artifact_id"):
+                    require(isinstance(value, str), "IMUL reference has a malformed artifact identity")
+                    other_artifacts.add(value)
+        require(artifact not in other_artifacts, "IMUL reference reuses another producer artifact")
+        evidence = imul.validate(folder, binaries, report["revision"], run_id, fixture)
+        for config, row in evidence.items():
+            matched = [item for item in report["cases"] if item["fixture_id"] == "arithmetic/imul_immediate"
+                       and item["config"] == config]
+            require(len(matched) == 1 and matched[0]["binary_sha256"] == row["inputs"]["imul_immediate.exe"],
+                    "IMUL reference and ordinary target use different PEs")
+            row.update(run_id=run_id, artifact_id=artifact, fixture_artifact_id=fixture,
+                       source_revision=report["revision"])
+        report["imul_windows"] = evidence
+    except INVALID as error:
+        report["errors"].append(f"IMUL native Windows reference: {error}")
+        report["gate"] = "failed"
+        report["qualification_outcomes"].append(evidence_problem(error, "reference", "imul_windows"))
+
+
 def hosted_qualification(report, required_claims, base_ref=None, *, hosted=True):
     """Consume the owner's live result and apply the existing named-claim gate.
 
@@ -715,11 +757,14 @@ def main():
                         help="emit bounded ordinary qualification from fresh hosted owner validation")
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="require this exact claim through fresh hosted validation; repeat for each claim")
+    parser.add_argument("--imul-windows", type=Path, help="raw native Windows IMUL observation directory")
     args = parser.parse_args()
     run_id = os.environ["FORGE_TEST_RUN_ID"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=diff.SUITE, text=True).strip()
     if args.jobs is not None:
         report = hosted_report(args.jobs, run_id, revision)
+        if args.imul_windows is not None:
+            imul_windows_reference(report, args.jobs, args.imul_windows)
     else:
         jobs = {"differential": args.comparison}
         if args.local_jobs:

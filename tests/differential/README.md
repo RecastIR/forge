@@ -499,3 +499,18 @@ symbol. A profile edit changed the Conan key and regenerated the same
 locked package identity. [Compiler-cache trial](https://github.com/RecastIR/forge/actions/runs/43546000884) · [Cold toolchain validation](https://github.com/RecastIR/forge/actions/runs/43546114845) · [Conan invalidation trial](https://github.com/RecastIR/forge/actions/runs/43547833484)
 
 Repository administrators should require the GitHub Actions check `regression-gate` on `main`, require pull requests and code-owner review, and retain other required checks. The baseline and ownership file designate `@ziflex`. Add a second owner with write access before enforcing owner reviews on baseline changes authored by `@ziflex`. Verify the status check after the first hosted run.
+
+## Exact immediate multiply qualification
+
+`arithmetic/imul_immediate` forces `IMUL32rri` bytes and observes twenty explicit
+boundary cases through seventeen projections each: all fifteen non-stack GPRs,
+CF/OF and unchanged RSP. Undefined arithmetic flags are excluded by architecture;
+the production proof tests reject their consumers. Debug and Release baseline/O2
+ordinary native executions and Wine references remain mandatory. The existing
+Windows integer-reference job additionally captures both exact PEs through the
+existing Job-owned lifecycle launcher. The coverage owner validates raw streams,
+input/producer identities and retirement before associating this native reference.
+No target result or stale summary can substitute for it. See the
+[A1.CPU.1 CPU-D9 record](../../docs/research/application-workloads/a1-cpu1/README.md)
+for the exact instruction claim, restrictions, reviewed-transition candidates and
+current missing evidence. This does not qualify zlib workload execution.

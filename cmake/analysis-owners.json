@@ -362,6 +362,7 @@
   "tests/unit/backend_lifetime.cpp": "platform-sensitive",
   "tests/unit/executable.cpp": "unqualified",
   "tests/unit/input.cpp": "platform-sensitive",
+  "tests/unit/imul.cpp": "platform-sensitive",
   "tests/unit/integer.cpp": "platform-sensitive",
   "tests/unit/lift.cpp": "platform-sensitive",
   "tests/unit/lift_command.cpp": "unqualified",

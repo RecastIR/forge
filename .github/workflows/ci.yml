@@ -847,10 +847,13 @@ jobs:
 
   windows-integer-reference:
     needs: [macos-dev, windows-fixtures]
-    if: ${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || needs.macos-dev.outputs.executable_inputs_artifact_id != '') }}
+    if: ${{ !cancelled() && (needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' || needs.macos-dev.outputs.executable_inputs_artifact_id != '' || needs.windows-fixtures.result == 'success') }}
     runs-on: windows-2022
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
+      imul_reference_outcome: ${{ steps.imul_reference.outcome }}
+      imul_reference_artifact_id: ${{ steps.imul_reference_upload.outputs.artifact-id }}
+      imul_evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
       cpu3c_reference_outcome: ${{ steps.cpu3c_reference.outcome }}
       cpu3c_reference_artifact_id: ${{ steps.cpu3c_reference_upload.outputs.artifact-id }}
     steps:
@@ -919,6 +922,21 @@ jobs:
         with:
           name: amsg-observer
           path: amsg-observer
+      - name: Capture ordinary IMUL on native Windows x64
+        id: imul_reference
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
+        shell: bash
+        env:
+          FORGE_FIXTURE_ARTIFACT_ID: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+        run: python -B tests/differential/reference/imul.py build/fixtures/windows-x64 imul-windows
+      - uses: actions/upload-artifact@v4
+        id: imul_reference_upload
+        if: ${{ !cancelled() && steps.imul_reference.outcome != 'skipped' }}
+        with:
+          name: imul-windows-a${{ github.run_attempt }}
+          path: imul-windows
+          if-no-files-found: error
+          retention-days: 7
       - name: Create a fresh Windows evidence directory
         id: evidence
         if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
@@ -1135,6 +1153,13 @@ jobs:
           artifact-ids: ${{ needs.windows-integer-reference.outputs.cpu3c_reference_artifact_id }}
           merge-multiple: true
           path: build/cpu3c/windows
+      - name: Download native Windows IMUL observations
+        if: ${{ !cancelled() && needs.windows-integer-reference.outputs.imul_reference_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-integer-reference.outputs.imul_reference_artifact_id }}
+          merge-multiple: true
+          path: build/differential/imul-windows
       - name: Qualify independent CPU execution and original failure control
         if: ${{ always() }}
         shell: bash
@@ -1185,6 +1210,8 @@ jobs:
         run: >-
           python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
           --qualification-report build/differential/coverage/qualification.json
+          --imul-windows build/differential/imul-windows
+          --require-qualified x86-64.imul.r32-r32-imm32
           --require-qualified x86-64.observation.differential-flag-add
           --require-qualified x86-64.observation.differential-shift-dword
           --require-qualified x86-64.observation.differential-observe-add-byte

@@ -750,6 +750,16 @@
       "id": "arithmetic/sequence_stack",
       "config": "release",
       "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/imul_immediate",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/imul_immediate",
+      "config": "release",
+      "target": "macos-arm64"
     }
   ]
 }

@@ -3,63 +3,67 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "f7f4493755f431b6174fed77feb00f5f902345a4e8f101704b6a5057bff3a2f5"
+      "contract_sha256": "b169b7e70ea4f02cd9f600718f70af8b72fe29250dbe62bd53dcc83e330009e6"
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "contract_sha256": "5ed7e44a25e1326dee13429a2a8d281e71e99208c1ee51de5efc56b112c47184"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "ce0f21b1c010fff16a98842e014841fc5edcc22cb459006750377e463aa9908c"
+      "contract_sha256": "75ba3697d813bd0cb6c2d548d44cf2280e21424933264c0e6bf1eb38f5a4f1e0"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "f47fe7e0ee734ff3ee9091d3cb5c9ce38f60e24798d3a8c392c8d351b28eb452"
+      "contract_sha256": "27b605c6331016644cb5f21bd807942631fdba3f987b63607bc07d5922496440"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "6bdfa415c6b3440b9d0df8fb229a55bf1494fa85d512ef083a2d418c387fa0c6"
+      "contract_sha256": "cbb81451e877095099436cd58cf2474f55e22a1d45ed6d24ece4c5e37c8ff4aa"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "7a83e2e5c488c0eb6da7315bda0741dc85d179514215e131d326a8f50c2a44f4"
+      "contract_sha256": "5eb975a29fea57517817caf70e2fd45d9682591f54ec4fa9eae4c13f85a883a0"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "9bb75095772c1ebe6ea6c12583b1acec96bac5cf046bb5395a1f5bc7b16d298f"
+      "contract_sha256": "a46e69701c5f251e579415b2177141c958ac9b3365b0458b1039510b03bffdf7"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "320395794a5f8973b25f13c5a5394c858da4817f972378bf3ca235d96f681148"
+      "contract_sha256": "d9ce9bd6e1dbdbf7279424b67941dca12212e1ddaa7c19dbca30bb62e6a4f5cb"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "27a786c7ea6e58deb164143ae0ab41e031b2e87079ca9867c8c61fd731bbfbd9"
+      "contract_sha256": "8307fcb1bb66730b25be750b312cf06bd38e93209ced85ff681b1d303de2d97a"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "7b1da5c70275b8eee12296273c397f2d2e030259e30bda0e587e3d57d30d7e02"
+      "contract_sha256": "d0c0ebc1517948b654f936a8f14be64d9a0324180dd4eaad4febdb7702f4237a"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "acb29fe0c9b1ce3edbc977e695bbb8e93b635d164a02220feda5ddde466b7eda"
+      "contract_sha256": "d28731619efd6da8973ed3d590093afb8b1b17996cfb07f7c3a15e5a3fc26ab7"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "8237d012fdf4558c9eb6aefad78cabf064543bfaea3181dc6461fae3280deddf"
+      "contract_sha256": "5b5e8e60e4b0a7eb3e93506b4b9cc92904eacf2db56a8fe951d92ce2e151f8a9"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "bdfc4bbb1f2349f3306c689f095f681969b877f4eee8510b5af51704a9c4fc22"
+      "contract_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "4fd5764e2eab392c7b171cbcdbd8fd043e51b5e7a0fdf2a83ca71789726acc78"
+      "contract_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "fca9a4a7686b5a05974ab140f9508761c0116c066d59a4530572addb4a93c1b7"
+      "contract_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "932eda727e56825c1c8f6a7cb9a40fcf066ad69efef6937d293bb869fd63b79b"
+      "contract_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -71,31 +75,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "9b3d952aca45f9db8e737c6d682bdc9012c8570af86904d1d2cedd7829355ae2"
+      "contract_sha256": "2ef899daa576b778c024b4a95bd8c0c05690b0c4e54dbfd573562dfc6f4be1c0"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "18e977770e90b4969a0a48567429b8dc573756a0408a602397779c8d96c5448b"
+      "contract_sha256": "185993789b04fa57b09e23cabb18dacc176b095d24d99dedb6de6964e1d246fa"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "0cb23603fbc3b637bf12838cd0092cdc5da0253e31be5d685ed60a16268f52a4"
+      "contract_sha256": "6ab2dbb5c2971983028dc5b47b61723c75006318ba27637eee3ce8a34761d34f"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "9a03708ac36ec57e79effc99639a26c8776203e1dce98774d9577f87b514c9b6"
+      "contract_sha256": "a018e8d79da48cab11483333c061e42b60754c5be4eef3768ff690fe73b88f2f"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "8197a1f5fd2ef2a44c7017d06a71cdbf7f43bd2d35da7ab4e3d47045d0dd776c"
+      "contract_sha256": "ca17cf764db014b3a1bc33e889cd4a315dc94a8dc453ba238b7c261438124655"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "8008265951be4bacb1a05d950ebe5f7daa26656430b33560e2604d649d51a933"
+      "contract_sha256": "c32353350876d8bae0efa50bc3e3626cd21394661c981942d5ddb103408613b8"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "a8efc69f44e2d979718a69d6ab5f73c87d8b7460d95f175b2cbcaf8c15a68267"
+      "contract_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -103,7 +107,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "4a4d037e1b2543d3f554f33faecfb573ba7ab7cbf924f24ef5159e56dee15f97"
+      "contract_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7"
     }
   ],
   "changes": [
@@ -4408,9 +4412,159 @@
       "from_sha256": "1ddcc3f5e17186fa5090287d3a804215f221b8c67f5149c87138090c166babb0",
       "to_sha256": "4a4d037e1b2543d3f554f33faecfb573ba7ab7cbf924f24ef5159e56dee15f97",
       "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "f7f4493755f431b6174fed77feb00f5f902345a4e8f101704b6a5057bff3a2f5",
+      "to_sha256": "b169b7e70ea4f02cd9f600718f70af8b72fe29250dbe62bd53dcc83e330009e6",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "from_sha256": null,
+      "to_sha256": "5ed7e44a25e1326dee13429a2a8d281e71e99208c1ee51de5efc56b112c47184",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "ce0f21b1c010fff16a98842e014841fc5edcc22cb459006750377e463aa9908c",
+      "to_sha256": "75ba3697d813bd0cb6c2d548d44cf2280e21424933264c0e6bf1eb38f5a4f1e0",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "f47fe7e0ee734ff3ee9091d3cb5c9ce38f60e24798d3a8c392c8d351b28eb452",
+      "to_sha256": "27b605c6331016644cb5f21bd807942631fdba3f987b63607bc07d5922496440",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "6bdfa415c6b3440b9d0df8fb229a55bf1494fa85d512ef083a2d418c387fa0c6",
+      "to_sha256": "cbb81451e877095099436cd58cf2474f55e22a1d45ed6d24ece4c5e37c8ff4aa",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "7a83e2e5c488c0eb6da7315bda0741dc85d179514215e131d326a8f50c2a44f4",
+      "to_sha256": "5eb975a29fea57517817caf70e2fd45d9682591f54ec4fa9eae4c13f85a883a0",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "9bb75095772c1ebe6ea6c12583b1acec96bac5cf046bb5395a1f5bc7b16d298f",
+      "to_sha256": "a46e69701c5f251e579415b2177141c958ac9b3365b0458b1039510b03bffdf7",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "320395794a5f8973b25f13c5a5394c858da4817f972378bf3ca235d96f681148",
+      "to_sha256": "d9ce9bd6e1dbdbf7279424b67941dca12212e1ddaa7c19dbca30bb62e6a4f5cb",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "27a786c7ea6e58deb164143ae0ab41e031b2e87079ca9867c8c61fd731bbfbd9",
+      "to_sha256": "8307fcb1bb66730b25be750b312cf06bd38e93209ced85ff681b1d303de2d97a",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "7b1da5c70275b8eee12296273c397f2d2e030259e30bda0e587e3d57d30d7e02",
+      "to_sha256": "d0c0ebc1517948b654f936a8f14be64d9a0324180dd4eaad4febdb7702f4237a",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "acb29fe0c9b1ce3edbc977e695bbb8e93b635d164a02220feda5ddde466b7eda",
+      "to_sha256": "d28731619efd6da8973ed3d590093afb8b1b17996cfb07f7c3a15e5a3fc26ab7",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "8237d012fdf4558c9eb6aefad78cabf064543bfaea3181dc6461fae3280deddf",
+      "to_sha256": "5b5e8e60e4b0a7eb3e93506b4b9cc92904eacf2db56a8fe951d92ce2e151f8a9",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "bdfc4bbb1f2349f3306c689f095f681969b877f4eee8510b5af51704a9c4fc22",
+      "to_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "4fd5764e2eab392c7b171cbcdbd8fd043e51b5e7a0fdf2a83ca71789726acc78",
+      "to_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "fca9a4a7686b5a05974ab140f9508761c0116c066d59a4530572addb4a93c1b7",
+      "to_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "932eda727e56825c1c8f6a7cb9a40fcf066ad69efef6937d293bb869fd63b79b",
+      "to_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "9b3d952aca45f9db8e737c6d682bdc9012c8570af86904d1d2cedd7829355ae2",
+      "to_sha256": "2ef899daa576b778c024b4a95bd8c0c05690b0c4e54dbfd573562dfc6f4be1c0",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "18e977770e90b4969a0a48567429b8dc573756a0408a602397779c8d96c5448b",
+      "to_sha256": "185993789b04fa57b09e23cabb18dacc176b095d24d99dedb6de6964e1d246fa",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "0cb23603fbc3b637bf12838cd0092cdc5da0253e31be5d685ed60a16268f52a4",
+      "to_sha256": "6ab2dbb5c2971983028dc5b47b61723c75006318ba27637eee3ce8a34761d34f",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "9a03708ac36ec57e79effc99639a26c8776203e1dce98774d9577f87b514c9b6",
+      "to_sha256": "a018e8d79da48cab11483333c061e42b60754c5be4eef3768ff690fe73b88f2f",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "8197a1f5fd2ef2a44c7017d06a71cdbf7f43bd2d35da7ab4e3d47045d0dd776c",
+      "to_sha256": "ca17cf764db014b3a1bc33e889cd4a315dc94a8dc453ba238b7c261438124655",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "8008265951be4bacb1a05d950ebe5f7daa26656430b33560e2604d649d51a933",
+      "to_sha256": "c32353350876d8bae0efa50bc3e3626cd21394661c981942d5ddb103408613b8",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "a8efc69f44e2d979718a69d6ab5f73c87d8b7460d95f175b2cbcaf8c15a68267",
+      "to_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4a4d037e1b2543d3f554f33faecfb573ba7ab7cbf924f24ef5159e56dee15f97",
+      "to_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7",
+      "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
     }
   ],
   "observation_contracts": [
+    {
+      "id": "managed.crossing-rejection.a1cpu1.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "active": true
+    },
     {
       "id": "managed.crossing-rejection.ci4c1.v1",
       "case": "managed/crossing-rejection",
@@ -4421,7 +4575,7 @@
       "id": "managed.crossing-rejection.ci5.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "3024aec2aa04592b1e1009f25738c70a45c52d9f30d7b5e6e37924c0bbe1760d",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.crossing-rejection.memg10.v1",
@@ -4484,6 +4638,12 @@
       "active": false
     },
     {
+      "id": "managed.exact-width.a1cpu1.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "active": true
+    },
+    {
       "id": "managed.exact-width.ci4c1.v1",
       "case": "managed/exact-width",
       "contract_sha256": "51de79add20cf86e00b88543496bf7f24e564bebc573ebfe6877d895f7b2776f",
@@ -4493,7 +4653,7 @@
       "id": "managed.exact-width.ci5.v1",
       "case": "managed/exact-width",
       "contract_sha256": "c0c140f6ab39f494b0822b2c3d866ca2067ce25d8b2616ca76a87c5b3f91b92d",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.exact-width.memg10.v1",
@@ -4556,6 +4716,12 @@
       "active": false
     },
     {
+      "id": "managed.prior-store.a1cpu1.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "active": true
+    },
+    {
       "id": "managed.prior-store.ci4c1.v1",
       "case": "managed/prior-store",
       "contract_sha256": "11b93be45bf3e7ebeba713c4f232d20c2f5cce32d3f3de48eb4acd7612ccfe54",
@@ -4565,7 +4731,7 @@
       "id": "managed.prior-store.ci5.v1",
       "case": "managed/prior-store",
       "contract_sha256": "11cecb3088d009776ffd7ad5fe3c68b95e81d14253e25610f59a7e7c509b2847",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.prior-store.memg10.v1",
@@ -4628,6 +4794,12 @@
       "active": false
     },
     {
+      "id": "managed.rep-progress.a1cpu1.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "active": true
+    },
+    {
       "id": "managed.rep-progress.ci4c1.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "8928b2ebc0950228ea0b59f55bba78e7baf6a90788afcfb107c5d3d50e335ce7",
@@ -4637,7 +4809,7 @@
       "id": "managed.rep-progress.ci5.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "67de3af2b0fe8a4447957660773e191f47c3bf88aa727c8b5113d3b0ea6b2dfe",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.rep-progress.memg10.v1",
@@ -4700,6 +4872,12 @@
       "active": false
     },
     {
+      "id": "managed.scalar-faults.a1cpu1.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "active": true
+    },
+    {
       "id": "managed.scalar-faults.ci4c1.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "68edcc3ceaba8d4ffdf00aa041b2bb03cb5ec601674c0338642b7bccb9932583",
@@ -4709,7 +4887,7 @@
       "id": "managed.scalar-faults.ci5.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "3ecd231712a8634508046d55dd5b00d6ddbe65f7259694f2e264976f531e1de8",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.scalar-faults.memg10.v1",
@@ -4772,6 +4950,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.flag_add.build0d3.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "2c054738bbf59366b258bf748eded7aa122847427cfbe497731388adf8c6b399",
@@ -4799,7 +4983,7 @@
       "id": "ordinary.arithmetic.flag_add.ci5.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "776fe7c28b948bec3a75e403bfeb6299b9c97786b244ee0d156779a1fdeb26cf",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
@@ -4904,6 +5088,18 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
+      "case": "differential/arithmetic/imul_immediate",
+      "contract_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_add_byte.build0d3.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "8237eed64716e3df3a365d3f5bf27bcce03614eff7e61978f07ea02aa1b88e47",
@@ -4931,7 +5127,7 @@
       "id": "ordinary.arithmetic.observe_add_byte.ci5.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "cd16edfccb4a703069a5522616b5a60ebd8f81132c671cf9eb47388c08edb8bc",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
@@ -5018,6 +5214,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "e593b6c73850410e2ef44225d8fcbacd46aa9ca3d848bcd2123b611958c7cf49",
@@ -5045,7 +5247,7 @@
       "id": "ordinary.arithmetic.observe_mov_ah.ci5.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "b1030ce6f8660c263325d215816f1d8e95f96354a1e8ea714f75340fe84e716e",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
@@ -5132,6 +5334,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "32784c35593823275df6cd202fab059030cf80e2436942f2e90f862e5b700d9a",
@@ -5159,7 +5367,7 @@
       "id": "ordinary.arithmetic.observe_mov_ax.ci5.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "295efa2edbbf6ef6dcb1198f7151001328ad0aef8dae01fd301ba6505cdc01df",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
@@ -5246,6 +5454,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "30bb7a55ad813c2f4f6eb5bac4d0370b9cc43ac00a4bc40c01a86e93244297be",
@@ -5273,7 +5487,7 @@
       "id": "ordinary.arithmetic.observe_mov_eax.ci5.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "0f4128090d97003dde67807dccfd6fac66d874577200bc426a00a923ed4edfd9",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
@@ -5360,6 +5574,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "9f979ce494ccddf788f384ab2df73e070f25fb4026cd041d8b204b2bb39b0b2c",
@@ -5387,7 +5607,7 @@
       "id": "ordinary.arithmetic.observe_shr_dword.ci5.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "55ffafdbe5df46445ba42ed1311e8f2ece27428aff617d633bf1a93cad58c5c1",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
@@ -5474,6 +5694,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_alias.build0d3.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "1daf725118bb006cf7d07aea467c5ea77847d609cbd43eb2e2ad48852826a546",
@@ -5501,7 +5727,7 @@
       "id": "ordinary.arithmetic.sequence_alias.ci5.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "4486fd7302a5e953ae3371068487f651dff9d6db2d60dd5cb7d16304abf1b40d",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
@@ -5570,6 +5796,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "5a8e32e7251188dd06a12db2191d5d313701121115b19a028fc655272e8da7dd",
@@ -5597,7 +5829,7 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.ci5.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "3a39391693074f870f9e4d32ebed8fbd7256bef286ec4ce7f27cf3be122f7151",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
@@ -5666,6 +5898,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "c18a6eb63812523086c7438f0ce18189af2b053788f97ae6dce4049f726ad5d2",
@@ -5693,7 +5931,7 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.ci5.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "e02fcf6431032070a9fca8a423666de21ac5f379c5ddaf336bb9624d4e49f1aa",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
@@ -5762,6 +6000,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_join.build0d3.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "18b7dcd02f7996776893b30d0a48b3096f2e053a5f85b190d80896eb2e83c570",
@@ -5789,7 +6033,7 @@
       "id": "ordinary.arithmetic.sequence_join.ci5.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "f2ac7e642f1b848445567be291475db44cb21e14d448f0960cce4f7a0583aa8a",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
@@ -5858,6 +6102,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_shift.build0d3.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "d290bac3f47acca4888ba2d48ee18e8400564f5f67e8d73f66f6126d52c2841e",
@@ -5885,7 +6135,7 @@
       "id": "ordinary.arithmetic.sequence_shift.ci5.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "8ef28b6b21f6d891a916a284bb6872925d75ec517a12be89917307d2f9ecc9e3",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
@@ -5954,6 +6204,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.sequence_stack.build0d3.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "99a809a7fb7c9a027afac339f556987ef5db79de375787256a132e825fc1b886",
@@ -5981,7 +6237,7 @@
       "id": "ordinary.arithmetic.sequence_stack.ci5.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "5284c33420f5567e4f92973fe41195ff30f8ecd16efe14ea853110fb0483a23a",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
@@ -6050,6 +6306,12 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.shift_dword.build0d3.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "8231a5b16115b9408f991ed2770ce9d4d08f248bfa1324bc665f2dde546b663b",
@@ -6077,7 +6339,7 @@
       "id": "ordinary.arithmetic.shift_dword.ci5.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "7762f1cc5962d7d83429e7ef2b5ea6a51a9a29584200b6c271e0b9ba97200766",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
@@ -10486,6 +10748,158 @@
       "from_sha256": "d11a4947bc2c83eb10c6075fd463a6013070b0aeeaa2474333b5bca27041a1c2",
       "to_sha256": "7762f1cc5962d7d83429e7ef2b5ea6a51a9a29584200b6c271e0b9ba97200766",
       "reason": "CI.5 replaces the native lift entry with three mandatory fixture-bound groups and validates their fresh execution before producer acceptance. Semantic inputs, observations, configurations and comparisons are preserved."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.ci5.v1",
+      "to_id": "managed.crossing-rejection.a1cpu1.v1",
+      "from_sha256": "3024aec2aa04592b1e1009f25738c70a45c52d9f30d7b5e6e37924c0bbe1760d",
+      "to_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.ci5.v1",
+      "to_id": "managed.exact-width.a1cpu1.v1",
+      "from_sha256": "c0c140f6ab39f494b0822b2c3d866ca2067ce25d8b2616ca76a87c5b3f91b92d",
+      "to_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.ci5.v1",
+      "to_id": "managed.prior-store.a1cpu1.v1",
+      "from_sha256": "11cecb3088d009776ffd7ad5fe3c68b95e81d14253e25610f59a7e7c509b2847",
+      "to_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.ci5.v1",
+      "to_id": "managed.rep-progress.a1cpu1.v1",
+      "from_sha256": "67de3af2b0fe8a4447957660773e191f47c3bf88aa727c8b5113d3b0ea6b2dfe",
+      "to_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.ci5.v1",
+      "to_id": "managed.scalar-faults.a1cpu1.v1",
+      "from_sha256": "3ecd231712a8634508046d55dd5b00d6ddbe65f7259694f2e264976f531e1de8",
+      "to_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.ci5.v1",
+      "to_id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
+      "from_sha256": "776fe7c28b948bec3a75e403bfeb6299b9c97786b244ee0d156779a1fdeb26cf",
+      "to_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
+      "from_sha256": "cd16edfccb4a703069a5522616b5a60ebd8f81132c671cf9eb47388c08edb8bc",
+      "to_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
+      "from_sha256": "b1030ce6f8660c263325d215816f1d8e95f96354a1e8ea714f75340fe84e716e",
+      "to_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
+      "from_sha256": "295efa2edbbf6ef6dcb1198f7151001328ad0aef8dae01fd301ba6505cdc01df",
+      "to_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
+      "from_sha256": "0f4128090d97003dde67807dccfd6fac66d874577200bc426a00a923ed4edfd9",
+      "to_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
+      "from_sha256": "55ffafdbe5df46445ba42ed1311e8f2ece27428aff617d633bf1a93cad58c5c1",
+      "to_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
+      "from_sha256": "4486fd7302a5e953ae3371068487f651dff9d6db2d60dd5cb7d16304abf1b40d",
+      "to_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
+      "from_sha256": "3a39391693074f870f9e4d32ebed8fbd7256bef286ec4ce7f27cf3be122f7151",
+      "to_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
+      "from_sha256": "e02fcf6431032070a9fca8a423666de21ac5f379c5ddaf336bb9624d4e49f1aa",
+      "to_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
+      "from_sha256": "f2ac7e642f1b848445567be291475db44cb21e14d448f0960cce4f7a0583aa8a",
+      "to_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
+      "from_sha256": "8ef28b6b21f6d891a916a284bb6872925d75ec517a12be89917307d2f9ecc9e3",
+      "to_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
+      "from_sha256": "5284c33420f5567e4f92973fe41195ff30f8ecd16efe14ea853110fb0483a23a",
+      "to_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.ci5.v1",
+      "to_id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
+      "from_sha256": "7762f1cc5962d7d83429e7ef2b5ea6a51a9a29584200b6c271e0b9ba97200766",
+      "to_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation."
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
+      "to_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
+      "reason": "Initial exact IMUL32rri observer contract; review pending. Both Debug and Release, baseline/O2, Wine and native Windows references are required."
     }
   ]
 }

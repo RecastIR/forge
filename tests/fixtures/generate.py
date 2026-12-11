@@ -633,6 +633,7 @@ entry:
         image("arithmetic.exe", (sources / "arithmetic.s").read_text(),
               exports=["entry", "product", "expr", "low_product", "select_signed", "select_unsigned",
                        "equal", "immediates", "zero64", "zero32"])
+        image("imul.exe", (sources / "imul.s").read_text())
         image("minimal.exe")
         image("Physics.DLL")
         image("metadata.exe", metadata, [("Physics.DLL", "Named"), ("Physics.DLL", "ByOrdinal"),

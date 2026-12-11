@@ -1,0 +1,450 @@
+{
+  "scope": "Measured wrapper elapsed times for the listed task subprocesses, which can overlap. CPU/RSS are observed RUSAGE_CHILDREN totals and can include earlier commands inherited from the same exec shell; do not sum them or treat every row as an isolated-command CPU/RSS measurement. Docker daemon CPU/RSS and whole-task elapsed time were not measured. Failed attempts are retained.",
+  "hosted_allocations": 0,
+  "records": [
+    {
+      "label": "core-build4",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-dev",
+        "--target",
+        "imul_contract",
+        "a1_static_observer",
+        "-j3"
+      ],
+      "exit_code": 0,
+      "seconds": 11.801616482999862,
+      "user_seconds": 13.424729,
+      "system_seconds": 7.051087,
+      "peak_rss_kib": 570456
+    },
+    {
+      "label": "forge-core-build3",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-dev",
+        "--target",
+        "imul_contract",
+        "integer_semantics",
+        "lift_contract",
+        "-j3"
+      ],
+      "exit_code": 0,
+      "seconds": 77.57947563300002,
+      "user_seconds": 187.616234,
+      "system_seconds": 29.365524,
+      "peak_rss_kib": 719868
+    },
+    {
+      "label": "imul-core-tests",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-dev",
+        "-R",
+        "^(imul_contract|integer_semantics|lift_contract|imul_observations)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "seconds": 5.936111116999996,
+      "user_seconds": 3.28651,
+      "system_seconds": 2.562431,
+      "peak_rss_kib": 66932
+    },
+    {
+      "label": "imul-core-tests2",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-dev",
+        "-R",
+        "^(imul_contract|integer_semantics|lift_contract|imul_observations)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "seconds": 6.6916097900000295,
+      "user_seconds": 3.579297,
+      "system_seconds": 2.999665,
+      "peak_rss_kib": 67340
+    },
+    {
+      "label": "imul-final-tests",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-dev",
+        "-R",
+        "^(integer_semantics|imul_contract|lift_contract|imul_observations|imul_reference|instruction_qualification.*|differential_coverage|architectural_observations|sequence_observations|windows_fixture_manifests|windows_fixture_manifest_validation|windows_fixture_shape|unicorn_reference_reset|windows_differential_runner|build_config|build_provisioning|cpp_style)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "seconds": 329.6008502560003,
+      "user_seconds": 412.074862,
+      "system_seconds": 73.75593,
+      "peak_rss_kib": 570576
+    },
+    {
+      "label": "imul-focused-lint-final",
+      "command": [
+        "python3",
+        "-B",
+        "cmake/lint.py",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/include",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin/clang-tidy",
+        "-p",
+        "build/tmp/core-dev",
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp",
+        "tests/unit/integer.cpp",
+        "tests/unit/imul.cpp"
+      ],
+      "exit_code": 0,
+      "seconds": 65.29901880099987,
+      "user_seconds": 107.625713,
+      "system_seconds": 7.73724,
+      "peak_rss_kib": 630376
+    },
+    {
+      "label": "imul-focused-lint",
+      "command": [
+        "python3",
+        "-B",
+        "cmake/lint.py",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/include",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin/clang-tidy",
+        "-p",
+        "build/tmp/core-dev",
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp",
+        "tests/unit/integer.cpp",
+        "tests/unit/imul.cpp"
+      ],
+      "exit_code": 1,
+      "seconds": 49.08480114400004,
+      "user_seconds": 102.671931,
+      "system_seconds": 21.791907,
+      "peak_rss_kib": 629880
+    },
+    {
+      "label": "imul-focused-lint2",
+      "command": [
+        "python3",
+        "-B",
+        "cmake/lint.py",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/include",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin/clang-tidy",
+        "-p",
+        "build/tmp/core-dev",
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp",
+        "tests/unit/integer.cpp",
+        "tests/unit/imul.cpp"
+      ],
+      "exit_code": 0,
+      "seconds": 60.768977896000024,
+      "user_seconds": 122.298437,
+      "system_seconds": 12.607118,
+      "peak_rss_kib": 629760
+    },
+    {
+      "label": "imul-history-reviewed",
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--base-ref",
+        "cc558b9006bb65249f23e8e842377638cc35475d",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "seconds": 4.179616855999939,
+      "user_seconds": 2.570848,
+      "system_seconds": 1.627346,
+      "peak_rss_kib": 38756
+    },
+    {
+      "label": "imul-local-native",
+      "command": [
+        "python3",
+        "/tmp/check_imul_native.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.085248078999939,
+      "user_seconds": 0.755529,
+      "system_seconds": 0.305013,
+      "peak_rss_kib": 50548
+    },
+    {
+      "label": "imul-local-native2",
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/application-workloads/a1-cpu1/local_native.py",
+        "--llvm",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin",
+        "--core",
+        "build/tmp/core-dev",
+        "--output",
+        "build/tmp/imul-validation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4040123909999238,
+      "user_seconds": 1.083399,
+      "system_seconds": 0.358581,
+      "peak_rss_kib": 51176
+    },
+    {
+      "label": "imul-proof-lint-reviewed",
+      "command": [
+        "python3",
+        "-B",
+        "cmake/lint.py",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/include",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin/clang-tidy",
+        "-p",
+        "build/tmp/core-dev",
+        "tests/unit/imul.cpp"
+      ],
+      "exit_code": 0,
+      "seconds": 18.518297492999864,
+      "user_seconds": 15.547765,
+      "system_seconds": 2.937729,
+      "peak_rss_kib": 515440
+    },
+    {
+      "label": "imul-reference-reprovision",
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/fixture_images.py",
+        "--provision"
+      ],
+      "exit_code": 1,
+      "seconds": 54.308091890000014,
+      "user_seconds": 0.734517,
+      "system_seconds": 0.535938,
+      "peak_rss_kib": 39168
+    },
+    {
+      "label": "imul-reviewed-native",
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/application-workloads/a1-cpu1/local_native.py",
+        "--llvm",
+        "/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin",
+        "--core",
+        "build/tmp/core-dev",
+        "--output",
+        "build/tmp/imul-validation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4175601639999513,
+      "user_seconds": 48.62943,
+      "system_seconds": 15.360063,
+      "peak_rss_kib": 570652
+    },
+    {
+      "label": "imul-reviewed-sanitize",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-sanitize",
+        "-R",
+        "^(imul_contract|integer_semantics|lift_contract|imul_observations|imul_reference)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 7.588373255999613,
+      "user_seconds": 4.105124,
+      "system_seconds": 3.322106,
+      "peak_rss_kib": 95308
+    },
+    {
+      "label": "imul-reviewed-tests",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-dev",
+        "-R",
+        "^(integer_semantics|imul_contract|lift_contract|imul_observations|imul_reference|instruction_qualification.*|differential_coverage|architectural_observations|sequence_observations|windows_fixture_manifests|windows_fixture_manifest_validation|windows_fixture_shape|unicorn_reference_reset)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 46.75891484600015,
+      "user_seconds": 37.988173,
+      "system_seconds": 8.565587,
+      "peak_rss_kib": 66868
+    },
+    {
+      "label": "imul-sanitize-build",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-sanitize",
+        "--target",
+        "imul_contract",
+        "integer_semantics",
+        "lift_contract",
+        "-j3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.46375635799995507,
+      "user_seconds": 0.734714,
+      "system_seconds": 0.43665899999999996,
+      "peak_rss_kib": 17148
+    },
+    {
+      "label": "imul-sanitize-build2",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-sanitize",
+        "--target",
+        "imul_contract",
+        "integer_semantics",
+        "lift_contract",
+        "-j3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.21195514299984097,
+      "user_seconds": 0.7886219999999999,
+      "system_seconds": 0.528349,
+      "peak_rss_kib": 22076
+    },
+    {
+      "label": "imul-sanitize-build3",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-sanitize",
+        "--target",
+        "imul_contract",
+        "integer_semantics",
+        "lift_contract",
+        "-j3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.14032019400019635,
+      "user_seconds": 3.7783759999999997,
+      "system_seconds": 5.153046,
+      "peak_rss_kib": 1180860
+    },
+    {
+      "label": "imul-sanitize-build4",
+      "command": [
+        "cmake",
+        "--build",
+        "build/tmp/core-sanitize",
+        "--target",
+        "imul_contract",
+        "integer_semantics",
+        "lift_contract",
+        "-j3"
+      ],
+      "exit_code": 0,
+      "seconds": 157.64798155500011,
+      "user_seconds": 294.322588,
+      "system_seconds": 44.568202,
+      "peak_rss_kib": 837224
+    },
+    {
+      "label": "imul-sanitize-tests",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-sanitize",
+        "-R",
+        "^(imul_contract|integer_semantics|lift_contract|imul_observations|imul_reference)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "seconds": 8.280414952999763,
+      "user_seconds": 6.050365,
+      "system_seconds": 4.068038,
+      "peak_rss_kib": 95208
+    },
+    {
+      "label": "imul-sanitize-tests2",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/tmp/core-sanitize",
+        "-R",
+        "^(imul_contract|integer_semantics|lift_contract|imul_observations|imul_reference)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 9.324128442999609,
+      "user_seconds": 5.218805,
+      "system_seconds": 4.004525,
+      "peak_rss_kib": 95804
+    },
+    {
+      "label": "imul-wine-debug",
+      "command": [
+        "./tools/run-windows-references.sh",
+        "--config",
+        "debug",
+        "--fixture",
+        "arithmetic/imul_immediate"
+      ],
+      "exit_code": 1,
+      "seconds": 21.389896158000056,
+      "user_seconds": 0.41979,
+      "system_seconds": 0.20740899999999998,
+      "peak_rss_kib": 27392
+    },
+    {
+      "label": "imul-wine-debug2",
+      "command": [
+        "./tools/run-windows-references.sh",
+        "--config",
+        "debug",
+        "--fixture",
+        "arithmetic/imul_immediate"
+      ],
+      "exit_code": 1,
+      "seconds": 33.455894300999944,
+      "user_seconds": 0.29046,
+      "system_seconds": 0.247971,
+      "peak_rss_kib": 27392
+    },
+    {
+      "label": "imul-wine-release",
+      "command": [
+        "./tools/run-windows-references.sh",
+        "--config",
+        "release",
+        "--fixture",
+        "arithmetic/imul_immediate"
+      ],
+      "exit_code": 1,
+      "seconds": 0.08969294899998204,
+      "user_seconds": 0.525174,
+      "system_seconds": 0.257832,
+      "peak_rss_kib": 27392
+    },
+    {
+      "label": "imul-wine-release2",
+      "command": [
+        "./tools/run-windows-references.sh",
+        "--config",
+        "release",
+        "--fixture",
+        "arithmetic/imul_immediate"
+      ],
+      "exit_code": 1,
+      "seconds": 25.909028660999866,
+      "user_seconds": 0.632118,
+      "system_seconds": 0.470367,
+      "peak_rss_kib": 27392
+    }
+  ]
+}

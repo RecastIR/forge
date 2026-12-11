@@ -532,5 +532,12 @@
     "export": "sequence_stack",
     "signature": "i64(i64,i64)",
     "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/imul_immediate",
+    "scope": "function",
+    "export": "imul_immediate",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
   }
 ]

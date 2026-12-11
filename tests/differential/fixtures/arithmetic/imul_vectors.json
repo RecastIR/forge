@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "initial_registers": {
+    "rax": "8796a5b4c3d2e100",
+    "rcx": "8796a5b4c3d3e201",
+    "rdx": "8796a5b4c3d4e302",
+    "rbx": "8796a5b4c3d5e403",
+    "rbp": "8796a5b4c3d6e504",
+    "rsi": "8796a5b4c3d7e605",
+    "rdi": "8796a5b4c3d8e706",
+    "r8": "8796a5b4c3d9e807",
+    "r9": "8796a5b4c3dae908",
+    "r10": "8796a5b4c3dbea09",
+    "r11": "8796a5b4c3dceb0a",
+    "r12": "8796a5b4c3ddec0b",
+    "r13": "8796a5b4c3deed0c",
+    "r14": "8796a5b4c3dfee0d",
+    "r15": "8796a5b4c3e0ef0e"
+  },
+  "projections": [
+    "rax",
+    "rcx",
+    "rdx",
+    "rbx",
+    "rbp",
+    "rsi",
+    "rdi",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "cf-of",
+    "stack-preserved"
+  ],
+  "vectors": [
+    {
+      "id": "zero-source",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400000000",
+      "immediate": "ffffffff",
+      "result": "00000000",
+      "overflow": false,
+      "prior_overflow": false
+    },
+    {
+      "id": "zero-immediate",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344ffffffff",
+      "immediate": "00000000",
+      "result": "00000000",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "positive",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400000007",
+      "immediate": "00000003",
+      "result": "00000015",
+      "overflow": false,
+      "prior_overflow": false
+    },
+    {
+      "id": "negative-source",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344fffffff9",
+      "immediate": "00000003",
+      "result": "ffffffeb",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "negative-immediate",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400000007",
+      "immediate": "fffffffd",
+      "result": "ffffffeb",
+      "overflow": false,
+      "prior_overflow": false
+    },
+    {
+      "id": "both-negative",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344fffffff9",
+      "immediate": "fffffffd",
+      "result": "00000015",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "positive-boundary",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "112233447fffffff",
+      "immediate": "00000001",
+      "result": "7fffffff",
+      "overflow": false,
+      "prior_overflow": false
+    },
+    {
+      "id": "negative-boundary",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334480000000",
+      "immediate": "00000001",
+      "result": "80000000",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "positive-overflow",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334440000000",
+      "immediate": "00000002",
+      "result": "80000000",
+      "overflow": true,
+      "prior_overflow": false
+    },
+    {
+      "id": "negative-overflow",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344c0000000",
+      "immediate": "00000003",
+      "result": "40000000",
+      "overflow": true,
+      "prior_overflow": true
+    },
+    {
+      "id": "minimum-negated",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334480000000",
+      "immediate": "ffffffff",
+      "result": "80000000",
+      "overflow": true,
+      "prior_overflow": false
+    },
+    {
+      "id": "immediate-sign-bit",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400000001",
+      "immediate": "80000000",
+      "result": "80000000",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "immediate-positive-full",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400000002",
+      "immediate": "7fffffff",
+      "result": "fffffffe",
+      "overflow": true,
+      "prior_overflow": false
+    },
+    {
+      "id": "workload-overflow",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400010000",
+      "immediate": "0000fff1",
+      "result": "fff10000",
+      "overflow": true,
+      "prior_overflow": true
+    },
+    {
+      "id": "workload-fit",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "1122334400008000",
+      "immediate": "0000fff1",
+      "result": "7ff88000",
+      "overflow": false,
+      "prior_overflow": false
+    },
+    {
+      "id": "workload-negative",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344ffffffff",
+      "immediate": "0000fff1",
+      "result": "ffff000f",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "alias-eax",
+      "destination": "rax",
+      "source": "rax",
+      "source_value": "1122334480000000",
+      "immediate": "ffffffff",
+      "result": "80000000",
+      "overflow": true,
+      "prior_overflow": false
+    },
+    {
+      "id": "alias-edx-workload",
+      "destination": "rdx",
+      "source": "rdx",
+      "source_value": "aabbccdd00008000",
+      "immediate": "0000fff1",
+      "result": "7ff88000",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "extended-registers",
+      "destination": "r9",
+      "source": "r10",
+      "source_value": "aabbccddfffffff9",
+      "immediate": "fffffffd",
+      "result": "00000015",
+      "overflow": false,
+      "prior_overflow": true
+    },
+    {
+      "id": "same-low-result",
+      "destination": "rax",
+      "source": "rcx",
+      "source_value": "11223344c3d2e100",
+      "immediate": "00000001",
+      "result": "c3d2e100",
+      "overflow": false,
+      "prior_overflow": true
+    }
+  ]
+}

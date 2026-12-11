@@ -88,7 +88,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 25)
+        self.assertEqual(len(cases), 26)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -152,7 +152,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 25)
+        self.assertEqual(len(structural), 26)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -323,8 +323,8 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
         self.assertEqual(metadata["target_revision"], report["revision"])
         self.assertFalse(metadata["incomplete"])
         for name, case in cases.items():
-            for outcome in case["configurations"].values():
-                expected = "passed" if name.startswith("differential/") else "missing"
+            for configuration, outcome in case["configurations"].items():
+                expected = "passed" if name.startswith("differential/") and not configuration.endswith("-windows") else "missing"
                 self.assertEqual(outcome["status"], expected)
                 if expected == "passed":
                     self.assertEqual(outcome["provenance"]["source_revision"], report["revision"])
@@ -360,7 +360,9 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             if form["kind"] == "instruction" or form["id"] in {
                     "x86-64.sequence.cmp-mov-lea-jb.leaf", "x86-64.observation.stack-overlap-readback.leaf"}:
                 self.assertNotEqual(form["status"], "qualified", form["id"])
-                if form["admission"]["status"] != "unsupported":
+                if form["id"] == "x86-64.imul.r32-r32-imm32":
+                    self.assertEqual(form["status"], "partial")
+                elif form["admission"]["status"] != "unsupported":
                     self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
                                         for row in form["obligations"]), form["id"])
 
@@ -1139,6 +1141,7 @@ class IndependentContractAcceptanceTests(unittest.TestCase):
         self.assertEqual(workflow.count("--require-independent-contract v3"), 2)
         self.assertEqual(workflow.count("--require-control --require-contract v3"), 2)
         self.assertEqual(re.findall(r"--require-qualified ([^\s]+)", workflow), [
+            "x86-64.imul.r32-r32-imm32",
             "x86-64.observation.differential-flag-add",
             "x86-64.observation.differential-shift-dword",
             "x86-64.observation.differential-observe-add-byte",
