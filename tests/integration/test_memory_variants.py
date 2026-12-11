@@ -6,6 +6,7 @@ The optional optimizer control runs the installed LLVM opt and retains its real 
 """
 
 import importlib.util
+from collections import Counter
 import os
 from pathlib import Path
 import shutil
@@ -241,7 +242,8 @@ class ReferenceCallerIsolation(unittest.TestCase):
                         return {"synthetic_path": name}
 
                     def begin(self, family, selected):
-                        record = {"definition": selected, "synthetic_target_completed": False}
+                        record = {"family": family, "definition": selected,
+                                  "synthetic_target_completed": False}
                         self.records.append(record)
                         return record
 
@@ -278,7 +280,12 @@ class ReferenceCallerIsolation(unittest.TestCase):
                 self.assertEqual(result.errors, [])
                 self.assertEqual(result.skipped, [])
                 validate.assert_called_once_with(captured, required_schema=reference.SCHEMA)
-                self.assertEqual(len(target_calls), 14)
+                expected_groups = {"scalar-faults": 2, "exact-width": 4, "prior-store": 2,
+                                   "rep-progress": 4, "crossing-rejection": 2,
+                                   "memory-and32mi": 3, "memory-cmp32mr": 3, "memory-cmp32mi": 3,
+                                   "memory-cmp64mi32": 3, "memory-or32rm": 3}
+                self.assertEqual(Counter(row["family"] for row in recorders[0].records), expected_groups)
+                self.assertEqual(len(target_calls), sum(expected_groups.values()))
                 self.assertTrue(all(row["synthetic_target_completed"] for row in recorders[0].records))
                 self.assertTrue(recorders[0].data["capture_complete"])
                 self.assertIs(recorders[0].data["reference"], captured)

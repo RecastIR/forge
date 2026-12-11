@@ -95,7 +95,12 @@ class ReviewedManagedScope(unittest.TestCase):
         active = {row["case"]: records[row["observation_contract"]] for form in document["forms"]
                   for row in form["associations"] if row["case"].startswith("managed/")}
         required = set(owner.SOURCE_PATHS) | set(reference.SOURCE_PATHS)
-        self.assertEqual(len(active), 5)
+        original_cases = {records[identifier]["case"] for identifier in ORIGINAL_CONTRACTS}
+        instruction_cases = {"managed/memory-" + form for form in
+                             ("and32mi", "cmp32mr", "cmp32mi", "cmp64mi32", "or32rm")}
+        self.assertEqual(set(active), original_cases | instruction_cases)
+        for case, successor in active.items():
+            self.assertTrue(required <= successor["sources"].keys(), case)
         historical = {**ORIGINAL_CONTRACTS, **PUBLISHED_V2_CONTRACTS, **PUBLISHED_V3_CONTRACTS,
                       **PUBLISHED_V4_CONTRACTS}
         for identifier, expected in historical.items():
@@ -294,13 +299,23 @@ class CommittedManagedDependencies(unittest.TestCase):
         from test_memory_event_reference import retained_fixtures
 
         fixtures, _ = retained_fixtures(self.root / "retained-fixtures")
+        # These retained PEs predate the memory-operand exports. Exercise their
+        # original reference inventory through the copied, changed source owner.
+        capture_original = """import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from memory_event_reference import capture
+report = capture(Path(sys.argv[2]), Path(sys.argv[3]), memory_operands=False)
+Path(sys.argv[4]).write_text(json.dumps(report))
+sys.exit(0 if report['status'] == 'passed' else 1)
+"""
         for name in DEPENDENCIES[:2]:
             with self.subTest(source=name):
                 revision = self.change(name)
                 output = self.root / "fresh-reference.json"
                 result = subprocess.run(
-                    [sys.executable, "-B", str(self.root / "tests/integration/memory_event_reference.py"),
-                     "--fixtures", str(fixtures), "--readobj", str(READOBJ), "--output", str(output)],
+                    [sys.executable, "-B", "-c", capture_original,
+                     str(self.root / "tests/integration"), str(fixtures), str(READOBJ), str(output)],
                     capture_output=True, text=True, timeout=30)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 captured = json.loads(output.read_bytes())

@@ -366,6 +366,7 @@
   "tests/unit/integer.cpp": "platform-sensitive",
   "tests/unit/lift.cpp": "platform-sensitive",
   "tests/unit/lift_command.cpp": "unqualified",
+  "tests/unit/memory_operands.cpp": "platform-sensitive",
   "tests/unit/native_abi.cpp": "platform-sensitive",
   "tests/unit/recovery.cpp": "platform-sensitive",
   "tests/unit/runtime.cpp": "platform-sensitive",

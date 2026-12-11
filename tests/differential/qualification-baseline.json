@@ -3,71 +3,91 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "b169b7e70ea4f02cd9f600718f70af8b72fe29250dbe62bd53dcc83e330009e6"
+      "contract_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8"
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "contract_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8"
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "contract_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b"
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "contract_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571"
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "contract_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321"
     },
     {
       "id": "x86-64.imul.r32-r32-imm32",
-      "contract_sha256": "5ed7e44a25e1326dee13429a2a8d281e71e99208c1ee51de5efc56b112c47184"
+      "contract_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "75ba3697d813bd0cb6c2d548d44cf2280e21424933264c0e6bf1eb38f5a4f1e0"
+      "contract_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "27b605c6331016644cb5f21bd807942631fdba3f987b63607bc07d5922496440"
+      "contract_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "cbb81451e877095099436cd58cf2474f55e22a1d45ed6d24ece4c5e37c8ff4aa"
+      "contract_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "5eb975a29fea57517817caf70e2fd45d9682591f54ec4fa9eae4c13f85a883a0"
+      "contract_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "a46e69701c5f251e579415b2177141c958ac9b3365b0458b1039510b03bffdf7"
+      "contract_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "d9ce9bd6e1dbdbf7279424b67941dca12212e1ddaa7c19dbca30bb62e6a4f5cb"
+      "contract_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "8307fcb1bb66730b25be750b312cf06bd38e93209ced85ff681b1d303de2d97a"
+      "contract_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "d0c0ebc1517948b654f936a8f14be64d9a0324180dd4eaad4febdb7702f4237a"
+      "contract_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "d28731619efd6da8973ed3d590093afb8b1b17996cfb07f7c3a15e5a3fc26ab7"
+      "contract_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "5b5e8e60e4b0a7eb3e93506b4b9cc92904eacf2db56a8fe951d92ce2e151f8a9"
+      "contract_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87"
+      "contract_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5"
+      "contract_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3"
+      "contract_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde"
+      "contract_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
       "contract_sha256": "83f39be559f173b11c2847929c69ee9490053d733333872da6190cc69d78d043"
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "contract_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a"
     },
     {
       "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
@@ -75,31 +95,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "2ef899daa576b778c024b4a95bd8c0c05690b0c4e54dbfd573562dfc6f4be1c0"
+      "contract_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "185993789b04fa57b09e23cabb18dacc176b095d24d99dedb6de6964e1d246fa"
+      "contract_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "6ab2dbb5c2971983028dc5b47b61723c75006318ba27637eee3ce8a34761d34f"
+      "contract_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "a018e8d79da48cab11483333c061e42b60754c5be4eef3768ff690fe73b88f2f"
+      "contract_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "ca17cf764db014b3a1bc33e889cd4a315dc94a8dc453ba238b7c261438124655"
+      "contract_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "c32353350876d8bae0efa50bc3e3626cd21394661c981942d5ddb103408613b8"
+      "contract_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694"
+      "contract_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -107,7 +127,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7"
+      "contract_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896"
     }
   ],
   "changes": [
@@ -4556,6 +4576,300 @@
       "from_sha256": "4a4d037e1b2543d3f554f33faecfb573ba7ab7cbf924f24ef5159e56dee15f97",
       "to_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7",
       "reason": "A1.CPU.1 selects the explicit successors for actually changed shared observation dependencies; historical objects, semantic obligations, independent references and configurations are preserved. Transition review is pending."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "b169b7e70ea4f02cd9f600718f70af8b72fe29250dbe62bd53dcc83e330009e6",
+      "to_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "from_sha256": null,
+      "to_sha256": "978b4ba4a896ef7388461fba41ce72106f30ad851677490553e102594aaf2915",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "from_sha256": null,
+      "to_sha256": "78555fddded20f6a06720bdc6ba5680b3238af58945815f553bc49b1f68eedab",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "from_sha256": null,
+      "to_sha256": "10f33be3f0fd441ee7beb3064154a2c330b1299c7665b17ec628036dc7c71f04",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "from_sha256": null,
+      "to_sha256": "acd587fd9b8a859a665d9c45ac7e1cfeaec156da5006a10d51e324ccaf02b9a9",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "from_sha256": "5ed7e44a25e1326dee13429a2a8d281e71e99208c1ee51de5efc56b112c47184",
+      "to_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "75ba3697d813bd0cb6c2d548d44cf2280e21424933264c0e6bf1eb38f5a4f1e0",
+      "to_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "27b605c6331016644cb5f21bd807942631fdba3f987b63607bc07d5922496440",
+      "to_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "cbb81451e877095099436cd58cf2474f55e22a1d45ed6d24ece4c5e37c8ff4aa",
+      "to_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "5eb975a29fea57517817caf70e2fd45d9682591f54ec4fa9eae4c13f85a883a0",
+      "to_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "a46e69701c5f251e579415b2177141c958ac9b3365b0458b1039510b03bffdf7",
+      "to_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "d9ce9bd6e1dbdbf7279424b67941dca12212e1ddaa7c19dbca30bb62e6a4f5cb",
+      "to_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "8307fcb1bb66730b25be750b312cf06bd38e93209ced85ff681b1d303de2d97a",
+      "to_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "d0c0ebc1517948b654f936a8f14be64d9a0324180dd4eaad4febdb7702f4237a",
+      "to_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "d28731619efd6da8973ed3d590093afb8b1b17996cfb07f7c3a15e5a3fc26ab7",
+      "to_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "5b5e8e60e4b0a7eb3e93506b4b9cc92904eacf2db56a8fe951d92ce2e151f8a9",
+      "to_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87",
+      "to_sha256": "bfd4ee586e28783bc967c82f4dc2841e11615a8b48d378bebcebc7b389029a01",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5",
+      "to_sha256": "9af185f7a05563dd44d041a2e5944410796f61fb1e70bf7cf12ab0c32dc7916d",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3",
+      "to_sha256": "d87f5e4b22ada36962792332e2ff1b79670bbf39305f745e027d2dcae16723fc",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde",
+      "to_sha256": "903454e25b4d585a7aaba031162a530265222d4f172019fb232a1205cd885f2c",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "from_sha256": null,
+      "to_sha256": "191de4c379834f856a20f86a9fa523441ef14b6b636fff6850dd4d4bd229d8dd",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "2ef899daa576b778c024b4a95bd8c0c05690b0c4e54dbfd573562dfc6f4be1c0",
+      "to_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "185993789b04fa57b09e23cabb18dacc176b095d24d99dedb6de6964e1d246fa",
+      "to_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "6ab2dbb5c2971983028dc5b47b61723c75006318ba27637eee3ce8a34761d34f",
+      "to_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "a018e8d79da48cab11483333c061e42b60754c5be4eef3768ff690fe73b88f2f",
+      "to_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "ca17cf764db014b3a1bc33e889cd4a315dc94a8dc453ba238b7c261438124655",
+      "to_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "c32353350876d8bae0efa50bc3e3626cd21394661c981942d5ddb103408613b8",
+      "to_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694",
+      "to_sha256": "f441c64349dabe6bc352c1ee35f159be62c4436c9ec612cc519a3cf5dcaf8c42",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7",
+      "to_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896",
+      "reason": "A1.CPU.2 exact instruction claim addition or immutable observation successor selection; original obligations unchanged for existing forms. Proposed explicit review before hosted qualification."
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "from_sha256": "978b4ba4a896ef7388461fba41ce72106f30ad851677490553e102594aaf2915",
+      "to_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "from_sha256": "78555fddded20f6a06720bdc6ba5680b3238af58945815f553bc49b1f68eedab",
+      "to_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "from_sha256": "10f33be3f0fd441ee7beb3064154a2c330b1299c7665b17ec628036dc7c71f04",
+      "to_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "from_sha256": "acd587fd9b8a859a665d9c45ac7e1cfeaec156da5006a10d51e324ccaf02b9a9",
+      "to_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "bfd4ee586e28783bc967c82f4dc2841e11615a8b48d378bebcebc7b389029a01",
+      "to_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "9af185f7a05563dd44d041a2e5944410796f61fb1e70bf7cf12ab0c32dc7916d",
+      "to_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "d87f5e4b22ada36962792332e2ff1b79670bbf39305f745e027d2dcae16723fc",
+      "to_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "903454e25b4d585a7aaba031162a530265222d4f172019fb232a1205cd885f2c",
+      "to_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "from_sha256": "191de4c379834f856a20f86a9fa523441ef14b6b636fff6850dd4d4bd229d8dd",
+      "to_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "f441c64349dabe6bc352c1ee35f159be62c4436c9ec612cc519a3cf5dcaf8c42",
+      "to_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc",
+      "reason": "A1.CPU.2 follow-up selects an immutable managed observer successor after its dependency and caller regression test sources changed. No semantic obligation or configuration changes."
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "from_sha256": null,
+      "to_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "from_sha256": null,
+      "to_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "from_sha256": null,
+      "to_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "from_sha256": null,
+      "to_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87",
+      "to_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5",
+      "to_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3",
+      "to_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde",
+      "to_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "from_sha256": null,
+      "to_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694",
+      "to_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc",
+      "reason": "Direct actual-main to proposed follow-up form digest mapping; approved candidate to follow-up mapping is retained separately."
     }
   ],
   "observation_contracts": [
@@ -4563,6 +4877,18 @@
       "id": "managed.crossing-rejection.a1cpu1.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.a1cpu2.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "e83a13cff04b4ab802f8eb2ee8eda92c8b0333dfb90a9d8f1b28a70ba6fa5056",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.a1cpu2.v2",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
       "active": true
     },
     {
@@ -4641,6 +4967,18 @@
       "id": "managed.exact-width.a1cpu1.v1",
       "case": "managed/exact-width",
       "contract_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.a1cpu2.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "a7fb86ea89ced081d5fd7446bd00591e790b9a10c7b95df796fa53604153eaf0",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.a1cpu2.v2",
+      "case": "managed/exact-width",
+      "contract_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
       "active": true
     },
     {
@@ -4716,9 +5054,81 @@
       "active": false
     },
     {
+      "id": "managed.memory-and32mi.a1cpu2.v1",
+      "case": "managed/memory-and32mi",
+      "contract_sha256": "fdf831961bc3a3104114ffe5f46a5930fc8af495c9215b9082edcfeeb69278c2",
+      "active": false
+    },
+    {
+      "id": "managed.memory-and32mi.a1cpu2.v2",
+      "case": "managed/memory-and32mi",
+      "contract_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "active": true
+    },
+    {
+      "id": "managed.memory-cmp32mi.a1cpu2.v1",
+      "case": "managed/memory-cmp32mi",
+      "contract_sha256": "ef926cfdcc8ca30f77417d5d52fe04ad91d0f5c96f48a3dfdf2035777d777f8a",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "case": "managed/memory-cmp32mi",
+      "contract_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "active": true
+    },
+    {
+      "id": "managed.memory-cmp32mr.a1cpu2.v1",
+      "case": "managed/memory-cmp32mr",
+      "contract_sha256": "206e5c832fd3c51b9ff0e5341320d7ed6f3bd981cf5a777b10bff8b55cb0bdc4",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "case": "managed/memory-cmp32mr",
+      "contract_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "active": true
+    },
+    {
+      "id": "managed.memory-cmp64mi32.a1cpu2.v1",
+      "case": "managed/memory-cmp64mi32",
+      "contract_sha256": "27d51ffc6a9286213b1c6c6c0fd5d1e3ce01a12387a38c3696e324981fad7355",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "case": "managed/memory-cmp64mi32",
+      "contract_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "active": true
+    },
+    {
+      "id": "managed.memory-or32rm.a1cpu2.v1",
+      "case": "managed/memory-or32rm",
+      "contract_sha256": "f5e814116350f322529ed494ddb1e75409dde37c361918106cacf9bce77a767d",
+      "active": false
+    },
+    {
+      "id": "managed.memory-or32rm.a1cpu2.v2",
+      "case": "managed/memory-or32rm",
+      "contract_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "active": true
+    },
+    {
       "id": "managed.prior-store.a1cpu1.v1",
       "case": "managed/prior-store",
       "contract_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.a1cpu2.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "074f9c7d4356a3c9a11dbd3695e547894b15bd874740ca6e970d210f2268e091",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.a1cpu2.v2",
+      "case": "managed/prior-store",
+      "contract_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
       "active": true
     },
     {
@@ -4797,6 +5207,18 @@
       "id": "managed.rep-progress.a1cpu1.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.a1cpu2.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "6e4a2f8a506802d862f300d2a0cc2baafea8de6c0c3d310d355d7b3bb740341b",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.a1cpu2.v2",
+      "case": "managed/rep-progress",
+      "contract_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
       "active": true
     },
     {
@@ -4875,6 +5297,18 @@
       "id": "managed.scalar-faults.a1cpu1.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.a1cpu2.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "b735b49ab07e09071415dfff446bebe4694e864e720897a14f96c359fb1103f9",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.a1cpu2.v2",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
       "active": true
     },
     {
@@ -4953,6 +5387,12 @@
       "id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
       "active": true
     },
     {
@@ -5091,12 +5531,54 @@
       "id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
       "case": "differential/arithmetic/imul_immediate",
       "contract_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+      "case": "differential/arithmetic/imul_immediate",
+      "contract_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+      "case": "differential/arithmetic/memory_and32mi",
+      "contract_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "contract_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "contract_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "contract_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+      "case": "differential/arithmetic/memory_or32rm",
+      "contract_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
       "active": true
     },
     {
@@ -5217,6 +5699,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
       "active": true
     },
     {
@@ -5337,6 +5825,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
       "active": true
     },
     {
@@ -5457,6 +5951,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
       "active": true
     },
     {
@@ -5577,6 +6077,12 @@
       "id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
       "active": true
     },
     {
@@ -5697,6 +6203,12 @@
       "id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
       "active": true
     },
     {
@@ -5799,6 +6311,12 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
       "active": true
     },
     {
@@ -5901,6 +6419,12 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
       "active": true
     },
     {
@@ -6003,6 +6527,12 @@
       "id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
       "active": true
     },
     {
@@ -6105,6 +6635,12 @@
       "id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
       "active": true
     },
     {
@@ -6207,6 +6743,12 @@
       "id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
       "active": true
     },
     {
@@ -6309,6 +6851,12 @@
       "id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
       "active": true
     },
     {
@@ -10900,6 +11448,398 @@
       "to_id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
       "to_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
       "reason": "Initial exact IMUL32rri observer contract; review pending. Both Debug and Release, baseline/O2, Wine and native Windows references are required."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu1.v1",
+      "to_id": "managed.crossing-rejection.a1cpu2.v1",
+      "from_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "to_sha256": "e83a13cff04b4ab802f8eb2ee8eda92c8b0333dfb90a9d8f1b28a70ba6fa5056",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu1.v1",
+      "to_id": "managed.exact-width.a1cpu2.v1",
+      "from_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "to_sha256": "a7fb86ea89ced081d5fd7446bd00591e790b9a10c7b95df796fa53604153eaf0",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu1.v1",
+      "to_id": "managed.prior-store.a1cpu2.v1",
+      "from_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "to_sha256": "074f9c7d4356a3c9a11dbd3695e547894b15bd874740ca6e970d210f2268e091",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu1.v1",
+      "to_id": "managed.rep-progress.a1cpu2.v1",
+      "from_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "to_sha256": "6e4a2f8a506802d862f300d2a0cc2baafea8de6c0c3d310d355d7b3bb740341b",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu1.v1",
+      "to_id": "managed.scalar-faults.a1cpu2.v1",
+      "from_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "to_sha256": "b735b49ab07e09071415dfff446bebe4694e864e720897a14f96c359fb1103f9",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+      "from_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "to_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+      "from_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
+      "to_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+      "from_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "to_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+      "from_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "to_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+      "from_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "to_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+      "from_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "to_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+      "from_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "to_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+      "from_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "to_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+      "from_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "to_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+      "from_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "to_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+      "from_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "to_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+      "from_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "to_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+      "from_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "to_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
+      "to_id": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+      "from_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "to_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
+      "reason": "A1.CPU.2 successor for changed shared source bindings. Preserve all prior semantic inputs, observations, configurations, reference roles and obligations; original object retained. Proposed for explicit maintainer review before hosted allocation."
+    },
+    {
+      "case": "differential/arithmetic/memory_and32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+      "to_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "reason": "New exact A1.CPU.2 ordinary observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-and32mi.a1cpu2.v1",
+      "to_sha256": "fdf831961bc3a3104114ffe5f46a5930fc8af495c9215b9082edcfeeb69278c2",
+      "reason": "New exact A1.CPU.2 managed observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+      "to_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "reason": "New exact A1.CPU.2 ordinary observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp32mr.a1cpu2.v1",
+      "to_sha256": "206e5c832fd3c51b9ff0e5341320d7ed6f3bd981cf5a777b10bff8b55cb0bdc4",
+      "reason": "New exact A1.CPU.2 managed observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+      "to_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "reason": "New exact A1.CPU.2 ordinary observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp32mi.a1cpu2.v1",
+      "to_sha256": "ef926cfdcc8ca30f77417d5d52fe04ad91d0f5c96f48a3dfdf2035777d777f8a",
+      "reason": "New exact A1.CPU.2 managed observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+      "to_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "reason": "New exact A1.CPU.2 ordinary observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp64mi32.a1cpu2.v1",
+      "to_sha256": "27d51ffc6a9286213b1c6c6c0fd5d1e3ce01a12387a38c3696e324981fad7355",
+      "reason": "New exact A1.CPU.2 managed observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "differential/arithmetic/memory_or32rm",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+      "to_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "reason": "New exact A1.CPU.2 ordinary observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-or32rm.a1cpu2.v1",
+      "to_sha256": "f5e814116350f322529ed494ddb1e75409dde37c361918106cacf9bce77a767d",
+      "reason": "New exact A1.CPU.2 managed observation contract proposed for explicit review; it conveys no execution success."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu2.v1",
+      "to_id": "managed.crossing-rejection.a1cpu2.v2",
+      "from_sha256": "e83a13cff04b4ab802f8eb2ee8eda92c8b0333dfb90a9d8f1b28a70ba6fa5056",
+      "to_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu2.v1",
+      "to_id": "managed.exact-width.a1cpu2.v2",
+      "from_sha256": "a7fb86ea89ced081d5fd7446bd00591e790b9a10c7b95df796fa53604153eaf0",
+      "to_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu2.v1",
+      "to_id": "managed.prior-store.a1cpu2.v2",
+      "from_sha256": "074f9c7d4356a3c9a11dbd3695e547894b15bd874740ca6e970d210f2268e091",
+      "to_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu2.v1",
+      "to_id": "managed.rep-progress.a1cpu2.v2",
+      "from_sha256": "6e4a2f8a506802d862f300d2a0cc2baafea8de6c0c3d310d355d7b3bb740341b",
+      "to_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu2.v1",
+      "to_id": "managed.scalar-faults.a1cpu2.v2",
+      "from_sha256": "b735b49ab07e09071415dfff446bebe4694e864e720897a14f96c359fb1103f9",
+      "to_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": "managed.memory-and32mi.a1cpu2.v1",
+      "to_id": "managed.memory-and32mi.a1cpu2.v2",
+      "from_sha256": "fdf831961bc3a3104114ffe5f46a5930fc8af495c9215b9082edcfeeb69278c2",
+      "to_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": "managed.memory-cmp32mr.a1cpu2.v1",
+      "to_id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "from_sha256": "206e5c832fd3c51b9ff0e5341320d7ed6f3bd981cf5a777b10bff8b55cb0bdc4",
+      "to_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": "managed.memory-cmp32mi.a1cpu2.v1",
+      "to_id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "from_sha256": "ef926cfdcc8ca30f77417d5d52fe04ad91d0f5c96f48a3dfdf2035777d777f8a",
+      "to_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": "managed.memory-cmp64mi32.a1cpu2.v1",
+      "to_id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "from_sha256": "27d51ffc6a9286213b1c6c6c0fd5d1e3ce01a12387a38c3696e324981fad7355",
+      "to_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": "managed.memory-or32rm.a1cpu2.v1",
+      "to_id": "managed.memory-or32rm.a1cpu2.v2",
+      "from_sha256": "f5e814116350f322529ed494ddb1e75409dde37c361918106cacf9bce77a767d",
+      "to_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "reason": "Proposed A1.CPU.2 follow-up after ordinary run 48811927002: correct the managed dependency and caller regression inventories to retain five original plus five exact instruction families, and explicitly use the original reference inventory for retained pre-expansion PEs. Only the two declared regression-test source bindings change; semantic inputs, owner implementation and all obligations are unchanged. Original approved object retained; new successor requires review and applicable qualification."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu1.v1",
+      "from_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "to_id": "managed.crossing-rejection.a1cpu2.v2",
+      "to_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu1.v1",
+      "from_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "to_id": "managed.exact-width.a1cpu2.v2",
+      "to_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu1.v1",
+      "from_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "to_id": "managed.prior-store.a1cpu2.v2",
+      "to_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu1.v1",
+      "from_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "to_id": "managed.rep-progress.a1cpu2.v2",
+      "to_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu1.v1",
+      "from_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "to_id": "managed.scalar-faults.a1cpu2.v2",
+      "to_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-and32mi.a1cpu2.v2",
+      "to_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "to_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "to_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "to_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.memory-or32rm.a1cpu2.v2",
+      "to_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "reason": "Direct actual-main to proposed A1.CPU.2 follow-up mapping. Retains the separately recorded approved-v1 to proposed-v2 transition and all historical objects; same obligations and expanded instruction scope previously reviewed."
     }
   ]
 }

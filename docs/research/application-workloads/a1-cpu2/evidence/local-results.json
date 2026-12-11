@@ -1,0 +1,95 @@
+{
+  "schema": "forge.a1cpu2-local-results.v1",
+  "source_revision": "7336b608ecf380e25927df6e848c988c56692109",
+  "qualification_evidence": false,
+  "platform": "Linux x86_64; explicit retargeting only",
+  "ordinary_projections": {
+    "expected": 11440,
+    "matched": 11440,
+    "configurations": [
+      "debug",
+      "release"
+    ],
+    "variants": [
+      "baseline",
+      "o2"
+    ]
+  },
+  "managed_full_matrix_status": "failed",
+  "managed_families": {
+    "crossing-rejection": {
+      "observations": 10,
+      "matched": 10,
+      "mismatches": []
+    },
+    "exact-width": {
+      "observations": 16,
+      "matched": 16,
+      "mismatches": []
+    },
+    "memory-and32mi": {
+      "observations": 26,
+      "matched": 26,
+      "mismatches": []
+    },
+    "memory-cmp32mi": {
+      "observations": 26,
+      "matched": 26,
+      "mismatches": []
+    },
+    "memory-cmp32mr": {
+      "observations": 26,
+      "matched": 26,
+      "mismatches": []
+    },
+    "memory-cmp64mi32": {
+      "observations": 26,
+      "matched": 26,
+      "mismatches": []
+    },
+    "memory-or32rm": {
+      "observations": 26,
+      "matched": 26,
+      "mismatches": []
+    },
+    "prior-store": {
+      "observations": 20,
+      "matched": 20,
+      "mismatches": []
+    },
+    "rep-progress": {
+      "observations": 16,
+      "matched": 12,
+      "mismatches": [
+        {
+          "variant": "baseline",
+          "index_within_group": 1
+        },
+        {
+          "variant": "baseline",
+          "index_within_group": 1
+        },
+        {
+          "variant": "baseline",
+          "index_within_group": 1
+        },
+        {
+          "variant": "baseline",
+          "index_within_group": 1
+        }
+      ]
+    },
+    "scalar-faults": {
+      "observations": 14,
+      "matched": 14,
+      "mismatches": []
+    }
+  },
+  "independent_memory_reference": {
+    "schema": "forge-cpu3e-independent-memory-reference-v3",
+    "status": "passed",
+    "cases": 31,
+    "mutations": 5
+  },
+  "historical_replay_failures": []
+}

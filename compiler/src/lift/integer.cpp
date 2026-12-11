@@ -58,7 +58,12 @@ namespace forge::x86 {
                 return Form::Load;
             }
 
-            if ((width == 16 && suffix == "mi") ||
+            if (width == 32 && suffix == "mr") {
+                return Form::MemoryRegister;
+            }
+
+            if (((width == 16 || width == 32) && suffix == "mi") ||
+                (width == 64 && suffix == "mi32") ||
                 ((width == 32 || width == 64) && suffix == "mi8")) {
                 return Form::MemoryImmediate;
             }
@@ -90,8 +95,12 @@ namespace forge::x86 {
                 return compareMemoryForm(width, suffix);
             }
 
-            if (suffix == "rm" &&
-                ((op == Op::Xor && width == 32) || (op == Op::Imul && width == 64))) {
+            if (op == Op::And && width == 32 && suffix == "mi") {
+                return Form::MemoryImmediate;
+            }
+
+            if (suffix == "rm" && (((op == Op::Xor || op == Op::Or) && width == 32) ||
+                                   (op == Op::Imul && width == 64))) {
                 return Form::Load;
             }
 

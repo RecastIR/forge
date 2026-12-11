@@ -854,6 +854,9 @@ jobs:
       imul_reference_outcome: ${{ steps.imul_reference.outcome }}
       imul_reference_artifact_id: ${{ steps.imul_reference_upload.outputs.artifact-id }}
       imul_evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
+      memory_operands_reference_outcome: ${{ steps.memory_operands_reference.outcome }}
+      memory_operands_reference_artifact_id: ${{ steps.memory_operands_reference_upload.outputs.artifact-id }}
+      memory_operands_evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
       cpu3c_reference_outcome: ${{ steps.cpu3c_reference.outcome }}
       cpu3c_reference_artifact_id: ${{ steps.cpu3c_reference_upload.outputs.artifact-id }}
     steps:
@@ -935,6 +938,25 @@ jobs:
         with:
           name: imul-windows-a${{ github.run_attempt }}
           path: imul-windows
+          if-no-files-found: error
+          retention-days: 7
+      - name: Capture exact memory operands on native Windows x64
+        id: memory_operands_reference
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
+        shell: bash
+        env:
+          FORGE_FIXTURE_ARTIFACT_ID: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+        run: |
+          for form in and32mi cmp32mr cmp32mi cmp64mi32 or32rm; do
+            python -B tests/differential/reference/imul.py build/fixtures/windows-x64 \
+              "memory-operands-windows/memory_${form}" --fixture "memory_${form}"
+          done
+      - uses: actions/upload-artifact@v4
+        id: memory_operands_reference_upload
+        if: ${{ !cancelled() && steps.memory_operands_reference.outcome != 'skipped' }}
+        with:
+          name: memory-operands-windows-a${{ github.run_attempt }}
+          path: memory-operands-windows
           if-no-files-found: error
           retention-days: 7
       - name: Create a fresh Windows evidence directory
@@ -1160,6 +1182,13 @@ jobs:
           artifact-ids: ${{ needs.windows-integer-reference.outputs.imul_reference_artifact_id }}
           merge-multiple: true
           path: build/differential/imul-windows
+      - name: Download native Windows memory-operand observations
+        if: ${{ !cancelled() && needs.windows-integer-reference.outputs.memory_operands_reference_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-integer-reference.outputs.memory_operands_reference_artifact_id }}
+          merge-multiple: true
+          path: build/differential/memory-operands-windows
       - name: Qualify independent CPU execution and original failure control
         if: ${{ always() }}
         shell: bash
@@ -1211,6 +1240,14 @@ jobs:
           python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
           --qualification-report build/differential/coverage/qualification.json
           --imul-windows build/differential/imul-windows
+          --memory-operands-windows build/differential/memory-operands-windows
+          --memory-event-receipt build/quality/dev/memory-events.json
+          --memory-event-receipt build/quality/sanitize/memory-events.json
+          --require-qualified x86-64.and.m32-imm32
+          --require-qualified x86-64.cmp.m32-r32
+          --require-qualified x86-64.cmp.m32-imm32
+          --require-qualified x86-64.cmp.m64-imm32
+          --require-qualified x86-64.or.r32-m32
           --require-qualified x86-64.imul.r32-r32-imm32
           --require-qualified x86-64.observation.differential-flag-add
           --require-qualified x86-64.observation.differential-shift-dword

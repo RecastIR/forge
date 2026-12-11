@@ -59,6 +59,7 @@ class SyntheticManagedFixture:
         self.receipt = {
             "schema": owner.SCHEMA, "configuration": "dev", "host": {"system": "Darwin", "machine": "arm64"},
             "comparison_policy": owner.COMPARISON_POLICY,
+            "source_files": owner.source_identities(),
             "metadata": {"image": self.module, "stack": self.module}, "tools": {},
             "linker_argv": ["/synthetic/clang++", "-stdlib=libc++"],
             "inputs": {"image": self.artifact("input.exe", b"synthetic PE bytes")},
@@ -478,7 +479,7 @@ class IndependentVariantAccounting(SyntheticManagedFixture, unittest.TestCase):
     """Exercise the adapter orchestration with synthetic unsuccessful operations."""
 
     def outcomes(self, reference_status="passed"):
-        self.receipt["catalog_sha256"] = owner.digest({name: owner.definition(name) for name in owner.FAMILIES})
+        self.receipt["catalog_sha256"] = owner.digest({name: owner.definition(name) for name in evidence.memory_families(self.receipt)})
         self.receipt["families"] = {"scalar-faults": {"definition_sha256": owner.digest(owner.definition("scalar-faults")),
                                                       "groups": [self.record]}}
         self.path.write_text(json.dumps(self.receipt))
@@ -679,11 +680,12 @@ class ReferenceSourceBindings(unittest.TestCase):
         self.reference_owner = memory_event_reference
         self.receipt = retained_receipt()
         self.receipt["schema"] = owner.SCHEMA
-        self.receipt["reference"]["schema"] = self.reference_owner.SCHEMA
+        self.receipt["reference"]["schema"] = self.reference_owner.PRE_MEMORY_SCHEMA
         for name, identity in self.receipt["reference"]["sources"].items():
             self.receipt["source_files"][name] = identity["sha256"]
         patch = mock.patch.object(self.reference_owner, "validate_capture", return_value={
-            "status": "passed", "qualification_eligible": True, "outcomes": {"completed-prefix": {"status": "completed"}},
+            "status": "passed", "qualification_eligible": True,
+            "families": {name: {} for name in owner.LEGACY_FAMILIES}, "outcomes": {"completed-prefix": {"status": "completed"}},
             "fixtures": {name: {key: fact[key] for key in ("sha256", "exports")}
                          for name, fact in self.receipt["reference"]["fixtures"].items()}})
         self.validate = patch.start()
@@ -693,7 +695,7 @@ class ReferenceSourceBindings(unittest.TestCase):
         result = evidence.memory_reference_result(self.receipt)
         self.assertEqual(result["status"], "passed")
         self.assertEqual(self.validate.call_args.kwargs["expected_sources"], self.receipt["reference"]["sources"])
-        self.assertEqual(self.validate.call_args.kwargs["required_schema"], self.reference_owner.SCHEMA)
+        self.assertEqual(self.validate.call_args.kwargs["required_schema"], self.reference_owner.PRE_MEMORY_SCHEMA)
 
     def test_rehashed_reference_dependency_cannot_change_committed_identity(self):
         name = "tests/integration/unicorn_reference.py"
@@ -758,7 +760,7 @@ class HistoricalManagedContract(unittest.TestCase):
                 "production_source_objects": {name: history.object_id(revision, name)
                                               for name in ("compiler", "runtime")},
                 "configuration": "supplemental-linux", "comparison_policy": owner.COMPARISON_POLICY,
-                "catalog_sha256": owner.digest({name: owner.definition(name) for name in owner.FAMILIES}),
+                "catalog_sha256": owner.digest({name: owner.definition(name) for name in owner.LEGACY_FAMILIES}),
                 "metadata": {}, "inputs": {}, "setup_commands": [], "families": {}}
 
     def test_pre_host_v2_scope_remains_readable_without_invented_native_sources(self):
@@ -830,6 +832,14 @@ class HistoricalManagedContract(unittest.TestCase):
         receipt["schema"] = owner.LEGACY_SCHEMA
         with self.assertRaisesRegex(ValueError, "requires receipt schema.*v2"):
             evidence.memory_producer_contract(receipt)
+
+    def test_new_memory_families_require_the_exact_new_producer(self):
+        current = {"source_files": owner.source_identities()}
+        self.assertEqual(set(evidence.memory_families(current)), set(owner.FAMILIES))
+        old = retained_receipt()
+        self.assertEqual(tuple(evidence.memory_families(old)), owner.LEGACY_FAMILIES)
+        self.assertEqual(len(evidence.memory_families(old)), 5)
+        self.assertEqual(len(evidence.memory_families(current)), 10)
 
     def test_current_emitter_is_explicitly_recognized(self):
         self.assertEqual(evidence.memory_producer_contract(

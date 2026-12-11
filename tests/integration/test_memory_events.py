@@ -22,7 +22,7 @@ METADATA = {
 
 class CaseContract(unittest.TestCase):
     def test_complete_bounded_matrix(self):
-        groups = {name: owner.case_groups(name, METADATA) for name in owner.FAMILIES}
+        groups = {name: owner.case_groups(name, METADATA) for name in owner.LEGACY_FAMILIES}
         self.assertEqual({name: sum(len(group["cases"]) for group in rows) for name, rows in groups.items()},
                          {"scalar-faults": 7, "exact-width": 8, "prior-store": 10,
                           "rep-progress": 8, "crossing-rejection": 5})
@@ -33,6 +33,24 @@ class CaseContract(unittest.TestCase):
                 self.assertEqual(owner.definition(family)["id"], family)
                 self.assertEqual(len({row["id"] for row in rows}), len(rows))
                 self.assertTrue(all(row["cases"] for row in rows))
+
+    def test_exact_memory_operand_matrix_preserves_fault_and_cleanup(self):
+        for form in owner.MEMORY_FORMS:
+            observed, public, crossing = owner.case_groups("memory-" + form, METADATA)
+            with self.subTest(form=form):
+                self.assertEqual([len(row["cases"]) for row in (observed, public, crossing)], [10, 2, 1])
+                self.assertEqual(crossing["cases"][0]["expected"], "unsupported")
+                access = 3 if form == "and32mi" else 1
+                rows = {row["id"]: row for row in observed["cases"]}
+                self.assertTrue(rows["unmapped"]["expected"].endswith(f"memory 1 {access} 2"))
+                self.assertIn("retired invocation 0 routing 0 stacks 0", rows["unmapped"]["expected"])
+                self.assertNotIn("return ", rows["unmapped"]["expected"])
+                self.assertIn("211223344/ffffffffffffffff 0/0", rows["unmapped"]["expected"])
+                self.assertIn("return ", rows["stack"]["expected"])
+                self.assertEqual("return " in rows["readonly"]["expected"], form != "and32mi")
+                self.assertIn("200003344/ffffffffffffffff" if form == "and32mi" else "211223344/ffffffffffffffff",
+                              rows["stack"]["expected"])
+                self.assertEqual(public["cases"][1]["expected"], f"memory 1 {access} 2")
 
     def test_logical_identity_does_not_depend_on_placement(self):
         before = {name: owner.digest(owner.definition(name)) for name in owner.FAMILIES}

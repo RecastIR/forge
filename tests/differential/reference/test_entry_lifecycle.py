@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import entry_lifecycle as driver
@@ -222,7 +223,8 @@ def synthesize_producer(directory, run="4242", head="a" * 40, research=None, roo
     archive = Path(directory) / f"producer-{run}.zip"
     with zipfile.ZipFile(archive, "w") as bundle:
         for path in sorted(inputs.iterdir()):
-            bundle.write(path, path.name)
+            # Repeated synthetic runs have one identity, independent of filesystem timestamps.
+            bundle.writestr(zipfile.ZipInfo(path.name), path.read_bytes())
     admitted = Path(directory) / f"admitted-{run}"
     admission = driver.admit(archive, "sha256:" + sha(archive.read_bytes()), run, head, admitted, root,
                              research or head)
@@ -600,6 +602,14 @@ class ProducerArtifact(unittest.TestCase):
 
 
 class Producer(ProducerArtifact):
+    def test_synthetic_producer_identity_is_independent_of_archive_time(self):
+        digests = []
+        for year in (2025, 2026):
+            with patch("zipfile.time.localtime", return_value=(year, 1, 1, 0, 0, 0, 2, 1, -1)):
+                admission, _ = synthesize_producer(self.dir / f"clock-{year}")
+            digests.append(admission["artifact_digest"])
+        self.assertEqual(digests[0], digests[1])
+
     def test_matching_identity_is_admitted(self):
         admission, out = self.admit()
         self.assertEqual(admission["compatibility"], "same-revision")

@@ -126,6 +126,9 @@ namespace {
         }
 
         for (const auto &[opcode, form] : {std::pair{"CMP32rm", Form::Load},
+                                           {"CMP32mr", Form::MemoryRegister},
+                                           {"CMP32mi", Form::MemoryImmediate},
+                                           {"CMP64mi32", Form::MemoryImmediate},
                                            {"CMP32mi8", Form::MemoryImmediate},
                                            {"CMP64mi8", Form::MemoryImmediate},
                                            {"ADD64rm", Form::Load},
@@ -270,7 +273,7 @@ namespace {
         const auto cmp = integerInstruction("CMP16mi");
         if (!cmp || cmp->op != Op::Cmp || cmp->form != Form::MemoryImmediate || cmp->width != 16 ||
             cmp->sourceWidth != 16 || integerInstruction("CMP16mi8") ||
-            integerInstruction("CMP32mi")) {
+            integerInstruction("CMP64mi")) {
             throw std::runtime_error("incorrect CMP memory/immediate forms");
         }
 

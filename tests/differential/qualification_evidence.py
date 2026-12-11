@@ -116,6 +116,12 @@ ORDINARY_OBSERVATIONS = {
     "arithmetic/imul_immediate": ("imul-result32", "imul-zero-extension", "imul-cf-of",
                                   "imul-source-preservation", "imul-gpr-preservation", "imul-stack-preservation"),
 }
+MEMORY_FORMS = ("and32mi", "cmp32mr", "cmp32mi", "cmp64mi32", "or32rm")
+for _form in MEMORY_FORMS:
+    ORDINARY_OBSERVATIONS["arithmetic/memory_" + _form] = (
+        _form + "-result", _form + "-defined-flags", _form + "-memory-preservation",
+        _form + "-gpr-preservation", _form + "-stack-preservation", _form + "-conditional-consumers")
+
 ORDINARY_LIMITATIONS = {
     "arithmetic/imul_immediate": "Twenty explicit IMUL32rri vectors and 17 projections per vector; arithmetic undefined flags are excluded. No memory-source or neighboring width/encoding claim.",
     "arithmetic/flag_add": "The ADD destination byte is not returned.",
@@ -320,7 +326,7 @@ def ordinary_cases():
             definition = definitions.get((name, build))
             if definition is None or "blocked_reason" in definition:
                 raise ValueError(f"ordinary qualification case is not enabled: {name}/{build}")
-            for variant in (("baseline", "o2", "wine", "windows") if name == "arithmetic/imul_immediate"
+            for variant in (("baseline", "o2", "wine", "windows") if name == "arithmetic/imul_immediate" or name.startswith("arithmetic/memory_")
                             else ("baseline", "o2", "wine")):
                 configuration = f"differential-{build}-{variant}"
                 configurations[configuration] = {
@@ -397,8 +403,14 @@ _MANAGED_V2_PRE_EXEC_EMITTER = (
     "92c69006280e993eb72b7c9e4fe8abb49533181936c3698fad1f81387866add1",
     "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5",
 )
+# Proposed A1.CPU.2 catalog extension; retained source transition requires maintainer review.
+_MANAGED_MEMORY_OPERAND_EMITTER = ("8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+                                   "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d")
+
+
 # Updated only with the reviewed recorder/test_process source transition.
 _MANAGED_V2_EMITTERS = {
+    _MANAGED_MEMORY_OPERAND_EMITTER,
     _MANAGED_V2_PRE_HOST_EMITTER,
     _MANAGED_V2_PRE_EXEC_EMITTER,
     ("4b3ce5b95673cf93788d715f0027a6c204ec254ffb2f63742e3cd29292e45592",
@@ -407,6 +419,14 @@ _MANAGED_V2_EMITTERS = {
     ("4b3ce5b95673cf93788d715f0027a6c204ec254ffb2f63742e3cd29292e45592",
      "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d"),
 }
+
+
+def memory_families(receipt):
+    owner = managed_owner()
+    sources = receipt.get("source_files", {})
+    emitter = tuple(sources.get(name) for name in
+                    ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
+    return tuple(owner.FAMILIES) if emitter == _MANAGED_MEMORY_OPERAND_EMITTER else owner.LEGACY_FAMILIES
 
 
 def memory_producer_contract(receipt):
@@ -957,7 +977,9 @@ def memory_reference_result(receipt, *, legacy=False):
             pilot.require(isinstance(capture_error, dict) and set(capture_error) == {"type", "reason"}
                           and all(type(value) is str and value for value in capture_error.values()),
                           "managed reference orchestration failure is malformed")
-        result = reference_owner.validate_capture(checkpoint, expected_sources=expected, required_schema=reference_owner.SCHEMA)
+        schema = (reference_owner.SCHEMA if any(name.startswith("memory-") for name in memory_families(receipt))
+                  else reference_owner.PRE_MEMORY_SCHEMA)
+        result = reference_owner.validate_capture(checkpoint, expected_sources=expected, required_schema=schema)
         if capture_error is not None:
             result.update(status="failed", qualification_eligible=False, capture_error=capture_error,
                           reason="Reference producer orchestration failed after the retained checkpoint.")
@@ -985,6 +1007,9 @@ def memory_reference_result(receipt, *, legacy=False):
             pilot.require(completed.returncode == 0,
                           "historical managed reference validation rejected: " + completed.stderr)
             result = json.loads(completed.stdout)
+    if result.get("status") == "passed":
+        pilot.require(set(result.get("families", {})) == set(memory_families(receipt)),
+                      "independent memory reference does not cover the producer's exact families")
     for name, fact in result.get("fixtures", {}).items():
         if name not in receipt.get("inputs", {}) or name not in receipt.get("metadata", {}):
             continue
@@ -1006,7 +1031,7 @@ def legacy_memory_receipt(path, receipt, target):
     if not supplemental:
         pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
                       "managed target evidence requires the production native platform")
-    pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in owner.FAMILIES}),
+    pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in memory_families(receipt)}),
                   "managed selected case catalog differs")
     applicability = memory_source_applicability(receipt, target, supplemental=supplemental)
     producer = None
@@ -1035,7 +1060,7 @@ def legacy_memory_receipt(path, receipt, target):
     families = field(receipt, "families", dict)
     pilot.require(set(families) <= set(owner.FAMILIES), "managed receipt has unexpected families")
     outcomes = {}
-    for name in owner.FAMILIES:
+    for name in memory_families(receipt):
         expected = owner.case_groups(name, metadata)
         family = families.get(name)
         if family is None:
@@ -1118,7 +1143,7 @@ def current_memory_receipt(path, receipt, target, *, hosted):
     if not supplemental:
         pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
                       "managed target evidence requires the production native platform")
-    pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in owner.FAMILIES}),
+    pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in memory_families(receipt)}),
                   "managed selected case catalog differs")
     applicability = memory_source_applicability(receipt, target, supplemental=supplemental)
     producer = memory_hosted_producer(path, receipt, History(ROOT).commit(target)) if hosted else None
@@ -1129,7 +1154,7 @@ def current_memory_receipt(path, receipt, target, *, hosted):
     if preparation != "passed":
         shared_failures.append({"stage": "input-preparation", "outcome": preparation, "failure": preparation_failure})
         pilot.require(not families, "managed family execution continued after unsuccessful shared preparation")
-    for name in owner.FAMILIES:
+    for name in memory_families(receipt):
         if preparation != "passed":
             outcomes[name] = {variant: ("missing", [{"kind": "not-attempted", "blocked_by": preparation_failure}])
                               for variant in ("baseline", "o2")}
@@ -1613,15 +1638,20 @@ def load_hosted_cases(report):
                     native_host=host, fixture_build=fixture_build, binary_sha256=row["binary_sha256"],
                     reference=row["reference"], validated_result_sha256=row["validated_result_sha256"],
                     variant=variant, variant_artifacts=row["variant_artifacts"].get(variant))
-    for build, reference in report.get("imul_windows", {}).items():
-        pilot.require(build in {"debug", "release"} and reference["source_revision"] == revision
-                      and reference["fixture_artifact_id"] in fixture_artifacts,
-                      "IMUL Windows reference differs from ordinary producer")
-        outcome = cases["differential/arithmetic/imul_immediate"]["configurations"][f"differential-{build}-windows"]
-        outcome.update(status="passed", historical_status="passed",
-                       source_applicability={"status": "unchanged", "recorded_revision": revision,
-                                             "target_revision": revision, "scope": list(source_scope)},
-                       reason="Coverage owner reopened native Windows raw streams, exact PE and retired Job evidence.")
-        outcome["provenance"].update(reference)
+    native_references = {"imul_immediate": report.get("imul_windows", {}),
+                         **report.get("memory_operands_windows", {})}
+    for fixture, references in native_references.items():
+        pilot.require(fixture in {"imul_immediate", *("memory_" + form for form in MEMORY_FORMS)},
+                      "unknown ordinary native reference fixture")
+        for build, reference in references.items():
+            pilot.require(build in {"debug", "release"} and reference["source_revision"] == revision
+                          and reference["fixture_artifact_id"] in fixture_artifacts,
+                          "Windows instruction reference differs from ordinary producer")
+            outcome = cases["differential/arithmetic/" + fixture]["configurations"][f"differential-{build}-windows"]
+            outcome.update(status="passed", historical_status="passed",
+                           source_applicability={"status": "unchanged", "recorded_revision": revision,
+                                                 "target_revision": revision, "scope": list(source_scope)},
+                           reason="Coverage owner reopened native Windows raw streams, exact PE and retired Job evidence.")
+            outcome["provenance"].update(reference)
     pilot.require(len(fixture_artifacts) == 1, "ordinary cases use different fixture artifact publications")
     return cases, metadata

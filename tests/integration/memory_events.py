@@ -64,6 +64,20 @@ FAMILIES = {
     },
 }
 
+# Preserve the original catalog as a separate historical contract.
+LEGACY_FAMILIES = tuple(FAMILIES)
+MEMORY_FORMS = ("and32mi", "cmp32mr", "cmp32mi", "cmp64mi32", "or32rm")
+for _form in MEMORY_FORMS:
+    FAMILIES["memory-" + _form] = {
+        "observations": [_form + "-checked-access", _form + "-fault-category",
+                         _form + "-retained-bytes", _form + "-terminal-settlement"],
+        "scope": "Exact " + _form + " stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+        "limitations": ["P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+                        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+                        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+                        "Accessible crossing remains unsupported; no retry or guard-trap recovery."],
+    }
+
 LEGACY_SOURCE_PATHS = (
     "tests/integration/memory_events.py", "tests/integration/test_process.py",
     "tests/integration/memory_event_reference.py",
@@ -138,6 +152,16 @@ def definition(family):
                                "loads": ["boundary-4", "boundary", "boundary-2", "gap-2"],
                                "store": ["boundary-2", 7], "width": 4, "profile": "P0"},
     }
+    if family.startswith("memory-") and family[7:] in MEMORY_FORMS:
+        specifications[family] = {
+            "image": "image", "entry": "memory_" + family[7:], "value": VALUE,
+            "width": 8 if family == "memory-cmp64mi32" else 4,
+            "addresses": ["entry_rsp+8", "mutable", "literal", 1, -1, "entry_rsp",
+                          "entry_rsp+24", "entry_rsp+17-width", "mutable_end-1 (AND) or literal_end-1", "stack_end-1"],
+            "profile": "P0+P1+P2 (P1 only at existing failure producers)",
+            "p0_controls": ["entry_rsp+8", 1],
+            "crossing_control": "abut writable literal to mutable; boundary-2; unsupported",
+        }
     return {"id": family, **FAMILIES[family], "inputs": specifications[family]}
 
 
@@ -165,8 +189,9 @@ def retired(window):
     return f"retired invocation 0 routing 0 stacks 0 {window} "
 
 
-def edge(producer, address, width, access, stack, reason, window):
-    result = f"result 2 9 0 1 {address} {access} {reason}"
+def edge(producer, address, width, access, stack, reason, window, fault_address=None):
+    invalid = address if fault_address is None else fault_address
+    result = f"result 2 9 0 1 {invalid} {access} {reason}"
     return f"edge {producer} {address} {width} {access} {stack} {result} {window} "
 
 
@@ -179,8 +204,61 @@ def group(identifier, image, entry, cases, observe=None, transform=None):
             "transform": transform, "cases": cases}
 
 
+def memory_operand_groups(form, metadata):
+    """Explicit access and retirement observations; no fault-time scalar projection."""
+    module = metadata["image"]
+    base = int(module["image_base_va"], 16)
+    sections = {row["name"]: row for row in module["sections"]}
+    literal = base + int(sections[".literal"]["rva"], 16)
+    mutable = base + int(sections[".mutable"]["rva"], 16)
+    end = (mutable + sections[".mutable"]["virtual_size"] if form == "and32mi"
+           else literal + sections[".literal"]["virtual_size"])
+    width, access = (8 if form == "cmp64mi32" else 4), (3 if form == "and32mi" else READ)
+    prior = [(ENTRY_RSP + 8, 8, VALUE)]
+    window = stack_window(prior)
+    cases = []
+    def result(value):
+        if form == "and32mi":
+            return value & 0xffff
+        if form == "or32rm":
+            return (value | VALUE) & 0xffffffff
+        rhs = VALUE & 0xffffffff if form == "cmp32mr" else 0xfff0 if form == "cmp32mi" else 0x15af
+        return int(value < rhs)
+    for label, address, value in (("stack", ENTRY_RSP + 8, VALUE),
+                                  ("image", mutable, 0x1234),
+                                  ("readonly", literal, 0xf0debc9a78563412)):
+        value &= (1 << (width * 8)) - 1
+        if label == "readonly" and form == "and32mi":
+            expected = (edge("resolve", address, width, access, 0, PERMISSION, window)
+                        + retired(window) + fault(address, access, PERMISSION))
+        else:
+            writes = prior + ([(address, 4, result(value))] if label == "stack" and form == "and32mi" else [])
+            expected = retired(stack_window(writes + [(ENTRY_RSP + 16, 8, VALUE)])) + f"return {result(value)}"
+        cases.append(case(label, address, VALUE, expected, "P0+P1+P2"))
+    for label, address, invalid, reason, producer, stack in (
+            ("unmapped", 1, 1, UNMAPPED, "resolve", 0),
+            ("overflow", -1, MASK64, OVERFLOW, "resolve", 0),
+            ("protected-return", ENTRY_RSP, ENTRY_RSP, STACK, "boundary", 1),
+            ("uninitialized", ENTRY_RSP + 24, ENTRY_RSP + 24, STACK, None, 1),
+            ("later-uninitialized", ENTRY_RSP + 17 - width, ENTRY_RSP + 16, STACK, None, 1),
+            ("later-unmapped", end - 1, end, UNMAPPED, "resolve", 0),
+            ("stack-boundary", STACK_END - 1, STACK_END - 1, STACK, "boundary", 1)):
+        expected = (edge(producer, address & MASK64, width, access, stack, reason, window, invalid) if producer else "")
+        expected += retired(window) + fault(invalid, access, reason)
+        cases.append(case(label, address, VALUE, expected, "P0+P1+P2" if producer else "P0+P2"))
+    public = [case("stack", ENTRY_RSP + 8, VALUE, "return " + str(result(VALUE & ((1 << (width * 8)) - 1))), "P0"),
+              case("unmapped", 1, VALUE, fault(1, access, UNMAPPED), "P0")]
+    crossing = [case("accessible-crossing", mutable - 2, VALUE, "unsupported", "P0")]
+    return [group("observed", "image", "memory_" + form, cases, "store"),
+            group("public-control", "image", "memory_" + form, public),
+            group("crossing", "image", "memory_" + form, crossing,
+                  transform="abut_writable_literal_to_mutable")]
+
+
 def case_groups(family, metadata):
     """Resolve the frozen logical matrix using actual inspected fixture placement."""
+    if family.startswith("memory-") and family[7:] in MEMORY_FORMS:
+        return memory_operand_groups(family[7:], metadata)
     if family == "scalar-faults":
         module = metadata["image"]
         literal = next(row for row in module["sections"] if row["name"] == ".literal")
