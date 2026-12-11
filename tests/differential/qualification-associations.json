@@ -12,7 +12,8 @@
     "host1a_build_main_reconciliation": "HOST.1a conflict reconciliation integrates accepted BUILD.0c, ARCH.3 and BUILD.1a main 9922c203d352dc5d20288d81103f142a4a7515ce into HOST producer 1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4. The merged tests/CMakeLists.txt retains both the backend-lifetime/evidence test registrations from main and the HOST native-target, ABI, archive and runtime contracts. Relative to the prior HOST producer, only that existing conservative observation source hash changes. Relative to accepted main, the retained HOST changes additionally affect CMakeLists.txt, tests/differential/differential.py and tests/differential/lift_diagnostics.py. All 66 observation objects from both parents remain immutable, with 13 new namespaced HOST successors and exact parent-to-successor transitions. All 21 form semantics, obligations, source scopes, selected definitions, manifests, fixtures, inputs, expected observations, comparison policies, configurations, admission restrictions and unresolved effects remain unchanged; only active observation references and their projected form digests change. The backend lifetime and publication implementation changes remain outside this pre-existing ordinary observer file scope and require their applicable producer and native qualification. This explicit structural reassessment does not transfer historical executions to the merged producer or establish fresh native instruction qualification.",
     "exec2b2_main_reconciliation": "EXEC.2b.2 reconciles reviewed EXEC producer c81cebd69eabfe90c376b473d1753f729a9ee175 with accepted HOST.1a/PATCH.1 main bcf919aa1ada8b0bf2d7a351b4733ba2110ad061. The merged tests/CMakeLists.txt preserves the EXEC admission/retirement observer and runtime occurrence registrations together with the HOST target, ABI, archive and runtime contracts and accepted BUILD lifetime tests. All 105 distinct predecessor observation objects remain immutable, including all 72 EXEC and all 79 main objects (46 identical shared objects); 13 new .exec2b2.v1 contracts bind the merged sources. Relative to main, only the existing conservative tests/CMakeLists.txt source digest changes. Relative to prior EXEC, accepted HOST source changes also affect root CMakeLists.txt, tests/differential/differential.py and tests/differential/lift_diagnostics.py. All 21 form semantics, obligations, selected definitions, manifests, fixtures, inputs, observations, configurations, policies, source scopes, admission restrictions and unresolved effects remain unchanged; only selected observation identities and their projected form digests change. The EXEC scenario/return correction is outside this ordinary arithmetic observation source scope and has its own successor evidence contract. These review transitions neither relabel historical native receipts nor establish fresh native qualification of the merged implementation.",
     "cpu3e1_exec2b2_reconciliation": "CPU.3e.1 conflict reconciliation integrates accepted EXEC.2b.2 main c6990416c64e3591a4068f0062ee7252fd0ab092 into published CPU producer e8e9d7de4a943efb98eef4bb3c0dabd08a04bd4b. The merged process test and existing native-test artifact retention preserve both managed-memory and EXEC retirement behavior. The unconditional execution_observation.py import is a capture-startup applicability dependency only; it adds no retirement observations to the five memory families. Current source scope and historical v2 producer recognition retain the distinct pre-HOST and pre-EXEC receipt inventories. Every historical observer and review transition from both parents remains unchanged. All forms, obligations, matrices, expected observations, configurations, comparison policies, admission restrictions and limitations remain; explicit v4 managed successors change only identity, applicable source hashes, manifest identity and the documented startup-source scope. These transitions request reassessment and do not transfer historical execution evidence or establish native qualification. The resulting registry retains 133 predecessor objects plus five managed v4 successors (138 total, 18 active). All accepted-main .exec2b2.v1 ordinary observers remain active unchanged; managed observers have 39 scoped sources.",
-    "a1cpu2": "Proposed against consolidated main d180526b10b5eab2ec470d9bc9688802b03aa2af. Nineteen prior active contracts and all historical objects retained; current source bindings determine successors. Five exact instruction claims require ordinary Windows/Wine/macOS and managed Dev/Sanitize/reference evidence. Maintainer transition approval and one ordinary hosted allocation remain pending."
+    "a1cpu2": "Proposed against consolidated main d180526b10b5eab2ec470d9bc9688802b03aa2af. Nineteen prior active contracts and all historical objects retained; current source bindings determine successors. Five exact instruction claims require ordinary Windows/Wine/macOS and managed Dev/Sanitize/reference evidence. Maintainer transition approval and one ordinary hosted allocation remain pending.",
+    "a1cpu2_followup": "Proposed follow-up to approved b1727110d5531178461a11d79794548353d808b9 after ordinary attempt 48811927002. All 343 approved and historical objects retained unchanged; ten managed successors bind only test_memory_dependencies.py and test_memory_variants.py corrections. No production/fixture/reference/gate implementation change, no automatic retry, and no transfer of native execution to changed contracts."
   },
   "observation_contracts": [
     {
@@ -23709,6 +23710,821 @@
         "Accessible crossing remains unsupported; no retry or guard-trap recovery."
       ],
       "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
+    },
+    {
+      "id": "managed.crossing-rejection.a1cpu2.v2",
+      "case": "managed/crossing-rejection",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "7291f3151b459001fc118569c629cefc17b66e8fa85f182cadaf820070a63672",
+          "sanitize": "d82ddb79e61837c31d053f0dfc0d5834fe0d1db69813c91b8c5696880e0dc536",
+          "reference": "3959aed3733a689bbe861991965b7635655070e94bf41cb6c76e74ecf313cdf0"
+        }
+      },
+      "inputs_sha256": "e52faa1ccdf44ca8a479b60776732a636210029fb217dabf8eb99e5873e13d7c",
+      "observations": [
+        "managed-crossing-load-rejection",
+        "managed-crossing-inaccessible-fault",
+        "managed-crossing-store-rejection"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load.",
+      "limitations": [
+        "Passing unsupported outcomes qualify rejection only; successful crossing semantics await MEM.2b.",
+        "The store case preserves the existing rejection, with no crossing-store semantic claim.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact managed case and fixture owners, selected P0/P1/P2 observer, stage/artifact recorder, native build/command owners, independent reference and comparison/evidence implementation. The bounded reference dependency chain includes Unicorn initialization/completion helpers, PE section layout and LLVM export parsing. Existing fatal-CRT module imports and the startup message table are capture-startup applicability inputs only, not additional memory observations. Production compiler/runtime applicability is separately bound by committed owner receipts. Linked original and transformed PE bytes, selected entry and image profile retain distinct identities. HOST.1 native target identity, generated ABI declarations and runtime archive CMake recipes are explicit build applicability dependencies. EXEC.2b's unconditional execution_observation.py import is an explicit capture-startup applicability dependency; its retirement observations are not part of these memory families. CI.5 also binds the required native lift selection, observation checks and producer acceptance."
+    },
+    {
+      "id": "managed.exact-width.a1cpu2.v2",
+      "case": "managed/exact-width",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "98a7fb893603514327d9ad17fa21b9f517e5821c866d42e7ac1b098755621676",
+          "sanitize": "e4370074942e70d0437ec3eb68d373f42472a6082dfd3051a094259a6fb49dba",
+          "reference": "a17d417e516db5447b2097dcb056a246a5dfd7f5a64036969aedb6150853382b"
+        }
+      },
+      "inputs_sha256": "071e2d74c34a84b04dfc382bb61211ba439ac445ca8c9b3ae45079404522d48a",
+      "observations": [
+        "managed-store-byte-extent",
+        "managed-adjacent-byte-preservation"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "MOV byte/word/dword/qword stores and readback inside the retained four-qword stack window.",
+      "limitations": [
+        "P2 observes retained bytes and initialization marks, not physical native access composition.",
+        "No overread claim outside the declared semantic observation window.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact managed case and fixture owners, selected P0/P1/P2 observer, stage/artifact recorder, native build/command owners, independent reference and comparison/evidence implementation. The bounded reference dependency chain includes Unicorn initialization/completion helpers, PE section layout and LLVM export parsing. Existing fatal-CRT module imports and the startup message table are capture-startup applicability inputs only, not additional memory observations. Production compiler/runtime applicability is separately bound by committed owner receipts. Linked original and transformed PE bytes, selected entry and image profile retain distinct identities. HOST.1 native target identity, generated ABI declarations and runtime archive CMake recipes are explicit build applicability dependencies. EXEC.2b's unconditional execution_observation.py import is an explicit capture-startup applicability dependency; its retirement observations are not part of these memory families. CI.5 also binds the required native lift selection, observation checks and producer acceptance."
+    },
+    {
+      "id": "managed.prior-store.a1cpu2.v2",
+      "case": "managed/prior-store",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "aabcb9c0bf107a3377d7990094093d23906fb74bd76acc9e062703ea2dd60d89",
+          "sanitize": "db2acf8e1f30cb1d4d98d3d8d521d6fce0e1b02cfb606af5af9815c52f0184f6",
+          "reference": "194e261d47e7dc77ba817ea94b40489f4a08d7194ca4c538b49fb5fb04d4fe61"
+        }
+      },
+      "inputs_sha256": "208199f32736dfb4454caf28a0dc796246288bfd8960e13f97a0be1232f80a1a",
+      "observations": [
+        "managed-prior-store",
+        "managed-following-store-suppression",
+        "managed-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store.",
+      "limitations": [
+        "P1 observes selected bytes at an available failure edge; P2 observes retained bytes after retirement.",
+        "Destination registers and arithmetic flags at fault are unavailable.",
+        "Representative P0 runs check terminal parity without the observation calls.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact managed case and fixture owners, selected P0/P1/P2 observer, stage/artifact recorder, native build/command owners, independent reference and comparison/evidence implementation. The bounded reference dependency chain includes Unicorn initialization/completion helpers, PE section layout and LLVM export parsing. Existing fatal-CRT module imports and the startup message table are capture-startup applicability inputs only, not additional memory observations. Production compiler/runtime applicability is separately bound by committed owner receipts. Linked original and transformed PE bytes, selected entry and image profile retain distinct identities. HOST.1 native target identity, generated ABI declarations and runtime archive CMake recipes are explicit build applicability dependencies. EXEC.2b's unconditional execution_observation.py import is an explicit capture-startup applicability dependency; its retirement observations are not part of these memory families. CI.5 also binds the required native lift selection, observation checks and producer acceptance."
+    },
+    {
+      "id": "managed.rep-progress.a1cpu2.v2",
+      "case": "managed/rep-progress",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "b70c558e2a018d6530cb7dcf728dc0376e595f1eefc7b0649ac0fd97c8f52b32",
+          "sanitize": "1678973c869cda90bc195742ec22401cff1a72ebeefb8eb66031aa132d5af454",
+          "reference": "6e33bf385bf8c29ef9a21d851c75204c65dc6c7d5084f30eb36e0cccce81c7e7"
+        }
+      },
+      "inputs_sha256": "e97518d0519787b05edb4a85759764c2b0f5ef3328cb60db7cd289242d9a88fa",
+      "observations": [
+        "managed-rep-committed-prefix",
+        "managed-rep-pending-progress",
+        "managed-zero-count-no-access"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression.",
+      "limitations": [
+        "P1/P2 privately observe RCX/RDI/DF at the failure edge and before close; this is not a public continuation API.",
+        "Protected synthetic return bytes are Forge safety policy, not a Windows page-fault model.",
+        "No retry, restart or execution resumption is implemented or qualified.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact managed case and fixture owners, selected P0/P1/P2 observer, stage/artifact recorder, native build/command owners, independent reference and comparison/evidence implementation. The bounded reference dependency chain includes Unicorn initialization/completion helpers, PE section layout and LLVM export parsing. Existing fatal-CRT module imports and the startup message table are capture-startup applicability inputs only, not additional memory observations. Production compiler/runtime applicability is separately bound by committed owner receipts. Linked original and transformed PE bytes, selected entry and image profile retain distinct identities. HOST.1 native target identity, generated ABI declarations and runtime archive CMake recipes are explicit build applicability dependencies. EXEC.2b's unconditional execution_observation.py import is an explicit capture-startup applicability dependency; its retirement observations are not part of these memory families. CI.5 also binds the required native lift selection, observation checks and producer acceptance."
+    },
+    {
+      "id": "managed.scalar-faults.a1cpu2.v2",
+      "case": "managed/scalar-faults",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "09812d704892d3f7e6bda4119a86f92417159f78537e8e9e848829fd0ca7312a",
+          "sanitize": "38af5887e38cb5eb17090063f631bec1f658f550c620ed30ac0b164ae7b2b536",
+          "reference": "e1accb3a097a8228ce9ad776a6f821604ddb011153634a42b2637fa9e5fbc181"
+        }
+      },
+      "inputs_sha256": "c66fbb6317bb0c3dfacc6bda0e02cefc8bce72f22261609016b6724d6ed24022",
+      "observations": [
+        "managed-scalar-result",
+        "managed-scalar-fault-category"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Selected MOV32 load results and managed overflow, unmapped and write-permission outcomes.",
+      "limitations": [
+        "P0 exposes address/access/reason, not instruction PC, width or fault-time registers/flags.",
+        "Guest instruction attribution is the retained fixture and selected export only.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact managed case and fixture owners, selected P0/P1/P2 observer, stage/artifact recorder, native build/command owners, independent reference and comparison/evidence implementation. The bounded reference dependency chain includes Unicorn initialization/completion helpers, PE section layout and LLVM export parsing. Existing fatal-CRT module imports and the startup message table are capture-startup applicability inputs only, not additional memory observations. Production compiler/runtime applicability is separately bound by committed owner receipts. Linked original and transformed PE bytes, selected entry and image profile retain distinct identities. HOST.1 native target identity, generated ABI declarations and runtime archive CMake recipes are explicit build applicability dependencies. EXEC.2b's unconditional execution_observation.py import is an explicit capture-startup applicability dependency; its retirement observations are not part of these memory families. CI.5 also binds the required native lift selection, observation checks and producer acceptance."
+    },
+    {
+      "id": "managed.memory-and32mi.a1cpu2.v2",
+      "case": "managed/memory-and32mi",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        ".github/workflows/ci.yml": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "c26cb809dc2b38c5a950f3fd3a0621554bd74e1ee5de2a1446ab6d619f18a80f",
+          "sanitize": "dd7b3cb2d078c6ee82fb4e366cacf2b21dc1c52b0d872e7b2ec24984f957b584",
+          "reference": "d94c1e465ad13a4b8695e3c828489c4e2edf862677a1cefaf5db946db2604be5"
+        }
+      },
+      "inputs_sha256": "53bb440d58b9e0d1d09df4208f2a49226f5eee2ada45dbc9e5176d3447449b0b",
+      "observations": [
+        "and32mi-checked-access",
+        "and32mi-fault-category",
+        "and32mi-retained-bytes",
+        "and32mi-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Exact and32mi stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+      "limitations": [
+        "P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+        "Accessible crossing remains unsupported; no retry or guard-trap recovery."
+      ],
+      "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
+    },
+    {
+      "id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "case": "managed/memory-cmp32mr",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        ".github/workflows/ci.yml": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "a22a28876f76ef2cbcea1a20386ffa895ecd58dc4596d5c797adcc0bb2217082",
+          "sanitize": "a4e5f748c2121f46b25d1568096ef9c692c8780e88ba9e1dc35cbbad510b674e",
+          "reference": "14855eb4e2ab714bd18edcc412a579c140fc38ae38049eb0d036bfd3237e7c2c"
+        }
+      },
+      "inputs_sha256": "824632f3b61bc85d0f378ed1ee6440254181f3d5e4090445cd5db25df59dfb19",
+      "observations": [
+        "cmp32mr-checked-access",
+        "cmp32mr-fault-category",
+        "cmp32mr-retained-bytes",
+        "cmp32mr-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Exact cmp32mr stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+      "limitations": [
+        "P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+        "Accessible crossing remains unsupported; no retry or guard-trap recovery."
+      ],
+      "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
+    },
+    {
+      "id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "case": "managed/memory-cmp32mi",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        ".github/workflows/ci.yml": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "10567c33613deab27ce55c11286dadce5fb3bf6b493e1c0f905f2dfb8530f665",
+          "sanitize": "876c71c90f775799381605e707ba4eb5ac8ae54d547fdf381328dbc6f12f6172",
+          "reference": "49df8869ef0661fd955b73e6b3f0f8499a3cac6c4396d1e97ed1bb508882e803"
+        }
+      },
+      "inputs_sha256": "9e52d5a13a90e45040caa14e26982dd8e21a9986e087e226a9a9a9bc52ebb54f",
+      "observations": [
+        "cmp32mi-checked-access",
+        "cmp32mi-fault-category",
+        "cmp32mi-retained-bytes",
+        "cmp32mi-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Exact cmp32mi stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+      "limitations": [
+        "P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+        "Accessible crossing remains unsupported; no retry or guard-trap recovery."
+      ],
+      "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
+    },
+    {
+      "id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "case": "managed/memory-cmp64mi32",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        ".github/workflows/ci.yml": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "04625392d0d4258048f88563cb02c92665ac398c1eb281cd26c1ebdffd48254c",
+          "sanitize": "41ca18fdb0bc761795a87d2f5b50e728771ef33d807f72a8732519bd1ab5c5d7",
+          "reference": "b145dc5af050997fb6fe7a62e27d12dbda6d659d1063975812d820171efe57cf"
+        }
+      },
+      "inputs_sha256": "d217296867d57f1ccac6eb5a956a1782fc33ef928aef2a08ab977a238d4f6b29",
+      "observations": [
+        "cmp64mi32-checked-access",
+        "cmp64mi32-fault-category",
+        "cmp64mi32-retained-bytes",
+        "cmp64mi32-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Exact cmp64mi32 stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+      "limitations": [
+        "P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+        "Accessible crossing remains unsupported; no retry or guard-trap recovery."
+      ],
+      "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
+    },
+    {
+      "id": "managed.memory-or32rm.a1cpu2.v2",
+      "case": "managed/memory-or32rm",
+      "sources": {
+        ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+        ".github/workflows/ci.yml": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "cmake/native_archive.cmake": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682",
+        "cmake/native_target.cmake": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c",
+        "cmake/native_target.h.in": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c",
+        "cmake/runtime_target.cmake": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79",
+        "compiler/CMakeLists.txt": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7",
+        "docs/research/cpu3e-memory-events/capture_linux.py": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da",
+        "runtime/CMakeLists.txt": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2",
+        "tests/CMakeLists.txt": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc",
+        "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+        "tests/differential/qualification_evidence.py": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d",
+        "tests/differential/qualification_observations.py": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729",
+        "tests/differential/reference/amsg_exit.py": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd",
+        "tests/differential/reference/crt_streams.py": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9",
+        "tests/differential/reference/lifecycle.py": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75",
+        "tests/differential/test_memory_dependencies.py": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d",
+        "tests/differential/test_memory_qualification.py": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163",
+        "tests/fixtures/generate.py": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82",
+        "tests/fixtures/image.s": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482",
+        "tests/fixtures/provider_pair.py": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/integration/cli_case.py": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec",
+        "tests/integration/execution_observation.py": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/memory_event_reference.py": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db",
+        "tests/integration/memory_events.py": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+        "tests/integration/test_memory_event_reference.py": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe",
+        "tests/integration/test_memory_events.py": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551",
+        "tests/integration/test_memory_variants.py": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b",
+        "tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c",
+        "tests/support/process.cpp": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+        "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+        "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "e791cdd6b54ec622037cde49a884fb50bc7a04c1c28df9e9be0e33fa3fba6e90",
+          "sanitize": "64d7c7af6fc89e8345ba5e4a72ac0ac4888929e20b69757a184c852f7e9ce0c2",
+          "reference": "dd79b748f3f5652db5b06e20d38abb78aafbcdf98e901ea8f9569678d502e6ee"
+        }
+      },
+      "inputs_sha256": "3cde478a707a7bdedcc3db440e4b08b5b2cdc2d013017c8e011eba91329157bb",
+      "observations": [
+        "or32rm-checked-access",
+        "or32rm-fault-category",
+        "or32rm-retained-bytes",
+        "or32rm-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Exact or32rm stack/image accesses, retained stack bytes, permission/bounds/marks faults and crossing rejection.",
+      "limitations": [
+        "P1/P2 observe existing managed failure edges and retained stack bytes; fault-time registers/flags are unavailable.",
+        "Image byte effects are separately observed by the ordinary exact instruction fixture.",
+        "Read permission is intrinsic to admitted PE backing; write-only backing is not admitted.",
+        "Accessible crossing remains unsupported; no retry or guard-trap recovery."
+      ],
+      "source_scope": "Existing managed observation mechanism and explicit transitive source bindings; exact form inputs remain with their manifest/case owner. Proposed A1.CPU.2 contract, requiring maintainer review and fresh applicable native evidence."
     }
   ],
   "forms": [
@@ -27076,7 +27892,7 @@
             "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
           ],
           "required": true,
-          "observation_contract": "managed.scalar-faults.a1cpu2.v1"
+          "observation_contract": "managed.scalar-faults.a1cpu2.v2"
         }
       ]
     },
@@ -27170,7 +27986,7 @@
             "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
           ],
           "required": true,
-          "observation_contract": "managed.exact-width.a1cpu2.v1"
+          "observation_contract": "managed.exact-width.a1cpu2.v2"
         }
       ]
     },
@@ -27276,7 +28092,7 @@
             "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
           ],
           "required": true,
-          "observation_contract": "managed.prior-store.a1cpu2.v1"
+          "observation_contract": "managed.prior-store.a1cpu2.v2"
         }
       ]
     },
@@ -27382,7 +28198,7 @@
             "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
           ],
           "required": true,
-          "observation_contract": "managed.rep-progress.a1cpu2.v1"
+          "observation_contract": "managed.rep-progress.a1cpu2.v2"
         }
       ]
     },
@@ -27486,7 +28302,7 @@
             "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
           ],
           "required": true,
-          "observation_contract": "managed.crossing-rejection.a1cpu2.v1"
+          "observation_contract": "managed.crossing-rejection.a1cpu2.v2"
         }
       ]
     },
@@ -27924,7 +28740,7 @@
         },
         {
           "case": "managed/memory-and32mi",
-          "observation_contract": "managed.memory-and32mi.a1cpu2.v1",
+          "observation_contract": "managed.memory-and32mi.a1cpu2.v2",
           "obligations": [
             "and32mi.managed-0",
             "and32mi.managed-1",
@@ -28184,7 +29000,7 @@
         },
         {
           "case": "managed/memory-cmp32mr",
-          "observation_contract": "managed.memory-cmp32mr.a1cpu2.v1",
+          "observation_contract": "managed.memory-cmp32mr.a1cpu2.v2",
           "obligations": [
             "cmp32mr.managed-0",
             "cmp32mr.managed-1",
@@ -28444,7 +29260,7 @@
         },
         {
           "case": "managed/memory-cmp32mi",
-          "observation_contract": "managed.memory-cmp32mi.a1cpu2.v1",
+          "observation_contract": "managed.memory-cmp32mi.a1cpu2.v2",
           "obligations": [
             "cmp32mi.managed-0",
             "cmp32mi.managed-1",
@@ -28704,7 +29520,7 @@
         },
         {
           "case": "managed/memory-cmp64mi32",
-          "observation_contract": "managed.memory-cmp64mi32.a1cpu2.v1",
+          "observation_contract": "managed.memory-cmp64mi32.a1cpu2.v2",
           "obligations": [
             "cmp64mi32.managed-0",
             "cmp64mi32.managed-1",
@@ -28972,7 +29788,7 @@
         },
         {
           "case": "managed/memory-or32rm",
-          "observation_contract": "managed.memory-or32rm.a1cpu2.v1",
+          "observation_contract": "managed.memory-or32rm.a1cpu2.v2",
           "obligations": [
             "or32rm.managed-0",
             "or32rm.managed-1",

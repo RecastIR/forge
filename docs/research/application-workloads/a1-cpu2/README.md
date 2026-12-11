@@ -149,3 +149,14 @@ with root `AGENTS.md`. The original [A1.1 inventory and A1.2 handoff](../a1-1/RE
 The new offline byte-inventory producer is Go; shared Python qualification owners
 are extended in place. No language-policy exception or new qualification authority
 is introduced.
+
+## Authorized ordinary run and proposed follow-up
+
+The maintainer authorized published head `b1727110d5531178461a11d79794548353d808b9`
+and the original transition inventory. Draft [PR #107](https://github.com/RecastIR/forge/pull/107)
+triggered [ordinary attempt 48811927002](https://github.com/RecastIR/forge/actions/runs/48811927002).
+[Hosted outcomes](hosted-qualification.md) remain separate from local evidence.
+Two stale regression-test inventories require a [focused follow-up](followup.md)
+and [ten immutable managed successors](followup-transitions.json); all original
+approved objects and source-bound evidence are preserved. No automatic rerun is
+authorized, and these proposed successors do not inherit the original execution.
