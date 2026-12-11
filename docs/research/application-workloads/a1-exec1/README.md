@@ -13,9 +13,10 @@ O2 left process-group retirement unconfirmed after an `Operation not permitted`
 probe, so Sanitize and the mandatory regression gate failed. No retry or A1.2
 execution followed; PR #106 remains draft and unmerged.
 
-The [A1.EXEC.1b retirement investigation](retirement-investigation.md) leaves the
-cause unresolved. The owner and qualification contracts are unchanged. A focused
-Darwin observation requires separate approval before any further allocation.
+The [A1.EXEC.1b investigation](retirement-investigation.md) leaves the cause
+unresolved. The separately authorized [Darwin diagnostic](retirement-diagnostic.md)
+confirmed all four retirements without reproducing EPERM. The original failure,
+owner and qualification contracts remain unchanged.
 
 The third authorized ordinary run remains a historical failure. GitHub cancelled
 Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality

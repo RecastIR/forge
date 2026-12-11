@@ -1,0 +1,134 @@
+{
+  "scope": "Single diagnostic only. No qualification or historical replacement.",
+  "main": "451cb43ea53a6bb6622287350cacacec411176dc",
+  "pr_106_head": "1ffd4bca785eafc056fe81184cc23ce4d2e42699",
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-11T22:55:00Z",
+    "event": "push",
+    "head_branch": "research/a1-exec1b-retirement-1ffd4bc",
+    "head_sha": "943f248d089060358c56ada3fb79ad63b4dccef5",
+    "html_url": "https://github.com/RecastIR/forge/actions/runs/48893306283",
+    "id": 48893306283,
+    "run_attempt": 1,
+    "run_started_at": "2026-12-11T22:55:00Z",
+    "status": "completed",
+    "updated_at": "2026-12-11T23:19:01Z",
+    "workflow_id": 450470540
+  },
+  "job": {
+    "completed_at": "2026-12-11T23:19:01Z",
+    "conclusion": "success",
+    "created_at": "2026-12-11T22:55:01Z",
+    "head_sha": "943f248d089060358c56ada3fb79ad63b4dccef5",
+    "html_url": "https://github.com/RecastIR/forge/actions/runs/48893306283/job/150365244359",
+    "id": 150365244359,
+    "labels": [
+      "macos-26"
+    ],
+    "run_attempt": 1,
+    "run_id": 48893306283,
+    "runner_id": 1000006848,
+    "runner_name": "GitHub Actions 1000006848",
+    "started_at": "2026-12-11T23:18:25Z",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-12-11T23:18:29Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-11T23:18:27Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:44Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@v6",
+        "number": 2,
+        "started_at": "2026-12-11T23:18:29Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:44Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@v5",
+        "number": 3,
+        "started_at": "2026-12-11T23:18:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:46Z",
+        "conclusion": "success",
+        "name": "Verify source, integration and current PR",
+        "number": 4,
+        "started_at": "2026-12-11T23:18:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:57Z",
+        "conclusion": "success",
+        "name": "Observe the retained SBB and three lifecycle cases once",
+        "number": 5,
+        "started_at": "2026-12-11T23:18:46Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:58Z",
+        "conclusion": "success",
+        "name": "Run actions/upload-artifact@v4",
+        "number": 6,
+        "started_at": "2026-12-11T23:18:57Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:58Z",
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@v5",
+        "number": 11,
+        "started_at": "2026-12-11T23:18:58Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:59Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@v6",
+        "number": 12,
+        "started_at": "2026-12-11T23:18:58Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-11T23:18:59Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 13,
+        "started_at": "2026-12-11T23:18:59Z",
+        "status": "completed"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16579854493,
+    "name": "retirement-48893306283-1",
+    "size_in_bytes": 3433,
+    "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16579854493",
+    "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16579854493/zip",
+    "expired": false,
+    "created_at": "2026-12-11T23:18:58Z",
+    "expires_at": "2026-12-18T23:18:57Z",
+    "updated_at": "2026-12-11T23:18:58Z",
+    "digest": "sha256:40571107e4b24c5f42827b040bbce77a36748a7c1cc4c450f9e252d8be477695",
+    "workflow_run": {
+      "id": 48893306283,
+      "repository_id": 1454654117,
+      "head_repository_id": 1454654117,
+      "head_branch": "research/a1-exec1b-retirement-1ffd4bc",
+      "head_sha": "943f248d089060358c56ada3fb79ad63b4dccef5"
+    }
+  },
+  "member_sha256": {
+    "observation.json": "5e8266a73b73f93255b1e6c69c22352310be3db0bc7ac7e5c2ea5825ad2e4774",
+    "stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.bin": "5c22d3b4a03e6611f26036508313a09736a0575fbfd562567c7b134e84e061a2"
+  }
+}
