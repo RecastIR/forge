@@ -1,0 +1,2039 @@
+{
+  "schema": "forge.native-junit-corpus.v1",
+  "baseline_commit": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "sources": {
+    ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+    ".github/actions/presets-quality/action.yml": "8190fd3d1dd8ab93bc390d73feb7db04ce7afbe28e46b0049eb81462bc985a14",
+    ".github/workflows/ci.yml": "5b76ccfeebe1f69659384d2a5b137e2bf41babf191b834bf6cd8947d326beb33",
+    "AGENTS.md": "34c36cad6e9108b866296ec56e486755f29fd91b12dd77fac2face87bf654067",
+    "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+    "cmake/lint_scope.py": "9003d79518ee34aa05274b2165473f4909bf0d27ea18975a14cb06bd41cb9665",
+    "cmake/style.py": "29039fa27202eb0e38a10a4d41d437226de7717b8d6c0c1b9572bd3fa45835a9",
+    "docs/instruction-qualification.md": "d5fa7ef8e549b17a9e69fb437227be3b4f6212c8c4ac98130ef5fd81a9e2fa4e",
+    "docs/research/tooling-architecture/integrity.md": "0f6454534ddf42acdcf667899bcfa6582df6c02fc4cda998accbece80540cd85",
+    "docs/research/tooling-architecture/roadmap.md": "d472ef2a8c575d01fc16e8c4230c17ae1bf8af41258d9fdeb622990fb6d00cf2",
+    "docs/testing.md": "45252388821dc46ab14d931aa2693970b8e576ee61147b261b8d6b71a7b728ad",
+    "tests/CMakeLists.txt": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+    "tests/differential/compare_hosts.py": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+    "tests/differential/coverage_report.py": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+    "tests/differential/qualification-associations.json": "020a97b8db8ca2bf445bb1820277240c49235127b96f7f4383684a7712807817",
+    "tests/differential/qualification-baseline.json": "569d29566b445f6c7ccb9b9cb93f97aa343a7ff90a086ab864aa7018743dc116",
+    "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+    "tests/differential/test_coverage.py": "e184de34ac3607dbc1cceb90b245be86d2d7f0704889f76383299a6c635eb119",
+    "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+    "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+    "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+    "tests/integration/test_qualify_native_ctest.py": "0efc76b39b3e67529f29b84a71dad3de35d381a879fee8533c8884899315234d",
+    "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+    "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+    "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+    "tools/qualify-macos-sanitizers.py": "b7508014b039a27f9453c483bcc95156588a92a1502c405ba976844a0a046230",
+    "tools/qualify-native-ctest.py": "6b6b41c123598119131546157d3c3d2e7e7758091893fb05ae2665b05681820a",
+    "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+  },
+  "archives": {
+    "docs/research/compilation-validation/ci5/local-validation.zip": {
+      "sha256": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
+      "members": {
+        "dev/required-tests.xml": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+        "dev-inventory.json": "e8a013a68afca75f5617030e7ba1eb942380f8c0f357eda2823e15b6b2885797"
+      }
+    },
+    "docs/research/compilation-validation/ci5/ordinary-48582123207.zip": {
+      "sha256": "f3e7dc7e13a13ed366c426c41f2fa52e351cb2461787391922bf50327137e5c2",
+      "members": {
+        "native-timings-dev-a1/required-tests.xml": "6934b88855e3d207959d77d68c25879d2300e26d20cee19436f2f79503f3a84e",
+        "native-timings-dev-a1/inventory.json": "d1f8932d5ed2a29759cb3073c9ec470c16a4d217ee3fb8dd4b694e468e6c5884",
+        "diagnostics-presets-a1/forge/forge/build/release/required-tests.xml": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66"
+      }
+    },
+    "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz": {
+      "sha256": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
+      "format": "tar.xz",
+      "source_ref": "d180526b10b5eab2ec470d9bc9688802b03aa2af",
+      "members": {
+        "artifacts/native-timings-dev-a1/required-tests.xml": "0bb6b46b8c4698a7833b8fd001adc2267f571e88f60fa5227e9777ce40a771ad",
+        "artifacts/native-timings-dev-a1/inventory.json": "c8042a1a078d9883ea940573713f6491baac15716a4ac841af7d9d1ba7dd8301",
+        "artifacts/native-timings-sanitize-a1/required-tests.xml": "60996b4e795b0456595486298e4ce0b94216f1f4203fda15fc412f0bdaecc592",
+        "artifacts/native-timings-sanitize-a1/inventory.json": "2358101c0cf6fc053e66c04fc8b59935410d1a534bec6b0714d27b432c22106a",
+        "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml": "cfd28313024b2b9df5d2fecf9535213d11695db9962b26eec0be32e56e2d6ee3"
+      }
+    }
+  },
+  "inputs": {
+    "ci5_dev": {
+      "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+      "member": "dev/required-tests.xml"
+    },
+    "ci5_inventory": {
+      "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+      "member": "dev-inventory.json"
+    },
+    "pre_ci5_dev": {
+      "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+      "member": "native-timings-dev-a1/required-tests.xml"
+    },
+    "pre_ci5_inventory": {
+      "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+      "member": "native-timings-dev-a1/inventory.json"
+    },
+    "release": {
+      "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+      "member": "diagnostics-presets-a1/forge/forge/build/release/required-tests.xml"
+    },
+    "nested": {
+      "file": "nested.xml"
+    },
+    "malformed": {
+      "file": "malformed.xml"
+    },
+    "incomplete": {
+      "file": "incomplete.xml"
+    },
+    "empty": {
+      "file": "empty.xml"
+    },
+    "namespaced": {
+      "file": "namespaced.xml"
+    },
+    "invalid-encoding": {
+      "file": "invalid-encoding.xml"
+    },
+    "streams": {
+      "file": "streams.xml"
+    },
+    "a1_dev": {
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml"
+    },
+    "a1_inventory_dev": {
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-dev-a1/inventory.json"
+    },
+    "a1_sanitize": {
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml"
+    },
+    "a1_inventory_sanitize": {
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/native-timings-sanitize-a1/inventory.json"
+    },
+    "a1_release": {
+      "archive": "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml"
+    }
+  },
+  "required_cases": [
+    "ci5_complete_native",
+    "release_specialized",
+    "historical_pre_ci5",
+    "native_regex",
+    "release_regex",
+    "nested_unicode",
+    "empty_report",
+    "namespace_ignored",
+    "missing_file",
+    "malformed_xml",
+    "incomplete_xml",
+    "invalid_encoding",
+    "missing_required",
+    "failed_sibling",
+    "error_marker",
+    "skipped_case",
+    "missing_status",
+    "unexpected_status",
+    "duplicate_mandatory",
+    "unexpected_case",
+    "missing_deterministic_stream",
+    "empty_deterministic_stream",
+    "truncated_system-out",
+    "truncated_system-err",
+    "incomplete_lift_success",
+    "missing_lift_group",
+    "duplicate_lift_group",
+    "configured_inventory_missing",
+    "configured_inventory_duplicate",
+    "configured_lift_watchdog",
+    "release_missing_required",
+    "release_not_full_native",
+    "missing_name",
+    "selected_streams",
+    "unrequired_failure",
+    "unreadable_directory",
+    "cli_no_report",
+    "cli_invalid_suite",
+    "cli_regex_with_report",
+    "a1_hosted_dev",
+    "a1_hosted_sanitize",
+    "a1_hosted_release",
+    "a1_missing_new_case",
+    "lift_case_record_removed",
+    "lift_case_record_duplicated",
+    "lift_subtests_reduced",
+    "lift_subtests_increased",
+    "lift_independent_oracle_omitted",
+    "lift_operation_count_changed",
+    "lift_disassembly_below_minimum",
+    "lift_completion_removed",
+    "lift_fixture_inspection_removed",
+    "lift_disassembly_above_minimum"
+  ],
+  "cases": [
+    {
+      "id": "ci5_complete_native",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": true
+        }
+      },
+      "inventory": "ci5_inventory",
+      "attribution": "accepted current local input",
+      "purpose": "Complete CI.5 configured and executed inventory with three validated lift groups."
+    },
+    {
+      "id": "release_specialized",
+      "input": "release",
+      "expect": {
+        "cli_release": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 7
+          }
+        }
+      },
+      "attribution": "accepted Release selection",
+      "purpose": "The seven-case hosted Release receipt satisfies only its specialized selection."
+    },
+    {
+      "id": "historical_pre_ci5",
+      "input": "pre_ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 79,
+            "missing_oracles": [
+              "lift_general",
+              "lift_cyclic_state",
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "missing or redundant configured lift suite"
+        }
+      },
+      "inventory": "pre_ci5_inventory",
+      "attribution": "historical applicability",
+      "purpose": "An intact 79-case hosted receipt predates the current three lift groups."
+    },
+    {
+      "id": "native_regex",
+      "input": "empty",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "^(architectural_observations|asm_info_lifetime|build_config|build_provisioning|cli|codegen|cpp_style|dependencies|differential|differential_coverage|discovery|executable_contract|executable_object|executable_readiness|execution_observation|fixtures|guest_checked_memory|guest_image|guest_imports|guest_indirect|guest_jump|guest_lstrlen|guest_process|guest_service_abi|guest_stack|independent_cpu_reference|input_lifetime|integer_semantics|lift_general|lift_cyclic_state|lift_writable_code|lift_command|lift_contract|malformed|metadata|native|native_console|native_executable|recovery_contract|runtime_c_smoke|runtime_contract|runtime_ir_smoke|runtime_memory_qualification|runtime_process_admission|runtime_reservation|runtime_sleep_adapter|sequence_observations|unicorn_reference_reset|windows_differential_runner|windows_fatal_reference|windows_fixture_manifest_validation|windows_fixture_manifests|windows_fixture_shape|windows_reference_runner)$\n",
+          "stderr": ""
+        }
+      },
+      "regex": true,
+      "attribution": "CLI selection",
+      "purpose": "The native CTest filter is exact and ordered."
+    },
+    {
+      "id": "release_regex",
+      "input": "empty",
+      "expect": {
+        "cli_release": {
+          "exit": 0,
+          "stdout": "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$\n",
+          "stderr": ""
+        }
+      },
+      "regex": true,
+      "attribution": "CLI selection",
+      "purpose": "The seven-case Release CTest filter is exact and ordered."
+    },
+    {
+      "id": "nested_unicode",
+      "input": "nested",
+      "expect": {
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 2,
+            "cases": [
+              [
+                "alpha",
+                "odd",
+                true,
+                false,
+                false
+              ],
+              [
+                "zeta",
+                "run",
+                false,
+                false,
+                false
+              ]
+            ],
+            "behavior": {},
+            "stderr": {}
+          }
+        }
+      },
+      "attribution": "XML projection",
+      "purpose": "Nested suites, sorted case rows, Unicode and escaped CRLF text remain observable."
+    },
+    {
+      "id": "empty_report",
+      "input": "empty",
+      "expect": {
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 0,
+            "missing_oracles": [
+              "architectural_observations",
+              "asm_info_lifetime",
+              "build_config",
+              "build_provisioning",
+              "cli",
+              "codegen",
+              "cpp_style",
+              "dependencies",
+              "differential",
+              "differential_coverage",
+              "discovery",
+              "executable_contract",
+              "executable_object",
+              "executable_readiness",
+              "execution_observation",
+              "fixtures",
+              "guest_checked_memory",
+              "guest_image",
+              "guest_imports",
+              "guest_indirect",
+              "guest_jump",
+              "guest_lstrlen",
+              "guest_process",
+              "guest_service_abi",
+              "guest_stack",
+              "independent_cpu_reference",
+              "input_lifetime",
+              "integer_semantics",
+              "lift_general",
+              "lift_cyclic_state",
+              "lift_writable_code",
+              "lift_command",
+              "lift_contract",
+              "malformed",
+              "metadata",
+              "native",
+              "native_console",
+              "native_executable",
+              "recovery_contract",
+              "runtime_c_smoke",
+              "runtime_contract",
+              "runtime_ir_smoke",
+              "runtime_memory_qualification",
+              "runtime_process_admission",
+              "runtime_reservation",
+              "runtime_sleep_adapter",
+              "sequence_observations",
+              "unicorn_reference_reset",
+              "windows_differential_runner",
+              "windows_fatal_reference",
+              "windows_fixture_manifest_validation",
+              "windows_fixture_manifests",
+              "windows_fixture_shape",
+              "windows_reference_runner"
+            ]
+          }
+        }
+      },
+      "attribution": "required-result selection",
+      "purpose": "An empty XML report yields a valid incomplete projection."
+    },
+    {
+      "id": "namespace_ignored",
+      "input": "namespaced",
+      "expect": {
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 0,
+            "missing_oracles": [
+              "architectural_observations",
+              "asm_info_lifetime",
+              "build_config",
+              "build_provisioning",
+              "cli",
+              "codegen",
+              "cpp_style",
+              "dependencies",
+              "differential",
+              "differential_coverage",
+              "discovery",
+              "executable_contract",
+              "executable_object",
+              "executable_readiness",
+              "execution_observation",
+              "fixtures",
+              "guest_checked_memory",
+              "guest_image",
+              "guest_imports",
+              "guest_indirect",
+              "guest_jump",
+              "guest_lstrlen",
+              "guest_process",
+              "guest_service_abi",
+              "guest_stack",
+              "independent_cpu_reference",
+              "input_lifetime",
+              "integer_semantics",
+              "lift_general",
+              "lift_cyclic_state",
+              "lift_writable_code",
+              "lift_command",
+              "lift_contract",
+              "malformed",
+              "metadata",
+              "native",
+              "native_console",
+              "native_executable",
+              "recovery_contract",
+              "runtime_c_smoke",
+              "runtime_contract",
+              "runtime_ir_smoke",
+              "runtime_memory_qualification",
+              "runtime_process_admission",
+              "runtime_reservation",
+              "runtime_sleep_adapter",
+              "sequence_observations",
+              "unicorn_reference_reset",
+              "windows_differential_runner",
+              "windows_fatal_reference",
+              "windows_fixture_manifest_validation",
+              "windows_fixture_manifests",
+              "windows_fixture_shape",
+              "windows_reference_runner"
+            ]
+          }
+        }
+      },
+      "attribution": "XML discovery",
+      "purpose": "Namespaced testcase tags do not match the current unqualified selector."
+    },
+    {
+      "id": "missing_file",
+      "input": "missing",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: 'report.xml'"
+        },
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: 'report.xml'\n"
+        }
+      },
+      "attribution": "file access",
+      "purpose": "Absent report is an explicit access error."
+    },
+    {
+      "id": "malformed_xml",
+      "input": "malformed",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "ParseError",
+          "error": "mismatched tag: line 1, column 47"
+        },
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: mismatched tag: line 1, column 47\n"
+        }
+      },
+      "attribution": "XML parsing",
+      "purpose": "A mismatched tag rejects decoding."
+    },
+    {
+      "id": "incomplete_xml",
+      "input": "incomplete",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "ParseError",
+          "error": "no element found: line 2, column 0"
+        },
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: no element found: line 2, column 0\n"
+        }
+      },
+      "attribution": "XML parsing",
+      "purpose": "An unclosed document rejects decoding."
+    },
+    {
+      "id": "invalid_encoding",
+      "input": "invalid-encoding",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "ParseError",
+          "error": "not well-formed (invalid token): line 1, column 49"
+        },
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: not well-formed (invalid token): line 1, column 49\n"
+        }
+      },
+      "attribution": "XML parsing",
+      "purpose": "Invalid UTF-8 bytes reject decoding."
+    },
+    {
+      "id": "missing_required",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 80,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "remove",
+          "cli"
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "A mandatory oracle absent among passing siblings blocks both CLI and producer."
+    },
+    {
+      "id": "failed_sibling",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "marker",
+          "cli",
+          "failure"
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "A failure marker on one mandatory case blocks acceptance."
+    },
+    {
+      "id": "error_marker",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "marker",
+          "cli",
+          "error"
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "An error marker on one mandatory case blocks acceptance."
+    },
+    {
+      "id": "skipped_case",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "marker",
+          "cli",
+          "skipped"
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "A skip marker on one mandatory case blocks acceptance."
+    },
+    {
+      "id": "missing_status",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "status",
+          "cli",
+          null
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "A mandatory case without status is incomplete."
+    },
+    {
+      "id": "unexpected_status",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "status",
+          "cli",
+          "odd"
+        ]
+      ],
+      "attribution": "required-result selection",
+      "purpose": "An unexpected mandatory status is incomplete."
+    },
+    {
+      "id": "duplicate_mandatory",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 82,
+            "missing_oracles": [
+              "cli"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "duplicate",
+          "cli"
+        ]
+      ],
+      "attribution": "required-result cardinality",
+      "purpose": "A repeated mandatory name blocks exactly-once acceptance."
+    },
+    {
+      "id": "unexpected_case",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 82,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "add",
+          "unknown_case"
+        ]
+      ],
+      "attribution": "configured inventory reconciliation",
+      "purpose": "An extra executed case is observed by the reader and refused by the producer."
+    },
+    {
+      "id": "missing_deterministic_stream",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Incomplete deterministic CTest streams"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "stream",
+          "native",
+          "system-out",
+          null
+        ]
+      ],
+      "attribution": "stream completeness",
+      "purpose": "An absent selected stdout can pass CLI selection but fails producer completeness."
+    },
+    {
+      "id": "empty_deterministic_stream",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Incomplete deterministic CTest streams"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "stream",
+          "native",
+          "system-out",
+          ""
+        ]
+      ],
+      "attribution": "stream completeness",
+      "purpose": "A present empty selected stdout can pass CLI selection but fails producer completeness."
+    },
+    {
+      "id": "truncated_system-out",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-out\n"
+        },
+        "projection": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-out"
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-out"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "stream",
+          "cli",
+          "system-out",
+          "[This part of the test output was removed since it exceeds the threshold of 1]"
+        ]
+      ],
+      "attribution": "stream integrity",
+      "purpose": "The CTest truncation marker in mandatory stdout rejects a successful case."
+    },
+    {
+      "id": "truncated_system-err",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-err\n"
+        },
+        "projection": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-err"
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-err"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "stream",
+          "cli",
+          "system-err",
+          "[This part of the test output was removed since it exceeds the threshold of 1]"
+        ]
+      ],
+      "attribution": "stream integrity",
+      "purpose": "The CTest truncation marker in mandatory stderr rejects a successful case."
+    },
+    {
+      "id": "incomplete_lift_success",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "stream",
+          "lift_general",
+          "system-out",
+          "lift record [\"selected\", \"lift_general\", []]"
+        ]
+      ],
+      "attribution": "lift-output validation",
+      "purpose": "A lift group with successful JUnit status but incomplete records is missing."
+    },
+    {
+      "id": "missing_lift_group",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 80,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "remove",
+          "lift_general"
+        ]
+      ],
+      "attribution": "lift required selection",
+      "purpose": "An absent CI.5 group blocks acceptance."
+    },
+    {
+      "id": "duplicate_lift_group",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 82,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "duplicate",
+          "lift_general"
+        ]
+      ],
+      "attribution": "lift required cardinality",
+      "purpose": "A duplicate CI.5 group blocks exactly-once acceptance."
+    },
+    {
+      "id": "configured_inventory_missing",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "inventory_edit": [
+        "remove",
+        "native"
+      ],
+      "attribution": "configured inventory reconciliation",
+      "purpose": "All JUnit cases succeed but the configured inventory omits one case."
+    },
+    {
+      "id": "configured_inventory_duplicate",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "inventory_edit": [
+        "duplicate",
+        "native"
+      ],
+      "attribution": "configured inventory reconciliation",
+      "purpose": "All JUnit cases succeed but the configured inventory duplicates one case."
+    },
+    {
+      "id": "configured_lift_watchdog",
+      "input": "ci5_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "lift_general: invalid lift command, fixture, scheduling or watchdog"
+        }
+      },
+      "inventory": "ci5_inventory",
+      "inventory_edit": [
+        "change_lift_watchdog"
+      ],
+      "attribution": "CI.5 configuration",
+      "purpose": "The configured group watchdog differs from the reviewed contract."
+    },
+    {
+      "id": "release_missing_required",
+      "input": "release",
+      "expect": {
+        "cli_release": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: cli. Activate the documented build-tools environment before running the native gate.\n"
+        }
+      },
+      "edits": [
+        [
+          "remove",
+          "cli"
+        ]
+      ],
+      "attribution": "Release required selection",
+      "purpose": "Missing one of seven specialized oracles fails Release CLI."
+    },
+    {
+      "id": "release_not_full_native",
+      "input": "release",
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: architectural_observations, asm_info_lifetime, build_config, build_provisioning, codegen, cpp_style, dependencies, differential, differential_coverage, discovery, executable_contract, executable_object, executable_readiness, guest_checked_memory, guest_image, guest_imports, guest_indirect, guest_jump, guest_lstrlen, guest_service_abi, guest_stack, independent_cpu_reference, input_lifetime, integer_semantics, lift_general, lift_cyclic_state, lift_writable_code, lift_command, lift_contract, malformed, metadata, native, native_console, recovery_contract, runtime_c_smoke, runtime_ir_smoke, runtime_memory_qualification, runtime_reservation, runtime_sleep_adapter, sequence_observations, unicorn_reference_reset, windows_differential_runner, windows_fatal_reference, windows_fixture_manifest_validation, windows_fixture_manifests, windows_fixture_shape, windows_reference_runner. Activate the documented build-tools environment before running the native gate.\n"
+        }
+      },
+      "attribution": "historical applicability",
+      "purpose": "A Release-only receipt fails the full native selection."
+    },
+    {
+      "id": "missing_name",
+      "input": "ci5_dev",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "KeyError",
+          "error": "'name'"
+        }
+      },
+      "edits": [
+        [
+          "name",
+          "cli"
+        ]
+      ],
+      "attribution": "input shape",
+      "purpose": "Projection raises KeyError for a testcase without name."
+    },
+    {
+      "id": "selected_streams",
+      "input": "streams",
+      "expect": {
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 3,
+            "cases": [
+              [
+                "codegen",
+                "run",
+                false,
+                false,
+                false
+              ],
+              [
+                "differential",
+                "run",
+                false,
+                false,
+                false
+              ],
+              [
+                "native",
+                "run",
+                false,
+                false,
+                false
+              ]
+            ],
+            "behavior": {
+              "codegen": "",
+              "native": "naïve & Ω\r\nnext"
+            },
+            "stderr": {
+              "codegen": ""
+            },
+            "missing_oracles": [
+              "architectural_observations",
+              "asm_info_lifetime",
+              "build_config",
+              "build_provisioning",
+              "cli",
+              "cpp_style",
+              "dependencies",
+              "differential_coverage",
+              "discovery",
+              "executable_contract",
+              "executable_object",
+              "executable_readiness",
+              "execution_observation",
+              "fixtures",
+              "guest_checked_memory",
+              "guest_image",
+              "guest_imports",
+              "guest_indirect",
+              "guest_jump",
+              "guest_lstrlen",
+              "guest_process",
+              "guest_service_abi",
+              "guest_stack",
+              "independent_cpu_reference",
+              "input_lifetime",
+              "integer_semantics",
+              "lift_general",
+              "lift_cyclic_state",
+              "lift_writable_code",
+              "lift_command",
+              "lift_contract",
+              "malformed",
+              "metadata",
+              "native_console",
+              "native_executable",
+              "recovery_contract",
+              "runtime_c_smoke",
+              "runtime_contract",
+              "runtime_ir_smoke",
+              "runtime_memory_qualification",
+              "runtime_process_admission",
+              "runtime_reservation",
+              "runtime_sleep_adapter",
+              "sequence_observations",
+              "unicorn_reference_reset",
+              "windows_differential_runner",
+              "windows_fatal_reference",
+              "windows_fixture_manifest_validation",
+              "windows_fixture_manifests",
+              "windows_fixture_shape",
+              "windows_reference_runner"
+            ]
+          }
+        }
+      },
+      "attribution": "stream projection",
+      "purpose": "Absent and empty selected streams differ; Unicode and CRLF text is decoded."
+    },
+    {
+      "id": "unrequired_failure",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "marker",
+          "runtime_host_output",
+          "failure"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "native producer all-executed policy",
+      "purpose": "A failed nonmandatory case passes standalone CLI and fails producer admission."
+    },
+    {
+      "id": "unreadable_directory",
+      "input": "directory",
+      "expect": {
+        "projection": {
+          "ok": false,
+          "error_type": "IsADirectoryError",
+          "error": "[Errno 21] Is a directory: 'report.xml'"
+        },
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Could not validate mandatory CTest results: [Errno 21] Is a directory: 'report.xml'\n"
+        }
+      },
+      "attribution": "file access",
+      "purpose": "A directory in place of a JUnit file is refused."
+    },
+    {
+      "id": "cli_no_report",
+      "input": "empty",
+      "argv": [],
+      "expect": {
+        "cli_native": {
+          "exit": 2,
+          "stdout": "",
+          "stderr": "usage: native_oracles.py [-h] [--suite {native,release}] [--ctest-regex]\n                         [report]\nnative_oracles.py: error: a CTest JUnit report is required\n"
+        }
+      },
+      "attribution": "CLI argument grammar",
+      "purpose": "A missing positional report exits with argparse status 2."
+    },
+    {
+      "id": "cli_invalid_suite",
+      "input": "empty",
+      "argv": [
+        "--suite",
+        "bogus"
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 2,
+          "stdout": "",
+          "stderr": "usage: native_oracles.py [-h] [--suite {native,release}] [--ctest-regex]\n                         [report]\nnative_oracles.py: error: argument --suite: invalid choice: 'bogus' (choose from native, release)\n"
+        }
+      },
+      "attribution": "CLI argument grammar",
+      "purpose": "An unsupported suite exits with argparse status 2."
+    },
+    {
+      "id": "cli_regex_with_report",
+      "input": "empty",
+      "argv": [
+        "--ctest-regex",
+        "report.xml"
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 2,
+          "stdout": "",
+          "stderr": "usage: native_oracles.py [-h] [--suite {native,release}] [--ctest-regex]\n                         [report]\nnative_oracles.py: error: --ctest-regex does not accept a report\n"
+        }
+      },
+      "attribution": "CLI argument grammar",
+      "purpose": "Regex generation rejects a positional report."
+    },
+    {
+      "id": "a1_hosted_dev",
+      "input": "a1_dev",
+      "inventory": "a1_inventory_dev",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 84,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": true
+        }
+      },
+      "attribution": "accepted current hosted input",
+      "purpose": "The A1 hosted dev report and configured inventory contain all 84 successful cases."
+    },
+    {
+      "id": "a1_hosted_sanitize",
+      "input": "a1_sanitize",
+      "inventory": "a1_inventory_sanitize",
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 84,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": true
+        }
+      },
+      "attribution": "accepted current hosted input",
+      "purpose": "The A1 hosted sanitize report and configured inventory contain all 84 successful cases."
+    },
+    {
+      "id": "a1_hosted_release",
+      "input": "a1_release",
+      "expect": {
+        "cli_release": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 7
+          }
+        }
+      },
+      "attribution": "accepted current hosted Release input",
+      "purpose": "The current hosted Release report satisfies exactly its seven-case selection."
+    },
+    {
+      "id": "a1_missing_new_case",
+      "input": "a1_dev",
+      "inventory": "a1_inventory_dev",
+      "edits": [
+        [
+          "remove",
+          "imul_contract"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 83,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "configured inventory reconciliation",
+      "purpose": "The standalone selection misses a newly configured A1 case, but producer admission refuses its absence."
+    },
+    {
+      "id": "lift_case_record_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "remove_case",
+          "Lift.test_atomic_publication"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "required ordered case record",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "remove_case",
+          "Lift.test_atomic_publication"
+        ]
+      },
+      "authoritative_predicate": "required ordered case record"
+    },
+    {
+      "id": "lift_case_record_duplicated",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "duplicate_case",
+          "Lift.test_atomic_publication"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact ordered case inventory",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "duplicate_case",
+          "Lift.test_atomic_publication"
+        ]
+      },
+      "authoritative_predicate": "exact ordered case inventory"
+    },
+    {
+      "id": "lift_subtests_reduced",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          4
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact subtest list",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          4
+        ]
+      },
+      "authoritative_predicate": "exact subtest list"
+    },
+    {
+      "id": "lift_subtests_increased",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          6
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact subtest list",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          6
+        ]
+      },
+      "authoritative_predicate": "exact subtest list"
+    },
+    {
+      "id": "lift_independent_oracle_omitted",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "remove_operation",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "recovery_contract",
+          9
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "required independent oracle operation",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "remove_operation",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "recovery_contract",
+          9
+        ]
+      },
+      "authoritative_predicate": "required independent oracle operation"
+    },
+    {
+      "id": "lift_operation_count_changed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "operation_count",
+          "Lift.test_atomic_publication",
+          "forge lift",
+          3,
+          2
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact required operation count",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "operation_count",
+          "Lift.test_atomic_publication",
+          "forge lift",
+          3,
+          2
+        ]
+      },
+      "authoritative_predicate": "exact required operation count"
+    },
+    {
+      "id": "lift_disassembly_below_minimum",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          11
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "minimum llvm-objdump count",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          11
+        ]
+      },
+      "authoritative_predicate": "minimum llvm-objdump count"
+    },
+    {
+      "id": "lift_completion_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "remove_complete",
+          "lift_general"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "final completion record",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "remove_complete",
+          "lift_general"
+        ]
+      },
+      "authoritative_predicate": "final completion record"
+    },
+    {
+      "id": "lift_fixture_inspection_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "fixture_count",
+          "lift_writable_code",
+          "forge inspect",
+          1,
+          null
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "applicable fixture-inspection completion",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "fixture_count",
+          "lift_writable_code",
+          "forge inspect",
+          1,
+          null
+        ]
+      },
+      "authoritative_predicate": "applicable fixture-inspection completion"
+    },
+    {
+      "id": "lift_disassembly_above_minimum",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          13
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": true
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "minimum llvm-objdump count permits excess",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          13
+        ]
+      },
+      "authoritative_predicate": "minimum llvm-objdump count permits excess"
+    }
+  ],
+  "supplemental_sources": {
+    "commit": "266b3377029bb005b3edf36969c9b497425c5a00",
+    "sources": {
+      ".github/actions/native-test/action.yml": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4",
+      ".github/actions/presets-quality/action.yml": "8190fd3d1dd8ab93bc390d73feb7db04ce7afbe28e46b0049eb81462bc985a14",
+      ".github/workflows/ci.yml": "bb3c9b7dcfc1026f1c458a6b73305c6fab634f3928888e82f8c298e84b5ce25c",
+      "AGENTS.md": "34c36cad6e9108b866296ec56e486755f29fd91b12dd77fac2face87bf654067",
+      "cmake/ci_host.py": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+      "cmake/lint_scope.py": "9003d79518ee34aa05274b2165473f4909bf0d27ea18975a14cb06bd41cb9665",
+      "cmake/style.py": "29039fa27202eb0e38a10a4d41d437226de7717b8d6c0c1b9572bd3fa45835a9",
+      "docs/instruction-qualification.md": "d5fa7ef8e549b17a9e69fb437227be3b4f6212c8c4ac98130ef5fd81a9e2fa4e",
+      "docs/research/tooling-architecture/integrity.md": "0f6454534ddf42acdcf667899bcfa6582df6c02fc4cda998accbece80540cd85",
+      "docs/research/tooling-architecture/roadmap.md": "d472ef2a8c575d01fc16e8c4230c17ae1bf8af41258d9fdeb622990fb6d00cf2",
+      "docs/testing.md": "45252388821dc46ab14d931aa2693970b8e576ee61147b261b8d6b71a7b728ad",
+      "tests/CMakeLists.txt": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b",
+      "tests/differential/compare_hosts.py": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de",
+      "tests/differential/coverage_report.py": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a",
+      "tests/differential/qualification-associations.json": "6686bd61367f118fc3833ed2cb252bcbc42c7f21db23527030b82962e909ddb2",
+      "tests/differential/qualification-baseline.json": "b64cc255d564e1076e7ac25c3c2919e99f7ac8c0592b5cf3a71a0f29b69ade5d",
+      "tests/differential/qualification.py": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b",
+      "tests/differential/test_coverage.py": "e184de34ac3607dbc1cceb90b245be86d2d7f0704889f76383299a6c635eb119",
+      "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+      "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+      "tests/integration/test_functions.py": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f",
+      "tests/integration/test_qualify_native_ctest.py": "0efc76b39b3e67529f29b84a71dad3de35d381a879fee8533c8884899315234d",
+      "tools/go.mod": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+      "tools/host_evidence.py": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210",
+      "tools/native_oracles.py": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27",
+      "tools/qualify-macos-sanitizers.py": "b7508014b039a27f9453c483bcc95156588a92a1502c405ba976844a0a046230",
+      "tools/qualify-native-ctest.py": "6b6b41c123598119131546157d3c3d2e7e7758091893fb05ae2665b05681820a",
+      "tools/test-forge.sh": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+    }
+  }
+}
