@@ -156,6 +156,45 @@ namespace forge::x86 {
     void InstructionOperands::validateIntegerOperands(const Step &s,
                                                       const IntegerInstruction &op) const {
         const unsigned count = s.inst.getNumOperands();
+        const bool immediateMemory =
+            s.opcode == "AND32mi" || s.opcode == "CMP32mi" || s.opcode == "CMP64mi32";
+        const bool registerMemory = s.opcode == "CMP32mr";
+        const bool memorySource = s.opcode == "OR32rm";
+        if (immediateMemory || registerMemory || memorySource) {
+            const unsigned address = memorySource ? 2U : 0U;
+            const auto &inst = s.inst;
+            if (count != (memorySource ? 7U : 6U) || !inst.getOperand(address).isReg() ||
+                !inst.getOperand(address + 1).isImm() || !inst.getOperand(address + 2).isReg() ||
+                !inst.getOperand(address + 3).isImm() || !inst.getOperand(address + 4).isReg() ||
+                !llvm::isInt<32>(inst.getOperand(address + 3).getImm())) {
+                s.reject(FailureCode::UnsupportedInstruction,
+                         "expected the exact scalar memory operand layout");
+            }
+
+            if (immediateMemory) {
+                const auto &immediate = inst.getOperand(5);
+                // LLVM exposes dword imm32 as unsigned bits, but sign-extends qword imm32.
+                if (!immediate.isImm() ||
+                    (op.width == 64 ? !llvm::isInt<32>(immediate.getImm())
+                                    : !llvm::isUInt<32>(immediate.getImm()))) {
+                    s.reject(FailureCode::UnsupportedInstruction,
+                             "expected the decoded imm32 representation");
+                }
+            } else if (registerMemory) {
+                reg(s, inst.getOperand(5), 32);
+            } else {
+                reg(s, inst.getOperand(0), 32);
+                reg(s, inst.getOperand(1), 32);
+                if (inst.getOperand(0).getReg() != inst.getOperand(1).getReg()) {
+                    s.reject(FailureCode::UnsupportedInstruction,
+                             "expected matching output and tied input registers");
+                }
+            }
+
+            decodeAddress(s, address, true);
+            return;
+        }
+
         if (op.form == Form::RegisterImmediate) {
             // LLVM decodes imm32 as an unsigned bit pattern, not a signed MC immediate.
             if (count != 3 || !s.inst.getOperand(2).isImm() || s.inst.getOperand(2).getImm() < 0 ||

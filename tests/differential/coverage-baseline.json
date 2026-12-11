@@ -760,6 +760,56 @@
       "id": "arithmetic/imul_immediate",
       "config": "release",
       "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_and32mi",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_and32mi",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp32mr",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp32mr",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp32mi",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp32mi",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp64mi32",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_cmp64mi32",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_or32rm",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/memory_or32rm",
+      "config": "release",
+      "target": "macos-arm64"
     }
   ]
 }

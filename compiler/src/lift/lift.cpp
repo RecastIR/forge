@@ -368,6 +368,7 @@ namespace forge {
         void Translator::integer(const Step &s, const x86::IntegerInstruction &instruction) {
             using x86::Form;
             using x86::Op;
+            operands.validateIntegerOperands(s, instruction);
             const auto op = instruction.op;
             const auto form = instruction.form;
             const auto width = instruction.width;

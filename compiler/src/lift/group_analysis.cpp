@@ -984,6 +984,7 @@ namespace forge::x86 {
             RegisterView dest{};
 
             if (auto instruction = integerInstruction(s.opcode)) {
+                operands.validateIntegerOperands(s, *instruction);
                 if (instruction->op == Op::Mov &&
                     (instruction->form == Form::Pair || instruction->form == Form::Store)) {
                     const auto &src = s.inst.getOperand(s.inst.getNumOperands() - 1);
