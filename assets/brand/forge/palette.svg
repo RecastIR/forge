@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="376" viewBox="0 0 960 376">
+  <title>Forge — Canonical sRGB palette</title>
+  <rect id="background" x="0" y="0" width="960" height="376" fill="#FFFFFF" />
+  <text x="40" y="60" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold" fill="#171A21" text-anchor="start">Forge</text>
+  <text x="920" y="57" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#171A21" text-anchor="end">02   /   sRGB PALETTE</text>
+  <rect x="40" y="96" width="208" height="136" fill="#171A21" />
+  <text x="40" y="270" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#171A21" text-anchor="start">Graphite</text>
+  <text x="40" y="301" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="normal" fill="#171A21" text-anchor="start">#171A21</text>
+  <text x="40" y="335" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#171A21" text-anchor="start">Foundation</text>
+  <rect x="264" y="96" width="208" height="136" fill="#929CA9" />
+  <text x="264" y="270" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#171A21" text-anchor="start">Steel</text>
+  <text x="264" y="301" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="normal" fill="#171A21" text-anchor="start">#929CA9</text>
+  <text x="264" y="335" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#171A21" text-anchor="start">Components</text>
+  <rect x="488" y="96" width="208" height="136" fill="#D5DAE0" />
+  <text x="488" y="270" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#171A21" text-anchor="start">Titanium</text>
+  <text x="488" y="301" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="normal" fill="#171A21" text-anchor="start">#D5DAE0</text>
+  <text x="488" y="335" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#171A21" text-anchor="start">Structure</text>
+  <rect x="712" y="96" width="208" height="136" fill="#EF914D" />
+  <text x="712" y="270" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#171A21" text-anchor="start">Ember</text>
+  <text x="712" y="301" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="normal" fill="#171A21" text-anchor="start">#EF914D</text>
+  <text x="712" y="335" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#171A21" text-anchor="start">Transformation</text>
+</svg>
