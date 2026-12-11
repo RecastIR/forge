@@ -1,14 +1,15 @@
 # A1.EXEC.1 selected-root workspace candidate
 
-**Disposition: blocked after two authorized ordinary runs.** The second run passed
-full quality, Dev and Release workspace execution, but Sanitize failed the existing
-timestamp-dependent synthetic archive test and withheld Debug differential execution.
-See the [second outcome and shared prerequisite](hosted-qualification-second.md).
-The [first failed allocation](hosted-qualification.md) remains unchanged. The maintainer
-has now authorized and admitted the exact shared test-only correction and one further
-ordinary allocation, with exclusive hosted priority until it settles. Actual-candidate
-local checks pass; see [source provenance and authorization](authorized-correction.md).
-Successful hosted qualification is still outstanding. This record claims no A1.2 execution.
+**Disposition: blocked after the third authorized ordinary run.** GitHub cancelled
+Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality
+and independent Windows fixture references passed, but both native differential
+configurations and their mandatory negative-test stage were not run. See the
+[complete third outcome](hosted-qualification-third.md). No retry or further allocation
+is authorized. The exact shared test-only correction is admitted and locally validated;
+its [provenance and authorization](authorized-correction.md) are retained. The
+[first](hosted-qualification.md) and [second](hosted-qualification-second.md) failed
+allocations remain unchanged. No observations are combined to claim qualification,
+and this record claims no A1.2 execution.
 The inspected baseline and isolated branch parent are
 `d180526b10b5eab2ec470d9bc9688802b03aa2af`. A1.CPU.1 publication
 `89df75344d55374f1735dd65ab166b4727455cef`, qualified producer
@@ -181,19 +182,19 @@ synthetic-test correction. Successors are task-scoped `.a1exec1.v1`.
 Before allocation/publication reconcile actual main and the other task's proposals;
 never overwrite its identities or replace this candidate's observations silently.
 The existing CI.5 grouping, execution budgets/watchdog and runner assignments remain.
-Both authorized ordinary runs have settled. Their failed acceptance and actual
+All three authorized ordinary runs have settled. Their failed acceptance and actual
 observations are retained separately. Actual main's TOOL.2a research-only merge is
-integrated without changing the 19 approved identities. CPU2 started after the second
-run's empty preflight, while that run was active; requested serialization was not
-established. Further allocation must hold one task until the other's run completes;
-no automatic retry is authorized.
+integrated without changing the 19 approved identities. CPU2 overlapped the second
+run; the third allocation held CPU2 and had no overlapping run. Its exclusive window
+ended at settlement. No retry or further allocation is authorized.
 
 A1.2 still requires successful corrective ordinary qualification and all retained
 ordinary/managed acceptance. Actual native macOS ARM64 baseline/O2 observations and
 independent Windows x64 fixture captures passed the first run, whose quality failure
 blocks its acceptance. The second run's Release observations passed, but its failed
-Sanitize stage prevents current Debug and aggregate qualification. Debug also needs
-the five A1.CPU.2 forms. A1.2 must then build each
+Sanitize stage prevented Debug and aggregate qualification. The corrected third run
+has no Dev/Sanitize native observations because neither job acquired a runner. Debug
+also needs the five A1.CPU.2 forms. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact

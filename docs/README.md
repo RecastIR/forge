@@ -108,4 +108,4 @@ and remaining proposed composition.
 
 - [A1.CPU.1 exact immediate multiply candidate](research/application-workloads/a1-cpu1/README.md) records instruction semantics, CPU-D9 obligations, contract successors and the immutable zlib re-inventory.
 
-- [A1.EXEC.1 bounded workspace observation candidate](research/application-workloads/a1-exec1/README.md) — implementation, lifecycle, native observations, two failed allocations, shared test prerequisite and A1.2 handoff.
+- [A1.EXEC.1 bounded workspace observation candidate](research/application-workloads/a1-exec1/README.md) — implementation, lifecycle, retained observations, exact shared correction, three failed allocations and the remaining native runner-capacity blocker.
