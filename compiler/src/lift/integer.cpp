@@ -164,6 +164,8 @@ namespace forge::x86 {
             }
 
             form = Form::Reg;
+        } else if (op == Op::Imul && width == 32 && suffix == "rri") {
+            form = Form::RegisterImmediate;
         } else if (suffix == "rr" || suffix == "rr_REV") {
             form = Form::Pair;
         } else if (op != Op::Imul && (suffix == "ri" || suffix == "ri8" || suffix == "ri32")) {

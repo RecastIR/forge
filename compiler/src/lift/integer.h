@@ -35,6 +35,7 @@ namespace forge::x86 {
         Reg,
         Pair,
         Immediate,
+        RegisterImmediate,
         Accumulator,
         Extend,
         Load,

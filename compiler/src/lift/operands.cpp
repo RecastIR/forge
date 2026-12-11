@@ -156,6 +156,19 @@ namespace forge::x86 {
     void InstructionOperands::validateIntegerOperands(const Step &s,
                                                       const IntegerInstruction &op) const {
         const unsigned count = s.inst.getNumOperands();
+        if (op.form == Form::RegisterImmediate) {
+            // LLVM decodes imm32 as an unsigned bit pattern, not a signed MC immediate.
+            if (count != 3 || !s.inst.getOperand(2).isImm() || s.inst.getOperand(2).getImm() < 0 ||
+                static_cast<uint64_t>(s.inst.getOperand(2).getImm()) > UINT32_MAX) {
+                s.reject(FailureCode::UnsupportedInstruction,
+                         "expected two dword registers and a decoded imm32");
+            }
+
+            reg(s, s.inst.getOperand(0), 32);
+            reg(s, s.inst.getOperand(1), 32);
+            return;
+        }
+
         const unsigned address = hasMemoryOperand(op.form) ? memoryOperand(s, op) : count;
 
         for (unsigned i = 0; i < count; ++i) {
@@ -170,6 +183,10 @@ namespace forge::x86 {
 
     RegisterView InstructionOperands::destination(const Step &s,
                                                   const IntegerInstruction &instruction) const {
+        if (instruction.form == Form::RegisterImmediate) {
+            validateIntegerOperands(s, instruction);
+        }
+
         if (instruction.form == Form::Accumulator) {
             return {0, instruction.width};
         }

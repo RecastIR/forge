@@ -105,3 +105,5 @@ and remaining proposed composition.
 - [Guest entry-point return and process termination semantics (CI.4c)](research/entry-lifecycle-semantics.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
 
+
+- [A1.CPU.1 exact immediate multiply candidate](research/application-workloads/a1-cpu1/README.md) records instruction semantics, CPU-D9 obligations, contract successors and the immutable zlib re-inventory.

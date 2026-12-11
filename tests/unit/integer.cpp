@@ -179,6 +179,50 @@ namespace {
         }
     }
 
+    void checkMultiply() {
+        struct Case {
+            uint32_t source, immediate, result;
+            bool overflow;
+        };
+
+        // Architectural bit-pattern expectations, independent of the LLVM emitter.
+        constexpr Case cases[] = {{0, 0xffffffff, 0, false},
+                                  {0xffffffff, 0, 0, false},
+                                  {7, 3, 21, false},
+                                  {0xfffffff9, 3, 0xffffffeb, false},
+                                  {7, 0xfffffffd, 0xffffffeb, false},
+                                  {0xfffffff9, 0xfffffffd, 21, false},
+                                  {0x7fffffff, 1, 0x7fffffff, false},
+                                  {0x80000000, 1, 0x80000000, false},
+                                  {0x40000000, 2, 0x80000000, true},
+                                  {0xc0000000, 3, 0x40000000, true},
+                                  {0x80000000, 0xffffffff, 0x80000000, true},
+                                  {1, 0x80000000, 0x80000000, false},
+                                  {2, 0x7fffffff, 0xfffffffe, true},
+                                  {0x10000, 0xfff1, 0xfff10000, true},
+                                  {0x8000, 0xfff1, 0x7ff88000, false},
+                                  {0xffffffff, 0xfff1, 0xffff000f, false}};
+        LLVMContext context;
+        Module module("multiply", context);
+        IRBuilder<> ir(context);
+        auto *fn = Function::Create(FunctionType::get(ir.getVoidTy(), false),
+                                    Function::InternalLinkage, "test", module);
+        ir.SetInsertPoint(BasicBlock::Create(context, "entry", fn));
+        IntegerSemantics semantics(ir);
+
+        for (const auto &item : cases) {
+            // Both possible prior values must be replaced, and undefined flags cleared.
+            for (bool prior : {false, true}) {
+                semantics.flags.fill(ir.getInt1(prior));
+                expect(semantics.arithmetic(Op::Imul, ir.getInt32(item.source),
+                                            ir.getInt32(item.immediate)),
+                       item.result, "IMUL32rri product");
+                expectFlags(semantics.flags, item.overflow ? 0x801 : 0, 0x801,
+                            "IMUL32rri definedness");
+            }
+        }
+    }
+
     void checkEffects() {
         LLVMContext context;
         Module module("availability", context);
@@ -310,6 +354,7 @@ namespace {
 int main() {
     try {
         check();
+        checkMultiply();
         checkEffects();
         checkMemoryForms();
     } catch (const std::exception &error) {

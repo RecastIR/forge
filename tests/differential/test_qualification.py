@@ -393,7 +393,7 @@ class RepositoryContractTests(unittest.TestCase):
         cases, metadata = evidence.load_catalog()
         result = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
         self.assertEqual(metadata["pilot"]["status"], "not-run")
-        self.assertEqual(len(result["forms"]), 26)
+        self.assertEqual(len(result["forms"]), 27)
         self.assertFalse(any(form["status"] == "qualified" for form in result["forms"]))
         self.assertEqual(set(name for name in cases if name.startswith("cpu3a/")),
                          {"cpu3a/" + name for name in evidence.PILOT_OBSERVATIONS})
@@ -402,7 +402,7 @@ class RepositoryContractTests(unittest.TestCase):
         document = q.read_json(q.ASSOCIATIONS)
         original = {"forge-baseline", "forge-o2", "unicorn", "native-windows-x64"}
         for form in document["forms"]:
-            if form["kind"] != "instruction" or form["admission"]["status"] == "unsupported":
+            if form["kind"] != "instruction" or form["admission"]["status"] == "unsupported" or form["id"] == "x86-64.imul.r32-r32-imm32":
                 continue
             for obligation in form["obligations"]:
                 if obligation["classification"] == "non-applicable" or obligation["id"].endswith((".source-register", ".initialized-r8", ".preserved-arithmetic-flags")):
@@ -412,6 +412,19 @@ class RepositoryContractTests(unittest.TestCase):
         shr = next(form for form in document["forms"] if form["id"] == "x86-64.shr.r32-cl.leaf")
         for name in ("shr32.af", "shr32.of"):
             self.assertEqual(next(row for row in shr["obligations"] if row["id"] == name)["classification"], "unresolved")
+
+    def test_imul_claim_requires_both_builds_and_native_windows(self):
+        document = q.read_json(q.ASSOCIATIONS)
+        form = next(row for row in document["forms"] if row["id"] == "x86-64.imul.r32-r32-imm32")
+        self.assertEqual(form["kind"], "instruction")
+        expected = {f"differential-{build}-{variant}" for build in ("debug", "release")
+                    for variant in ("baseline", "o2", "wine", "windows")}
+        required = [row for row in form["obligations"] if row["classification"] == "required"]
+        self.assertEqual(len(required), 6)
+        for obligation in required:
+            self.assertEqual(set(obligation["required_configurations"]), expected)
+        self.assertEqual(set(form["associations"][0]["configurations"]), expected)
+        self.assertEqual(form["associations"][0]["case"], "differential/arithmetic/imul_immediate")
 
     def test_sequence_claims_keep_every_required_target_and_reference_configuration(self):
         document = q.read_json(q.ASSOCIATIONS)

@@ -1,0 +1,458 @@
+{
+  "baseline": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "review_status": "pending explicit maintainer review",
+  "transitions": [
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.ci5.v1",
+      "to_id": "managed.crossing-rejection.a1cpu1.v1",
+      "from_sha256": "3024aec2aa04592b1e1009f25738c70a45c52d9f30d7b5e6e37924c0bbe1760d",
+      "to_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/qualification_evidence.py",
+          "previous_sha256": "b1964d9ea6800c8999303959d5185a7db2fb553faf2ca96dd379e96c8795fd48",
+          "candidate_sha256": "3f90047d6d33f7048b04c99ebd098b6b083e7acb080ca4bfae50deebfefdbe2c"
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "previous_sha256": "891588a4a9953436a630270245af2582b77b62fe66dcb1c3fb0641a9bedcf6f3",
+          "candidate_sha256": "badc5529f5fa2cf12ccd5e25c5ed5c0b14cb3cb42e3b23b2b163f20aa7264854"
+        }
+      ]
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.ci5.v1",
+      "to_id": "managed.exact-width.a1cpu1.v1",
+      "from_sha256": "c0c140f6ab39f494b0822b2c3d866ca2067ce25d8b2616ca76a87c5b3f91b92d",
+      "to_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/qualification_evidence.py",
+          "previous_sha256": "b1964d9ea6800c8999303959d5185a7db2fb553faf2ca96dd379e96c8795fd48",
+          "candidate_sha256": "3f90047d6d33f7048b04c99ebd098b6b083e7acb080ca4bfae50deebfefdbe2c"
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "previous_sha256": "891588a4a9953436a630270245af2582b77b62fe66dcb1c3fb0641a9bedcf6f3",
+          "candidate_sha256": "badc5529f5fa2cf12ccd5e25c5ed5c0b14cb3cb42e3b23b2b163f20aa7264854"
+        }
+      ]
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.ci5.v1",
+      "to_id": "managed.prior-store.a1cpu1.v1",
+      "from_sha256": "11cecb3088d009776ffd7ad5fe3c68b95e81d14253e25610f59a7e7c509b2847",
+      "to_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/qualification_evidence.py",
+          "previous_sha256": "b1964d9ea6800c8999303959d5185a7db2fb553faf2ca96dd379e96c8795fd48",
+          "candidate_sha256": "3f90047d6d33f7048b04c99ebd098b6b083e7acb080ca4bfae50deebfefdbe2c"
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "previous_sha256": "891588a4a9953436a630270245af2582b77b62fe66dcb1c3fb0641a9bedcf6f3",
+          "candidate_sha256": "badc5529f5fa2cf12ccd5e25c5ed5c0b14cb3cb42e3b23b2b163f20aa7264854"
+        }
+      ]
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.ci5.v1",
+      "to_id": "managed.rep-progress.a1cpu1.v1",
+      "from_sha256": "67de3af2b0fe8a4447957660773e191f47c3bf88aa727c8b5113d3b0ea6b2dfe",
+      "to_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/qualification_evidence.py",
+          "previous_sha256": "b1964d9ea6800c8999303959d5185a7db2fb553faf2ca96dd379e96c8795fd48",
+          "candidate_sha256": "3f90047d6d33f7048b04c99ebd098b6b083e7acb080ca4bfae50deebfefdbe2c"
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "previous_sha256": "891588a4a9953436a630270245af2582b77b62fe66dcb1c3fb0641a9bedcf6f3",
+          "candidate_sha256": "badc5529f5fa2cf12ccd5e25c5ed5c0b14cb3cb42e3b23b2b163f20aa7264854"
+        }
+      ]
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.ci5.v1",
+      "to_id": "managed.scalar-faults.a1cpu1.v1",
+      "from_sha256": "3ecd231712a8634508046d55dd5b00d6ddbe65f7259694f2e264976f531e1de8",
+      "to_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/qualification_evidence.py, tests/fixtures/generate.py. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/qualification_evidence.py",
+          "previous_sha256": "b1964d9ea6800c8999303959d5185a7db2fb553faf2ca96dd379e96c8795fd48",
+          "candidate_sha256": "3f90047d6d33f7048b04c99ebd098b6b083e7acb080ca4bfae50deebfefdbe2c"
+        },
+        {
+          "path": "tests/fixtures/generate.py",
+          "previous_sha256": "891588a4a9953436a630270245af2582b77b62fe66dcb1c3fb0641a9bedcf6f3",
+          "candidate_sha256": "badc5529f5fa2cf12ccd5e25c5ed5c0b14cb3cb42e3b23b2b163f20aa7264854"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.ci5.v1",
+      "to_id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
+      "from_sha256": "776fe7c28b948bec3a75e403bfeb6299b9c97786b244ee0d156779a1fdeb26cf",
+      "to_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
+      "from_sha256": "cd16edfccb4a703069a5522616b5a60ebd8f81132c671cf9eb47388c08edb8bc",
+      "to_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
+      "from_sha256": "b1030ce6f8660c263325d215816f1d8e95f96354a1e8ea714f75340fe84e716e",
+      "to_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
+      "from_sha256": "295efa2edbbf6ef6dcb1198f7151001328ad0aef8dae01fd301ba6505cdc01df",
+      "to_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
+      "from_sha256": "0f4128090d97003dde67807dccfd6fac66d874577200bc426a00a923ed4edfd9",
+      "to_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.ci5.v1",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
+      "from_sha256": "55ffafdbe5df46445ba42ed1311e8f2ece27428aff617d633bf1a93cad58c5c1",
+      "to_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
+      "from_sha256": "4486fd7302a5e953ae3371068487f651dff9d6db2d60dd5cb7d16304abf1b40d",
+      "to_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
+      "from_sha256": "3a39391693074f870f9e4d32ebed8fbd7256bef286ec4ce7f27cf3be122f7151",
+      "to_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
+      "from_sha256": "e02fcf6431032070a9fca8a423666de21ac5f379c5ddaf336bb9624d4e49f1aa",
+      "to_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
+      "from_sha256": "f2ac7e642f1b848445567be291475db44cb21e14d448f0960cce4f7a0583aa8a",
+      "to_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
+      "from_sha256": "8ef28b6b21f6d891a916a284bb6872925d75ec517a12be89917307d2f9ecc9e3",
+      "to_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.ci5.v1",
+      "to_id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
+      "from_sha256": "5284c33420f5567e4f92973fe41195ff30f8ecd16efe14ea853110fb0483a23a",
+      "to_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.ci5.v1",
+      "to_id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
+      "from_sha256": "7762f1cc5962d7d83429e7ef2b5ea6a51a9a29584200b6c271e0b9ba97200766",
+      "to_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "reason": "A1.CPU.1 changes bound shared files: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/fixtures/CMakeLists.txt. The original object is retained. Existing inputs, observations, configurations, reference roles and exact comparison obligations are unchanged; review of this successor is required before allocation.",
+      "changed_sources": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "previous_sha256": "156de11a9b0fc6d4a763192c9424b80202819943cd96dccc0b9221c99bc0b0d3",
+          "candidate_sha256": "3cdd09c906a315f3d749311d05e7c27fd1fde97a79f2f116b9914750a921a50b"
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "previous_sha256": "dfe2ccd36b35ec718abd10bac0a0195a768c987c74cbf61a3f527c3c01798aa9",
+          "candidate_sha256": "b574aa81439a57de5e1df0b0505f21549d539dc8ed4178fe6d666ee5d3a3664a"
+        },
+        {
+          "path": "tests/differential/fixtures/CMakeLists.txt",
+          "previous_sha256": "af1c76c1b8c3befa0381c20150ddf28ed2868e92a90c7ae2a0fe4b8bbc0cc966",
+          "candidate_sha256": "346b8e058817ae9ab006574b54074213ea7ea42c728b4cbd19a4b0e36bd82b51"
+        }
+      ]
+    }
+  ],
+  "new_contract": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
+  "new_claim": "x86-64.imul.r32-r32-imm32"
+}

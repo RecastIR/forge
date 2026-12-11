@@ -383,8 +383,8 @@ namespace forge {
             }
 
             const auto &i = s.inst;
-            const auto &last = i.getOperand(i.getNumOperands() - 1);
             auto dest = operands.destination(s, instruction);
+            const auto &last = i.getOperand(i.getNumOperands() - 1);
 
             if (form == Form::ShiftCL || form == Form::ShiftOne || form == Form::ShiftImmediate) {
                 auto fixed = shiftCount(s, form);
@@ -397,7 +397,9 @@ namespace forge {
             // Equal operands cancel even if the guest register has no incoming value.
             // SBB still subtracts CF, and CMP only updates flags.
             const bool cancel = operandsCancel(s, instruction);
-            Value *lhs = cancel ? ir.getIntN(width, 0) : read(s, dest);
+            const auto source =
+                form == Form::RegisterImmediate ? operands.reg(s, i.getOperand(1), width) : dest;
+            Value *lhs = cancel ? ir.getIntN(width, 0) : read(s, source);
             Value *rhs = nullptr;
 
             if (form == Form::Load) {
