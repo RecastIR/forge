@@ -184,7 +184,7 @@ ordinary capture matched all 11,440 projections; managed capture took 58.05 s
 and retained only the four known original REP failures. The 35 independent-reference
 controls passed with pinned `llvm-readobj` configured. A separate verbose summary
 run records all 257 controls (12.07 s, unchanged 30 s watchdog) in
-[`compilation-summary.log`](evidence/compilation-summary.log). The raw archive
+[`compilation-summary.log.gz`](evidence/compilation-summary.log.gz). The raw archive
 contains 5,071 files / 248,350,957 uncompressed bytes in 4,413,580 compressed bytes
 and took 60.61 s to package.
 
