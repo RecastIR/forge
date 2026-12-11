@@ -1,10 +1,11 @@
 # A1.EXEC.1 selected-root workspace candidate
 
-**Disposition: merge conflicts resolved; integrated observer contracts await review.**
+**Disposition: integration contracts activated; hosted qualification remains pending.**
 Accepted main `4f6690db7b742966c0aa8b4ab2b79e0f8349161c` now supplies the qualified
 CPU2 forms. The [main reconciliation](main-reconciliation.md) retains both tasks'
-contracts and evidence and records 29 proposed integration successors without
-activating them. No hosted run or A1.2 execution was launched for this merge.
+contracts and evidence. The [authorized activation](contract-activation.md) installs
+the exact 29 proposed successors and resolves all 13 stale-binding test failures.
+All 17 affected regression groups pass. No hosted run or A1.2 execution was launched.
 
 The third authorized ordinary run remains a historical failure. GitHub cancelled
 Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality
@@ -206,7 +207,7 @@ blocks its acceptance. The second run's Release observations passed, but its fai
 Sanitize stage prevented Debug and aggregate qualification. The corrected third run
 has no Dev/Sanitize native observations because neither job acquired a runner. The
 five CPU2 forms are now qualified in main; the combined observer's contract review
-and native qualification remain outstanding. A1.2 must then build each
+is complete, while native qualification remains outstanding. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact
