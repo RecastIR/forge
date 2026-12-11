@@ -1,0 +1,5 @@
+<testsuite>
+<testcase name="native" status="run"><system-out>naïve &amp; Ω&#13;&#10;next</system-out></testcase>
+<testcase name="differential" status="run" />
+<testcase name="codegen" status="run"><system-out/><system-err/></testcase>
+</testsuite>
