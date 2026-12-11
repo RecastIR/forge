@@ -1,0 +1,7 @@
+{
+  "path": "local-receipts.tar.xz",
+  "sha256": "1eece25f387964a556ed27953ca9365d9faf4ebe27c817f57a143a5131021ab4",
+  "bytes": 4413580,
+  "files_manifest": "local-files.json",
+  "files_manifest_sha256": "b2661909278487c35be299d7275c773388f41ee7f09a662bf163dc0d5b084991"
+}

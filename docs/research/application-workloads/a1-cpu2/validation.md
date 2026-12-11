@@ -23,8 +23,8 @@ No build, toolchain, runner assignment or optimization policy was changed.
 | Core Dev regression selection | 19/19 passed, including decoder/operand/proof, integer semantics, existing IMUL, definedness/sequence observations, fixture manifests, qualification structure/adapters, coverage and compilation-summary controls. |
 | Compilation summary | All original 257 controls retained and passed under the unchanged 30-second CTest watchdog (12.52 s in the final selection). |
 | ASan/UBSan | Core selection 7/7 passed; updated operand test rerun also passed. Core and unit/proof/lowering components instrumented and exercised; prebuilt LLVM is not instrumented. |
-| Runtime owner | Unsandboxed `runtime_contract` passed. The sandboxed run aborted under the host signal policy; that failed observation is retained. |
-| Managed owner validators | 111 qualification adapter tests, 22 event-owner controls, and reference controls passed. Nine native Windows reference validation controls passed. These are validator tests, not Windows executions. |
+| Runtime owner | Unsandboxed `runtime_contract` and the existing `runtime_memory_qualification` trace suite passed (the latter in 33.41 s). The sandboxed run aborted under the host signal policy; that failed observation is retained. |
+| Managed owner validators | 111 qualification adapter tests, 22 event-owner controls, and all 35 reference controls passed with the pinned readobj configured. Nine native Windows reference validation controls passed. These are validator tests, not Windows executions. |
 | Semantic expectations | Independent integer formulas check all 130 vectors and 22 projections each, including reversed subtraction and negative-immediate zero-extension mutations. |
 | Ordinary supplemental execution | 11,440/11,440 projections matched: 2,860 × Debug/Release × baseline/O2. Actual production IR was verified, ARM64 objects emitted, and explicitly retargeted Linux x64 objects executed. No macOS or native Windows execution is asserted. |
 | Managed supplemental execution | All 130 new-form target observations matched (65 × baseline/O2). Full matrix remains **failed**: four original Linux baseline REP observations differ; 202/206 match. Cleanup success is not treated as an instruction pass. |
@@ -99,7 +99,8 @@ python -B tests/differential/qualification.py \
   --base-ref d180526b10b5eab2ec470d9bc9688802b03aa2af --format json
 python -B tests/differential/test_memory_qualification.py
 python -B tests/integration/test_memory_events.py
-python -B tests/integration/test_memory_event_reference.py
+FORGE_MEMORY_REFERENCE_READOBJ=/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin/llvm-readobj \
+  python -B tests/integration/test_memory_event_reference.py
 make format-check
 LINT_DATABASE=build/tmp/core-dev/compile_commands.json make lint
 FORGE_LINT_SCOPE=full FORGE_LINT_JOBS=3 python -B cmake/lint.py \
@@ -177,3 +178,18 @@ The review request covers the exact pushed candidate and
 [contract transitions](contract-transitions.json); it must precede opening the
 new draft PR. A changed integration base requires reconciliation and affected
 local revalidation before allocation. Leave the eventual PR draft and unmerged.
+
+Final tested producer: `7336b608ecf380e25927df6e848c988c56692109`. Its fresh
+ordinary capture matched all 11,440 projections; managed capture took 58.05 s
+and retained only the four known original REP failures. The 35 independent-reference
+controls passed with pinned `llvm-readobj` configured. A separate verbose summary
+run records all 257 controls (12.07 s, unchanged 30 s watchdog) in
+[`compilation-summary.log`](evidence/compilation-summary.log). The raw archive
+contains 5,071 files / 248,350,957 uncompressed bytes in 4,413,580 compressed bytes
+and took 60.61 s to package.
+
+At the [publication preflight](evidence/publication-preflight.json), main remained
+at the requested base, no runs were active or queued, and the only open PR was
+draft TOOL.2a #105 at `8685416e291381b4e0bbdeabf8fe1ed751860cce`. No A1.EXEC.1 PR
+was observed. This does not authorize or reserve allocation; recheck before opening
+the draft PR after maintainer approval.

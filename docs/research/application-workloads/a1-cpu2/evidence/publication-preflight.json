@@ -1,0 +1,18 @@
+{
+  "main": {
+    "sha": "d180526b10b5eab2ec470d9bc9688802b03aa2af"
+  },
+  "open_prs": [
+    {
+      "number": 105,
+      "url": "https://github.com/RecastIR/forge/pull/105",
+      "title": "TOOL.2a: freeze native JUnit reader behavioral corpus",
+      "draft": true,
+      "base": "d180526b10b5eab2ec470d9bc9688802b03aa2af",
+      "head": "8685416e291381b4e0bbdeabf8fe1ed751860cce"
+    }
+  ],
+  "in_progress": [],
+  "queued": [],
+  "checked_utc": "2026-12-11 03:18:21 UTC"
+}
