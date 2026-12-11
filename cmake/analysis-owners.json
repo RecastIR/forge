@@ -352,6 +352,7 @@
   "tests/support/register_state.cpp": "platform-sensitive",
   "tests/support/runtime_pairs.cpp": "platform-sensitive",
   "tests/support/string_service.cpp": "Darwin-specific",
+  "tests/support/workspace.cpp": "platform-sensitive",
   "tests/unit/asm_info.cpp": {
     "classification": "portable",
     "headers": [
