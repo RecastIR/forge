@@ -156,7 +156,12 @@ The maintainer authorized published head `b1727110d5531178461a11d79794548353d808
 and the original transition inventory. Draft [PR #107](https://github.com/RecastIR/forge/pull/107)
 triggered [ordinary attempt 48811927002](https://github.com/RecastIR/forge/actions/runs/48811927002).
 [Hosted outcomes](hosted-qualification.md) remain separate from local evidence.
-Two stale regression-test inventories require a [focused follow-up](followup.md)
+Two stale regression-test inventories, one missing analysis-owner entry and an
+existing timestamp-dependent synthetic archive test
+require a [focused follow-up](followup.md)
 and [ten immutable managed successors](followup-transitions.json); all original
 approved objects and source-bound evidence are preserved. No automatic rerun is
 authorized, and these proposed successors do not inherit the original execution.
+The first ordinary run failed; Sanitize received no runner because of hosted
+capacity exhaustion. Native Windows/Wine and raw Dev memory observations are
+retained, but none of the five claims is qualified by this attempt.

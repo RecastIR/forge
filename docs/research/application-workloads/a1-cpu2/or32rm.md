@@ -13,8 +13,11 @@ retirement and observer boundaries are in the [shared implementation record](REA
 The authoritative claim, all obligations and exact associations are in
 [`qualification-associations.json`](../../../../tests/differential/qualification-associations.json).
 The new ordinary association is `differential/arithmetic/memory_or32rm`;
-the memory association is `managed/memory-or32rm`. Each has its own immutable
-`a1cpu2.v1` observation object. [Proposed identities](contract-transitions.json).
+the memory association is `managed/memory-or32rm`. The approved original pair retains its immutable
+`a1cpu2.v1` objects. The current managed association selects a proposed `.a1cpu2.v2`
+successor for two regression-test source corrections; the ordinary association is
+unchanged. [Original approved identities](contract-transitions.json) and
+[follow-up identities pending review](followup-transitions.json) remain separate.
 
 The ordinary corpus has **24 explicit vectors × 22 projections** per
 configuration/realization. All applicable stack, writable-image and immutable-image
@@ -31,6 +34,8 @@ instructions; [validation](validation.md) records local results and failures.
 
 Local Linux arithmetic/memory executions, mathematical expectations, decoder/proof
 controls, LLVM verification and ARM64 object generation are supplemental evidence.
-They establish no native Windows/macOS pass. Existing related owner evidence is
-reused only within its declared scope. [Hosted acceptance](hosted-qualification.md)
-remains missing until the authorized ordinary run validates this exact candidate.
+They establish no native Windows/macOS pass. The first authorized run separately
+retains successful Windows/Wine references and raw Dev managed observations, but
+its mandatory gates failed and Sanitize received no runner. The owner reports
+this instruction claim as `unknown`; it is not qualified. [Hosted outcomes and
+proposed follow-up](hosted-qualification.md) preserve those exact boundaries.

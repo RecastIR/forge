@@ -1,6 +1,9 @@
 # A1.CPU.2 local validation and limitations
 
 Status: local implementation candidate; **CPU-D9 native qualification is pending**.
+This record preserves the original pre-authorization local observations.
+The subsequent authorized run, its failures and additional local corrections are
+recorded in [hosted qualification](hosted-qualification.md) and [follow-up](followup.md).
 The inspected base is `d180526b10b5eab2ec470d9bc9688802b03aa2af`. Production
 implementation first appeared in `5e3f94165321bb267db0ddc40a7d5255fa4d47a5`.
 The final tested source and publication boundaries are recorded in
