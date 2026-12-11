@@ -1,0 +1,40 @@
+[
+  {
+    "id": "ordered_namespace_and_stream_facts",
+    "purpose": "Synthetic hand-authored document with excluded root, namespace inheritance and reset, duplicates, missing and empty data, first direct streams, CDATA, and reference-preserved line endings.",
+    "xml": "﻿<?xml version=\"1.0\" encoding=\"UTF-8\"?><testcase xmlns:p=\"urn:p\"><suite><testcase name=\"duplicate\" p:key=\"attr\" status=\"\" note=\"a\t\r\nb&#9;&#13;&#10;c\"><p:failure/><wrap><error/></wrap><skipped/><skipped/><p:system-out>ignore</p:system-out><system-out>é&amp;<![CDATA[<text>]]><!--ignored--><?p i?>\r\n&#13;&#10;<b/>tail</system-out><system-out>ignore</system-out><system-err><b/>tail</system-err><testcase name=\"duplicate\"><failure/><error/><system-out/></testcase></testcase></suite><suite xmlns=\"urn:outer\"><testcase name=\"ignore\"/><testcase xmlns=\"\" name=\"\"/></suite><p:testcase><testcase/></p:testcase></testcase>",
+    "cases": [
+      {"attributes":{"name":"duplicate","{urn:p}key":"attr","status":"","note":"a  b\t\r\nc"},"failure":false,"skipped":true,"error":false,"system_out":"é&<text>\n\r\n","system_err":""},
+      {"attributes":{"name":"duplicate"},"failure":true,"skipped":false,"error":true,"system_out":"","system_err":null},
+      {"attributes":{"name":""},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null},
+      {"attributes":{},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {
+    "id": "namespace_shadow_and_unicode",
+    "purpose": "Synthetic nested prefix shadow restores scope, xml:space remains an attribute, and a nested testcase is discovered even inside a stream.",
+    "xml": "<r xmlns:p='urn:before'><testcase xml:space='preserve' p:key='a' status='unknown'><system-err> left <testcase xmlns:p='urn:inside' p:key='b' note='€'/><p:failure/> right </system-err></testcase><testcase p:key='c' café='é'/></r>",
+    "cases": [
+      {"attributes":{"{http://www.w3.org/XML/1998/namespace}space":"preserve","{urn:before}key":"a","status":"unknown"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":" left "},
+      {"attributes":{"{urn:inside}key":"b","note":"€"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null},
+      {"attributes":{"{urn:before}key":"c","café":"é"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {"id":"zero_bytes","purpose":"Synthetic genuinely empty file, unlike the frozen valid empty XML body.","xml":"","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"trailing_root","purpose":"Synthetic second root after a complete testcase.","xml":"<r><testcase/></r><x/>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"trailing_reference","purpose":"Synthetic entity-derived whitespace after the root.","xml":"<r/>&#32;","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"duplicate_expanded_attribute","purpose":"Synthetic aliases for one expanded attribute name.","xml":"<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='1' b:x='2'/>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"adjacent_attributes","purpose":"Synthetic malformed attribute separation that the Go tokenizer accepts.","xml":"<r><testcase a='b'c='d'/></r>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"undeclared_prefix","purpose":"Synthetic malformed unbound testcase prefix that could disappear from the projection.","xml":"<r><p:testcase/></r>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"malformed_declaration","purpose":"Synthetic incomplete XML declaration with a syntactically valid following root.","xml":"<?xml encoding='UTF-8'?><r/>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"invalid_processing_instruction","purpose":"Synthetic malformed processing instruction retained by Go's tokenizer without a lexical guard.","xml":"<r><?p:q?></r>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"surrogate_reference","purpose":"Synthetic invalid XML character reference that could become the Unicode replacement character.","xml":"<r><testcase><system-out>&#xD800;</system-out></testcase></r>","diagnostic":"malformed_xml","python_accepts":false},
+  {"id":"dtd_default_attribute","purpose":"Synthetic Python-accepted DTD supplying a testcase attribute.","xml":"<!DOCTYPE r [<!ATTLIST testcase name CDATA 'default'>]><r><testcase/></r>","diagnostic":"unsupported_dtd","python_accepts":true},
+  {"id":"dtd_internal_entity","purpose":"Synthetic Python-accepted DTD supplying stream text.","xml":"<!DOCTYPE r [<!ENTITY message 'expanded'>]><r><testcase><system-out>&message;</system-out></testcase></r>","diagnostic":"unsupported_dtd","python_accepts":true},
+  {"id":"dtd_unused_external","purpose":"Synthetic Python-accepted DTD with unused external identifier.","xml":"<!DOCTYPE r SYSTEM 'urn:forge:synthetic'><r/>","diagnostic":"unsupported_dtd","python_accepts":true},
+  {"id":"xml_version","purpose":"Synthetic XML-version declaration tolerated by Python.","xml":"<?xml version='1.1'?><r/>","diagnostic":"unsupported_version","python_accepts":true},
+  {"id":"utf16","purpose":"Synthetic Python-accepted UTF-16 document with a BOM.","encoding":"utf-16-le","xml":"﻿<?xml version='1.0' encoding='UTF-16'?><r><testcase name='é'/></r>","diagnostic":"unsupported_encoding","python_accepts":true},
+  {"id":"legacy_encoding","purpose":"Synthetic Python-accepted Windows-1252 document.","encoding":"cp1252","xml":"<?xml version='1.0' encoding='windows-1252'?><r><testcase name='€'/></r>","diagnostic":"unsupported_encoding","python_accepts":true},
+  {"id":"latin1","purpose":"Synthetic Python-accepted ISO-8859-1 document.","encoding":"iso-8859-1","xml":"<?xml version='1.0' encoding='ISO-8859-1'?><r><testcase name='é'/></r>","diagnostic":"unsupported_encoding","python_accepts":true},
+  {"id":"ascii_declaration","purpose":"Synthetic Python-accepted document declaring US-ASCII even though its bytes also fit UTF-8.","xml":"<?xml version='1.0' encoding='US-ASCII'?><r/>","diagnostic":"unsupported_encoding","python_accepts":true}
+]
