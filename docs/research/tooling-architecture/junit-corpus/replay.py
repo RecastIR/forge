@@ -1,8 +1,10 @@
 """Offline, test-only replay of the frozen native JUnit reader boundary."""
 
 import argparse
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -19,6 +21,7 @@ ROOT = CHECKOUT
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE / "cases.json").read_text())
 MEMBERS = {}
+LIFT_PREFIX = "lift record "
 
 
 def digest(data):
@@ -87,6 +90,54 @@ def source_bytes(spec):
     return MEMBERS[(spec["archive"], spec["member"])]
 
 
+def edit_lift_record(test, edit):
+    stream = test.find("system-out")
+    if stream is None or stream.text is None:
+        raise ValueError(f"missing lift output: {edit[1]}")
+    lines = stream.text.splitlines(keepends=True)
+    records = [(index, json.loads(line[len(LIFT_PREFIX):])) for index, line in enumerate(lines)
+               if line.startswith(LIFT_PREFIX)]
+    action = edit[2]
+    target = edit[3]
+    matches = [(index, record) for index, record in records
+               if record[0] == ("complete" if action in ("remove_complete", "fixture_count") else "passed")
+               and record[1] == target]
+    if len(matches) != 1:
+        raise ValueError(f"lift edit target is not unique: {edit}")
+    index, record = matches[0]
+    if action in ("remove_case", "remove_complete"):
+        del lines[index]
+    elif action == "duplicate_case":
+        lines.insert(index + 1, lines[index])
+    elif action == "subtests":
+        if len(record[2]) != edit[4]:
+            raise ValueError(f"lift subtest source changed: {edit}")
+        if edit[5] == edit[4] - 1:
+            record[2].pop()
+        elif edit[5] == edit[4] + 1:
+            record[2].append("synthetic extra subtest")
+        else:
+            raise ValueError(f"invalid subtest count edit: {edit}")
+    elif action == "remove_operation":
+        if record[3].get(edit[4]) != edit[5]:
+            raise ValueError(f"lift operation source changed: {edit}")
+        del record[3][edit[4]]
+    elif action in ("operation_count", "fixture_count"):
+        operations = record[2] if action == "fixture_count" else record[3]
+        if operations.get(edit[4]) != edit[5]:
+            raise ValueError(f"lift operation source changed: {edit}")
+        if edit[6] is None:
+            del operations[edit[4]]
+        else:
+            operations[edit[4]] = edit[6]
+    else:
+        raise ValueError(f"unknown lift edit: {action}")
+    if action not in ("remove_case", "remove_complete", "duplicate_case"):
+        ending = "\n" if lines[index].endswith("\n") else ""
+        lines[index] = LIFT_PREFIX + json.dumps(record, ensure_ascii=False) + ending
+    stream.text = "".join(lines)
+
+
 def prepare(case, folder):
     report = folder / "report.xml"
     if case.get("input") == "directory":
@@ -131,6 +182,8 @@ def prepare(case, folder):
                 found.attrib.pop("name", None)
             elif kind == "add":
                 ElementTree.SubElement(suite, "testcase", name=name, status="run")
+            elif kind == "lift_record":
+                edit_lift_record(found, edit)
             else:
                 raise ValueError(f"unknown edit: {kind}")
         report.write_bytes(ElementTree.tostring(suite, encoding="utf-8"))
@@ -189,42 +242,88 @@ def observe(case, folder):
     return result
 
 
+def short_value(value):
+    rendered = repr(value)
+    if len(rendered) > 140:
+        return f"{rendered[:100]}... (length {len(rendered)}, sha256 {digest(rendered.encode())[:12]})"
+    return rendered
+
+
+def typed_differences(observed, wanted, path="value"):
+    """Compare the corpus JSON value model without Python's cross-type equality."""
+    if type(observed) is not type(wanted):
+        return [f"{path}: {type(observed).__name__} {short_value(observed)} != "
+                f"{type(wanted).__name__} {short_value(wanted)}"]
+    if isinstance(wanted, dict):
+        errors = [f"{path}.{key}: unexpected field" for key in sorted(observed.keys() - wanted.keys())]
+        errors += [f"{path}.{key}: missing field" for key in sorted(wanted.keys() - observed.keys())]
+        for key in sorted(observed.keys() & wanted.keys()):
+            errors.extend(typed_differences(observed[key], wanted[key], f"{path}.{key}"))
+        return errors
+    if isinstance(wanted, list):
+        errors = []
+        if len(observed) != len(wanted):
+            errors.append(f"{path}: array length {len(observed)} != {len(wanted)}")
+        for index, (actual_item, expected_item) in enumerate(zip(observed, wanted)):
+            errors.extend(typed_differences(actual_item, expected_item, f"{path}[{index}]"))
+        return errors
+    return [] if observed == wanted else [f"{path}: {short_value(observed)} != {short_value(wanted)}"]
+
+
 def compare(case, actual):
     errors = []
     for interface, expected in case["expect"].items():
         value = actual[interface]
         if interface.startswith("cli_"):
             for field in ("exit", "stdout", "stderr"):
-                if value[field] != expected[field]:
-                    errors.append(f"{interface}.{field}: {value[field]!r} != {expected[field]!r}")
+                errors.extend(typed_differences(value[field], expected[field], f"{interface}.{field}"))
             for field in ("stdout", "stderr"):
                 if value[field + "_hex"] != expected[field].encode("utf-8").hex():
                     errors.append(f"{interface}.{field} bytes differ")
-        elif expected["ok"] != value["ok"]:
-            errors.append(f"{interface}.ok: {value['ok']} != {expected['ok']}")
+        elif type(value["ok"]) is not bool or value["ok"] != expected["ok"]:
+            errors.extend(typed_differences(value["ok"], expected["ok"], f"{interface}.ok"))
         elif not expected["ok"]:
             for field in ("error_type", "error"):
-                if value[field] != expected[field]:
-                    errors.append(f"{interface}.{field}: {value[field]!r} != {expected[field]!r}")
+                errors.extend(typed_differences(value[field], expected[field], f"{interface}.{field}"))
         elif interface == "projection":
             evidence = value["value"]
             for field, wanted in expected["fields"].items():
+                source_field = "cases" if field == "case_count" else field
+                if source_field not in evidence:
+                    errors.append(f"projection.{field}: missing field")
+                    continue
                 observed = len(evidence["cases"]) if field == "case_count" else evidence[field]
-                if observed != wanted:
-                    errors.append(f"projection.{field}: {observed!r} != {wanted!r}")
+                errors.extend(typed_differences(observed, wanted, f"projection.{field}"))
     return errors
 
 
 def check_case_ids(cases):
     identifiers = [case["id"] for case in cases]
-    if len(identifiers) != len(set(identifiers)) or set(identifiers) != set(MANIFEST["required_cases"]):
+    required = MANIFEST["required_cases"]
+    if (len(identifiers) != len(set(identifiers)) or len(required) != len(set(required)) or
+            set(identifiers) != set(required)):
         raise ValueError("missing or duplicate required corpus case")
 
 
-def replay(cases, check_raw=False):
+def raw_differences(actual, frozen, case_ids):
+    case_errors = {case_id: [] for case_id in case_ids}
+    corpus_errors = []
+    for case_id in sorted(actual.keys() - set(case_ids)):
+        corpus_errors.append(f"raw: unexpected executed case {case_id}")
+    for case_id in sorted((actual.keys() & set(case_ids)) - frozen.keys()):
+        case_errors[case_id].append("raw: missing frozen case")
+    for case_id in sorted(frozen.keys() - actual.keys() - set(case_ids)):
+        corpus_errors.append(f"raw: unexpected frozen case {case_id}")
+    for case_id in sorted(actual.keys() & frozen.keys() & set(case_ids)):
+        case_errors[case_id].extend(typed_differences(actual[case_id], frozen[case_id], "raw"))
+    return case_errors, corpus_errors
+
+
+def replay(cases, check_raw=False, frozen=None):
     actual = {}
-    failures = []
-    unexecuted = []
+    case_errors = {case["id"]: [] for case in cases}
+    corpus_errors = []
+    unexecuted = set()
     with tempfile.TemporaryDirectory(prefix="forge-junit-corpus-") as temporary:
         for case in cases:
             folder = Path(temporary) / case["id"]
@@ -233,15 +332,146 @@ def replay(cases, check_raw=False):
                 prepare(case, folder)
                 result = observe(case, folder)
                 actual[case["id"]] = result
-                failures.extend(f"{case['id']}: {error}" for error in compare(case, result))
+                case_errors[case["id"]].extend(compare(case, result))
             except Exception as error:
-                unexecuted.append(case["id"])
-                failures.append(f"{case['id']}: harness could not execute: {error}")
-    if check_raw and not unexecuted:
-        frozen = json.loads((HERE / "observations.json").read_text())
-        if actual != frozen:
-            failures.append("raw incumbent observations differ from observations.json")
-    return actual, failures, unexecuted
+                unexecuted.add(case["id"])
+                case_errors[case["id"]].append(f"harness could not execute: {error}")
+    if check_raw:
+        try:
+            if frozen is None:
+                frozen = json.loads((HERE / "observations.json").read_text())
+            if not isinstance(frozen, dict):
+                raise ValueError("raw observations root is not an object")
+            raw_errors, global_errors = raw_differences(actual, frozen, case_errors)
+            for case_id, errors in raw_errors.items():
+                case_errors[case_id].extend(errors)
+            corpus_errors.extend(global_errors)
+            for case_id in sorted(set(case_errors) - set(frozen) - set(actual)):
+                corpus_errors.append(f"raw: missing frozen observation for unexecuted case {case_id}")
+        except (OSError, ValueError, TypeError) as error:
+            corpus_errors.append(f"raw observation integrity: {error}")
+    return actual, case_errors, unexecuted, corpus_errors
+
+
+def dispositions(cases, case_errors, unexecuted):
+    statuses = {case["id"]: ("UNEXECUTED" if case["id"] in unexecuted else
+                             "FAILED" if case_errors[case["id"]] else "COMPLETE") for case in cases}
+    totals = {status: list(statuses.values()).count(status) for status in ("COMPLETE", "FAILED", "UNEXECUTED")}
+    return statuses, totals
+
+
+def report(cases, case_errors, unexecuted, corpus_errors):
+    statuses, totals = dispositions(cases, case_errors, unexecuted)
+    for case in cases:
+        print(f"{statuses[case['id']]} {case['id']}")
+        for error in case_errors[case["id"]][:8]:
+            print(f"{case['id']}: {error}", file=sys.stderr)
+        if len(case_errors[case["id"]]) > 8:
+            print(f"{case['id']}: {len(case_errors[case['id']]) - 8} further differences", file=sys.stderr)
+    for error in corpus_errors:
+        print(f"CORPUS: {error}", file=sys.stderr)
+    print(f"{totals['COMPLETE']}/{len(cases)} complete; {totals['FAILED']} failed; "
+          f"{totals['UNEXECUTED']} unexecuted; {len(corpus_errors)} corpus errors")
+    failed = bool(totals["FAILED"] or totals["UNEXECUTED"] or corpus_errors)
+    print("OVERALL FAILED" if failed else "OVERALL COMPLETE")
+    return failed
+
+
+def self_test(cases, actual):
+    import copy
+
+    wrong = copy.deepcopy(cases[0])
+    first = next(iter(wrong["expect"]))
+    wrong["expect"][first]["exit" if first.startswith("cli_") else "ok"] = 99
+    assert compare(wrong, actual[cases[0]["id"]]), "wrong-expectation control escaped"
+    print("SELF-TEST wrong expectation rejected")
+    try:
+        check_case_ids(cases[:-1])
+    except ValueError:
+        print("SELF-TEST missing required case rejected")
+    else:
+        raise AssertionError("missing-case control escaped")
+
+    source = actual["ci5_complete_native"]
+    baseline = copy.deepcopy(source)
+    projection = copy.deepcopy(next(case for case in cases if case["id"] == "ci5_complete_native"))
+    projection["expect"]["projection"]["fields"]["cases"] = baseline["projection"]["value"]["cases"]
+    controls = [
+        ("false to zero", lambda x: x["projection"]["value"]["cases"][0].__setitem__(2, 0)),
+        ("integer to float", lambda x: x["projection"]["value"]["cases"][0].__setitem__(2, 0.0)),
+        ("integer to string", lambda x: x["projection"]["value"]["cases"][0].__setitem__(2, "0")),
+        ("reordered cases", lambda x: x["projection"]["value"]["cases"].reverse()),
+        ("missing array element", lambda x: x["projection"]["value"]["cases"].pop()),
+        ("changed nested value", lambda x: x["projection"]["value"]["cases"][0].__setitem__(0, "changed")),
+    ]
+    # A true marker is constructed from an existing observed false marker, then
+    # challenged as an independently specified expectation.
+    true_expected = copy.deepcopy(projection)
+    true_expected["expect"]["projection"]["fields"]["cases"][0][2] = True
+    true_actual = copy.deepcopy(baseline)
+    true_actual["projection"]["value"]["cases"][0][2] = 1
+    assert compare(true_expected, true_actual), "true/integer control escaped"
+    for label, replacement in (("integer to float", 81.0), ("integer to string", "81")):
+        changed_expectation = copy.deepcopy(projection)
+        changed_expectation["expect"]["projection"]["fields"]["case_count"] = replacement
+        assert compare(changed_expectation, baseline), f"partial {label} control escaped"
+    for label, mutate in controls:
+        changed = copy.deepcopy(baseline)
+        mutate(changed)
+        assert compare(projection, changed), f"partial {label} control escaped"
+        errors, _ = raw_differences({"case": changed}, {"case": baseline}, ["case"])
+        assert errors["case"], f"raw {label} control escaped"
+    objects = [
+        ("missing field", {"value": {"a": 1}}, {"value": {"a": 1, "b": 2}}),
+        ("unexpected field", {"value": {"a": 1, "b": 2}}, {"value": {"a": 1}}),
+        ("null omitted", {"value": {}}, {"value": {"a": None}}),
+        ("empty stream omitted", {"value": {}}, {"value": {"system-out": ""}}),
+        ("true to one", {"value": 1}, {"value": True}),
+        ("integer to float", {"value": 1.0}, {"value": 1}),
+        ("integer to numeric string", {"value": "1"}, {"value": 1}),
+    ]
+    for label, observed, wanted in objects:
+        errors, _ = raw_differences({"case": observed}, {"case": wanted}, ["case"])
+        assert errors["case"], f"raw {label} control escaped"
+    multi_actual = {"one": {"a": False, "b": 1}, "two": {"a": False}}
+    multi_frozen = {"one": {"a": 0, "b": "1"}, "two": {"a": 0}}
+    multi_errors, global_errors = raw_differences(multi_actual, multi_frozen, ["one", "two"])
+    assert len(multi_errors["one"]) == 2 and len(multi_errors["two"]) == 1 and not global_errors
+    reordered = {"case": {"a": 1, "b": [False]}}
+    equivalent = {"case": {"b": [False], "a": 1}}
+    assert not raw_differences(reordered, equivalent, ["case"])[0]["case"]
+    print("SELF-TEST typed projection and complete raw comparison controls passed")
+
+    one = {"one": multi_errors["one"][:1], "two": [], "three": []}
+    sample = [{"id": name} for name in one]
+    def check_report(errors, unexecuted, global_errors, statuses, summary, exit_status):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            actual_exit = report(sample, errors, unexecuted, global_errors)
+        assert actual_exit == exit_status and all(f"{state} {name}" in out.getvalue() for name, state in statuses.items())
+        assert summary in out.getvalue()
+
+    check_report(one, set(), [], {"one": "FAILED", "two": "COMPLETE", "three": "COMPLETE"},
+                 "2/3 complete; 1 failed; 0 unexecuted; 0 corpus errors", True)
+    one["one"] = multi_errors["one"]
+    one["two"] = multi_errors["two"]
+    check_report(one, set(), [], {"one": "FAILED", "two": "FAILED", "three": "COMPLETE"},
+                 "1/3 complete; 2 failed; 0 unexecuted; 0 corpus errors", True)
+    one["three"].append("harness could not execute")
+    check_report(one, {"three"}, [], {"one": "FAILED", "two": "FAILED", "three": "UNEXECUTED"},
+                 "0/3 complete; 2 failed; 1 unexecuted; 0 corpus errors", True)
+    clean = {name: [] for name in one}
+    check_report(clean, set(), ["missing or duplicate required corpus case"],
+                 {name: "COMPLETE" for name in one},
+                 "3/3 complete; 0 failed; 0 unexecuted; 1 corpus errors", True)
+    broken = copy.deepcopy(cases[0])
+    broken["id"] = "broken"
+    broken["input"] = "nonexistent"
+    _, errors, unexecuted, global_errors = replay([broken])
+    assert unexecuted == {"broken"} and "harness could not execute" in errors["broken"][0] and not global_errors
+    _, _, _, global_errors = replay([cases[0]], check_raw=True, frozen=[])
+    assert global_errors and "root is not an object" in global_errors[0]
+    print("SELF-TEST replay accounting controls passed")
 
 
 def execute(args):
@@ -250,37 +480,21 @@ def execute(args):
     host_evidence = importlib.import_module("host_evidence")
     native_oracles = importlib.import_module("native_oracles")
     cases = MANIFEST["cases"]
-    check_case_ids(cases)
-    actual, failures, unexecuted = replay(cases, args.check_raw)
+    corpus_errors = []
+    try:
+        check_case_ids(cases)
+    except ValueError as error:
+        corpus_errors.append(str(error))
+    actual, case_errors, unexecuted, raw_corpus_errors = replay(cases, args.check_raw)
+    corpus_errors.extend(raw_corpus_errors)
     if args.record:
         args.record.write_text(json.dumps(actual, indent=2, ensure_ascii=False) + "\n")
     if args.self_test:
-        import copy
-        wrong = copy.deepcopy(cases[0])
-        first = next(iter(wrong["expect"]))
-        if first.startswith("cli_"):
-            wrong["expect"][first]["exit"] = 99
-        else:
-            wrong["expect"][first]["ok"] = not wrong["expect"][first]["ok"]
         try:
-            check_case_ids(cases[:-1])
-            failures.append("missing-case control escaped")
-        except ValueError:
-            print("SELF-TEST missing required case rejected")
-        if not compare(wrong, actual[cases[0]["id"]]):
-            failures.append("wrong-expectation control escaped")
-        else:
-            print("SELF-TEST wrong expectation rejected")
-    for case in cases:
-        status = ("UNEXECUTED" if case["id"] in unexecuted else
-                  "FAILED" if any(e.startswith(case["id"] + ":") for e in failures) else "COMPLETE")
-        print(f"{status} {case['id']}")
-    for error in failures:
-        print(error, file=sys.stderr)
-    failed_cases = {e.split(":", 1)[0] for e in failures}
-    print(f"{len(cases) - len(failed_cases)}/{len(cases)} complete; "
-          f"{len(failed_cases - set(unexecuted))} failed; {len(unexecuted)} unexecuted")
-    return bool(failures)
+            self_test(cases, actual)
+        except (AssertionError, KeyError, IndexError, TypeError) as error:
+            corpus_errors.append(f"self-test failed: {error}")
+    return report(cases, case_errors, unexecuted, corpus_errors)
 
 
 def main():
@@ -294,8 +508,13 @@ def main():
     global ROOT
     with tempfile.TemporaryDirectory(prefix="forge-junit-source-") as temporary:
         ROOT = Path(temporary)
-        materialize_frozen_sources(ROOT)
-        verify_sources()
+        try:
+            materialize_frozen_sources(ROOT)
+            verify_sources()
+        except (OSError, ValueError, KeyError) as error:
+            print(f"CORPUS: historical source or archive integrity: {error}", file=sys.stderr)
+            print("OVERALL FAILED")
+            return 1
         return execute(args)
 
 

@@ -113,3 +113,52 @@ includes Git object extraction, archive integrity checks, XML reads, CLI
 startup, inventory validation and comparisons. The earlier 39-case timing
 above remains tied to the prior runner procedure and is not a like-for-like
 speed comparison. Neither local replay establishes native qualification.
+
+## TOOL.2a.1 correction at reviewed PR #105 head
+
+The correction started from clean PR head
+`ef197bb117e78562776982f338bdd492f5a0b7b1` against main
+`d180526b10b5eab2ec470d9bc9688802b03aa2af`. The original 43 case IDs,
+all their structured and CLI observations, frozen source hashes, archive/member
+hashes, original validation results and performance records above remain
+unchanged. Ten explicitly synthetic CI.5 local derivatives extend the corpus to
+53: nine narrowly adverse lift records and one permissible above-minimum
+`llvm-objdump` count. They do not replace an archived JUnit document or alter
+the Python reader, CI.5 validator or inventory.
+
+F1 is corrected by recursive exact-type comparison for partial structured
+expectations and complete raw observations. Self-controls reject Boolean/integer,
+integer/float, numeric-string, absent/null, absent/empty, object-field and
+ordered-array substitutions; reordered object keys pass. F2 is corrected by
+record-level lift edits with independent CLI, projection and producer outcomes.
+Raw mismatches now mark the affected cases FAILED. Harness failures are
+UNEXECUTED, and corpus-level failures cause overall failure without inventing
+a failed case. Reporting controls cover multiple differences and cases, missing
+case IDs, harness failure and global integrity failure.
+
+| Check | TOOL.2a.1 local result |
+| --- | --- |
+| `python3.12 -B docs/research/tooling-architecture/junit-corpus/replay.py --check-raw --self-test` | 53/53 complete; zero failed, unexecuted or corpus errors. It verifies original and supplemental source SHA-256 and selected archive/member bytes before importing the frozen authority. |
+| Original-observation and source-identity preservation script against `git show HEAD` | All original 43 result objects and IDs equal their reviewed content; manifest baseline, sources, archives, inputs and supplemental identities equal their reviewed values. |
+| `python3.12 -B tests/integration/test_qualify_native_ctest.py` | 5 passed. |
+| `python3.12 -B tests/differential/test_coverage.py` | 58 passed. |
+| `python3.12 -B tests/differential/test_qualification.py` | 77 passed. |
+| `python3.12 -B tests/differential/qualification.py --structural-only` | Passed; no new native qualification claimed. |
+| `python3.12 -m py_compile docs/research/tooling-architecture/junit-corpus/replay.py`, `python3.12 -m tabnanny docs/research/tooling-architecture/junit-corpus/replay.py`, `git diff --check`, relative-link check | Passed. |
+| `make format-check` | Unavailable: `cmake` is absent from this Linux environment. That CMake target checks owned C/C++ sources; no such source changed. Python syntax, whitespace and indentation checks passed. |
+
+The integrated association file and protected baseline contain 314 retained
+contract objects and 19 selected contracts. All 19 bind both
+`tools/native_oracles.py` and `tools/host_evidence.py`, including the A1
+`ordinary.arithmetic.imul_immediate.a1cpu1.v1` addition. None of the changed
+corpus or research-documentation paths appears in a contract `sources` map.
+The historical 295/18 inspection and direct-binding table remain tied to their
+original revision. No successor or form digest is generated here.
+
+A full corrected replay measured 3.596 s wall, 2.908 s child user CPU, 0.719 s
+child system CPU and 32,076 KiB peak child RSS on Linux x86-64 with Python
+3.12.14. This includes source extraction, archive validation, 53-case replay
+and self-controls; it is descriptive and not comparable as isolated reader or
+Go performance. Existing hosted Forge CI run 48698044230 remains attached to
+the original `ef197bb` revision; it was in progress when checked. No new hosted
+run was launched for this correction.

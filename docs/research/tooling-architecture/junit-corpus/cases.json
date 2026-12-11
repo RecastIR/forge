@@ -166,7 +166,17 @@
     "a1_hosted_dev",
     "a1_hosted_sanitize",
     "a1_hosted_release",
-    "a1_missing_new_case"
+    "a1_missing_new_case",
+    "lift_case_record_removed",
+    "lift_case_record_duplicated",
+    "lift_subtests_reduced",
+    "lift_subtests_increased",
+    "lift_independent_oracle_omitted",
+    "lift_operation_count_changed",
+    "lift_disassembly_below_minimum",
+    "lift_completion_removed",
+    "lift_fixture_inspection_removed",
+    "lift_disassembly_above_minimum"
   ],
   "cases": [
     {
@@ -1459,6 +1469,538 @@
       },
       "attribution": "configured inventory reconciliation",
       "purpose": "The standalone selection misses a newly configured A1 case, but producer admission refuses its absence."
+    },
+    {
+      "id": "lift_case_record_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "remove_case",
+          "Lift.test_atomic_publication"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "required ordered case record",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "remove_case",
+          "Lift.test_atomic_publication"
+        ]
+      },
+      "authoritative_predicate": "required ordered case record"
+    },
+    {
+      "id": "lift_case_record_duplicated",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "duplicate_case",
+          "Lift.test_atomic_publication"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact ordered case inventory",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "duplicate_case",
+          "Lift.test_atomic_publication"
+        ]
+      },
+      "authoritative_predicate": "exact ordered case inventory"
+    },
+    {
+      "id": "lift_subtests_reduced",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          4
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact subtest list",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          4
+        ]
+      },
+      "authoritative_predicate": "exact subtest list"
+    },
+    {
+      "id": "lift_subtests_increased",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          6
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact subtest list",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "subtests",
+          "Lift.test_function_relocation_intervals",
+          5,
+          6
+        ]
+      },
+      "authoritative_predicate": "exact subtest list"
+    },
+    {
+      "id": "lift_independent_oracle_omitted",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "remove_operation",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "recovery_contract",
+          9
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "required independent oracle operation",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "remove_operation",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "recovery_contract",
+          9
+        ]
+      },
+      "authoritative_predicate": "required independent oracle operation"
+    },
+    {
+      "id": "lift_operation_count_changed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "operation_count",
+          "Lift.test_atomic_publication",
+          "forge lift",
+          3,
+          2
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "exact required operation count",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "operation_count",
+          "Lift.test_atomic_publication",
+          "forge lift",
+          3,
+          2
+        ]
+      },
+      "authoritative_predicate": "exact required operation count"
+    },
+    {
+      "id": "lift_disassembly_below_minimum",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          11
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "minimum llvm-objdump count",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          11
+        ]
+      },
+      "authoritative_predicate": "minimum llvm-objdump count"
+    },
+    {
+      "id": "lift_completion_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_general",
+          "remove_complete",
+          "lift_general"
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_general"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "final completion record",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_general",
+          "remove_complete",
+          "lift_general"
+        ]
+      },
+      "authoritative_predicate": "final completion record"
+    },
+    {
+      "id": "lift_fixture_inspection_removed",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "fixture_count",
+          "lift_writable_code",
+          "forge inspect",
+          1,
+          null
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": [
+              "lift_writable_code"
+            ]
+          }
+        },
+        "producer": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "applicable fixture-inspection completion",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "fixture_count",
+          "lift_writable_code",
+          "forge inspect",
+          1,
+          null
+        ]
+      },
+      "authoritative_predicate": "applicable fixture-inspection completion"
+    },
+    {
+      "id": "lift_disassembly_above_minimum",
+      "input": "ci5_dev",
+      "inventory": "ci5_inventory",
+      "edits": [
+        [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          13
+        ]
+      ],
+      "expect": {
+        "cli_native": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "projection": {
+          "ok": true,
+          "fields": {
+            "case_count": 81,
+            "missing_oracles": []
+          }
+        },
+        "producer": {
+          "ok": true
+        }
+      },
+      "attribution": "CI.5 lift output validation",
+      "purpose": "minimum llvm-objdump count permits excess",
+      "derived_from": {
+        "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+        "member": "dev/required-tests.xml",
+        "revision": "62de7b9ce514c341c810458623f26410862af488"
+      },
+      "mutation": {
+        "record_edit": [
+          "lift_record",
+          "lift_writable_code",
+          "operation_count",
+          "WritableCode.test_specialized_writable_targets_through_independent_oracle",
+          "llvm-objdump",
+          12,
+          13
+        ]
+      },
+      "authoritative_predicate": "minimum llvm-objdump count permits excess"
     }
   ],
   "supplemental_sources": {
