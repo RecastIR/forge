@@ -6,6 +6,10 @@ The eight merge conflicts between EXEC head
 and its qualified five CPU2 forms. This is an integration candidate, not a new
 native qualification result. Publication uses `[skip ci]`; no hosted allocation,
 retry, merge of PR #106 or A1.2 execution is authorized by this reconciliation.
+The exact integration implementation is merge commit
+`978695b8a2eb50f0e1d2e79f16d8a76666d33ed4` (tree
+`48ec78c644a5a3a7db5f7b9be79513597a29548a`). Later evidence-only publication does
+not replace that tested producer.
 
 ## Resolution and retained identities
 
@@ -77,6 +81,31 @@ database: it rejects missing CLI/full-build helper entries, as in the original
 local record. The passing style CTest does not substitute for that lint gate.
 Hosted macOS/Windows execution and new sanitizer execution were not performed.
 
+The unchanged local workspace procedure then ran from the clean merge commit:
+
+```sh
+python3 -B docs/research/application-workloads/a1-exec1/local.py \
+  --llvm /workspace/toolchains/LLVM-23.1.5-Linux-X64/bin \
+  --core build/tmp/core-dev \
+  --output /workspace/a1exec1-main-reconciliation/workspace-linux
+```
+
+All eight supplemental Linux products passed: Debug/Release, preferred/rebased
+image, baseline/O2. Their 32 invocations retained exact input/readback, independent
+full-width returns and stored values, guards/payload/reserved bytes, repeated-call
+visibility, and successful process retirement. All 32 adverse-control processes
+passed, including terminal-trap handling. LLVM verification and ARM64 object
+realization passed; ARM64 execution was not performed. The graph check confirmed
+that this fixture still uses none of the five CPU2 forms.
+
+The [retained validation record](evidence/main-reconciliation.json) identifies
+all commands, failures, source hashes, focused tests, resources and **70 unchanged
+historical files** from both tasks. The [complete local receipt archive](evidence/main-reconciliation-receipts.tar.xz)
+and [per-file inventory](evidence/main-reconciliation-archive.json) retain all eight
+native products, raw streams, lifecycle records, generated IR/objects, test logs
+and validation outputs. The workflow parses without duplicate keys/step IDs and
+retains all 16 jobs and their runner/dependency/timeout/concurrency assignments.
+
 ## Memory and Resource Safety
 
 No new runtime API, mapping, writable-backing claim, activation or process owner is
@@ -85,4 +114,7 @@ streams, independent returned/stored fields, same-PE checks and explicit retirem
 requirements. Runtime/core and observer builds here are not sanitizer-instrumented;
 prebuilt LLVM and generated guest objects are not claimed as instrumented.
 Historical process and resource outcomes remain attributable to their original
-attempts. Hosted resource consumption for this reconciliation is zero.
+attempts. Hosted resource consumption for this reconciliation is zero. The measured
+workspace check took 4.562 seconds wall, 2.955 child-user seconds, 1.095 child-system
+seconds and 57,856 KiB peak child RSS. Build concurrency was two; total development
+CPU and monetary cost were not measured.
