@@ -1,0 +1,57 @@
+name: A1.EXEC.1b single retirement observation
+on:
+  push:
+    branches: [research/a1-exec1b-retirement-1ffd4bc]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  observe:
+    if: github.event.created && github.run_attempt == '1'
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source, integration and current PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected=1ffd4bca785eafc056fe81184cc23ce4d2e42699
+          base=451cb43ea53a6bb6622287350cacacec411176dc
+          test "$GITHUB_REPOSITORY" = RecastIR/forge
+          test "$(uname -sm)" = "Darwin arm64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$expected"
+          test "$(git rev-parse HEAD:tests)" = 1e69360f3173d7a2f0544f10ecade2c8f49c68d7
+          test "$(git rev-parse HEAD:docs/research/application-workloads/a1-exec1/evidence)" = 7bc3eb81cbaaec45c4276092f2c857b88d465af7
+          test -z "$(git status --porcelain)"
+          echo 'a58f1f0648794406385df86b765a675ecf70a1c4d49ca342a4f7b73593934929  docs/research/application-workloads/a1-exec1/observe-retirement.py' | shasum -a 256 -c -
+          git ls-tree HEAD .github/workflows/a1-exec1b-retirement.yml docs/research/application-workloads/a1-exec1/observe-retirement.py
+          main=$(gh api repos/RecastIR/forge/commits/main --jq '.sha')
+          pr=$(gh api repos/RecastIR/forge/pulls/106 --jq '[.head.sha,.head.ref,.state,.draft,.merged] | map(tostring) | join(" ")')
+          echo "main=$main PR=$pr head=$GITHUB_SHA"
+          test "$main" = "$base"
+          test "$pr" = "$expected codex/a1-exec1-workspace open true false"
+          sw_vers
+          uname -rv
+          python3 --version
+      - name: Observe the retained SBB and three lifecycle cases once
+        run: python3 -B docs/research/application-workloads/a1-exec1/observe-retirement.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retirement-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retirement
+          if-no-files-found: error
+          retention-days: 7
