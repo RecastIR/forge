@@ -805,8 +805,15 @@ uses the shared integer reference owner; managed reference v3 retains v1/v2
 interpretation and adds attributable effects for these forms. Missing either owner
 blocks qualification.
 
-The [transition inventory](research/application-workloads/a1-cpu2/contract-transitions.json)
-retains all historical objects and proposes nineteen source-bound successors and
-ten new observation contracts. These are pending maintainer review and fresh native
-qualification. Frozen workload classifier closure and verified ARM64 lowering
-remain separate from instruction and application qualification.
+The [original transition inventory](research/application-workloads/a1-cpu2/contract-transitions.json)
+retains all historical objects and adds nineteen approved source-bound successors
+and ten new observation contracts. The separately approved
+[follow-up inventory](research/application-workloads/a1-cpu2/followup-transitions.json)
+adds ten immutable managed successors for two regression-test source corrections.
+All 353 objects remain preserved. The
+[second ordinary run](research/application-workloads/a1-cpu2/second-qualification.md)
+failed when Sanitize `guest_process` reached its unchanged 120-second watchdog.
+The missing producer receipt and Debug differential execution leave all five
+instruction claims unknown. Passing raw memory and scalar observations do not
+override that failure. Frozen workload classifier closure and verified ARM64
+lowering remain separate from instruction and application qualification.

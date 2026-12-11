@@ -1,6 +1,6 @@
 # CPU-D9 acceptance record: x86-64.and.m32-imm32
 
-**Status: proposed; required native qualification and maintainer acceptance pending.**
+**Status: implemented; CPU-D9 unknown after the second authorized run.**
 Claim kind: instruction. Source baseline: `d180526b10b5eab2ec470d9bc9688802b03aa2af`.
 
 81 /4 id, four-byte memory read/modify/write; exact MC [base, scale, index, disp, segment, imm32 unsigned bits]; no neighboring opcode/width/prefix family admission.
@@ -14,10 +14,10 @@ The authoritative claim, all obligations and exact associations are in
 [`qualification-associations.json`](../../../../tests/differential/qualification-associations.json).
 The new ordinary association is `differential/arithmetic/memory_and32mi`;
 the memory association is `managed/memory-and32mi`. The approved original pair retains its immutable
-`a1cpu2.v1` objects. The current managed association selects a proposed `.a1cpu2.v2`
+`a1cpu2.v1` objects. The current managed association selects an approved `.a1cpu2.v2`
 successor for two regression-test source corrections; the ordinary association is
 unchanged. [Original approved identities](contract-transitions.json) and
-[follow-up identities pending review](followup-transitions.json) remain separate.
+[separately approved follow-up identities](followup-transitions.json) remain separate.
 
 The ordinary corpus has **16 explicit vectors × 22 projections** per
 configuration/realization. All applicable stack, writable-image and immutable-image
@@ -39,3 +39,10 @@ retains successful Windows/Wine references and raw Dev managed observations, but
 its mandatory gates failed and Sanitize received no runner. The owner reports
 this instruction claim as `unknown`; it is not qualified. [Hosted outcomes and
 proposed follow-up](hosted-qualification.md) preserve those exact boundaries.
+
+The [second authorized run](second-qualification.md) retains matching native
+Windows/Wine, macOS Release baseline/O2 and raw Dev/Sanitize managed observations.
+Sanitize `guest_process` timed out at 120.02 seconds, preventing its producer
+receipt and the required Debug differential execution. The current owner again
+reports this claim as `unknown`. All ten obligations remain required; no raw
+observation or historical success overrides the failed containing suite.

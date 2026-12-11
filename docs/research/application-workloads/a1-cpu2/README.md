@@ -1,9 +1,13 @@
 # A1.CPU.2 — exact memory operands
 
-**Proposed implementation; native qualification and maintainer acceptance pending.**
+**Implemented; qualification blocked by the second native run's process-test timeout.**
 This change admits only AND32mi, CMP32mr, CMP32mi, CMP64mi32 and OR32rm. It does
 not qualify the zlib application or start A1.2. The five instruction claims are
 listed below; their statuses are derived by the existing CPU-D9 evaluator.
+The maintainer approved both published candidates and their contract transitions.
+Both ordinary run outcomes are retained; none of the five forms is qualified.
+The [latest result and process-owner handoff](second-qualification.md) distinguish
+passing native observations from the missing required qualification evidence.
 
 The inspected integration base is `d180526b10b5eab2ec470d9bc9688802b03aa2af`.
 A1.CPU.1's accepted publication is `89df75344d55374f1735dd65ab166b4727455cef`,
@@ -112,7 +116,7 @@ replaced by scalar success.
 
 ## Contract transition and publication boundary
 
-[Exact proposed transitions](contract-transitions.json) contain **19 successors**
+[Original approved transitions](contract-transitions.json) contain **19 successors**
 (the qualified IMUL, thirteen ordinary claims and five managed claims), **10 new
 observation contracts**, and every affected form digest. Existing semantic inputs,
 obligations and reference strengths remain unchanged in successors. All old objects
@@ -131,11 +135,11 @@ copied or merged. Recheck main, open PRs and native allocations before publicati
 if another task merges first, reconcile source bindings and revalidate affected
 controls before requesting allocation. Do not qualify a superseded candidate.
 
-Local validation precedes push. Opening the dedicated draft PR and one ordinary
-hosted run require explicit maintainer authorization of the published candidate
-and these transitions. No hosted experiment, retry, merge or A1.2 work is authorized
-by this record. [Local outcomes and limitations](validation.md) remain distinct
-from [pending hosted qualification](hosted-qualification.md).
+Local validation preceded push and each separately authorized ordinary run.
+No hosted experiment, automatic retry, merge or A1.2 work is authorized by this
+record. [Local outcomes and limitations](validation.md) remain distinct from the
+[first](hosted-qualification.md) and [second](second-qualification.md) failed hosted
+qualification results.
 
 ## Inspected authoritative contracts
 
@@ -150,18 +154,29 @@ The new offline byte-inventory producer is Go; shared Python qualification owner
 are extended in place. No language-policy exception or new qualification authority
 is introduced.
 
-## Authorized ordinary run and proposed follow-up
+## Authorized ordinary runs and remaining blocker
 
 The maintainer authorized published head `b1727110d5531178461a11d79794548353d808b9`
 and the original transition inventory. Draft [PR #107](https://github.com/RecastIR/forge/pull/107)
 triggered [ordinary attempt 48811927002](https://github.com/RecastIR/forge/actions/runs/48811927002).
 [Hosted outcomes](hosted-qualification.md) remain separate from local evidence.
 Two stale regression-test inventories, one missing analysis-owner entry and an
-existing timestamp-dependent synthetic archive test
-require a [focused follow-up](followup.md)
+existing timestamp-dependent synthetic archive test received a
+[focused correction](followup.md)
 and [ten immutable managed successors](followup-transitions.json); all original
-approved objects and source-bound evidence are preserved. No automatic rerun is
-authorized, and these proposed successors do not inherit the original execution.
+approved objects and source-bound evidence are preserved. The later approval
+covered these ten successors; they do not inherit the original execution.
 The first ordinary run failed; Sanitize received no runner because of hosted
 capacity exhaustion. Native Windows/Wine and raw Dev memory observations are
 retained, but none of the five claims is qualified by this attempt.
+
+The second authorization covered published candidate `b33d60b` and a
+content-identical trigger, `7c41d58`. Its tested merge was `1c52b9c` in
+[ordinary run 48836006383](https://github.com/RecastIR/forge/actions/runs/48836006383).
+Dev passed 86/86 CTests; Sanitize passed 85/86 and timed out in `guest_process`
+under its unchanged 120-second watchdog. Windows/Wine, macOS Release and both raw
+managed captures matched; the missing Sanitize producer and Debug differential
+execution block CPU-D9. The [second record](second-qualification.md) contains full
+identities, resources, retained evidence and the required process-owner diagnosis.
+No third allocation was launched. The implementation remains published on draft
+PR #107, unmerged.
