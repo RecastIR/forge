@@ -12,7 +12,9 @@ Implementation baseline and A1.1 integration are both
 `cc558b9006bb65249f23e8e842377638cc35475d` (PR #102, reviewed head
 `c54c653cc06683ab42ba9f755bac275e6065c0e9`). The previous consolidated baseline
 `67db398bc3939d45ea206eb7a12df852a5bb76f8` is historical, not this checkout's parent.
-The isolated branch is `codex/a1-cpu1-imul32rri`.
+The isolated branch is `codex/a1-cpu1-imul32rri`. The locally validated
+implementation/fixture/contract revision is
+`f8331d0085618a66e2eba4621494c965ecb94a1e`; later publication-record changes do not alter those sources.
 
 The applicable retained native producer is CI.5
 `dcff2634f211f7c288114670b4ae92854caf0bf5`: Release and negative observations came

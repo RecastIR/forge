@@ -1,4 +1,7 @@
 {
+  "implementation_revision": "f8331d0085618a66e2eba4621494c965ecb94a1e",
+  "implementation_baseline": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "observation_scope": "Static classification and lowering candidate; independent native qualification pending",
   "observer_sha256": "f9b3839eefb8aa481237a5b3e6660a59c2f85664daf7f11249b0d6d0b8c4f7b5",
   "workloads": {
     "Debug": {

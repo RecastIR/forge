@@ -4,6 +4,8 @@ The local host is Debian 13 x86-64 in Cloud, with GCC 14.2 and the pinned upstre
 LLVM 23.1.5 Linux X64 package. It is not the production macOS ARM64 environment.
 Archive SHA-256 was verified as
 `c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065`.
+The validated implementation and fixture sources were committed as
+`f8331d0085618a66e2eba4621494c965ecb94a1e`; the source receipt matches that revision.
 The isolated worktree is `/workspace/forge-a1-cpu1`. Original A1.1 files and both
 workload PEs remain unchanged. [CPU-D9 record](README.md).
 
