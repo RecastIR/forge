@@ -3,83 +3,83 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8"
+      "contract_sha256": "94af1e4ea6d9a140c1843feacdc8b5caa646740285ec9388c9a2668c3f21b50c"
     },
     {
       "id": "x86-64.and.m32-imm32",
-      "contract_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8"
+      "contract_sha256": "c340837bb9519a7d5d5140f595c9f8ed80357f7408589f821f02d271573f8432"
     },
     {
       "id": "x86-64.cmp.m32-imm32",
-      "contract_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b"
+      "contract_sha256": "0e23d7ba005abc98d5fafcc5a57eec0c5018a87ae322f360be430ce41d287faa"
     },
     {
       "id": "x86-64.cmp.m32-r32",
-      "contract_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571"
+      "contract_sha256": "f2badc634782ac8be21d5f662dbf9db4c0f6775077183d3de37ed61c636f8faa"
     },
     {
       "id": "x86-64.cmp.m64-imm32",
-      "contract_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321"
+      "contract_sha256": "87903194cc034bf6ad08ceff47489d4ce8a42572dc5fb7a950161b2377b2837d"
     },
     {
       "id": "x86-64.imul.r32-r32-imm32",
-      "contract_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405"
+      "contract_sha256": "8c546a6a2bb29d21082c3cf89b77b06141a8940569071b1398282e3bf9bcdf59"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079"
+      "contract_sha256": "6fa0df373e9c7e42b8e6e294101bd39c7d5c3117a225a24de44167499d8862c6"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1"
+      "contract_sha256": "dc91a2f034d22c00ccd7f845e0ab690dfcd5f639db19fec4b4f1c1d687ba1db0"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76"
+      "contract_sha256": "1b2b79f649ede430da1b787d1ec083295ac3805e2646b42574a055cd9ee3ae9d"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203"
+      "contract_sha256": "01c76496d0ac85199c26a428f0ecac9b6ade934a4558d5346b89cd1a35d4934e"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb"
+      "contract_sha256": "f2b7acdbfce66121e2f19ec5ebb2b55c8d8243caaa2e17baad8eac70313acac4"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c"
+      "contract_sha256": "928ce104e31e1b8e144c97225018448644f23a5473fe9ce0186f07f999e35780"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af"
+      "contract_sha256": "ed85f4b7a146c845329c594b398a4f43c47ff4e0264d04d1ab84527ed9ba05a4"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9"
+      "contract_sha256": "a9d105a2e0fcf725632696e294a2fc97f67526b236c5d3f2370176bceb77cdd5"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937"
+      "contract_sha256": "38041b616224c0e787f3efaa4d4db64b0265ea544dc06882a34f4a6976e803dc"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413"
+      "contract_sha256": "a455b506e235e85b0d49775aecd8ac8ed9e9e7d1a5fbe21881c891cdb3c9b3c5"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda"
+      "contract_sha256": "27eb36c9620312586e65ef4fbf4a17590624f5c0ed404d787a73cdda7dab3a73"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60"
+      "contract_sha256": "492ac3498e9e3f3c82aedffe958fa2cb74a3fd0bcfb707c618a87303c39c21cb"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9"
+      "contract_sha256": "0285c9227f64288a1729196ec0c9f973c1655a51f30f31d65043a0326f89c676"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017"
+      "contract_sha256": "daa6d7ff5a8385d298af112c578c70d2da7ff7e8202ee3673ea607575fc1a8be"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -87,7 +87,7 @@
     },
     {
       "id": "x86-64.or.r32-m32",
-      "contract_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a"
+      "contract_sha256": "78a3a9639fb548a178a17a4df71b209f66d2a5ae7516f0999a8e12dbf4d8762e"
     },
     {
       "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
@@ -95,31 +95,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4"
+      "contract_sha256": "c3c720794411f674082350084cd547d79c16b93b6b0d0e99dc75dabac3d8fb92"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592"
+      "contract_sha256": "6017eeb9d3ed36747a0e10151b41b6b79c28256ab5add0e5be43c687bc73a8f6"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391"
+      "contract_sha256": "2f7a532be680b30007825be0396f8eb19d68ff45c12678c6d9b0025208245b30"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058"
+      "contract_sha256": "c6bbb9238bb9a44c0422cf72b774bbb640c0d985fb1bc3212beb26a5ae3910ce"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750"
+      "contract_sha256": "c30868287058c6dfb6c7887f9fbc62c04826af97829f2d7e5c2105e61f7b19fd"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927"
+      "contract_sha256": "b92d4a72513a5f4d4be64a838b6426fa73d89f0c9e89a6ae504e1c73b4c57fe8"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc"
+      "contract_sha256": "a853221c0f5e82ed396dabbe522c92eaebdee8ce4b0fb7e021c68e7c3db84ea1"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -127,7 +127,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896"
+      "contract_sha256": "278c7e008b8b49fe3eb80525a170b1fdd798d40ef087d4f417e5f039ff5108e5"
     }
   ],
   "changes": [
@@ -5014,6 +5014,180 @@
       "from_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7",
       "to_sha256": "962f315891d61fabccb967815bdc2374a5f6e724d6a84ad1ca718bc1b00418f2",
       "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8",
+      "to_sha256": "94af1e4ea6d9a140c1843feacdc8b5caa646740285ec9388c9a2668c3f21b50c",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "from_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8",
+      "to_sha256": "c340837bb9519a7d5d5140f595c9f8ed80357f7408589f821f02d271573f8432",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "from_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b",
+      "to_sha256": "0e23d7ba005abc98d5fafcc5a57eec0c5018a87ae322f360be430ce41d287faa",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "from_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571",
+      "to_sha256": "f2badc634782ac8be21d5f662dbf9db4c0f6775077183d3de37ed61c636f8faa",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "from_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321",
+      "to_sha256": "87903194cc034bf6ad08ceff47489d4ce8a42572dc5fb7a950161b2377b2837d",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "from_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405",
+      "to_sha256": "8c546a6a2bb29d21082c3cf89b77b06141a8940569071b1398282e3bf9bcdf59",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079",
+      "to_sha256": "6fa0df373e9c7e42b8e6e294101bd39c7d5c3117a225a24de44167499d8862c6",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1",
+      "to_sha256": "dc91a2f034d22c00ccd7f845e0ab690dfcd5f639db19fec4b4f1c1d687ba1db0",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76",
+      "to_sha256": "1b2b79f649ede430da1b787d1ec083295ac3805e2646b42574a055cd9ee3ae9d",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203",
+      "to_sha256": "01c76496d0ac85199c26a428f0ecac9b6ade934a4558d5346b89cd1a35d4934e",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb",
+      "to_sha256": "f2b7acdbfce66121e2f19ec5ebb2b55c8d8243caaa2e17baad8eac70313acac4",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c",
+      "to_sha256": "928ce104e31e1b8e144c97225018448644f23a5473fe9ce0186f07f999e35780",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af",
+      "to_sha256": "ed85f4b7a146c845329c594b398a4f43c47ff4e0264d04d1ab84527ed9ba05a4",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9",
+      "to_sha256": "a9d105a2e0fcf725632696e294a2fc97f67526b236c5d3f2370176bceb77cdd5",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937",
+      "to_sha256": "38041b616224c0e787f3efaa4d4db64b0265ea544dc06882a34f4a6976e803dc",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413",
+      "to_sha256": "a455b506e235e85b0d49775aecd8ac8ed9e9e7d1a5fbe21881c891cdb3c9b3c5",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda",
+      "to_sha256": "27eb36c9620312586e65ef4fbf4a17590624f5c0ed404d787a73cdda7dab3a73",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60",
+      "to_sha256": "492ac3498e9e3f3c82aedffe958fa2cb74a3fd0bcfb707c618a87303c39c21cb",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9",
+      "to_sha256": "0285c9227f64288a1729196ec0c9f973c1655a51f30f31d65043a0326f89c676",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017",
+      "to_sha256": "daa6d7ff5a8385d298af112c578c70d2da7ff7e8202ee3673ea607575fc1a8be",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "from_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a",
+      "to_sha256": "78a3a9639fb548a178a17a4df71b209f66d2a5ae7516f0999a8e12dbf4d8762e",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4",
+      "to_sha256": "c3c720794411f674082350084cd547d79c16b93b6b0d0e99dc75dabac3d8fb92",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592",
+      "to_sha256": "6017eeb9d3ed36747a0e10151b41b6b79c28256ab5add0e5be43c687bc73a8f6",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391",
+      "to_sha256": "2f7a532be680b30007825be0396f8eb19d68ff45c12678c6d9b0025208245b30",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058",
+      "to_sha256": "c6bbb9238bb9a44c0422cf72b774bbb640c0d985fb1bc3212beb26a5ae3910ce",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750",
+      "to_sha256": "c30868287058c6dfb6c7887f9fbc62c04826af97829f2d7e5c2105e61f7b19fd",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927",
+      "to_sha256": "b92d4a72513a5f4d4be64a838b6426fa73d89f0c9e89a6ae504e1c73b4c57fe8",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc",
+      "to_sha256": "a853221c0f5e82ed396dabbe522c92eaebdee8ce4b0fb7e021c68e7c3db84ea1",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896",
+      "to_sha256": "278c7e008b8b49fe3eb80525a170b1fdd798d40ef087d4f417e5f039ff5108e5",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
     }
   ],
   "observation_contracts": [
@@ -5033,13 +5207,19 @@
       "id": "managed.crossing-rejection.a1cpu2.v2",
       "case": "managed/crossing-rejection",
       "contract_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.crossing-rejection.a1exec1.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "7a0e619db4094915ca85854dfca1a5eff7ed7df4015c2cfe53d242c84cd0ace4",
       "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.a1exec1.v2",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "b7624530795ba860708a2ac9628e1f1bda1324e0fb7d06178bc54e1c126a67fa",
+      "active": true
     },
     {
       "id": "managed.crossing-rejection.ci4c1.v1",
@@ -5129,13 +5309,19 @@
       "id": "managed.exact-width.a1cpu2.v2",
       "case": "managed/exact-width",
       "contract_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.exact-width.a1exec1.v1",
       "case": "managed/exact-width",
       "contract_sha256": "a3f7c87fa3de4ee819dd701ee77ae38332f7d4165871ddd443e06f32d616b7bb",
       "active": false
+    },
+    {
+      "id": "managed.exact-width.a1exec1.v2",
+      "case": "managed/exact-width",
+      "contract_sha256": "a3eb6719cbe254fe511384871176e76a3b09904d516b1a424b118be0e2171b42",
+      "active": true
     },
     {
       "id": "managed.exact-width.ci4c1.v1",
@@ -5219,6 +5405,12 @@
       "id": "managed.memory-and32mi.a1cpu2.v2",
       "case": "managed/memory-and32mi",
       "contract_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "active": false
+    },
+    {
+      "id": "managed.memory-and32mi.a1exec1.v2",
+      "case": "managed/memory-and32mi",
+      "contract_sha256": "b6091d542851709a1dfb39b9e5932a15b15303de93ace873fec5078db833c5dc",
       "active": true
     },
     {
@@ -5231,6 +5423,12 @@
       "id": "managed.memory-cmp32mi.a1cpu2.v2",
       "case": "managed/memory-cmp32mi",
       "contract_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mi.a1exec1.v2",
+      "case": "managed/memory-cmp32mi",
+      "contract_sha256": "a93cfbde2c32731e2d0cb06e598ae877a16c0676b01ab967e558ef918b3a6dcf",
       "active": true
     },
     {
@@ -5243,6 +5441,12 @@
       "id": "managed.memory-cmp32mr.a1cpu2.v2",
       "case": "managed/memory-cmp32mr",
       "contract_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mr.a1exec1.v2",
+      "case": "managed/memory-cmp32mr",
+      "contract_sha256": "d20a9defedf6d0c24eac9d4c181c57f0cc7cf320d22ab465e495b47305e56bc0",
       "active": true
     },
     {
@@ -5255,6 +5459,12 @@
       "id": "managed.memory-cmp64mi32.a1cpu2.v2",
       "case": "managed/memory-cmp64mi32",
       "contract_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp64mi32.a1exec1.v2",
+      "case": "managed/memory-cmp64mi32",
+      "contract_sha256": "9abc3a72d6f5f01b1c0bc8118a81936d1474431aa499be8fb6e933d199b754d7",
       "active": true
     },
     {
@@ -5267,6 +5477,12 @@
       "id": "managed.memory-or32rm.a1cpu2.v2",
       "case": "managed/memory-or32rm",
       "contract_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "active": false
+    },
+    {
+      "id": "managed.memory-or32rm.a1exec1.v2",
+      "case": "managed/memory-or32rm",
+      "contract_sha256": "5c7e44a7fd64411dd34db512ef8382b7322c6acc198ee875701cb6e997ef13a5",
       "active": true
     },
     {
@@ -5285,13 +5501,19 @@
       "id": "managed.prior-store.a1cpu2.v2",
       "case": "managed/prior-store",
       "contract_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.prior-store.a1exec1.v1",
       "case": "managed/prior-store",
       "contract_sha256": "7bf0e89cbeeb77cb0e6adefbd7acdb0dd1ad9641816116f52f7a2d0d9280ecb0",
       "active": false
+    },
+    {
+      "id": "managed.prior-store.a1exec1.v2",
+      "case": "managed/prior-store",
+      "contract_sha256": "763fcd6af0b9da555ae9a252f445952d84449edb05fdbd1f19736519c2e13547",
+      "active": true
     },
     {
       "id": "managed.prior-store.ci4c1.v1",
@@ -5381,13 +5603,19 @@
       "id": "managed.rep-progress.a1cpu2.v2",
       "case": "managed/rep-progress",
       "contract_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.rep-progress.a1exec1.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "2ab824552f7e80daa4b80b6786dab3355b6ad3a1de82b01e8fe5200b9fc33002",
       "active": false
+    },
+    {
+      "id": "managed.rep-progress.a1exec1.v2",
+      "case": "managed/rep-progress",
+      "contract_sha256": "c8cfecca32a4e16f9e70eb42faf3a79693242287070ad975d9524e3241f82549",
+      "active": true
     },
     {
       "id": "managed.rep-progress.ci4c1.v1",
@@ -5477,13 +5705,19 @@
       "id": "managed.scalar-faults.a1cpu2.v2",
       "case": "managed/scalar-faults",
       "contract_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
-      "active": true
+      "active": false
     },
     {
       "id": "managed.scalar-faults.a1exec1.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "8caaa83148481a80af7f330c40c45e4fbe7b921f6b2c860708cae9665e6aae01",
       "active": false
+    },
+    {
+      "id": "managed.scalar-faults.a1exec1.v2",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "f4812dbb2fa65586f4e915c2a8d4e834033668bfd7d316d5505ee912d8d78786",
+      "active": true
     },
     {
       "id": "managed.scalar-faults.ci4c1.v1",
@@ -5567,13 +5801,19 @@
       "id": "ordinary.arithmetic.flag_add.a1cpu2.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.flag_add.a1exec1.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "f258d73a2dc0446bbe929e37175458e51f9148d2f4a89d9261eb58f9335026e7",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.a1exec1.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "f69ff017157125f7fb771833f0fd97a6148de3dfdea8e7f2c5068afb199b4f03",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.flag_add.build0d3.v1",
@@ -5717,7 +5957,7 @@
       "id": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
       "case": "differential/arithmetic/imul_immediate",
       "contract_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.imul_immediate.a1exec1.v1",
@@ -5726,33 +5966,69 @@
       "active": false
     },
     {
+      "id": "ordinary.arithmetic.imul_immediate.a1exec1.v2",
+      "case": "differential/arithmetic/imul_immediate",
+      "contract_sha256": "12a92f1ef71f77e2416613895db2463dff2039f1d3a188a6cdc109783a4616a9",
+      "active": true
+    },
+    {
       "id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
       "case": "differential/arithmetic/memory_and32mi",
       "contract_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_and32mi.a1exec1.v2",
+      "case": "differential/arithmetic/memory_and32mi",
+      "contract_sha256": "4d2ec80ed6fc759a453299e4c8c2d33538b35f8f99aeb8c2dfdd48405bbb8e6f",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
       "case": "differential/arithmetic/memory_cmp32mi",
       "contract_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mi.a1exec1.v2",
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "contract_sha256": "59b93b0d8325039413a7b1497ed502d4e8ed3632f03650208875ace6fb3f1a05",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
       "case": "differential/arithmetic/memory_cmp32mr",
       "contract_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mr.a1exec1.v2",
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "contract_sha256": "96704ddef683a1e17150139b7fd265421063b2de5633efcb9df92bbfb63d1cc7",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
       "case": "differential/arithmetic/memory_cmp64mi32",
       "contract_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp64mi32.a1exec1.v2",
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "contract_sha256": "b795658235e2e6c60905357bb27cb282529b6bc5b6a43ebdd779544220f76154",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
       "case": "differential/arithmetic/memory_or32rm",
       "contract_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_or32rm.a1exec1.v2",
+      "case": "differential/arithmetic/memory_or32rm",
+      "contract_sha256": "cba7176a3965d28b5c33c4783fde1fb9d352de5757b433a4e0a08c8f78ff85ac",
       "active": true
     },
     {
@@ -5765,13 +6041,19 @@
       "id": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.a1exec1.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "70ecb85f2e0ed893947cfc0723252069834f8efb98d7431c67388a4ce33052b4",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.a1exec1.v2",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "b5abe1783bbd86703504ba109c220f40c92936fdcbcdb5689b61b84c817608c0",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_add_byte.build0d3.v1",
@@ -5897,13 +6179,19 @@
       "id": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.a1exec1.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "91333c4009f7a64ca5aca406e979660efddcdf1fb67365cd7c63710938ec9661",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.a1exec1.v2",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "1aeec844af6accd9f2e350c682c5b7396684f15c925e6ae49d4000ac47e79c1e",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ah.build0d3.v1",
@@ -6029,13 +6317,19 @@
       "id": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.a1exec1.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "27de7924a486027b746460fcc5bde5b8cf4ffe038b0df0427f450512fc0ff1b2",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.a1exec1.v2",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "16600d77795ca2c0f9af80d4878be545e165e5f8c833748cee5d86691ec5e5ba",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_ax.build0d3.v1",
@@ -6161,13 +6455,19 @@
       "id": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.a1exec1.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "bcfbe8da14923b306c39e7678b525d4621c229c5bcbd5b1e7fcd92535625adb3",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.a1exec1.v2",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "6ce071c303ee33931284d54d6fd8bc9b93debdda327cf969b7d84a37da2b8032",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_mov_eax.build0d3.v1",
@@ -6293,13 +6593,19 @@
       "id": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.a1exec1.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "cb1d4314359f6df0f652eb0c8cfbe4c7606f89c210a6d92e48f02dcbd86d4844",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.a1exec1.v2",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "350350bb19de09caf0748ca93172b70ffa15ac4436dcb8ef82af4bc17799284f",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.observe_shr_dword.build0d3.v1",
@@ -6425,13 +6731,19 @@
       "id": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.a1exec1.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "2adf44b337aae3b958ba06205ccdc49b4d15df9d599195c711cba70fa608a647",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "fe4315f96b9843d90b260503f2452405dff8c1e5dd02f6998838fafd7905e2ba",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.build0d3.v1",
@@ -6539,13 +6851,19 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.a1exec1.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "972a78a280e8598c7df27ebf9ed8d6a12bb42c4cfc4981e5b7ec5927c5a31e84",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "5d1615f7fc798ecf9cce658632aaabc069a2c45ac07dbd3d4f03feaa0a5aae77",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.build0d3.v1",
@@ -6653,13 +6971,19 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.a1exec1.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "5e7a0eefd812a57d71d4b5745327083d7a4252e3ac684ffac02ee1f4e1aa072d",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "b459d92ad649146e573ba4eda492983615c9c9c39aa7ccd43acf00ad39e30fb9",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.build0d3.v1",
@@ -6767,13 +7091,19 @@
       "id": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_join.a1exec1.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "02632c3ef9a2b7d9f904902070d208446795e31b7748a2427934ac513698d285",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "d72822c8289c91744095670ff6d5785f63a7510e0aa12ec097b08430cadfcbc5",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_join.build0d3.v1",
@@ -6881,13 +7211,19 @@
       "id": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.a1exec1.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "02d013797624a8e2ce77aa3d0f4e55c1d09d6e7c73ac332411f1b3e3f89599ce",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "0be4ba4e91bf719cb02ec0f591397ec0ad67d241868eaa3497fb40305b0a6f96",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.build0d3.v1",
@@ -6995,13 +7331,19 @@
       "id": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.a1exec1.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "9f255003e4107b7a09e3d44d91584dfa49f654636e0e0bdf62e1fdd55c0c70c7",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.a1exec1.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "5f0a3eab0f11e3dd4d6e717c7c3bbb97704b7beda9d8cb800bfa24135f612f34",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.build0d3.v1",
@@ -7109,13 +7451,19 @@
       "id": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
-      "active": true
+      "active": false
     },
     {
       "id": "ordinary.arithmetic.shift_dword.a1exec1.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "a6d61f5196b45371728587fdef5a52b43c7ffae959c66038de0982c75efa345d",
       "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.a1exec1.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "9a9bbc730ab3ad6cf6eba224769dbb750a2b73d834099e68594c044f3df35922",
+      "active": true
     },
     {
       "id": "ordinary.arithmetic.shift_dword.build0d3.v1",
@@ -12250,6 +12598,238 @@
       "to_id": "ordinary.arithmetic.imul_immediate.a1exec1.v1",
       "to_sha256": "4b037a03182daa701bf62140758fd6270d5e00c25307cc24080097f557f6720f",
       "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tests/differential/reference/imul.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+      "from_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
+      "to_id": "ordinary.arithmetic.flag_add.a1exec1.v2",
+      "to_sha256": "f69ff017157125f7fb771833f0fd97a6148de3dfdea8e7f2c5068afb199b4f03",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+      "from_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "to_id": "ordinary.arithmetic.imul_immediate.a1exec1.v2",
+      "to_sha256": "12a92f1ef71f77e2416613895db2463dff2039f1d3a188a6cdc109783a4616a9",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+      "from_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a1exec1.v2",
+      "to_sha256": "b5abe1783bbd86703504ba109c220f40c92936fdcbcdb5689b61b84c817608c0",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+      "from_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a1exec1.v2",
+      "to_sha256": "1aeec844af6accd9f2e350c682c5b7396684f15c925e6ae49d4000ac47e79c1e",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+      "from_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a1exec1.v2",
+      "to_sha256": "16600d77795ca2c0f9af80d4878be545e165e5f8c833748cee5d86691ec5e5ba",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+      "from_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a1exec1.v2",
+      "to_sha256": "6ce071c303ee33931284d54d6fd8bc9b93debdda327cf969b7d84a37da2b8032",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+      "from_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a1exec1.v2",
+      "to_sha256": "350350bb19de09caf0748ca93172b70ffa15ac4436dcb8ef82af4bc17799284f",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+      "from_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
+      "to_id": "ordinary.arithmetic.sequence_alias.a1exec1.v2",
+      "to_sha256": "fe4315f96b9843d90b260503f2452405dff8c1e5dd02f6998838fafd7905e2ba",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+      "from_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a1exec1.v2",
+      "to_sha256": "5d1615f7fc798ecf9cce658632aaabc069a2c45ac07dbd3d4f03feaa0a5aae77",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+      "from_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a1exec1.v2",
+      "to_sha256": "b459d92ad649146e573ba4eda492983615c9c9c39aa7ccd43acf00ad39e30fb9",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+      "from_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
+      "to_id": "ordinary.arithmetic.sequence_join.a1exec1.v2",
+      "to_sha256": "d72822c8289c91744095670ff6d5785f63a7510e0aa12ec097b08430cadfcbc5",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+      "from_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
+      "to_id": "ordinary.arithmetic.sequence_shift.a1exec1.v2",
+      "to_sha256": "0be4ba4e91bf719cb02ec0f591397ec0ad67d241868eaa3497fb40305b0a6f96",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+      "from_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
+      "to_id": "ordinary.arithmetic.sequence_stack.a1exec1.v2",
+      "to_sha256": "5f0a3eab0f11e3dd4d6e717c7c3bbb97704b7beda9d8cb800bfa24135f612f34",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+      "from_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
+      "to_id": "ordinary.arithmetic.shift_dword.a1exec1.v2",
+      "to_sha256": "9a9bbc730ab3ad6cf6eba224769dbb750a2b73d834099e68594c044f3df35922",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/memory_and32mi",
+      "from_id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+      "from_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "to_id": "ordinary.arithmetic.memory_and32mi.a1exec1.v2",
+      "to_sha256": "4d2ec80ed6fc759a453299e4c8c2d33538b35f8f99aeb8c2dfdd48405bbb8e6f",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "from_id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+      "from_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "to_id": "ordinary.arithmetic.memory_cmp32mr.a1exec1.v2",
+      "to_sha256": "96704ddef683a1e17150139b7fd265421063b2de5633efcb9df92bbfb63d1cc7",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "from_id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+      "from_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "to_id": "ordinary.arithmetic.memory_cmp32mi.a1exec1.v2",
+      "to_sha256": "59b93b0d8325039413a7b1497ed502d4e8ed3632f03650208875ace6fb3f1a05",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "from_id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+      "from_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "to_id": "ordinary.arithmetic.memory_cmp64mi32.a1exec1.v2",
+      "to_sha256": "b795658235e2e6c60905357bb27cb282529b6bc5b6a43ebdd779544220f76154",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/memory_or32rm",
+      "from_id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+      "from_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "to_id": "ordinary.arithmetic.memory_or32rm.a1exec1.v2",
+      "to_sha256": "cba7176a3965d28b5c33c4783fde1fb9d352de5757b433a4e0a08c8f78ff85ac",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu2.v2",
+      "from_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "to_id": "managed.crossing-rejection.a1exec1.v2",
+      "to_sha256": "b7624530795ba860708a2ac9628e1f1bda1324e0fb7d06178bc54e1c126a67fa",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu2.v2",
+      "from_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "to_id": "managed.exact-width.a1exec1.v2",
+      "to_sha256": "a3eb6719cbe254fe511384871176e76a3b09904d516b1a424b118be0e2171b42",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu2.v2",
+      "from_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "to_id": "managed.prior-store.a1exec1.v2",
+      "to_sha256": "763fcd6af0b9da555ae9a252f445952d84449edb05fdbd1f19736519c2e13547",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu2.v2",
+      "from_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "to_id": "managed.rep-progress.a1exec1.v2",
+      "to_sha256": "c8cfecca32a4e16f9e70eb42faf3a79693242287070ad975d9524e3241f82549",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu2.v2",
+      "from_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "to_id": "managed.scalar-faults.a1exec1.v2",
+      "to_sha256": "f4812dbb2fa65586f4e915c2a8d4e834033668bfd7d316d5505ee912d8d78786",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": "managed.memory-and32mi.a1cpu2.v2",
+      "from_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "to_id": "managed.memory-and32mi.a1exec1.v2",
+      "to_sha256": "b6091d542851709a1dfb39b9e5932a15b15303de93ace873fec5078db833c5dc",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "from_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "to_id": "managed.memory-cmp32mr.a1exec1.v2",
+      "to_sha256": "d20a9defedf6d0c24eac9d4c181c57f0cc7cf320d22ab465e495b47305e56bc0",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "from_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "to_id": "managed.memory-cmp32mi.a1exec1.v2",
+      "to_sha256": "a93cfbde2c32731e2d0cb06e598ae877a16c0676b01ab967e558ef918b3a6dcf",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "from_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "to_id": "managed.memory-cmp64mi32.a1exec1.v2",
+      "to_sha256": "9abc3a72d6f5f01b1c0bc8118a81936d1474431aa499be8fb6e933d199b754d7",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": "managed.memory-or32rm.a1cpu2.v2",
+      "from_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "to_id": "managed.memory-or32rm.a1exec1.v2",
+      "to_sha256": "5c7e44a7fd64411dd34db512ef8382b7322c6acc198ee875701cb6e997ef13a5",
+      "reason": "Maintainer-authorized A1.EXEC.1 integration activation of the exact proposal at 9ee771de0640b9dd724f6fb038a2445dba63c8f0 (SHA-256 335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7). Preserve prior objects, semantics, inputs, references and historical evidence. Source applicability only; no new native qualification claim."
     }
   ]
 }
