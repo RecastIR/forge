@@ -189,6 +189,27 @@ def inspect_variant(folder, variant, evidence, identity, canonical_digest, wante
             "native execution lacks confirmed retirement for its observed exit")
     actual = Observation(field(evidence, "native_exit_code", int),
                          read_file(work / "stdout.bin", STREAM_LIMIT), read_file(work / "stderr.bin", STREAM_LIMIT))
+    if identity['fixture_id'] == 'workspace/checked':
+        import workspace
+        receipt = read_file(work / 'workspace-lifecycle.jsonl', STREAM_LIMIT)
+        require(file_sha256(work / 'workspace-lifecycle.jsonl') == evidence.get('workspace_receipt_sha256'),
+                'workspace receipt digest differs')
+        require(read_file(work / 'workspace-input.bin', STREAM_LIMIT) == workspace.request(workspace.fixture_inputs()),
+                'workspace owned inputs differ')
+        require(file_sha256(work / 'workspace-input.bin') == evidence.get('workspace_input_sha256'),
+                'workspace input digest differs')
+        require(file_sha256(work / 'native/bin/differential_workspace') == evidence.get('native_product_sha256'),
+                'workspace native product differs')
+        binding = dict(identity, workspace_rva=workspace.fixture_rva(diff.read_json(folder / 'inspect.json')))
+        require(evidence.get('workspace_rva') == binding['workspace_rva'], 'workspace RVA differs')
+        workspace.accept(actual.stdout, workspace.fixture_inputs(), receipt, cleanup, binding, binding,
+                         workspace.fixture_expected())
+        controls = field(evidence, 'workspace_controls', dict)
+        require(diff.native.confirmed_cleanup(controls['controls'], 0) and
+                controls['trap']['execution_outcome'] == 'signaled' and
+                diff.native.confirmed_cleanup(controls['trap']['cleanup'], controls['trap']['native_process_status'])
+                and controls['trap']['native_process_status'] < 0, 'workspace controls unsettled')
+        workspace.validate_controls(work)
     mismatch = differences(wanted, actual)
     if not mismatch:
         require(evidence["status"] == "passed" and stages["comparison"] == "passed"
@@ -672,46 +693,56 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     return report
 
 
-def imul_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
+def ordinary_windows_reference(report, raw_needs, folder, binaries, owner, prefix, case, binary):
     """Reopen the additive native reference; ordinary producer validation stays authoritative."""
-    from reference import imul
-
     try:
         needs = json.loads(raw_needs, object_pairs_hook=unique_keys)
         job = needs["windows-integer-reference"]
         outputs = job["outputs"]
-        require(job["result"] == "success" and outputs["imul_reference_outcome"] == "success",
-                "IMUL native Windows reference stage did not succeed")
-        run_id = outputs["imul_evidence_run_id"]
+        require(job["result"] == "success" and outputs[f"{prefix}_reference_outcome"] == "success",
+                f"{prefix} native Windows reference stage did not succeed")
+        run_id = outputs[f"{prefix}_evidence_run_id"]
         current, producer = RUN_ID.fullmatch(report["run_id"]), RUN_ID.fullmatch(run_id)
         require(current and producer and current[1] == producer[1]
                 and int(producer[2]) <= int(current[2]) and producer[3] == current[3] == report["revision"],
-                "IMUL native Windows producer identity differs")
-        artifact = outputs["imul_reference_artifact_id"]
+                f"{prefix} native Windows producer identity differs")
+        artifact = outputs[f"{prefix}_reference_artifact_id"]
         fixture = needs["windows-fixtures"]["outputs"]["fixture_artifact_id"]
         require(ARTIFACT_ID.fullmatch(artifact) and ARTIFACT_ID.fullmatch(fixture) and artifact != fixture,
-                "IMUL native Windows artifact identity is invalid")
+                f"{prefix} native Windows artifact identity is invalid")
         other_artifacts = set()
         for name, dependency in needs.items():
-            require(isinstance(dependency, dict), "IMUL reference has a malformed producer dependency")
+            require(isinstance(dependency, dict), f"{prefix} reference has a malformed producer dependency")
             for key, value in field(dependency, "outputs", dict).items():
-                if key.endswith("artifact_id") and (name, key) != ("windows-integer-reference", "imul_reference_artifact_id"):
-                    require(isinstance(value, str), "IMUL reference has a malformed artifact identity")
+                if key.endswith("artifact_id") and (name, key) != ("windows-integer-reference", f"{prefix}_reference_artifact_id"):
+                    require(isinstance(value, str), f"{prefix} reference has a malformed artifact identity")
                     other_artifacts.add(value)
-        require(artifact not in other_artifacts, "IMUL reference reuses another producer artifact")
-        evidence = imul.validate(folder, binaries, report["revision"], run_id, fixture)
+        require(artifact not in other_artifacts, f"{prefix} reference reuses another producer artifact")
+        evidence = owner.validate(folder, binaries, report["revision"], run_id, fixture)
         for config, row in evidence.items():
-            matched = [item for item in report["cases"] if item["fixture_id"] == "arithmetic/imul_immediate"
+            matched = [item for item in report["cases"] if item["fixture_id"] == case
                        and item["config"] == config]
-            require(len(matched) == 1 and matched[0]["binary_sha256"] == row["inputs"]["imul_immediate.exe"],
-                    "IMUL reference and ordinary target use different PEs")
+            require(len(matched) == 1 and matched[0]["binary_sha256"] == row["inputs"][binary],
+                    f"{prefix} reference and ordinary target use different PEs")
             row.update(run_id=run_id, artifact_id=artifact, fixture_artifact_id=fixture,
                        source_revision=report["revision"])
-        report["imul_windows"] = evidence
+        report[f"{prefix}_windows"] = evidence
     except INVALID as error:
-        report["errors"].append(f"IMUL native Windows reference: {error}")
+        report["errors"].append(f"{prefix} native Windows reference: {error}")
         report["gate"] = "failed"
-        report["qualification_outcomes"].append(evidence_problem(error, "reference", "imul_windows"))
+        report["qualification_outcomes"].append(evidence_problem(error, "reference", f"{prefix}_windows"))
+
+
+def imul_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
+    from reference import imul
+    ordinary_windows_reference(report, raw_needs, folder, binaries, imul, 'imul',
+                               'arithmetic/imul_immediate', 'imul_immediate.exe')
+
+
+def workspace_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
+    from reference import workspace_reference
+    ordinary_windows_reference(report, raw_needs, folder, binaries, workspace_reference, 'workspace',
+                               'workspace/checked', 'workspace_checked.exe')
 
 
 def hosted_qualification(report, required_claims, base_ref=None, *, hosted=True):
@@ -757,12 +788,15 @@ def main():
                         help="emit bounded ordinary qualification from fresh hosted owner validation")
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="require this exact claim through fresh hosted validation; repeat for each claim")
+    parser.add_argument("--workspace-windows", type=Path, help="raw native Windows workspace observations")
     parser.add_argument("--imul-windows", type=Path, help="raw native Windows IMUL observation directory")
     args = parser.parse_args()
     run_id = os.environ["FORGE_TEST_RUN_ID"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=diff.SUITE, text=True).strip()
     if args.jobs is not None:
         report = hosted_report(args.jobs, run_id, revision)
+        if args.workspace_windows is not None:
+            workspace_windows_reference(report, args.jobs, args.workspace_windows)
         if args.imul_windows is not None:
             imul_windows_reference(report, args.jobs, args.imul_windows)
     else:

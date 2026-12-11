@@ -46,6 +46,12 @@ foreach(i RANGE 0 ${last})
       COMMAND "${CMAKE_OBJCOPY}" --set-section-flags ".frpad=alloc,readonly" "$<TARGET_FILE:fixture_${name}>"
       VERBATIM)
   endif()
+  if(name STREQUAL "workspace_checked")
+    target_sources("fixture_${name}" PRIVATE workspace/workspace.S)
+    add_custom_command(TARGET "fixture_${name}" POST_BUILD
+      COMMAND "${Python3_EXECUTABLE}" -B "${suite}/workspace_shape.py" "${CMAKE_OBJDUMP}" "$<TARGET_FILE:fixture_${name}>"
+      VERBATIM)
+  endif()
   if(name STREQUAL "last_error")
     target_sources("fixture_${name}" PRIVATE imports/last_error.S)
     add_custom_command(TARGET "fixture_${name}" POST_BUILD

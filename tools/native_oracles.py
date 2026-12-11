@@ -12,7 +12,7 @@ from lift_inventory import GROUPS, validate_output
 
 
 REQUIRED = (
-    "architectural_observations", "asm_info_lifetime", "build_config", "build_provisioning", "cli", "codegen", "cpp_style", "dependencies",
+    "workspace_observations", "workspace_reference", "architectural_observations", "asm_info_lifetime", "build_config", "build_provisioning", "cli", "codegen", "cpp_style", "dependencies",
     "differential", "differential_coverage", "discovery", "executable_contract", "executable_object",
     "executable_readiness", "execution_observation", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
     "guest_indirect", "guest_jump", "guest_lstrlen", "guest_process", "guest_service_abi", "guest_stack",

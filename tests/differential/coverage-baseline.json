@@ -760,6 +760,16 @@
       "id": "arithmetic/imul_immediate",
       "config": "release",
       "target": "macos-arm64"
+    },
+    {
+      "id": "workspace/checked",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "workspace/checked",
+      "config": "release",
+      "target": "macos-arm64"
     }
   ]
 }

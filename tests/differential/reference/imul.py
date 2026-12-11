@@ -41,29 +41,29 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def inputs(folder):
-    return {name: sha(folder / name) for name in ("imul_immediate.exe", "build.json", "SHA256SUMS")}
+def inputs(folder, binary="imul_immediate.exe"):
+    return {name: sha(folder / name) for name in (binary, "build.json", "SHA256SUMS")}
 
 
-def capture(binaries, output):
+def capture(binaries, output, *, manifest_path=MANIFEST, binary="imul_immediate.exe", schema=SCHEMA, sources=SOURCES):
     require(sys.platform == "win32" and platform.machine().lower() in {"amd64", "x86_64"},
             "IMUL reference requires native Windows x64")
     output.mkdir(parents=True, exist_ok=False)
-    manifest = read(MANIFEST)
-    receipt = {"schema": SCHEMA, "revision": subprocess.check_output(
+    manifest = read(manifest_path)
+    receipt = {"schema": schema, "revision": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "run_id": os.environ["FORGE_TEST_RUN_ID"],
         "fixture_artifact_id": os.environ["FORGE_FIXTURE_ARTIFACT_ID"],
         "host": {"system": platform.system(), "machine": platform.machine(), "version": platform.version()},
-        "sources": {path: sha(ROOT / path) for path in SOURCES},
-        "manifest_sha256": sha(MANIFEST), "args": manifest["args"], "configurations": {}}
+        "sources": {path: sha(ROOT / path) for path in sources},
+        "manifest_sha256": sha(manifest_path), "args": manifest["args"], "configurations": {}}
     try:
         for config in ("debug", "release"):
             folder = binaries / config
-            row = {"inputs": inputs(folder)}
+            row = {"inputs": inputs(folder, binary)}
             receipt["configurations"][config] = row
             try:
-                result = crt_streams.launch(folder / "imul_immediate.exe", manifest["args"],
+                result = crt_streams.launch(folder / binary, manifest["args"],
                                             None, capture_output=True)
                 row.update(exit_code=result.returncode, lifecycle=result.lifecycle)
                 for stream in ("stdout", "stderr"):
@@ -75,12 +75,12 @@ def capture(binaries, output):
         (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 
-def validate_lifecycle(record, args, actual):
+def validate_lifecycle(record, args, actual, binary="imul_immediate.exe"):
     require(record["schema"] == lifecycle.SCHEMA and record["platform"] == "win32"
             and record["ownership"] == {"mechanism": "job-object", "limitation": None},
             "IMUL reference lacks Windows Job ownership")
     require(isinstance(record["command"], list) and record["command"][1:] == args
-            and isinstance(record["command"][0], str) and Path(record["command"][0].replace("\\", "/")).name == "imul_immediate.exe",
+            and isinstance(record["command"][0], str) and Path(record["command"][0].replace("\\", "/")).name == binary,
             "IMUL reference command differs")
     require(record["outcome"] == record["phase"] == "completed" and record["process_terminated"] is True
             and record["guest_status"] == actual.exit_code and not record["errors"] and not record["failure_kinds"],
@@ -99,24 +99,25 @@ def validate_lifecycle(record, args, actual):
                 f"IMUL reference {name} is incomplete")
 
 
-def validate(output, binaries, revision, run_id, fixture_artifact_id):
+def validate(output, binaries, revision, run_id, fixture_artifact_id, *,
+             manifest_path=MANIFEST, binary="imul_immediate.exe", schema=SCHEMA, sources=SOURCES):
     receipt = read(output / "receipt.json")
-    manifest = read(MANIFEST)
-    require(receipt["schema"] == SCHEMA and receipt["revision"] == revision
+    manifest = read(manifest_path)
+    require(receipt["schema"] == schema and receipt["revision"] == revision
             and receipt["run_id"] == run_id and receipt["fixture_artifact_id"] == fixture_artifact_id,
             "IMUL reference producer identity differs")
     require(receipt["host"]["system"] == "Windows" and isinstance(receipt["host"]["machine"], str)
             and receipt["host"]["machine"].lower() in {"amd64", "x86_64"}, "IMUL reference host differs")
-    require(receipt["sources"] == {path: sha(ROOT / path) for path in SOURCES}
-            and receipt["manifest_sha256"] == sha(MANIFEST) and receipt["args"] == manifest["args"],
+    require(receipt["sources"] == {path: sha(ROOT / path) for path in sources}
+            and receipt["manifest_sha256"] == sha(manifest_path) and receipt["args"] == manifest["args"],
             "IMUL reference source, manifest or argument identity differs")
     require(isinstance(receipt["configurations"], dict) and set(receipt["configurations"]) == {"debug", "release"}, "IMUL reference configurations incomplete")
     evidence = {}
     for config, row in receipt["configurations"].items():
-        require(row["inputs"] == inputs(binaries / config), "IMUL reference input bytes differ")
+        require(row["inputs"] == inputs(binaries / config, binary), "IMUL reference input bytes differ")
         actual = Observation(row["exit_code"], *(output.joinpath(f"{config}.{stream}").read_bytes()
                                                for stream in ("stdout", "stderr")))
-        validate_lifecycle(row["lifecycle"], manifest["args"], actual)
+        validate_lifecycle(row["lifecycle"], manifest["args"], actual, binary)
         require(not differences(Observation.from_manifest(manifest["expected"]), actual),
                 f"IMUL reference defined observation mismatch: {config}")
         evidence[config] = {"receipt_sha256": sha(output / "receipt.json"), "host": receipt["host"],

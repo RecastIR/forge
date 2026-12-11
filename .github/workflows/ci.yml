@@ -851,6 +851,9 @@ jobs:
     runs-on: windows-2022
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
+      workspace_reference_outcome: ${{ steps.workspace_reference.outcome }}
+      workspace_reference_artifact_id: ${{ steps.workspace_reference_upload.outputs.artifact-id }}
+      workspace_evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
       imul_reference_outcome: ${{ steps.imul_reference.outcome }}
       imul_reference_artifact_id: ${{ steps.imul_reference_upload.outputs.artifact-id }}
       imul_evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
@@ -935,6 +938,21 @@ jobs:
         with:
           name: imul-windows-a${{ github.run_attempt }}
           path: imul-windows
+          if-no-files-found: error
+          retention-days: 7
+      - name: Capture ordinary workspace on native Windows x64
+        id: workspace_reference
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' }}
+        shell: bash
+        env:
+          FORGE_FIXTURE_ARTIFACT_ID: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+        run: python -B tests/differential/reference/workspace_reference.py build/fixtures/windows-x64 workspace-windows
+      - uses: actions/upload-artifact@v4
+        id: workspace_reference_upload
+        if: ${{ !cancelled() && steps.workspace_reference.outcome != 'skipped' }}
+        with:
+          name: workspace-windows-a${{ github.run_attempt }}
+          path: workspace-windows
           if-no-files-found: error
           retention-days: 7
       - name: Create a fresh Windows evidence directory
@@ -1160,6 +1178,13 @@ jobs:
           artifact-ids: ${{ needs.windows-integer-reference.outputs.imul_reference_artifact_id }}
           merge-multiple: true
           path: build/differential/imul-windows
+      - name: Download native Windows workspace observations
+        if: ${{ !cancelled() && needs.windows-integer-reference.outputs.workspace_reference_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-integer-reference.outputs.workspace_reference_artifact_id }}
+          merge-multiple: true
+          path: build/differential/workspace-windows
       - name: Qualify independent CPU execution and original failure control
         if: ${{ always() }}
         shell: bash
@@ -1210,6 +1235,7 @@ jobs:
         run: >-
           python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
           --qualification-report build/differential/coverage/qualification.json
+          --workspace-windows build/differential/workspace-windows
           --imul-windows build/differential/imul-windows
           --require-qualified x86-64.imul.r32-r32-imm32
           --require-qualified x86-64.observation.differential-flag-add

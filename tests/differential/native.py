@@ -291,7 +291,7 @@ class SuiteBuild:
 class HarnessProjects:
     """Serial owner of invocation-local CMake trees for negative test inputs."""
 
-    harnesses = ("decimal_pairs", "calculate_pairs", "runtime_pairs")
+    harnesses = ("decimal_pairs", "calculate_pairs", "runtime_pairs", "workspace")
 
     def __init__(self, root, logs=None):
         self.logs = logs

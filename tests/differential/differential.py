@@ -27,6 +27,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import directory, file_sha256, reference
 from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verified_export
 import native
+import workspace
 from evidence import stage_inputs
 
 OUTPUT = BUILD / "differential/windows-x64"
@@ -76,7 +77,7 @@ def case_definitions(catalog, path):
             raise ValueError(f"invalid differential configs for {name}")
         keys = set(case) - {"configs", "checked_memory"}
         if "checked_memory" in case and (type(case["checked_memory"]) is not bool or
-                                          case.get("harness") != "runtime_pairs"):
+                                          case.get("harness") not in ("runtime_pairs", "workspace")):
             raise ValueError(f"invalid checked-memory contract for {name}")
         if keys == {"fixture_id", "blocked_reason"}:
             if not field(case, "blocked_reason", str).strip():
@@ -252,7 +253,7 @@ def lift(forge, image, case, selected, ir):
     log, stdout = work / "lifting.log", work / "lifting.stdout"
     args = [forge, "lift", image, "--rva", hex(selected.start), "--signature", case["signature"],
             "--output", ir, "--diagnostics-format", "json"]
-    if case.get("harness") == "runtime_pairs":
+    if case.get("harness") in ("runtime_pairs", "workspace"):
         args.append("--checked-memory" if case.get("checked_memory", False) else "--runtime")
     with stdout.open("wb") as output, log.open("wb") as errors:
         status = native.command_status(args, output, errors)
@@ -417,7 +418,18 @@ def run_variant(ir, harness, args, wanted, work, identity, variant, timings):
         stage = "native_execution"
         with timed(timings, stage):
             retirement = {}
-            actual = native.execute(executable, args, work, retirement=retirement)
+            native_args = args
+            if harness == "workspace":
+                source, receipt = workspace.prepare(work)
+                native_args = [str(identity["workspace_rva"]), str(source), str(receipt)]
+            actual = native.execute(executable, native_args, work, retirement=retirement)
+            if harness == "workspace":
+                workspace.accept(actual.stdout, workspace.fixture_inputs(), receipt.read_bytes(),
+                                 retirement, identity, identity, workspace.fixture_expected())
+                report["workspace_receipt_sha256"] = file_sha256(receipt)
+                report["workspace_input_sha256"] = file_sha256(source)
+                report["native_product_sha256"] = file_sha256(executable)
+                report["workspace_controls"] = workspace.run_controls(native, executable, native_args, work)
         report["native_exit_code"] = actual.exit_code
         report.update(execution_outcome="completed", cleanup=retirement)
         stages[stage] = "passed"
@@ -485,6 +497,8 @@ def run_case(manifest, case, config, binaries, references, forge, work, timings)
             lift(forge, image, case, selected, ir)
         identity = {key: report[key] for key in ("fixture_id", "build_config", "binary_sha256", "run_id")}
         identity["canonical_ir_sha256"] = file_sha256(ir)
+        if case["harness"] == "workspace":
+            identity["workspace_rva"] = workspace.fixture_rva(read_json(work / "inspect.json"))
         stages[stage] = "passed"
 
         variants = report["variants"] = {}
