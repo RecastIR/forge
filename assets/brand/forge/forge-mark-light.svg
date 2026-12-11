@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="474" viewBox="-41 -30 438 474">
+  <title>Forge — Graphite on white</title>
+  <rect id="background" x="-41" y="-30" width="438" height="474" fill="#FFFFFF" />
+  <path id="titanium-upper" fill="#171A21" d="M0 0 H356 L284 114 H0 Z" />
+  <rect id="steel-stem" fill="#171A21" x="0" y="146" width="118" height="268" />
+  <path id="ember-middle" fill="#171A21" d="M150 146 H290 L218 260 H150 Z" />
+</svg>
