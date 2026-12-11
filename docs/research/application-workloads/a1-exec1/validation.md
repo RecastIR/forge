@@ -3,8 +3,11 @@
 This is a pre-allocation candidate on Linux x86-64. It is **not** a native macOS
 ARM64 qualification record. Hosted qualification, independent actual Windows x64
 fixture observations and final ordinary acceptance are pending authorization.
-The tested implementation revision and lossless observations are recorded alongside
-this document after the candidate commit. Original failures remain in the retained
+The tested implementation is `7a39dede041e1505df2047a29d45044c49a83f0d`.
+The final fixture run began with a clean worktree. [Producer](evidence/producer.json),
+[source identities](evidence/sources.sha256), [raw lossless receipts](evidence/local-receipts.zip),
+[archive inventory](evidence/archive.json) and [actual native Linux observations](evidence/native-linux.json)
+retain the binding. A later evidence-only commit does not replace this tested producer. Original failures remain in the retained
 logs; subsequent successful checks do not replace them.
 
 ## Actual checks
@@ -123,8 +126,11 @@ and its destructor provides a fallback while the receipt stream remains live.
 Registration and thread state are cleared only on observed successful retirement.
 
 Resource consumption is local only: zero hosted allocations and zero dedicated
-macOS campaigns. The final measured fixture run records wall/child CPU/peak RSS,
-command count, eight products, 32 case invocations and 32 control processes.
+macOS campaigns. The [final measured fixture run](evidence/resources.json) used 5.223 seconds wall,
+3.168 seconds child user CPU, 1.428 seconds child system CPU and 57,728 KiB peak
+child RSS. It ran 46 build/inspection commands, eight products, 32 case invocations
+and 32 control processes. At publication inspection no Docker containers were running;
+5,347,790,848 bytes remained free of 33,770,192,896 filesystem bytes.
 Initial provisioning and development attempts were not continuously timed; no total
 CPU estimate is claimed. The environment has a 32 GiB filesystem; Docker VFS reached
 exhaustion once, and about 5.2 GiB was free before final evidence packaging. The
@@ -134,3 +140,27 @@ Build concurrency was bounded at three; independent guest cases execute serially
 within each admitted occurrence. Running task containers and final process outcomes
 are inspected before publication. Unconfirmed broader-suite descendants remain
 reported as unconfirmed; a later empty container list cannot erase those failures.
+
+## Publication inspection
+
+The [pre-publication snapshot](evidence/publication-check.json) found main unchanged
+at d180526 and its CI run 48695469711 successful. Draft PR #105 (TOOL.2a) is open;
+its original run 48698044230 is still active at that check. No A1.CPU.2 PR is visible.
+This does not establish availability for a simultaneous allocation. A1.EXEC.1 has
+launched no hosted workflow. Opening its draft PR requires the maintainer's explicit
+allocation authorization and coordination with A1.CPU.2. The proposed 19 successors
+and 24 form transitions are supplied for that review, not self-approved.
+
+The exact focused CTest selection was:
+
+```sh
+ctest --test-dir build/tmp/core-dev -R '^(workspace_observations|workspace_reference|runtime_contract|lift_contract|checked_memory|memory_events|guest_process|windows_fixture_shape|imul_reference|instruction_qualification|instruction_qualification_validation|instruction_qualification_evidence|differential_coverage)$' --output-on-failure
+ctest --test-dir build/tmp/core-dev -R '^runtime_memory_qualification$' --output-on-failure
+ctest --test-dir build/tmp/core-dev -R '^(execution_observation|windows_reference_lifecycle|cpp_style)$' --output-on-failure
+```
+
+Only 11 tests matched the first command, including its required fixture setup.
+`guest_checked_memory` and managed `guest_process` native integration are unavailable
+in this Linux core-only build and remain mandatory hosted checks. They are not counted
+as local passes. The third command passed two entries and failed the existing lifecycle
+entry as described above.
