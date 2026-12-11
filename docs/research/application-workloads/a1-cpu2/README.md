@@ -1,13 +1,13 @@
 # A1.CPU.2 — exact memory operands
 
-**Implemented; qualification blocked by the second native run's process-test timeout.**
+**Implemented and CPU-D9 qualified in the maintainer-triggered third ordinary run.**
 This change admits only AND32mi, CMP32mr, CMP32mi, CMP64mi32 and OR32rm. It does
 not qualify the zlib application or start A1.2. The five instruction claims are
 listed below; their statuses are derived by the existing CPU-D9 evaluator.
 The maintainer approved both published candidates and their contract transitions.
-Both ordinary run outcomes are retained; none of the five forms is qualified.
-The [latest result and process-owner handoff](second-qualification.md) distinguish
-passing native observations from the missing required qualification evidence.
+All three ordinary run outcomes are retained. The [qualified producer record](qualification.md)
+establishes all five instruction claims and all nineteen previously required
+claims; both earlier failed runs remain unchanged.
 
 The inspected integration base is `d180526b10b5eab2ec470d9bc9688802b03aa2af`.
 A1.CPU.1's accepted publication is `89df75344d55374f1735dd65ab166b4727455cef`,
@@ -139,7 +139,7 @@ Local validation preceded push and each separately authorized ordinary run.
 No hosted experiment, automatic retry, merge or A1.2 work is authorized by this
 record. [Local outcomes and limitations](validation.md) remain distinct from the
 [first](hosted-qualification.md) and [second](second-qualification.md) failed hosted
-qualification results.
+results and the [third successful qualification](qualification.md).
 
 ## Inspected authoritative contracts
 
@@ -154,7 +154,7 @@ The new offline byte-inventory producer is Go; shared Python qualification owner
 are extended in place. No language-policy exception or new qualification authority
 is introduced.
 
-## Authorized ordinary runs and remaining blocker
+## Ordinary runs and current qualification
 
 The maintainer authorized published head `b1727110d5531178461a11d79794548353d808b9`
 and the original transition inventory. Draft [PR #107](https://github.com/RecastIR/forge/pull/107)
@@ -178,5 +178,19 @@ under its unchanged 120-second watchdog. Windows/Wine, macOS Release and both ra
 managed captures matched; the missing Sanitize producer and Debug differential
 execution block CPU-D9. The [second record](second-qualification.md) contains full
 identities, resources, retained evidence and the required process-owner diagnosis.
-No third allocation was launched. The implementation remains published on draft
-PR #107, unmerged.
+No third allocation was launched by the agent. The implementation remained on
+draft PR #107 at that publication boundary.
+
+The maintainer subsequently merged main into the branch at
+`b525d26583142db1126f88bd7ae0f0af5abcdfd6`, triggering
+[successful run 48860423553](https://github.com/RecastIR/forge/actions/runs/48860423553).
+Its exact tested producer is `290427658748eb547a7c3d1cd7c9d675f8d0250a`, with an
+identical tree to the maintainer's head and unchanged observation source bindings.
+All 16 jobs passed, both native CTest configurations passed 86/86, and all five
+instruction claims plus nineteen prior required claims are qualified. Each new
+form has ten required obligations and 68 passing configuration cells. The previous
+timeout remains unexplained historical evidence; no source or watchdog change
+was needed for this run. [Qualification and retained receipts](qualification.md)
+record the exact results, resources and remaining A1.EXEC.1/application work.
+PR #107 is unmerged; its non-draft state is preserved as found after the maintainer
+update. No additional workflow is scheduled by the records-only publication.
