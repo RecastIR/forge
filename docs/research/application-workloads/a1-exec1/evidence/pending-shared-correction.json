@@ -1,0 +1,60 @@
+{
+  "owner": "Existing CI.4c entry-lifecycle synthetic test-fixture owner",
+  "source_pr": 107,
+  "source_commit": "617634ed6cfe74433b3f05ec23661dcac71be663",
+  "path": "tests/differential/reference/test_entry_lifecycle.py",
+  "disposition": "Proposed shared prerequisite, not imported into A1.EXEC.1. The user excludes unmerged A1.CPU.2 implementation changes and competing fixes.",
+  "patch": "@@ -16,6 +16,7 @@\n import sys\n import tempfile\n import unittest\n+from unittest.mock import patch\n import zipfile\n \n import entry_lifecycle as driver\n@@ -222,7 +223,8 @@ def synthesize_producer(directory, run=\"4242\", head=\"a\" * 40, research=None, roo\n     archive = Path(directory) / f\"producer-{run}.zip\"\n     with zipfile.ZipFile(archive, \"w\") as bundle:\n         for path in sorted(inputs.iterdir()):\n-            bundle.write(path, path.name)\n+            # Repeated synthetic runs have one identity, independent of filesystem timestamps.\n+            bundle.writestr(zipfile.ZipInfo(path.name), path.read_bytes())\n     admitted = Path(directory) / f\"admitted-{run}\"\n     admission = driver.admit(archive, \"sha256:\" + sha(archive.read_bytes()), run, head, admitted, root,\n                              research or head)\n@@ -600,6 +602,14 @@ def admit(self, archive=None, digest=None, research=None, run=None, head=None, r\n \n \n class Producer(ProducerArtifact):\n+    def test_synthetic_producer_identity_is_independent_of_archive_time(self):\n+        digests = []\n+        for year in (2025, 2026):\n+            with patch(\"zipfile.time.localtime\", return_value=(year, 1, 1, 0, 0, 0, 2, 1, -1)):\n+                admission, _ = synthesize_producer(self.dir / f\"clock-{year}\")\n+            digests.append(admission[\"artifact_digest\"])\n+        self.assertEqual(digests[0], digests[1])\n+\n     def test_matching_identity_is_admitted(self):\n         admission, out = self.admit()\n         self.assertEqual(admission[\"compatibility\"], \"same-revision\")",
+  "validation": {
+    "source_commit": "617634ed6cfe74433b3f05ec23661dcac71be663",
+    "source_pr": 107,
+    "path": "tests/differential/reference/test_entry_lifecycle.py",
+    "git_blob": "2edb7d5a838e1f22af4ef0337f7a49328ac05360",
+    "sha256": "39274cc4695e55fa8b91b8268d972ec2a0206aff522713980e727c4786c03d15",
+    "patch_sha256": "3844d8798aaeda8199f48dc8559e9a2e5b198db2347ecbcdf5968360ca09fecb",
+    "candidate_includes_patch": false,
+    "validation_scope": "Temporary copy only; no CPU2 instruction or qualification changes imported.",
+    "results": [
+      {
+        "name": "shared-timestamp-before",
+        "command": [
+          "python3",
+          "/tmp/tmp73rlvuir/tests/differential/reference/test_entry_lifecycle.py",
+          "Producer.test_synthetic_producer_identity_is_independent_of_archive_time"
+        ],
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "seconds": 0.187,
+        "stdout": "shared-timestamp-before.log",
+        "stdout_sha256": "4416726eb478ea5c8f0114cec073bcf10c7d61225862c76aaae4f75632b13f06"
+      },
+      {
+        "name": "shared-timestamp-after",
+        "command": [
+          "python3",
+          "/tmp/tmp73rlvuir/tests/differential/reference/test_entry_lifecycle.py"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 0.491,
+        "stdout": "shared-timestamp-after.log",
+        "stdout_sha256": "f8e05db3e16cab4639d27443f50509c8f09a99d21bd3645a3a3039e36fe0f14f"
+      },
+      {
+        "name": "shared-archive-after",
+        "command": [
+          "python3",
+          "-c",
+          "import test_entry_lifecycle; import runpy; runpy.run_path('/workspace/forge-a1-exec1/docs/research/entry-lifecycle/test_validate_evidence.py', run_name=\"__main__\")"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 3.346,
+        "stdout": "shared-archive-after.log",
+        "stdout_sha256": "c327b4bceea85488cf9b5dbd342788ec5d3b66aee544001fd142dde67943f750"
+      }
+    ]
+  },
+  "authorization_required": "Task section 21 excludes unmerged A1.CPU.2 implementation changes. Approve importing this exact existing test-only correction, or integrate it through its owner first; do not implement a competing fix.",
+  "allocation_request": "One additional ordinary run for A1.EXEC.1 only after the correction is admitted and published, current main and shared bindings are checked, and A1.CPU.2 is held until that run completes. No automatic retry, dedicated campaign, merge or A1.2 execution."
+}
