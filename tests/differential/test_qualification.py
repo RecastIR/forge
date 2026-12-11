@@ -393,7 +393,7 @@ class RepositoryContractTests(unittest.TestCase):
         cases, metadata = evidence.load_catalog()
         result = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
         self.assertEqual(metadata["pilot"]["status"], "not-run")
-        self.assertEqual(len(result["forms"]), 27)
+        self.assertEqual(len(result["forms"]), 32)
         self.assertFalse(any(form["status"] == "qualified" for form in result["forms"]))
         self.assertEqual(set(name for name in cases if name.startswith("cpu3a/")),
                          {"cpu3a/" + name for name in evidence.PILOT_OBSERVATIONS})
@@ -402,7 +402,8 @@ class RepositoryContractTests(unittest.TestCase):
         document = q.read_json(q.ASSOCIATIONS)
         original = {"forge-baseline", "forge-o2", "unicorn", "native-windows-x64"}
         for form in document["forms"]:
-            if form["kind"] != "instruction" or form["admission"]["status"] == "unsupported" or form["id"] == "x86-64.imul.r32-r32-imm32":
+            if form["kind"] != "instruction" or form["admission"]["status"] == "unsupported" or form["id"] in {"x86-64.imul.r32-r32-imm32", *{"x86-64.and.m32-imm32", "x86-64.cmp.m32-r32", "x86-64.cmp.m32-imm32",
+                     "x86-64.cmp.m64-imm32", "x86-64.or.r32-m32"}}:
                 continue
             for obligation in form["obligations"]:
                 if obligation["classification"] == "non-applicable" or obligation["id"].endswith((".source-register", ".initialized-r8", ".preserved-arithmetic-flags")):
@@ -425,6 +426,29 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertEqual(set(obligation["required_configurations"]), expected)
         self.assertEqual(set(form["associations"][0]["configurations"]), expected)
         self.assertEqual(form["associations"][0]["case"], "differential/arithmetic/imul_immediate")
+
+    def test_exact_memory_claims_require_independent_scalar_and_memory_evidence(self):
+        selected = {"x86-64.and.m32-imm32", "x86-64.cmp.m32-r32", "x86-64.cmp.m32-imm32",
+                     "x86-64.cmp.m64-imm32", "x86-64.or.r32-m32"}
+        document = q.read_json(q.ASSOCIATIONS)
+        ordinary = {f"differential-{build}-{variant}" for build in ("debug", "release")
+                    for variant in ("baseline", "o2", "wine", "windows")}
+        managed = {f"managed-{build}-{variant}" for build in ("dev", "sanitize")
+                   for variant in ("baseline", "o2")} | {"managed-contract-reference"}
+        forms = [row for row in document["forms"] if row["id"] in selected]
+        self.assertEqual(len(forms), 5)
+        for form in forms:
+            with self.subTest(form=form["id"]):
+                self.assertEqual(form["kind"], "instruction")
+                required = [row for row in form["obligations"] if row["classification"] == "required"]
+                self.assertEqual(len(required), 10)
+                for obligation in required[:6]:
+                    self.assertEqual(set(obligation["required_configurations"]), ordinary)
+                for obligation in required[6:]:
+                    self.assertEqual(set(obligation["required_configurations"]), managed)
+                self.assertEqual(len(form["associations"]), 2)
+                self.assertTrue(form["associations"][0]["case"].startswith("differential/arithmetic/memory_"))
+                self.assertTrue(form["associations"][1]["case"].startswith("managed/memory-"))
 
     def test_sequence_claims_keep_every_required_target_and_reference_configuration(self):
         document = q.read_json(q.ASSOCIATIONS)

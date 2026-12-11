@@ -31,7 +31,8 @@ ENTRY_RSP = STACK_BASE + PAGE - 40
 WINDOW_START = ENTRY_RSP - 8
 VALUE = 0x211223344
 LEGACY_SCHEMA = "forge-cpu3e-independent-memory-reference-v1"
-SCHEMA = "forge-cpu3e-independent-memory-reference-v2"
+PRE_MEMORY_SCHEMA = "forge-cpu3e-independent-memory-reference-v2"
+SCHEMA = "forge-cpu3e-independent-memory-reference-v3"
 MASK64 = (1 << 64) - 1
 BODY_HEX = {
     "access_b": "8811b8000000008a01c3",
@@ -42,6 +43,15 @@ BODY_HEX = {
     "load32": "8b01c3",
     "write32": "4883faff7405891189d0c38b01c3",
 }
+MEMORY_FORMS = ("and32mi", "cmp32mr", "cmp32mi", "cmp64mi32", "or32rm")
+# Bodies are checked against actual linked bytes before any reference execution.
+BODY_HEX.update({
+    "memory_and32mi": "488954240889d08121ffff00008b0148895424104839d2c3",
+    "memory_cmp32mr": "488954240889d039110f92c00fb6c048895424104839d2c3",
+    "memory_cmp32mi": "488954240889d08139f0ff00000f92c00fb6c048895424104839d2c3",
+    "memory_cmp64mi32": "488954240889d0488139af1500000f92c00fb6c048895424104839d2c3",
+    "memory_or32rm": "488954240889d00b0148895424104839d2c3",
+})
 SOURCE_PATHS = ("tests/integration/memory_event_reference.py",
                 "tests/integration/test_memory_event_reference.py",
                 "tests/integration/unicorn_reference.py", "tests/integration/pe_layout.py",
@@ -69,6 +79,12 @@ REFERENCE_SCOPE = {
     "crossing-rejection": (0, ["contract accessible-cross-row rejection", "first inaccessible byte"],
                              ["positive crossing-load semantics", "positive crossing-store semantics"]),
 }
+
+for _form in MEMORY_FORMS:
+    REFERENCE_SCOPE["memory-" + _form] = (
+        2 if _form == "and32mi" else 3,
+        ["exact stack and image byte effects", "contract read/modify permissions", "contract faults and retirement"],
+        ["fault-time target registers/flags", "Windows exceptions", "positive crossing semantics"])
 
 
 @dataclass(frozen=True)
@@ -306,7 +322,7 @@ def fixture_section(facts, name):
     return base + rva, size, data[offset:offset + min(size, raw_size)]
 
 
-def reference_specs(facts):
+def reference_specs(facts, *, extended=True):
     rows = []
     for width, suffix in ((1, "b"), (2, "w"), (4, "l"), (8, "q")):
         for offset in (0, 1):
@@ -320,6 +336,12 @@ def reference_specs(facts):
         rows.append(("scalar-" + label, "image", "load32", literal + relative, 0))
     rows.extend([("scalar-unmapped", "image", "load32", 1, 0),
                  ("scalar-readonly", "image", "write32", literal, VALUE)])
+    if extended:
+        mutable, _, _ = fixture_section(facts["image"], ".mutable")
+        for form in MEMORY_FORMS:
+            for label, address in (("stack", ENTRY_RSP + 8), ("image", mutable), ("readonly", literal)):
+                if form != "and32mi" or label != "readonly":
+                    rows.append(("memory-" + form + "-" + label, "image", "memory_" + form, address, VALUE))
     return rows
 
 
@@ -337,6 +359,8 @@ def expected_reference(facts, image, entry, a, b):
     base, = struct.unpack_from("<Q", data, layout.opt + 24)
     site = base + facts[image]["exports"][entry]
     result, fault, writes, flags = INITIAL_GPR, None, [], 2
+    if entry.startswith("memory_"):
+        return expected_memory_operand(facts, entry[7:], a, b)
     if entry.startswith("access_"):
         width = {"b": 1, "w": 2, "l": 4, "q": 8}[entry[-1]]
         result = b & ((1 << (width * 8)) - 1)
@@ -378,7 +402,67 @@ def managed_window(writes):
     return {"bytes": data.to_bytes(32, "little").hex(), "marks": marks.to_bytes(32, "little").hex()}
 
 
-def managed_formulas(facts):
+def expected_memory_operand(facts, form, address, seed):
+    """Independent x86 success effects; the final CMP defines all flags for this observer."""
+    literal, _, literal_bytes = fixture_section(facts["image"], ".literal")
+    mutable, _, mutable_bytes = fixture_section(facts["image"], ".mutable")
+    width = 8 if form == "cmp64mi32" else 4
+    source = seed.to_bytes(8, "little") if address == ENTRY_RSP + 8 else (
+        literal_bytes if address == literal else mutable_bytes)
+    value = int.from_bytes(source[:width], "little")
+    writes = [(ENTRY_RSP + 8, 8, seed), (ENTRY_RSP + 16, 8, seed)]
+    if form == "and32mi":
+        result = value & 65535
+        if address == ENTRY_RSP + 8:
+            writes.append((address, 4, result))
+        else:
+            mutable_bytes = result.to_bytes(4, "little") + mutable_bytes[4:]
+    elif form == "or32rm":
+        result = (value | seed) % (1 << 32)
+    else:
+        immediate = {"cmp32mr": seed % (1 << 32), "cmp32mi": 65520, "cmp64mi32": 5551}[form]
+        result = int(value < immediate)
+    return MemoryObservation("returned", result, STOP, ENTRY_RSP + 8, address, INITIAL_GPR, 0x46,
+                             expected_window(writes), (literal_bytes, mutable_bytes))
+
+
+def memory_operand_formulas(facts):
+    """Forge policy formulas, independent of the target case/output formatter."""
+    literal, size, _ = fixture_section(facts["image"], ".literal")
+    mutable, mutable_size, _ = fixture_section(facts["image"], ".mutable")
+    rows = {}
+    for form in MEMORY_FORMS:
+        width = 8 if form == "cmp64mi32" else 4
+        access = "read-modify-write" if form == "and32mi" else "read"
+        end = mutable + mutable_size if form == "and32mi" else literal + size
+        retained = managed_window([(ENTRY_RSP + 8, 8, VALUE)])
+        cases = []
+        for address in (ENTRY_RSP + 8, mutable, literal):
+            denied = form == "and32mi" and address == literal
+            success = None if denied else expected_memory_operand(facts, form, address, VALUE)
+            writes = [(ENTRY_RSP + 8, 8, VALUE)]
+            if not denied:
+                writes.append((ENTRY_RSP + 16, 8, VALUE))
+                if form == "and32mi" and address == ENTRY_RSP + 8:
+                    writes.append((address, 4, VALUE & 65535))
+            cases.append({"address": address, "outcome": "memory-fault" if denied else "returned",
+                          "value": None if denied else success.result, "width": width, "access": access,
+                          "reason": "permission" if denied else None, "retained": managed_window(writes),
+                          "subsequent_store": not denied})
+        for address, invalid, reason in ((1, 1, "unmapped"), (MASK64, MASK64, "overflow"),
+                (ENTRY_RSP, ENTRY_RSP, "stack"), (ENTRY_RSP + 24, ENTRY_RSP + 24, "stack"),
+                (ENTRY_RSP + 17 - width, ENTRY_RSP + 16, "stack"),
+                (end - 1, end, "unmapped"), (STACK_BASE + PAGE - 1, STACK_BASE + PAGE - 1, "stack")):
+            cases.append({"address": address, "first_invalid": invalid, "width": width, "access": access,
+                          "outcome": "memory-fault", "reason": reason, "retained": retained,
+                          "subsequent_store": False, "fault_registers_and_flags": "unavailable"})
+        cases.append({"address": mutable - 2, "width": width, "access": access,
+                      "outcome": "unsupported", "positive_crossing_semantics": False})
+        rows["memory-" + form] = cases
+    return rows
+
+
+def managed_formulas(facts, *, extended=True):
     """Specified Forge safety effects, explicitly separate from Unicorn's model."""
     literal, size, literal_bytes = fixture_section(facts["image"], ".literal")
     mutable, mutable_size, mutable_bytes = fixture_section(facts["image"], ".mutable")
@@ -428,6 +512,8 @@ def managed_formulas(facts):
                                            "reason": "unmapped" if invalid is not None else None})
     rows["crossing-rejection"].append({"address": mutable - 2, "width": 4, "access": "write", "outcome": "unsupported",
                                        "positive_crossing_store_semantics": False})
+    if extended:
+        rows.update(memory_operand_formulas(facts))
     return {"model": "specified-forge-managed-contract; independent byte/effect formulas",
             "windows_or_unicorn_exception_equivalence": False, "families": rows}
 
@@ -516,7 +602,7 @@ def _validate_capture_v1(record, expected_sources=None):
     literal, size, literal_bytes = fixture_section(facts["image"], ".literal")
     if size != 16 or literal_bytes != bytes.fromhex("123456789abcdef0") + literal.to_bytes(8, "little"):
         raise ValueError("independent literal fixture initialization differs")
-    specifications = reference_specs(facts)
+    specifications = reference_specs(facts, extended=False)
     if not isinstance(record["cases"], list) or len(record["cases"]) != len(specifications):
         raise ValueError("independent reference execution matrix incomplete")
     for row, (identifier, image, entry, a, b) in zip(record["cases"], specifications):
@@ -547,7 +633,7 @@ def _validate_capture_v1(record, expected_sources=None):
             raise ValueError("executed mutation identity differs")
         if not exactly_equal(row["observation"], expected_mutation(kind, site).serialized()):
             raise ValueError("executed mutation outcome differs: " + kind)
-    if not exactly_equal(record["managed_contract_formulas"], managed_formulas(facts)):
+    if not exactly_equal(record["managed_contract_formulas"], managed_formulas(facts, extended=False)):
         raise ValueError("independent managed-contract formula differs")
     if (set(record["costs"]) != {"reference_execution_seconds", "total_seconds"}
             or any(type(value) not in (int, float) or not math.isfinite(value) or value < 0
@@ -569,10 +655,12 @@ TESTING_CONTROL = "prior-store-missing-prior-write"
 ROW_STATUSES = {"completed", "semantic-mismatch", "execution-failure", "unavailable", "timeout", "not-attempted"}
 
 
-def _case_ids():
+def _case_ids(extended=True):
     return ([f"exact-width-{width}-{offset}" for width in (1, 2, 4, 8) for offset in (0, 1)]
             + [f"prior-store-{value}-{address}" for value in (0, VALUE) for address in (ENTRY_RSP + 8, 1)]
-            + ["scalar-first", "scalar-second", "scalar-last-permitted", "scalar-unmapped", "scalar-readonly"])
+            + ["scalar-first", "scalar-second", "scalar-last-permitted", "scalar-unmapped", "scalar-readonly"]
+            + ["memory-" + form + "-" + label for form in MEMORY_FORMS
+               for label in ("stack", "image", "readonly") if extended and (form != "and32mi" or label != "readonly")])
 
 
 def _pending(identifier):
@@ -587,20 +675,23 @@ def _code(facts, image, entry):
     return ReferenceCode(address, section, extent, base + facts[image]["exports"][entry])
 
 
-def _prepared_rows(facts, testing_control):
+def _prepared_rows(facts, testing_control, extended=True):
     """Bind every actual execution to retained original bytes or a declared control."""
     literal, _, contents = fixture_section(facts["image"], ".literal")
     region = DataRegion(literal, contents)
+    mutable, _, mutable_contents = fixture_section(facts["image"], ".mutable")
+    mutable_region = DataRegion(mutable, mutable_contents, True)
     cases, mutations = [], []
     controlled = f"prior-store-{VALUE}-1"
-    for identifier, image, entry, a, b in reference_specs(facts):
+    for identifier, image, entry, a, b in reference_specs(facts, extended=extended):
         code = _code(facts, image, entry)
         if testing_control == TESTING_CONTROL and identifier == controlled:
             code = mutated_code(code, mutation_specs()[0][1])
         definition = {"image": image, "entry": entry, "entry_rva": facts[image]["exports"][entry],
                       "inputs": [a, b], "code": {"address": code.address, "entry": code.entry,
                                                "section_sha256": hashlib.sha256(code.contents).hexdigest()}}
-        cases.append((identifier, definition, code, (region,) if image == "image" else (),
+        regions = (region, mutable_region) if entry.startswith("memory_") else (region,) if image == "image" else ()
+        cases.append((identifier, definition, code, regions,
                       expected_reference(facts, image, entry, a, b).serialized()))
     original = _code(facts, "stack", "store_then_load")
     for kind, body, address in mutation_specs():
@@ -662,7 +753,7 @@ def _validate_fixtures(record, partial):
         layout = Layout(data)
         if struct.unpack_from("<H", data, layout.pe + 4)[0] != 0x8664:
             raise ValueError("fixture is not an x64 PE")
-        entries = ["access_b", "access_w", "access_l", "access_q", "store_then_load"] if name == "stack" else ["load32", "write32"]
+        entries = ["access_b", "access_w", "access_l", "access_q", "store_then_load"] if name == "stack" else ["load32", "write32", *("memory_" + form for form in MEMORY_FORMS if record["schema"] == SCHEMA)]
         for entry in entries:
             offset, wanted = layout.file_offset(fact["exports"][entry]), bytes.fromhex(BODY_HEX[entry])
             if data[offset:offset + len(wanted)] != wanted:
@@ -810,12 +901,13 @@ def _failure_status(failure, observation, regions):
 
 
 def _validate_capture_v2(record, expected_sources):
+    extended = record["schema"] == SCHEMA
     required = {"schema", "reference", "profile", "host", "python", "unicorn_version", "unicorn_core_version",
                 "readobj", "sources", "sources_after", "fixtures", "cases", "mutations", "managed_contract_formulas",
                 "costs", "limitations", "preparation", "collection_complete", "status", "testing_control", "interruption"}
     if not isinstance(record, dict) or set(record) != required:
         raise ValueError("independent memory capture fields differ")
-    if (record["schema"] != SCHEMA or record["reference"] != "fresh-unicorn-2.1.4"
+    if (record["schema"] not in (PRE_MEMORY_SCHEMA, SCHEMA) or record["reference"] != "fresh-unicorn-2.1.4"
             or not exactly_equal(record["profile"], PROFILE) or record["limitations"] != LIMITATIONS
             or type(record["collection_complete"]) is not bool
             or record["testing_control"] not in (None, TESTING_CONTROL)):
@@ -852,8 +944,8 @@ def _validate_capture_v2(record, expected_sources):
                 record["readobj"] is None or failure["details"]["actual"] != record["readobj"]["version"]):
             raise ValueError("unavailable LLVM reader version differs from recorded identity")
     if ready:
-        groups = _prepared_rows(facts, record["testing_control"])
-        if not exactly_equal(record["managed_contract_formulas"], managed_formulas(facts)):
+        groups = _prepared_rows(facts, record["testing_control"], extended)
+        if not exactly_equal(record["managed_contract_formulas"], managed_formulas(facts, extended=extended)):
             raise ValueError("independent managed-contract formula differs")
     else:
         groups = (None, None)
@@ -868,7 +960,7 @@ def _validate_capture_v2(record, expected_sources):
     unattempted_seen = False
     outcomes = {}
     for name, identifiers, bindings in zip(("cases", "mutations"),
-            (_case_ids(), [row[0] for row in mutation_specs()]), groups):
+            (_case_ids(extended), [row[0] for row in mutation_specs()]), groups):
         rows = record[name]
         if not isinstance(rows, list) or [row.get("id") for row in rows] != identifiers:
             raise ValueError("independent reference execution matrix incomplete or reordered")
@@ -912,7 +1004,7 @@ def _validate_capture_v2(record, expected_sources):
             or costs["reference_execution_seconds"] > costs["total_seconds"]):
         raise ValueError("independent reference costs invalid")
     formulas = record["managed_contract_formulas"]
-    return {"schema": SCHEMA, "status": status, "cases": len(record["cases"]),
+    return {"schema": record["schema"], "status": status, "cases": len(record["cases"]),
             "executed_mutations": sum(row["status"] in {"completed", "semantic-mismatch"} for row in record["mutations"]),
             "testing_control": record["testing_control"], "qualification_eligible": status == "passed" and record["testing_control"] is None,
             "outcomes": outcomes,
@@ -921,9 +1013,10 @@ def _validate_capture_v2(record, expected_sources):
                                 "executed_x86_cases": sum(row["status"] in {"completed", "semantic-mismatch"}
                                     for row in record["cases"] if row["id"].startswith(
                                         {"scalar-faults": "scalar-", "exact-width": "exact-width-",
-                                         "prior-store": "prior-store-", "rep-progress": "none", "crossing-rejection": "none"}[name])),
+                                         "prior-store": "prior-store-", "rep-progress": "none", "crossing-rejection": "none",
+                                         **{"memory-" + form: "memory-" + form + "-" for form in MEMORY_FORMS}}[name])),
                                 "required_x86_cases": scope[0], "covered_fields": scope[1], "excluded_fields": scope[2],
-                                "native_target_execution": False} for name, scope in REFERENCE_SCOPE.items()},
+                                "native_target_execution": False} for name, scope in REFERENCE_SCOPE.items() if extended or not name.startswith("memory-")},
             "fixtures": {name: {"sha256": fact["sha256"], "exports": fact["exports"]} for name, fact in facts.items()}}
 
 
@@ -939,14 +1032,14 @@ def validate_capture(record, *, expected_sources=None, required_schema=None):
             raise ValueError("independent reference contract does not meet the required schema")
         if schema == LEGACY_SCHEMA:
             return _validate_capture_v1(record, expected_sources)
-        if schema == SCHEMA:
+        if schema in (PRE_MEMORY_SCHEMA, SCHEMA):
             return _validate_capture_v2(record, expected_sources)
         raise ValueError("unsupported independent memory capture schema")
     except (AttributeError, KeyError, TypeError, IndexError, OverflowError, struct.error) as error:
         raise ValueError("malformed independent memory capture: " + str(error)) from error
 
 
-def capture(fixtures, readobj, *, checkpoint=None, testing_control=None):
+def capture(fixtures, readobj, *, checkpoint=None, testing_control=None, memory_operands=True):
     """Retain every independent outcome, including failures and unattempted suffixes.
 
     Checkpoints belong to the existing recorder. External interruption publishes
@@ -957,11 +1050,11 @@ def capture(fixtures, readobj, *, checkpoint=None, testing_control=None):
     fixtures, readobj = Path(fixtures), Path(readobj)
     started = time.perf_counter()
     sources = {path: identity(ROOT / path) for path in SOURCE_PATHS}
-    report = {"schema": SCHEMA, "reference": "fresh-unicorn-2.1.4", "profile": PROFILE,
+    report = {"schema": SCHEMA if memory_operands else PRE_MEMORY_SCHEMA, "reference": "fresh-unicorn-2.1.4", "profile": PROFILE,
               "host": platform.platform(), "python": platform.python_version(),
               "unicorn_version": None, "unicorn_core_version": None, "readobj": None,
               "sources": sources, "sources_after": sources, "fixtures": {},
-              "cases": [_pending(name) for name in _case_ids()],
+              "cases": [_pending(name) for name in _case_ids(memory_operands)],
               "mutations": [_pending(row[0]) for row in mutation_specs()],
               "managed_contract_formulas": None, "costs": {"reference_execution_seconds": 0.0, "total_seconds": 0.0},
               "limitations": LIMITATIONS, "preparation": {"status": "not-attempted", "stage": "preparation", "failure": None},
@@ -1013,8 +1106,8 @@ def capture(fixtures, readobj, *, checkpoint=None, testing_control=None):
                 (fixtures / (name + ".exe")).read_bytes()
                 report["fixtures"][name] = fixture_facts(fixtures / (name + ".exe"), readobj)
             _validate_fixtures(report, partial=False)
-            groups = _prepared_rows(report["fixtures"], testing_control)
-            report["managed_contract_formulas"] = managed_formulas(report["fixtures"])
+            groups = _prepared_rows(report["fixtures"], testing_control, memory_operands)
+            report["managed_contract_formulas"] = managed_formulas(report["fixtures"], extended=memory_operands)
             for name, bindings in zip(("cases", "mutations"), groups):
                 for row, binding in zip(report[name], bindings):
                     row["definition"] = binding[1]

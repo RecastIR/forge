@@ -88,7 +88,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 26)
+        self.assertEqual(len(cases), 36)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -152,7 +152,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 26)
+        self.assertEqual(len(structural), 36)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -360,11 +360,41 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             if form["kind"] == "instruction" or form["id"] in {
                     "x86-64.sequence.cmp-mov-lea-jb.leaf", "x86-64.observation.stack-overlap-readback.leaf"}:
                 self.assertNotEqual(form["status"], "qualified", form["id"])
-                if form["id"] == "x86-64.imul.r32-r32-imm32":
+                if form["id"] in {"x86-64.imul.r32-r32-imm32", *{"x86-64.and.m32-imm32", "x86-64.cmp.m32-r32", "x86-64.cmp.m32-imm32",
+                     "x86-64.cmp.m64-imm32", "x86-64.or.r32-m32"}}:
                     self.assertEqual(form["status"], "partial")
                 elif form["admission"]["status"] != "unsupported":
                     self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
                                         for row in form["obligations"]), form["id"])
+
+    def test_memory_instruction_requires_both_live_owners(self):
+        import coverage_report
+        report = synthetic_hosted_result()
+        report["memory_operands_windows"] = {
+            "memory_" + form: {build: {"source_revision": report["revision"], "fixture_artifact_id": "300"}
+                              for build in ("debug", "release")} for form in evidence.MEMORY_FORMS}
+        memory_cases, _ = evidence.load_catalog()
+        for name, case in memory_cases.items():
+            if name.startswith("managed/"):
+                for outcome in case["configurations"].values():
+                    outcome.update(status="passed", historical_status="passed", provenance={"synthetic": "adapter control only"},
+                                   source_applicability={"status": "unchanged"})
+        claims = ["x86-64.and.m32-imm32", "x86-64.cmp.m32-r32", "x86-64.cmp.m32-imm32",
+                  "x86-64.cmp.m64-imm32", "x86-64.or.r32-m32"]
+        with mock.patch.object(evidence, "History") as history, \
+                mock.patch.object(evidence, "working_changes", return_value=[]), \
+                mock.patch.object(evidence, "load_memory_cases", return_value=(memory_cases, {"synthetic": True})) as owner:
+            history.return_value.commit.return_value = report["revision"]
+            absent = coverage_report.hosted_qualification(report, claims)
+            self.assertEqual(absent["acceptance"]["status"], "failed")
+            owner.assert_not_called()
+            passed = coverage_report.hosted_qualification(report, claims, memory_receipts=["dev.json", "sanitize.json"])
+            owner.assert_called_once_with(["dev.json", "sanitize.json"], report["revision"], hosted=True)
+            self.assertEqual(passed["acceptance"]["status"], "passed")
+            memory_cases["managed/memory-and32mi"]["configurations"]["managed-dev-baseline"]["status"] = "failed"
+            failed = coverage_report.hosted_qualification(report, claims, memory_receipts=["dev.json", "sanitize.json"])
+            self.assertEqual(failed["acceptance"]["status"], "failed")
+            self.assertEqual(next(row for row in failed["forms"] if row["id"] == claims[0])["status"], "failed")
 
     def test_failed_owner_imports_no_success_and_preserves_exact_failure(self):
         report = synthetic_hosted_result()
@@ -1141,6 +1171,8 @@ class IndependentContractAcceptanceTests(unittest.TestCase):
         self.assertEqual(workflow.count("--require-independent-contract v3"), 2)
         self.assertEqual(workflow.count("--require-control --require-contract v3"), 2)
         self.assertEqual(re.findall(r"--require-qualified ([^\s]+)", workflow), [
+            "x86-64.and.m32-imm32", "x86-64.cmp.m32-r32", "x86-64.cmp.m32-imm32",
+            "x86-64.cmp.m64-imm32", "x86-64.or.r32-m32",
             "x86-64.imul.r32-r32-imm32",
             "x86-64.observation.differential-flag-add",
             "x86-64.observation.differential-shift-dword",

@@ -59,7 +59,7 @@ namespace {
         bad.inst.getOperand(address + 1) = MCOperand::createImm(3);
         rejectMalformed(bad, form, operands);
         bad = step;
-        bad.inst.getOperand(address + 3) = MCOperand::createImm(int64_t{1} << 32);
+        bad.inst.getOperand(address + 3) = MCOperand::createImm(0x100000000);
         rejectMalformed(bad, form, operands);
         bad = step;
         bad.inst.getOperand(address + 4) = step.inst.getOperand(address);
@@ -133,13 +133,16 @@ namespace {
                       size == item.bytes.size(),
                   "memory form decoding failed");
             const auto opcode = instructions->getName(inst.getOpcode());
-            const auto form = integerInstruction(opcode);
-            check(opcode == item.opcode && form && form->op == item.operation &&
-                      form->form == item.form && form->width == item.width &&
-                      form->sourceWidth == item.width,
+            const auto classified = integerInstruction(opcode);
+            if (!classified) {
+                throw std::runtime_error("memory form not classified");
+            }
+            const auto &form = *classified;
+            check(opcode == item.opcode && form.op == item.operation && form.form == item.form &&
+                      form.width == item.width && form.sourceWidth == item.width,
                   "memory form classification differs");
             Step step{0x1000, 0x1000 + static_cast<uint32_t>(size), inst, opcode, item.bytes};
-            operands.validateIntegerOperands(step, *form);
+            operands.validateIntegerOperands(step, form);
             const auto &descriptor = instructions->get(inst.getOpcode());
             check(inst.getNumOperands() == (item.form == Form::Load ? 7U : 6U) &&
                       descriptor.getNumDefs() == (item.form == Form::Load ? 1U : 0U) &&
@@ -147,13 +150,29 @@ namespace {
                       descriptor.implicit_defs().size() == 1 &&
                       StringRef(regs->getName(descriptor.implicit_defs().front())) == "EFLAGS",
                   "memory form MC effects differ");
-            check(memoryOperand(step, *form) == (item.form == Form::Load ? 2U : 0U),
+            check(memoryOperand(step, form) == (item.form == Form::Load ? 2U : 0U),
                   "memory operand position differs");
             if (item.form == Form::MemoryImmediate) {
                 check(inst.getOperand(5).getImm() == item.immediate,
                       "decoded immediate representation differs");
             }
-            checkMalformed(step, *form, operands);
+            checkMalformed(step, form, operands);
+            if (item.form == Form::MemoryRegister || item.form == Form::Load) {
+                auto bad = step;
+                const unsigned source = item.form == Form::Load ? 0U : 5U;
+                bad.inst.getOperand(source) = inst.getOperand(memoryOperand(step, form));
+                rejectMalformed(bad, form, operands); // A valid address GPR has the wrong width.
+            }
+            if (item.form == Form::Load) {
+                MCInst other;
+                const StringRef encoded("\x0b\x55\x10", 3); // OR EDX, [RBP+16].
+                check(decoder->getInstruction(other, size, arrayRefFromStringRef(encoded), 0x1000,
+                                              nulls()) == MCDisassembler::Success,
+                      "tied-register control decoding failed");
+                auto bad = step;
+                bad.inst.getOperand(1) = other.getOperand(0);
+                rejectMalformed(bad, form, operands); // Both dword registers are valid but differ.
+            }
         }
         for (StringRef name : {"AND32mi8", "AND16mi", "AND64mi32", "AND32mr", "CMP64mr", "CMP16mr",
                                "CMP8mi", "CMP64mi", "OR64rm", "OR16rm", "OR32mr"}) {
