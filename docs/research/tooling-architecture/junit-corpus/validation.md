@@ -7,7 +7,7 @@ native runner, application build or hosted allocation was used.
 
 | Check | Result |
 | --- | --- |
-| Pinned source and selected archive/member SHA-256 validation | Passed inside replay, 27 source/policy paths, two original archives and five selected members. |
+| Pinned source and selected archive/member SHA-256 validation | Passed inside the original replay; the complete transitive closure now pins 28 source/policy paths, two original archives and five selected members. |
 | `python3 -B docs/research/tooling-architecture/junit-corpus/replay.py --check-raw --self-test` | 39/39 complete, zero failed/unexecuted. Both deliberately wrong expectation and omitted required case rejected. |
 | `python3 -B tests/integration/test_qualify_native_ctest.py` | 5 tests passed. |
 | `python3 -B tests/differential/test_coverage.py` | 58 tests passed. |
@@ -67,6 +67,49 @@ cases and the historical 79-case receipt. No active qualification definition
 or expected result was rewritten for the draft A1 branch.
 
 TOOL.1 PR #103 was also open and unmerged at this check. Its updated head
-`c9402d3d08b2e9d44e6dd66a5faae5cc337dd8d6` changed none of the 27
+`c9402d3d08b2e9d44e6dd66a5faae5cc337dd8d6` changed none of the 28
 frozen corpus source/policy paths. Its eventual integration remains a distinct
 baseline and publication dependency.
+
+## Integrated main and current hosted supplement
+
+Main advanced to `d180526b10b5eab2ec470d9bc9688802b03aa2af`, including
+the A1 merge `4c7ca413991b7a0cc33b419d4842420d3321f05d` and TOOL.1.
+The reader, host producer validator, CI.5 validator and lift inventory still
+match the original bytes. The five changed A1 policy/configuration paths above
+are pinned separately at the actual hosted test merge
+`266b3377029bb005b3edf36969c9b497425c5a00`; the other 23 frozen paths
+also have exact tested-merge hashes in `cases.json`.
+
+The retained [A1 hosted archive](../../application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz)
+has SHA-256 `f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e`.
+Its pinned members include 84-case Dev and Sanitize reports, matching 84-entry
+configured inventories, and the seven-case Release report. The original
+[hosted qualification record](../../application-workloads/a1-cpu1/hosted-qualification.md)
+identifies workflow 48685094788 attempt 1 and the tested merge. The corpus
+adds four case identities for these current inputs and the missing
+`imul_contract` control; it retains all 39 prior case identities and results.
+No hosted job or new archive was created for TOOL.2a.
+
+The replay materializes the original Python source and its direct/transitive
+dependencies from Git commit `cc558b9006bb65249f23e8e842377638cc35475d`
+inside a disposable directory. It verifies all original SHA-256 values, then
+verifies the separately pinned tested-merge source closure and three archived
+receipt sources. A developer needs the retained Git objects and archives
+locally; if an object is absent, the command fails rather than using a later
+reader. The materialized files and derived case directories are cleaned up.
+
+| Integrated-main local check | Result |
+| --- | --- |
+| `python3 -B docs/research/tooling-architecture/junit-corpus/replay.py --check-raw --self-test` | 43/43 complete, zero failed/unexecuted; both deliberate comparator challenges rejected. |
+| `python3 -B tests/integration/test_qualify_native_ctest.py` | 5 tests passed. |
+| `python3 -B tests/differential/test_coverage.py` | 58 tests passed. |
+| `python3 -B tests/differential/test_qualification.py` | 77 tests passed. |
+
+The current hosted Dev report is 690,705 bytes and Sanitize report 691,091
+bytes. A separate full 43-case replay took 3.265 s wall, 2.718 s user CPU,
+0.561 s system CPU and 31,200 KiB peak child RSS on Linux x86-64. This
+includes Git object extraction, archive integrity checks, XML reads, CLI
+startup, inventory validation and comparisons. The earlier 39-case timing
+above remains tied to the prior runner procedure and is not a like-for-like
+speed comparison. Neither local replay establishes native qualification.

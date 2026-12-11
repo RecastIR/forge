@@ -8,18 +8,40 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import tempfile
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
-ROOT = Path(__file__).resolve().parents[4]
+CHECKOUT = Path(__file__).resolve().parents[4]
+ROOT = CHECKOUT
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE / "cases.json").read_text())
+MEMBERS = {}
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def git_source(commit, name):
+    result = subprocess.run(["git", "show", f"{commit}:{name}"], cwd=CHECKOUT, capture_output=True)
+    if result.returncode:
+        raise ValueError(f"frozen source unavailable: {commit}:{name}: {result.stderr.decode(errors='replace')}")
+    return result.stdout
+
+
+def materialize_frozen_sources(folder):
+    commit = MANIFEST["baseline_commit"]
+    for name in MANIFEST["sources"]:
+        item = folder / name
+        item.parent.mkdir(parents=True, exist_ok=True)
+        item.write_bytes(git_source(commit, name))
+    for name, spec in MANIFEST["archives"].items():
+        item = folder / name
+        item.parent.mkdir(parents=True, exist_ok=True)
+        item.write_bytes(git_source(spec.get("source_ref", commit), name))
 
 
 def verify_sources():
@@ -27,23 +49,42 @@ def verify_sources():
         actual = digest((ROOT / name).read_bytes())
         if actual != wanted:
             raise ValueError(f"source applicability: {name}: {actual} != {wanted}")
+    if "supplemental_sources" in MANIFEST:
+        supplement = MANIFEST["supplemental_sources"]
+        for name, wanted in supplement["sources"].items():
+            actual = digest(git_source(supplement["commit"], name))
+            if actual != wanted:
+                raise ValueError(f"supplemental source applicability: {name}: {actual} != {wanted}")
     for name, spec in MANIFEST["archives"].items():
         archive = ROOT / name
         if digest(archive.read_bytes()) != spec["sha256"]:
             raise ValueError(f"archive integrity: {name}")
-        with ZipFile(archive) as zipped:
-            for member, wanted in spec["members"].items():
-                info = zipped.getinfo(member)
-                if info.is_dir() or info.filename != member or digest(zipped.read(info)) != wanted:
-                    raise ValueError(f"member integrity: {name}!{member}")
+        if spec.get("format", "zip") == "zip":
+            with ZipFile(archive) as zipped:
+                for member, wanted in spec["members"].items():
+                    info = zipped.getinfo(member)
+                    data = zipped.read(info)
+                    if info.is_dir() or info.filename != member or digest(data) != wanted:
+                        raise ValueError(f"member integrity: {name}!{member}")
+                    MEMBERS[(name, member)] = data
+        elif spec["format"] == "tar.xz":
+            with tarfile.open(archive, "r:xz") as packaged:
+                selected = [item for item in packaged if item.name in spec["members"]]
+                if len(selected) != len(spec["members"]):
+                    raise ValueError(f"member inventory: {name}")
+                for info in selected:
+                    data = packaged.extractfile(info).read() if info.isfile() else b""
+                    if not info.isfile() or digest(data) != spec["members"][info.name]:
+                        raise ValueError(f"member integrity: {name}!{info.name}")
+                    MEMBERS[(name, info.name)] = data
+        else:
+            raise ValueError(f"unsupported archive format: {name}")
 
 
 def source_bytes(spec):
     if "file" in spec:
         return (HERE / spec["file"]).read_bytes()
-    archive = ROOT / spec["archive"]
-    with ZipFile(archive) as zipped:
-        return zipped.read(spec["member"])
+    return MEMBERS[(spec["archive"], spec["member"])]
 
 
 def prepare(case, folder):
@@ -203,15 +244,7 @@ def replay(cases, check_raw=False):
     return actual, failures, unexecuted
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record", type=Path, help="write observed results for human review; never updates expectations")
-    parser.add_argument("--self-test", action="store_true", help="challenge comparison with wrong and missing expectations")
-    parser.add_argument("--check-raw", action="store_true")
-    args = parser.parse_args()
-    if sys.version_info[:2] != (3, 12):
-        raise ValueError("replay requires Python 3.12 for exact parser diagnostics")
-    verify_sources()
+def execute(args):
     global host_evidence, native_oracles
     sys.path.insert(0, str(ROOT / "tools"))
     host_evidence = importlib.import_module("host_evidence")
@@ -248,6 +281,22 @@ def main():
     print(f"{len(cases) - len(failed_cases)}/{len(cases)} complete; "
           f"{len(failed_cases - set(unexecuted))} failed; {len(unexecuted)} unexecuted")
     return bool(failures)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", type=Path, help="write observed results for human review; never updates expectations")
+    parser.add_argument("--self-test", action="store_true", help="challenge comparison with wrong and missing expectations")
+    parser.add_argument("--check-raw", action="store_true")
+    args = parser.parse_args()
+    if sys.version_info[:2] != (3, 12):
+        raise ValueError("replay requires Python 3.12 for exact parser diagnostics")
+    global ROOT
+    with tempfile.TemporaryDirectory(prefix="forge-junit-source-") as temporary:
+        ROOT = Path(temporary)
+        materialize_frozen_sources(ROOT)
+        verify_sources()
+        return execute(args)
 
 
 if __name__ == "__main__":

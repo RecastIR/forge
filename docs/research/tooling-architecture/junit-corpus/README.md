@@ -7,20 +7,24 @@ producer. The inspected checkout was `cc558b9006bb65249f23e8e842377638cc35475d`
 on December 10, 2026. Reviewed TOOL.1 commit
 `603c2f3eabc6cda8c52c3e2d79e8d2894f404bdd` was **not** an ancestor of
 that `main`; it remained on the draft `tool/1-shared-scalar-offline` branch.
-No TOOL.1 integration is inferred. The original Python reader is identified by
+That statement describes the initial snapshot. TOOL.1 and A1.CPU.1 were
+subsequently integrated at `d180526b10b5eab2ec470d9bc9688802b03aa2af`.
+The original Python reader is identified by
 the SHA-256 in [cases.json](cases.json), plus this baseline commit. Its source
 and lift dependencies are available from that Git revision for historical
 replay even after an eventual cutover.
 
-From a checkout at the recorded source identities, run:
+From a checkout containing the pinned Git history and retained archives, run:
 
 ```sh
 python3.12 -B docs/research/tooling-architecture/junit-corpus/replay.py --check-raw --self-test
 ```
 
-The command needs no network or native build. It checks all pinned source and
-archive/member bytes before importing the authority, uses private disposable
-case directories, and reports every complete, failed or unexecuted case. The 39 identifiers
+The command needs no network or native build when the pinned Git objects are
+available locally. It materializes the original source closure from the
+baseline commit into a disposable directory, checks source and archive/member
+bytes before importing the authority, then uses private disposable case
+directories. It reports every complete, failed or unexecuted case. The 43 identifiers
 in `required_cases` are mandatory; a missing or duplicate case fails. It never
 rewrites expectations. `--record /tmp/observations.json` writes a fresh raw
 observation file for review. `observations.json` retains the original result
@@ -54,8 +58,21 @@ configured cases). The archive was produced during the CI.5 local validation
 recorded in [local-results.json](../../compilation-validation/ci5/local-results.json)
 at implementation `62de7b9ce514c341c810458623f26410862af488`, on macOS
 26.7.3 arm64. It is a local complete input, not a newly obtained hosted native
-receipt. Current source admits its three lift groups and the configured
+receipt. The frozen baseline source admits its three lift groups and the configured
 inventory. The archive and selected member hashes are frozen in `cases.json`.
+
+The integrated-current supplement uses the retained A1.CPU.1 hosted
+[receipt archive](../../application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz).
+Workflow 48685094788 attempt 1 tested merge
+`266b3377029bb005b3edf36969c9b497425c5a00`, owner run ID
+`48685094788-1-266b3377029bb005b3edf36969c9b497425c5a00`.
+Its Dev and Sanitize reports and inventories each contain 84 tests, including
+the three A1 additions; its specialized Release report contains seven.
+The original archive SHA-256 is
+`f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e`.
+The manifest pins all five selected member hashes and the complete tested
+source closure. The producer accepted both 84-case configurations; this replay
+rechecks the reader and native producer predicates without rerunning CTest.
 
 `historical_pre_ci5` uses the original hosted Dev report and inventory from
 workflow 48582123207 attempt 1, tested merge
@@ -77,12 +94,12 @@ revision are retained without copying the large archives.
 
 | Family | Cases and independent disposition |
 | --- | --- |
-| Complete and historical | Current 81-case Dev passes CLI, projection and producer; historical 79-case Dev fails current lift requirements; seven-case Release passes only Release selection. |
+| Complete and historical | Original CI.5 81-case Dev and A1 hosted 84-case Dev/Sanitize pass their respective pinned CLI, projection and producer checks; historical 79-case Dev fails current lift requirements; seven-case Release passes only Release selection. |
 | CLI selection | Exact native and Release regexes; missing Release selection and native selection of the Release report reject. Missing report, invalid suite and regex/report conflict exit 2 with exact `argparse` diagnostics. |
 | XML and access | Missing file, directory input, malformed/incomplete XML and invalid encoding reject; empty and namespaced reports project empty case sets and missing required oracles. |
 | Identity and state | Missing, duplicate, failed, errored, skipped, statusless and unexpected-status mandatory cases are missing oracles; unknown and failed nonrequired cases remain observable, while producer rejects them. |
 | Streams and lift | Missing/empty deterministic streams pass the standalone required-result check but fail producer admission. Truncated mandatory streams reject. Missing, duplicate and incomplete lift groups reject despite JUnit success status. |
-| Inventory | Missing/duplicate configured entries and changed lift watchdog reject producer publication despite a complete JUnit projection. |
+| Inventory | Missing/duplicate configured entries, changed lift watchdog and omission of the new `imul_contract` test reject producer publication despite a successful mandatory-oracle projection. |
 
 The independent expected disposition and actual original observation for every
 case are in `cases.json` and `observations.json`; each case also names its
