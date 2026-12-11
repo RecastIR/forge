@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736">
+  <title>Forge — Geometric construction</title>
+  <rect id="background" x="0" y="0" width="960" height="736" fill="#171A21" />
+  <text x="40" y="60" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold" fill="#D5DAE0" text-anchor="start">Forge</text>
+  <text x="920" y="57" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#EF914D" text-anchor="end">01   /   CONSTRUCTION</text>
+  <path fill="none" stroke="#505762" d="M40 88 H920" />
+  <g transform="translate(128 184)">
+  <path id="titanium-upper" fill="#D5DAE0" d="M0 0 H356 L284 114 H0 Z" />
+  <rect id="steel-stem" fill="#929CA9" x="0" y="146" width="118" height="268" />
+  <path id="ember-middle" fill="#EF914D" d="M150 146 H290 L218 260 H150 Z" />
+  </g>
+  <path fill="none" stroke="#929CA9" d="M128 155 H484 M128 149 v12 M484 149 v12" />
+  <text x="306.0" y="144" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="middle">356</text>
+  <path fill="none" stroke="#929CA9" d="M98 184 V298 M92 184 h12 M92 298 h12" />
+  <text x="85" y="247.0" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="end">114</text>
+  <path fill="none" stroke="#929CA9" d="M98 298 V330 M92 298 h12 M92 330 h12" />
+  <text x="85" y="320.0" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="end">32</text>
+  <path fill="none" stroke="#929CA9" d="M98 330 V598 M92 330 h12 M92 598 h12" />
+  <text x="85" y="470.0" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="end">268</text>
+  <path fill="none" stroke="#929CA9" d="M128 646 H246 M128 640 v12 M246 640 v12" />
+  <text x="187.0" y="635" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="middle">118</text>
+  <path fill="none" stroke="#929CA9" d="M246 493 H278 M246 487 v12 M278 487 v12" />
+  <text x="262.0" y="482" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="middle">32</text>
+  <path fill="none" stroke="#929CA9" d="M278 452 V505 M246 452 V505" />
+  <path fill="none" stroke="#929CA9" d="M412 298 H484 V184 M346 444 H418 V330" />
+  <path fill="none" stroke="#EF914D" d="M442 251 L513 251 M375 398 H513" />
+  <text x="525" y="257" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#EF914D" text-anchor="start">57.72°</text>
+  <text x="525" y="404" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="normal" fill="#EF914D" text-anchor="start">57.72°</text>
+  <text x="628" y="160" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" fill="#D5DAE0" text-anchor="start">Upper arm</text>
+  <text x="628" y="194" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">356 top  /  284 base</text>
+  <text x="628" y="220" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">114 high</text>
+  <text x="628" y="297" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" fill="#929CA9" text-anchor="start">Stem</text>
+  <text x="628" y="331" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">118 wide  /  268 high</text>
+  <text x="628" y="357" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">Flush left with upper arm</text>
+  <text x="628" y="434" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" fill="#EF914D" text-anchor="start">Middle arm</text>
+  <text x="628" y="468" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">140 top  /  68 base</text>
+  <text x="628" y="494" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">114 high</text>
+  <text x="628" y="571" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" fill="#D5DAE0" text-anchor="start">Shared cuts</text>
+  <text x="628" y="605" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">72 run  /  114 rise</text>
+  <text x="628" y="631" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#D5DAE0" text-anchor="start">32 clear in both gaps</text>
+  <path fill="none" stroke="#505762" d="M40 675 H920" />
+  <text x="40" y="710" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="normal" fill="#929CA9" text-anchor="start">2-unit grid</text>
+  <text x="920" y="710" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="normal" fill="#929CA9" text-anchor="end">356 × 414 units</text>
+</svg>

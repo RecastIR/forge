@@ -1,0 +1,934 @@
+{
+  "frozen_authority": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "frozen_cases": [
+    {
+      "id": "ci5_complete_native",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "release_specialized",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli"
+      ],
+      "testcases": 7,
+      "interfaces": [
+        "cli_release",
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "historical_pre_ci5",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 79,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "native_regex",
+      "responsibilities": [
+        "cli"
+      ],
+      "interfaces": [
+        "cli_native"
+      ],
+      "disposition": "frozen_cli_replay_only"
+    },
+    {
+      "id": "release_regex",
+      "responsibilities": [
+        "cli"
+      ],
+      "interfaces": [
+        "cli_release"
+      ],
+      "disposition": "frozen_cli_replay_only"
+    },
+    {
+      "id": "nested_unicode",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy"
+      ],
+      "testcases": 2,
+      "interfaces": [
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "empty_report",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy"
+      ],
+      "testcases": 0,
+      "interfaces": [
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "namespace_ignored",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy"
+      ],
+      "testcases": 0,
+      "interfaces": [
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "missing_file",
+      "responsibilities": [
+        "input_or_decode",
+        "cli"
+      ],
+      "diagnostic": {
+        "kind": "input_access",
+        "code": "read_report"
+      },
+      "interfaces": [
+        "projection",
+        "cli_native"
+      ],
+      "disposition": "diagnostic_matches_contract"
+    },
+    {
+      "id": "malformed_xml",
+      "responsibilities": [
+        "input_or_decode",
+        "cli"
+      ],
+      "diagnostic": {
+        "kind": "xml",
+        "code": "malformed_xml"
+      },
+      "interfaces": [
+        "projection",
+        "cli_native"
+      ],
+      "disposition": "diagnostic_matches_contract"
+    },
+    {
+      "id": "incomplete_xml",
+      "responsibilities": [
+        "input_or_decode",
+        "cli"
+      ],
+      "diagnostic": {
+        "kind": "xml",
+        "code": "malformed_xml"
+      },
+      "interfaces": [
+        "projection",
+        "cli_native"
+      ],
+      "disposition": "diagnostic_matches_contract"
+    },
+    {
+      "id": "invalid_encoding",
+      "responsibilities": [
+        "input_or_decode",
+        "cli"
+      ],
+      "diagnostic": {
+        "kind": "xml",
+        "code": "malformed_xml"
+      },
+      "interfaces": [
+        "projection",
+        "cli_native"
+      ],
+      "disposition": "diagnostic_matches_contract"
+    },
+    {
+      "id": "missing_required",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 80,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "failed_sibling",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "error_marker",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "skipped_case",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "missing_status",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "unexpected_status",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "duplicate_mandatory",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 82,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "unexpected_case",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 82,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "missing_deterministic_stream",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "empty_deterministic_stream",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "truncated_system-out",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "truncated_system-err",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "incomplete_lift_success",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "missing_lift_group",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 80,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "duplicate_lift_group",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 82,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "configured_inventory_missing",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "configured_inventory_duplicate",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "configured_lift_watchdog",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "release_missing_required",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli"
+      ],
+      "testcases": 6,
+      "interfaces": [
+        "cli_release"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "release_not_full_native",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli"
+      ],
+      "testcases": 7,
+      "interfaces": [
+        "cli_native"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "missing_name",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "selected_streams",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy"
+      ],
+      "testcases": 3,
+      "interfaces": [
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "unrequired_failure",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "unreadable_directory",
+      "responsibilities": [
+        "input_or_decode",
+        "cli"
+      ],
+      "diagnostic": {
+        "kind": "input_access",
+        "code": "read_report"
+      },
+      "interfaces": [
+        "projection",
+        "cli_native"
+      ],
+      "disposition": "diagnostic_matches_contract"
+    },
+    {
+      "id": "cli_no_report",
+      "responsibilities": [
+        "cli"
+      ],
+      "interfaces": [
+        "cli_native"
+      ],
+      "disposition": "frozen_cli_replay_only"
+    },
+    {
+      "id": "cli_invalid_suite",
+      "responsibilities": [
+        "cli"
+      ],
+      "interfaces": [
+        "cli_native"
+      ],
+      "disposition": "frozen_cli_replay_only"
+    },
+    {
+      "id": "cli_regex_with_report",
+      "responsibilities": [
+        "cli"
+      ],
+      "interfaces": [
+        "cli_native"
+      ],
+      "disposition": "frozen_cli_replay_only"
+    },
+    {
+      "id": "a1_hosted_dev",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 84,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "a1_hosted_sanitize",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 84,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "a1_hosted_release",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli"
+      ],
+      "testcases": 7,
+      "interfaces": [
+        "cli_release",
+        "projection"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "a1_missing_new_case",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 83,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_case_record_removed",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_case_record_duplicated",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_subtests_reduced",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_subtests_increased",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_independent_oracle_omitted",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_operation_count_changed",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_disassembly_below_minimum",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_completion_removed",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_fixture_inspection_removed",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    },
+    {
+      "id": "lift_disassembly_above_minimum",
+      "responsibilities": [
+        "parsed_facts",
+        "python_policy",
+        "cli",
+        "producer_admission"
+      ],
+      "testcases": 81,
+      "interfaces": [
+        "cli_native",
+        "projection",
+        "producer"
+      ],
+      "disposition": "facts_and_combined_outcomes_match"
+    }
+  ],
+  "synthetic_controls": [
+    {
+      "id": "ordered_namespace_and_stream_facts",
+      "disposition": "checked"
+    },
+    {
+      "id": "namespace_shadow_and_unicode",
+      "disposition": "checked"
+    },
+    {
+      "id": "zero_bytes",
+      "disposition": "checked"
+    },
+    {
+      "id": "trailing_root",
+      "disposition": "checked"
+    },
+    {
+      "id": "trailing_reference",
+      "disposition": "checked"
+    },
+    {
+      "id": "duplicate_expanded_attribute",
+      "disposition": "checked"
+    },
+    {
+      "id": "adjacent_attributes",
+      "disposition": "checked"
+    },
+    {
+      "id": "undeclared_prefix",
+      "disposition": "checked"
+    },
+    {
+      "id": "malformed_declaration",
+      "disposition": "checked"
+    },
+    {
+      "id": "invalid_processing_instruction",
+      "disposition": "checked"
+    },
+    {
+      "id": "surrogate_reference",
+      "disposition": "checked"
+    },
+    {
+      "id": "dtd_default_attribute",
+      "disposition": "checked"
+    },
+    {
+      "id": "dtd_internal_entity",
+      "disposition": "checked"
+    },
+    {
+      "id": "dtd_unused_external",
+      "disposition": "checked"
+    },
+    {
+      "id": "xml_version",
+      "disposition": "checked"
+    },
+    {
+      "id": "utf16",
+      "disposition": "checked"
+    },
+    {
+      "id": "legacy_encoding",
+      "disposition": "checked"
+    },
+    {
+      "id": "latin1",
+      "disposition": "checked"
+    },
+    {
+      "id": "ascii_declaration",
+      "disposition": "checked"
+    },
+    {
+      "id": "permission_denied",
+      "disposition": "checked"
+    },
+    {
+      "id": "anonymous_in_otherwise_admitted_report",
+      "disposition": "checked",
+      "projection": "KeyError",
+      "producer": "KeyError",
+      "cli_exit": 1
+    }
+  ],
+  "rejected_comparator_mutants": [
+    "boolean_to_integer",
+    "integer_to_float",
+    "integer_to_string",
+    "absent_to_null",
+    "absent_to_empty",
+    "unexpected_field",
+    "ordered_array",
+    "collapsed_duplicate",
+    "namespace_change",
+    "normalized_stream",
+    "missing_field",
+    "duplicate_object_field"
+  ],
+  "a1_cpu2_retained_reports": [
+    {
+      "id": "a1_cpu2_dev",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "member_sha256": "c57a25e3274b54a80b36ff05ae437a8ef544edcf1bbdf194e520722491523242",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "disposition": "parsed_facts_match"
+    },
+    {
+      "id": "a1_cpu2_sanitize",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "member_sha256": "4c1c0ee4604ec77e258360ff1f9664d8f7507d8130c72de570eaa73735982c5a",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "disposition": "parsed_facts_match"
+    },
+    {
+      "id": "a1_cpu2_release",
+      "testcases": 7,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "member_sha256": "5ecd5697cb757a772809462f4f7e664c93326cecb6f67b9e280345220c09e94f",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "disposition": "parsed_facts_match"
+    }
+  ]
+}
