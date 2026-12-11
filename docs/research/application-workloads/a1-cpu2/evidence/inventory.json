@@ -1,0 +1,1973 @@
+{
+  "fixtures": {
+    "debug/and32mi": {
+      "root_rva": "0x17e0",
+      "sha256": "774b4a47de8907f896cc962cdfc71fb42fbb1aa9893eb75d69f1fa5be57d0eb1",
+      "sites": [
+        {
+          "bytes": "81a424d000000000000000",
+          "case": "stack-0",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1977"
+        },
+        {
+          "bytes": "81a424d0000000ffff0000",
+          "case": "stack-1",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1a64"
+        },
+        {
+          "bytes": "81a424d0000000ffff0000",
+          "case": "stack-2",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1b4d"
+        },
+        {
+          "bytes": "81a424d0000000ffffffff",
+          "case": "stack-3",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1c3a"
+        },
+        {
+          "bytes": "81a424d000000000000080",
+          "case": "stack-4",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1d23"
+        },
+        {
+          "bytes": "81a424d000000003000000",
+          "case": "stack-5",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1e10"
+        },
+        {
+          "bytes": "81a424d000000001000000",
+          "case": "stack-6",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1ef9"
+        },
+        {
+          "bytes": "81a424d0000000f0ffffff",
+          "case": "stack-7",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1fe6"
+        },
+        {
+          "bytes": "812540ef000000000000",
+          "case": "image-0",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x20ce"
+        },
+        {
+          "bytes": "812555ee0000ffff0000",
+          "case": "image-1",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x21b9"
+        },
+        {
+          "bytes": "81256eed0000ffff0000",
+          "case": "image-2",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x22a0"
+        },
+        {
+          "bytes": "812583ec0000ffffffff",
+          "case": "image-3",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x238b"
+        },
+        {
+          "bytes": "81259ceb000000000080",
+          "case": "image-4",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x2472"
+        },
+        {
+          "bytes": "8125b1ea000003000000",
+          "case": "image-5",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x255d"
+        },
+        {
+          "bytes": "8125cae9000001000000",
+          "case": "image-6",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x2644"
+        },
+        {
+          "bytes": "8125dfe80000f0ffffff",
+          "case": "image-7",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x272f"
+        }
+      ]
+    },
+    "debug/cmp32mi": {
+      "root_rva": "0x4704",
+      "sha256": "f09d5ffa51b2cb8bda78c9942df9e106b4d22f0ba8ed9e2ac6b8c8723d27cbc5",
+      "sites": [
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-0",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4927"
+        },
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-1",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4a14"
+        },
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-2",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4afd"
+        },
+        {
+          "bytes": "81bc24d000000000000000",
+          "case": "stack-3",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4bea"
+        },
+        {
+          "bytes": "81bc24d0000000ffffffff",
+          "case": "stack-4",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4cd3"
+        },
+        {
+          "bytes": "81bc24d000000000000080",
+          "case": "stack-5",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4dc0"
+        },
+        {
+          "bytes": "81bc24d000000001000000",
+          "case": "stack-6",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4ea9"
+        },
+        {
+          "bytes": "81bc24d0000000ffffffff",
+          "case": "stack-7",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4f96"
+        },
+        {
+          "bytes": "81bc24d000000078563412",
+          "case": "stack-8",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x507f"
+        },
+        {
+          "bytes": "81bc24d000000001000000",
+          "case": "stack-9",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x516c"
+        },
+        {
+          "bytes": "813deabd0000f0ff0000",
+          "case": "image-0",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5254"
+        },
+        {
+          "bytes": "813dffbc0000f0ff0000",
+          "case": "image-1",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x533f"
+        },
+        {
+          "bytes": "813d18bc0000f0ff0000",
+          "case": "image-2",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5426"
+        },
+        {
+          "bytes": "813d2dbb000000000000",
+          "case": "image-3",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5511"
+        },
+        {
+          "bytes": "813d46ba0000ffffffff",
+          "case": "image-4",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x55f8"
+        },
+        {
+          "bytes": "813d5bb9000000000080",
+          "case": "image-5",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x56e3"
+        },
+        {
+          "bytes": "813d74b8000001000000",
+          "case": "image-6",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x57ca"
+        },
+        {
+          "bytes": "813d89b70000ffffffff",
+          "case": "image-7",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x58b5"
+        },
+        {
+          "bytes": "813da2b6000078563412",
+          "case": "image-8",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x599c"
+        },
+        {
+          "bytes": "813db7b5000001000000",
+          "case": "image-9",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5a87"
+        },
+        {
+          "bytes": "813db9c50000f0ff0000",
+          "case": "readonly-0",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5b45"
+        },
+        {
+          "bytes": "813d0fc50000f0ff0000",
+          "case": "readonly-1",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5c07"
+        },
+        {
+          "bytes": "813d69c40000f0ff0000",
+          "case": "readonly-2",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5cc5"
+        },
+        {
+          "bytes": "813dbfc3000000000000",
+          "case": "readonly-3",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5d87"
+        },
+        {
+          "bytes": "813d19c30000ffffffff",
+          "case": "readonly-4",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5e45"
+        },
+        {
+          "bytes": "813d6fc2000000000080",
+          "case": "readonly-5",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5f07"
+        },
+        {
+          "bytes": "813dc9c1000001000000",
+          "case": "readonly-6",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5fc5"
+        },
+        {
+          "bytes": "813d1fc10000ffffffff",
+          "case": "readonly-7",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x6087"
+        },
+        {
+          "bytes": "813d79c0000078563412",
+          "case": "readonly-8",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x6145"
+        },
+        {
+          "bytes": "813dcfbf000001000000",
+          "case": "readonly-9",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x6207"
+        }
+      ]
+    },
+    "debug/cmp32mr": {
+      "root_rva": "0x29e8",
+      "sha256": "085f839723088117813962ccde3416e8cc3bb0328073d14c8caee65876cf314b",
+      "sites": [
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-0",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2c0b"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-1",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2cf4"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-2",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2dd9"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-3",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2ec2"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-4",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2fa7"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-5",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x3090"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-6",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x3175"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-7",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x325e"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-8",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x3343"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-9",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x342c"
+        },
+        {
+          "bytes": "39051adb0000",
+          "case": "image-0",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3510"
+        },
+        {
+          "bytes": "390533da0000",
+          "case": "image-1",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x35f7"
+        },
+        {
+          "bytes": "390550d90000",
+          "case": "image-2",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x36da"
+        },
+        {
+          "bytes": "390569d80000",
+          "case": "image-3",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x37c1"
+        },
+        {
+          "bytes": "390586d70000",
+          "case": "image-4",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x38a4"
+        },
+        {
+          "bytes": "39059fd60000",
+          "case": "image-5",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x398b"
+        },
+        {
+          "bytes": "3905bcd50000",
+          "case": "image-6",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3a6e"
+        },
+        {
+          "bytes": "3905d5d40000",
+          "case": "image-7",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3b55"
+        },
+        {
+          "bytes": "3905f2d30000",
+          "case": "image-8",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3c38"
+        },
+        {
+          "bytes": "39050bd30000",
+          "case": "image-9",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3d1f"
+        },
+        {
+          "bytes": "390539e20000",
+          "case": "readonly-0",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3dd9"
+        },
+        {
+          "bytes": "390593e10000",
+          "case": "readonly-1",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3e97"
+        },
+        {
+          "bytes": "3905f1e00000",
+          "case": "readonly-2",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3f51"
+        },
+        {
+          "bytes": "39054be00000",
+          "case": "readonly-3",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x400f"
+        },
+        {
+          "bytes": "3905a9df0000",
+          "case": "readonly-4",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x40c9"
+        },
+        {
+          "bytes": "390503df0000",
+          "case": "readonly-5",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x4187"
+        },
+        {
+          "bytes": "390561de0000",
+          "case": "readonly-6",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x4241"
+        },
+        {
+          "bytes": "3905bbdd0000",
+          "case": "readonly-7",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x42ff"
+        },
+        {
+          "bytes": "390519dd0000",
+          "case": "readonly-8",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x43b9"
+        },
+        {
+          "bytes": "390573dc0000",
+          "case": "readonly-9",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x4477"
+        }
+      ]
+    },
+    "debug/cmp64mi32": {
+      "root_rva": "0x6498",
+      "sha256": "9330dcfba2ec55d9ee9c8ff282014260897e6e1120ea73d3ee972933976645eb",
+      "sites": [
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-0",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x66bb"
+        },
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-1",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x67a9"
+        },
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-2",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6893"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-3",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6981"
+        },
+        {
+          "bytes": "4881bc24d000000000000080",
+          "case": "stack-4",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6a6b"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-5",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6b59"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-6",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6c43"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-7",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6d31"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-8",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6e1b"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-9",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6f09"
+        },
+        {
+          "bytes": "48813d63a00000af150000",
+          "case": "image-0",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x6ff2"
+        },
+        {
+          "bytes": "48813d779f0000af150000",
+          "case": "image-1",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x70de"
+        },
+        {
+          "bytes": "48813d8f9e0000af150000",
+          "case": "image-2",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x71c6"
+        },
+        {
+          "bytes": "48813da39d0000ffffffff",
+          "case": "image-3",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x72b2"
+        },
+        {
+          "bytes": "48813dbb9c000000000080",
+          "case": "image-4",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x739a"
+        },
+        {
+          "bytes": "48813dcf9b000001000000",
+          "case": "image-5",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x7486"
+        },
+        {
+          "bytes": "48813de79a000001000000",
+          "case": "image-6",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x756e"
+        },
+        {
+          "bytes": "48813dfb990000ffffffff",
+          "case": "image-7",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x765a"
+        },
+        {
+          "bytes": "48813d13990000ffffffff",
+          "case": "image-8",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x7742"
+        },
+        {
+          "bytes": "48813d2798000001000000",
+          "case": "image-9",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x782e"
+        },
+        {
+          "bytes": "48813d00a90000af150000",
+          "case": "readonly-0",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x78ed"
+        },
+        {
+          "bytes": "48813d55a80000af150000",
+          "case": "readonly-1",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x79b0"
+        },
+        {
+          "bytes": "48813daea70000af150000",
+          "case": "readonly-2",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7a6f"
+        },
+        {
+          "bytes": "48813d03a70000ffffffff",
+          "case": "readonly-3",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7b32"
+        },
+        {
+          "bytes": "48813d5ca6000000000080",
+          "case": "readonly-4",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7bf1"
+        },
+        {
+          "bytes": "48813db1a5000001000000",
+          "case": "readonly-5",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7cb4"
+        },
+        {
+          "bytes": "48813d0aa5000001000000",
+          "case": "readonly-6",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7d73"
+        },
+        {
+          "bytes": "48813d5fa40000ffffffff",
+          "case": "readonly-7",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7e36"
+        },
+        {
+          "bytes": "48813db8a30000ffffffff",
+          "case": "readonly-8",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7ef5"
+        },
+        {
+          "bytes": "48813d0da3000001000000",
+          "case": "readonly-9",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7fb8"
+        }
+      ]
+    },
+    "debug/or32rm": {
+      "root_rva": "0x824a",
+      "sha256": "b38efd0e394d3adaa2d685460e92cdff57bfe2a88197b7e58640b99b935f1896",
+      "sites": [
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-0",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x8431"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-1",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x851a"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-2",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x85ff"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-3",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x86e8"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-4",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x87cd"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-5",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x88b6"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-6",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x899b"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-7",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x8a84"
+        },
+        {
+          "bytes": "0b050a850000",
+          "case": "image-0",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8b68"
+        },
+        {
+          "bytes": "0b0523840000",
+          "case": "image-1",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8c4f"
+        },
+        {
+          "bytes": "0b0540830000",
+          "case": "image-2",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8d32"
+        },
+        {
+          "bytes": "0b0559820000",
+          "case": "image-3",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8e19"
+        },
+        {
+          "bytes": "0b0576810000",
+          "case": "image-4",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8efc"
+        },
+        {
+          "bytes": "0b058f800000",
+          "case": "image-5",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8fe3"
+        },
+        {
+          "bytes": "0b05ac7f0000",
+          "case": "image-6",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x90c6"
+        },
+        {
+          "bytes": "0b05c57e0000",
+          "case": "image-7",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x91ad"
+        },
+        {
+          "bytes": "0b057b900000",
+          "case": "readonly-0",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x9267"
+        },
+        {
+          "bytes": "0b05d58f0000",
+          "case": "readonly-1",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x9325"
+        },
+        {
+          "bytes": "0b05338f0000",
+          "case": "readonly-2",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x93df"
+        },
+        {
+          "bytes": "0b058d8e0000",
+          "case": "readonly-3",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x949d"
+        },
+        {
+          "bytes": "0b05eb8d0000",
+          "case": "readonly-4",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x9557"
+        },
+        {
+          "bytes": "0b05458d0000",
+          "case": "readonly-5",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x9615"
+        },
+        {
+          "bytes": "0b05a38c0000",
+          "case": "readonly-6",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x96cf"
+        },
+        {
+          "bytes": "0b05fd8b0000",
+          "case": "readonly-7",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x978d"
+        }
+      ]
+    },
+    "release/and32mi": {
+      "root_rva": "0x1580",
+      "sha256": "45274183abbab39a718cea855a42b719a23a8b09b32525531ff48eda28356d40",
+      "sites": [
+        {
+          "bytes": "81a424d000000000000000",
+          "case": "stack-0",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1717"
+        },
+        {
+          "bytes": "81a424d0000000ffff0000",
+          "case": "stack-1",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1804"
+        },
+        {
+          "bytes": "81a424d0000000ffff0000",
+          "case": "stack-2",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x18ed"
+        },
+        {
+          "bytes": "81a424d0000000ffffffff",
+          "case": "stack-3",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x19da"
+        },
+        {
+          "bytes": "81a424d000000000000080",
+          "case": "stack-4",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1ac3"
+        },
+        {
+          "bytes": "81a424d000000003000000",
+          "case": "stack-5",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1bb0"
+        },
+        {
+          "bytes": "81a424d000000001000000",
+          "case": "stack-6",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1c99"
+        },
+        {
+          "bytes": "81a424d0000000f0ffffff",
+          "case": "stack-7",
+          "opcode": "AND32mi",
+          "route": "stack",
+          "rva": "0x1d86"
+        },
+        {
+          "bytes": "8125a0f1000000000000",
+          "case": "image-0",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x1e6e"
+        },
+        {
+          "bytes": "8125b5f00000ffff0000",
+          "case": "image-1",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x1f59"
+        },
+        {
+          "bytes": "8125ceef0000ffff0000",
+          "case": "image-2",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x2040"
+        },
+        {
+          "bytes": "8125e3ee0000ffffffff",
+          "case": "image-3",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x212b"
+        },
+        {
+          "bytes": "8125fced000000000080",
+          "case": "image-4",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x2212"
+        },
+        {
+          "bytes": "812511ed000003000000",
+          "case": "image-5",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x22fd"
+        },
+        {
+          "bytes": "81252aec000001000000",
+          "case": "image-6",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x23e4"
+        },
+        {
+          "bytes": "81253feb0000f0ffffff",
+          "case": "image-7",
+          "opcode": "AND32mi",
+          "route": "image",
+          "rva": "0x24cf"
+        }
+      ]
+    },
+    "release/cmp32mi": {
+      "root_rva": "0x44a4",
+      "sha256": "423f1e65e0d4fd97cfd10c4d34dfafe785ec59c612d9de010d7776c58485b693",
+      "sites": [
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-0",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x46c7"
+        },
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-1",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x47b4"
+        },
+        {
+          "bytes": "81bc24d0000000f0ff0000",
+          "case": "stack-2",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x489d"
+        },
+        {
+          "bytes": "81bc24d000000000000000",
+          "case": "stack-3",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x498a"
+        },
+        {
+          "bytes": "81bc24d0000000ffffffff",
+          "case": "stack-4",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4a73"
+        },
+        {
+          "bytes": "81bc24d000000000000080",
+          "case": "stack-5",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4b60"
+        },
+        {
+          "bytes": "81bc24d000000001000000",
+          "case": "stack-6",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4c49"
+        },
+        {
+          "bytes": "81bc24d0000000ffffffff",
+          "case": "stack-7",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4d36"
+        },
+        {
+          "bytes": "81bc24d000000078563412",
+          "case": "stack-8",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4e1f"
+        },
+        {
+          "bytes": "81bc24d000000001000000",
+          "case": "stack-9",
+          "opcode": "CMP32mi",
+          "route": "stack",
+          "rva": "0x4f0c"
+        },
+        {
+          "bytes": "813d4ac00000f0ff0000",
+          "case": "image-0",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x4ff4"
+        },
+        {
+          "bytes": "813d5fbf0000f0ff0000",
+          "case": "image-1",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x50df"
+        },
+        {
+          "bytes": "813d78be0000f0ff0000",
+          "case": "image-2",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x51c6"
+        },
+        {
+          "bytes": "813d8dbd000000000000",
+          "case": "image-3",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x52b1"
+        },
+        {
+          "bytes": "813da6bc0000ffffffff",
+          "case": "image-4",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5398"
+        },
+        {
+          "bytes": "813dbbbb000000000080",
+          "case": "image-5",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5483"
+        },
+        {
+          "bytes": "813dd4ba000001000000",
+          "case": "image-6",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x556a"
+        },
+        {
+          "bytes": "813de9b90000ffffffff",
+          "case": "image-7",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5655"
+        },
+        {
+          "bytes": "813d02b9000078563412",
+          "case": "image-8",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x573c"
+        },
+        {
+          "bytes": "813d17b8000001000000",
+          "case": "image-9",
+          "opcode": "CMP32mi",
+          "route": "image",
+          "rva": "0x5827"
+        },
+        {
+          "bytes": "813d19c80000f0ff0000",
+          "case": "readonly-0",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x58e5"
+        },
+        {
+          "bytes": "813d6fc70000f0ff0000",
+          "case": "readonly-1",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x59a7"
+        },
+        {
+          "bytes": "813dc9c60000f0ff0000",
+          "case": "readonly-2",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5a65"
+        },
+        {
+          "bytes": "813d1fc6000000000000",
+          "case": "readonly-3",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5b27"
+        },
+        {
+          "bytes": "813d79c50000ffffffff",
+          "case": "readonly-4",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5be5"
+        },
+        {
+          "bytes": "813dcfc4000000000080",
+          "case": "readonly-5",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5ca7"
+        },
+        {
+          "bytes": "813d29c4000001000000",
+          "case": "readonly-6",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5d65"
+        },
+        {
+          "bytes": "813d7fc30000ffffffff",
+          "case": "readonly-7",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5e27"
+        },
+        {
+          "bytes": "813dd9c2000078563412",
+          "case": "readonly-8",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5ee5"
+        },
+        {
+          "bytes": "813d2fc2000001000000",
+          "case": "readonly-9",
+          "opcode": "CMP32mi",
+          "route": "readonly",
+          "rva": "0x5fa7"
+        }
+      ]
+    },
+    "release/cmp32mr": {
+      "root_rva": "0x2788",
+      "sha256": "c087685a11cbe2ce5bb196d692c75ca1f2fe3948c2070a47d5acbf70d2a05b48",
+      "sites": [
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-0",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x29ab"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-1",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2a94"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-2",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2b79"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-3",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2c62"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-4",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2d47"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-5",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2e30"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-6",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2f15"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-7",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x2ffe"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-8",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x30e3"
+        },
+        {
+          "bytes": "398424d0000000",
+          "case": "stack-9",
+          "opcode": "CMP32mr",
+          "route": "stack",
+          "rva": "0x31cc"
+        },
+        {
+          "bytes": "39057add0000",
+          "case": "image-0",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x32b0"
+        },
+        {
+          "bytes": "390593dc0000",
+          "case": "image-1",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3397"
+        },
+        {
+          "bytes": "3905b0db0000",
+          "case": "image-2",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x347a"
+        },
+        {
+          "bytes": "3905c9da0000",
+          "case": "image-3",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3561"
+        },
+        {
+          "bytes": "3905e6d90000",
+          "case": "image-4",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3644"
+        },
+        {
+          "bytes": "3905ffd80000",
+          "case": "image-5",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x372b"
+        },
+        {
+          "bytes": "39051cd80000",
+          "case": "image-6",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x380e"
+        },
+        {
+          "bytes": "390535d70000",
+          "case": "image-7",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x38f5"
+        },
+        {
+          "bytes": "390552d60000",
+          "case": "image-8",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x39d8"
+        },
+        {
+          "bytes": "39056bd50000",
+          "case": "image-9",
+          "opcode": "CMP32mr",
+          "route": "image",
+          "rva": "0x3abf"
+        },
+        {
+          "bytes": "390599e40000",
+          "case": "readonly-0",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3b79"
+        },
+        {
+          "bytes": "3905f3e30000",
+          "case": "readonly-1",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3c37"
+        },
+        {
+          "bytes": "390551e30000",
+          "case": "readonly-2",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3cf1"
+        },
+        {
+          "bytes": "3905abe20000",
+          "case": "readonly-3",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3daf"
+        },
+        {
+          "bytes": "390509e20000",
+          "case": "readonly-4",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3e69"
+        },
+        {
+          "bytes": "390563e10000",
+          "case": "readonly-5",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3f27"
+        },
+        {
+          "bytes": "3905c1e00000",
+          "case": "readonly-6",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x3fe1"
+        },
+        {
+          "bytes": "39051be00000",
+          "case": "readonly-7",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x409f"
+        },
+        {
+          "bytes": "390579df0000",
+          "case": "readonly-8",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x4159"
+        },
+        {
+          "bytes": "3905d3de0000",
+          "case": "readonly-9",
+          "opcode": "CMP32mr",
+          "route": "readonly",
+          "rva": "0x4217"
+        }
+      ]
+    },
+    "release/cmp64mi32": {
+      "root_rva": "0x6238",
+      "sha256": "0eb10a7bd5451fdd37af663de0b887400efb72ec4f2a435415595a20e88f24eb",
+      "sites": [
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-0",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x645b"
+        },
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-1",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6549"
+        },
+        {
+          "bytes": "4881bc24d0000000af150000",
+          "case": "stack-2",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6633"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-3",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6721"
+        },
+        {
+          "bytes": "4881bc24d000000000000080",
+          "case": "stack-4",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x680b"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-5",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x68f9"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-6",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x69e3"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-7",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6ad1"
+        },
+        {
+          "bytes": "4881bc24d0000000ffffffff",
+          "case": "stack-8",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6bbb"
+        },
+        {
+          "bytes": "4881bc24d000000001000000",
+          "case": "stack-9",
+          "opcode": "CMP64mi32",
+          "route": "stack",
+          "rva": "0x6ca9"
+        },
+        {
+          "bytes": "48813dc3a20000af150000",
+          "case": "image-0",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x6d92"
+        },
+        {
+          "bytes": "48813dd7a10000af150000",
+          "case": "image-1",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x6e7e"
+        },
+        {
+          "bytes": "48813defa00000af150000",
+          "case": "image-2",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x6f66"
+        },
+        {
+          "bytes": "48813d03a00000ffffffff",
+          "case": "image-3",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x7052"
+        },
+        {
+          "bytes": "48813d1b9f000000000080",
+          "case": "image-4",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x713a"
+        },
+        {
+          "bytes": "48813d2f9e000001000000",
+          "case": "image-5",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x7226"
+        },
+        {
+          "bytes": "48813d479d000001000000",
+          "case": "image-6",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x730e"
+        },
+        {
+          "bytes": "48813d5b9c0000ffffffff",
+          "case": "image-7",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x73fa"
+        },
+        {
+          "bytes": "48813d739b0000ffffffff",
+          "case": "image-8",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x74e2"
+        },
+        {
+          "bytes": "48813d879a000001000000",
+          "case": "image-9",
+          "opcode": "CMP64mi32",
+          "route": "image",
+          "rva": "0x75ce"
+        },
+        {
+          "bytes": "48813d60ab0000af150000",
+          "case": "readonly-0",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x768d"
+        },
+        {
+          "bytes": "48813db5aa0000af150000",
+          "case": "readonly-1",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7750"
+        },
+        {
+          "bytes": "48813d0eaa0000af150000",
+          "case": "readonly-2",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x780f"
+        },
+        {
+          "bytes": "48813d63a90000ffffffff",
+          "case": "readonly-3",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x78d2"
+        },
+        {
+          "bytes": "48813dbca8000000000080",
+          "case": "readonly-4",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7991"
+        },
+        {
+          "bytes": "48813d11a8000001000000",
+          "case": "readonly-5",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7a54"
+        },
+        {
+          "bytes": "48813d6aa7000001000000",
+          "case": "readonly-6",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7b13"
+        },
+        {
+          "bytes": "48813dbfa60000ffffffff",
+          "case": "readonly-7",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7bd6"
+        },
+        {
+          "bytes": "48813d18a60000ffffffff",
+          "case": "readonly-8",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7c95"
+        },
+        {
+          "bytes": "48813d6da5000001000000",
+          "case": "readonly-9",
+          "opcode": "CMP64mi32",
+          "route": "readonly",
+          "rva": "0x7d58"
+        }
+      ]
+    },
+    "release/or32rm": {
+      "root_rva": "0x7fea",
+      "sha256": "19a98acf2c5568b143c8d87284528707ce853368258237033f12fcff3dde671b",
+      "sites": [
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-0",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x81d1"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-1",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x82ba"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-2",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x839f"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-3",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x8488"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-4",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x856d"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-5",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x8656"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-6",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x873b"
+        },
+        {
+          "bytes": "0b8424d0000000",
+          "case": "stack-7",
+          "opcode": "OR32rm",
+          "route": "stack",
+          "rva": "0x8824"
+        },
+        {
+          "bytes": "0b056a870000",
+          "case": "image-0",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8908"
+        },
+        {
+          "bytes": "0b0583860000",
+          "case": "image-1",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x89ef"
+        },
+        {
+          "bytes": "0b05a0850000",
+          "case": "image-2",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8ad2"
+        },
+        {
+          "bytes": "0b05b9840000",
+          "case": "image-3",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8bb9"
+        },
+        {
+          "bytes": "0b05d6830000",
+          "case": "image-4",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8c9c"
+        },
+        {
+          "bytes": "0b05ef820000",
+          "case": "image-5",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8d83"
+        },
+        {
+          "bytes": "0b050c820000",
+          "case": "image-6",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8e66"
+        },
+        {
+          "bytes": "0b0525810000",
+          "case": "image-7",
+          "opcode": "OR32rm",
+          "route": "image",
+          "rva": "0x8f4d"
+        },
+        {
+          "bytes": "0b05db920000",
+          "case": "readonly-0",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x9007"
+        },
+        {
+          "bytes": "0b0535920000",
+          "case": "readonly-1",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x90c5"
+        },
+        {
+          "bytes": "0b0593910000",
+          "case": "readonly-2",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x917f"
+        },
+        {
+          "bytes": "0b05ed900000",
+          "case": "readonly-3",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x923d"
+        },
+        {
+          "bytes": "0b054b900000",
+          "case": "readonly-4",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x92f7"
+        },
+        {
+          "bytes": "0b05a58f0000",
+          "case": "readonly-5",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x93b5"
+        },
+        {
+          "bytes": "0b05038f0000",
+          "case": "readonly-6",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x946f"
+        },
+        {
+          "bytes": "0b055d8e0000",
+          "case": "readonly-7",
+          "opcode": "OR32rm",
+          "route": "readonly",
+          "rva": "0x952d"
+        }
+      ]
+    }
+  },
+  "observer_sha256": "ca941f67b1538baffef3a9d5955f1c25e04c3d842012e7cc3df5d3530a79d6e5",
+  "schema": "forge.a1cpu2-inventory.v1",
+  "source_sha256": "844a9a90e2cfd8180a2c8c48377f5459093ac2cdd7645c4ce7ba6461af3f47d0",
+  "workloads": {
+    "Debug": {
+      "graph_and_bytes": "all original sites, bytes, calls and edges identical; only five classifier dispositions changed",
+      "ledger_sha256": "8ca9d497c0b2dfcdab10f087e0f0796d56a55130c120aa0519f792753fa2f647",
+      "new_form_sites": [
+        {
+          "bytes": "3945fc",
+          "edges": "0x15db",
+          "opcode": "CMP32mr",
+          "operands": "cmp DWORD PTR [rbp-0x4],eax",
+          "rva": "0x15d8"
+        },
+        {
+          "bytes": "816510ffff0000",
+          "edges": "0x19c3",
+          "opcode": "AND32mi",
+          "operands": "and DWORD PTR [rbp+0x10],0xffff",
+          "rva": "0x19bc"
+        },
+        {
+          "bytes": "817d10f0ff0000",
+          "edges": "0x19de",
+          "opcode": "CMP32mi",
+          "operands": "cmp DWORD PTR [rbp+0x10],0xfff0",
+          "rva": "0x19d7"
+        },
+        {
+          "bytes": "817dfcf0ff0000",
+          "edges": "0x19f4",
+          "opcode": "CMP32mi",
+          "operands": "cmp DWORD PTR [rbp-0x4],0xfff0",
+          "rva": "0x19ed"
+        },
+        {
+          "bytes": "0b4510",
+          "edges": "0x1a06",
+          "opcode": "OR32rm",
+          "operands": "or eax,DWORD PTR [rbp+0x10]",
+          "rva": "0x1a03"
+        },
+        {
+          "bytes": "817d10f0ff0000",
+          "edges": "0x1a5c",
+          "opcode": "CMP32mi",
+          "operands": "cmp DWORD PTR [rbp+0x10],0xfff0",
+          "rva": "0x1a55"
+        },
+        {
+          "bytes": "0b4510",
+          "edges": "0x1a8e",
+          "opcode": "OR32rm",
+          "operands": "or eax,DWORD PTR [rbp+0x10]",
+          "rva": "0x1a8b"
+        },
+        {
+          "bytes": "48817d20af150000",
+          "edges": "0x1c69",
+          "opcode": "CMP64mi32",
+          "operands": "cmp QWORD PTR [rbp+0x20],0x15af",
+          "rva": "0x1c61"
+        },
+        {
+          "bytes": "0b4510",
+          "edges": "0x1e77",
+          "opcode": "OR32rm",
+          "operands": "or eax,DWORD PTR [rbp+0x10]",
+          "rva": "0x1e74"
+        }
+      ],
+      "root_rva": "0x1530",
+      "selected_sites": 415,
+      "sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+      "unrecognized_after": 0,
+      "unrecognized_before": 9
+    },
+    "Release": {
+      "graph_and_bytes": "all original sites, bytes, calls and edges identical; only five classifier dispositions changed",
+      "ledger_sha256": "23db7b685c2792b03a09efe2bb01b34913f58360a609627fc9facd45405f2b0a",
+      "new_form_sites": [],
+      "root_rva": "0x1530",
+      "selected_sites": 309,
+      "sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+      "unrecognized_after": 0,
+      "unrecognized_before": 0
+    }
+  }
+}

@@ -614,3 +614,64 @@ read_second_pointer:
     addq $40, %rsp
     ret
     .seh_endproc
+
+# Exact A1.CPU.2 managed access probes. The post-store executes only on success.
+probe memory_and32mi
+    movq %rdx, 8(%rsp)
+    movl %edx, %eax
+    .byte 0x81, 0x21
+    .long 0xffff
+    movl (%rcx), %eax
+    movq %rdx, 16(%rsp)
+    # Define all flags after the access; this owner observes memory, not target flags.
+    cmpq %rdx, %rdx
+    ret
+    .seh_endproc
+
+probe memory_cmp32mr
+    movq %rdx, 8(%rsp)
+    movl %edx, %eax
+    cmpl %edx, (%rcx)
+    setb %al
+    movzbl %al, %eax
+    movq %rdx, 16(%rsp)
+    # Define all flags after the access; this owner observes memory, not target flags.
+    cmpq %rdx, %rdx
+    ret
+    .seh_endproc
+
+probe memory_cmp32mi
+    movq %rdx, 8(%rsp)
+    movl %edx, %eax
+    .byte 0x81, 0x39
+    .long 0xfff0
+    setb %al
+    movzbl %al, %eax
+    movq %rdx, 16(%rsp)
+    # Define all flags after the access; this owner observes memory, not target flags.
+    cmpq %rdx, %rdx
+    ret
+    .seh_endproc
+
+probe memory_cmp64mi32
+    movq %rdx, 8(%rsp)
+    movl %edx, %eax
+    .byte 0x48, 0x81, 0x39
+    .long 0x15af
+    setb %al
+    movzbl %al, %eax
+    movq %rdx, 16(%rsp)
+    # Define all flags after the access; this owner observes memory, not target flags.
+    cmpq %rdx, %rdx
+    ret
+    .seh_endproc
+
+probe memory_or32rm
+    movq %rdx, 8(%rsp)
+    movl %edx, %eax
+    orl (%rcx), %eax
+    movq %rdx, 16(%rsp)
+    # Define all flags after the access; this owner observes memory, not target flags.
+    cmpq %rdx, %rdx
+    ret
+    .seh_endproc

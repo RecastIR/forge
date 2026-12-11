@@ -1,0 +1,128 @@
+{
+  "schema": "forge.a1cpu2-local-resources.v1",
+  "measured_utc": "2026-12-11T03:16:47Z",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.18.64",
+    "available_cpus": 5,
+    "memory_limit_bytes": "17179869184"
+  },
+  "hosted_allocations": 0,
+  "native_experiments": 0,
+  "native_retries": 0,
+  "native_windows_executions": 0,
+  "native_macos_executions": 0,
+  "ordinary_supplemental_projections": 11440,
+  "final_core_ctest_seconds": 64.72,
+  "compilation_summary_ctest_seconds": 12.52,
+  "core_sanitizer_updated_contract_seconds": 5.92,
+  "runtime_memory_ctest_seconds": 33.41,
+  "managed_attempts": [
+    {
+      "report": "managed-boundary-report.json",
+      "status": "failed",
+      "elapsed_seconds": 64.42733777700005,
+      "tests": {
+        "selected_methods": [
+          "test_memory_event_qualification"
+        ],
+        "run": 1,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": false
+      },
+      "retained_bytes": 192003663
+    },
+    {
+      "report": "managed-final-report.json",
+      "status": "failed",
+      "elapsed_seconds": 65.60271529499983,
+      "tests": {
+        "selected_methods": [
+          "test_memory_event_qualification"
+        ],
+        "run": 1,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0,
+        "passed": false
+      },
+      "retained_bytes": 192005172
+    },
+    {
+      "report": "managed-published-report.json",
+      "status": "failed",
+      "elapsed_seconds": 58.047540260000005,
+      "tests": {
+        "selected_methods": [
+          "test_memory_event_qualification"
+        ],
+        "run": 1,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": false
+      },
+      "retained_bytes": 192004263
+    },
+    {
+      "report": "managed-report.json",
+      "status": "failed",
+      "elapsed_seconds": 6.160991130999946,
+      "tests": {},
+      "retained_bytes": 99145
+    },
+    {
+      "report": "managed-xml-report.json",
+      "status": "failed",
+      "elapsed_seconds": 58.172753792999856,
+      "tests": {
+        "selected_methods": [
+          "test_memory_event_qualification"
+        ],
+        "run": 1,
+        "failures": 14,
+        "errors": 0,
+        "skipped": 0,
+        "passed": false
+      },
+      "retained_bytes": 192016982
+    }
+  ],
+  "unmeasured": [
+    "Whole-task wall clock",
+    "Whole-task CPU and peak RSS",
+    "Docker daemon CPU and peak RSS",
+    "Total network traffic"
+  ],
+  "disk": {
+    "capacity": 33770192896,
+    "used": 15652311040,
+    "free": 16383119360
+  },
+  "downloads": [
+    {
+      "name": "LLVM-23.1.5-Linux-X64.tar.zst",
+      "bytes": 1198896522,
+      "sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065"
+    },
+    {
+      "name": "go1.27.4.linux-amd64.tar.gz",
+      "bytes": 70680823,
+      "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+    }
+  ],
+  "fixture_image": {
+    "id": "sha256:fe8fa28f5ca0082731c35cc97b9ec06f8d150c34e6f0ba54783d0eeafcd160e5",
+    "same_committed_toolchain": "unchanged fixture_images owner; no Wine runtime image built"
+  },
+  "archive": {
+    "files": 5071,
+    "uncompressed_bytes": 248350957,
+    "compressed_bytes": 4413580,
+    "packaging_seconds": 60.61
+  },
+  "compilation_summary_verbose_repeat_seconds": 12.07
+}

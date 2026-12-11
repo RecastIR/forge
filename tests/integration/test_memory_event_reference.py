@@ -203,12 +203,12 @@ class PureReferenceControls(unittest.TestCase):
     def test_missing_or_incompatible_reader_is_structured_unavailable(self):
         with tempfile.TemporaryDirectory() as directory:
             reader = Path(directory) / "readobj"
-            absent = reference.capture(directory, reader)
+            absent = reference.capture(directory, reader, memory_operands=False)
             self.assertEqual(reference.validate_capture(absent)["status"], "unavailable")
             self.assertEqual(absent["preparation"]["failure"]["kind"], "os-error")
             reader.write_text(f"#!{sys.executable}\nprint('LLVM version 0.0.0')\n")
             reader.chmod(0o700)
-            incompatible = reference.capture(directory, reader)
+            incompatible = reference.capture(directory, reader, memory_operands=False)
             self.assertEqual(reference.validate_capture(incompatible)["status"], "unavailable")
             self.assertEqual(incompatible["preparation"]["failure"]["kind"], "incompatible-reader")
         for record in (absent, incompatible):
@@ -261,15 +261,15 @@ class CaptureOutcomeControls(unittest.TestCase):
         cls.directory = tempfile.TemporaryDirectory()
         cls.fixtures, _ = retained_fixtures(cls.directory.name)
         cls.readobj = reference_readobj()
-        cls.completed = reference.capture(cls.fixtures, cls.readobj)
+        cls.completed = reference.capture(cls.fixtures, cls.readobj, memory_operands=False)
 
     @classmethod
     def tearDownClass(cls):
         cls.directory.cleanup()
 
     def test_actual_mutated_execution_retains_prefix_and_later_cases(self):
-        record = reference.capture(self.fixtures, self.readobj, testing_control=reference.TESTING_CONTROL)
-        validated = reference.validate_capture(record, required_schema=reference.SCHEMA)
+        record = reference.capture(self.fixtures, self.readobj, memory_operands=False, testing_control=reference.TESTING_CONTROL)
+        validated = reference.validate_capture(record, required_schema=reference.PRE_MEMORY_SCHEMA)
         index = next(i for i, row in enumerate(record["cases"]) if row["id"] == f"prior-store-{VALUE}-1")
         self.assertTrue(all(row["status"] == "completed" for row in record["cases"][:index]))
         wrong = record["cases"][index]
@@ -284,7 +284,7 @@ class CaptureOutcomeControls(unittest.TestCase):
 
     def test_unavailable_before_execution_has_no_observations(self):
         with patch.dict(sys.modules, {"unicorn": None}):
-            record = reference.capture(self.fixtures, self.readobj)
+            record = reference.capture(self.fixtures, self.readobj, memory_operands=False)
         self.assertEqual(reference.validate_capture(record)["status"], "unavailable")
         self.assertEqual(record["preparation"]["failure"]["kind"], "missing-module")
         self.assertTrue(all(row["status"] == "unavailable" and row["observation"] is None
@@ -303,7 +303,7 @@ class CaptureOutcomeControls(unittest.TestCase):
             return query(engine, what)
 
         with patch.object(uc.Uc, "query", timeout_on_third):
-            record = reference.capture(self.fixtures, self.readobj)
+            record = reference.capture(self.fixtures, self.readobj, memory_operands=False)
         self.assertEqual(reference.validate_capture(record)["status"], "failed")
         self.assertEqual([row["status"] for row in record["cases"][:3]], ["completed", "completed", "timeout"])
         timed_out = record["cases"][2]
@@ -328,7 +328,7 @@ class CaptureOutcomeControls(unittest.TestCase):
                 raise KeyboardInterrupt("synthetic interruption after completed observations")
 
         with self.assertRaises(KeyboardInterrupt):
-            reference.capture(self.fixtures, self.readobj, checkpoint=stop_after_three)
+            reference.capture(self.fixtures, self.readobj, memory_operands=False, checkpoint=stop_after_three)
         record = snapshots[-1]
         self.assertEqual(reference.validate_capture(record)["status"], "missing")
         self.assertTrue(all(row["status"] == "completed" for row in record["cases"][:3]))
@@ -354,7 +354,7 @@ class CaptureOutcomeControls(unittest.TestCase):
                     return execute(*args, **kwargs)
 
                 with patch.object(reference, "execute", fail_third):
-                    record = reference.capture(self.fixtures, self.readobj, checkpoint=snapshots.append)
+                    record = reference.capture(self.fixtures, self.readobj, memory_operands=False, checkpoint=snapshots.append)
                 self.assertEqual(reference.validate_capture(record)["status"], "failed")
                 self.assertEqual(reference.validate_capture(snapshots[-1])["status"], "failed")
                 self.assertEqual(count, 22)
@@ -374,7 +374,7 @@ class CaptureOutcomeControls(unittest.TestCase):
                         reference.validate_capture(malformed)
 
     def test_wrong_aggregate_and_missing_outcomes_do_not_qualify(self):
-        mismatch = reference.capture(self.fixtures, self.readobj, testing_control=reference.TESTING_CONTROL)
+        mismatch = reference.capture(self.fixtures, self.readobj, memory_operands=False, testing_control=reference.TESTING_CONTROL)
         mismatch["status"] = "passed"
         with self.assertRaisesRegex(ValueError, "aggregate"):
             reference.validate_capture(mismatch)
@@ -397,7 +397,7 @@ class CaptureOutcomeControls(unittest.TestCase):
     def test_source_applicability_is_supplied_not_inferred_from_current_files(self):
         with patch.object(reference, "identity", side_effect=AssertionError("current working bytes are not historical provenance")):
             result = reference.validate_capture(self.completed, expected_sources=self.completed["sources"],
-                                                required_schema=reference.SCHEMA)
+                                                required_schema=reference.PRE_MEMORY_SCHEMA)
         self.assertEqual(result["status"], "passed")
         incomplete = dict(self.completed["sources"])
         incomplete.pop("tests/fixtures/provider_pair.py")
@@ -413,9 +413,33 @@ class CaptureReplayControls(unittest.TestCase):
 
     def test_complete_execution_and_formula_matrix_replays(self):
         result = validate_capture(self.record)
-        self.assertEqual((result["status"], result["cases"], result["executed_mutations"]), ("passed", 17, 5))
-        self.assertEqual(set(result["families"]),
-                         {"scalar-faults", "exact-width", "prior-store", "rep-progress", "crossing-rejection"})
+        self.assertEqual((result["status"], result["cases"], result["executed_mutations"]), ("passed", 31 if self.record["schema"] == reference.SCHEMA else 17, 5))
+        families = {"scalar-faults", "exact-width", "prior-store", "rep-progress", "crossing-rejection"}
+        if self.record["schema"] == reference.SCHEMA:
+            families.update("memory-" + form for form in reference.MEMORY_FORMS)
+        self.assertEqual(set(result["families"]), families)
+
+    def test_memory_forms_cannot_reuse_old_scope_or_wrong_effects(self):
+        if self.record["schema"] != reference.SCHEMA:
+            self.skipTest("new memory-operand capture not supplied")
+        for index, row in enumerate(self.record["cases"]):
+            if not row["id"].startswith("memory-"):
+                continue
+            for field in ("result", "stack_window", "data_regions"):
+                changed = copy.deepcopy(self.record)
+                observed = changed["cases"][index]["observation"]
+                if field == "result":
+                    observed[field] ^= 1
+                elif field == "stack_window":
+                    observed[field] = "ff" + observed[field][2:]
+                else:
+                    observed[field][0] = "ff" + observed[field][0][2:]
+                with self.subTest(case=row["id"], field=field), self.assertRaises(ValueError):
+                    validate_capture(changed)
+        downgraded = copy.deepcopy(self.record)
+        downgraded["schema"] = reference.PRE_MEMORY_SCHEMA
+        with self.assertRaises(ValueError):
+            validate_capture(downgraded)
 
     def test_missing_reordered_and_duplicated_inputs_are_rejected(self):
         missing = copy.deepcopy(self.record)

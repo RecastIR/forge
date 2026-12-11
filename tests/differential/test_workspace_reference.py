@@ -27,7 +27,7 @@ class WorkspaceReference(unittest.TestCase):
         for config, row in self.receipt['configurations'].items():
             folder = fixture.inputs / config
             (folder / options['binary']).write_bytes(('synthetic workspace ' + config).encode())
-            row['inputs'] = imul.inputs(folder, options['binary'])
+            row['inputs'] = imul.inputs(folder, binary=options['binary'])
             row['lifecycle']['command'] = ['C:/fixtures/' + options['binary']]
             for stream in ('stdout', 'stderr'):
                 data = manifest['expected'][stream].encode()

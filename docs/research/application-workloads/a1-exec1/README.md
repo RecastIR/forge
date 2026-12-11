@@ -1,6 +1,12 @@
 # A1.EXEC.1 selected-root workspace candidate
 
-**Disposition: blocked after the third authorized ordinary run.** GitHub cancelled
+**Disposition: merge conflicts resolved; integrated observer contracts await review.**
+Accepted main `4f6690db7b742966c0aa8b4ab2b79e0f8349161c` now supplies the qualified
+CPU2 forms. The [main reconciliation](main-reconciliation.md) retains both tasks'
+contracts and evidence and records 29 proposed integration successors without
+activating them. No hosted run or A1.2 execution was launched for this merge.
+
+The third authorized ordinary run remains a historical failure. GitHub cancelled
 Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality
 and independent Windows fixture references passed, but both native differential
 configurations and their mandatory negative-test stage were not run. See the
@@ -22,8 +28,9 @@ remain historical identities, not this candidate's producers.
 Inspected authorities include AGENTS.md, the design/runtime/guest-memory guides,
 function-entry and managed-process contracts, differential/process ownership,
 accepted INT.2 decisions (including INT2-D05), A1.1 contract and A1.2 handoff,
-A1.CPU.1 qualification and CI.5 budgets. No A1.CPU.2 instruction implementation is
-consumed. The exact shared synthetic-test file is the sole explicitly authorized exception.
+A1.CPU.1 qualification and CI.5 budgets. The original candidate consumed no
+A1.CPU.2 instruction implementation; its shared synthetic-test file was the sole
+authorized exception. The current reconciliation consumes CPU2 through accepted main.
 
 ## Exact bounded contract
 
@@ -197,8 +204,9 @@ ordinary/managed acceptance. Actual native macOS ARM64 baseline/O2 observations 
 independent Windows x64 fixture captures passed the first run, whose quality failure
 blocks its acceptance. The second run's Release observations passed, but its failed
 Sanitize stage prevented Debug and aggregate qualification. The corrected third run
-has no Dev/Sanitize native observations because neither job acquired a runner. Debug
-also needs the five A1.CPU.2 forms. A1.2 must then build each
+has no Dev/Sanitize native observations because neither job acquired a runner. The
+five CPU2 forms are now qualified in main; the combined observer's contract review
+and native qualification remain outstanding. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact

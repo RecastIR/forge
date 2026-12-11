@@ -541,6 +541,41 @@
     "harness": "decimal_pairs"
   },
   {
+    "fixture_id": "arithmetic/memory_and32mi",
+    "scope": "function",
+    "export": "memory_and32mi",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/memory_cmp32mr",
+    "scope": "function",
+    "export": "memory_cmp32mr",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/memory_cmp32mi",
+    "scope": "function",
+    "export": "memory_cmp32mi",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/memory_cmp64mi32",
+    "scope": "function",
+    "export": "memory_cmp64mi32",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/memory_or32rm",
+    "scope": "function",
+    "export": "memory_or32rm",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
     "fixture_id": "workspace/checked",
     "scope": "function",
     "export": "workspace_case",

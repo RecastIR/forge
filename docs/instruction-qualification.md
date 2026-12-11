@@ -793,3 +793,37 @@ configuration and build dependency and pass relevant-change controls before
 separate owner approval. D10 accepts investigation, not removal or narrowing of
 current dependencies. No registry migration, validator or CI-gate change is made
 here; required execution and any consumer-specific implementation remain open.
+
+## A1.CPU.2 qualified exact memory operands
+
+The [A1.CPU.2 implementation and acceptance records](research/application-workloads/a1-cpu2/README.md)
+establish five exact instruction claims: `AND32mi`, `CMP32mr`, `CMP32mi`,
+`CMP64mi32` and `OR32rm`. Each requires its own ordinary semantic observations
+and managed-memory obligations. The ordinary hosted gate reopens both existing
+evidence owners and explicitly selects all five instruction IDs. Native Windows
+uses the shared integer reference owner; managed reference v3 retains v1/v2
+interpretation and adds attributable effects for these forms. Missing either owner
+blocks qualification.
+
+The [original transition inventory](research/application-workloads/a1-cpu2/contract-transitions.json)
+retains all historical objects and adds nineteen approved source-bound successors
+and ten new observation contracts. The separately approved
+[follow-up inventory](research/application-workloads/a1-cpu2/followup-transitions.json)
+adds ten immutable managed successors for two regression-test source corrections.
+All 353 objects remain preserved. The
+[second ordinary run](research/application-workloads/a1-cpu2/second-qualification.md)
+failed when Sanitize `guest_process` reached its unchanged 120-second watchdog.
+The missing producer receipt and Debug differential execution left all five
+instruction claims unknown in that run. Passing raw observations did not override
+the failure, which remains retained unchanged.
+
+The maintainer-triggered [third ordinary run](research/application-workloads/a1-cpu2/qualification.md)
+qualified all five exact instruction claims on producer
+`290427658748eb547a7c3d1cd7c9d675f8d0250a`, along with IMUL, the thirteen prior
+ordinary claims and five prior managed claims. Each new form has ten required
+obligations and 68 passing configuration cells. Dev and Sanitize CTest passed
+86/86, including the unchanged process-test watchdog, and required Debug/Release
+baseline/O2 and independent reference evidence passed. The maintainer merge changed
+only research documentation; all observation source bindings and approved objects
+are unchanged. Frozen workload classifier closure and verified ARM64 lowering
+remain separate from application qualification, which is not claimed.

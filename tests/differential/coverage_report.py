@@ -693,7 +693,7 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     return report
 
 
-def ordinary_windows_reference(report, raw_needs, folder, binaries, owner, prefix, case, binary):
+def ordinary_windows_reference(report, raw_needs, folder, binaries, validate, prefix, case, binary):
     """Reopen the additive native reference; ordinary producer validation stays authoritative."""
     try:
         needs = json.loads(raw_needs, object_pairs_hook=unique_keys)
@@ -718,7 +718,7 @@ def ordinary_windows_reference(report, raw_needs, folder, binaries, owner, prefi
                     require(isinstance(value, str), f"{prefix} reference has a malformed artifact identity")
                     other_artifacts.add(value)
         require(artifact not in other_artifacts, f"{prefix} reference reuses another producer artifact")
-        evidence = owner.validate(folder, binaries, report["revision"], run_id, fixture)
+        evidence = validate(folder, binaries, report["revision"], run_id, fixture)
         for config, row in evidence.items():
             matched = [item for item in report["cases"] if item["fixture_id"] == case
                        and item["config"] == config]
@@ -726,26 +726,38 @@ def ordinary_windows_reference(report, raw_needs, folder, binaries, owner, prefi
                     f"{prefix} reference and ordinary target use different PEs")
             row.update(run_id=run_id, artifact_id=artifact, fixture_artifact_id=fixture,
                        source_revision=report["revision"])
-        report[f"{prefix}_windows"] = evidence
+        return evidence
     except INVALID as error:
         report["errors"].append(f"{prefix} native Windows reference: {error}")
         report["gate"] = "failed"
         report["qualification_outcomes"].append(evidence_problem(error, "reference", f"{prefix}_windows"))
 
 
-def imul_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
+def imul_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES, fixture="imul_immediate"):
+    from functools import partial
     from reference import imul
-    ordinary_windows_reference(report, raw_needs, folder, binaries, imul, 'imul',
-                               'arithmetic/imul_immediate', 'imul_immediate.exe')
+
+    prefix = "imul" if fixture == "imul_immediate" else "memory_operands"
+    evidence = ordinary_windows_reference(report, raw_needs, folder, binaries,
+                                          partial(imul.validate, fixture=fixture), prefix,
+                                          "arithmetic/" + fixture, fixture + ".exe")
+    if evidence is not None:
+        if fixture == "imul_immediate":
+            report["imul_windows"] = evidence
+        else:
+            report.setdefault("memory_operands_windows", {})[fixture] = evidence
 
 
 def workspace_windows_reference(report, raw_needs, folder, binaries=diff.BINARIES):
     from reference import workspace_reference
-    ordinary_windows_reference(report, raw_needs, folder, binaries, workspace_reference, 'workspace',
-                               'workspace/checked', 'workspace_checked.exe')
+
+    evidence = ordinary_windows_reference(report, raw_needs, folder, binaries, workspace_reference.validate,
+                                          'workspace', 'workspace/checked', 'workspace_checked.exe')
+    if evidence is not None:
+        report['workspace_windows'] = evidence
 
 
-def hosted_qualification(report, required_claims, base_ref=None, *, hosted=True):
+def hosted_qualification(report, required_claims, base_ref=None, *, hosted=True, memory_receipts=()):
     """Consume the owner's live result and apply the existing named-claim gate.
 
     Keep the selected derived forms, including their obligation details, in the
@@ -757,8 +769,12 @@ def hosted_qualification(report, required_claims, base_ref=None, *, hosted=True)
 
     try:
         require(hosted, "instruction qualification requires fresh --jobs hosted validation")
-        from qualification_evidence import CONFIGURATIONS, load_hosted_cases
+        from qualification_evidence import CONFIGURATIONS, load_hosted_cases, load_memory_cases
         cases, metadata = load_hosted_cases(report)
+        if memory_receipts:
+            memory_cases, memory_metadata = load_memory_cases(memory_receipts, report["revision"], hosted=True)
+            cases.update({name: case for name, case in memory_cases.items() if name.startswith("managed/")})
+            metadata["managed_memory"] = memory_metadata
         previous = previous_baseline(base_ref) if base_ref else None
         result = evaluate(read_qualification(ASSOCIATIONS), cases, CONFIGURATIONS,
                           read_qualification(BASELINE), previous)
@@ -789,7 +805,10 @@ def main():
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="require this exact claim through fresh hosted validation; repeat for each claim")
     parser.add_argument("--workspace-windows", type=Path, help="raw native Windows workspace observations")
+    parser.add_argument("--memory-event-receipt", type=Path, action="append", default=[],
+                        help="reopen a raw managed owner receipt for joint instruction qualification; repeat per native preset")
     parser.add_argument("--imul-windows", type=Path, help="raw native Windows IMUL observation directory")
+    parser.add_argument("--memory-operands-windows", type=Path, help="raw native Windows memory-operand observations")
     args = parser.parse_args()
     run_id = os.environ["FORGE_TEST_RUN_ID"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=diff.SUITE, text=True).strip()
@@ -799,6 +818,10 @@ def main():
             workspace_windows_reference(report, args.jobs, args.workspace_windows)
         if args.imul_windows is not None:
             imul_windows_reference(report, args.jobs, args.imul_windows)
+        if args.memory_operands_windows is not None:
+            from reference.imul import MEMORY_FIXTURES
+            for fixture in MEMORY_FIXTURES:
+                imul_windows_reference(report, args.jobs, args.memory_operands_windows / fixture, fixture=fixture)
     else:
         jobs = {"differential": args.comparison}
         if args.local_jobs:
@@ -813,7 +836,8 @@ def main():
     if qualification_path is not None:
         report["ordinary_gate"] = report["gate"]
         qualification = hosted_qualification(report, args.require_qualified,
-                                             os.environ.get("FORGE_STYLE_BASE"), hosted=args.jobs is not None)
+                                             os.environ.get("FORGE_STYLE_BASE"), hosted=args.jobs is not None,
+                                             memory_receipts=args.memory_event_receipt)
         report["qualification_acceptance"] = qualification["acceptance"]
         if qualification["acceptance"]["status"] == "failed":
             report["errors"].extend(f"instruction qualification: {failure}"
