@@ -104,7 +104,7 @@ def frozen_sources(folder):
         yield native_oracles, host_evidence
 
 
-def candidate(binary, path):
+def candidate(binary, path, *, expected_offset=None):
     run = subprocess.run([binary, "--", path], timeout=30, capture_output=True, check=False)
     if run.returncode == 0:
         if run.stderr:
@@ -127,6 +127,8 @@ def candidate(binary, path):
         if type(offset) is not int or not 0 <= offset <= path.stat().st_size:
             raise ValueError(f"invalid diagnostic offset {offset!r}")
         assert_equal(run.returncode, 4)
+        if expected_offset is not None:
+            assert_equal(offset, expected_offset)
         if code not in {"malformed_xml", "unsupported_encoding", "unsupported_version", "unsupported_dtd"}:
             raise ValueError(f"unexpected XML diagnostic {code!r}")
     else:
@@ -239,26 +241,34 @@ def comparator_controls(facts):
     raise ValueError("duplicate object field reached acceptance")
 
 
-def controls(binary, folder, reader, producer):
+def compare_xml_controls(binary, folder, declared):
     results = []
-    declared = read_json((HERE / "controls.json").read_bytes())
     identifiers = [item["id"] for item in declared]
     if len(identifiers) != len(set(identifiers)):
         raise ValueError("duplicate supplemental control ID")
     for item in declared:
         path = folder / (item["id"] + ".xml")
         path.write_bytes(item["xml"].encode(item.get("encoding", "utf-8")))
-        facts, diagnostic = candidate(binary, path)
-        if "cases" in item:
-            want = document(item["cases"])
-            assert_equal(elementtree_facts(ElementTree.parse(path)), want)
-            assert_equal(facts, want)
-            assert_equal(diagnostic, None)
-        else:
-            assert_equal(diagnostic, {"kind": "xml", "code": item["diagnostic"]})
-            incumbent = call_original(ElementTree.parse, path)
-            assert_equal(incumbent["ok"], item["python_accepts"])
+        try:
+            facts, diagnostic = candidate(binary, path, expected_offset=item.get("byte_offset"))
+            if "cases" in item:
+                want = document(item["cases"])
+                assert_equal(elementtree_facts(ElementTree.parse(path)), want)
+                assert_equal(facts, want)
+                assert_equal(diagnostic, None)
+            else:
+                assert_equal(diagnostic, {"kind": "xml", "code": item["diagnostic"]})
+                incumbent = call_original(ElementTree.parse, path)
+                assert_equal(incumbent["ok"], item["python_accepts"])
+        except (ElementTree.ParseError, ValueError) as error:
+            raise ValueError(f"{item['id']}: {error}") from error
         results.append({"id": item["id"], "disposition": "checked"})
+    return results
+
+
+def controls(binary, folder, reader, producer):
+    declared = read_json((HERE / "controls.json").read_bytes())
+    results = compare_xml_controls(binary, folder, declared)
 
     path = folder / "unreadable.xml"
     path.write_bytes(b"<testsuite/>")
@@ -370,6 +380,11 @@ def compare_all(binary):
             folder.mkdir()
             synthetic, mutants = controls(binary, folder, reader, producer)
             supplemental = compare_supplemental(binary, folder)
+        folder = root / "xml-compatibility"
+        folder.mkdir()
+        xml_compatibility = compare_xml_controls(
+            binary, folder, read_json((HERE / "xml-compatibility-controls.json").read_bytes())
+        )
 
     return {
         "frozen_authority": REPLAY.MANIFEST["baseline_commit"],
@@ -377,6 +392,7 @@ def compare_all(binary):
         "synthetic_controls": synthetic,
         "rejected_comparator_mutants": mutants,
         "a1_cpu2_retained_reports": supplemental,
+        "xml_compatibility_controls": xml_compatibility,
     }
 
 
@@ -396,7 +412,8 @@ def main():
         args.record.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(result['frozen_cases'])} frozen dispositions, {len(result['synthetic_controls'])} synthetic dispositions, "
           f"{len(result['rejected_comparator_mutants'])} rejected comparator mutants, "
-          f"{len(result['a1_cpu2_retained_reports'])} A1.CPU.2 reports")
+          f"{len(result['a1_cpu2_retained_reports'])} A1.CPU.2 reports, "
+          f"{len(result['xml_compatibility_controls'])} XML compatibility controls")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # TOOL.2b validation and qualification applicability
 
+This is the original TOOL.2b validation record. See [TOOL.2b.1 XML compatibility closure](xml-compatibility.md) for the follow-up controls, validation and maintainer dispositions.
+
 ## Reproduce the comparison
 
 From the Forge root, use a checkout containing the frozen Git objects, the durable archives and the executable built by the [offline instructions](README.md).

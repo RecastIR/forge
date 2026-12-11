@@ -1,0 +1,66 @@
+[
+  {
+    "id": "double_quoted_attribute",
+    "purpose": "Literal ]]> in a double-quoted testcase name.",
+    "xml": "<testsuite>\n    <testcase name=\"example]]>variant\" status=\"run\"/>\n</testsuite>",
+    "cases": [
+      {"attributes":{"name":"example]]>variant","status":"run"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {
+    "id": "single_quoted_attribute",
+    "purpose": "The same literal sequence in a single-quoted testcase name.",
+    "xml": "<testsuite><testcase name='example]]>variant' status='run'/></testsuite>",
+    "cases": [
+      {"attributes":{"name":"example]]>variant","status":"run"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {
+    "id": "attribute_references",
+    "purpose": "An entity reference and decimal and hexadecimal character references yield the same attribute value.",
+    "xml": "<testsuite><testcase name='example]]&gt;variant' note='example&#93;&#x5D;&#62;variant'/></testsuite>",
+    "cases": [
+      {"attributes":{"name":"example]]>variant","note":"example]]>variant"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {
+    "id": "attribute_whitespace",
+    "purpose": "Literal tab and CRLF normalize to spaces while ]]> and referenced whitespace survive the attribute reparse.",
+    "xml": "<testsuite><testcase name='pre\t]]>\r\npost&#9;&#13;&#10;'/></testsuite>",
+    "cases": [
+      {"attributes":{"name":"pre ]]> post\t\r\n"},"failure":false,"skipped":false,"error":false,"system_out":null,"system_err":null}
+    ]
+  },
+  {
+    "id": "literal_character_data",
+    "purpose": "Literal ]]> is invalid in ordinary character data, even after a complete testcase.",
+    "xml": "<testsuite><testcase name='first'/><testcase><system-out>example]]>variant</system-out></testcase></testsuite>",
+    "diagnostic": "malformed_xml",
+    "byte_offset": 57,
+    "python_accepts": false
+  },
+  {
+    "id": "cdata_adjacent_text",
+    "purpose": "CDATA delimiters close their sections and adjoining text preserves a decoded ]]> sequence.",
+    "xml": "<testsuite><testcase><system-out>before<![CDATA[<text>]]>after<![CDATA[]]]]>&gt;end</system-out></testcase></testsuite>",
+    "cases": [
+      {"attributes":{},"failure":false,"skipped":false,"error":false,"system_out":"before<text>after]]>end","system_err":null}
+    ]
+  },
+  {
+    "id": "character_data_references",
+    "purpose": "A reference for any character in ]]> allows the decoded sequence in ordinary text.",
+    "xml": "<testsuite><testcase><system-out>one]]&gt;two&#93;]>three]&#x5D;>four]]&#62;end</system-out></testcase></testsuite>",
+    "cases": [
+      {"attributes":{},"failure":false,"skipped":false,"error":false,"system_out":"one]]>two]]>three]]>four]]>end","system_err":null}
+    ]
+  },
+  {
+    "id": "literal_character_data_bom",
+    "purpose": "A BOM and a multibyte attribute precede the malformed text to test offsets in original input bytes.",
+    "xml": "\ufeff<testsuite><testcase name='é'/><testcase><system-out>a]]>b</system-out></testcase></testsuite>",
+    "diagnostic": "malformed_xml",
+    "byte_offset": 57,
+    "python_accepts": false
+  }
+]
