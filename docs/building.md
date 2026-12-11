@@ -234,6 +234,53 @@ deliberately. Start new builds in the named subdirectories. Relocating a
 configured cache retains absolute paths to its former location. The nested
 workflows can run alongside the old files.
 
+## Offline shared-scalar validation
+
+Install the exact **Go 1.27.4** distribution for your host from the
+[official Go downloads](https://go.dev/dl/#go1.27.4), verify its published
+checksum, and put its `bin` directory first on `PATH`. The optional Make target
+supports native Linux and Darwin on amd64 and arm64. It uses a Git checkout,
+Make, a POSIX shell, and `file` to check the executable format and architecture.
+With the pinned Go installation and checkout available, the build can run
+offline. It uses the existing module and a private Go build cache beneath
+`<BUILD_ROOT>/tools/cache`.
+
+From the repository root, set `capture` to the extracted evidence directory and
+build before validating.
+
+```sh
+make tools-shared-scalar &&
+    build/tools/bin/shared-scalar validate --root "$PWD" --evidence "$capture"
+```
+
+`BUILD_ROOT` can be absolute or relative to the repository root. Choose a
+trusted build directory outside the tracked source trees.
+
+```sh
+build_root='build/local tools'
+make tools-shared-scalar BUILD_ROOT="$build_root" &&
+    "$build_root/tools/bin/shared-scalar" validate --root "$PWD" --evidence "$capture"
+```
+
+Reuse the executable for subsequent validations while its sources and pin
+remain applicable. Rebuild when they change. Keep the checkout stable during
+builds, including concurrent invocations. A failed rebuild returns failure and
+retains any previous executable. The `&&` ensures validation only runs after a
+successful build in that command sequence. A retained product still represents
+its earlier build.
+
+Validation checks the captured source digests against the selected root. Replay
+of older evidence may require its matching source snapshot. The validator's
+host and the recorded capture host are separate. For example, a Darwin validator
+can replay applicable Linux evidence, which retains its blocked native
+qualification disposition. `--require-native` prints that report and exits 1.
+
+The existing `go run ./shared-scalar` command in `tools/` remains available and
+continues to serve the existing capture and CI workflows. On an application
+failure it appends `exit status 1` to stderr. The direct executable emits the
+validator's own diagnostic. Ordinary Make and runtime-only builds use their
+existing tool requirements. [Evidence and replay](research/shared-scalar-memory/evidence/README.md#validate-current-v2-evidence) · [Accepted tooling decisions](research/tooling-architecture/roadmap.md#accepted-tool1-scope) · [TOOL.1 observations](research/tooling-architecture/validation.md#tool1-offline-build-and-replay)
+
 ## Lint compilation databases
 
 `make lint` configures the `lint` preset with Unix Makefiles and refreshes
