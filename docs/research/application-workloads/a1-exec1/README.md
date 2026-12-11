@@ -1,11 +1,17 @@
 # A1.EXEC.1 selected-root workspace candidate
 
-**Disposition: integration contracts activated; hosted qualification remains pending.**
+**Disposition: workspace observations pass; ordinary qualification is blocked.**
 Accepted main `4f6690db7b742966c0aa8b4ab2b79e0f8349161c` now supplies the qualified
 CPU2 forms. The [main reconciliation](main-reconciliation.md) retains both tasks'
 contracts and evidence. The [authorized activation](contract-activation.md) installs
 the exact 29 proposed successors and resolves all 13 stale-binding test failures.
-All 17 affected regression groups pass. No hosted run or A1.2 execution was launched.
+All 17 affected regression groups pass. The [fourth ordinary allocation](hosted-qualification-fourth.md)
+tested the integrated producer `28aba557c6a698d7d8940e580544a0a6fefa8b88`.
+Dev and Sanitize each passed 88/88 CTests; all four native workspace variants
+passed and matched actual same-PE Windows observations. Debug `arithmetic/flag_sbb`
+O2 left process-group retirement unconfirmed after an `Operation not permitted`
+probe, so Sanitize and the mandatory regression gate failed. No retry or A1.2
+execution followed; PR #106 remains draft and unmerged.
 
 The third authorized ordinary run remains a historical failure. GitHub cancelled
 Dev and Sanitize before assigning runners, citing macOS ARM64 capacity. Presets/quality
@@ -170,13 +176,16 @@ checked against emitted rows; SizeOfImage alone is never used as proof.
 A second selected base `0x180000000` also emits/verifies and realizes; fixture
 execution checks rebased binding dynamically. The checked entry signature is
 `i64(ptr instance, i64 thread, i64 case, i64 guestVA)`. Release therefore has a
-statically compatible observation route. Neither frozen PE is executed here;
-Debug lowering remains A1.CPU.2's dependency. Original PEs/corpus/Windows driver
+statically compatible observation route. The fourth allocation's supplemental
+static refresh confirmed these extents and baseline/O2 objects at both bases on
+the integrated compiler. Neither frozen PE is executed here; CPU2's five forms
+are now qualified in accepted main, while exact Debug workload comparison remains
+an A1.2 obligation. Original PEs/corpus/Windows driver
 are unchanged. Whole-image CRT imports do not enter the selected zero-import graph.
 
 ## Qualification and A1.2 handoff
 
-[Exact authorized transitions](contract-transitions.json) retain all historical
+[Original authorized transitions](contract-transitions.json) retain all historical
 objects: 19 observation successors and 24 dependent form-digest transitions. The
 qualified IMUL claim, thirteen earlier ordinary claims and five managed claims keep
 their obligations and reference policies. No instruction claim is added for this
@@ -187,18 +196,21 @@ and exact approved digests are in the [hosted record](evidence/hosted-run.json).
 Source matching or a structural pass is not native qualification.
 
 The [second-run record](hosted-qualification-second.md#shared-ownership-and-scheduling)
-lists the eleven actual file overlaps with A1.CPU.2 PR #107 and the existing shared
-synthetic-test correction. Successors are task-scoped `.a1exec1.v1`.
-Before allocation/publication reconcile actual main and the other task's proposals;
-never overwrite its identities or replace this candidate's observations silently.
-The existing CI.5 grouping, execution budgets/watchdog and runner assignments remain.
-All three authorized ordinary runs have settled. Their failed acceptance and actual
-observations are retained separately. Actual main's TOOL.2a research-only merge is
-integrated without changing the 19 approved identities. CPU2 overlapped the second
-run; the third allocation held CPU2 and had no overlapping run. Its exclusive window
-ended at settlement. The later conditional failed-job rerun remains unconsumed:
-the [preflight record](failed-job-rerun-preflight.md) identifies its job-selection
-limitation and the newly queued CPU2 allocation. No fresh allocation is authorized.
+retains the original eleven overlaps with CPU2 and `.a1exec1.v1` successors.
+The subsequent [main reconciliation](main-reconciliation.md) and
+[authorized activation](contract-activation.md) preserve both task histories and
+install exactly 29 `.a1exec1.v2` successors and 29 dependent form transitions.
+All 372 predecessor objects remain; 96 active source bindings match the integrated
+candidate. No instruction obligations or comparison/cleanup rules were weakened.
+
+All four authorized ordinary allocations have settled. Their observations and
+failed acceptance remain separate. CPU2 overlapped the second allocation; the
+third and fourth had no overlapping workflow. The old conditional failed-job
+rerun remains unconsumed and cannot qualify the integrated revision. The fourth
+run used its own separately authorized fresh allocation. No further allocation,
+rerun or implementation correction is authorized. Existing CI.5 grouping,
+execution budgets/watchdogs, runner assignments and all 24 mandatory selections
+remain intact.
 
 A1.2 still requires successful corrective ordinary qualification and all retained
 ordinary/managed acceptance. Actual native macOS ARM64 baseline/O2 observations and
@@ -206,8 +218,12 @@ independent Windows x64 fixture captures passed the first run, whose quality fai
 blocks its acceptance. The second run's Release observations passed, but its failed
 Sanitize stage prevented Debug and aggregate qualification. The corrected third run
 has no Dev/Sanitize native observations because neither job acquired a runner. The
-five CPU2 forms are now qualified in main; the combined observer's contract review
-is complete, while native qualification remains outstanding. A1.2 must then build each
+fourth run supplies complete native/Windows workspace observations, but its Debug
+SBB process-owner failure blocks ordinary acceptance. All 19 current ordinary
+selections fail closed; all five managed selections qualify. The five CPU2 forms
+remain historically qualified in main; this run does not replace their producer.
+The next prerequisite is resolution of the existing process-owner blocker and
+separately authorized successful ordinary qualification. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact
