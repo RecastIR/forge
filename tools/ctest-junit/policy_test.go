@@ -1,0 +1,159 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+)
+
+func ran(name string) testcase {
+	return testcase{Attributes: map[string]string{"name": name, "status": "run"}}
+}
+
+func TestMandatoryCases(t *testing.T) {
+	one := ran("cli")
+	for _, tt := range []struct {
+		label string
+		c     testcase
+		want  string
+	}{
+		{"pass", one, ""},
+		{"absent status", testcase{Attributes: map[string]string{"name": "cli"}}, "missing_status"},
+		{"empty status", testcase{Attributes: map[string]string{"name": "cli", "status": ""}}, "unexpected_status"},
+		{"case sensitive", testcase{Attributes: map[string]string{"name": "cli", "status": "Run"}}, "unexpected_status"},
+		{"failed", testcase{Attributes: one.Attributes, Failure: true}, "failure"},
+		{"skipped", testcase{Attributes: one.Attributes, Skipped: true}, "skipped"},
+		{"error", testcase{Attributes: one.Attributes, Error: true}, "error"},
+	} {
+		if got := tt.c.executionProblem(); got != tt.want {
+			t.Errorf("%s: got %q", tt.label, got)
+		}
+		missing, p := missingOracles([]testcase{tt.c}, []string{"cli"}, "")
+		if p != nil || (len(missing) == 0) != (tt.want == "") {
+			t.Errorf("%s: missing %v, problem %v", tt.label, missing, p)
+		}
+	}
+	cases := []testcase{one, ran("unknown"), one, ran("fixtures")}
+	missing, p := missingOracles(cases, []string{"absent", "fixtures", "cli", "another"}, "")
+	if p != nil || !slices.Equal(missing, []string{"absent", "cli", "another"}) {
+		t.Fatalf("missing order %v, problem %v", missing, p)
+	}
+}
+
+func TestStableEvidence(t *testing.T) {
+	cases, p := scanReport([]byte(`<r><testcase name="native"><system-out>old</system-out><system-err>keep</system-err></testcase>
+    <testcase name="" status="run"/><testcase name="native" status=""><failure/><skipped/><error/><system-out/><system-out>ignore</system-out></testcase>
+    <testcase name="native" status="run"/></r>`), true)
+	if p != nil {
+		t.Fatal(p)
+	}
+	result, problem := projectEvidence(cases, "")
+	if problem != nil {
+		t.Fatal(problem)
+	}
+	rows, err := json.Marshal(result.Cases)
+	if err != nil || string(rows) != `[["","run",false,false,false],["native",null,false,false,false],["native","",true,true,true],["native","run",false,false,false]]` ||
+		!reflect.DeepEqual(result.Behavior, map[string]string{"native": ""}) || !reflect.DeepEqual(result.Stderr, map[string]string{"native": "keep"}) ||
+		!slices.Equal(result.Missing, nativeRequired) {
+		t.Fatalf("evidence %s, %v %v %v (%v)", rows, result.Behavior, result.Stderr, result.Missing, err)
+	}
+}
+
+func TestPolicyPrecedence(t *testing.T) {
+	marker := "prefix" + truncation + "10"
+	out, errCase, other := ran("native"), ran("cli"), ran("other")
+	out.SystemOut = &marker
+	errCase.SystemErr = &marker
+	other.SystemOut = &marker
+	other.Failure = true
+	for _, tt := range []struct {
+		cases           []testcase
+		cli, projection string
+	}{
+		{[]testcase{errCase, {}, out}, "truncated", "missing_name"},
+		{[]testcase{errCase, {}}, "missing_name", "missing_name"},
+		{[]testcase{errCase, out, ran("native")}, "truncated", "truncated"},
+		{[]testcase{other}, "missing_oracles", ""},
+	} {
+		got := checkPolicy(tt.cases, releaseRequired, "")
+		_, p := projectEvidence(tt.cases, "")
+		if got == nil || got.code != tt.cli || (p == nil) != (tt.projection == "") || p != nil && p.code != tt.projection {
+			t.Errorf("got %v / %v, want %s / %s", got, p, tt.cli, tt.projection)
+		}
+	}
+}
+
+func TestPolicyCommand(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "report.xml")
+	var xml strings.Builder
+	for _, name := range releaseRequired {
+		fmt.Fprintf(&xml, `<testcase name="%s" status="run"/>`, name)
+	}
+	for _, tt := range []struct {
+		label, extra string
+		args         []string
+		exit         int
+		contains     string
+	}{
+		{"release", "", []string{"--policy", "--suite", "release", "--root", dir, "--", path}, 0, ""},
+		{"unknown", `<testcase name="x"><failure/></testcase>`, []string{"--policy", "--suite", "release", path}, 0, ""},
+		{"anonymous", `<testcase status="run"/>`, []string{"--policy", "--suite", "release", path}, 1, "testcase[7]"},
+		{"inventory", `<testcase name="lift_general" status="run"/>`, []string{"--policy", "--root", dir, path}, 3, "lift_inventory"},
+		{"invalid suite", "", []string{"--policy", "--suite", "wrong", path}, 2, "usage"},
+		{"projection suite", "", []string{"--evidence", "--suite", "release", path}, 2, "usage"},
+		{"unexpected input", "", []string{"--policy", "--ctest-regex", path}, 2, "usage"},
+		{"missing input", "", []string{"--evidence"}, 2, "usage"},
+	} {
+		if err := os.WriteFile(path, []byte("<r>"+xml.String()+tt.extra+"</r>"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		var out, errOut bytes.Buffer
+		got := run(tt.args, &out, &errOut)
+		if got != tt.exit || out.Len() != 0 || !strings.Contains(errOut.String(), tt.contains) || got == 0 && errOut.Len() != 0 {
+			t.Errorf("%s: exit %d stdout %q stderr %q", tt.label, got, out.String(), errOut.String())
+		}
+	}
+	for _, args := range [][]string{{"--evidence", path}, {"--policy", "--ctest-regex"}} {
+		if got := run(args, failedWriter{}, &bytes.Buffer{}); got != 5 {
+			t.Errorf("write failure %v: exit %d", args, got)
+		}
+	}
+	if got := run([]string{"--policy", path}, &bytes.Buffer{}, failedWriter{}); got != 5 {
+		t.Errorf("diagnostic failure exit %d", got)
+	}
+}
+
+func FuzzMandatory(f *testing.F) {
+	f.Add("run", uint8(0), "ok")
+	f.Add("Run", uint8(7), truncation)
+	f.Fuzz(func(t *testing.T, status string, markers uint8, text string) {
+		c := ran("cli")
+		c.Attributes["status"] = status
+		c.Failure, c.Skipped, c.Error = markers&1 != 0, markers&2 != 0, markers&4 != 0
+		c.SystemOut = &text
+		required := []string{"cli"}
+		before, _ := json.Marshal(c)
+		got := checkPolicy([]testcase{c}, required, "")
+		ok := status == "run" && markers&7 == 0 && !strings.Contains(text, truncation)
+		if (got == nil) != ok {
+			t.Fatalf("single result %v, want pass=%v", got, ok)
+		}
+		duplicated := []testcase{c, c}
+		if checkPolicy(duplicated, required, "") == nil {
+			t.Fatal("duplicate accepted")
+		}
+		a, x := projectEvidence(duplicated, "")
+		b, y := projectEvidence(duplicated, "")
+		after, _ := json.Marshal(c)
+		if !bytes.Equal(before, after) || !reflect.DeepEqual(a, b) || !reflect.DeepEqual(x, y) {
+			t.Fatal("projection mutated facts or was nondeterministic")
+		}
+	})
+}

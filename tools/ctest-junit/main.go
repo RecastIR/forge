@@ -1,8 +1,9 @@
-// ctest-junit reads the observable testcase facts in a CTest JUnit file.
+// ctest-junit reads CTest facts and optionally evaluates experimental oracle policy.
 package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -11,6 +12,8 @@ import (
 
 const schemaVersion = 1
 const usage = "usage: ctest-junit [--] REPORT"
+const policyUsage = "ctest-junit --policy [--suite native|release] [--root DIR] ([--] REPORT | --ctest-regex)\n" +
+	"       ctest-junit --evidence [--root DIR] [--] REPORT"
 
 type report struct {
 	SchemaVersion int        `json:"schema_version"`
@@ -39,6 +42,60 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
 
+type options struct {
+	mode, path, root string
+	required         []string
+	regex            bool
+}
+
+func parseOptions(args []string) (options, error) {
+	var opts options
+	if len(args) > 0 && (args[0] == "--policy" || args[0] == "--evidence") {
+		opts.mode = args[0]
+		flags := flag.NewFlagSet("ctest-junit", flag.ContinueOnError)
+		flags.SetOutput(io.Discard)
+		flags.StringVar(&opts.root, "root", ".", "repository root")
+		suite := "native"
+		if opts.mode == "--policy" {
+			flags.StringVar(&suite, "suite", "native", "native or release")
+			flags.BoolVar(&opts.regex, "ctest-regex", false, "print exact filter")
+		}
+		if err := flags.Parse(args[1:]); err != nil {
+			return options{}, err
+		}
+		switch suite {
+		case "native":
+			opts.required = nativeRequired
+		case "release":
+			opts.required = releaseRequired
+		default:
+			return options{}, fmt.Errorf("unknown suite %q", suite)
+		}
+		if opts.root == "" {
+			return options{}, fmt.Errorf("missing repository root")
+		}
+		args = flags.Args()
+		if opts.regex {
+			if len(args) != 0 {
+				return options{}, fmt.Errorf("--ctest-regex does not accept a report")
+			}
+			return opts, nil
+		}
+	} else if len(args) > 0 && args[0] == "--" {
+		args = args[1:]
+	} else if len(args) > 0 && strings.HasPrefix(args[0], "-") {
+		return options{}, fmt.Errorf("%s", usage)
+	}
+	if len(args) != 1 || args[0] == "" {
+		if opts.mode != "" {
+			return options{}, fmt.Errorf("one CTest JUnit report is required")
+		}
+		return options{}, fmt.Errorf("%s", usage)
+	}
+	opts.path = args[0]
+	return opts, nil
+}
+
 func run(args []string, stdout, stderr io.Writer) int {
 	fail := func(status int, kind, code, message, path string, offset *int64) int {
 		item := diagnostic{schemaVersion, kind, code, message, path, offset}
@@ -47,21 +104,27 @@ func run(args []string, stdout, stderr io.Writer) int {
 		}
 		return status
 	}
-
-	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		if _, err := fmt.Fprintln(stdout, usage); err != nil {
-			return fail(5, "internal", "write_output", err.Error(), "", nil)
+	writeErr := func(err error, path string) int {
+		if err != nil {
+			return fail(5, "internal", "write_output", err.Error(), path, nil)
 		}
 		return 0
 	}
-	literal := len(args) != 0 && args[0] == "--"
-	if literal {
-		args = args[1:]
+
+	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
+		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage)
+		return writeErr(err, "")
 	}
-	if len(args) != 1 || args[0] == "" || (!literal && strings.HasPrefix(args[0], "-")) {
-		return fail(2, "invocation", "usage", usage, "", nil)
+	opts, err := parseOptions(args)
+	if err != nil {
+		return fail(2, "invocation", "usage", err.Error(), "", nil)
 	}
-	path := args[0]
+	if opts.regex {
+		_, err := fmt.Fprintln(stdout, filter(opts.required))
+		return writeErr(err, "")
+	}
+
+	path := opts.path
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return fail(3, "input_access", "read_report", err.Error(), path, nil)
@@ -71,10 +134,36 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return fail(4, "xml", problem.code, problem.message, path, &problem.offset)
 	}
 
-	// Encoding completes before publishing any bytes. The exit code also
-	// lets a consumer reject a short write on an already-open output stream.
-	if err := json.NewEncoder(stdout).Encode(report{schemaVersion, cases}); err != nil {
-		return fail(5, "internal", "write_output", err.Error(), path, nil)
+	// Complete validation before publishing a result. Even a failed output
+	// write must make the command unsuccessful.
+	var result evidence
+	var rejection *policyError
+	switch opts.mode {
+	case "--policy":
+		rejection = checkPolicy(cases, opts.required, opts.root)
+	case "--evidence":
+		result, rejection = projectEvidence(cases, opts.root)
+	default:
+		return writeErr(json.NewEncoder(stdout).Encode(report{schemaVersion, cases}), path)
+	}
+	if rejection != nil {
+		if rejection.code == "lift_inventory" {
+			return fail(3, "input_access", rejection.code, rejection.message, path, nil)
+		}
+		if opts.mode == "--policy" && rejection.code != "missing_name" {
+			message := rejection.message
+			if rejection.code == "truncated" {
+				message = "Could not validate mandatory CTest results: " + message
+			}
+			if _, err := fmt.Fprintln(stderr, message); err != nil {
+				return 5
+			}
+			return 1
+		}
+		return fail(1, "policy", rejection.code, rejection.message, path, nil)
+	}
+	if opts.mode == "--evidence" {
+		return writeErr(json.NewEncoder(stdout).Encode(result), path)
 	}
 	return 0
 }

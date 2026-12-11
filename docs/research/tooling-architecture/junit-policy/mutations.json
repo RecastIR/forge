@@ -1,0 +1,92 @@
+[
+  {
+    "mutation": "release_filter",
+    "control": "release_regex",
+    "outcome": "rejected",
+    "difference": "value[1]"
+  },
+  {
+    "mutation": "duplicate_pass",
+    "control": "duplicate_mandatory",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "status_ignored",
+    "control": "unexpected_status",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "ignore_error",
+    "control": "error_marker",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "boolean_to_number",
+    "control": "ci5_complete_native",
+    "outcome": "rejected",
+    "difference": "value.cases[0][2]"
+  },
+  {
+    "mutation": "missing_order",
+    "control": "native_compound",
+    "outcome": "rejected",
+    "difference": "value[2]"
+  },
+  {
+    "mutation": "release_truncation",
+    "control": "release_native_system-out",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "ignore_stderr",
+    "control": "truncated_system-err",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "first_present",
+    "control": "overwrite_system-out_last",
+    "outcome": "rejected",
+    "difference": "value.behavior.native"
+  },
+  {
+    "mutation": "anonymous_pass",
+    "control": "native_anonymous",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "wrong_occurrence",
+    "control": "missing_name",
+    "outcome": "rejected",
+    "difference": "value.message"
+  },
+  {
+    "mutation": "weak_oracle",
+    "control": "lift_independent_oracle_omitted",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "exact_disassembly",
+    "control": "lift_disassembly_above_minimum",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "coerced_completion",
+    "control": "lift_strict_true",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  },
+  {
+    "mutation": "omitted_completion",
+    "control": "lift_completion_removed",
+    "outcome": "rejected",
+    "difference": "value[0]"
+  }
+]
