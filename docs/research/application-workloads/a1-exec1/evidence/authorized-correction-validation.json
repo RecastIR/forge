@@ -1,0 +1,86 @@
+{
+  "source_commit": "5448a0c40384aba8c7f6322d0a6afdbb343efdb3",
+  "source_blob": "2edb7d5a838e1f22af4ef0337f7a49328ac05360",
+  "import_sha256": "39274cc4695e55fa8b91b8268d972ec2a0206aff522713980e727c4786c03d15",
+  "imported_paths": [
+    "tests/differential/reference/test_entry_lifecycle.py"
+  ],
+  "source_provenance": "617634ed6cfe74433b3f05ec23661dcac71be663",
+  "approved_contracts": 19,
+  "bound_files": 90,
+  "bindings_match": true,
+  "approved_digests": {
+    "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+    "tests/differential/qualification-associations.json": "c2ce7c93f3e3b06524e4ef59e85888c9577b70bfb637546f8214c7c0d3559a73",
+    "tests/differential/qualification-baseline.json": "367fa00ccff10c2d19e9b567910a06f26aa9eabd341dfbe7a04f3c27d71e1fd8"
+  },
+  "additional_successors_required": false,
+  "retained_evidence_sha256": {
+    "hosted-run.json": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+    "hosted-receipts.tar.xz": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+    "second-hosted-run.json": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+    "second-hosted-receipts.tar.xz": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013"
+  },
+  "lifecycle_ctest": {
+    "summary": {
+      "name": "Linux-c++",
+      "tests": "3",
+      "failures": "0",
+      "disabled": "0",
+      "skipped": "0",
+      "hostname": "fc015af372d7",
+      "time": "4",
+      "timestamp": "2026-12-11T16:28:17"
+    },
+    "tests": [
+      {
+        "name": "windows_entry_lifecycle",
+        "classname": "windows_entry_lifecycle",
+        "time": "0.519728",
+        "status": "run"
+      },
+      {
+        "name": "entry_lifecycle_observer",
+        "classname": "entry_lifecycle_observer",
+        "time": "0.160125",
+        "status": "run"
+      },
+      {
+        "name": "entry_lifecycle_evidence",
+        "classname": "entry_lifecycle_evidence",
+        "time": "3.42077",
+        "status": "run"
+      }
+    ]
+  },
+  "structural_and_historical_validation": "passed",
+  "formatting": "passed",
+  "scope": "Actual corrected candidate, not a temporary copy. Lifecycle tests ran on the exact worktree bytes subsequently committed as source_commit; all imported bytes match that commit.",
+  "commands": [
+    {
+      "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH cmake --build build/tmp/core-dev --target entry_lifecycle_observer_fake -j2",
+      "exit_code": 0,
+      "log": "local-observer-build.log"
+    },
+    {
+      "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH ctest --test-dir build/tmp/core-dev -R '^(windows_entry_lifecycle|entry_lifecycle_observer|entry_lifecycle_evidence)$' --output-on-failure --output-junit /workspace/a1exec1-hosted-third/local-lifecycle.xml",
+      "exit_code": 0,
+      "log": "local-lifecycle.log"
+    },
+    {
+      "command": "python3 -B tests/differential/qualification.py --structural-only --base-ref 699f6fab47661722377cbd0d5a6c012d49cde258 --format json",
+      "exit_code": 0,
+      "log": "local-structural.json"
+    },
+    {
+      "command": "python3 -B tests/differential/qualification.py --base-ref 699f6fab47661722377cbd0d5a6c012d49cde258 --format json",
+      "exit_code": 0,
+      "log": "local-historical.json"
+    },
+    {
+      "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH make format-check",
+      "exit_code": 0,
+      "log": "local-format.log"
+    }
+  ]
+}

@@ -4,10 +4,11 @@
 full quality, Dev and Release workspace execution, but Sanitize failed the existing
 timestamp-dependent synthetic archive test and withheld Debug differential execution.
 See the [second outcome and shared prerequisite](hosted-qualification-second.md).
-The [first failed allocation](hosted-qualification.md) remains unchanged. A shared
-test-only correction is pending in A1.CPU.2; it has not been imported here. Admission
-of that correction and another serialized allocation require authorization.
-This record claims no A1.2 execution.
+The [first failed allocation](hosted-qualification.md) remains unchanged. The maintainer
+has now authorized and admitted the exact shared test-only correction and one further
+ordinary allocation, with exclusive hosted priority until it settles. Actual-candidate
+local checks pass; see [source provenance and authorization](authorized-correction.md).
+Successful hosted qualification is still outstanding. This record claims no A1.2 execution.
 The inspected baseline and isolated branch parent are
 `d180526b10b5eab2ec470d9bc9688802b03aa2af`. A1.CPU.1 publication
 `89df75344d55374f1735dd65ab166b4727455cef`, qualified producer
@@ -18,7 +19,8 @@ remain historical identities, not this candidate's producers.
 Inspected authorities include AGENTS.md, the design/runtime/guest-memory guides,
 function-entry and managed-process contracts, differential/process ownership,
 accepted INT.2 decisions (including INT2-D05), A1.1 contract and A1.2 handoff,
-A1.CPU.1 qualification and CI.5 budgets. No unmerged A1.CPU.2 code is consumed.
+A1.CPU.1 qualification and CI.5 budgets. No A1.CPU.2 instruction implementation is
+consumed. The exact shared synthetic-test file is the sole explicitly authorized exception.
 
 ## Exact bounded contract
 
