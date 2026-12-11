@@ -1,7 +1,10 @@
 # A1.EXEC.1 selected-root workspace candidate
 
-**Disposition: local implementation candidate; hosted qualification and maintainer
-approval pending.** This record does not claim A1.2 execution or macOS qualification.
+**Disposition: blocked after the first authorized ordinary run.** Native macOS
+ARM64 baseline/O2 and independent Windows workspace observations passed; mandatory
+quality failed on a missing analysis-owner entry, now corrected. See the
+[exact hosted outcome and correction](hosted-qualification.md). A corrective
+ordinary allocation still requires authorization. This record claims no A1.2 execution.
 The inspected baseline and isolated branch parent are
 `d180526b10b5eab2ec470d9bc9688802b03aa2af`. A1.CPU.1 publication
 `89df75344d55374f1735dd65ab166b4727455cef`, qualified producer
@@ -157,13 +160,15 @@ are unchanged. Whole-image CRT imports do not enter the selected zero-import gra
 
 ## Qualification and A1.2 handoff
 
-[Exact proposed transitions](contract-transitions.json) retain all historical
+[Exact authorized transitions](contract-transitions.json) retain all historical
 objects: 19 observation successors and 24 dependent form-digest transitions. The
 qualified IMUL claim, thirteen earlier ordinary claims and five managed claims keep
 their obligations and reference policies. No instruction claim is added for this
 harness. The new MEM/EXEC route is gated by existing ordinary case coverage plus
 mandatory same-PE Windows evidence, complete workspace receipts and adverse controls.
-Source matching or a structural pass is not maintainer approval or native qualification.
+The inventory retains its original proposal label; the subsequent authorization
+and exact approved digests are in the [hosted record](evidence/hosted-run.json).
+Source matching or a structural pass is not native qualification.
 
 Shared overlaps with A1.CPU.2: `tests/CMakeLists.txt`, differential cases/coverage,
 fixture CMake, `native.py`, shared reference/coverage readers, CI workflow, native-oracle
@@ -171,12 +176,15 @@ inventory and qualification registries. Successors are task-scoped `.a1exec1.v1`
 Before allocation/publication reconcile actual main and the other task's proposals;
 never overwrite its identities or replace this candidate's observations silently.
 The existing CI.5 grouping, execution budgets/watchdog and runner assignments remain.
-One ordinary hosted run is requested only after local candidate review, serialized
-with A1.CPU.2. No dedicated campaign or automatic retry is authorized.
+The first authorized ordinary run has settled. Its original failed acceptance and
+successful observations are retained. Actual main's subsequent TOOL.2a research-only
+merge is integrated without changing the 19 approved identities. Further allocation
+must remain serialized with A1.CPU.2; no automatic retry is authorized.
 
-A1.2 still requires approval and actual native macOS ARM64 baseline/O2 qualification
-of this route, actual independent Windows x64 fixture captures, all retained ordinary/
-managed acceptance, and the five A1.CPU.2 forms for Debug. It must then build each
+A1.2 still requires successful corrective ordinary qualification and all retained
+ordinary/managed acceptance. Actual native macOS ARM64 baseline/O2 observations and
+independent Windows x64 fixture captures passed the first run, whose quality failure
+blocks overall acceptance. Debug also needs the five A1.CPU.2 forms. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact

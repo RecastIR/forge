@@ -1,8 +1,10 @@
 # Local validation and resource record
 
-This is a pre-allocation candidate on Linux x86-64. It is **not** a native macOS
-ARM64 qualification record. Hosted qualification, independent actual Windows x64
-fixture observations and final ordinary acceptance are pending authorization.
+This preserves the original pre-allocation candidate record on Linux x86-64. It is
+**not** a native macOS ARM64 qualification record. Its pending-authorization and
+zero-allocation statements describe that original snapshot. The subsequent
+[authorized hosted attempt and correction](hosted-qualification.md) record actual
+macOS/Windows observations, the failed mandatory quality gate and current blockers.
 The tested implementation is `7a39dede041e1505df2047a29d45044c49a83f0d`.
 The final fixture run began with a clean worktree. [Producer](evidence/producer.json),
 [source identities](evidence/sources.sha256), [raw lossless receipts](evidence/local-receipts.zip),
