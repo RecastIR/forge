@@ -23,7 +23,10 @@ func decode(data []byte) (receipt, error) {
 	if err != nil || !bytes.Equal(data, encoded) {
 		return r, fmt.Errorf("noncanonical or missing receipt field")
 	}
-	if r.Schema != 1 || r.Host != target || r.Target != target || r.Version != pin || !reflect.DeepEqual(r.Flags, flags) ||
+	if r.Schema != sealedSchema || r.Host != target || r.Target != target || r.Version != pin || !reflect.DeepEqual(r.Flags, flags) ||
+		r.ReviewSHA != reviewedSHA || r.Source.Sources[reviewedContract] != reviewedSHA ||
+		r.BootstrapModuleSHA != sum([]byte(moduleText)) || r.Owner.LinkedModule != "" ||
+		r.Worker.LinkedModule != xmlModule+"@"+xmlVersion || !validHex(r.Source.Sources[processInventory], 64) ||
 		!reflect.DeepEqual(r.BootstrapFlags, bootstrapFlags(r.Job.Revision)) ||
 		r.Owner.Package != launcher || r.Worker.Package != reader || r.Owner.SHA256 != r.Job.OwnerSHA ||
 		r.Source.Revision != r.Job.Revision || r.Source.Sources[selection] != r.Selection ||
@@ -99,6 +102,14 @@ func (j Job) acquire(cap Capability, mode int) (*os.File, receipt, error) {
 // Accept the existing reader syntax, including -- before a report. Never let
 // a flag select another checkout. Leave report names and worker errors intact.
 func boundRoot(args []string, root string) bool {
+	// Admission fixes the root and both canonical inventories in the worker.
+	// Only the configured evidence and report paths vary by operation.
+	if len(args) > 0 && args[0] == "--admit" {
+		return len(args) == 9 && args[1] == "--preset" &&
+			(args[2] == "dev" || args[2] == "sanitize" || args[2] == "release") &&
+			args[3] == "--run-id" && args[4] != "" && args[5] == "--inventory" &&
+			args[6] != "" && args[7] == "--" && args[8] != ""
+	}
 	if len(args) == 0 || (args[0] != "--policy" && args[0] != "--evidence") {
 		return true
 	}

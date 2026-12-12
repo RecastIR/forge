@@ -14,12 +14,13 @@ import (
 
 const moduleText = "module " + module + "\n\ngo 1.27\n\ntoolchain " + pin + "\n"
 
-// Only a reviewed, compiled-in policy can open this boundary. R3 supplies nil.
+// Only a reviewed, independently pinned policy can open this boundary.
 // Source hashes include vendor/modules.txt and all inactive vendored files.
 type review struct {
 	Module, Version, Revision, Target, ModuleSHA, Sum, ModSum string
 	Vendor                                                    map[string]string
 	Packages                                                  []string
+	Active                                                    map[string][]string
 }
 
 func checksum(value string) bool {
@@ -66,15 +67,12 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 	if err := r.verify(tree); err != nil {
 		return out, err
 	}
-	mode := "-mod=readonly"
-	if r != nil {
-		mode = "-mod=vendor"
+	build := flags
+	if r == nil {
+		build = bootstrapBuild
 	}
-	flags := []string{"list", "-deps", "-json", mode, "-trimpath", "-buildvcs=false"}
-	if pkg == launcher {
-		flags = append(flags, "-pgo=off")
-	}
-	data, err := c.command(append(flags, pkg)...)
+	args := append([]string{"list", "-deps", "-json"}, build...)
+	data, err := c.command(tree, append(args, pkg)...)
 	if err != nil {
 		return out, fmt.Errorf("discovery: %w", err)
 	}
@@ -108,6 +106,9 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 			}
 		case r != nil && p.Module.Path == r.Module && p.Module.Version == r.Version && slices.Contains(r.Packages, p.ImportPath):
 			dir = "tools/vendor/" + p.ImportPath
+			if r.Active != nil && (!slices.Equal(p.GoFiles, r.Active[p.ImportPath]) || len(p.EmbedFiles) != 0) {
+				return out, fmt.Errorf("unreviewed dependency source selection %s", p.ImportPath)
+			}
 			external = append(external, p.ImportPath)
 		default:
 			return out, fmt.Errorf("unexpected dependency %s", p.ImportPath)
@@ -117,12 +118,14 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 		}
 		files := slices.Concat(p.GoFiles, p.EmbedFiles)
 		if p.ImportPath == reader {
-			if !slices.Contains(p.EmbedFiles, "selections.json") {
+			if !slices.Equal(p.EmbedFiles, []string{"selections.json"}) || !slices.Equal(p.EmbedPatterns, p.EmbedFiles) {
 				return out, fmt.Errorf("missing canonical embed")
 			}
 			if tree.Sources[dir+"/default.pgo"] != "" {
 				files = append(files, "default.pgo")
 			}
+		} else if len(p.EmbedFiles) != 0 {
+			return out, fmt.Errorf("unapproved embed in %s", p.ImportPath)
 		}
 		for _, file := range files {
 			name := dir + "/" + file
@@ -135,6 +138,17 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 	slices.Sort(external)
 	if r != nil && !slices.Equal(external, r.Packages) {
 		return out, fmt.Errorf("target dependency closure")
+	}
+	if pkg == reader {
+		local := []string{reader, module + "/internal/ctestreport", module + "/internal/ctestinput", module + "/internal/ctestadmission"}
+		if len(out.Packages) != len(local)+len(external) {
+			return out, fmt.Errorf("unexpected worker package closure")
+		}
+		for _, name := range local {
+			if len(out.Packages[name]) == 0 {
+				return out, fmt.Errorf("missing worker package %s", name)
+			}
+		}
 	}
 	if len(out.Packages[pkg]) == 0 || std.Len() == 0 {
 		return out, fmt.Errorf("incomplete compiler closure")
@@ -152,6 +166,9 @@ func selections() error {
 	}
 	if sum(raw) != "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4" {
 		return fmt.Errorf("unreviewed canonical selections")
+	}
+	if digest, err := hashFile(processInventory); err != nil || digest != "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43" {
+		return fmt.Errorf("unreviewed canonical process inventory")
 	}
 	return nil
 }

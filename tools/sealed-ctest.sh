@@ -60,14 +60,22 @@ job=$(cd "$job" && pwd -P)
 # Until handoff, only this bootstrap owns the fresh private directory.
 trap 'rm -rf "$job"' EXIT
 trap 'exit 70' HUP INT TERM
-git archive --format=tar "$rev" tools/go.mod tools/ctest-session tools/internal/ctestsession \
+git archive --format=tar "$rev" tools/ctest-session tools/internal/ctestsession \
     tools/sealed-ctest.sh tools/ctest-junit-go-distributions.json >"$job/bootstrap.tar"
 mkdir "$job/src"
 tar -xf "$job/bootstrap.tar" -C "$job/src"
 src=$job/src/tools
+# Only the reviewed entry supplies this minimal declaration. Never copy the
+# worker's go.mod, go.sum or vendor tree into the private launcher build.
+printf 'module github.com/RecastIR/forge/tools\n\ngo 1.27\n\ntoolchain go1.27.4\n' >"$src/go.mod"
 compare_inputs() {
     cmp "$0" "$src/sealed-ctest.sh"
-    cmp tools/go.mod "$src/go.mod"
+    [ "$(digest "$src/go.mod")" = 00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63 ] ||
+        fail "bootstrap module"
+    for dir in "$src/ctest-session" "$src/internal/ctestsession"; do
+        unexpected=$(find "$dir" ! -path "$dir" \( ! -type f -o ! -name '*.go' \) -print)
+        [ -z "$unexpected" ] || fail "unexpected bootstrap source"
+    done
     cmp tools/ctest-junit-go-distributions.json "$src/ctest-junit-go-distributions.json"
     diff -r tools/ctest-session "$src/ctest-session"
     diff -r tools/internal/ctestsession "$src/internal/ctestsession"
@@ -95,6 +103,10 @@ compiler() {
 (
     cd "$src"
     [ "$(compiler version)" = "go version go1.27.4 $os/$arch" ] || fail "version"
+    closure=$(compiler list -deps -mod=readonly -trimpath -buildvcs=false -pgo=off \
+        -f '{{if not .Standard}}{{.ImportPath}}{{end}}' ./ctest-session)
+    [ "$closure" = 'github.com/RecastIR/forge/tools/internal/ctestsession
+github.com/RecastIR/forge/tools/ctest-session' ] || fail "bootstrap closure"
     compiler build -mod=readonly -trimpath -buildvcs=false -pgo=off \
         -ldflags "-X main.revision=$rev" -o "$job/owner" ./ctest-session
     compiler version -m "$job/owner" >"$job/metadata"

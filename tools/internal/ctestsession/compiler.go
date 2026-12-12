@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"unicode/utf16"
@@ -109,10 +110,10 @@ func feature() string {
 
 type compiler struct{ job string }
 
-func (c compiler) command(args ...string) ([]byte, error) {
+func (c compiler) command(tree checkout, args ...string) ([]byte, error) {
 	root := c.job + "/go"
 	cmd := exec.Command(root+"/bin/go", args...)
-	cmd.Dir = "tools"
+	cmd.Dir = filepath.Join(tree.Root, "tools")
 	cmd.Env = []string{"PATH=/usr/bin:/bin", "LC_ALL=C", "GOENV=off", "GOFLAGS=", "GOWORK=off", "GOPROXY=off", "GOSUMDB=off", "GOTOOLCHAIN=local", "CGO_ENABLED=0", "GOOS=" + runtime.GOOS, "GOARCH=" + runtime.GOARCH, feature(), "GOROOT=" + root, "GOPATH=/dev/null", "GOMODCACHE=/dev/null", "GOCACHE=" + c.job + "/cache", "GOTMPDIR=" + c.job + "/tmp"}
 	cmd.Stderr = os.Stderr
 	return cmd.Output()
@@ -120,11 +121,25 @@ func (c compiler) command(args ...string) ([]byte, error) {
 
 type executable struct {
 	SHA256, Package string
+	LinkedModule    string
 	Settings        []string
 	File            identity
 }
 
-func inspect(path, pkg string) (executable, error) {
+// Vendored modules have an empty linked sum. Both h1s and every byte of
+// vendor are verified independently from the original, pinned R2 review.
+func linked(deps []*debug.Module, policy *review) (string, error) {
+	if policy == nil && len(deps) == 0 {
+		return "", nil
+	}
+	if policy == nil || len(deps) != 1 || deps[0] == nil || deps[0].Replace != nil ||
+		deps[0].Path != policy.Module || deps[0].Version != policy.Version || deps[0].Sum != "" {
+		return "", fmt.Errorf("unexpected linked dependencies")
+	}
+	return deps[0].Path + "@" + deps[0].Version, nil
+}
+
+func inspect(path, pkg string, policy *review) (executable, error) {
 	var result executable
 	id, err := physical(path, false)
 	if err != nil {
@@ -154,8 +169,13 @@ func inspect(path, pkg string) (executable, error) {
 		}
 	}
 	b, err := buildinfo.ReadFile(path)
-	if err != nil || b.GoVersion != pin || b.Path != pkg || b.Main.Path != module || b.Main.Replace != nil || len(b.Deps) != 0 {
+	if err != nil || b.GoVersion != pin || b.Path != pkg || b.Main.Path != module || b.Main.Replace != nil ||
+		b.Main.Version != "(devel)" || b.Main.Sum != "" || (pkg == reader) != (policy != nil) {
 		return result, fmt.Errorf("unexpected executable provenance for %s", pkg)
+	}
+	dependency, err := linked(b.Deps, policy)
+	if err != nil {
+		return result, err
 	}
 	settings := []string{"-buildmode=exe", "-compiler=gc", "-trimpath=true", "CGO_ENABLED=0", "GOARCH=" + runtime.GOARCH, "GOOS=" + runtime.GOOS, feature()}
 	for _, setting := range b.Settings {
@@ -178,5 +198,5 @@ func inspect(path, pkg string) (executable, error) {
 		}
 	}
 	hash, err := hashFile(path)
-	return executable{hash, pkg, settings, id}, err
+	return executable{hash, pkg, dependency, settings, id}, err
 }

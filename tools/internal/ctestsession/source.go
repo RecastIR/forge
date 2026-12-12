@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -16,9 +17,16 @@ import (
 )
 
 const (
-	selection = "tools/ctest-junit/selections.json"
-	pins      = "tools/ctest-junit-go-distributions.json"
+	selection        = "tools/ctest-junit/selections.json"
+	pins             = "tools/ctest-junit-go-distributions.json"
+	processInventory = "tests/integration/process-inventory.json"
 )
+
+var guarded = []string{
+	"tools", reviewedContract,
+	"tests/integration/ctest_selections.py", "tests/integration/lift_inventory.py",
+	"tests/integration/lift-inventory.json", processInventory,
+}
 
 type identity struct {
 	Device, Inode uint64
@@ -109,16 +117,21 @@ func (j Job) scan() (checkout, error) {
 		return c, fmt.Errorf("invalid revision")
 	}
 	c.Revision = revision
+	err = c.inventory(guarded)
+	return c, err
+}
+
+func (c *checkout) inventory(paths []string) error {
 	c.Sources = map[string]string{}
-	for _, name := range []string{"tools", "tests/integration/ctest_selections.py", "tests/integration/lift_inventory.py", "tests/integration/lift-inventory.json"} {
-		err := filepath.WalkDir(filepath.Join(root, name), func(path string, d fs.DirEntry, err error) error {
+	for _, name := range paths {
+		err := filepath.WalkDir(filepath.Join(c.Root, name), func(path string, d fs.DirEntry, err error) error {
 			if err != nil {
 				return err
 			}
 			if _, err := physical(path, d.IsDir()); err != nil {
 				return err
 			}
-			key := strings.TrimPrefix(path, root+"/")
+			key := strings.TrimPrefix(path, c.Root+"/")
 			if d.IsDir() {
 				c.Sources[key+"/"] = ""
 				return nil
@@ -130,10 +143,32 @@ func (j Job) scan() (checkout, error) {
 			return err
 		})
 		if err != nil {
-			return c, err
+			return err
 		}
 	}
-	return c, nil
+	return nil
+}
+
+// Discover the launcher against the same private module that built it. The
+// separate live worker checkout includes a required third-party module.
+func (j Job) bootstrapSource(live checkout) (checkout, error) {
+	staged := checkout{Root: j.Root + "/src"}
+	if err := staged.inventory([]string{"tools"}); err != nil {
+		return staged, err
+	}
+	want := map[string]string{
+		"tools/": "", "tools/internal/": "", "tools/go.mod": sum([]byte(moduleText)),
+		"tools/sealed-ctest.sh": live.Sources["tools/sealed-ctest.sh"], pins: live.Sources[pins],
+	}
+	for name, digest := range live.Sources {
+		if strings.HasPrefix(name, "tools/ctest-session/") || strings.HasPrefix(name, "tools/internal/ctestsession/") {
+			want[name] = digest
+		}
+	}
+	if !maps.Equal(staged.Sources, want) {
+		return staged, fmt.Errorf("bootstrap inputs differ from reviewed staging")
+	}
+	return staged, nil
 }
 
 // Compare real bytes with the immutable tree, independent of index stat caches,
@@ -150,7 +185,7 @@ func (c checkout) authenticate() error {
 	if err != nil || status != "" {
 		return fmt.Errorf("unclean checkout: %s %v", status, err)
 	}
-	listing, err := git("ls-tree", "-rz", c.Revision, "--", "tools", "tests/integration/ctest_selections.py", "tests/integration/lift_inventory.py", "tests/integration/lift-inventory.json")
+	listing, err := git(append([]string{"ls-tree", "-rz", c.Revision, "--"}, guarded...)...)
 	if err != nil {
 		return err
 	}

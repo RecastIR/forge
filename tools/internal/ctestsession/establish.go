@@ -16,6 +16,7 @@ type Capability struct{ Session, ReceiptSHA string }
 
 type receipt struct {
 	Schema                                    int
+	ReviewSHA, BootstrapModuleSHA             string
 	Session, Host, Target, Version, Selection string
 	Job                                       Job
 	Directory, Lock                           identity
@@ -27,10 +28,13 @@ type receipt struct {
 }
 
 func bootstrapFlags(revision string) []string {
-	return []string{"-mod=readonly", "-trimpath", "-buildvcs=false", "-pgo=off", "-ldflags", "-X main.revision=" + revision}
+	return append(bootstrapBuild, "-ldflags", "-X main.revision="+revision)
 }
 
-var flags = []string{"-mod=readonly", "-trimpath", "-buildvcs=false"}
+var bootstrapBuild = []string{"-mod=readonly", "-trimpath", "-buildvcs=false", "-pgo=off"}
+var flags = []string{"-mod=vendor", "-trimpath", "-buildvcs=false"}
+
+const sealedSchema = 2
 
 func (j Job) check() error {
 	if err := native(); err != nil {
@@ -56,7 +60,10 @@ func (j Job) Establish() (Capability, error) {
 	if err := j.check(); err != nil {
 		return zero, err
 	}
-	r := receipt{Schema: 1, Job: j, Host: target, Target: target, Version: pin, Flags: flags, BootstrapFlags: bootstrapFlags(j.Revision)}
+	r := receipt{
+		Schema: sealedSchema, Job: j, Host: target, Target: target, Version: pin, Flags: flags,
+		BootstrapFlags: bootstrapFlags(j.Revision), ReviewSHA: reviewedSHA, BootstrapModuleSHA: sum([]byte(moduleText)),
+	}
 	start := time.Now()
 	var err error
 	if r.Source, err = j.scan(); err != nil {
@@ -65,11 +72,19 @@ func (j Job) Establish() (Capability, error) {
 	if err = r.Source.authenticate(); err != nil {
 		return zero, err
 	}
+	bootstrap, err := j.bootstrapSource(r.Source)
+	if err != nil {
+		return zero, err
+	}
+	policy, err := dependencyReview()
+	if err != nil {
+		return zero, err
+	}
 	if err = selections(); err != nil {
 		return zero, err
 	}
 	r.Selection = r.Source.Sources[selection]
-	if r.Owner, err = inspect(j.Root+"/owner", launcher); err != nil {
+	if r.Owner, err = inspect(j.Root+"/owner", launcher, nil); err != nil {
 		return zero, err
 	}
 	if r.Owner.SHA256 != j.OwnerSHA {
@@ -88,15 +103,15 @@ func (j Job) Establish() (Capability, error) {
 		return zero, err
 	}
 	c := compiler{j.Root}
-	version, err := c.command("version")
+	version, err := c.command(bootstrap, "version")
 	if err != nil || string(version) != "go version "+pin+" "+target+"\n" {
 		return zero, fmt.Errorf("compiler version")
 	}
 	start = phase("installation", start)
-	if r.Bootstrap, err = c.discover(r.Source, launcher, nil); err != nil {
+	if r.Bootstrap, err = c.discover(bootstrap, launcher, nil); err != nil {
 		return zero, err
 	}
-	if r.Compilation, err = c.discover(r.Source, reader, nil); err != nil {
+	if r.Compilation, err = c.discover(r.Source, reader, policy); err != nil {
 		return zero, err
 	}
 	start = phase("discovery", start)
@@ -106,14 +121,15 @@ func (j Job) Establish() (Capability, error) {
 	}
 	defer os.RemoveAll(stage)
 	worker := stage + "/worker"
-	if _, err = c.command("build", flags[0], flags[1], flags[2], "-o", worker, reader); err != nil {
+	args := append([]string{"build"}, flags...)
+	if _, err = c.command(r.Source, append(args, "-o", worker, reader)...); err != nil {
 		return zero, fmt.Errorf("compilation: %w", err)
 	}
 	start = phase("compile", start)
 	if err = os.Chmod(worker, 0500); err != nil {
 		return zero, err
 	}
-	if r.Worker, err = inspect(worker, reader); err != nil {
+	if r.Worker, err = inspect(worker, reader, policy); err != nil {
 		return zero, err
 	}
 	probe := exec.Command(worker, "--provisioning-selection-sha256")
@@ -125,11 +141,14 @@ func (j Job) Establish() (Capability, error) {
 	if got, err := hashFile(worker); err != nil || got != r.Worker.SHA256 {
 		return zero, fmt.Errorf("worker drift")
 	}
-	for name, want := range map[string]closure{launcher: r.Bootstrap, reader: r.Compilation} {
-		got, err := c.discover(r.Source, name, nil)
-		if err != nil || !reflect.DeepEqual(got, want) {
-			return zero, fmt.Errorf("discovery drift %s: %v", name, err)
-		}
+	if got, err := c.discover(bootstrap, launcher, nil); err != nil || !reflect.DeepEqual(got, r.Bootstrap) {
+		return zero, fmt.Errorf("bootstrap discovery drift: %v", err)
+	}
+	if got, err := c.discover(r.Source, reader, policy); err != nil || !reflect.DeepEqual(got, r.Compilation) {
+		return zero, fmt.Errorf("worker discovery drift: %v", err)
+	}
+	if _, err := j.bootstrapSource(r.Source); err != nil {
+		return zero, err
 	}
 	if got, err := j.scan(); err != nil || !reflect.DeepEqual(got, r.Source) {
 		return zero, fmt.Errorf("source drift: %v", err)
