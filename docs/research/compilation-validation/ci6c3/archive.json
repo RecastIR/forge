@@ -1,0 +1,332 @@
+{
+  "archive": "hosted-receipts.tar.xz",
+  "bytes": 124515108,
+  "sha256": "b1d84dd0e762e7f7377fb20824edb154e9583f3e8ad467ac334ae4af3650ff9d",
+  "parts": [
+    {
+      "path": "hosted-receipts.tar.xz.part-00",
+      "bytes": 47185920,
+      "sha256": "bfa7c3d68673c8cd4bc9143d66cab16759b9abf76fccae99dbf542cf085259e7"
+    },
+    {
+      "path": "hosted-receipts.tar.xz.part-01",
+      "bytes": 47185920,
+      "sha256": "fcd47d030cf8348934cd27eadd04054a71207add70e738560ae34549d5f9f108"
+    },
+    {
+      "path": "hosted-receipts.tar.xz.part-02",
+      "bytes": 30143268,
+      "sha256": "af1bd294bed13795f4f37690d22e2a0b281ca0c3261c61420f5be162d372f777"
+    }
+  ],
+  "artifact_zips_verified": 38,
+  "decoded_job_logs": 16,
+  "member_count_with_manifest": 6439,
+  "member_checksum_manifest": "files.sha256",
+  "artifacts": {
+    "abort-inputs": {
+      "digest": "sha256:99f499778d60a4334192e5add87900d4b0d8cf2e78f1aec0d17296f4e1860d61",
+      "extracted_bytes": 14780,
+      "files": 6,
+      "id": 16610510628,
+      "size_in_bytes": 4030,
+      "verified": true
+    },
+    "amsg-observer": {
+      "digest": "sha256:6ecdb4d6e78bb3b6c745b1dd32374988bc6d930cfc381b57b306094f3dbc0583",
+      "extracted_bytes": 259771,
+      "files": 1,
+      "id": 16609815749,
+      "size_in_bytes": 106954,
+      "verified": true
+    },
+    "cpu3c-reference-inputs-a1": {
+      "digest": "sha256:e2d56a7751f44dd161d1f9215f894e4fc5f70a12b7e17afaec008281982aae96",
+      "extracted_bytes": 74732,
+      "files": 7,
+      "id": 16609788196,
+      "size_in_bytes": 13097,
+      "verified": true
+    },
+    "cpu3c-target-outcomes-a1": {
+      "digest": "sha256:60cb37db5f371320293e07c2ff79ec87055de98c8e38c4a73c3f481440f28a2f",
+      "extracted_bytes": 1502539,
+      "files": 101,
+      "id": 16609874536,
+      "size_in_bytes": 224861,
+      "verified": true
+    },
+    "cpu3c-windows-reference-a1": {
+      "digest": "sha256:80ca9e0a8eaa736bace36ebd04e6221af900f860cb41ea6f97e5fda82fbaa358",
+      "extracted_bytes": 23610,
+      "files": 1,
+      "id": 16609718855,
+      "size_in_bytes": 3492,
+      "verified": true
+    },
+    "critical-section-windows-a1": {
+      "digest": "sha256:8174a6d51d8c9232bf654f17ca8c72ad2dd0d0d5da7d91849e4c7bb9e4d76266",
+      "extracted_bytes": 32526,
+      "files": 5,
+      "id": 16608339440,
+      "size_in_bytes": 7022,
+      "verified": true
+    },
+    "critical-section-wine-a1": {
+      "digest": "sha256:cfa27b28df621df6b84c906dff15c8d49913bb81c37cd8bc20fb89b75aa24bee",
+      "extracted_bytes": 3806,
+      "files": 3,
+      "id": 16608963581,
+      "size_in_bytes": 943,
+      "verified": true
+    },
+    "diagnostics-presets-a1": {
+      "digest": "sha256:73b9eaaa9b573bb966f4302d1bcedec5780b08c985515fb573672e7305125785",
+      "extracted_bytes": 8011896,
+      "files": 339,
+      "id": 16609494490,
+      "size_in_bytes": 1013416,
+      "verified": true
+    },
+    "dynamic-tls-windows-a1": {
+      "digest": "sha256:cfa8a259721eb173333164c3161d92a89871028f080aac2d83c505516a349dca",
+      "extracted_bytes": 250219,
+      "files": 15,
+      "id": 16609745150,
+      "size_in_bytes": 19704,
+      "verified": true
+    },
+    "dynamic-tls-wine-a1": {
+      "digest": "sha256:9b5c1d6bc1f9f385529c69ebe464c2c3245c8eedaed4c7b6affb110131b4a0a0",
+      "extracted_bytes": 210128,
+      "files": 14,
+      "id": 16609805207,
+      "size_in_bytes": 12040,
+      "verified": true
+    },
+    "entry-lifecycle-inputs": {
+      "digest": "sha256:62238ff47e1b89f2bcf6d3572902e7437fe73d1ac76123edee49cf6b9336f496",
+      "extracted_bytes": 85928,
+      "files": 22,
+      "id": 16610735086,
+      "size_in_bytes": 31149,
+      "verified": true
+    },
+    "executable-reference-inputs": {
+      "digest": "sha256:1f4f95c1c7734f9bf18c7d122256d7027dda53774da1d004c90aa886c068ae31",
+      "extracted_bytes": 857763,
+      "files": 133,
+      "id": 16610510621,
+      "size_in_bytes": 119522,
+      "verified": true
+    },
+    "execution-retirement-windows-a1": {
+      "digest": "sha256:9ca41e4a449d37bd0b98d7e925e63a071300092a66aba425bf39a57b5cfb65f8",
+      "extracted_bytes": 7052,
+      "files": 1,
+      "id": 16610003383,
+      "size_in_bytes": 1923,
+      "verified": true
+    },
+    "imul-windows-a1": {
+      "digest": "sha256:277618b6e5c2c0b6e6d2e59a83670e8c4cbfd69e289f6c6d2516e19e1ee363b5",
+      "extracted_bytes": 48060,
+      "files": 5,
+      "id": 16609953436,
+      "size_in_bytes": 4825,
+      "verified": true
+    },
+    "legacy-windows-observations": {
+      "digest": "sha256:7ba0b7e322a10746e6300a6393ef4775d7676c515db91d04e44dccc855029387",
+      "extracted_bytes": 28733,
+      "files": 41,
+      "id": 16610681020,
+      "size_in_bytes": 9460,
+      "verified": true
+    },
+    "macos-arm64-differential-debug-a1": {
+      "digest": "sha256:f077f63f54d05cb4b9bddf68feb6a7799f64bdd5f2087356f4d5f4a729e47f70",
+      "extracted_bytes": 28223372,
+      "files": 1452,
+      "id": 16610339148,
+      "size_in_bytes": 4135799,
+      "verified": true
+    },
+    "macos-arm64-differential-negative-a1": {
+      "digest": "sha256:f98d729b5f6df7aeb00934c24421730414b1030b23ba1da2f928c70c2ef6017f",
+      "extracted_bytes": 1808116,
+      "files": 180,
+      "id": 16610571044,
+      "size_in_bytes": 243011,
+      "verified": true
+    },
+    "macos-arm64-differential-release-a1": {
+      "digest": "sha256:170c97006aeefeae7d70ad4634aa307aaaa9e128c36a6748962d754a7093529a",
+      "extracted_bytes": 22344880,
+      "files": 1452,
+      "id": 16609773415,
+      "size_in_bytes": 3085547,
+      "verified": true
+    },
+    "matherr-reference-a1": {
+      "digest": "sha256:d25f9d254ff0abaa637fa95789c384507861eed30f5d109fe3ad3cdde34ce55b",
+      "extracted_bytes": 34806,
+      "files": 3,
+      "id": 16608399387,
+      "size_in_bytes": 7853,
+      "verified": true
+    },
+    "matherr-wine-a1": {
+      "digest": "sha256:b8e66ff776f89298beb50d33af669d577abc0bb6e59419fe2711a1386acde657",
+      "extracted_bytes": 3935,
+      "files": 1,
+      "id": 16610103992,
+      "size_in_bytes": 1007,
+      "verified": true
+    },
+    "memory-operands-windows-a1": {
+      "digest": "sha256:21218159e3d2eb2846b84e486e2413673c1b773f6493048ac46babf427cd7d41",
+      "extracted_bytes": 380983,
+      "files": 25,
+      "id": 16609983564,
+      "size_in_bytes": 31686,
+      "verified": true
+    },
+    "native-timings-dev-a1": {
+      "digest": "sha256:5b3d465d1412fbb40d0f7cb700166ac9f7ff1b51a2caca8db41a3d8aaae6cc63",
+      "extracted_bytes": 113660318,
+      "files": 407,
+      "id": 16610650153,
+      "size_in_bytes": 22454859,
+      "verified": true
+    },
+    "native-timings-sanitize-a1": {
+      "digest": "sha256:8020fc7bee1d19001066b55ad42fdfd52acef1f917135598eec1887e0f480cbb",
+      "extracted_bytes": 303167759,
+      "files": 407,
+      "id": 16610821216,
+      "size_in_bytes": 67634152,
+      "verified": true
+    },
+    "quality-diagnostics-linux": {
+      "digest": "sha256:728707de29162c7da7de4a054e7de2f86adbd85567bf947e9b793a8b4a70cedf",
+      "extracted_bytes": 21834,
+      "files": 2,
+      "id": 16608908929,
+      "size_in_bytes": 3378,
+      "verified": true
+    },
+    "quality-presets-a1": {
+      "digest": "sha256:691715bca36f7fe518059f8990fecc3372b7d0399730f3faf3e1e893edd95ee4",
+      "extracted_bytes": 30294,
+      "files": 2,
+      "id": 16609609498,
+      "size_in_bytes": 4932,
+      "verified": true
+    },
+    "query-inputs": {
+      "digest": "sha256:664d8163f32810c0c9490c1fed193dd7cc8025fcc88cb9ed1a89a1a3f3aa5a8b",
+      "extracted_bytes": 191780,
+      "files": 9,
+      "id": 16610555477,
+      "size_in_bytes": 9336,
+      "verified": true
+    },
+    "regression-coverage": {
+      "digest": "sha256:28676987a6de4e35351041c6bb52aca5fee11ded8e4b7c2c254c8aa40819d556",
+      "extracted_bytes": 29873263,
+      "files": 5,
+      "id": 16610453238,
+      "size_in_bytes": 1330110,
+      "verified": true
+    },
+    "shared-scalar-a1": {
+      "digest": "sha256:a744b3729e2fed75f1c3df62cd7cf88dc5c2d0fe9ada7285fa7fb1ecf931041f",
+      "extracted_bytes": 8764635,
+      "files": 164,
+      "id": 16609212980,
+      "size_in_bytes": 1159939,
+      "verified": true
+    },
+    "termination-inputs": {
+      "digest": "sha256:79963005ce8bf28ff7d936d9994faeba640e04f8ad10ccc8608b0c601b56642d",
+      "extracted_bytes": 49603,
+      "files": 17,
+      "id": 16610555466,
+      "size_in_bytes": 13889,
+      "verified": true
+    },
+    "tested-macos-arm64-dev-a1": {
+      "digest": "sha256:1731b232ec841801767db72feb9179fc04f1e8adccb3776271b3afbb6a53ca75",
+      "extracted_bytes": 32373282,
+      "files": 1,
+      "id": 16609368663,
+      "size_in_bytes": 32156668,
+      "verified": true
+    },
+    "tested-macos-arm64-sanitize-a1": {
+      "digest": "sha256:f29601e81f4829ea0cd761e36b689809d0c2820af5afab93a1949c4b983f848a",
+      "extracted_bytes": 40419685,
+      "files": 1,
+      "id": 16610532082,
+      "size_in_bytes": 40116783,
+      "verified": true
+    },
+    "windows-crt-abort-observations": {
+      "digest": "sha256:39dc1be8261777a292aef04b6444def39907325d960749ebd81fef89bf1baf3b",
+      "extracted_bytes": 3002,
+      "files": 48,
+      "id": 16610476628,
+      "size_in_bytes": 8482,
+      "verified": true
+    },
+    "windows-crt-stream-observations-a1": {
+      "digest": "sha256:4cbdbadabbc9d60d8a88854d358aa03490589d4eca49d03ca7248ae11e46cc5f",
+      "extracted_bytes": 426169,
+      "files": 438,
+      "id": 16610143962,
+      "size_in_bytes": 98680,
+      "verified": true
+    },
+    "windows-query-observations": {
+      "digest": "sha256:483c2f4b2fa6ca8c88a530b412ff7b824c71af1598acedfdd59d0bfdab03b213",
+      "extracted_bytes": 101391,
+      "files": 2,
+      "id": 16610466816,
+      "size_in_bytes": 6281,
+      "verified": true
+    },
+    "windows-x64-inputs": {
+      "digest": "sha256:63cfffda82dde6b460031bd355d43a061f55e904aa7ba44638eeee4d35af78bb",
+      "extracted_bytes": 49045069,
+      "files": 804,
+      "id": 16609471386,
+      "size_in_bytes": 20011726,
+      "verified": true
+    },
+    "wine-crt-stream-observations-a1": {
+      "digest": "sha256:294edee7a55deabb83294198af5a4cc7b76017a39f382a5ea6acb2fb8ec8b4c2",
+      "extracted_bytes": 227339,
+      "files": 201,
+      "id": 16610631471,
+      "size_in_bytes": 56824,
+      "verified": true
+    },
+    "wine-query-observations": {
+      "digest": "sha256:080b89c6a57f2f23de3fc7e0aca1739dc10fdd621a6d94b796d4685fb6a3dd9a",
+      "extracted_bytes": 97867,
+      "files": 2,
+      "id": 16610601217,
+      "size_in_bytes": 5395,
+      "verified": true
+    },
+    "workspace-windows-a1": {
+      "digest": "sha256:1f0da0868920e884c22daa8c3ffb6d8c85dc81805aa737f962ae707287d83cb7",
+      "extracted_bytes": 364733,
+      "files": 5,
+      "id": 16609569116,
+      "size_in_bytes": 4796,
+      "verified": true
+    }
+  }
+}

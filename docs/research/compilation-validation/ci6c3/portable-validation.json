@@ -1,0 +1,217 @@
+{
+  "suites": {
+    "build-portable": {
+      "tests": 6,
+      "skips": 0,
+      "seconds": 3.48
+    },
+    "cpu3d-test-inspect-ir": {
+      "tests": 9,
+      "skips": 0,
+      "seconds": 0.119
+    },
+    "format": {
+      "status": "passed"
+    },
+    "go-test": {
+      "status": "passed"
+    },
+    "go-vet": {
+      "status": "passed"
+    },
+    "gofmt": {
+      "status": "passed"
+    },
+    "scalar-format": {
+      "status": "passed"
+    },
+    "test_amsg_exit": {
+      "tests": 15,
+      "skips": 0,
+      "seconds": 0.079
+    },
+    "test_architectural_observations": {
+      "tests": 5,
+      "skips": 0,
+      "seconds": 0.047
+    },
+    "test_campaign": {
+      "tests": 34,
+      "skips": 0,
+      "seconds": 1.816
+    },
+    "test_coverage": {
+      "tests": 59,
+      "skips": 0,
+      "seconds": 28.995
+    },
+    "test_differential": {
+      "tests": 73,
+      "skips": 1,
+      "seconds": 4.391
+    },
+    "test_entry_lifecycle": {
+      "tests": 59,
+      "skips": 4,
+      "seconds": 0.885
+    },
+    "test_execution_observation": {
+      "tests": 44,
+      "skips": 0,
+      "seconds": 0.042
+    },
+    "test_fixture_shape": {
+      "tests": 32,
+      "skips": 0,
+      "seconds": 0.025
+    },
+    "test_imul_observations": {
+      "tests": 2,
+      "skips": 0,
+      "seconds": 0.001
+    },
+    "test_imul_reference": {
+      "tests": 9,
+      "skips": 0,
+      "seconds": 1.356
+    },
+    "test_independent_reference": {
+      "tests": 124,
+      "skips": 0,
+      "seconds": 7.491
+    },
+    "test_lifecycle": {
+      "tests": 53,
+      "skips": 5,
+      "seconds": 11.521
+    },
+    "test_manifests": {
+      "tests": 6,
+      "skips": 0,
+      "seconds": 0.019
+    },
+    "test_memory_dependencies": {
+      "tests": 16,
+      "skips": 1,
+      "seconds": 3.984
+    },
+    "test_memory_event_reference": {
+      "tests": 35,
+      "skips": 15,
+      "seconds": 0.857
+    },
+    "test_memory_events": {
+      "tests": 22,
+      "skips": 0,
+      "seconds": 0.621
+    },
+    "test_memory_operand_observations": {
+      "tests": 4,
+      "skips": 0,
+      "seconds": 0.004
+    },
+    "test_memory_qualification": {
+      "tests": 114,
+      "skips": 0,
+      "seconds": 2.079
+    },
+    "test_memory_variants": {
+      "tests": 9,
+      "skips": 1,
+      "seconds": 3.107
+    },
+    "test_observer": {
+      "tests": 3,
+      "skips": 0,
+      "seconds": 0.54
+    },
+    "test_process_inventory": {
+      "tests": 15,
+      "skips": 0,
+      "seconds": 2.071
+    },
+    "test_provider_pair": {
+      "tests": 22,
+      "skips": 0,
+      "seconds": 0.623
+    },
+    "test_qualification": {
+      "tests": 78,
+      "skips": 0,
+      "seconds": 20.728
+    },
+    "test_qualification_evidence": {
+      "tests": 66,
+      "skips": 0,
+      "seconds": 7.293
+    },
+    "test_qualification_scalability": {
+      "tests": 10,
+      "skips": 0,
+      "seconds": 0.069
+    },
+    "test_qualify_native_ctest": {
+      "tests": 6,
+      "skips": 0,
+      "seconds": 0.528
+    },
+    "test_reliability": {
+      "tests": 34,
+      "skips": 0,
+      "seconds": 8.998
+    },
+    "test_runner": {
+      "tests": 30,
+      "skips": 0,
+      "seconds": 2.21
+    },
+    "test_sequence_observations": {
+      "tests": 9,
+      "skips": 0,
+      "seconds": 0.021
+    },
+    "test_symbolize": {
+      "tests": 18,
+      "skips": 0,
+      "seconds": 0.134
+    },
+    "test_tools_shared_scalar": {
+      "tests": 6,
+      "skips": 0,
+      "seconds": 31.032
+    },
+    "test_unicorn_reference": {
+      "tests": 16,
+      "skips": 0,
+      "seconds": 0.628
+    },
+    "test_workspace": {
+      "tests": 12,
+      "skips": 0,
+      "seconds": 0.983
+    },
+    "test_workspace_reference": {
+      "tests": 2,
+      "skips": 0,
+      "seconds": 0.619
+    },
+    "validate-entry-lifecycle": {
+      "tests": 20,
+      "skips": 0,
+      "seconds": 3.924
+    },
+    "validate-multi-image-reference-qualification": {
+      "tests": 12,
+      "skips": 4,
+      "seconds": 0.08
+    },
+    "validate-reference-process-reliability": {
+      "tests": 27,
+      "skips": 0,
+      "seconds": 2.792
+    }
+  },
+  "python_tests": 1116,
+  "python_skips": 31,
+  "runner_availability": "Active workflow, empty RecastIR queues, and macos-26 assigned for all three roles in the latest main run."
+}
