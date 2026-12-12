@@ -1,0 +1,62 @@
+{
+  "platform": "linux/amd64",
+  "go": "go version go1.27.4 linux/amd64",
+  "python": "3.12.14",
+  "cmake_ctest": "4.5.1",
+  "objects": [
+    "4229677841f8036888e3594e48a7541e592ee59c",
+    "266b3377029bb005b3edf36969c9b497425c5a00",
+    "0f9c342ffaea8a885b04c90d6fac241826b1cfda",
+    "6ffb2105af6785360af9eefe41d863d859ea038b",
+    "a78e0639b85d704f0f07df56bc3c3b9c48180f64"
+  ],
+  "reconciled": {
+    "sha": "3e7fca9a113c5dadccb4b7405dcc48244a5f7440",
+    "provisioning": {
+      "count": 31,
+      "passed": true,
+      "log_sha256": "22f1de5530db812291ec43c7bd507b11e3241c258815edfb3f0ee4ef2b23ed5d"
+    },
+    "selections": 40,
+    "matched_python": 54,
+    "expected_shadow_differences": 38,
+    "lazy": 14,
+    "baseline": "8ad875fa00ec1c9030191f0a828325993e09a683",
+    "transition_replay_sha256": "236569a558312c020fc15e4a037719a61b81549c111e5ec8ee1a6a92a287c6c9"
+  },
+  "history": {
+    "sha": "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec",
+    "provisioning": {
+      "count": 31,
+      "passed": true,
+      "log_sha256": "6428473fa9325a6d39ab8561d3d51da9d0274d9b22012f54a14ee181e68b9603"
+    },
+    "selections": 40,
+    "probes": 11,
+    "archived_sha256": {
+      "equivalence.json": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce",
+      "mutations.json": "91870350d7d4b37b70dc7f517c81a5b8ea07038b834229a39351abe2966f20de",
+      "inventory-mutations.json": "0f2350e0fb161dbafde3781962d29c7ff8053011ec60d17a8726f55adf09d3e8"
+    },
+    "frozen": 53,
+    "additional": 87,
+    "retained": 3,
+    "inventory_precedence": 34,
+    "lazy": 14,
+    "compiled_policy_mutants_rejected": 15,
+    "compiled_inventory_mutants_rejected": 2
+  },
+  "r1": {
+    "sha": "1cc33fb916ac36853261f6abcadfb2fb3136cd81",
+    "lifetime": 17,
+    "omissions": 16,
+    "archived_statuses_and_mutant_inputs_equal": true,
+    "archived_go_sum_sha256": "6f7b1436b3d1830f85b1567ca35987e1cb6fee947f840a57aaa4090c33ae5901",
+    "note": "go mod download all added x/mod, x/sync and x/tools hashes only in disposable copy. Reinstated exact archived go.sum and verified offline before replay."
+  },
+  "reproduction": {
+    "environment": "GOENV=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOPROXY=off GOSUMDB=off PYTHONDONTWRITEBYTECODE=1 and explicit private GOPATH, GOCACHE, FORGE_CTEST_JUNIT_GO",
+    "provisioning": "python3.12 -B tests/integration/test_ctest_junit_provisioning.py -v",
+    "r1": "python3.12 -B controls.py in disposable tool-r1 copy with C and M pinned to reconciled and original baseline"
+  }
+}

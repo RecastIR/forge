@@ -4,6 +4,8 @@ The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap
 
 The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) remains unmerged pending coordinated review with TOOL.R3. TOOL.R4 owns bounded admission.
 
+The maintainer accepted [TOOL.R3 sealed sessions](tool-r3/README.md#maintainer-acceptance) for subsequent candidate integration. Mutable development retains v2. The [R4 handoff](tool-r3/handoff.md#combined-revision-validation) requires fresh evidence on the combined R2/R3 revision.
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.

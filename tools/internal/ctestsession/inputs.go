@@ -1,0 +1,157 @@
+package ctestsession
+
+import (
+	"bytes"
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"maps"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+)
+
+const moduleText = "module " + module + "\n\ngo 1.27\n\ntoolchain " + pin + "\n"
+
+// Only a reviewed, compiled-in policy can open this boundary. R3 supplies nil.
+// Source hashes include vendor/modules.txt and all inactive vendored files.
+type review struct {
+	Module, Version, Revision, Target, ModuleSHA, Sum, ModSum string
+	Vendor                                                    map[string]string
+	Packages                                                  []string
+}
+
+func checksum(value string) bool {
+	raw, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(value, "h1:"))
+	return strings.HasPrefix(value, "h1:") && err == nil && len(raw) == 32
+}
+func (r *review) verify(c checkout) error {
+	deps := map[string]string{}
+	for key, h := range c.Sources {
+		if strings.HasPrefix(key, "tools/vendor/") && h != "" {
+			deps[key] = h
+		}
+	}
+	if r == nil {
+		if c.Sources["tools/go.mod"] != sum([]byte(moduleText)) || c.Sources["tools/go.sum"] != "" || len(deps) != 0 {
+			return fmt.Errorf("unexpected dependency or module identity")
+		}
+		return nil
+	}
+	sums := r.Module + " " + r.Version + " " + r.Sum + "\n" + r.Module + " " + r.Version + "/go.mod " + r.ModSum + "\n"
+	if r.Module == "" || r.Version == "" || !validHex(r.Revision, 40) || r.Target != target || !checksum(r.Sum) || !checksum(r.ModSum) || c.Sources["tools/go.mod"] != r.ModuleSHA || c.Sources["tools/go.sum"] != sum([]byte(sums)) || len(r.Packages) == 0 || len(deps) == 0 || !maps.Equal(deps, r.Vendor) {
+		return fmt.Errorf("dependency review mismatch")
+	}
+	return nil
+}
+
+type listed struct {
+	Dir, ImportPath string
+	Standard        bool
+	Module          *struct {
+		Main          bool
+		Path, Version string
+		Replace       json.RawMessage
+	}
+	GoFiles, EmbedFiles, EmbedPatterns, SFiles, SysoFiles, CgoFiles, CFiles, CXXFiles, MFiles, HFiles, FFiles, SwigFiles, SwigCXXFiles []string
+}
+type closure struct {
+	Packages    map[string][]string
+	StandardSHA string
+}
+
+func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error) {
+	out := closure{Packages: map[string][]string{}}
+	if err := r.verify(tree); err != nil {
+		return out, err
+	}
+	mode := "-mod=readonly"
+	if r != nil {
+		mode = "-mod=vendor"
+	}
+	flags := []string{"list", "-deps", "-json", mode, "-trimpath", "-buildvcs=false"}
+	if pkg == launcher {
+		flags = append(flags, "-pgo=off")
+	}
+	data, err := c.command(append(flags, pkg)...)
+	if err != nil {
+		return out, fmt.Errorf("discovery: %w", err)
+	}
+	dec := json.NewDecoder(bytes.NewReader(data))
+	var std bytes.Buffer
+	var external []string
+	for dec.More() {
+		var p listed
+		if err := dec.Decode(&p); err != nil {
+			return out, err
+		}
+		if p.Standard {
+			if p.Dir != filepath.Join(c.job, "go/src", p.ImportPath) {
+				return out, fmt.Errorf("external standard package %s", p.ImportPath)
+			}
+			p.Dir = ""
+			if err := json.NewEncoder(&std).Encode(p); err != nil {
+				return out, err
+			}
+			continue
+		}
+		if p.Module == nil || p.Module.Replace != nil {
+			return out, fmt.Errorf("unexpected package %s", p.ImportPath)
+		}
+		var dir string
+		switch {
+		case p.Module.Main && p.Module.Path == module && strings.HasPrefix(p.ImportPath, module+"/"):
+			dir = "tools/" + strings.TrimPrefix(p.ImportPath, module+"/")
+			if pkg == launcher && p.ImportPath != launcher && p.ImportPath != module+"/internal/ctestsession" {
+				return out, fmt.Errorf("unexpected bootstrap package")
+			}
+		case r != nil && p.Module.Path == r.Module && p.Module.Version == r.Version && slices.Contains(r.Packages, p.ImportPath):
+			dir = "tools/vendor/" + p.ImportPath
+			external = append(external, p.ImportPath)
+		default:
+			return out, fmt.Errorf("unexpected dependency %s", p.ImportPath)
+		}
+		if p.Dir != filepath.Join(tree.Root, dir) || len(p.SFiles)+len(p.SysoFiles)+len(p.CgoFiles)+len(p.CFiles)+len(p.CXXFiles)+len(p.MFiles)+len(p.HFiles)+len(p.FFiles)+len(p.SwigFiles)+len(p.SwigCXXFiles) > 0 {
+			return out, fmt.Errorf("unsupported source or local assembly in %s %v", p.ImportPath, p.SFiles)
+		}
+		files := slices.Concat(p.GoFiles, p.EmbedFiles)
+		if p.ImportPath == reader {
+			if !slices.Contains(p.EmbedFiles, "selections.json") {
+				return out, fmt.Errorf("missing canonical embed")
+			}
+			if tree.Sources[dir+"/default.pgo"] != "" {
+				files = append(files, "default.pgo")
+			}
+		}
+		for _, file := range files {
+			name := dir + "/" + file
+			if tree.Sources[name] == "" {
+				return out, fmt.Errorf("unbound compiler input %s", name)
+			}
+			out.Packages[p.ImportPath] = append(out.Packages[p.ImportPath], name)
+		}
+	}
+	slices.Sort(external)
+	if r != nil && !slices.Equal(external, r.Packages) {
+		return out, fmt.Errorf("target dependency closure")
+	}
+	if len(out.Packages[pkg]) == 0 || std.Len() == 0 {
+		return out, fmt.Errorf("incomplete compiler closure")
+	}
+	out.StandardSHA = sum(std.Bytes())
+	return out, nil
+}
+
+// The independent owner validates canonical data before the staged probe.
+// Python loader parity remains a separate control.
+func selections() error {
+	raw, err := os.ReadFile(selection)
+	if err != nil {
+		return err
+	}
+	if sum(raw) != "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4" {
+		return fmt.Errorf("unreviewed canonical selections")
+	}
+	return nil
+}

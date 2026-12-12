@@ -1,0 +1,103 @@
+{
+ "head": "f8ff17015c29125a642dae278c3e7ea86e795574",
+ "rows": {},
+ "traces": {
+  "establish": {
+   "images": {
+    "sealed-ctest.sh": 1,
+    "uname": 1,
+    "sha256sum": 1,
+    "owner": 1,
+    "git": 2,
+    "go": 6,
+    "compile": 5,
+    "asm": 5,
+    "link": 6,
+    "worker": 1
+   },
+   "pids": 28
+  },
+  "bare": {
+   "images": {
+    "worker": 1
+   },
+   "pids": 1
+  },
+  "v2": {
+   "images": {
+    "build-ctest-junit.sh": 1,
+    "python3": 1,
+    "git": 3,
+    "ctest-junit": 1
+   },
+   "pids": 4
+  },
+  "r3": {
+   "images": {
+    "sealed-ctest.sh": 1,
+    "uname": 1,
+    "sha256sum": 1,
+    "owner": 1,
+    "worker": 1
+   },
+   "pids": 3
+  },
+  "python": {
+   "images": {
+    "python3.12": 1
+   },
+   "pids": 1
+  },
+  "r1-launcher": {
+   "images": {
+    "launcher": 1,
+    "worker": 1
+   },
+   "pids": 1
+  }
+ },
+ "reports": {
+  "dev": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+  "release": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f"
+ },
+ "prototype": {
+  "launcher": "1155b9927f21572778cbba37479e78b1d70625589fd7c7446aa8451eae8e99ad",
+  "worker": "139044b560540570b4ab3262f4d13f45ef77de07256cd0388a5428f97af7f919"
+ },
+ "bootstrap": {
+  "ns": 18531713359,
+  "rss": 271695872,
+  "user": 29.314102,
+  "system": 15.324638,
+  "phases": {},
+  "installed": 244338457,
+  "cache": 54897976,
+  "owner": 5437586,
+  "job": 304775935
+ },
+ "worker": {
+  "ns": 2560859659,
+  "rss": 117862400,
+  "user": 4.053391,
+  "system": 1.909183,
+  "phases": {
+   "source": 56517515,
+   "installation": 793518036,
+   "discovery": 278084056,
+   "compile": 1226117947,
+   "post_build": 184395923,
+   "publication": 2752684
+  },
+  "worker": 4863947,
+  "receipt": 12369,
+  "cache": 60375679,
+  "sha": "acf2fa0e07c57ceb14bcde1e539b00a8495c71842056e28928ce2903c62b18b7"
+ },
+ "retire": {
+  "ns": 23993346,
+  "rss": 117862400,
+  "user": 0.017513,
+  "system": 0.007738999999999999,
+  "phases": {}
+ }
+}
