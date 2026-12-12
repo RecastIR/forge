@@ -672,13 +672,22 @@ namespace {
               "reading a supported nonvolatile source disqualified a leaf");
     }
 
-    void checkJumpTable(const AnalyzedImage &analysis) {
-        const auto entry = exportedRva(analysis, "cfg_jump_table");
+    struct ExpectedTable {
+        unsigned count, duplicate;
+        llvm::StringRef loadOpcode;
+        size_t calls = 0;
+    };
+
+    void checkJumpTable(const AnalyzedImage &analysis, llvm::StringRef name,
+                        ExpectedTable expected) {
+        const auto [count, duplicate, loadOpcode, calls] = expected;
+        const auto entry = exportedRva(analysis, name);
         const RecoveredFunctionGroup first(analysis, entry);
         const RecoveredFunctionGroup repeated(analysis, entry);
         const auto &function = first.function(entry);
         checkRange(analysis, first, entry);
-        check(first.functions().size() == 1 && function.calls.empty() && function.incoming.empty(),
+        check(first.functions().size() == 1 + calls && function.calls.size() == calls &&
+                  function.incoming.empty(),
               "table entries became call edges");
 
         const auto dispatch = llvm::find_if(function.graph, [](const auto &item) {
@@ -689,23 +698,39 @@ namespace {
         const auto &jump = block.steps.back();
         const auto &again = repeated.function(entry).graph.at(dispatch->first);
         const auto mapped = analysis.image().mapRva(jump.rva, jump.next - jump.rva);
-        const auto &table = block.table.value();
-        check(mapped && table.count == 5 && block.successors.size() == 5 &&
+        if (!block.table) {
+            throw std::runtime_error("missing relative table proof");
+        }
+
+        const auto &table = *block.table;
+        check(mapped && table.count == count && block.successors.size() == count &&
                   block.successors == again.successors && again.steps.back().rva == jump.rva &&
                   jump.opcode == "JMP64r" && function.instructionContaining(jump.rva) == &jump &&
                   jump.bytes.data() == mapped->bytes.data(),
               "dispatch identity, source bytes or repeated recovery differ");
 
-        const auto &guard = function.graph.at(table.compareRva);
-        check(guard.exit == x86::Flow::Conditional && guard.steps.back().rva == table.guardRva &&
-                  guard.successors[1] == dispatch->first &&
-                  block.successors[0] == block.successors[1],
+        const auto after = function.graph.upper_bound(table.compareRva);
+        check(after != function.graph.begin(), "table comparison precedes the function");
+        const auto &guard = std::prev(after)->second;
+        const auto *load = function.instructionContaining(table.loadRva);
+        check(load && load->rva == table.loadRva && load->opcode == loadOpcode &&
+                  table.loadRva >= dispatch->first && table.loadRva < jump.rva,
+              "table read does not name the displacement load");
+        check(guard.exit == x86::Flow::Conditional && guard.steps.size() >= 2 &&
+                  guard.steps.back().rva == table.guardRva &&
+                  guard.steps[guard.steps.size() - 2].rva == table.compareRva &&
+                  guard.successors.size() == 2 && guard.successors[1] == dispatch->first &&
+                  duplicate < count && block.successors[0] == block.successors[duplicate],
               "range guard or duplicate table edge lost");
 
         for (unsigned i = 0; i < table.count; ++i) {
-            const auto word = analysis.image().mapRva(table.tableRva + 4 * i, 4).value();
+            const auto word = analysis.image().mapRva(table.tableRva + 4 * i, 4);
+            if (!word) {
+                throw std::runtime_error("unmapped relative table entry");
+            }
+
             const auto offset =
-                llvm::SignExtend64<32>(llvm::support::endian::read32le(word.bytes.data()));
+                llvm::SignExtend64<32>(llvm::support::endian::read32le(word->bytes.data()));
             const auto target = block.successors[i];
             check(int64_t(table.tableRva) + offset == target && function.graph.contains(target) &&
                       function.graph.at(target).steps.front().rva == target,
@@ -1317,7 +1342,11 @@ int main(int argc, char **argv) try {
     const AnalyzedImage jumps(
         std::make_unique<ParsedImage>(InputFile(argv[3]), ParsePolicy::Inspection),
         DebugInfo::Omit);
-    checkJumpTable(jumps);
+    checkJumpTable(jumps, "cfg_jump_table",
+                   {.count = 5, .duplicate = 1, .loadOpcode = "MOVSX64rm32"});
+    checkJumpTable(jumps, "frame_switch", {.count = 3, .duplicate = 2, .loadOpcode = "MOV32rm"});
+    checkJumpTable(jumps, "held_switch",
+                   {.count = 4, .duplicate = 2, .loadOpcode = "MOVSX64rm32", .calls = 2});
     const AnalyzedImage indirect(
         std::make_unique<ParsedImage>(InputFile(argv[4]), ParsePolicy::Inspection),
         DebugInfo::Omit);
