@@ -77,8 +77,9 @@ separate minimal corrective task. No fallback, adjusted expectation, rerun or me
 
 ## Fresh A1.2a proposal
 
-**Requires separate approval.** Run the complete matrix from the corrected draft
-head. The capture and admission sources are part of reference identity, so the
+**Approved and consumed by [run 49004487761, attempt 1](fresh-campaign/README.md).**
+The proposal covered the complete matrix from the corrected draft head.
+The capture and admission sources are part of reference identity, so the
 fresh campaign produces its own Windows references and native comparisons.
 [Attempt 1](attempt-1/README.md) retains its consumed allocation, rejected Release
 receipt and 20 Debug matches.
@@ -107,4 +108,4 @@ provisioning and uses the admitted references for its native comparisons.
 Use the independent reopening procedure above with the new run ID, trigger SHA,
 and two manifest digests. Retain the original artifacts, logs, and checksum records
 for this campaign. A failed or partial result closes the allocation with its
-observed disposition. The proposal authorizes zero hosted executions.
+observed disposition. Any further execution requires a separate allocation.

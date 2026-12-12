@@ -1,6 +1,11 @@
 # A1.2 · Upstream zlib Adler-32
 
-**A1.2 is incomplete.** [Run 49000183321, attempt 1](attempt-1/README.md) captured
+**The fresh A1.2a matrix passed. Independent milestone acceptance is pending.**
+[Fresh run 49004487761](fresh-campaign/README.md) admitted 20 Windows reference
+records and matched all 40 native comparisons. Both jobs were within their
+assigned ceilings.
+
+[Original run 49000183321, attempt 1](attempt-1/README.md) captured
 all 20 Windows records. Debug baseline and LLVM default&lt;O2&gt; matched the Debug
 Windows reference and frozen expectations in **20 of 40 required comparisons**.
 The Windows Release receipt recorded zero elapsed seconds. The approved gate
@@ -41,7 +46,7 @@ bytes, owners, successors and call continuations. Zero reachable imports, unreso
 unrecognized steps. The [CPU2 ledgers](../a1-cpu2/README.md) include all ten CPU1 IMUL sites and
 the nine Debug memory sites. Whole-image CRT and TLS remain outside the lifted closure.
 
-## Execution matrix
+## Original execution matrix
 
 | PE | Product | Static ARM64 object SHA-256 prefix | Linux x64 checks / elapsed seconds | Windows | macOS vs Windows |
 |---|---|---|---|---|---|
@@ -69,5 +74,5 @@ outside A1V1. Detach, thread destruction, instance destruction, direct reap and 
 were confirmed. Both Windows Job owners and both executed Darwin process groups also
 settled. See the [hosted lifecycle evidence](attempt-1/README.md#memory-and-resource-safety).
 
-The native results cover only the Debug PE, ten inputs and selected computation. No new
-instruction qualification, loader or CRT capability, general zlib compatibility or performance claim follows.
+The original native results cover the Debug PE, ten inputs and selected computation.
+The fresh evidence covers both frozen PEs for that same computation.
