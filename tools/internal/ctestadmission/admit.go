@@ -3,6 +3,8 @@
 package ctestadmission
 
 import (
+	"context"
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"os"
@@ -43,7 +45,24 @@ func limited(path, detail string) Outcome {
 	return problem(3, "resource_limit", "resource_limit", detail, path)
 }
 
+// Binding is supplied independently of the acquired files. An absent
+// digest never authorizes reusing bytes left by another stage.
+type Binding struct {
+	ReportSHA, InventorySHA, BuildDir string
+}
+
 func (s Selection) Admit(req Request) Outcome {
+	return s.admit(context.Background(), req, nil)
+}
+
+func (s Selection) AdmitBound(ctx context.Context, req Request, binding Binding) Outcome {
+	if binding.BuildDir == "" || binding.ReportSHA == "" {
+		return problem(3, "input_access", "unbound_report", "no fresh report for this operation", req.Report)
+	}
+	return s.admit(ctx, req, &binding)
+}
+
+func (s Selection) admit(ctx context.Context, req Request, binding *Binding) Outcome {
 	if (req.Preset != "dev" && req.Preset != "sanitize" && req.Preset != "release") ||
 		req.RunID == "" || req.Report == "" || req.Inventory == "" || len(req.RunID) > maxRecordBytes {
 		return problem(2, "invocation", "usage", "expected a preset, run ID, inventory and report", "")
@@ -55,7 +74,13 @@ func (s Selection) Admit(req Request) Outcome {
 		}
 		return problem(3, "input_access", "read_report", err.Error(), req.Report)
 	}
-	report, p := ctestreport.ParseAdmission(data)
+	if binding != nil && fmt.Sprintf("%x", sha256.Sum256(data)) != binding.ReportSHA {
+		return problem(3, "input_access", "report_identity", "changed completed report", req.Report)
+	}
+	report, p := ctestreport.ParseAdmissionContext(ctx, data)
+	if ctx.Err() != nil {
+		return problem(130, "interrupted", "cancelled", ctx.Err().Error(), req.Report)
+	}
 	if p != nil {
 		out := problem(4, "xml", p.Code, p.Message, req.Report)
 		if p.Code == "resource_limit" {
@@ -64,7 +89,7 @@ func (s Selection) Admit(req Request) Outcome {
 		out.Offset = &p.Offset
 		return out
 	}
-	return s.evaluate(req, report)
+	return s.evaluate(req, report, binding)
 }
 
 type observations struct {
@@ -109,7 +134,7 @@ func inventoryProblem(code string, err error) *PolicyError {
 	return &PolicyError{code, err.Error()}
 }
 
-func (s Selection) evaluate(req Request, report *ctestreport.Report) Outcome {
+func (s Selection) evaluate(req Request, report *ctestreport.Report, binding *Binding) Outcome {
 	release := req.Preset == "release"
 	required := s.Native
 	roles := processRoles[:]
@@ -155,6 +180,9 @@ func (s Selection) evaluate(req Request, report *ctestreport.Report) Outcome {
 		return Outcome{Status: 1, Note: incomplete(report), Detail: missingMessage(missing)}
 	}
 
+	if binding != nil && binding.InventorySHA == "" {
+		return reject("missing original configured CTest inventory")
+	}
 	data, err := ctestinput.Read(req.Inventory, maxConfiguredBytes)
 	if err != nil {
 		if errors.Is(err, ctestinput.ErrLimit) {
@@ -162,7 +190,14 @@ func (s Selection) evaluate(req Request, report *ctestreport.Report) Outcome {
 		}
 		return reject(FileError(err))
 	}
-	commands, err := configure(data, req.Preset, required, s.Groups)
+	buildDir := ""
+	if binding != nil {
+		if fmt.Sprintf("%x", sha256.Sum256(data)) != binding.InventorySHA {
+			return reject("changed preflight inventory")
+		}
+		buildDir = binding.BuildDir
+	}
+	commands, err := s.ValidateConfigured(data, req.Preset, buildDir)
 	if err != nil {
 		if errors.Is(err, errLimit) {
 			return limited(req.Inventory, err.Error())

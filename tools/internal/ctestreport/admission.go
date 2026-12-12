@@ -1,6 +1,7 @@
 package ctestreport
 
 import (
+	"context"
 	"fmt"
 
 	x "github.com/go-xml-experiment/xml/xmltext"
@@ -23,10 +24,15 @@ const (
 // ParseAdmission applies the completed-report limits to the same strict walk
 // as Parse. The caller must also bound acquisition before allocating data.
 func ParseAdmission(data []byte) (*Report, *Problem) {
+	return ParseAdmissionContext(context.Background(), data)
+}
+
+// ParseAdmissionContext also stops an interrupted shadow operation between tokens.
+func ParseAdmissionContext(ctx context.Context, data []byte) (*Report, *Problem) {
 	if len(data) > MaxReportBytes {
 		return nil, limitProblem("report bytes", MaxReportBytes, 0)
 	}
-	return scan(data, true, &admissionBudget{remaining: maxRetainedBytes})
+	return scan(data, true, &admissionBudget{ctx: ctx, remaining: maxRetainedBytes})
 }
 
 func limitProblem(resource string, limit int, start int64) *Problem {
@@ -50,6 +56,7 @@ func decoderLimit(err error, start int64) *Problem {
 }
 
 type admissionBudget struct {
+	ctx       context.Context
 	remaining int
 	partial   []byte
 }

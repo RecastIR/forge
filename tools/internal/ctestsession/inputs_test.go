@@ -135,3 +135,20 @@ func FuzzReceipt(f *testing.F) {
 		}
 	})
 }
+
+func TestStageCommand(t *testing.T) {
+	base := []string{"--replay-stage", "--scope", "native", "--run-id", "x", "--evidence", "/private/evidence"}
+	if !boundRoot(base, "/repo") {
+		t.Fatal("rejected native operation")
+	}
+	for i, v := range []string{"--mode", "all", "--root", "", "--shell", "relative"} {
+		bad := slices.Clone(base)
+		bad[i+1] = v
+		if boundRoot(bad, "/repo") {
+			t.Fatal(bad)
+		}
+	}
+	if boundRoot(append(base, "--root", "/tmp"), "/repo") {
+		t.Fatal("accepted root override")
+	}
+}

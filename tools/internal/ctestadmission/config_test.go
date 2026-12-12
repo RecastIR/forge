@@ -29,7 +29,7 @@ const releaseRegistration = `{"tests":[
 ]}`
 
 func checkRelease(s string) (map[string]string, error) {
-	return configure([]byte(s), "release", []string{"fixtures", "guest_process", "native_executable"}, nil)
+	return configure([]byte(s), "release", "", []string{"fixtures", "guest_process", "native_executable"}, nil)
 }
 
 func TestConfiguredCommands(t *testing.T) {
