@@ -1,0 +1,10 @@
+{
+  "Debug": {
+    "sha256": "5fba75f735ad237dea9bfe3f68b1fb71a32420fc852203d53d65e6bf8b77a4d5",
+    "bytes": 578027
+  },
+  "Release": {
+    "sha256": "3eb8645c604d237ea41fe2b674798933a2b6ad5c599e8ac3cf2df648601365ca",
+    "bytes": 483138
+  }
+}

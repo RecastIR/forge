@@ -1,0 +1,38 @@
+package main
+
+import "testing"
+
+func TestTraversal(t *testing.T) {
+	s := survey{byRVA: map[int]*site{
+		1: {rva: 1, size: 1, fall: true, targets: []int{4}},
+		2: {rva: 2, size: 1, targets: []int{1}},
+		3: {rva: 3, size: 1},
+		4: {rva: 4, size: 1, targets: []int{5, 6, 5}},
+		5: {rva: 5, size: 1}, 6: {rva: 6, size: 1},
+	}}
+	s.walk([]int{1})
+	for rva, row := range s.byRVA {
+		if row.seen != (rva != 3) {
+			t.Errorf("incorrect visit at %d", rva)
+		}
+	}
+}
+
+func TestUnknownRegisterCall(t *testing.T) {
+	s := survey{}
+	row := site{op: "CALL64r", asm: "call rax", class: "transfer"}
+	s.connect(0, &row)
+	if row.edge != "unknown" || !row.fall || len(row.targets) != 0 {
+		t.Fatal("guessed register call")
+	}
+}
+
+func TestRejectMissingTarget(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Error("accepted missing site")
+		}
+	}()
+	s := survey{byRVA: map[int]*site{}}
+	s.walk([]int{1})
+}
