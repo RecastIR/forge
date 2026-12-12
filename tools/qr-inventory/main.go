@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -32,13 +33,13 @@ type survey struct {
 
 func check(err error) {
 	if err != nil {
-		panic(err)
+		log.Fatal(err)
 	}
 }
 
 func require(ok bool, msg string) {
 	if !ok {
-		panic(msg)
+		log.Fatal(msg)
 	}
 }
 
@@ -68,13 +69,15 @@ func (s *survey) at(rva, size int) []byte {
 			return data
 		}
 	}
-	panic(fmt.Sprintf("unmapped %#x + %d", rva, size))
+	log.Fatalf("unmapped %#x + %d", rva, size)
+	return nil
 }
 
 func (s *survey) decode(dir string) {
 	var stop int
 	for _, sym := range s.file.Symbols {
 		if sym.Name == "__CTOR_LIST__" {
+			require(sym.SectionNumber > 0 && int(sym.SectionNumber) <= len(s.file.Sections), "invalid constructor section")
 			stop = int(s.file.Sections[sym.SectionNumber-1].VirtualAddress + sym.Value)
 		}
 	}
@@ -173,6 +176,7 @@ func (s *survey) connect(i int, row *site) {
 }
 
 func (s *survey) tables(config, path string) {
+	joined := 0
 	for _, line := range lines(path) {
 		f := strings.Fields(line)
 		if len(f) == 0 || f[0] != config {
@@ -182,6 +186,8 @@ func (s *survey) tables(config, path string) {
 		jump, base, count := number(f[1], 16), number(f[2], 16), number(f[3], 10)
 		row := s.byRVA[jump]
 		require(row != nil && row.edge == "unknown" && count > 0 && count <= 1024, line)
+		require((f[4] == "rel32" && row.op == "JMP64r") || (f[4] == "va64" && strings.HasPrefix(row.op, "CALL64")), line)
+		joined++
 		row.edge = fmt.Sprintf("initial-%s@%#x", f[4], base)
 		for i := range count {
 			var target int
@@ -191,19 +197,23 @@ func (s *survey) tables(config, path string) {
 			case "va64":
 				target = int(binary.LittleEndian.Uint64(s.at(base+i*8, 8))) - s.base
 			default:
-				panic(line)
+				log.Fatal(line)
 			}
 			require(s.byRVA[target] != nil, fmt.Sprintf("%s index %d -> %#x", line, i, target))
 			row.targets = append(row.targets, target)
 		}
 	}
+	// Each approved image has eighteen switch sites and five pointer-table sites.
+	require(joined == 23, "incomplete transfer-table inventory")
 }
 
-func (s *survey) walk(queue []int) {
+func (s *survey) walk(queue []int) error {
 	for len(queue) > 0 {
 		row := s.byRVA[queue[0]]
+		if row == nil {
+			return fmt.Errorf("missing static successor %#x", queue[0])
+		}
 		queue = queue[1:]
-		require(row != nil, "missing static successor")
 		if row.seen {
 			continue
 		}
@@ -213,6 +223,7 @@ func (s *survey) walk(queue []int) {
 			queue = append(queue, row.rva+row.size)
 		}
 	}
+	return nil
 }
 
 func (s *survey) write(path string) {
@@ -229,6 +240,8 @@ func (s *survey) write(path string) {
 }
 
 func main() {
+	log.SetFlags(0)
+	log.SetPrefix("qr-inventory: ")
 	if len(os.Args) != 6 {
 		fmt.Fprintln(os.Stderr, "usage: qr-inventory images.json tables.tsv Debug|Release build-dir output.tsv")
 		os.Exit(2)
@@ -245,7 +258,8 @@ func main() {
 	file, err := pe.NewFile(bytes.NewReader(data))
 	check(err)
 	defer file.Close()
-	header := file.OptionalHeader.(*pe.OptionalHeader64)
+	header, ok := file.OptionalHeader.(*pe.OptionalHeader64)
+	require(ok, "expected PE32+")
 	require(file.Machine == pe.IMAGE_FILE_MACHINE_AMD64 && header.ImageBase == 0x140000000 && header.AddressOfEntryPoint == 0x14d0, "unexpected PE profile")
 	s := survey{file: file, base: int(header.ImageBase), byRVA: map[int]*site{}}
 	s.decode(dir)
@@ -261,6 +275,6 @@ func main() {
 			roots = append(roots, int(va)-s.base)
 		}
 	}
-	s.walk(roots)
+	check(s.walk(roots))
 	s.write(os.Args[5])
 }

@@ -10,7 +10,9 @@ func TestTraversal(t *testing.T) {
 		4: {rva: 4, size: 1, targets: []int{5, 6, 5}},
 		5: {rva: 5, size: 1}, 6: {rva: 6, size: 1},
 	}}
-	s.walk([]int{1})
+	if err := s.walk([]int{1}); err != nil {
+		t.Fatal(err)
+	}
 	for rva, row := range s.byRVA {
 		if row.seen != (rva != 3) {
 			t.Errorf("incorrect visit at %d", rva)
@@ -28,11 +30,8 @@ func TestUnknownRegisterCall(t *testing.T) {
 }
 
 func TestRejectMissingTarget(t *testing.T) {
-	defer func() {
-		if recover() == nil {
-			t.Error("accepted missing site")
-		}
-	}()
 	s := survey{byRVA: map[int]*site{}}
-	s.walk([]int{1})
+	if err := s.walk([]int{1}); err == nil {
+		t.Error("accepted missing site")
+	}
 }
