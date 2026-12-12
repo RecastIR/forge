@@ -24,6 +24,7 @@ func decode(data []byte) (receipt, error) {
 		return r, fmt.Errorf("noncanonical or missing receipt field")
 	}
 	if r.Schema != 1 || r.Host != target || r.Target != target || r.Version != pin || !reflect.DeepEqual(r.Flags, flags) ||
+		!reflect.DeepEqual(r.BootstrapFlags, bootstrapFlags(r.Job.Revision)) ||
 		r.Owner.Package != launcher || r.Worker.Package != reader || r.Owner.SHA256 != r.Job.OwnerSHA ||
 		r.Source.Revision != r.Job.Revision || r.Source.Sources[selection] != r.Selection ||
 		!validHex(r.Selection, 64) || !validHex(r.Worker.SHA256, 64) || len(r.Compilation.Packages[reader]) == 0 || len(r.Bootstrap.Packages[launcher]) == 0 {

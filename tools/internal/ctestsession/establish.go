@@ -21,9 +21,13 @@ type receipt struct {
 	Directory, Lock                           identity
 	Source                                    checkout
 	Release                                   distribution
-	Flags                                     []string
+	Flags, BootstrapFlags                     []string
 	Owner, Worker                             executable
 	Bootstrap, Compilation                    closure
+}
+
+func bootstrapFlags(revision string) []string {
+	return []string{"-mod=readonly", "-trimpath", "-buildvcs=false", "-pgo=off", "-ldflags", "-X main.revision=" + revision}
 }
 
 var flags = []string{"-mod=readonly", "-trimpath", "-buildvcs=false"}
@@ -52,7 +56,7 @@ func (j Job) Establish() (Capability, error) {
 	if err := j.check(); err != nil {
 		return zero, err
 	}
-	r := receipt{Schema: 1, Job: j, Host: target, Target: target, Version: pin, Flags: flags}
+	r := receipt{Schema: 1, Job: j, Host: target, Target: target, Version: pin, Flags: flags, BootstrapFlags: bootstrapFlags(j.Revision)}
 	start := time.Now()
 	var err error
 	if r.Source, err = j.scan(); err != nil {

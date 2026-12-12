@@ -57,6 +57,9 @@ esac
 # Fresh private installation only. Never execute the caller's installed Go.
 job=$(mktemp -d /tmp/forge-ctest.XXXXXXXXXX)
 job=$(cd "$job" && pwd -P)
+# Until handoff, only this bootstrap owns the fresh private directory.
+trap 'rm -rf "$job"' EXIT
+trap 'exit 70' HUP INT TERM
 git archive --format=tar "$rev" tools/go.mod tools/ctest-session tools/internal/ctestsession \
     tools/sealed-ctest.sh tools/ctest-junit-go-distributions.json >"$job/bootstrap.tar"
 mkdir "$job/src"
@@ -100,12 +103,18 @@ compiler() {
         grep -Fq -- "$field" "$job/metadata" || fail "owner metadata: $field"
     done
     if grep -q '^[[:space:]]*dep[[:space:]]' "$job/metadata"; then fail "owner dependency"; fi
-    file -b "$job/owner" | grep -Eq "(ELF 64-bit|Mach-O 64-bit).*($machine)" || fail "owner target"
+    case "$os/$arch" in
+        linux/*) format="^ELF 64-bit .*executable, ($machine)" ;;
+        darwin/amd64) format='^Mach-O 64-bit .*x86_64' ;;
+        darwin/arm64) format='^Mach-O 64-bit .*arm64' ;;
+    esac
+    file -b "$job/owner" | grep -Eq "$format" || fail "owner target"
 )
 chmod 500 "$job/owner"
 check_source
 compare_inputs
 owner=$(digest "$job/owner")
 # Cooperating jobs reserve the linked tree. Git's lock does not prevent edits.
+trap - EXIT HUP INT TERM
 git worktree lock --reason "forge-ctest:$job" "$(pwd -P)"
 printf '%s\n%s\n' "$job" "$owner"
