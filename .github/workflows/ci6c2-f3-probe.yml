@@ -1,0 +1,100 @@
+name: CI.6c.2 focused Darwin F3 linkage
+on:
+  push:
+    branches: [research/ci6c2-f3-2132cc2]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  observe:
+    name: Darwin F3 O0 link controls
+    if: github.event.created && github.run_attempt == '1'
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - name: Establish assigned deadline
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = RecastIR/forge
+          test "$(uname -sm)" = "Darwin arm64"
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/1/jobs" \
+            --jq '.jobs[] | select(.name == "Darwin F3 O0 link controls") | .started_at')
+          epoch=$(date -j -u -f '%Y-%m-%dT%H:%M:%SZ' "$started" '+%s')
+          deadline=$((epoch + 240))
+          test "$(date +%s)" -lt "$deadline"
+          echo "DIAGNOSTIC_DEADLINE=$deadline" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ci6c2-f3-evidence"
+          { echo "$started"; uname -smr; sw_vers; echo "${ImageVersion:-}"; } \
+            > "$RUNNER_TEMP/ci6c2-f3-evidence/assigned-host.txt"
+      - uses: actions/checkout@v6
+        timeout-minutes: 1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            docs/research/compilation-validation/ci6c2
+            docs/research/shared-scalar-memory/fixtures
+      - name: Verify reviewed source and refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected=2132cc285f658a1df3e830c8a094fcf54ed3dd8a
+          main=cd3a0bbe59dfc94000d8213194b713c0bbe07333
+          test "$(git rev-parse HEAD^)" = "$expected"
+          test "$(git rev-parse "$expected:docs/research/compilation-validation/ci6c1/proposal.json")" \
+            = 2f8e10abed051657ef3c4bf990b62f4a151a0541
+          test -z "$(git status --porcelain)"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$main"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/106" \
+            --jq '[.head.sha,.head.ref,.state,.draft,.merged] | map(tostring) | join(" ")')" \
+            = "$expected codex/a1-exec1-workspace open true false"
+          git diff --exit-code "$expected" HEAD -- tests tools/shared-scalar docs/research/shared-scalar-memory
+          git log -1 --format='%H %T %P' > "$RUNNER_TEMP/ci6c2-f3-evidence/diagnostic-revision.txt"
+      - uses: actions/setup-python@v5
+        timeout-minutes: 1
+        with:
+          python-version: '3.12.10'
+          check-latest: false
+      - name: Restore the exact pinned LLVM archive
+        uses: actions/cache/restore@v4
+        timeout-minutes: 1
+        with:
+          path: ${{ runner.temp }}/forge-llvm-archive
+          key: forge-archive-v2-LLVM-23.1.5-macOS-ARM64.tar.zst-503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+          fail-on-cache-miss: true
+      - name: Verify and extract pinned tools
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          test "$(date +%s)" -lt "$DIAGNOSTIC_DEADLINE"
+          cd "$RUNNER_TEMP/forge-llvm-archive"
+          archive=LLVM-23.1.5-macOS-ARM64.tar.zst
+          echo "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b  $archive" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/forge-llvm"
+          zstd --long=30 -dc "$archive" | tar -xf - --strip-components=1 -C "$RUNNER_TEMP/forge-llvm"
+          test "$(date +%s)" -lt "$DIAGNOSTIC_DEADLINE"
+      - name: Run the two F3 link controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B docs/research/compilation-validation/ci6c2/f3/probe.py \
+            "$RUNNER_TEMP/ci6c2-f3-evidence" "$RUNNER_TEMP" "$RUNNER_TEMP/forge-llvm/bin"
+      - name: Retain diagnostic evidence
+        uses: actions/upload-artifact@v4
+        if: ${{ always() && !cancelled() }}
+        timeout-minutes: 1
+        with:
+          name: ci6c2-f3-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/ci6c2-f3-evidence
+          if-no-files-found: error
+          retention-days: 14
