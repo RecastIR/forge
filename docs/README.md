@@ -109,5 +109,6 @@ and remaining proposed composition.
 
 - [A1.CPU.1 exact immediate multiply candidate](research/application-workloads/a1-cpu1/README.md) records instruction semantics, CPU-D9 obligations, contract successors and the immutable zlib re-inventory.
 
-- [A1.EXEC.1 bounded workspace observation candidate](research/application-workloads/a1-exec1/README.md) — workspace observations matched Windows. The fourth allocation left SBB retirement unconfirmed and the fifth timed out in Sanitize. EXEC remains frozen pending CI.6.
+- [A1.EXEC.1 qualification closure](research/application-workloads/a1-exec1/qualification-closure.md) records accepted fixture observations under CI.6.
+- [Accepted A1 milestone](research/application-workloads/a1-2/README.md) records bounded selected-root native equivalence of upstream zlib 1.3.1 Adler-32, the complete fresh matrix, and the original Release receipt rejection.
 - [A1.CPU.2 exact memory-operand candidate](research/application-workloads/a1-cpu2/README.md) records five instruction claims, checked-memory controls, proposed successors and the frozen workload classifier closure.

@@ -1,0 +1,974 @@
+{
+  "campaign": {
+    "run_id": "49004487761-1-cc1416f44c92030be9462cae783b0302219727fa",
+    "trigger": "cc1416f44c92030be9462cae783b0302219727fa",
+    "tree": "d6ab08d2002bdbbcaed77160ac79b4b00a5c43ac",
+    "approved": "348e36bd2489130092e0b1287e8cd8d23864ad46",
+    "outcome": "success",
+    "created_at": "2026-12-12T17:33:34Z",
+    "updated_at": "2026-12-12T17:38:21Z",
+    "elapsed_seconds": 287,
+    "jobs": {
+      "windows": {
+        "id": 150728724105,
+        "label": "windows-2022",
+        "conclusion": "success",
+        "queue_seconds": 2,
+        "assigned_seconds": 32,
+        "runner_name": "GitHub Actions 1000006923",
+        "started_at": "2026-12-12T17:33:37Z",
+        "completed_at": "2026-12-12T17:34:09Z",
+        "failed_steps": []
+      },
+      "native": {
+        "id": 150728913940,
+        "label": "macos-26",
+        "conclusion": "success",
+        "queue_seconds": 2,
+        "assigned_seconds": 248,
+        "runner_name": "GitHub Actions 1000006924",
+        "started_at": "2026-12-12T17:34:12Z",
+        "completed_at": "2026-12-12T17:38:20Z",
+        "failed_steps": []
+      }
+    },
+    "artifacts": {
+      "mac": {
+        "id": 16630160673,
+        "size": 9988686,
+        "members": 80,
+        "zip_sha256": "de91d1888eeeea0109f6042742d2bdbc56de520b09838b296d23100a3bb1e974",
+        "manifest_sha256": "4eee6c9b3db2b8dfa180715c0bc90c0bc81fbe89d0c9683fff94319d63ade916"
+      },
+      "windows": {
+        "id": 16630025159,
+        "size": 28004,
+        "members": 7,
+        "zip_sha256": "abf885e55875d3695a76677b1674b57d06062d632512e6361183fb39b3474f0d",
+        "manifest_sha256": "27169b4f4f3195c354092f8a780754c6b0cc164a2ee199468a9a80245b048644"
+      }
+    }
+  },
+  "windows": {
+    "run": "49004487761-1-cc1416f44c92030be9462cae783b0302219727fa",
+    "manifest_sha256": "27169b4f4f3195c354092f8a780754c6b0cc164a2ee199468a9a80245b048644",
+    "configurations": {
+      "Debug": {
+        "pe": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+        "pid": 6568,
+        "exit_code": 0,
+        "stdout": {
+          "eof_seconds": 0.015999999999991132,
+          "error": null,
+          "size": 111950,
+          "sha256": "84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00"
+        },
+        "stderr": {
+          "eof_seconds": 0.015999999999991132,
+          "error": null,
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cleanup": {
+          "required": false,
+          "status": "not-required",
+          "membership": {
+            "pids": [],
+            "complete": true,
+            "error": null
+          }
+        },
+        "record_sha256": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ],
+        "host": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "version": "10.0.20348",
+          "python": "3.12.10",
+          "runner_image": "20261207.389.1"
+        },
+        "elapsed_ns": 51114300,
+        "seconds": 0.0511143,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "QueryPerformanceCounter()",
+          "resolution_seconds": 1E-7
+        }
+      },
+      "Release": {
+        "pe": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+        "pid": 7704,
+        "exit_code": 0,
+        "stdout": {
+          "eof_seconds": 0.0,
+          "error": null,
+          "size": 111950,
+          "sha256": "84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00"
+        },
+        "stderr": {
+          "eof_seconds": 0.0,
+          "error": null,
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cleanup": {
+          "required": false,
+          "status": "not-required",
+          "membership": {
+            "pids": [],
+            "complete": true,
+            "error": null
+          }
+        },
+        "record_sha256": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ],
+        "host": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "version": "10.0.20348",
+          "python": "3.12.10",
+          "runner_image": "20261207.389.1"
+        },
+        "elapsed_ns": 6852100,
+        "seconds": 0.0068521,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "QueryPerformanceCounter()",
+          "resolution_seconds": 1E-7
+        }
+      }
+    }
+  },
+  "native": {
+    "matrix": {
+      "run": "49004487761-1-cc1416f44c92030be9462cae783b0302219727fa",
+      "windows": "27169b4f4f3195c354092f8a780754c6b0cc164a2ee199468a9a80245b048644",
+      "mac": "4eee6c9b3db2b8dfa180715c0bc90c0bc81fbe89d0c9683fff94319d63ade916",
+      "matched_records": {
+        "Debug/baseline": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ],
+        "Debug/o2": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ],
+        "Release/baseline": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ],
+        "Release/o2": [
+          "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc",
+          "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd",
+          "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8",
+          "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc",
+          "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3",
+          "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259",
+          "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e",
+          "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799",
+          "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b",
+          "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+        ]
+      }
+    },
+    "products": {
+      "Debug/baseline": {
+        "realization": {
+          "canonical": "ded775a4d430cb9af7146c17f26a9834ebe0564df9a63c5a8e38c9b8f6cd9df0",
+          "compiler_ir": "ded775a4d430cb9af7146c17f26a9834ebe0564df9a63c5a8e38c9b8f6cd9df0",
+          "target": "arm64-apple-macosx11.0.0",
+          "layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+          "optimization": "baseline",
+          "rows": [
+            [
+              5368725504,
+              160,
+              3
+            ],
+            [
+              5368729600,
+              224,
+              1
+            ],
+            [
+              5368729856,
+              2240,
+              1
+            ],
+            [
+              5368733696,
+              636,
+              1
+            ],
+            [
+              5368737792,
+              500,
+              1
+            ],
+            [
+              5368741888,
+              11340,
+              3
+            ],
+            [
+              5368753232,
+              272,
+              3
+            ],
+            [
+              5368754176,
+              81,
+              1
+            ],
+            [
+              5368758272,
+              400,
+              3
+            ],
+            [
+              5368759008,
+              748,
+              3
+            ],
+            [
+              5368762368,
+              96,
+              3
+            ],
+            [
+              5368766464,
+              16,
+              3
+            ]
+          ],
+          "object": "9e5680a380da29a4c5bcab01a4c15ded65cb45cdbeb495825a44507f45776556",
+          "runtime": "9816f918456093ff4a2d03cc05c1c6be5f06bdf472c0f259bd004ee246b29c89",
+          "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+          "product": "8242c843ef057ef0b0798397bd6ee552ff48e6222168af47204e3e007b3d7458"
+        },
+        "cases": [
+          {
+            "case": 0,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1,
+            "reserved": 204,
+            "record_sha256": "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc"
+          },
+          {
+            "case": 1,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 16777472,
+            "reserved": 204,
+            "record_sha256": "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd"
+          },
+          {
+            "case": 2,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1025968036,
+            "reserved": 204,
+            "record_sha256": "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8"
+          },
+          {
+            "case": 3,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 45613177,
+            "reserved": 204,
+            "record_sha256": "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc"
+          },
+          {
+            "case": 4,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1246758690,
+            "reserved": 204,
+            "record_sha256": "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3"
+          },
+          {
+            "case": 5,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1443076749,
+            "reserved": 204,
+            "record_sha256": "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259"
+          },
+          {
+            "case": 6,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 363855873,
+            "reserved": 204,
+            "record_sha256": "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e"
+          },
+          {
+            "case": 7,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 751481583,
+            "reserved": 204,
+            "record_sha256": "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799"
+          },
+          {
+            "case": 8,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b"
+          },
+          {
+            "case": 9,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+          }
+        ],
+        "retirement": {
+          "status": "confirmed",
+          "group": 4487,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": 0,
+          "exit_observed": true,
+          "errors": []
+        },
+        "elapsed_ns": 10019812333,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "mach_absolute_time()",
+          "resolution_seconds": 4.166666666666667E-8
+        },
+        "execution_seconds": 0.03595087500002592,
+        "cumulative_child_cpu_seconds": 21.337384,
+        "cumulative_child_maxrss": 192299008
+      },
+      "Debug/o2": {
+        "realization": {
+          "canonical": "ded775a4d430cb9af7146c17f26a9834ebe0564df9a63c5a8e38c9b8f6cd9df0",
+          "compiler_ir": "767dd582247249c78fa31b8b69999bdce584c5f6c22c598c0b2a4f0043dd5e6b",
+          "target": "arm64-apple-macosx11.0.0",
+          "layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+          "optimization": "default<O2>",
+          "rows": [
+            [
+              5368725504,
+              160,
+              3
+            ],
+            [
+              5368729600,
+              224,
+              1
+            ],
+            [
+              5368729856,
+              2240,
+              1
+            ],
+            [
+              5368733696,
+              636,
+              1
+            ],
+            [
+              5368737792,
+              500,
+              1
+            ],
+            [
+              5368741888,
+              11340,
+              3
+            ],
+            [
+              5368753232,
+              272,
+              3
+            ],
+            [
+              5368754176,
+              81,
+              1
+            ],
+            [
+              5368758272,
+              400,
+              3
+            ],
+            [
+              5368759008,
+              748,
+              3
+            ],
+            [
+              5368762368,
+              96,
+              3
+            ],
+            [
+              5368766464,
+              16,
+              3
+            ]
+          ],
+          "object": "a88c562ca57511c5baf251e3abecf24fc12af92287449bda97b49ff047d5ff49",
+          "runtime": "36275de2f79c25d6fcaf19daf12dea22f8bd4b7ccc80e6f5f545856733fef161",
+          "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+          "product": "0ffa89f929a69ea9cb4ba603e06b091ac39ba480453646bad69b38b616a8f4c3"
+        },
+        "cases": [
+          {
+            "case": 0,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1,
+            "reserved": 204,
+            "record_sha256": "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc"
+          },
+          {
+            "case": 1,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 16777472,
+            "reserved": 204,
+            "record_sha256": "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd"
+          },
+          {
+            "case": 2,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1025968036,
+            "reserved": 204,
+            "record_sha256": "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8"
+          },
+          {
+            "case": 3,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 45613177,
+            "reserved": 204,
+            "record_sha256": "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc"
+          },
+          {
+            "case": 4,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1246758690,
+            "reserved": 204,
+            "record_sha256": "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3"
+          },
+          {
+            "case": 5,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1443076749,
+            "reserved": 204,
+            "record_sha256": "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259"
+          },
+          {
+            "case": 6,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 363855873,
+            "reserved": 204,
+            "record_sha256": "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e"
+          },
+          {
+            "case": 7,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 751481583,
+            "reserved": 204,
+            "record_sha256": "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799"
+          },
+          {
+            "case": 8,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b"
+          },
+          {
+            "case": 9,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+          }
+        ],
+        "retirement": {
+          "status": "confirmed",
+          "group": 5052,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": 0,
+          "exit_observed": true,
+          "errors": []
+        },
+        "elapsed_ns": 8537619417,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "mach_absolute_time()",
+          "resolution_seconds": 4.166666666666667E-8
+        },
+        "execution_seconds": 0.01824266699998134,
+        "cumulative_child_cpu_seconds": 42.150515999999996,
+        "cumulative_child_maxrss": 192315392
+      },
+      "Release/baseline": {
+        "realization": {
+          "canonical": "ce1f45463cb5db356fcf05479583a66848217abfadcabfdb72377440cc00c93b",
+          "compiler_ir": "ce1f45463cb5db356fcf05479583a66848217abfadcabfdb72377440cc00c93b",
+          "target": "arm64-apple-macosx11.0.0",
+          "layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+          "optimization": "baseline",
+          "rows": [
+            [
+              5368725504,
+              160,
+              3
+            ],
+            [
+              5368729600,
+              256,
+              1
+            ],
+            [
+              5368729888,
+              2240,
+              1
+            ],
+            [
+              5368733696,
+              600,
+              1
+            ],
+            [
+              5368737792,
+              484,
+              1
+            ],
+            [
+              5368741888,
+              11340,
+              3
+            ],
+            [
+              5368753232,
+              272,
+              3
+            ],
+            [
+              5368754176,
+              81,
+              1
+            ],
+            [
+              5368758272,
+              400,
+              3
+            ],
+            [
+              5368759008,
+              748,
+              3
+            ],
+            [
+              5368762368,
+              96,
+              3
+            ],
+            [
+              5368766464,
+              16,
+              3
+            ]
+          ],
+          "object": "2ef0dbec5016f1f66db9bc4d7eeab52bb24a495386bc4c5f5ea2637ad35e873c",
+          "runtime": "e01495ada202c7ee756ff2392007589f224a2eef2f0b0e2bc920d32aad8f76bd",
+          "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+          "product": "972a90f4e5298b4b4a97e2273089e18eab0c96f7d3353040d05f3d07057524c1"
+        },
+        "cases": [
+          {
+            "case": 0,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1,
+            "reserved": 204,
+            "record_sha256": "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc"
+          },
+          {
+            "case": 1,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 16777472,
+            "reserved": 204,
+            "record_sha256": "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd"
+          },
+          {
+            "case": 2,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1025968036,
+            "reserved": 204,
+            "record_sha256": "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8"
+          },
+          {
+            "case": 3,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 45613177,
+            "reserved": 204,
+            "record_sha256": "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc"
+          },
+          {
+            "case": 4,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1246758690,
+            "reserved": 204,
+            "record_sha256": "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3"
+          },
+          {
+            "case": 5,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1443076749,
+            "reserved": 204,
+            "record_sha256": "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259"
+          },
+          {
+            "case": 6,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 363855873,
+            "reserved": 204,
+            "record_sha256": "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e"
+          },
+          {
+            "case": 7,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 751481583,
+            "reserved": 204,
+            "record_sha256": "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799"
+          },
+          {
+            "case": 8,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b"
+          },
+          {
+            "case": 9,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+          }
+        ],
+        "retirement": {
+          "status": "confirmed",
+          "group": 5859,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": 0,
+          "exit_observed": true,
+          "errors": []
+        },
+        "elapsed_ns": 9113249292,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "mach_absolute_time()",
+          "resolution_seconds": 4.166666666666667E-8
+        },
+        "execution_seconds": 0.01633454199998141,
+        "cumulative_child_cpu_seconds": 64.441106,
+        "cumulative_child_maxrss": 201670656
+      },
+      "Release/o2": {
+        "realization": {
+          "canonical": "ce1f45463cb5db356fcf05479583a66848217abfadcabfdb72377440cc00c93b",
+          "compiler_ir": "8d941ce3e369b0658baaa963b0d39f0b9f5c50e5cb87cf68163bb2a5fbc72673",
+          "target": "arm64-apple-macosx11.0.0",
+          "layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+          "optimization": "default<O2>",
+          "rows": [
+            [
+              5368725504,
+              160,
+              3
+            ],
+            [
+              5368729600,
+              256,
+              1
+            ],
+            [
+              5368729888,
+              2240,
+              1
+            ],
+            [
+              5368733696,
+              600,
+              1
+            ],
+            [
+              5368737792,
+              484,
+              1
+            ],
+            [
+              5368741888,
+              11340,
+              3
+            ],
+            [
+              5368753232,
+              272,
+              3
+            ],
+            [
+              5368754176,
+              81,
+              1
+            ],
+            [
+              5368758272,
+              400,
+              3
+            ],
+            [
+              5368759008,
+              748,
+              3
+            ],
+            [
+              5368762368,
+              96,
+              3
+            ],
+            [
+              5368766464,
+              16,
+              3
+            ]
+          ],
+          "object": "e6ebdd9b5aacf192057386ec5b3f5879797922df5a508be9faf02b27733bc977",
+          "runtime": "56f68d90fb8348e4962d7ae7ce89f3fdc26c991c2cd3b3162466482adea39819",
+          "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+          "product": "462f62697dd0acdf73161c94de4f0ca507734418b1d2b5b10cce1394b2e6561e"
+        },
+        "cases": [
+          {
+            "case": 0,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1,
+            "reserved": 204,
+            "record_sha256": "92479bcf334c0e388ebce244457b2631fe9d9a84775de287c57293cf1a163dcc"
+          },
+          {
+            "case": 1,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 16777472,
+            "reserved": 204,
+            "record_sha256": "bdf4ed909281c19f19fe6e00fc63a40de34acee8e69a8ae12d3fbe4a993d6ecd"
+          },
+          {
+            "case": 2,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1025968036,
+            "reserved": 204,
+            "record_sha256": "ffce58dfdc6c0c2d2c420f2370ea7288254c2d9e327fdf6362bb7dff8947ddc8"
+          },
+          {
+            "case": 3,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 45613177,
+            "reserved": 204,
+            "record_sha256": "9358811000669b90718fff908d6010488c8c1e2fdbf7fb9e1132baa7fc01c0dc"
+          },
+          {
+            "case": 4,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1246758690,
+            "reserved": 204,
+            "record_sha256": "9eb4a56d555b38f202410370a6f99a3323269e130ee0b6b509408a064f7d63c3"
+          },
+          {
+            "case": 5,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 1443076749,
+            "reserved": 204,
+            "record_sha256": "5017e39c25ca6b76880634bdd2c2db66aa372617b7dac37e84bea4d367102259"
+          },
+          {
+            "case": 6,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 363855873,
+            "reserved": 204,
+            "record_sha256": "2ada1f4c3e3c7a33e40d3cd1c3249f20f18f6692ea48d1eaf5e55a1264c8f27e"
+          },
+          {
+            "case": 7,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 751481583,
+            "reserved": 204,
+            "record_sha256": "d6b61ae58a5e3c340936f1641db7f73eaec3fbb8adc5d620ba9a20668ee0c799"
+          },
+          {
+            "case": 8,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "0832f8371bb3a6c32bec2e121cbea9a02b678d562506b6a39640489d2c8a439b"
+          },
+          {
+            "case": 9,
+            "return_full64": 0,
+            "status": 0,
+            "checksum": 835101582,
+            "reserved": 204,
+            "record_sha256": "91144e5f9f2d48cfc8ee66053da33b633af66a8cfba13bc859ccc9958208a1a0"
+          }
+        ],
+        "retirement": {
+          "status": "confirmed",
+          "group": 6675,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": 0,
+          "exit_observed": true,
+          "errors": []
+        },
+        "elapsed_ns": 9209421041,
+        "clock": {
+          "name": "perf_counter_ns",
+          "implementation": "mach_absolute_time()",
+          "resolution_seconds": 4.166666666666667E-8
+        },
+        "execution_seconds": 0.016361082999992504,
+        "cumulative_child_cpu_seconds": 86.55256800000001,
+        "cumulative_child_maxrss": 201670656
+      }
+    },
+    "toolchain": {
+      "profile": {
+        "architecture": "arm64",
+        "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "cpu": 3,
+        "deployment_target": "generator-default",
+        "image": "macos26",
+        "image_version": "20261207.0551.1",
+        "label": "macos-26",
+        "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+        "memory": 7516192768,
+        "os": "26.7.3",
+        "os_build": "25G342",
+        "profile": "macos-arm64-appleclang",
+        "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "sdk": "26.5",
+        "sdk_build": "25F70",
+        "system": "Darwin",
+        "toolchain": "baseline",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "forge": "1bff897f1db3a4ee51043fb92ae1103f21fc3b567620156b105057a559f8783a",
+      "observer": "9f8f0329344ee38bd203521cc2fd7ce75762c5bc4c6ac5c57be441a58c63414b",
+      "native_build_timeout": 360,
+      "llc": {
+        "path": "/Users/runner/work/_temp/forge-llvm/bin/llc",
+        "sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411"
+      },
+      "opt": {
+        "path": "/Users/runner/work/_temp/forge-llvm/bin/opt",
+        "sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae"
+      },
+      "clang++": {
+        "path": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "sha256": "d2e4bf622758eee1bf7267c060497fb2c41e098d37b0fca8be73898dc7e14eda"
+      },
+      "ld": {
+        "path": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+        "sha256": "e412b9f2af31b1567a9eabc28f553a8f1cf34127e2107cb39c2694cf147571a4"
+      }
+    }
+  },
+  "admitted_windows_records": 20,
+  "matched_native_comparisons": 40,
+  "retained_contracts": 459,
+  "source_bindings": 134,
+  "original_campaign": {
+    "run": 49000183321,
+    "attempt": 1,
+    "disposition": "incomplete",
+    "publication": "800d589bbe712f295c80a9f407ebe3ed157ba785"
+  },
+  "milestone_acceptance": "pending independent review"
+}

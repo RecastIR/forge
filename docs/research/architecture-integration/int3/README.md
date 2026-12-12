@@ -1,10 +1,20 @@
 # INT.3 — Application-driven delivery roadmap
 
-Select **upstream zlib 1.3.1 Adler-32 in a fixed-buffer Windows x64 driver** as
-the first real computation (A1). The first two implementation deliverables are
-a reproducible inventory of the linked PE and an independent comparison of its
-selected computation. A1 has no compiled inventory or application qualification
-at this planning cutoff. CI.5 owns the infrastructure slot.
+**A1 is complete and accepted for bounded selected-root native equivalence of
+upstream zlib 1.3.1 Adler-32 in the fixed-buffer driver.** The native macOS
+ARM64 baseline and LLVM `default<O2>` products for the frozen Debug and Release
+Windows x64 PEs matched their respective Windows references for all ten corpus
+cases. The accepted claim covers the selected root and observed effects.
+General zlib compatibility and whole-executable support remain outside its scope.
+
+The [A1.1 inventory](../../application-workloads/a1-1/README.md) records the linked
+PEs. The [A1 disposition](../../application-workloads/a1-2/README.md) records
+the accepted A1.2a run 49004487761, attempt 1, with 20 admitted Windows records
+and 40 matching native comparisons. Its producer is
+`cc1416f44c92030be9462cae783b0302219727fa` and its evidence publication is
+`9e7857b03f88cc1860142f95f367b26fe82e6bb0`. The [original failed
+campaign](../../application-workloads/a1-2/attempt-1/README.md) retains its
+observations and incomplete disposition separately.
 
 This roadmap starts at Forge main `9e85c3480c8ee4b53716a939a7c674a3bffad593`.
 Use the [integration closeout](../int2/integration-readiness.md#acceptance-by-dimension)
@@ -116,7 +126,7 @@ evidence, runner and exclusions for the proposed slice.
 | Class and entry condition | Owners, maturity and required capability | Evidence for completion and runner boundary |
 | --- | --- | --- |
 | A0 · Existing controlled fixtures | CPU/MEM/EXEC/BUILD retain named per-form, memory and lifecycle claims. Use current-applicable owner inputs and preserve failures. | Existing ordinary reference/native roles and negative controls retain each named claim. No application claim. |
-| A1 · Compiled-C calculation | The two tasks above select one fixed-buffer computation. The actual binary and support gaps await inventory. | Reproducible PE, exact form and import closure, Windows/ARM64 full-result comparison. Selected-root scope. |
+| A1 · Compiled-C calculation | Complete and accepted for the frozen zlib 1.3.1 Adler-32 selected root. | Reproducible Debug and Release PEs, exact recovery and dependency closure, and 40 matching native comparisons against 20 Windows records. [Accepted evidence](../../application-workloads/a1-2/README.md) |
 | A2 · CRT-dependent CLI | Select a named tool/build once startup or argument handling is the practical demand. RTP/CRT/EXEC and HOST own startup, allocator, argv/environment, outputs and termination. Existing startup coverage is fixture-specific. | Freeze inputs and environment. Compare native Windows and ARM64 streams, status, initialization and cleanup for success and errors. Exclude general CRT, file and loader coverage. |
 | A3 · Read-only file utility | Select a real synchronous reader. FS/IO, MEM and runtime resource owners implement the accepted FS-P1 slice. Sharing, access, cursor, buffer lifetime and settlement apply from first open. | Controlled file tree on Windows and ARM64. Match reads, EOF, error precedence, cursor, close/sharing effects and untouched file bytes. Exclude create/write and general asynchronous I/O. |
 | A4 · First composition demand | Choose a frozen EXE/provider pair when imports require it. REC/RTP/EXEC own binding, one shared data instance, rollback and retirement. If actual demand is concurrency, MEM/EXEC first need the accepted all-access and lifecycle discipline. Both profiles have open implementation and evidence gates. | Compare Windows/ARM64 cross-image state and refused bindings, or the selected thread scenario with complete access and lifetime observations. Keep single-thread delivery available. Exclude dynamic loading and general concurrency. |
@@ -126,10 +136,9 @@ evidence, runner and exclusions for the proposed slice.
 
 ## Two-slot execution
 
-During INT.3 review, the architecture slot contains documentation and CI.5 owns
-infrastructure correction and native runner priority. Production work starts after
-CI.5 integration and applicable baseline qualification. Then **Slot A** delivers
-the PE inventory, followed by selected-computation qualification. **Slot B** stays
+At INT.3 planning, the architecture slot contained documentation and CI.5 owned
+infrastructure correction and native runner priority. A1 has completed the PE
+inventory and selected-computation qualification planned for **Slot A**. **Slot B** stays
 available for the first independently demonstrated prerequisite or a bounded
 infrastructure correction. If Slot A is blocked, record the binary, first failing
 stage, owner, invariant and smallest independent acceptance test before assigning

@@ -1,0 +1,22 @@
+class	source	line	witness
+1	.github/actions/llvm/action.yml	12	"python3 -B -c 'from cmake.ci_host import LLVM_ARCHIVE_SHA256; print(""sha256="" + LLVM_ARCHIVE_SHA256)' >> ""$GITHUB_OUTPUT"""
+1	.github/workflows/backing-storage-native.yml	52	python3 -B - <<'PY'
+1	.github/workflows/backing-storage-native.yml	257	python3 -B - <<'PY'
+2	.github/workflows/ci.yml	1241	python3 - <<'PY'
+1	.github/workflows/compilation-lifetimes-native.yml	43	python3 -B - <<'PY'
+1	.github/workflows/compilation-lifetimes-native.yml	125	python3 -B - <<'PY'
+1	.github/workflows/compilation-scalability-native.yml	94	python -B - <<'PY'
+5	docs/research/guest-io-qualification/model-ci.yml	69	python3 - <<'PY'
+5	docs/research/guest-io-qualification/model-ci.yml	106	python3 - <<'PY'
+5	docs/research/guest-io-qualification/validation-ci.yml	33	"python3 -c 'import json, subprocess; from pathlib import Path; Path(""build/tmp/io1b1-validation/checked-revision.json"").write_text(json.dumps({""checked_revision"": subprocess.check_output([""git"", ""rev-parse"", ""HEAD""], text=True).strip()}, indent=2) + ""\n"")'"
+5	docs/research/guest-io-qualification/validation-ci.yml	42	python3 - <<'PY'
+5	docs/research/guest-io-qualification/validation-ci.yml	54	python3 -B - <<'PY'
+5	docs/research/guest-io-qualification/validation-ci.yml	75	python3 - <<'PY'
+5	docs/research/runtime-stateful-qualification/darwin-ci-steps.yml	26	python3 -B - <<'PY'
+5	docs/research/runtime-stateful-qualification/windows-reference-workflow.yml	68	python3 - <<'PY'
+2	tests/differential/qualification_evidence.py	1028	"program = (""import json,sys; sys.path.insert(0,sys.argv[1]); """
+1	tests/differential/workloads/zlib-adler32/capture.sh	16	"PYTHONPATH=/suite python3 -B -c 'from pathlib import Path; from build import inspect_pe; inspect_pe(Path(""bin/a1_adler32.exe""), ""a1/adler32"")'"
+3	tests/integration/test_memory_events.py	198	"script = ""import pathlib,sys; pathlib.Path(sys.argv[3]).write_bytes(pathlib.Path(sys.argv[1]).read_bytes())"""
+3	tests/integration/test_memory_events.py	214	"script = (""import pathlib,sys; pathlib.Path(sys.argv[3]).write_text('output'); """
+1	tools/build-windows-fixtures.sh	26	"relative=$(python3 -c 'import os,sys; print(os.path.relpath(os.path.realpath(sys.argv[1])))' ""$output"")"
+1	tools/test-forge.sh	32	"export FORGE_TEST_RUN_ID=""${FORGE_TEST_RUN_ID:-$(python3 -c 'import uuid; print(uuid.uuid4())')}"""
