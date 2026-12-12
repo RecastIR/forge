@@ -1,5 +1,6 @@
 """Selection, interrupted owner and admission controls. All products are disposable."""
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -10,6 +11,7 @@ import tempfile
 import time
 import unittest
 from unittest import mock
+import venv
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
@@ -152,6 +154,155 @@ class Admission(unittest.TestCase):
         self.assertNotEqual(expected, policy.method_summary([], [], calls[::-1], []))
         calls[1][-1] = 0
         self.assertNotEqual(expected, policy.method_summary([], [], calls, []))
+
+
+def invocation_inventory():
+    summary = policy.method_summary([], [], [], [])
+    return {"process": {"test_ordinary": summary}, "managed": {"test_managed": summary}}
+
+
+def invocation_fixture():
+    group = sys.argv[1].split("=", 1)[1]
+    build = Path(sys.argv[2]).parent
+
+    class Example(unittest.TestCase):
+        def test_ordinary(self):
+            artifact = build / f"{group}.txt"
+            artifact.write_text(group)
+            self.observer.publication(artifact)
+
+        test_managed = test_ordinary
+
+    print("invocation " + json.dumps([sys.executable, sys.orig_argv, sys.argv]), flush=True)
+    with mock.patch.object(policy, "inventory", invocation_inventory):
+        return owner.execute(Example, group, build)
+
+
+class CommandInvocation(unittest.TestCase):
+    def configure(self, root, preset, interpreter):
+        build = root / "build"
+        (build / "tests").mkdir(parents=True)
+        (build / "CMakeCache.txt").write_text(f"FORGE_PRESET:STRING={preset}\n")
+        generator = root / "tests/fixtures/generate.py"
+        generator.parent.mkdir(parents=True)
+        generator.write_text("# Disposable CTest fixture setup.\n")
+        script = root / "tests/integration/test_process.py"
+        script.parent.mkdir()
+        script.write_text(
+            "import sys\n"
+            f"sys.path.insert(0, {str(Path(__file__).resolve().parent)!r})\n"
+            "from test_process_inventory import invocation_fixture\n"
+            "sys.exit(invocation_fixture())\n"
+        )
+
+        def relocate(word):
+            if word.startswith(("/build/", "/tests/", "/llvm/")):
+                return str(root / word[1:])
+            return str(interpreter) if word == "python" else word
+
+        names = ["fixtures", "native_executable", "guest_process"]
+        if preset != "release":
+            names.extend(("native", "guest_process_managed"))
+        lines = []
+        for name in names:
+            row = configured(name, preset)
+            command = list(map(relocate, row["command"]))
+            command[0] = str(interpreter)
+            argv = " ".join(map(json.dumps, command))
+            lines.append(f"add_test({name} {argv})")
+            for prop in row.get("properties", []):
+                value = prop["value"]
+                if isinstance(value, list):
+                    value = ";".join(value)
+                lines.append(f"set_tests_properties({name} PROPERTIES {prop['name']} {json.dumps(relocate(str(value)))})")
+        (build / "CTestTestfile.cmake").write_text("\n".join(lines) + "\n")
+        return build
+
+    def test_ctest_producer_and_consumer(self):
+        with tempfile.TemporaryDirectory(prefix="forge command ") as directory:
+            root = Path(directory).resolve()
+            environment = root / "python environment"
+            venv.EnvBuilder(with_pip=False, symlinks=True).create(environment)
+            for preset, python in (("dev", environment / "bin/python"),
+                                   ("sanitize", Path(sys._base_executable)),
+                                   ("release", environment / "bin/python")):
+                with self.subTest(preset=preset, interpreter=python):
+                    build = self.configure(root / preset, preset, python)
+                    config = "Release" if preset == "release" else "Debug"
+                    run = f"ctest-invocation-{preset}"
+                    ctest = ["ctest", "--test-dir", build, "-C", config, "-R", "^guest_process(_managed)?$"]
+                    # Get the entire configured inventory before applying the execution filter.
+                    inventory = subprocess.check_output([*ctest[:-2], "--show-only=json-v1"], timeout=20)
+                    commands = policy.validate_configuration(json.loads(inventory)["tests"], preset)
+                    report = build / "process.xml"
+                    result = subprocess.run(
+                        [*ctest, "--output-junit", report, "--output-on-failure",
+                         "--test-output-size-passed", "1048576", "--test-output-size-failed", "1048576"], timeout=25,
+                        env=os.environ | {"FORGE_TEST_RUN_ID": run, "FORGE_MEMORY_EVENT_CONFIGURATION": preset,
+                                          "FORGE_MEMORY_EVENT_EVIDENCE": str(build / "managed.txt")},
+                        capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    cases = ElementTree.parse(report).findall(".//testcase")
+                    with mock.patch.object(policy, "inventory", invocation_inventory):
+                        _, receipts = policy.results(cases, release=preset == "release", commands=commands,
+                                                     run=run, preset=preset)
+                        for case in cases:
+                            if case.get("name") not in policy.GROUPS:
+                                continue
+                            group = policy.GROUPS[case.get("name")]
+                            command = commands[group]
+                            line, = [line for line in case.findtext("system-out").splitlines()
+                                     if line.startswith("invocation ")]
+                            executable, original, argv = json.loads(line.removeprefix("invocation "))
+                            self.assertEqual(executable, command[0])
+                            self.assertEqual(original[1:], command[1:])
+                            self.assertEqual(argv, command[2:])
+                            self.assertEqual(receipts[group]["artifact"],
+                                             hashlib.sha256((build / f"{group}.txt").read_bytes()).hexdigest())
+                            self.reject_changed_command(case, group, command, run, preset)
+
+    def reject_changed_command(self, case, group, command, run, preset):
+        for index in range(len(command)):
+            with self.subTest(changed_token=index), self.assertRaisesRegex(ValueError, "wrong process producer"):
+                changed = command.copy()
+                changed[index] += ".wrong"
+                policy.validate_output(case, group, command=changed, run=run, preset=preset)
+        reordered = [*command[:6], command[7], command[6], *command[8:]]
+        for changed in (command[:-1], [*command, "extra"], reordered):
+            with self.assertRaisesRegex(ValueError, "wrong process producer"):
+                policy.validate_output(case, group, command=changed, run=run, preset=preset)
+        for wrong_run, wrong_preset in (("wrong-run", preset), (run, "wrong-preset")):
+            with self.assertRaisesRegex(ValueError, "wrong process producer"):
+                policy.validate_output(case, group, command=command, run=wrong_run, preset=wrong_preset)
+
+    def test_framework_launcher_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            version = f"{sys.version_info.major}.{sys.version_info.minor}"
+            framework = root / "Python.framework/Versions" / version
+            base = framework / "bin" / f"python{version}"
+            app = framework / "Resources/Python.app/Contents/MacOS/Python"
+            for path in (base, app):
+                path.parent.mkdir(parents=True)
+                path.touch()
+            launcher = root / "python"
+            launcher.symlink_to(base)
+            arguments = ["-B", "/repo/test_process.py", "--group=process"]
+            with (mock.patch.object(sys, "platform", "darwin"),
+                  mock.patch.object(sys, "executable", str(launcher)),
+                  mock.patch.object(sys, "_base_executable", str(base)),
+                  mock.patch.object(sys, "orig_argv", [str(app), *arguments]),
+                  mock.patch.dict(os.environ, {"PYTHONEXECUTABLE": ""})):
+                self.assertEqual(owner.command_digest(), policy.digest([str(launcher), *arguments]))
+                with (mock.patch.object(sys, "orig_argv", [str(app) + ".other", *arguments]),
+                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                    owner.command_digest()
+                with (mock.patch.object(sys, "_base_executable", str(app)),
+                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                    owner.command_digest()
+                with (mock.patch.dict(os.environ, {"PYTHONEXECUTABLE": str(launcher)}),
+                      self.assertRaisesRegex(ValueError, "unexpected process Python launcher")):
+                    owner.command_digest()
 
 
 class Interrupted(unittest.TestCase):

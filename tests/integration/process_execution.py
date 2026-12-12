@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -183,6 +184,27 @@ def claim(build, group, run):
     marker.unlink()
 
 
+def command_digest():
+    command = sys.orig_argv
+    launcher = sys.executable
+    if command[0] == launcher or (Path(command[0]).name == command[0] and shutil.which(command[0]) == launcher):
+        return policy.digest(command)
+
+    # The CPython framework launcher preserves the venv path in sys.executable
+    # and replaces only argv[0] with the interpreter inside Python.app.
+    if (sys.platform == "darwin" and sys.implementation.name == "cpython"
+            and not os.environ.get("PYTHONEXECUTABLE") and Path(launcher).is_absolute()):
+        version = f"{sys.version_info.major}.{sys.version_info.minor}"
+        resolved = Path(launcher).resolve(strict=True)
+        framework = resolved.parent.parent
+        app = framework / "Resources/Python.app/Contents/MacOS/Python"
+        if (resolved.parts[-5:] == ("Python.framework", "Versions", version, "bin", f"python{version}")
+                and Path(sys._base_executable).resolve(strict=True) == resolved
+                and command[0] == str(app) and app.resolve(strict=True) == app):
+            return policy.digest([launcher, *command[1:]])
+    raise ValueError("unexpected process Python launcher or executable")
+
+
 def execute(test_class, group, build):
     groups = policy.inventory()
     discovered = unittest.defaultTestLoader.getTestCaseNames(test_class)
@@ -194,6 +216,7 @@ def execute(test_class, group, build):
     run = os.environ.get("FORGE_TEST_RUN_ID")
     if preset not in ("dev", "sanitize", "release") or (group == "managed" and preset == "release"):
         raise ValueError("wrong process preset")
+    command = command_digest()
     if group == "managed":
         # Direct local CTest has no outer wrapper. Never fill a missing mandatory
         # producer destination or infer a configuration for a supplied capture.
@@ -222,7 +245,7 @@ def execute(test_class, group, build):
         raise ValueError(f"{group}: process observations differ from reviewed inventory")
     record("complete", group, policy.digest(observer.completed),
            dict(start_ns=observer.start, end_ns=time.monotonic_ns(), run=run, preset=preset,
-                command=policy.digest(sys.orig_argv), artifact=observer.artifact))
+                command=command, artifact=observer.artifact))
     return 0
 
 
