@@ -673,13 +673,14 @@ namespace {
     }
 
     void checkJumpTable(const AnalyzedImage &analysis, llvm::StringRef name, unsigned count,
-                        unsigned duplicate, llvm::StringRef loadOpcode) {
+                        unsigned duplicate, llvm::StringRef loadOpcode, size_t calls = 0) {
         const auto entry = exportedRva(analysis, name);
         const RecoveredFunctionGroup first(analysis, entry);
         const RecoveredFunctionGroup repeated(analysis, entry);
         const auto &function = first.function(entry);
         checkRange(analysis, first, entry);
-        check(first.functions().size() == 1 && function.calls.empty() && function.incoming.empty(),
+        check(first.functions().size() == 1 + calls && function.calls.size() == calls &&
+                  function.incoming.empty(),
               "table entries became call edges");
 
         const auto dispatch = llvm::find_if(function.graph, [](const auto &item) {
@@ -1328,6 +1329,7 @@ int main(int argc, char **argv) try {
         DebugInfo::Omit);
     checkJumpTable(jumps, "cfg_jump_table", 5, 1, "MOVSX64rm32");
     checkJumpTable(jumps, "frame_switch", 3, 2, "MOV32rm");
+    checkJumpTable(jumps, "held_switch", 4, 2, "MOVSX64rm32", 2);
     const AnalyzedImage indirect(
         std::make_unique<ParsedImage>(InputFile(argv[4]), ParsePolicy::Inspection),
         DebugInfo::Omit);

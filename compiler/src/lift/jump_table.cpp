@@ -93,6 +93,34 @@ namespace forge::x86 {
             return checkedBound(jump, cmp, *guard, load, tableRva, width);
         }
 
+        RelativeTable heldTable(Prefix &prefix, const Step &jump, const Step &load,
+                                const Step &copy, const InstructionOperands &ops,
+                                JumpTableReader::ReachingLea reachingLea) {
+            const auto &guard = prefix.take(unknown);
+            const auto &cmp = prefix.take(unknown);
+            const auto &base = load.inst.getOperand(1);
+            const auto index = ops.reg(load, load.inst.getOperand(3), 64).index;
+            // Require a dword self-copy on the in-range edge. An earlier call's
+            // result and the CMP alone say nothing about the upper index bits.
+            if ((copy.opcode != "MOV32rr" && copy.opcode != "MOV32rr_REV") || !above(guard) ||
+                cmp.opcode != "CMP32ri8" ||
+                ops.reg(cmp, cmp.inst.getOperand(0), 32).index != index ||
+                ops.reg(copy, copy.inst.getOperand(0), 32).index != index ||
+                ops.reg(copy, copy.inst.getOperand(1), 32).index != index ||
+                load.inst.getOperand(0).getReg() != load.inst.getOperand(3).getReg() ||
+                !nonvolatile(ops.reg(load, base, 64).index)) {
+                jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+            }
+
+            const auto *lea = reachingLea(cmp, base);
+            if (!lea) {
+                jump.reject(FailureCode::UnsupportedControlFlow,
+                            "unproven reaching relative jump-table base");
+            }
+
+            return checkedBound(jump, cmp, guard, load, tableAddress(*lea, jump, ops), 32);
+        }
+
         void checkFrameIndex(const Step &jump, const Step &cmp, const Step &reload,
                              const InstructionOperands &ops,
                              JumpTableReader::ReachingLea reachingLea) {
@@ -195,19 +223,26 @@ namespace forge::x86 {
             return frameTable(prefix, jump, add, load, operands, reachingLea);
         }
 
-        const auto &lea = prefix.take(unknown);
-        if (load.opcode != "MOVSX64rm32" || lea.opcode != "LEA64r") {
+        if (load.opcode != "MOVSX64rm32") {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
-        const auto base = lea.inst.getOperand(0).getReg();
+        const auto base = load.inst.getOperand(1).getReg();
         const auto &address = operands.decodeAddress(load, 1, true);
 
         if (base == target || add.inst.getOperand(2).getReg() != base ||
-            load.inst.getOperand(0).getReg() != target ||
-            load.inst.getOperand(1).getReg() != base || !address.index ||
+            load.inst.getOperand(0).getReg() != target || !address.base || !address.index ||
             load.inst.getOperand(3).getReg() == base || address.scale != 4 ||
             address.displacement != 0) {
+            jump.reject(FailureCode::UnsupportedControlFlow, unknown);
+        }
+
+        const auto &lea = prefix.take(unknown);
+        if (lea.opcode != "LEA64r") {
+            return heldTable(prefix, jump, load, lea, operands, reachingLea);
+        }
+
+        if (lea.inst.getOperand(0).getReg() != base) {
             jump.reject(FailureCode::UnsupportedControlFlow, unknown);
         }
 
