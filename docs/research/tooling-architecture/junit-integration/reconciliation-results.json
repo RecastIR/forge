@@ -1,6 +1,6 @@
 {
-  "baseline": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
-  "reviewed_boundary": "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec",
+  "base": "8ad875fa00ec1c9030191f0a828325993e09a683",
+  "suspended": "fd346e789b313d09f4f29c9b4aeea6312c910fab",
   "environment": {
     "os": "linux",
     "arch": "amd64",
@@ -10,167 +10,49 @@
     "unicorn": "2.1.4",
     "network": "IPv4 and IPv6 socket creation denied inside the provisioning control"
   },
-  "candidate_python_files": 300,
-  "direct_imports": {
-    "docs/research/tooling-architecture/junit-corpus/replay.py": [
-      "host_evidence",
-      "native_oracles"
-    ],
-    "docs/research/tooling-architecture/junit-integration/adapter.py": [
-      "native_oracles"
-    ],
-    "docs/research/tooling-architecture/junit-integration/bench.py": [
-      "host_evidence",
-      "lift_inventory",
-      "native_oracles"
-    ],
-    "docs/research/tooling-architecture/junit-policy/selections.py": [
-      "lift_inventory",
-      "native_oracles"
-    ],
-    "docs/research/tooling-architecture/junit-reader/validate.py": [
-      "host_evidence",
-      "native_oracles"
-    ],
-    "tests/differential/compare_hosts.py": [
-      "host_evidence",
-      "native_oracles"
-    ],
-    "tests/differential/coverage_report.py": [
-      "host_evidence"
-    ],
-    "tests/differential/qualification_evidence.py": [
-      "host_evidence"
-    ],
-    "tests/differential/test_coverage.py": [
-      "lift_evidence_fixtures",
-      "lift_inventory",
-      "native_oracles"
-    ],
-    "tests/differential/test_memory_qualification.py": [
-      "host_evidence"
-    ],
-    "tests/integration/lift_evidence_fixtures.py": [
-      "lift_inventory"
-    ],
-    "tests/integration/lift_inventory.py": [
-      "ctest_selections"
-    ],
-    "tests/integration/test_functions.py": [
-      "lift_inventory"
-    ],
-    "tests/integration/test_qualify_native_ctest.py": [
-      "lift_evidence_fixtures",
-      "native_oracles"
-    ],
-    "tools/host_evidence.py": [
-      "lift_inventory",
-      "native_oracles"
-    ],
-    "tools/native_oracles.py": [
-      "ctest_selections",
-      "lift_inventory"
-    ],
-    "tools/qualify-native-ctest.py": [
-      "native_oracles"
+  "hosted_allocations": 0,
+  "authority": "Python",
+  "current": {
+    "selection_controls": 40,
+    "lazy": 14,
+    "provisioning": 31,
+    "corpus_sha256": "bf146978460237cbd2819730daf81b3de8073611e20206703b9cebf4d2cae4ab",
+    "python_matches": 54,
+    "shadow_accepts_rejected": 38,
+    "mandatory": 57,
+    "configured": 89,
+    "release": 7,
+    "go_checks": [
+      "module tests",
+      "vet",
+      "gofmt",
+      "reader race",
+      "FuzzScanReport",
+      "FuzzMandatory",
+      "FuzzLift"
     ]
   },
-  "reader_controls": {
+  "historical": {
+    "checkout": "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec",
+    "matched_sha256": {
+      "equivalence": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce",
+      "mutations": "91870350d7d4b37b70dc7f517c81a5b8ea07038b834229a39351abe2966f20de",
+      "inventory-mutations": "0f2350e0fb161dbafde3781962d29c7ff8053011ec60d17a8726f55adf09d3e8"
+    },
     "selection": 40,
-    "frozen_behavior": 53,
+    "frozen": 53,
     "parser_xml": 29,
     "policy": 87,
-    "inventory_and_precedence": 34,
+    "inventory": 34,
     "lazy": 14,
-    "mutation_rejections": 29,
-    "retained_cpu2": 3,
-    "integration_probes": 11,
-    "runtime_only_filter_intersections": {
-      "native": 6,
-      "release": 2
-    },
-    "build_config_probes": 3,
+    "mutations": 29,
     "compiled_mutations": 17,
-    "provisioning": 31,
-    "gate_tests": 10
+    "cpu2_reports": 3,
+    "probes": 11
   },
-  "reader_record_sha256": {
-    "equivalence-current.json": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce",
-    "inventory-current.json": "44b3800096029fb143e44ff41a1dc549bf1a23d5aae0108628a5b108cab0a068",
-    "inventory-mutations-current.json": "0f2350e0fb161dbafde3781962d29c7ff8053011ec60d17a8726f55adf09d3e8",
-    "mutations-current.json": "91870350d7d4b37b70dc7f517c81a5b8ea07038b834229a39351abe2966f20de"
-  },
-  "integration": [
-    "test_earlier_failure",
-    "test_independent_producer",
-    "test_invalid_sessions",
-    "test_output_failure",
-    "test_preset_steps_after_reader_failure",
-    "test_reader_usage",
-    "test_reports",
-    "test_sessions",
-    "test_unavailable",
-    "test_job_scope_and_outcomes"
-  ],
-  "session_trace": [
-    {
-      "mode": "native",
-      "supplied": false,
-      "exec_images": 77,
-      "executing_pids": 65,
-      "policy_reads": 2,
-      "go_builds": 1,
-      "go_driver_execs": 9
-    },
-    {
-      "mode": "all",
-      "supplied": false,
-      "exec_images": 85,
-      "executing_pids": 72,
-      "policy_reads": 2,
-      "go_builds": 1,
-      "go_driver_execs": 9
-    },
-    {
-      "mode": "all",
-      "supplied": true,
-      "exec_images": 53,
-      "executing_pids": 44,
-      "policy_reads": 2,
-      "go_builds": 0,
-      "go_driver_execs": 0
-    },
-    {
-      "mode": "native-dev",
-      "supplied": true,
-      "exec_images": 24,
-      "executing_pids": 20,
-      "policy_reads": 1,
-      "go_builds": 0,
-      "go_driver_execs": 0
-    },
-    {
-      "mode": "native-sanitize",
-      "supplied": true,
-      "exec_images": 24,
-      "executing_pids": 20,
-      "policy_reads": 1,
-      "go_builds": 0,
-      "go_driver_execs": 0
-    },
-    {
-      "mode": "native-presets",
-      "supplied": true,
-      "exec_images": 34,
-      "executing_pids": 29,
-      "policy_reads": 1,
-      "go_builds": 0,
-      "go_driver_execs": 0
-    }
-  ],
   "python_regression": {
     "test_coverage": {
-      "tests": 58,
+      "tests": 59,
       "skips": 0,
       "failures": [
         {
@@ -219,12 +101,11 @@
           "result": "AssertionError: 3 != 2"
         }
       ],
-      "main": {
-        "tests": 58,
+      "integrated": {
+        "tests": 59,
         "skips": 0,
         "failures": []
-      },
-      "matches_2b1_and_recorded_2b": true
+      }
     },
     "test_memory_dependencies": {
       "tests": 16,
@@ -242,7 +123,7 @@
       "failures": []
     },
     "test_memory_qualification": {
-      "tests": 111,
+      "tests": 114,
       "skips": 0,
       "failures": []
     },
@@ -250,6 +131,16 @@
       "tests": 9,
       "skips": 1,
       "failures": []
+    },
+    "test_process_inventory": {
+      "tests": 15,
+      "skips": 0,
+      "failures": [],
+      "integrated": {
+        "tests": 15,
+        "skips": 0,
+        "failures": []
+      }
     },
     "test_qualification": {
       "tests": 78,
@@ -281,12 +172,11 @@
           "result": "AssertionError: 'failed' != 'passed'"
         }
       ],
-      "main": {
+      "integrated": {
         "tests": 66,
         "skips": 0,
         "failures": []
-      },
-      "matches_2b1_and_recorded_2b": true
+      }
     },
     "test_qualification_scalability": {
       "tests": 10,
@@ -294,10 +184,29 @@
       "failures": []
     },
     "test_qualify_native_ctest": {
-      "tests": 5,
+      "tests": 6,
       "skips": 0,
       "failures": []
+    },
+    "test_workspace": {
+      "tests": 12,
+      "skips": 0,
+      "failures": [],
+      "integrated": {
+        "tests": 12,
+        "skips": 0,
+        "failures": []
+      }
+    },
+    "test_workspace_reference": {
+      "tests": 2,
+      "skips": 0,
+      "failures": [],
+      "integrated": {
+        "tests": 2,
+        "skips": 0,
+        "failures": []
+      }
     }
-  },
-  "hosted_allocations": 0
+  }
 }

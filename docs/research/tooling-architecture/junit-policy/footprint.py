@@ -23,8 +23,7 @@ def verify(base, tracked, paths):
     return {p: prior["verify_path"](base, p) for p in actual}
 
 
-def dynamic_inputs(base, *, candidate_action_changes=None):
-    candidate_action_changes = candidate_action_changes or {}
+def dynamic_inputs(base):
     tracked = set(prior["git"]("ls-tree", "-r", "--name-only", "-z", base).decode().split("\0"))
     manifest = "docs/research/block-recovery/fixtures/manifest-v2.json"
     fixtures = json.loads(prior["base_file"](base, manifest))["fixtures"]
@@ -45,12 +44,7 @@ def dynamic_inputs(base, *, candidate_action_changes=None):
                    "docs/research/tooling-architecture/junit-corpus/",
                    "docs/research/application-workloads/a1-cpu2/evidence/", ".github/"):
         for path in sorted(p for p in tracked if p.startswith(prefix)):
-            if path in candidate_action_changes:
-                expected = candidate_action_changes[path]
-                assert_equal(REPLAY.digest(prior["base_file"](base, path)), expected["base_sha256"])
-                assert_equal(REPLAY.digest((ROOT / path).read_bytes()), expected["tool2d2g_sha256"])
-            else:
-                prior["verify_path"](base, path)
+            prior["verify_path"](base, path)
     return {k: {"count": len(v), "paths_and_sha256_digest": REPLAY.digest(
         json.dumps(v, sort_keys=True, separators=(",", ":")).encode())} for k, v in dynamic.items()}
 

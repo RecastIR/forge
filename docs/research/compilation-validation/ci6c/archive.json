@@ -1,0 +1,12 @@
+{
+  "archive": "hosted-receipts.tar.xz",
+  "artifact_zip_wrapper_bytes": 92631820,
+  "artifact_zips_missing": [],
+  "artifact_zips_verified": 28,
+  "assigned_job_logs_missing": [],
+  "bytes": 47893808,
+  "job_logs_archived": 16,
+  "scope": "Attempt 1 API records, decoded job logs, extracted evidence and per-file hashes. ZIP wrappers and packaged tested-native bundles are represented by checked digests.",
+  "sha256": "3fd83f04192965dbb1ad1443c9df5d9838ce2f7af1ced14080300a076833db23",
+  "verified_archive_members": 1835
+}

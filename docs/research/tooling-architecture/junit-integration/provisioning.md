@@ -1,6 +1,6 @@
 # TOOL.2d.2b.1 · Provisioning and session verification
 
-The explicit target builds and verifies a native reader from the embedded canonical selections. The [2g candidate](gates.md) uses it for standalone gates. Python retains filter and producer authority. The combined candidate remains unqualified pending its later authority reviews and fresh evidence. [Accepted decisions](decisions.md) · [Selection review](selection.md) · [Prospective transition](transitions.json)
+The explicit target builds and verifies a native reader from the embedded canonical selections. Python retains active gate, filter and producer authority. The combined candidate remains unqualified pending its later authority reviews and fresh evidence. [Accepted decisions](decisions.md) · [Selection review](selection.md) · [Prospective transition](transitions.json)
 
 [Accepted D14 amendment](decisions.md#accepted-tool-d14-amendment-for-2b1) · [Responsibility matrix](boundary.md) · [Original 2b specification](https://github.com/RecastIR/forge/blob/633a533ff57ff335d38abb880dd3b5ffdaf7641c/docs/research/tooling-architecture/junit-integration/provisioning.md)
 
@@ -57,7 +57,9 @@ Provisioning errors include the failed boundary and retain subprocess diagnostic
 
 ## CI boundary and 2g handoff
 
-The [2g session integration](gates.md#session-lifetime) enables the existing provisioning action for ordinary and matched Dev, Sanitize and provisioned Release roles. The [original handoff](https://github.com/RecastIR/forge/blob/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec/docs/research/tooling-architecture/junit-integration/provisioning.md#ci-boundary-and-2g-handoff) remains available. F1 remains closed. Provision a new v2 pair after changing checkout revision. Keep the accepted local assembly restriction, shared lock and independently verified executable.
+The [provisioning action](../../../../.github/actions/ctest-junit-provision/action.yml) is dormant. The [original optional hooks](https://github.com/RecastIR/forge/tree/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec/.github/actions) and suspended gate wiring are absent from the reconciled consuming actions. Ordinary and matched-host jobs follow integrated main. No shell mode establishes a Go session.
+
+F1 remains closed. The active local assembly restriction and v2 protocol still apply to separate experiments. Provision a fresh pair for this checkout. Use protected `run` for each consumption, without a detached verify. Any future delegation needs separate approval under the [revised 2g handoff](reconciliation.md#revised-2g-handoff).
 
 ## Validation record
 

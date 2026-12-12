@@ -1,5 +1,7 @@
 # Compatibility at each boundary
 
+**Historical review.** See [integrated authority and current controls](reconciliation.md) for A1.EXEC.1. Replay earlier 54-name expectations at the accepted 2b.1 revision.
+
 ## What the producer actually wrote
 
 The [archive scan](reports.py) checked identities, UTF-8 decoding, XML declarations, namespace events, ElementTree facts and complete CLI results on the same bytes. [Per-member records](callers.json) separate the archive, member, producer when known, and local interpretation. All 14 declare XML 1.0 with UTF-8, without BOM or namespace declarations. All facts and gate bytes matched under the **current** policy.
@@ -31,7 +33,7 @@ The [command](../../../../tools/ctest-junit/main.go#L99) emits a single UTF-8 JS
 
 | Consumer | Current dependency | Required transition behavior |
 | --- | --- | --- |
-| Shell, Make, Actions | Filter byte equality, shell exit, silent success and exact text failures. [Stage tests](../../../../tests/differential/test_coverage.py#L1046) require “CTest” on absent or malformed Release XML. | Raw Go 3/4 diagnostics can lack that substring. The [candidate shell](gates.md#failure-evidence) emits a separate Release CTest context line on 3/4 only. Preserve the JSON line and child status in timing, and combined presets exit 1. Keep reports on failure. |
+| Shell, Make, Actions | Filter byte equality, shell exit, silent success and exact text failures. [Stage tests](../../../../tests/differential/test_coverage.py#L1046) require “CTest” on absent or malformed Release XML. | Raw Go 3/4 diagnostics can lack that substring. Emit a separate CTest context line in the proposed shell wrapper on 3/4 only. Preserve the JSON line and child status in timing, and combined presets exit 1. Keep reports on failure. |
 | Trial [measure and read_trial](../../../../tools/qualify-native-ctest.py#L287) | Catches `OSError`, `ParseError`, `KeyError` and `ValueError`. Writes exception text in `junit_error`, rereads independently and retains discrepancies. | Supply a contextual `ValueError` and preserve the diagnostic. Review changed strings explicitly. Keep missing lists on valid projections, row order, absent vs empty streams, failed markers and saved-field comparisons. |
 | [Host comparison](../../../../tests/differential/compare_hosts.py#L101) | Producer checks precede projection. Main catches `ValueError`, `KeyError`, `OSError`, `TypeError` and `struct.error`. Raw XML parse failure is normally wrapped by admission. | Preserve per-role errors and comparable values. Reject malformed projections before constructing a successful host result. Never compare error prose for host equality. |
 | [Admission](../../../../tools/host_evidence.py#L24), [aggregate](../../../../tests/differential/coverage_report.py#L482) and managed verification | Admission wraps malformed XML as `ValueError`. Aggregate handles invalid value, OS, key and type errors. Hosted qualification also catches lookup and subprocess errors and records invalid evidence. | Preserve catchable errors, context and failed receipts through both independent verification paths. A stricter report result blocks admission. Verify combined-defect order separately before producer delegation. |

@@ -20,7 +20,7 @@ import compare_hosts
 import coverage_report as coverage
 import differential as diff
 import native_oracles
-from lift_evidence_fixtures import add_lift_stream, configured
+from process_evidence_fixtures import add_stream, configured
 from lift_inventory import PREFIX, inventory as lift_inventory
 from evidence import native_tools
 from test_differential import ArtifactSetup
@@ -76,16 +76,9 @@ class CoverageTests(ArtifactSetup):
             folder = self.quality / ("macos" if role == "presets" else role)
             folder.mkdir(exist_ok=True)
             self.write_producer(role)
-            if role != "presets":
-                names = native_oracles.REQUIRED
-                diff.write_json(folder / "inventory.json", {"tests": [configured(n) for n in names]})
-                suite = ElementTree.Element("testsuite")
-                for name in names:
-                    case = ElementTree.SubElement(suite, "testcase", name=name, status="run")
-                    add_lift_stream(case)
-                    if name in coverage.host_evidence.BEHAVIOR_TESTS:
-                        ElementTree.SubElement(case, "system-out").text = "complete output"
-                ElementTree.ElementTree(suite).write(folder / "required-tests.xml")
+        # The aggregate fixture supplies synthetic JUnit and products. Raw
+        # artifact replay is exercised separately through the actual owners.
+        self.enterContext(patch.object(coverage.host_evidence, "process_artifacts"))
         for config in diff.CONFIGS:
             self.assertEqual(self.run_config(config), 0)
 
@@ -94,7 +87,21 @@ class CoverageTests(ArtifactSetup):
         digests = tools or native_tools(self.forge)
         if role == "presets":
             digests = dict.fromkeys(coverage.host_evidence.PRESET_PRODUCTS, digests["forge"])
-        diff.write_json(folder / "producer.json", dict(host=self.host, role=role, run_id=run_id or self.run_id,
+        fields = {}
+        if role != "presets":
+            names = native_oracles.NATIVE_TESTS
+            diff.write_json(folder / "inventory.json", {"tests": [configured(n, role) for n in names]})
+            suite = ElementTree.Element("testsuite")
+            for name in names:
+                case = ElementTree.SubElement(suite, "testcase", name=name, status="run")
+                add_stream(case, role, run_id or self.run_id)
+                if name in coverage.host_evidence.BEHAVIOR_TESTS:
+                    ElementTree.SubElement(case, "system-out").text = "complete output"
+            ElementTree.ElementTree(suite).write(folder / "required-tests.xml")
+            diff.write_json(folder / "memory-events.json", {"synthetic": True})
+            fields["process_evidence"] = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                                          for name in ("inventory.json", "required-tests.xml", "memory-events.json")}
+        diff.write_json(folder / "producer.json", dict(host=self.host, role=role, run_id=run_id or self.run_id, **fields,
             revision=self.revision, llvm="503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
             build_tools=dict(python="3.12.16", conan="2.34.0", unicorn="2.1.4", ninja="1.11.1.4"),
             archives=dict.fromkeys(("libforge_runtime.a", "libforge_startup.a"), "a" * 64),
@@ -419,6 +426,32 @@ class CoverageTests(ArtifactSetup):
             exe.write_bytes(invalid)
             with self.assertRaises((ValueError, struct.error)):
                 compare_hosts.executable_contract(exe)
+
+    def test_rehashed_incomplete_process_cannot_publish_aggregate_success(self):
+        needs = self.needs()
+        folder = self.quality / "dev"
+        path = folder / "producer.json"
+        producer = diff.read_json(path)
+        junit = folder / "required-tests.xml"
+        original = junit.read_bytes()
+        for group in ("guest_process", "guest_process_managed"):
+            for defect in ("missing", "failure", "interrupted", "extra"):
+                with self.subTest(group=group, defect=defect):
+                    suite = ElementTree.fromstring(original)
+                    case = suite.find(f"testcase[@name='{group}']")
+                    stream = case.find("system-out")
+                    if defect == "missing":
+                        suite.remove(case)
+                    elif defect == "failure":
+                        ElementTree.SubElement(case, "failure")
+                    elif defect == "interrupted":
+                        stream.text = stream.text[:-8]
+                    else:
+                        stream.text += stream.text.splitlines(keepends=True)[1]
+                    ElementTree.ElementTree(suite).write(junit)
+                    producer["process_evidence"][junit.name] = hashlib.sha256(junit.read_bytes()).hexdigest()
+                    diff.write_json(path, producer)
+                    self.assertEqual(self.hosted(needs)["gate"], "failed")
 
     def test_incomplete_lift_cannot_publish_aggregate_success(self):
         needs = self.needs()
@@ -936,11 +969,11 @@ class StageOrchestrationTests(unittest.TestCase):
             shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
         integration = repo / "tests/integration"
         integration.mkdir(parents=True)
-        for name in ("lift_inventory.py", "ctest_selections.py"):
-            shutil.copy2(diff.SUITE.parent / "integration" / name, integration)
         selections = tools / "ctest-junit"
         selections.mkdir()
         shutil.copy2(diff.SUITE.parents[1] / "tools/ctest-junit/selections.json", selections)
+        for name in ("lift_inventory.py", "process_inventory.py", "process-inventory.json", "ctest_selections.py"):
+            shutil.copy2(diff.SUITE.parent / "integration" / name, integration)
         for name, command in (
                 ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
                 ("make", '''printf "%s|%s\\n" "$2" "$CMAKE_ARGS"
@@ -955,42 +988,19 @@ fi''')):
             path = tools / name
             path.write_text(f"#!/bin/sh\n{command}\n")
             path.chmod(0o755)
-        # This suite also runs without Go. Isolate the protected command here,
-        # then exercise the same fixture with a real session in test_probe.py.
-        reader = tools / "build-ctest-junit.sh"
-        reader.write_text("""#!/usr/bin/env python3
-import sys
-from pathlib import Path
-from xml.etree import ElementTree
-from native_oracles import RELEASE_REQUIRED, missing_oracles, oracle_streams
-
-assert sys.argv[1:-1] == ["run", "--receipt", "/receipt", "--executable", "/reader", "--",
-                         "--policy", "--root", str(Path.cwd()), "--suite", "release", "--"]
-try:
-    cases = ElementTree.parse(sys.argv[-1]).findall(".//testcase")
-    for stream in ("system-out", "system-err"):
-        oracle_streams(cases, stream)
-    if missing_oracles(cases, RELEASE_REQUIRED):
-        sys.exit("Missing mandatory CTest")
-except ValueError as error:
-    sys.exit(str(error))
-except OSError:
-    sys.exit(3)
-except ElementTree.ParseError:
-    sys.exit(4)
-""")
-        reader.chmod(0o755)
         for configuration in ("Debug", "Release"):
             binary = repo / "build" / "xcode" / configuration / "forge"
             binary.parent.mkdir(parents=True)
             binary.touch(mode=0o755)
         suite = ElementTree.Element("testsuite")
         for name in native_oracles.RELEASE_REQUIRED:
-            ElementTree.SubElement(suite, "testcase", name=name, status="run")
+            add_stream(ElementTree.SubElement(suite, "testcase", name=name, status="run"), "release", "preset-launcher")
+        release = repo / "build/release"
+        release.mkdir()
+        diff.write_json(release / "inventory.json", {"tests": [configured(n, "release") for n in native_oracles.RELEASE_REQUIRED]})
         fixture = repo / "junit.xml"
         ElementTree.ElementTree(suite).write(fixture)
         env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
-                   FORGE_CTEST_JUNIT_RECEIPT="/receipt", FORGE_CTEST_JUNIT_EXECUTABLE="/reader",
                    FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS="-DPython3_EXECUTABLE=/bin/python3",
                    FORGE_CI_TIMING_FILE="", GITHUB_OUTPUT=str(repo / "outcomes"), GITHUB_STEP_SUMMARY="",
                    FORGE_RELEASE_PROVISION="success", FORGE_XCODE_PROVISION="success", FORGE_PRESET_CCACHE="",
@@ -1039,7 +1049,7 @@ except ElementTree.ParseError:
                 call = (repo / "make-call").read_text().splitlines()
                 self.assertEqual(call[:3], ["test", "PRESET=release", "BUILD_TESTING=ON"])
                 self.assertEqual(shlex.split(call[3].removeprefix("CTEST_ARGS=")), [
-                    "--test-output-size-passed", "1048576", "--output-junit",
+                    "--test-output-size-passed", "1048576", "--test-output-size-failed", "1048576", "--output-junit",
                     str(repo / "build/release/required-tests.xml"), "-R",
                     "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$$",
                 ])
@@ -1049,7 +1059,7 @@ except ElementTree.ParseError:
         fixture = Path(env["JUNIT_FIXTURE"])
         valid = fixture.read_bytes()
         report = repo / "build/release/required-tests.xml"
-        report.parent.mkdir(parents=True)
+        report.parent.mkdir(parents=True, exist_ok=True)
         for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun", "invalid", "no_report", "make",
                         "truncated_out", "truncated_err"):
             with self.subTest(failure=failure):
@@ -1094,10 +1104,10 @@ except ElementTree.ParseError:
                                     ("release", native_oracles.RELEASE_REQUIRED)):
                 cases = ElementTree.Element("testsuite")
                 for name in required:
-                    add_lift_stream(ElementTree.SubElement(cases, "testcase", name=name, status="run"))
+                    add_stream(ElementTree.SubElement(cases, "testcase", name=name, status="run"),
+                               "release" if suite == "release" else "dev")
                 guest = cases.find("testcase[@name='guest_process']")
-                for element in ("system-out", "system-err"):
-                    ElementTree.SubElement(guest, element).text = "complete execution diagnostics"
+                ElementTree.SubElement(guest, "system-err").text = "complete execution diagnostics"
                 ElementTree.ElementTree(cases).write(report)
                 command = [sys.executable, "-B", str(script), "--suite", suite, str(report)]
                 accepted = subprocess.run(command, capture_output=True, text=True)
@@ -1107,6 +1117,7 @@ except ElementTree.ParseError:
                 self.assertNotIn("guest_process", evidence["stderr"])
                 for element in ("system-out", "system-err"):
                     with self.subTest(suite=suite, element=element):
+                        original = guest.find(element).text
                         guest.find(element).text = (
                             "prefix\n[This part of the test output was removed since it exceeds the threshold of 1048576 bytes.]\nsuffix")
                         ElementTree.ElementTree(cases).write(report)
@@ -1115,7 +1126,7 @@ except ElementTree.ParseError:
                         self.assertIn(f"guest_process: truncated CTest {element}", rejected.stderr)
                         with self.assertRaisesRegex(ValueError, f"guest_process: truncated CTest {element}"):
                             native_oracles.junit_evidence(report)
-                        guest.find(element).text = "complete execution diagnostics"
+                        guest.find(element).text = original
 
     def test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results(self):
         self.assertIn("execution_observation", native_oracles.REQUIRED)
@@ -1124,7 +1135,7 @@ except ElementTree.ParseError:
         for required in (native_oracles.REQUIRED, native_oracles.RELEASE_REQUIRED):
             cases = [ElementTree.Element("testcase", name=name, status="run") for name in required]
             for case in cases:
-                add_lift_stream(case)
+                add_stream(case, "release" if required == native_oracles.RELEASE_REQUIRED else "dev")
             self.assertEqual(native_oracles.missing_oracles(cases, required), [])
             for name in required:
                 for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun"):

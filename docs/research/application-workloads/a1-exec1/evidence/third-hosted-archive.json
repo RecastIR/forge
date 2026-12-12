@@ -1,0 +1,18 @@
+{
+  "files": 1228,
+  "input_bytes": 77600087,
+  "archive_bytes": 1475864,
+  "sha256": "3ae65b3cbf587cf5de64bd4b793812beb9081fcef659f675e83282efad3143ec",
+  "archive_wall_seconds": 9.863,
+  "archive": "third-hosted-receipts.tar.xz",
+  "verified": true,
+  "inventory": "files.sha256 inside archive; every retained member verified",
+  "run_id": 48826002312,
+  "attempt": 1,
+  "artifact_zip_count": 13,
+  "full_extracted_artifacts": 13,
+  "executed_job_logs": 11,
+  "unexecuted_job_records": 5,
+  "prior_archives": "hosted-receipts.tar.xz and second-hosted-receipts.tar.xz remain byte-identical",
+  "scope": "Third failed allocation only; no prior observations joined for qualification"
+}

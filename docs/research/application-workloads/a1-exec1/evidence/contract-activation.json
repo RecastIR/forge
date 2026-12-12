@@ -1,0 +1,339 @@
+{
+  "authorization": "User approved activation of the 29 proposed successors and repeat validation; no hosted allocation authorized.",
+  "previous_head": "9ee771de0640b9dd724f6fb038a2445dba63c8f0",
+  "integration_base": "4f6690db7b742966c0aa8b4ab2b79e0f8349161c",
+  "proposal_sha256": "335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7",
+  "retained_contracts": 372,
+  "appended_contracts": 29,
+  "total_contracts": 401,
+  "form_transitions": 29,
+  "active_contracts": 29,
+  "exact_proposal_matches": true,
+  "source_bindings_match": true,
+  "historical_contracts_and_transitions_unchanged": true,
+  "source_changes": "Only qualification registries and documentation/evidence; no production, observer or validator code changes.",
+  "registry_sha256": {
+    "tests/differential/qualification-associations.json": "770f009f76180ba80c793c06a41a6738343673caab9349bff3a819fbb5bcb00e",
+    "tests/differential/qualification-baseline.json": "0140fdb382f7701ec550cfba4af5a843df5c0d964c3a0340fb70fe24bd258a91"
+  },
+  "activation_commit": "8d038db5bdd504132e47ae6a51f88024e6efe111",
+  "activation_tree": "da92bc6a572b783252114fc3ed1dcbed871aed15",
+  "validation_scope": "Checks ran against the exact activated registry bytes subsequently committed as activation_commit. No production, observer, validator, fixture or workflow source changed. Committed structural/historical reports also identify activation_commit.",
+  "validation": {
+    "regression_groups": 17,
+    "reported_tests": 604,
+    "passed_tests": 596,
+    "optional_capture_replay_skips": 8,
+    "failures": 0,
+    "previous_coverage_failures_resolved": 9,
+    "previous_evidence_failures_resolved": 4,
+    "source_files_verified": 96,
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_coverage.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 12.154,
+        "log": "check-00-test_coverage.log",
+        "tests": 58,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_workspace.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.264,
+        "log": "check-01-test_workspace.log",
+        "tests": 12,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_workspace_reference.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.214,
+        "log": "check-02-test_workspace_reference.log",
+        "tests": 2,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_imul_reference.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.315,
+        "log": "check-03-test_imul_reference.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_operand_observations.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.064,
+        "log": "check-04-test_memory_operand_observations.log",
+        "tests": 4,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 14.381,
+        "log": "check-05-test_qualification.log",
+        "tests": 78,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification_scalability.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.165,
+        "log": "check-06-test_qualification_scalability.log",
+        "tests": 10,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification_evidence.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 6.242,
+        "log": "check-07-test_qualification_evidence.log",
+        "tests": 66,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_qualification.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 2.019,
+        "log": "check-08-test_memory_qualification.log",
+        "tests": 111,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_dependencies.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.794,
+        "log": "check-09-test_memory_dependencies.log",
+        "tests": 16,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_events.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.516,
+        "log": "check-10-test_memory_events.log",
+        "tests": 22,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_variants.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.974,
+        "log": "check-11-test_memory_variants.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_event_reference.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.473,
+        "log": "check-12-test_memory_event_reference.log",
+        "tests": 35,
+        "skipped": 8
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_architectural_observations.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.114,
+        "log": "check-13-test_architectural_observations.log",
+        "tests": 5,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_sequence_observations.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.114,
+        "log": "check-14-test_sequence_observations.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_campaign.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.917,
+        "log": "check-15-test_campaign.log",
+        "tests": 34,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "docs/research/guest-instruction-qualification/test_independent_reference.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.838,
+        "log": "check-16-test_independent_reference.log",
+        "tests": 124,
+        "skipped": 0
+      }
+    ],
+    "structural_main": "passed: 58 explicit transitions",
+    "structural_parent": "passed: 58 explicit transitions",
+    "historical_replay": "passed",
+    "formatting": "passed",
+    "diff_check": "passed",
+    "lint": "not repeated: no C++ change; prior full lint remains blocked by reduced CLI-disabled database",
+    "native_workspace": "not rerun; previous eight-product observation remains attributed to 978695b8a2eb50f0e1d2e79f16d8a76666d33ed4",
+    "focused_ctest": "not rerun; previous 16/16 remains attributed to the unchanged integration implementation",
+    "sanitizer": "not run; no new instrumentation claim"
+  },
+  "commands": [
+    "python3 -B tests/differential/qualification.py --structural-only --base-ref 4f6690db7b742966c0aa8b4ab2b79e0f8349161c --format json",
+    "python3 -B tests/differential/qualification.py --structural-only --base-ref 9ee771de0640b9dd724f6fb038a2445dba63c8f0 --format json",
+    "python3 -B tests/differential/qualification.py --base-ref 4f6690db7b742966c0aa8b4ab2b79e0f8349161c --format json",
+    "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH make format-check",
+    "git diff --check"
+  ],
+  "resources": {
+    "hosted_allocations": 0,
+    "workflow_reruns": 0,
+    "native_workspace_invocations": 0,
+    "regression_group_elapsed_seconds": 50.558,
+    "limits": "Sequential existing Python groups, each with a 180-second outer test deadline. Total CPU, peak RSS and billing were not measured."
+  },
+  "historical_files_sha256": {
+    "docs/research/application-workloads/a1-cpu2/README.md": "1ba3d2fefcbc9ca79b388c75f5fc47c169d357d235516c1ef80039e8d59dd393",
+    "docs/research/application-workloads/a1-cpu2/and32mi.md": "3f900c9ef6afe3588bdb9af806061403ffc48358ccde8109c8111e65ae36169e",
+    "docs/research/application-workloads/a1-cpu2/cmp32mi.md": "52794f450836862dbaeee23d29830c50ec44a48b57d14181b89351a6e6b54f41",
+    "docs/research/application-workloads/a1-cpu2/cmp32mr.md": "6331278c8faa7d7b5945f045b8f996d5a7391773fca76dd67a7c9d8f187a3779",
+    "docs/research/application-workloads/a1-cpu2/cmp64mi32.md": "caa438895efb2abe2e9bb48b47fa1beadce0930036501c7c5a3f01e4b8951fa6",
+    "docs/research/application-workloads/a1-cpu2/contract-transitions.json": "98299c4208429b5acbf2bb29b2986679624a53b11ab2c64dc6ecdb4591907253",
+    "docs/research/application-workloads/a1-cpu2/evidence/Debug-instructions.tsv": "8ca9d497c0b2dfcdab10f087e0f0796d56a55130c120aa0519f792753fa2f647",
+    "docs/research/application-workloads/a1-cpu2/evidence/Debug-recovery.txt": "893dcc70725a91a84d627dc11a86e30eb667504f92a37c8c199fed2685d78b46",
+    "docs/research/application-workloads/a1-cpu2/evidence/Release-instructions.tsv": "23db7b685c2792b03a09efe2bb01b34913f58360a609627fc9facd45405f2b0a",
+    "docs/research/application-workloads/a1-cpu2/evidence/Release-recovery.txt": "8deaae138dd63b22b755378fa382fa3d8ebffd63fd047954fb6dcca2984de707",
+    "docs/research/application-workloads/a1-cpu2/evidence/SHA256SUMS": "20d6ac21a7494ef8caa279ee963c2be7e05898532f4c2c0d2c86307b4d34ef39",
+    "docs/research/application-workloads/a1-cpu2/evidence/archive.json": "50bd4c6e68e0c53e4a39489bcab9276b3b8b984a6ca7c474d46cc403261ed44b",
+    "docs/research/application-workloads/a1-cpu2/evidence/compilation-summary.log.gz": "5c5e3f77142dad854bd2c401e53301e71fc8919d0afd22a8d004089065cb7097",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-receipts.sha256": "f8dd81f2d504fd0f0aefd0ee40ba493858e70920e0c495402cb744e3057b38c7",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-receipts.tar.xz": "af69b10c4842289a173bc4c6d18003f44e9432a7b503032d89b8264ee60f5fd2",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-run.json": "d27a94ca481f07a440e822c933e2ad90836a5b718121f51a5dcdb0c12c505e17",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-receipts.sha256": "ae223669e06c784606e90b5f6749a115570e3dc8cd03edca139af03ab590e6fa",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-receipts.tar.xz": "752223f360d38d76263c3d697ed4b23c1caddfe5a9726ff71bd6cde05f21084f",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-run.json": "fe39f10ece99b9044a0322f12e742819a64f8e87990672d00d68acc72418acc3",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.sha256": "b9f26f0d0a8c12ab8d1546c91ffa68fd529887826974e3c419d9295f3852e617",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-run.json": "ac59bcdad16ab14ccaa702e0058a5df4569086ed9345cb5770f02038c306997c",
+    "docs/research/application-workloads/a1-cpu2/evidence/inventory.json": "395087861fc1f3fd9ad005525dc8735bf7e5dec12855d37554e8d7c3b08e5082",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-files.json": "b2661909278487c35be299d7275c773388f41ee7f09a662bf163dc0d5b084991",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-receipts.tar.xz": "1eece25f387964a556ed27953ca9365d9faf4ebe27c817f57a143a5131021ab4",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-results.json": "27c1bb15252d6fc53972c8ed09ce0288077ca63de8a6f2161b2807706d42058d",
+    "docs/research/application-workloads/a1-cpu2/evidence/publication-preflight.json": "05e2ee4e3b1d3263f85414ef72b38aea2ab00b5525fc975b88fce586c94af226",
+    "docs/research/application-workloads/a1-cpu2/evidence/resources.json": "95d21fb195aaa9b4f467c1034ec314de5bcae787ce4899d288d594add1cba79c",
+    "docs/research/application-workloads/a1-cpu2/evidence/sources.json": "20ecfbc3456f6dd726cfd14481a100201b3135cd09cd607009d51d773ed34158",
+    "docs/research/application-workloads/a1-cpu2/followup-transitions.json": "307616c0bb2769d25f8bee40c7bdea4d9ed33d9f08622a114e0f8937d838ea24",
+    "docs/research/application-workloads/a1-cpu2/followup.md": "d7766be063e49f460ac7a83052e978915004b365a67dd4450fa6d035ebf82520",
+    "docs/research/application-workloads/a1-cpu2/hosted-qualification.md": "8591771a2ec7150932e3bd2f66ee704402077d832a47a076e8131ae871257834",
+    "docs/research/application-workloads/a1-cpu2/inspect.go": "844a9a90e2cfd8180a2c8c48377f5459093ac2cdd7645c4ce7ba6461af3f47d0",
+    "docs/research/application-workloads/a1-cpu2/or32rm.md": "b420484a60c7cf6105ea02a5287d43b78d34a7268bb2ba554c033c3c50efc94e",
+    "docs/research/application-workloads/a1-cpu2/qualification.md": "a2421e82d830e76dbb10949ef80b1199990fb5bb3d8b421c3cb0f5287869bb42",
+    "docs/research/application-workloads/a1-cpu2/second-qualification.md": "f3e7c8f22fcbe9414c1f001a075a20d112ff2869e486fb923802393a026e81e0",
+    "docs/research/application-workloads/a1-cpu2/validation.md": "455df497fef806ab24f96d1280800213f9ccf04d23796370d903d747aa49ab2d",
+    "docs/research/application-workloads/a1-exec1/authorized-correction.md": "8fbc14647fed321ecb055f0b60895d5248b8bcc565ac3552e6248c7a0028c4d1",
+    "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+    "docs/research/application-workloads/a1-exec1/evidence/archive.json": "eb823d52e9e087b6b57e397c483ea6660e86fc5331a78b551e660b1974d3f2c3",
+    "docs/research/application-workloads/a1-exec1/evidence/authorized-correction-validation.json": "87eb770adc797e1e0fa8e27e667ccff6d3b0651413a3e1493044306075467944",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight-archive.json": "95343fb31b6911c22739fe59b164d702b3e0cbd4f045a58d9f06b1909bb7a3f6",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight.json": "ea6fe9e6d7ca9048cfbca1b3697ec3024460b503f2daae82a1d236566ed59272",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight.tar.xz": "f0807fbd9289df5f90b2bf689824f33a00c9c93f9b97bebb8f25f99a2e314372",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-archive.json": "ae5dbd2d7e3c822055501e5dc1ad1310c371537f79af0ef732a11a43f5927186",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.sha256": "4fa24ee1f7477dc00a30da40184d3aee0d267c6940cd2c362ad04ac0d3e2f716",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.tar.xz": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-run.json": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+    "docs/research/application-workloads/a1-exec1/evidence/local-receipts.zip": "3d376b98b5b6579fcbe0b4ee29a9039089f124ccd1e7e62393e9bec0aec6e68d",
+    "docs/research/application-workloads/a1-exec1/evidence/main-reconciliation-archive.json": "f3cd10b7ee8ec84b68bfa0a7f7a4249341338d2172c749abfe69f712eaec940c",
+    "docs/research/application-workloads/a1-exec1/evidence/main-reconciliation-receipts.tar.xz": "d5d19bcd66aa4179bba12e9e979df62f2aecfc08569cd21fabcf5ba3a3c5bbad",
+    "docs/research/application-workloads/a1-exec1/evidence/main-reconciliation.json": "605da3cdd49b7586a9dec960a10c74a1bc2e6dc9834800511c8740ddf80c2fae",
+    "docs/research/application-workloads/a1-exec1/evidence/native-linux.json": "4a6d8ac4feda367ccb8f70bc60bc5e0f1a74fde5a9e2398ac7f8015afecd2f42",
+    "docs/research/application-workloads/a1-exec1/evidence/pending-shared-correction.json": "e4072ba9ca7dd85f8c27fe73baaac39cf2bb08ee1b1ab18031dd849c03d63a26",
+    "docs/research/application-workloads/a1-exec1/evidence/producer.json": "517452c5d802468893ce2cd2b54c769f54c17392b096320215c91f7ea96f1c0e",
+    "docs/research/application-workloads/a1-exec1/evidence/publication-check.json": "162d2527946e363dffc092042d1914665fc83b5bc56b024621a799a6e0fd1915",
+    "docs/research/application-workloads/a1-exec1/evidence/release-applicability.json": "e104234ac818417de443da2a1d15828514429d358422c68491736bac8efbea5f",
+    "docs/research/application-workloads/a1-exec1/evidence/resources.json": "2be59ffe6fe60ebb75d6d2c74246b79a290f8cdbc6cb61c48dbb3a93b00f8c36",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-archive.json": "d4690f327b9bad6d278c91eb179f0f26c67cc894dc22a16da97df5579b6f9a94",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.sha256": "a23b533444cd3bfe43c091a28475383ea52247b174581f3cd6332c2898de297a",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.tar.xz": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-run.json": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+    "docs/research/application-workloads/a1-exec1/evidence/sources.sha256": "56eafe74a9ec6987b969cb5d7dbe28bbbc62ba21210aae1ed0242d1c52bfc4b2",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-archive.json": "0b7987753a49f42e556f50043be7488a55dc0d9404986276ed06ebd5960ac2ab",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.sha256": "c228cf23de395168de0acec746ec6b03ee3f1d288d6863bb3e4e0d9ea56e9123",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.tar.xz": "3ae65b3cbf587cf5de64bd4b793812beb9081fcef659f675e83282efad3143ec",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-run.json": "ced471d45bde8c4f2c40457f3a87d507953dc6684c42e27438861a2490ff5e23",
+    "docs/research/application-workloads/a1-exec1/failed-job-rerun-preflight.md": "fa823fbf7d483edbc45c42c06d23c41ecb6489feb64aa6d0e72729d30c333529",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-second.md": "5a114e2f03216736a3f773b847e9ce2207c9c6b3d101d1e878a427953b8737b6",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-third.md": "d58c512b503ad2815a2c8ab571cb9f15034059d0fe4a701b2b9bcb00c9952f94",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification.md": "368530747c711a979f982693145eded67bad675f380a1e1827459d87f0e7acc9",
+    "docs/research/application-workloads/a1-exec1/local.py": "e68f0304e0d7e0798c8ca079986401cc87e043f6bddf3ac21a7443e1daa86d1c",
+    "docs/research/application-workloads/a1-exec1/main-reconciliation-proposal.json": "335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7",
+    "docs/research/application-workloads/a1-exec1/main-reconciliation.md": "8d9b6abff81c5161ab7e41865ada7851270821cd3c018051b8d529e7da28c970",
+    "docs/research/application-workloads/a1-exec1/validation.md": "7ea54ead57ee566cb0490f846271494e1cc5a0bfca63144c7ee176910f0470e1"
+  },
+  "final_disposition": "Authorized contracts activated and local validation passed; fresh integrated ordinary hosted qualification still requires separate authorization. PR remains draft and unmerged; no A1.2."
+}

@@ -228,13 +228,10 @@ jobs:
           fetch-depth: 0
       - if: matrix.role == 'presets'
         uses: ./.github/actions/presets-quality
-        with:
-          provision-ctest-junit: 'true'
       - if: matrix.role != 'presets'
         id: native
         uses: ./.github/actions/native-test
         with:
-          provision-ctest-junit: 'true'
           preset: ${{ matrix.role }}
       - if: matrix.role != 'presets'
         id: inputs

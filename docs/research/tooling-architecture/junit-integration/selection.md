@@ -1,5 +1,7 @@
 # TOOL.2d.2s · Shared CTest selections
 
+**Historical review.** See [integrated authority and current controls](reconciliation.md) for A1.EXEC.1. Replay earlier 54-name expectations at the accepted 2b.1 revision.
+
 The candidate starts at integrated [main after PR #111](https://github.com/RecastIR/forge/commit/cd3a0bbe59dfc94000d8213194b713c0bbe07333). The incumbent Python tuples and original generated Go lists agree there. The 54 native, seven Release, three behavior and three lift group entries were extracted from those tuples in order. The two additional native names on the separate [A1.EXEC.1 draft](https://github.com/RecastIR/forge/pull/106) are absent from this baseline.
 
 [The four ordered arrays](../../../../tools/ctest-junit/selections.json) now own mandatory selection. Native contains the complete list, including the contiguous lift block. [Python](../../../../tests/integration/ctest_selections.py) acquires the same file once when the private module is imported and supplies the existing tuples. [Go](../../../../tools/ctest-junit/selections.go) embeds those bytes and validates them when policy, filter or evidence is first requested. Missing embedded data prevents compilation. Invalid embedded data returns status 5 with diagnostic code `selection_data` and empty stdout. Facts-only parsing also works with an invalid embed. Python resolves the file from its own module location and raises an error before emitting policy or filter output.

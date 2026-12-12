@@ -1,0 +1,17 @@
+{
+  "files": 4400,
+  "input_bytes": 310206531,
+  "archive_bytes": 8763980,
+  "sha256": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013",
+  "archive_wall_seconds": 54.938,
+  "archive": "second-hosted-receipts.tar.xz",
+  "inventory": "files.sha256 inside archive; every retained member checked against it",
+  "verified": true,
+  "original_archive": "hosted-receipts.tar.xz; unchanged",
+  "scope": "Second authorized attempt only; no replacement of failed owner outcomes",
+  "artifact_zip_count": 35,
+  "full_extracted_artifacts": 34,
+  "tested_tool_bundles_verified_without_duplicate_executables": 1,
+  "workflow_run": 48811671507,
+  "attempt": 1
+}

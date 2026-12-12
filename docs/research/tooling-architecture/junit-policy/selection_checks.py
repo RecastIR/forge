@@ -9,23 +9,23 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "junit-reader"))
-from inventory_controls import INVENTORY, lazy_trials, reader, REPLAY
+from validate import REPLAY
 from validate import assert_equal
 
 ROOT = REPLAY.CHECKOUT
-INCUMBENT = "cd3a0bbe59dfc94000d8213194b713c0bbe07333"
-PYTHON = ("tools/native_oracles.py", "tests/integration/lift_inventory.py")
+INCUMBENT = "8ad875fa00ec1c9030191f0a828325993e09a683"
+PYTHON = ("tools/native_oracles.py", "tests/integration/lift_inventory.py",
+          "tests/integration/process_inventory.py", "tests/integration/process-inventory.json")
 LOADER = "tests/integration/ctest_selections.py"
 SELECTIONS = "tools/ctest-junit/selections.json"
 FIELDS = ("native", "release", "behavior", "lift_groups")
 DUMP = """\
 import json, sys
 sys.path.insert(0, sys.argv[1])
-from native_oracles import REQUIRED, RELEASE_REQUIRED, BEHAVIOR_TESTS, GROUPS
-print(json.dumps([REQUIRED, RELEASE_REQUIRED, BEHAVIOR_TESTS, GROUPS]))
+from native_oracles import REQUIRED, RELEASE_REQUIRED, BEHAVIOR_TESTS, GROUPS, NATIVE_TESTS
+print(json.dumps([REQUIRED, RELEASE_REQUIRED, BEHAVIOR_TESTS, GROUPS, NATIVE_TESTS]))
 """
 
 
@@ -62,7 +62,9 @@ def verify_provenance(binary, candidate=ROOT):
         expected = ordered(incumbent, work)
         compare_order(expected, ordered(candidate, work))
         data = json.loads((candidate / SELECTIONS).read_bytes())
-        compare_order(expected, [data[field] for field in FIELDS])
+        compare_order(expected[:4], [data[field] for field in FIELDS])
+        assert_equal([len(expected[i]) for i in (0, 1, 4)], [57, 7, 89])
+        assert_equal(len(set(expected[4]) - set(expected[0])), 32)
 
         filters = {}
         for suite in ("native", "release"):
@@ -74,7 +76,7 @@ def verify_provenance(binary, candidate=ROOT):
                            run(binary, "--policy", *args, cwd=work)):
                 assert_equal((result.stdout, result.stderr), (output, b""))
             filters[suite] = output
-    return dict(zip(FIELDS, expected)), filters
+    return dict(zip(FIELDS, expected)), filters, expected[4]
 
 
 def loader_controls(root, work):
@@ -127,7 +129,7 @@ def packaging(binary, expected, root, work):
     actual = ordered(root, work)
     assert_equal(actual[0][:2], expected["native"][:2][::-1])
     try:
-        compare_order(list(expected.values()), actual)
+        compare_order(list(expected.values()), actual[:4])
     except ValueError:
         pass
     else:
@@ -187,9 +189,8 @@ def packaging(binary, expected, root, work):
         raise ValueError(f"Go control did not reject an unknown-field mutant: {mutant}")
 
 
-def ctest_selection(work, configured, expected, filters):
+def ctest_selection(work, registered, expected, filters):
     work.mkdir()
-    registered = [row["name"] for row in configured["tests"]]
     assert_equal(len(set(registered)), len(registered))
     for suite in ("native", "release"):
         if missing := set(expected[suite]) - set(registered):
@@ -220,22 +221,12 @@ def ctest_selection(work, configured, expected, filters):
 
 
 def verify_all(binary, work):
-    expected, filters = verify_provenance(binary)
+    expected, filters, configured = verify_provenance(binary)
     root = work / "candidate"
     install_python(root)
     print(f"{loader_controls(root, work)} shared Python decoding controls matched")
     packaging(binary, expected, root, work)
-    inputs = REPLAY.MANIFEST["inputs"]
-    with reader.frozen_sources(work / "frozen"):
-        native, release, configured = [REPLAY.source_bytes(inputs[k])
-                                       for k in ("ci5_dev", "release", "ci5_inventory")]
-        canonical = (work / "frozen" / INVENTORY).read_bytes()
-    ctest_selection(work / "ctest", json.loads(configured), expected, filters)
-    assert_equal((ROOT / INVENTORY).read_bytes(), canonical)
-    install(root, INVENTORY, canonical)
-    owner = SimpleNamespace(__file__=root / PYTHON[0],
-                            REQUIRED=tuple(expected["native"]), RELEASE_REQUIRED=tuple(expected["release"]))
-    print(f"{len(lazy_trials(binary, work, root, canonical, native, release, owner))} live lazy controls matched")
+    ctest_selection(work / "ctest", configured, expected, filters)
     print("Ordered provenance, exact regex, Make/CTest, packaging and parser independence passed")
 
 

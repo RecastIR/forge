@@ -4,16 +4,7 @@ inputs:
   compiler-cache:
     description: Use the optional compiler cache for the admitted production presets
     default: 'false'
-  provision-ctest-junit:
-    description: Provision the mandatory gate reader in this job (a missing pair fails the gate)
-    required: true
 outputs:
-  ctest-junit-executable:
-    description: Absolute executable path when explicitly provisioned
-    value: ${{ steps.reader.outputs.executable }}
-  ctest-junit-receipt:
-    description: Absolute session receipt path when explicitly provisioned
-    value: ${{ steps.reader.outputs.receipt }}
   stages:
     description: Preset verification outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
@@ -34,18 +25,11 @@ runs:
     - name: Qualify changed shared-scalar research fixtures
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
       uses: ./.github/actions/shared-scalar-qualification
-    - name: Provision the candidate CTest JUnit reader
-      id: reader
-      if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.setup.outputs.release == 'success' && inputs.provision-ctest-junit == 'true' }}
-      continue-on-error: true
-      uses: ./.github/actions/ctest-junit-provision
     - name: Verify Release and Xcode presets offline
       id: verify
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
       shell: bash
       env:
-        FORGE_CTEST_JUNIT_RECEIPT: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.receipt || '' }}
-        FORGE_CTEST_JUNIT_EXECUTABLE: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.executable || '' }}
         FORGE_RELEASE_PROVISION: ${{ steps.setup.outputs.release }}
         FORGE_XCODE_PROVISION: ${{ steps.setup.outputs.xcode }}
         FORGE_PRESET_CCACHE: ${{ steps.setup.outputs.ccache }}
@@ -98,11 +82,12 @@ runs:
           ${{ runner.temp }}/quality
           ${{ runner.temp }}/forge-host.json
           ${{ runner.temp }}/presets.tsv
-          ${{ steps.reader.outputs.receipt }}
-          ${{ runner.temp }}/ctest-junit.log
           ${{ runner.temp }}/presets-ccache.log
           build/release/required-tests.xml
           build/release/exec-retirement/**
+          build/release/inventory.json
+          build/release/process-progress/**
+          build/release/guest-process.active
           build/*/Testing/Temporary/*.log
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn

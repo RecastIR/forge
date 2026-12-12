@@ -25,8 +25,8 @@ func TestEmbeddedSelectionProvenance(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Compact ordered JSON exported from the four incumbent Python tuples at cd3a0bbe.
-	const incumbent = "f7b4fe965424ce03449da1b5ffb88735e580a5a0918f02f66e86e3a59ce57565"
+	// Compact ordered JSON exported from the four incumbent Python tuples at 8ad875fa.
+	const incumbent = "c316e81f13fe3436bb526d9574c78cda45e090a99209878c04b4f87b2361a17f"
 	if digest := fmt.Sprintf("%x", sha256.Sum256(data)); digest != incumbent {
 		t.Fatalf("embedded selection drift: %s, incumbent %s", digest, incumbent)
 	}

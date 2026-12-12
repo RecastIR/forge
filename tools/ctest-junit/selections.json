@@ -1,5 +1,7 @@
 {
   "native": [
+    "workspace_observations",
+    "workspace_reference",
     "architectural_observations",
     "asm_info_lifetime",
     "build_config",
@@ -23,6 +25,7 @@
     "guest_jump",
     "guest_lstrlen",
     "guest_process",
+    "guest_process_managed",
     "guest_service_abi",
     "guest_stack",
     "independent_cpu_reference",

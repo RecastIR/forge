@@ -284,16 +284,10 @@ existing tool requirements. [Evidence and replay](research/shared-scalar-memory/
 ## Provision the CTest JUnit reader
 
 `make tools-ctest-junit` explicitly builds the native Go reader and prints a
-session receipt path. Use that path and the published executable for verified
+session receipt path for opt-in comparisons. Python retains all gate and
+producer decisions. Use that path and the published executable for verified
 reuse in the same checkout. See the pinned distribution, receipt and launch
 commands in the [provisioning guide](research/tooling-architecture/junit-integration/provisioning.md).
-
-The combined candidate requires official Go 1.27.4 for standalone native and
-Release gates. Set `FORGE_CTEST_JUNIT_GO` to the absolute driver path. The
-shell provisions automatically once per local native invocation. To share a
-prebuilt pair, export both `FORGE_CTEST_JUNIT_RECEIPT` and
-`FORGE_CTEST_JUNIT_EXECUTABLE` as absolute paths. Invalid pairs fail closed.
-[Session example and CI behavior](research/tooling-architecture/junit-integration/gates.md#session-lifetime)
 
 ## Lint compilation databases
 

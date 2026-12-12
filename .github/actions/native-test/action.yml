@@ -4,16 +4,7 @@ inputs:
   preset:
     description: dev or sanitize
     required: true
-  provision-ctest-junit:
-    description: Provision the mandatory gate reader in this job (a missing pair fails the gate)
-    required: true
 outputs:
-  ctest-junit-executable:
-    description: Absolute executable path when explicitly provisioned
-    value: ${{ steps.reader.outputs.executable }}
-  ctest-junit-receipt:
-    description: Absolute session receipt path when explicitly provisioned
-    value: ${{ steps.reader.outputs.receipt }}
   stages:
     description: Required stage outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
@@ -31,26 +22,19 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: |
-        for receipt in required-tests.xml inventory.json producer.json ctest-junit.log ctest-junit-receipt.json; do
+        for receipt in required-tests.xml inventory.json producer.json; do
           rm -f "build/$PRESET/$receipt"
         done
     - uses: ./.github/actions/native-setup
       with:
         presets: ${{ inputs.preset }}
         compiler-cache: 'true'
-    - name: Provision the candidate CTest JUnit reader
-      id: reader
-      if: ${{ inputs.provision-ctest-junit == 'true' }}
-      continue-on-error: true
-      uses: ./.github/actions/ctest-junit-provision
     - name: Verify the compilation resource observer
       shell: bash
       run: python -B tests/benchmarks/compilation/test_observer.py
     - name: Build and verify the native preset offline
       id: verify
       env:
-        FORGE_CTEST_JUNIT_RECEIPT: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.receipt || '' }}
-        FORGE_CTEST_JUNIT_EXECUTABLE: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.executable || '' }}
         PRESET: ${{ inputs.preset }}
         FORGE_MEMORY_EVENT_CONFIGURATION: ${{ inputs.preset }}
         FORGE_MEMORY_EVENT_EVIDENCE: ${{ github.workspace }}/build/${{ inputs.preset }}/memory-events.json
@@ -66,7 +50,7 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: |
-        if test -s "build/$PRESET/required-tests.xml"; then
+        if test -s "build/$PRESET/required-tests.xml" && ! test -s "build/$PRESET/inventory.json"; then
           ctest --test-dir "build/$PRESET" -C Debug --show-only=json-v1 > "build/$PRESET/inventory.json"
         fi
     - name: Record tested native products and CTest inventory
@@ -74,21 +58,6 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: python3 -B tools/host_evidence.py record "$PRESET" "build/$PRESET"
-    # Keep the timing artifact rooted at the preset directory for downstream readers.
-    - name: Preserve reader diagnostics
-      if: ${{ !cancelled() }}
-      shell: bash
-      env:
-        PRESET: ${{ inputs.preset }}
-        RECEIPT: ${{ steps.reader.outputs.receipt }}
-      run: |
-        mkdir -p "build/$PRESET"
-        if [[ -f "$RUNNER_TEMP/ctest-junit.log" ]]; then
-          cp "$RUNNER_TEMP/ctest-junit.log" "build/$PRESET/"
-        fi
-        if [[ -f "$RECEIPT" ]]; then
-          cp "$RECEIPT" "build/$PRESET/ctest-junit-receipt.json"
-        fi
     - name: Preserve native test timings
       id: timing
       if: ${{ !cancelled() }}
@@ -97,14 +66,13 @@ runs:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}native-timings-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: |
           build/${{ inputs.preset }}/required-tests.xml
-          build/${{ inputs.preset }}/ctest-junit.log
-          build/${{ inputs.preset }}/ctest-junit-receipt.json
           build/${{ inputs.preset }}/stages.tsv
           build/${{ inputs.preset }}/inventory.json
           build/${{ inputs.preset }}/producer.json
           build/${{ inputs.preset }}/memory-events.json
           build/${{ inputs.preset }}/memory-events.artifacts
           build/${{ inputs.preset }}/exec-retirement/**
+          build/${{ inputs.preset }}/process-progress/**
         if-no-files-found: warn
         retention-days: 7
     - name: Package the tested executable and contract helpers
@@ -136,6 +104,8 @@ runs:
         path: |
           build/*/required-tests.xml
           build/*/Testing/Temporary/*.log
+          build/*/process-progress/**
+          build/*/guest-process.active
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn
         retention-days: 7

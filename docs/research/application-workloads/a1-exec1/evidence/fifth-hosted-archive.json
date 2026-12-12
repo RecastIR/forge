@@ -1,0 +1,13 @@
+{
+  "archive": "fifth-hosted-receipts.tar.xz",
+  "files": 4723,
+  "input_bytes": 519109321,
+  "archive_bytes": 14366560,
+  "archive_wall_seconds": 86.41,
+  "sha256": "840b700974770ffc938a7a60597ee44873f9047331bbd3bdcf18c43a56c3be16",
+  "artifact_zips_verified": 36,
+  "zip_wrapper_bytes": 147719604,
+  "scope": "Attempt 1 only. All job logs, API metadata, extracted owner evidence and member hashes. ZIP wrappers and tested-dev.tgz omitted, with their digests preserved.",
+  "verified_members": 4723,
+  "all_member_hashes_match": true
+}

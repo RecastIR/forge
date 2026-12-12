@@ -84,6 +84,11 @@ runs:
           ${{ steps.layout.outputs.path }}/**/generated/*.ll
           ${{ steps.layout.outputs.path }}/**/native/tests/optimized.ll
           ${{ steps.layout.outputs.path }}/**/native/bin/differential_*
+          ${{ steps.layout.outputs.path }}/**/workspace-input.bin
+          ${{ steps.layout.outputs.path }}/**/workspace-lifecycle.jsonl
+          ${{ steps.layout.outputs.path }}/**/workspace-*/lifecycle.jsonl
+          ${{ steps.layout.outputs.path }}/**/workspace-*/retirement.json
+          ${{ steps.layout.outputs.path }}/**/workspace-*/input.bin
           ${{ steps.layout.outputs.path }}/**/stdout.bin
           ${{ steps.layout.outputs.path }}/**/stderr.bin
         if-no-files-found: error

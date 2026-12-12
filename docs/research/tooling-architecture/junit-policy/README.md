@@ -1,5 +1,7 @@
 # TOOL.2c · Experimental native-oracle policy
 
+**Reconciliation update.** The [current 57-name selection and A1.EXEC.1 corpus](../junit-integration/reconciliation.md) keep Python authoritative. Run historical 54-name comparisons and mutations in the [accepted 2b.1 checkout](https://github.com/RecastIR/forge/commit/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec).
+
 [TOOL.2c.1 inventory reproductions and D04 acceptance](inventory-failures.md)
 
 The existing CTest reader now has an opt-in mandatory gate and evidence

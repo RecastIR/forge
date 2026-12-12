@@ -2336,3 +2336,14 @@ No merged change since the original memory audit touches memory ownership.
 - Forge source at the reviewed revision: [core instance](../runtime/src/core/instance.h), [registration](../runtime/src/core/registration.cpp), [guest memory](../runtime/src/core/guest_memory.cpp), [process image](../runtime/src/core/process_image.h), [page protection](../runtime/src/core/page_protection.h), [image query](../runtime/src/core/image_query.cpp), [heap](../runtime/src/core/heap.cpp), [process ABI](../runtime/include/forge/process.h), [runtime ABI](../runtime/include/forge/runtime.h), [memory lowering](../compiler/src/lift/memory.cpp), [execution checks](../compiler/src/lift/execution_checks.cpp), [image planning](../compiler/src/lift/image_memory.cpp), [address facts](../compiler/src/lift/address_fact.h).
 - Windows behavior: [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc), [VirtualFree](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree), [guard pages](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages), [thread stack size](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size), [allocation granularity](https://learn.microsoft.com/en-us/windows/win32/memory/comparing-memory-allocation-methods).
 - Instruction behavior: [Intel SDM volume 3A](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf).
+
+## Bounded workspace observation consumer
+
+The [selected-root observation route](runtime-architecture.md#selected-root-workspace-observation)
+is a consumer of the existing image rows, invocation associations and checked-copy
+preflight. Its observer buffers are separate native allocations; metadata borrows do
+not authorize direct backing access. Complete initialization and readback cover the
+same admitted occurrence used by translated scalar loads and stores. Validation is
+repeated by each copy; it is never retained as an access grant. The
+[A1.EXEC.1 candidate record](research/application-workloads/a1-exec1/README.md) records
+coverage and limitations without creating a new memory resolver or mapping class.

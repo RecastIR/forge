@@ -574,5 +574,13 @@
     "export": "memory_or32rm",
     "signature": "i64(i64,i64)",
     "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "workspace/checked",
+    "scope": "function",
+    "export": "workspace_case",
+    "signature": "i64(i64,i64)",
+    "harness": "workspace",
+    "checked_memory": true
   }
 ]

@@ -1,0 +1,466 @@
+[
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 6160,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "debug",
+    "variant": "baseline",
+    "workspace_rva": 53312,
+    "pe": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+    "base": 5368709120,
+    "product": "53772dfb1b8bcaa9c8883d0231e0884fc0cd1640617b3ee2d2ee2623ea8d1549",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 27277,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 27280,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 27269,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 6160,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "debug",
+    "variant": "o2",
+    "workspace_rva": 53312,
+    "pe": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+    "base": 5368709120,
+    "product": "019914b1cfb6760e8acaa04c9638fe4fe7126222aebda7f6f68be7b698cccb51",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 27394,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 27401,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 27384,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 6160,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "debug",
+    "variant": "baseline",
+    "workspace_rva": 53312,
+    "pe": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+    "base": 6442450944,
+    "product": "276df65855ee408f3f8e69a45b8eaad2ce18e167c14c1d6700226b7e367d4beb",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 27590,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 27593,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 27589,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 6160,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "debug",
+    "variant": "o2",
+    "workspace_rva": 53312,
+    "pe": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+    "base": 6442450944,
+    "product": "d1d7a0fe55b77a09cc5bc78f6624240d7824e8412d13ae0b1f434177c1f56449",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 27797,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 27804,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 27788,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 5504,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "release",
+    "variant": "baseline",
+    "workspace_rva": 57408,
+    "pe": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+    "base": 5368709120,
+    "product": "74896000f8901ec8cdb02a30ffb6acde0b175f92cfe20a9a3c59e6dfa354d5d5",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 28073,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 28076,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 28072,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 5504,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "release",
+    "variant": "o2",
+    "workspace_rva": 57408,
+    "pe": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+    "base": 5368709120,
+    "product": "53bd063d46474ef3bc5c5369fdba3515803d14276258074a2094782c782855dd",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 28087,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 28090,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 28086,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 5504,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "release",
+    "variant": "baseline",
+    "workspace_rva": 57408,
+    "pe": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+    "base": 6442450944,
+    "product": "b9ff484f431945164e0521807b475ea8a1fbf2691141cf342ad17253ba6f4ac4",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 28101,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 28104,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 28100,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  },
+  {
+    "source_revision": "7a39dede041e1505df2047a29d45044c49a83f0d",
+    "working_changes": "",
+    "selected_root_rva": 5504,
+    "native_target": "x86_64-unknown-linux-gnu",
+    "host": [
+      "Linux",
+      "fc015af372d7",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "runtime": "01219ecf4023026a35e22787a12ef6f84de8f5b9bcd8b8f6473fa2cdccd8144e",
+    "observer": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "input_sha256": "e7d849348c416f81cc35fec95c8384fe493db0f05d6eb0858ba139d832be377b",
+    "configuration": "release",
+    "variant": "o2",
+    "workspace_rva": 57408,
+    "pe": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+    "base": 6442450944,
+    "product": "6fd7049c1bbb38f63dafbac9ff66e85d080b3ba93c7abfbe6b1801b3308270a1",
+    "workspace_controls": {
+      "controls": {
+        "status": "confirmed",
+        "group": 28115,
+        "direct_reaped": true,
+        "group_empty": true,
+        "returncode": 0,
+        "exit_observed": true,
+        "errors": []
+      },
+      "trap": {
+        "execution_outcome": "signaled",
+        "native_process_status": -4,
+        "cleanup": {
+          "status": "confirmed",
+          "group": 28118,
+          "direct_reaped": true,
+          "group_empty": true,
+          "returncode": -4,
+          "exit_observed": true,
+          "errors": []
+        },
+        "original_diagnostic": "native harness terminated by signal 4",
+        "error_type": "ExecutionFailure"
+      }
+    },
+    "lifecycle": {
+      "status": "confirmed",
+      "group": 28114,
+      "direct_reaped": true,
+      "group_empty": true,
+      "returncode": 0,
+      "exit_observed": true,
+      "errors": []
+    }
+  }
+]
