@@ -1,0 +1,5 @@
+# github.com/go-xml-experiment/xml v0.0.0-20261108153755-5b6beafd8ca9
+## explicit; go 1.25
+github.com/go-xml-experiment/xml/internal/xmlname
+github.com/go-xml-experiment/xml/internal/xmlopts
+github.com/go-xml-experiment/xml/xmltext

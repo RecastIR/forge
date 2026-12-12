@@ -1,0 +1,1139 @@
+{
+ "CGO_ENABLED": "0",
+ "GOEXPERIMENT": "",
+ "base": "5dd4d5718283af9f5621ff8b6ad5a69cc523ca77",
+ "command": "./ctest-junit",
+ "driver": {
+  "archive": "go1.27.4.linux-amd64.tar.gz",
+  "archive_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "driver_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "tree_sha256": "31c1d932c1cf9cf3379842f11bc223d5102b98ca9d6d4d8ce5a32f29ce30e49a"
+ },
+ "files": {
+  "tools/ctest-junit/benchmark_test.go": "d80acc2bcecf515e1da734d1ecd8ad6b820d80677093fa3c3511836708acbb13",
+  "tools/ctest-junit/lift.go": "46dcee4efa6251b996f77d8682b98164dff2d6d0f67513ffd84ec6360ee1bff9",
+  "tools/ctest-junit/lift_test.go": "091b0ffe4b3e294634c88360aa79265f44392a42c58804a73d4a94b395c2c995",
+  "tools/ctest-junit/main.go": "d7ddbf81a924dd977581c1f28a0460e545155ed7d7e8e95d64f8f251a6e66610",
+  "tools/ctest-junit/parse.go": "82d4c40bf14f54b33dc60dabaf789701e7df54b3eaef43b19a07f8efc055db89",
+  "tools/ctest-junit/parse_test.go": "2816748bc05aac3296beb26542d85a418ea7136e6a62ac1f3c8a8180be9a545f",
+  "tools/ctest-junit/policy.go": "cca0319b608999922583ba35cf9499573b60b7dd27428bb9f81556de911e8702",
+  "tools/ctest-junit/policy_test.go": "7488fa92cca725fd392e3f867d5a7e7392a710e7504f83584f0f03cb3fdb8d8e",
+  "tools/ctest-junit/selection_test.go": "461a99ec723bf5024a204670a290d2203b79240d0384551c8aa68614e31e656b",
+  "tools/ctest-junit/selections.go": "e945247564f84edb3268e7a9eda87c617e7778bb8ed3eb19dd8325970dcdb5bd",
+  "tools/ctest-junit/selections.json": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4",
+  "tools/ctest-junit/testdata/selection-controls.json": "6b07b28b479f509cef1dbc15837dbe9968abc49b1a9a581f2e966ec6d5fa54f2",
+  "tools/go.mod": "935f29e8b4af4cb56cf1ca70487f0e8c553b08bc2ea434fc8c9a7d36fb3ad511",
+  "tools/go.sum": "90f6e7cfb2fc0b6a8647f9621242d03b532204c2eb5dda96f66f54cbb4e5d88a",
+  "tools/internal/ctestreport/input.go": "b35da690c31e1e785ce77924a60932de0a7e9bb81c419ef156642023c0d3f181",
+  "tools/internal/ctestreport/parse.go": "f6a0917fd859be7e4f6c552db17fa4f41efbc3a651f38e21809eebf8a674470b",
+  "tools/internal/ctestreport/parse_test.go": "9a34eb958793a48fcdc47e67a07da4fc1dff1ebe2d90837a371f4c25b3ce52eb",
+  "tools/internal/ctestreport/profile.go": "3003d1867eef63888f06e18a9ce19a0eca90c53d797b61083bdddcd26379d066",
+  "tools/internal/ctestreport/report.go": "f6d36d216fe66136a291a842c6a90c4c236a8739a4b57ed8b151d644d5390d35",
+  "tools/vendor/github.com/go-xml-experiment/xml/LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+  "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname/name.go": "26a3601f806788c6ee52031eef1f7361ddb3d4d41b7e452f06d33c87ffbe8d09",
+  "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts/opts.go": "2de4c2af388796be11e72e4513c95e6648939a83bf47be47b2d6707de4262419",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/chars.go": "259befa7911488068a053eebaa37d830f47af5d834d6db095762de26c01300de",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/charset.go": "a8ddffabd91ea445ba10f6a07e96116615f7c976b416f01e32ce3eef958e0946",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/decoder.go": "3f1d50a660c29d1cdc1100c1d947ae6013dfb1a7d7040083dba54561a0fd8e13",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/element.go": "48811609d8c189a87d8dc44ddbbb79eb67699f34d883e057aefcb431e67aa23f",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/encescape.go": "c3d2f462fd0f7930d7d40a142feb09586bfc63a25048c95fd8e1229d2ba0b6ed",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/encoder.go": "d3f5c7e69f46b80f1f09ae131de05ddf4263c8cdac838af8cbbc9df15090f4cf",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/engine.go": "eefb9d139d3174b827e93f7bd8482aae5f8fb57ba2f25aa9f8bfa407cc0ec366",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/errors.go": "3b7ee7d6c4308e4611dd806f42154d6524db8ea27bbc3dba3471b20e8ae40196",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/export.go": "748cb2b5afb558e403299ef7fa630abfdf425a0a6b89b6e2f196b5a28134b913",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/intern.go": "383e1420067514e8c0c798a738240c63b964943193c248a2cb9161f95d989d26",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/kernel_scalar.go": "54c4abc34505c06ca2b4154d3ac93c2aad8db74226ea6ea59f2289422c420075",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/kernel_simd_arm64.go": "0c7377ae309e753503fc862cb9c25966e69b9d3422f434cc80e30ab26927e69e",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/kind.go": "2055de11d2fef3bc7d79d8c4a2f1c135dff9b7aa2304f6d1ba4485faf954fb1e",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/legacysettings.go": "77f5dd087eaa9c0e7a00afad8bd8670c48535d0a63f57198415a31910f350961",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/options.go": "70bf34e0640d6980d1fd68f788c8ad64e0aec0ae77568ddd758b10c2b2059f8c",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/parse.go": "3458baea12860d17e4648784df363fa62def23a848124a5802a49419cfd2131b",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/release.go": "abf9dd2824d517ce93fd8240f6d3878845b64c7549d39c63368c862053b66f30",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/starttag.go": "8817187632aa1def3d70570ab4869a68c517d7c130e67fb0d423478d6c31c051",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/textdecode.go": "2458a8a648657ce65ab457e2bb46fe505bf2c95ad07cfe3cbabc931207d288dc",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/textscan.go": "30f8ab3c691abf710f00302b8e7e5350db391fe687e621540bb3ef690c57e67c",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/token.go": "bf9d70bd1b2db47cfaa416e224f8b3415b65bc63096964a258cb65584fafc7fb",
+  "tools/vendor/github.com/go-xml-experiment/xml/xmltext/v1lex.go": "7b94332a132e15ca9df82ced547387af2fee97c5716284cf4a79d0dc12b31073",
+  "tools/vendor/modules.txt": "41151a83f80f63c718c3605e4d3c0419c90d24321464119251253a30b1e0c00f"
+ },
+ "flags": [
+  "-mod=vendor",
+  "-trimpath",
+  "-buildvcs=false"
+ ],
+ "interfaces": [
+  "[--] REPORT",
+  "--help",
+  "--provisioning-selection-sha256",
+  "--policy [--suite native|release] [--root DIR] ([--] REPORT | --ctest-regex)",
+  "--evidence [--root DIR] [--] REPORT"
+ ],
+ "module": {
+  "archive_sha256": "5bd3f9f492cd52df7e70ab249b51d854f7f6061262aa911e4150e074568680cc",
+  "modsum": "h1:yhxw2O5pisnNqm2W8SYzDz/om9Pw0LyfMj+ZtgKalPQ=",
+  "path": "github.com/go-xml-experiment/xml",
+  "revision": "5b6beafd8ca94efda9d0e4961792d42877fc7c71",
+  "sum": "h1:9+FPiFAyHWG8F+F6GFlPzWaZBGTeQj5xa2XP4vaFWsw=",
+  "transitive_modules": [],
+  "version": "v0.0.0-20261108153755-5b6beafd8ca9"
+ },
+ "targets": {
+  "darwin/amd64": {
+   "discovery": {
+    "packages": {
+     "github.com/RecastIR/forge/tools/ctest-junit": {
+      "directory": "tools/ctest-junit",
+      "ignored": [],
+      "imports": [
+       "crypto/sha256",
+       "embed",
+       "encoding/json",
+       "encoding/json/jsontext",
+       "encoding/json/v2",
+       "errors",
+       "flag",
+       "fmt",
+       "github.com/RecastIR/forge/tools/internal/ctestreport",
+       "io",
+       "maps",
+       "os",
+       "path/filepath",
+       "regexp",
+       "slices",
+       "strings",
+       "sync"
+      ],
+      "selected": {
+       "EmbedFiles": [
+        "selections.json"
+       ],
+       "GoFiles": [
+        "lift.go",
+        "main.go",
+        "parse.go",
+        "policy.go",
+        "selections.go"
+       ]
+      }
+     },
+     "github.com/RecastIR/forge/tools/internal/ctestreport": {
+      "directory": "tools/internal/ctestreport",
+      "ignored": [],
+      "imports": [
+       "bytes",
+       "github.com/go-xml-experiment/xml/xmltext",
+       "io",
+       "iter",
+       "regexp",
+       "strings",
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "input.go",
+        "parse.go",
+        "profile.go",
+        "report.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlname": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname",
+      "ignored": [],
+      "imports": [
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "name.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlopts": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts",
+      "ignored": [],
+      "imports": [
+       "io"
+      ],
+      "selected": {
+       "GoFiles": [
+        "opts.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/xmltext": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/xmltext",
+      "ignored": [
+       "kernel_simd_arm64.go"
+      ],
+      "imports": [
+       "bufio",
+       "bytes",
+       "encoding/binary",
+       "errors",
+       "fmt",
+       "github.com/go-xml-experiment/xml/internal/xmlname",
+       "github.com/go-xml-experiment/xml/internal/xmlopts",
+       "io",
+       "math",
+       "math/bits",
+       "reflect",
+       "slices",
+       "strconv",
+       "strings",
+       "sync",
+       "unicode/utf8",
+       "unsafe"
+      ],
+      "selected": {
+       "GoFiles": [
+        "chars.go",
+        "charset.go",
+        "decoder.go",
+        "element.go",
+        "encescape.go",
+        "encoder.go",
+        "engine.go",
+        "errors.go",
+        "export.go",
+        "intern.go",
+        "kernel_scalar.go",
+        "kind.go",
+        "legacysettings.go",
+        "options.go",
+        "parse.go",
+        "release.go",
+        "starttag.go",
+        "textdecode.go",
+        "textscan.go",
+        "token.go",
+        "v1lex.go"
+       ]
+      }
+     }
+    },
+    "standard": [
+     "bufio",
+     "bytes",
+     "cmp",
+     "crypto",
+     "crypto/cipher",
+     "crypto/fips140",
+     "crypto/internal/boring",
+     "crypto/internal/boring/sig",
+     "crypto/internal/constanttime",
+     "crypto/internal/entropy/v1.0.0",
+     "crypto/internal/fips140",
+     "crypto/internal/fips140/aes",
+     "crypto/internal/fips140/aes/gcm",
+     "crypto/internal/fips140/alias",
+     "crypto/internal/fips140/check",
+     "crypto/internal/fips140/drbg",
+     "crypto/internal/fips140/hmac",
+     "crypto/internal/fips140/sha256",
+     "crypto/internal/fips140/sha3",
+     "crypto/internal/fips140/sha512",
+     "crypto/internal/fips140/subtle",
+     "crypto/internal/fips140deps/byteorder",
+     "crypto/internal/fips140deps/cpu",
+     "crypto/internal/fips140deps/godebug",
+     "crypto/internal/fips140deps/time",
+     "crypto/internal/fips140only",
+     "crypto/internal/impl",
+     "crypto/internal/sysrand",
+     "crypto/sha256",
+     "crypto/subtle",
+     "embed",
+     "encoding",
+     "encoding/base32",
+     "encoding/base64",
+     "encoding/binary",
+     "encoding/hex",
+     "encoding/json",
+     "encoding/json/internal",
+     "encoding/json/internal/jsonflags",
+     "encoding/json/internal/jsonopts",
+     "encoding/json/internal/jsonwire",
+     "encoding/json/jsontext",
+     "encoding/json/v2",
+     "errors",
+     "flag",
+     "fmt",
+     "hash",
+     "internal/abi",
+     "internal/asan",
+     "internal/bisect",
+     "internal/bytealg",
+     "internal/byteorder",
+     "internal/chacha8rand",
+     "internal/coverage/rtcov",
+     "internal/cpu",
+     "internal/filepathlite",
+     "internal/fmtsort",
+     "internal/goarch",
+     "internal/godebug",
+     "internal/godebugs",
+     "internal/goexperiment",
+     "internal/goos",
+     "internal/msan",
+     "internal/oserror",
+     "internal/poll",
+     "internal/profilerecord",
+     "internal/race",
+     "internal/reflectlite",
+     "internal/runtime/atomic",
+     "internal/runtime/exithook",
+     "internal/runtime/gc",
+     "internal/runtime/gc/scan",
+     "internal/runtime/maps",
+     "internal/runtime/math",
+     "internal/runtime/pprof/label",
+     "internal/runtime/sys",
+     "internal/strconv",
+     "internal/stringslite",
+     "internal/sync",
+     "internal/synctest",
+     "internal/syscall/execenv",
+     "internal/syscall/unix",
+     "internal/testlog",
+     "internal/trace/tracev2",
+     "internal/unsafeheader",
+     "io",
+     "io/fs",
+     "iter",
+     "maps",
+     "math",
+     "math/bits",
+     "os",
+     "path",
+     "path/filepath",
+     "reflect",
+     "regexp",
+     "regexp/syntax",
+     "runtime",
+     "slices",
+     "sort",
+     "strconv",
+     "strings",
+     "sync",
+     "sync/atomic",
+     "syscall",
+     "time",
+     "unicode",
+     "unicode/utf16",
+     "unicode/utf8",
+     "unsafe"
+    ]
+   },
+   "settings": {
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOMODCACHE": "/dev/null",
+    "GOOS": "darwin",
+    "GOPATH": "/dev/null",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+   }
+  },
+  "darwin/arm64": {
+   "discovery": {
+    "packages": {
+     "github.com/RecastIR/forge/tools/ctest-junit": {
+      "directory": "tools/ctest-junit",
+      "ignored": [],
+      "imports": [
+       "crypto/sha256",
+       "embed",
+       "encoding/json",
+       "encoding/json/jsontext",
+       "encoding/json/v2",
+       "errors",
+       "flag",
+       "fmt",
+       "github.com/RecastIR/forge/tools/internal/ctestreport",
+       "io",
+       "maps",
+       "os",
+       "path/filepath",
+       "regexp",
+       "slices",
+       "strings",
+       "sync"
+      ],
+      "selected": {
+       "EmbedFiles": [
+        "selections.json"
+       ],
+       "GoFiles": [
+        "lift.go",
+        "main.go",
+        "parse.go",
+        "policy.go",
+        "selections.go"
+       ]
+      }
+     },
+     "github.com/RecastIR/forge/tools/internal/ctestreport": {
+      "directory": "tools/internal/ctestreport",
+      "ignored": [],
+      "imports": [
+       "bytes",
+       "github.com/go-xml-experiment/xml/xmltext",
+       "io",
+       "iter",
+       "regexp",
+       "strings",
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "input.go",
+        "parse.go",
+        "profile.go",
+        "report.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlname": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname",
+      "ignored": [],
+      "imports": [
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "name.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlopts": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts",
+      "ignored": [],
+      "imports": [
+       "io"
+      ],
+      "selected": {
+       "GoFiles": [
+        "opts.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/xmltext": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/xmltext",
+      "ignored": [
+       "kernel_simd_arm64.go"
+      ],
+      "imports": [
+       "bufio",
+       "bytes",
+       "encoding/binary",
+       "errors",
+       "fmt",
+       "github.com/go-xml-experiment/xml/internal/xmlname",
+       "github.com/go-xml-experiment/xml/internal/xmlopts",
+       "io",
+       "math",
+       "math/bits",
+       "reflect",
+       "slices",
+       "strconv",
+       "strings",
+       "sync",
+       "unicode/utf8",
+       "unsafe"
+      ],
+      "selected": {
+       "GoFiles": [
+        "chars.go",
+        "charset.go",
+        "decoder.go",
+        "element.go",
+        "encescape.go",
+        "encoder.go",
+        "engine.go",
+        "errors.go",
+        "export.go",
+        "intern.go",
+        "kernel_scalar.go",
+        "kind.go",
+        "legacysettings.go",
+        "options.go",
+        "parse.go",
+        "release.go",
+        "starttag.go",
+        "textdecode.go",
+        "textscan.go",
+        "token.go",
+        "v1lex.go"
+       ]
+      }
+     }
+    },
+    "standard": [
+     "bufio",
+     "bytes",
+     "cmp",
+     "crypto",
+     "crypto/cipher",
+     "crypto/fips140",
+     "crypto/internal/boring",
+     "crypto/internal/boring/sig",
+     "crypto/internal/constanttime",
+     "crypto/internal/entropy/v1.0.0",
+     "crypto/internal/fips140",
+     "crypto/internal/fips140/aes",
+     "crypto/internal/fips140/aes/gcm",
+     "crypto/internal/fips140/alias",
+     "crypto/internal/fips140/check",
+     "crypto/internal/fips140/drbg",
+     "crypto/internal/fips140/hmac",
+     "crypto/internal/fips140/sha256",
+     "crypto/internal/fips140/sha3",
+     "crypto/internal/fips140/sha512",
+     "crypto/internal/fips140/subtle",
+     "crypto/internal/fips140deps/byteorder",
+     "crypto/internal/fips140deps/cpu",
+     "crypto/internal/fips140deps/godebug",
+     "crypto/internal/fips140deps/time",
+     "crypto/internal/fips140only",
+     "crypto/internal/impl",
+     "crypto/internal/sysrand",
+     "crypto/sha256",
+     "crypto/subtle",
+     "embed",
+     "encoding",
+     "encoding/base32",
+     "encoding/base64",
+     "encoding/binary",
+     "encoding/hex",
+     "encoding/json",
+     "encoding/json/internal",
+     "encoding/json/internal/jsonflags",
+     "encoding/json/internal/jsonopts",
+     "encoding/json/internal/jsonwire",
+     "encoding/json/jsontext",
+     "encoding/json/v2",
+     "errors",
+     "flag",
+     "fmt",
+     "hash",
+     "internal/abi",
+     "internal/asan",
+     "internal/bisect",
+     "internal/bytealg",
+     "internal/byteorder",
+     "internal/chacha8rand",
+     "internal/coverage/rtcov",
+     "internal/cpu",
+     "internal/filepathlite",
+     "internal/fmtsort",
+     "internal/goarch",
+     "internal/godebug",
+     "internal/godebugs",
+     "internal/goexperiment",
+     "internal/goos",
+     "internal/msan",
+     "internal/oserror",
+     "internal/poll",
+     "internal/profilerecord",
+     "internal/race",
+     "internal/reflectlite",
+     "internal/runtime/atomic",
+     "internal/runtime/exithook",
+     "internal/runtime/gc",
+     "internal/runtime/gc/scan",
+     "internal/runtime/maps",
+     "internal/runtime/math",
+     "internal/runtime/pprof/label",
+     "internal/runtime/sys",
+     "internal/strconv",
+     "internal/stringslite",
+     "internal/sync",
+     "internal/synctest",
+     "internal/syscall/execenv",
+     "internal/syscall/unix",
+     "internal/testlog",
+     "internal/trace/tracev2",
+     "internal/unsafeheader",
+     "io",
+     "io/fs",
+     "iter",
+     "maps",
+     "math",
+     "math/bits",
+     "os",
+     "path",
+     "path/filepath",
+     "reflect",
+     "regexp",
+     "regexp/syntax",
+     "runtime",
+     "slices",
+     "sort",
+     "strconv",
+     "strings",
+     "sync",
+     "sync/atomic",
+     "syscall",
+     "time",
+     "unicode",
+     "unicode/utf16",
+     "unicode/utf8",
+     "unsafe"
+    ]
+   },
+   "settings": {
+    "GOARCH": "arm64",
+    "GOARM64": "v8.0",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOMODCACHE": "/dev/null",
+    "GOOS": "darwin",
+    "GOPATH": "/dev/null",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+   }
+  },
+  "linux/amd64": {
+   "discovery": {
+    "packages": {
+     "github.com/RecastIR/forge/tools/ctest-junit": {
+      "directory": "tools/ctest-junit",
+      "ignored": [],
+      "imports": [
+       "crypto/sha256",
+       "embed",
+       "encoding/json",
+       "encoding/json/jsontext",
+       "encoding/json/v2",
+       "errors",
+       "flag",
+       "fmt",
+       "github.com/RecastIR/forge/tools/internal/ctestreport",
+       "io",
+       "maps",
+       "os",
+       "path/filepath",
+       "regexp",
+       "slices",
+       "strings",
+       "sync"
+      ],
+      "selected": {
+       "EmbedFiles": [
+        "selections.json"
+       ],
+       "GoFiles": [
+        "lift.go",
+        "main.go",
+        "parse.go",
+        "policy.go",
+        "selections.go"
+       ]
+      }
+     },
+     "github.com/RecastIR/forge/tools/internal/ctestreport": {
+      "directory": "tools/internal/ctestreport",
+      "ignored": [],
+      "imports": [
+       "bytes",
+       "github.com/go-xml-experiment/xml/xmltext",
+       "io",
+       "iter",
+       "regexp",
+       "strings",
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "input.go",
+        "parse.go",
+        "profile.go",
+        "report.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlname": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname",
+      "ignored": [],
+      "imports": [
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "name.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlopts": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts",
+      "ignored": [],
+      "imports": [
+       "io"
+      ],
+      "selected": {
+       "GoFiles": [
+        "opts.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/xmltext": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/xmltext",
+      "ignored": [
+       "kernel_simd_arm64.go"
+      ],
+      "imports": [
+       "bufio",
+       "bytes",
+       "encoding/binary",
+       "errors",
+       "fmt",
+       "github.com/go-xml-experiment/xml/internal/xmlname",
+       "github.com/go-xml-experiment/xml/internal/xmlopts",
+       "io",
+       "math",
+       "math/bits",
+       "reflect",
+       "slices",
+       "strconv",
+       "strings",
+       "sync",
+       "unicode/utf8",
+       "unsafe"
+      ],
+      "selected": {
+       "GoFiles": [
+        "chars.go",
+        "charset.go",
+        "decoder.go",
+        "element.go",
+        "encescape.go",
+        "encoder.go",
+        "engine.go",
+        "errors.go",
+        "export.go",
+        "intern.go",
+        "kernel_scalar.go",
+        "kind.go",
+        "legacysettings.go",
+        "options.go",
+        "parse.go",
+        "release.go",
+        "starttag.go",
+        "textdecode.go",
+        "textscan.go",
+        "token.go",
+        "v1lex.go"
+       ]
+      }
+     }
+    },
+    "standard": [
+     "bufio",
+     "bytes",
+     "cmp",
+     "crypto",
+     "crypto/cipher",
+     "crypto/fips140",
+     "crypto/internal/boring",
+     "crypto/internal/boring/sig",
+     "crypto/internal/constanttime",
+     "crypto/internal/entropy/v1.0.0",
+     "crypto/internal/fips140",
+     "crypto/internal/fips140/aes",
+     "crypto/internal/fips140/aes/gcm",
+     "crypto/internal/fips140/alias",
+     "crypto/internal/fips140/check",
+     "crypto/internal/fips140/drbg",
+     "crypto/internal/fips140/hmac",
+     "crypto/internal/fips140/sha256",
+     "crypto/internal/fips140/sha3",
+     "crypto/internal/fips140/sha512",
+     "crypto/internal/fips140/subtle",
+     "crypto/internal/fips140deps/byteorder",
+     "crypto/internal/fips140deps/cpu",
+     "crypto/internal/fips140deps/godebug",
+     "crypto/internal/fips140deps/time",
+     "crypto/internal/fips140only",
+     "crypto/internal/impl",
+     "crypto/internal/sysrand",
+     "crypto/sha256",
+     "crypto/subtle",
+     "embed",
+     "encoding",
+     "encoding/base32",
+     "encoding/base64",
+     "encoding/binary",
+     "encoding/hex",
+     "encoding/json",
+     "encoding/json/internal",
+     "encoding/json/internal/jsonflags",
+     "encoding/json/internal/jsonopts",
+     "encoding/json/internal/jsonwire",
+     "encoding/json/jsontext",
+     "encoding/json/v2",
+     "errors",
+     "flag",
+     "fmt",
+     "hash",
+     "internal/abi",
+     "internal/asan",
+     "internal/bisect",
+     "internal/bytealg",
+     "internal/byteorder",
+     "internal/chacha8rand",
+     "internal/coverage/rtcov",
+     "internal/cpu",
+     "internal/filepathlite",
+     "internal/fmtsort",
+     "internal/goarch",
+     "internal/godebug",
+     "internal/godebugs",
+     "internal/goexperiment",
+     "internal/goos",
+     "internal/msan",
+     "internal/oserror",
+     "internal/poll",
+     "internal/profilerecord",
+     "internal/race",
+     "internal/reflectlite",
+     "internal/runtime/atomic",
+     "internal/runtime/cgroup",
+     "internal/runtime/exithook",
+     "internal/runtime/gc",
+     "internal/runtime/gc/scan",
+     "internal/runtime/maps",
+     "internal/runtime/math",
+     "internal/runtime/pprof/label",
+     "internal/runtime/sys",
+     "internal/runtime/syscall/linux",
+     "internal/strconv",
+     "internal/stringslite",
+     "internal/sync",
+     "internal/synctest",
+     "internal/syscall/execenv",
+     "internal/syscall/unix",
+     "internal/testlog",
+     "internal/trace/tracev2",
+     "internal/unsafeheader",
+     "io",
+     "io/fs",
+     "iter",
+     "maps",
+     "math",
+     "math/bits",
+     "os",
+     "path",
+     "path/filepath",
+     "reflect",
+     "regexp",
+     "regexp/syntax",
+     "runtime",
+     "slices",
+     "sort",
+     "strconv",
+     "strings",
+     "sync",
+     "sync/atomic",
+     "syscall",
+     "time",
+     "unicode",
+     "unicode/utf16",
+     "unicode/utf8",
+     "unsafe"
+    ]
+   },
+   "settings": {
+    "GOAMD64": "v1",
+    "GOARCH": "amd64",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOMODCACHE": "/dev/null",
+    "GOOS": "linux",
+    "GOPATH": "/dev/null",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+   }
+  },
+  "linux/arm64": {
+   "discovery": {
+    "packages": {
+     "github.com/RecastIR/forge/tools/ctest-junit": {
+      "directory": "tools/ctest-junit",
+      "ignored": [],
+      "imports": [
+       "crypto/sha256",
+       "embed",
+       "encoding/json",
+       "encoding/json/jsontext",
+       "encoding/json/v2",
+       "errors",
+       "flag",
+       "fmt",
+       "github.com/RecastIR/forge/tools/internal/ctestreport",
+       "io",
+       "maps",
+       "os",
+       "path/filepath",
+       "regexp",
+       "slices",
+       "strings",
+       "sync"
+      ],
+      "selected": {
+       "EmbedFiles": [
+        "selections.json"
+       ],
+       "GoFiles": [
+        "lift.go",
+        "main.go",
+        "parse.go",
+        "policy.go",
+        "selections.go"
+       ]
+      }
+     },
+     "github.com/RecastIR/forge/tools/internal/ctestreport": {
+      "directory": "tools/internal/ctestreport",
+      "ignored": [],
+      "imports": [
+       "bytes",
+       "github.com/go-xml-experiment/xml/xmltext",
+       "io",
+       "iter",
+       "regexp",
+       "strings",
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "input.go",
+        "parse.go",
+        "profile.go",
+        "report.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlname": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname",
+      "ignored": [],
+      "imports": [
+       "unicode",
+       "unicode/utf8"
+      ],
+      "selected": {
+       "GoFiles": [
+        "name.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/internal/xmlopts": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts",
+      "ignored": [],
+      "imports": [
+       "io"
+      ],
+      "selected": {
+       "GoFiles": [
+        "opts.go"
+       ]
+      }
+     },
+     "github.com/go-xml-experiment/xml/xmltext": {
+      "directory": "tools/vendor/github.com/go-xml-experiment/xml/xmltext",
+      "ignored": [
+       "kernel_simd_arm64.go"
+      ],
+      "imports": [
+       "bufio",
+       "bytes",
+       "encoding/binary",
+       "errors",
+       "fmt",
+       "github.com/go-xml-experiment/xml/internal/xmlname",
+       "github.com/go-xml-experiment/xml/internal/xmlopts",
+       "io",
+       "math",
+       "math/bits",
+       "reflect",
+       "slices",
+       "strconv",
+       "strings",
+       "sync",
+       "unicode/utf8",
+       "unsafe"
+      ],
+      "selected": {
+       "GoFiles": [
+        "chars.go",
+        "charset.go",
+        "decoder.go",
+        "element.go",
+        "encescape.go",
+        "encoder.go",
+        "engine.go",
+        "errors.go",
+        "export.go",
+        "intern.go",
+        "kernel_scalar.go",
+        "kind.go",
+        "legacysettings.go",
+        "options.go",
+        "parse.go",
+        "release.go",
+        "starttag.go",
+        "textdecode.go",
+        "textscan.go",
+        "token.go",
+        "v1lex.go"
+       ]
+      }
+     }
+    },
+    "standard": [
+     "bufio",
+     "bytes",
+     "cmp",
+     "crypto",
+     "crypto/cipher",
+     "crypto/fips140",
+     "crypto/internal/boring",
+     "crypto/internal/boring/sig",
+     "crypto/internal/constanttime",
+     "crypto/internal/entropy/v1.0.0",
+     "crypto/internal/fips140",
+     "crypto/internal/fips140/aes",
+     "crypto/internal/fips140/aes/gcm",
+     "crypto/internal/fips140/alias",
+     "crypto/internal/fips140/check",
+     "crypto/internal/fips140/drbg",
+     "crypto/internal/fips140/hmac",
+     "crypto/internal/fips140/sha256",
+     "crypto/internal/fips140/sha3",
+     "crypto/internal/fips140/sha512",
+     "crypto/internal/fips140/subtle",
+     "crypto/internal/fips140deps/byteorder",
+     "crypto/internal/fips140deps/cpu",
+     "crypto/internal/fips140deps/godebug",
+     "crypto/internal/fips140deps/time",
+     "crypto/internal/fips140only",
+     "crypto/internal/impl",
+     "crypto/internal/sysrand",
+     "crypto/sha256",
+     "crypto/subtle",
+     "embed",
+     "encoding",
+     "encoding/base32",
+     "encoding/base64",
+     "encoding/binary",
+     "encoding/hex",
+     "encoding/json",
+     "encoding/json/internal",
+     "encoding/json/internal/jsonflags",
+     "encoding/json/internal/jsonopts",
+     "encoding/json/internal/jsonwire",
+     "encoding/json/jsontext",
+     "encoding/json/v2",
+     "errors",
+     "flag",
+     "fmt",
+     "hash",
+     "internal/abi",
+     "internal/asan",
+     "internal/bisect",
+     "internal/bytealg",
+     "internal/byteorder",
+     "internal/chacha8rand",
+     "internal/coverage/rtcov",
+     "internal/cpu",
+     "internal/filepathlite",
+     "internal/fmtsort",
+     "internal/goarch",
+     "internal/godebug",
+     "internal/godebugs",
+     "internal/goexperiment",
+     "internal/goos",
+     "internal/msan",
+     "internal/oserror",
+     "internal/poll",
+     "internal/profilerecord",
+     "internal/race",
+     "internal/reflectlite",
+     "internal/runtime/atomic",
+     "internal/runtime/cgroup",
+     "internal/runtime/exithook",
+     "internal/runtime/gc",
+     "internal/runtime/gc/scan",
+     "internal/runtime/maps",
+     "internal/runtime/math",
+     "internal/runtime/pprof/label",
+     "internal/runtime/sys",
+     "internal/runtime/syscall/linux",
+     "internal/strconv",
+     "internal/stringslite",
+     "internal/sync",
+     "internal/synctest",
+     "internal/syscall/execenv",
+     "internal/syscall/unix",
+     "internal/testlog",
+     "internal/trace/tracev2",
+     "internal/unsafeheader",
+     "io",
+     "io/fs",
+     "iter",
+     "maps",
+     "math",
+     "math/bits",
+     "os",
+     "path",
+     "path/filepath",
+     "reflect",
+     "regexp",
+     "regexp/syntax",
+     "runtime",
+     "slices",
+     "sort",
+     "strconv",
+     "strings",
+     "sync",
+     "sync/atomic",
+     "syscall",
+     "time",
+     "unicode",
+     "unicode/utf16",
+     "unicode/utf8",
+     "unsafe"
+    ]
+   },
+   "settings": {
+    "GOARCH": "arm64",
+    "GOARM64": "v8.0",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOMODCACHE": "/dev/null",
+    "GOOS": "linux",
+    "GOPATH": "/dev/null",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+   }
+  }
+ },
+ "toolchain": "go1.27.4"
+}

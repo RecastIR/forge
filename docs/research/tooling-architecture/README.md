@@ -2,6 +2,8 @@
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
+The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) remains unmerged pending coordinated review with TOOL.R3. TOOL.R4 owns bounded admission.
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.

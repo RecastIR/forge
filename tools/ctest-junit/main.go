@@ -9,6 +9,8 @@ import (
 	"io"
 	"os"
 	"strings"
+
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
 
 const schemaVersion = 1
@@ -143,9 +145,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return fail(3, "input_access", "read_report", err.Error(), path, nil)
 	}
-	cases, problem := scanReport(data, true)
+	cases, problem := ctestreport.Parse(data)
 	if problem != nil {
-		return fail(4, "xml", problem.code, problem.message, path, &problem.offset)
+		return fail(4, "xml", problem.Code, problem.Message, path, &problem.Offset)
 	}
 
 	// Complete validation before publishing a result. Even a failed output
@@ -158,7 +160,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case "--evidence":
 		result, rejection = selection.projectEvidence(cases, opts.root)
 	default:
-		return writeErr(json.NewEncoder(stdout).Encode(report{schemaVersion, cases}), path)
+		return writeErr(json.NewEncoder(stdout).Encode(report{schemaVersion, projectV1(cases)}), path)
 	}
 	if rejection != nil {
 		if rejection.code == "lift_inventory" {
