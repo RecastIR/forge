@@ -738,9 +738,20 @@ if(APPLE)
     "${fixtures}/lstrlen.exe" "${opt}" "${llc}" "$<TARGET_OBJECTS:string_service_harness>"
     "$<TARGET_FILE:forge_runtime>" "$<TARGET_FILE:lift_contract>" ${harness_linker})
   set_tests_properties(guest_lstrlen PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 90)
-  add_test(NAME guest_process COMMAND "${Python3_EXECUTABLE}" -B
-    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_process.py" "$<TARGET_FILE:forge>"
-    "${fixtures}" "${opt}" "${llc}" "$<TARGET_FILE:lift_contract>" "$<TARGET_OBJECTS:process_harness>"
-    "$<TARGET_OBJECTS:abi_service_harness>" "$<TARGET_FILE:forge_runtime>" ${harness_linker})
-  set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 120)
+  set(process_products "$<TARGET_FILE:forge>" "${fixtures}" "${opt}" "${llc}" "$<TARGET_FILE:lift_contract>"
+    "$<TARGET_OBJECTS:process_harness>" "$<TARGET_OBJECTS:abi_service_harness>" "$<TARGET_FILE:forge_runtime>" ${harness_linker})
+  set(process_owner "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_process.py")
+  if(FORGE_PRESET MATCHES "^(dev|sanitize|release)$")
+    add_test(NAME guest_process COMMAND ${process_owner} --group=process ${process_products})
+    set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK guest_process
+      SKIP_RETURN_CODE 77 TIMEOUT 95)
+    if(NOT FORGE_PRESET STREQUAL "release")
+      add_test(NAME guest_process_managed COMMAND ${process_owner} --group=managed ${process_products})
+      set_tests_properties(guest_process_managed PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK guest_process
+        SKIP_RETURN_CODE 77 TIMEOUT 65)
+    endif()
+  else()
+    add_test(NAME guest_process COMMAND ${process_owner} ${process_products})
+    set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 120)
+  endif()
 endif()

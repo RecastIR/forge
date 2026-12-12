@@ -22,6 +22,7 @@ ENV = os.environ
 # Nested CTest processes exercise the build wrapper themselves. Report only the requested outer run.
 TIMING_SUMMARY = ENV.pop("FORGE_CI_TIMING_SUMMARY", None)
 TIMING_FILE = ENV.pop("FORGE_CI_TIMING_FILE", None)
+NATIVE_GATE = ENV.pop("FORGE_NATIVE_GATE", None)
 
 
 def run(*args, timing=None):
@@ -289,6 +290,14 @@ def workflow(action, name, configs, directory, identity):
         test = ["ctest", "--preset", name] if standard else [
             "ctest", "--test-dir", directory, "--output-on-failure", "--no-tests=error"]
         args = ["-R", "^fixtures$"] if action == "fixtures" else shlex.split(ENV.get("CTEST_ARGS", ""))
+        if action == "test" and NATIVE_GATE:
+            sys.path.insert(0, str(SOURCE / "tools"))
+            from native_oracles import preflight
+            if NATIVE_GATE != name or any(arg.startswith(("--repeat", "--rerun-failed")) for arg in args):
+                raise ValueError("Unexpected native preset or repeated CTest execution")
+            selector = args[args.index("-R"):] if "-R" in args else []
+            inventory = subprocess.check_output([*test, "-C", config, *selector, "--show-only=json-v1"], cwd=SOURCE)
+            preflight(directory, name, inventory)
         run(*test, "-C", config, *args, timing=f"{name} {config} CTest")
 
 
@@ -328,6 +337,8 @@ def main(action):
     try:
         # Serialize selection with generation/configuration at this exact location.
         fcntl.flock(descriptor, fcntl.LOCK_EX)
+        if (directory / "guest-process.active").exists():
+            raise ValueError("Unsettled guest process operation. Preserve this build and select a fresh BUILD_DIR.")
         identity, cache = read_identity(directory)
         name, generator, configs = selection or requested(action, identity.get("PRESET"), presets)
         validate_identity(directory, identity, cache, name, generator, configs)

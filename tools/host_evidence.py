@@ -9,7 +9,7 @@ import subprocess
 import sys
 from xml.etree import ElementTree
 
-from native_oracles import BEHAVIOR_TESTS, missing_oracles, oracle_streams
+from native_oracles import BEHAVIOR_TESTS, REQUIRED, configured_commands, missing_oracles, oracle_streams, process
 from lift_inventory import validate_configuration
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cmake"))
@@ -21,9 +21,67 @@ def read(path):
     return json.loads(path.read_text(), object_pairs_hook=unique_keys)
 
 
-def native_tests(folder):
+def process_artifacts(folder, report, commands, receipts, stream):
+    """Reopen both owners. Progress files and a successful sibling are never inputs."""
+    directory = Path(__file__).resolve().parents[1] / "tests/differential"
+    sys.path[:0] = [str(directory), str(directory / "reference")]
+    from execution_retirement import native_run
+    from qualification_evidence import validate_memory_receipt, bind_memory_command
+
+    markers = [json.loads(line.removeprefix("EXEC_RETIREMENT_MANIFEST "), object_pairs_hook=unique_keys)
+               for line in stream.splitlines() if line.startswith("EXEC_RETIREMENT_MANIFEST ")]
+    if len(markers) != 1:
+        raise ValueError("missing or duplicate retirement manifest")
+    manifest = markers[0]
+    original = Path(manifest["path"])
+    if (original.name != "manifest.json" or not original.parent.name.startswith("run-")
+            or original.parent.parent != Path(commands["process"][4]).parent / "exec-retirement"
+            or manifest["complete"] is not True or manifest["records"] != 36
+            or manifest["sha256"] != receipts["process"]["artifact"]):
+        raise ValueError("wrong retirement manifest")
+    archive = folder / "exec-retirement"
+    if archive.is_symlink() or list(archive.iterdir()) != [archive / original.parent.name]:
+        raise ValueError("mixed retirement directories")
+    retirement = native_run(archive / original.parent.name)
+    producer = retirement["producer"]
+    job = "compatibility" if report["host"]["toolchain"] == "matched" else "macos-" + report["role"]
+    records = [json.loads(line.removeprefix("EXEC_RETIREMENT "), object_pairs_hook=unique_keys)
+               for line in stream.splitlines() if line.startswith("EXEC_RETIREMENT ")]
+    if (retirement["manifest_sha256"] != manifest["sha256"] or process.digest(records) != process.digest(retirement["records"])
+            or producer["revision"] != report["revision"] or producer["test_run_id"] != report["run_id"]
+            or producer["tree"] != output("git", "rev-parse", report["revision"] + "^{tree}")
+            or f"{producer['run_id']}-{producer['run_attempt']}-{producer['revision']}" != report["run_id"]
+            or producer["job"] != job
+            or producer["host_inventory_sha256"] != hashlib.sha256(json.dumps(report["host"], sort_keys=True).encode()).hexdigest()
+            or producer["preset"] != report["role"] or producer["configuration"] != "Debug"
+            or producer["sanitizers_requested"] != (report["role"] == "sanitize")
+            or producer["linker"] != commands["process"][12:] or producer["host_inventory"] != report["host"]):
+        raise ValueError("retirement producer, records or manifest differ from native CTest")
+
+    # Raw replay avoids re-entering hosted producer verification recursively.
+    verified = validate_memory_receipt(folder / "memory-events.json", report["revision"])
+    memory = verified["receipt"]
+    if (verified["sha256"] != receipts["managed"]["artifact"] or verified["contract"] != "v2"
+            or memory["run_id"] != report["run_id"] or memory["source_revision"] != report["revision"]
+            or memory["configuration"] != report["role"] or memory.get("capture_complete") is not True
+            or memory.get("collection_finished") is not True or verified["source_applicability"]["status"] != "unchanged"
+            or verified["shared_failures"] or verified["reference"]["status"] != "passed"
+            or len(verified["outcomes"]) != 10
+            or any(result[0] != "passed" for variants in verified["outcomes"].values() for result in variants.values())):
+        raise ValueError("incomplete managed capture or mismatched native producer")
+    for group, command in commands.items():
+        bind_memory_command(command, memory, group)
+    products = producer["products_sha256"]
+    for name, value in products.items():
+        key = {"harness": "process_harness", "adapters": "abi_harness"}.get(name, name)
+        if (value != memory["tools"][key]["sha256"]
+                or (name in report["products"] and value != report["products"][name]["sha256"])
+                or (name == "runtime" and value != report["archives"]["libforge_runtime.a"])):
+            raise ValueError(f"native process product differs: {name}")
+
+
+def native_tests(folder, report, *, historical=False):
     tests = read(folder / "inventory.json")["tests"]
-    validate_configuration(tests)
     configured = [t["name"] for t in tests]
     try:
         cases = ElementTree.parse(folder / "required-tests.xml").findall(".//testcase")
@@ -33,11 +91,24 @@ def native_tests(folder):
     oracle_streams(cases, "system-err")
     if set(streams) != set(BEHAVIOR_TESTS) or not all(streams.values()):
         raise ValueError("Incomplete deterministic CTest streams")
-    if (missing_oracles(cases) or len(configured) != len(set(configured))
+    required = REQUIRED
+    if historical:
+        validate_configuration(tests)
+        required = tuple(name for name in REQUIRED if name != "guest_process_managed")
+        if "guest_process_managed" in configured:
+            raise ValueError("split process producer cannot use historical policy")
+    if (missing_oracles(cases, required, historical=historical) or len(configured) != len(set(configured))
             or sorted(c.get("name", "") for c in cases) != sorted(configured)
             or any(c.get("status") != "run" or any(c.find(k) is not None for k in ("skipped", "failure", "error"))
                    for c in cases)):
         raise ValueError("Missing, skipped, failed or unexpected mandatory native CTest")
+    if not historical:
+        commands = configured_commands(tests, report["role"])
+        _, receipts = process.results(cases, commands=commands, run=report["run_id"], preset=report["role"])
+        output = next(case.findtext("system-out") for case in cases if case.get("name") == "guest_process")
+        process_artifacts(folder, report, commands, receipts, output)
+        return {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                for name in ("inventory.json", "required-tests.xml", "memory-events.json")}
 
 
 def macho(path):
@@ -69,16 +140,19 @@ def record(role, folder):
     else:
         build = Path("build") / role
         inventory = subprocess.check_output(["ctest", "--test-dir", str(build), "-C", "Debug", "--show-only=json-v1"])
-        (folder / "inventory.json").write_bytes(inventory)
-        native_tests(folder)
+        if json.loads(inventory, object_pairs_hook=unique_keys)["tests"] != read(folder / "inventory.json")["tests"]:
+            raise ValueError("native CTest inventory changed after preflight")
+        if (build / "guest-process.active").exists():
+            raise ValueError("unsettled guest process owner")
         report["archives"] = {name: hashlib.sha256((build / name).read_bytes()).hexdigest()
                               for name in ("libforge_runtime.a", "libforge_startup.a")}
         report["products"] = {name: macho(build / (name if name == "forge" else f"tests/{name}"))
                               for name in NATIVE_PRODUCTS}
+        report["process_evidence"] = native_tests(folder, report)
     (folder / "producer.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
-def verify(folder, role, label, toolchain, run, revision, tools=None, stages=None):
+def verify(folder, role, label, toolchain, run, revision, tools=None, stages=None, *, historical=False):
     report = read(folder / "producer.json")
     validate_host(report["host"], label, toolchain)
     if (report["run_id"] != run or report["revision"] != revision or report["role"] != role
@@ -112,7 +186,10 @@ def verify(folder, role, label, toolchain, run, revision, tools=None, stages=Non
         if (set(archives) != {"libforge_runtime.a", "libforge_startup.a"}
                 or any(not re.fullmatch(r"[a-f0-9]{64}", digest) for digest in archives.values())):
             raise ValueError(f"{role}: missing runtime archive identity")
-        native_tests(folder)
+        if historical and ("process_evidence" in report or output("git", "rev-parse", "HEAD") == revision):
+            raise ValueError("current producer cannot request historical process admission")
+        if native_tests(folder, report, historical=historical) != report.get("process_evidence"):
+            raise ValueError("native CTest evidence digest differs")
     return report["host"]
 
 

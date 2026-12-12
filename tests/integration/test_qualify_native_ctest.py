@@ -10,8 +10,8 @@ from xml.etree import ElementTree
 
 TOOLS = Path(__file__).resolve().parents[2] / "tools"
 sys.path.insert(0, str(TOOLS))
-from native_oracles import REQUIRED
-from lift_evidence_fixtures import add_lift_stream
+from native_oracles import NATIVE_TESTS
+from process_evidence_fixtures import add_stream, configured
 
 spec = importlib.util.spec_from_file_location("qualification", TOOLS / "qualify-native-ctest.py")
 qualification = importlib.util.module_from_spec(spec)
@@ -27,10 +27,10 @@ class QualificationEvidence(unittest.TestCase):
             "preset": "dev",
             "rounds": qualification.trial_schedule((1, 3), 2),
         }
-        self.names = sorted({*REQUIRED, *qualification.BEHAVIOR_TESTS})
+        self.names = sorted(NATIVE_TESTS)
         setup = self.evidence / "setup"
         setup.mkdir()
-        qualification.write_json(setup / "inventory.json", {"tests": [{"name": name} for name in self.names]})
+        qualification.write_json(setup / "inventory.json", {"tests": [configured(name) for name in self.names]})
         qualification.write_json(setup / "build-identity.json", {"forge": "built executable"})
         for round_id, workers in enumerate(self.plan["rounds"], 1):
             for count in workers:
@@ -46,7 +46,7 @@ class QualificationEvidence(unittest.TestCase):
             if name == omitted:
                 continue
             case = ElementTree.SubElement(report, "testcase", name=name, status="run")
-            add_lift_stream(case)
+            add_stream(case, run=qualification.process_policy.digest(str(trial.resolve())))
             if name in qualification.BEHAVIOR_TESTS:
                 ElementTree.SubElement(case, "system-out").text = output
             if name == failed:
@@ -82,6 +82,12 @@ class QualificationEvidence(unittest.TestCase):
         self.assertEqual(comparison["levels"][1], {
             "workers": 3, "qualified": True, "beats_serial_each_round": True, "median_seconds": 9,
         })
+
+    def test_foreign_process_receipt_invalidates_trial(self):
+        source = qualification.trial_dir(self.evidence, 1, 1) / "required-tests.xml"
+        target = qualification.trial_dir(self.evidence, 2, 3) / "required-tests.xml"
+        target.write_bytes(source.read_bytes())
+        self.result(success=False)
 
     def test_requested_candidate_failures(self):
         for kwargs, failure in (

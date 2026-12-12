@@ -1039,7 +1039,7 @@ def validate_capture(record, *, expected_sources=None, required_schema=None):
         raise ValueError("malformed independent memory capture: " + str(error)) from error
 
 
-def capture(fixtures, readobj, *, checkpoint=None, testing_control=None, memory_operands=True):
+def capture(fixtures, readobj, *, checkpoint=None, testing_control=None, memory_operands=True, progress=None):
     """Retain every independent outcome, including failures and unattempted suffixes.
 
     Checkpoints belong to the existing recorder. External interruption publishes
@@ -1136,6 +1136,8 @@ def capture(fixtures, readobj, *, checkpoint=None, testing_control=None, memory_
             publish()
             for name, bindings in zip(("cases", "mutations"), groups):
                 for row, binding in zip(report[name], bindings):
+                    if progress is not None:
+                        progress(name, row["id"])
                     observe(row, binding)
         report["collection_complete"] = True
     except BaseException as error:
