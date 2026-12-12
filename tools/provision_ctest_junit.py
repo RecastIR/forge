@@ -402,7 +402,11 @@ def inputs(driver, env):
             raise ProvisionError("unexpected_dependency", f"unexpected Go package {item['ImportPath']}")
         if any(item.get(field) for field in ("CgoFiles", "CFiles", "CXXFiles", "MFiles", "FFiles", "SwigFiles", "SwigCXXFiles")):
             raise ProvisionError("unexpected_dependency", f"non-Go compiler input in {item['ImportPath']}")
-        for field in ("GoFiles", "HFiles", "SFiles", "SysoFiles", "EmbedFiles"):
+        # Go's package listing does not cover arbitrary assembler includes.
+        if item.get("SFiles"):
+            raise ProvisionError("unexpected_dependency",
+                                 f"active local assembly in {item['ImportPath']}: {', '.join(item['SFiles'])}")
+        for field in ("GoFiles", "HFiles", "SysoFiles", "EmbedFiles"):
             names = {(directory / name).relative_to(REPO).as_posix() for name in item.get(field, [])}
             paths.update(names)
             if field == "EmbedFiles" and item["ImportPath"] == PACKAGE:

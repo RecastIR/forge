@@ -1,8 +1,62 @@
 # TOOL.2d.2b.1 · Validation and resource observations
 
-[Responsibility assessment](boundary.md) · [D14 amendment](decisions.md#proposed-tool-d14-amendment-for-2b1) · [Interface and handoff](provisioning.md) · [Results](boundary-results.json) · [Paired samples](boundary-measurements.json) · [Process traces](boundary-processes.json)
+[Responsibility assessment](boundary.md) · [D14 amendment](decisions.md#accepted-tool-d14-amendment-for-2b1) · [Interface and handoff](provisioning.md) · [Results](boundary-results.json) · [Paired samples](boundary-measurements.json) · [Process traces](boundary-processes.json)
 
-## Portable validation
+## Assembly restriction and F1 closure
+
+The maintainer accepted the [v2 design at `869d3ae`](https://github.com/RecastIR/forge/tree/869d3ae7b4fe654a5fbd8ac6c8478eb9ae53c43a/docs/research/tooling-architecture/junit-integration) and the reader-specific restriction in [D14](decisions.md#accepted-tool-d14-amendment-for-2b1). The original [assembly experiment](boundary.md#input-discovery-limits-and-owner-decision), 28-test results, process traces and timings below remain observations of that revision. No further optimization or resource trial was performed.
+
+On Linux amd64 with offline Go 1.27.4, all **31** [provisioning tests](../../../../tests/integration/test_ctest_junit_provisioning.py) passed, including the previous 28. The three added tests also ran individually against the reviewed implementation. Each failed its assertions there after successful provisioning. The old verifier reported generic drift for changes and both warm rebuilds accepted the assembly.
+
+| Added control | Positive prerequisite | Observed restriction |
+| --- | --- | --- |
+| `test_assembly_added_to_quick_session` | A fingerprinted session ran successfully. Only `probe.s` was added. | Ordinary use left the quick path. Both `run` and `verify` rejected the named assembly, as did the warm rebuild. |
+| `test_transitive_assembly_becomes_active` | The reader imported a package importing a leaf. Provisioning, verification and use succeeded with an inactive leaf assembly file and active assembly in an unrelated package. | Changing only the leaf build constraint from the negated host OS to the host OS caused all three operations to reject the leaf and filename. |
+| `test_assembly_appears_before_post_build_discovery` | A real compiler invocation succeeded. The test then introduced assembly before the second discovery. | The writer reported `source_drift` with package and filename, cleaned staging and retained the old binary and receipt set. |
+
+Run the lifecycle command in [reproduction](#reproduction). For the negative comparison, copy only the updated test file to a disposable checkout of `869d3ae` and run `python3.12 -B tests/integration/test_ctest_junit_provisioning.py -v Provisioning.<test_name>` for each row. With that same offline environment, the following command in the unmodified module listed 22 standard packages containing active assembly and zero local packages. All standard packages remained eligible.
+
+```sh
+(cd tools && CGO_ENABLED=0 go list -mod=readonly -trimpath -buildvcs=false -deps \
+    -f '{{if .SFiles}}{{.Standard}} {{.ImportPath}}{{end}}' ./ctest-junit)
+```
+
+### Reusing an assembly-bearing v2 session
+
+A separate disposable worktree at `869d3ae` produced an actual cached assembly artifact. The original reader ran the Release filter successfully. Its receipt listed `probe.s` and omitted `probe.inc`. To reproduce, set `FINAL` to the corrected checkout's absolute path, keep the disposable worktree at the same Git revision throughout and use the offline environment above.
+
+```sh
+printf '#include "probe.inc"\n' >tools/ctest-junit/probe.s
+printf '#define NUMBER 1\n' >tools/ctest-junit/probe.inc
+receipt=$(make --no-print-directory tools-ctest-junit) || exit "$?"
+executable="$PWD/build/tools/bin/ctest-junit"
+./tools/build-ctest-junit.sh run --receipt "$receipt" --executable "$executable" -- \
+    --policy --suite release --ctest-regex
+sha256sum "$receipt" "$executable" >pair.sha256
+cp "$FINAL/tools/provision_ctest_junit.py" tools/provision_ctest_junit.py
+printf '#include "missing.inc"\n' >tools/ctest-junit/probe.inc
+```
+
+The first four commands below each returned 1 with empty stdout. Both consumption commands reported `stale_inputs` and both builds reported `unexpected_dependency`. All named `active local assembly in github.com/RecastIR/forge/tools/ctest-junit: probe.s`. The diagnostic establishes that discovery reached the restriction even though the verifier identity also changed. The cold root published no executable or receipt. The pair still matched its original hashes, including executable SHA-256 `835168f7b426619e2cf08154448a9ddf34ae2432fd81dd05dc8a6a77f5ee2ba7`.
+
+```sh
+./tools/build-ctest-junit.sh run --receipt "$receipt" --executable "$executable" -- \
+    --policy --suite release --ctest-regex
+./tools/build-ctest-junit.sh verify --receipt "$receipt" --executable "$executable"
+./tools/build-ctest-junit.sh
+BUILD_ROOT=uncached ./tools/build-ctest-junit.sh
+sha256sum -c pair.sha256
+```
+
+### Final applicability
+
+The normal reader retained the [measured executable digest](#before-and-after). Reprovisioning, full verification, protected Release filter use and regeneration of [the prospective proposal](transitions.json) passed. Go module tests, vet, focused gofmt, reader race tests, all three bounded fuzz targets, 40 selection controls and 11 integration probes passed again.
+
+The [policy replay](selection.md#portable-validation) matched all 53 frozen cases, 87 policy cases, three retained reports, 34 inventory and precedence controls and 14 lazy checks. The principal equivalence record and both compiled mutation records (15 policy and two inventory rejections) matched the retained bytes. The inventory record differed from the reviewed run only in Go's documented “cannot” versus “unable to” wording.
+
+Structural and historical replay found no validation failures. The ten Python suites reproduced the exact [source drift](#source-applicability-and-comparison) on 410 tests with 17 skips. No additional failures or authority changes accompanied F1 closure.
+
+## Portable validation at the reviewed v2 revision
 
 The Linux amd64 environment reported Linux 6.18.64, glibc 2.41, five visible CPUs, a four-CPU quota and 16 GiB memory limit. The reviewed samples also report this kernel, libc and five CPUs. CPU contention, storage and OS file caches are uncontrolled. Compare paired observations from the same run before comparing absolute values across runs. Python 3.12.14 used the default 4,300-digit integer limit. CMake/CTest 4.5.1 and Unicorn 2.1.4 were installed separately. Go 1.27.4 matched the pinned official archive, normalized installed tree and driver. The Linux archive occupied 70,680,823 bytes and the extracted tree contained 244,338,457 file bytes across 15,659 files. The driver alone occupied 17,256,487 bytes. Acquisition preceded offline execution.
 

@@ -417,10 +417,12 @@
     }
   },
   "tool2d2b1": {
-    "status": "candidate consumption amendment, no authority transition",
+    "status": "TOOL-D14 amendment accepted, F1 closed, no authority transition",
+    "reviewed_consumption": "869d3ae7b4fe654a5fbd8ac6c8478eb9ae53c43a",
+    "restriction": "Reject active local assembly throughout the reader dependency closure",
     "reviewed_provisioning": "633a533ff57ff335d38abb880dd3b5ffdaf7641c",
     "receipt_schema": 2,
-    "quick_sha256": "83806120dc0311642ae6fa5b36adf6da5b91f64319977cba14d0030a83cecdef",
+    "quick_sha256": "c64cf2fe2d576bec3d2a52196957d43146116f50eb73c910a9b73d73efca108e",
     "selected_contracts": 29,
     "affected_forms": 29,
     "projected_distinct_source_paths": 114,
@@ -460,7 +462,7 @@
         "base_sha256": null,
         "tool2d2s_sha256": null,
         "tool2d2b_sha256": "e0729ebb37a3beb35ec86add09c10d0ba2ae9ea208d290692e179320b75316af",
-        "tool2d2b1_sha256": "4b73467d8a12ab5fa4e53d53834c60064fd566bf30ea566f8848ce4529e76315"
+        "tool2d2b1_sha256": "bbbff1be219b34fa9ece4870066159a6e6ae1a7fcc5622c9f0d80229134e9025"
       },
       "tools/build-ctest-junit.sh": {
         "base_sha256": null,
@@ -484,7 +486,7 @@
         "base_sha256": null,
         "tool2d2s_sha256": null,
         "tool2d2b_sha256": "cfb8521715337f3c76c63b4044e79faefd573fe849ab0cc8e0e836d488d16103",
-        "tool2d2b1_sha256": "1a10869b87ca9882c7313e4823a9125fa2f6ab7ba10c8a43606a6e70a5dc3965"
+        "tool2d2b1_sha256": "c91120bf0c76206dd44fe29ff5f519a1f11188b28cc784aaf5ff1d6067d4b428"
       }
     },
     "observed_build_target": {
@@ -509,7 +511,7 @@
     "provisioning_inputs": {
       "tools/build-ctest-junit.sh": "ed7c4ea7eccd1a0f5adaf87e6e9d21682f29f923dbd9fea954857e8a35d9fac4",
       "tools/ctest-junit-go-distributions.json": "4bca55a2aaadfd671833d007eab99c1a935e6ae1943c9194ec1621a8bb0253ed",
-      "tools/provision_ctest_junit.py": "1a10869b87ca9882c7313e4823a9125fa2f6ab7ba10c8a43606a6e70a5dc3965"
+      "tools/provision_ctest_junit.py": "c91120bf0c76206dd44fe29ff5f519a1f11188b28cc784aaf5ff1d6067d4b428"
     },
     "managed_capture_source_closures": {
       "LEGACY_SOURCE_PATHS": {
@@ -534,7 +536,7 @@
         "base_sha256": null,
         "tool2d2s_sha256": null,
         "tool2d2b_sha256": "e0729ebb37a3beb35ec86add09c10d0ba2ae9ea208d290692e179320b75316af",
-        "tool2d2b1_sha256": "4b73467d8a12ab5fa4e53d53834c60064fd566bf30ea566f8848ce4529e76315"
+        "tool2d2b1_sha256": "bbbff1be219b34fa9ece4870066159a6e6ae1a7fcc5622c9f0d80229134e9025"
       }
     }
   },
@@ -1169,7 +1171,7 @@
       "base_sha256": null,
       "tool2d2s_sha256": null,
       "tool2d2b_sha256": "e0729ebb37a3beb35ec86add09c10d0ba2ae9ea208d290692e179320b75316af",
-      "tool2d2b1_sha256": "4b73467d8a12ab5fa4e53d53834c60064fd566bf30ea566f8848ce4529e76315"
+      "tool2d2b1_sha256": "bbbff1be219b34fa9ece4870066159a6e6ae1a7fcc5622c9f0d80229134e9025"
     },
     "tests/integration/test_functions.py": {
       "selected_count": 29,
@@ -1365,7 +1367,7 @@
       "base_sha256": null,
       "tool2d2s_sha256": null,
       "tool2d2b_sha256": "cfb8521715337f3c76c63b4044e79faefd573fe849ab0cc8e0e836d488d16103",
-      "tool2d2b1_sha256": "1a10869b87ca9882c7313e4823a9125fa2f6ab7ba10c8a43606a6e70a5dc3965"
+      "tool2d2b1_sha256": "c91120bf0c76206dd44fe29ff5f519a1f11188b28cc784aaf5ff1d6067d4b428"
     },
     "tools/qualify-native-ctest.py": {
       "selected_count": 0,

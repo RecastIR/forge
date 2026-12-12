@@ -188,6 +188,77 @@ g['go'] = observe
         ignored.write_text("package main\n")
         self.assert_failure(self.invoke(*self.filter()), "stale_inputs")
 
+    def assert_assembly_rejected(self, repo, receipt, binary, package):
+        previous = binary.read_bytes()
+        receipts = set(receipt.parent.iterdir())
+        for action, result in (
+            ("run", self.invoke(*self.filter(receipt, binary), cwd=repo)),
+            ("verify", self.verify(receipt, binary, cwd=repo)),
+            ("rebuild", self.invoke(cwd=repo)),
+        ):
+            with self.subTest(action=action):
+                self.assert_failure(result, "unexpected_dependency" if action == "rebuild" else "stale_inputs")
+                self.assertIn(f"active local assembly in github.com/RecastIR/forge/tools/{package}: probe.s",
+                              result.stderr)
+        self.assertEqual(binary.read_bytes(), previous)
+        self.assertEqual(set(receipt.parent.iterdir()), receipts)
+
+    def test_assembly_added_to_quick_session(self):
+        self.assertIsNotNone(self.initial["quick_sha256"])
+        self.assertEqual(self.invoke(*self.filter()).returncode, 0)
+        assembly = self.repo / "tools/ctest-junit/probe.s"
+        assembly.write_text("// assembly added after publication\n")
+        self.addCleanup(assembly.unlink)
+        self.assert_assembly_rejected(self.repo, self.receipt, self.binary, "ctest-junit")
+        self.assert_no_staging()
+
+    def test_transitive_assembly_becomes_active(self):
+        repo = Path(self.temp.name) / "assembly constraints"
+        create_checkout(repo)
+        tools = repo / "tools"
+        for name in ("middle", "leaf", "unrelated"):
+            (tools / name).mkdir()
+            (tools / name / "package.go").write_text(f"package {name}\n")
+        (tools / "ctest-junit/import.go").write_text(
+            'package main\nimport _ "github.com/RecastIR/forge/tools/middle"\n')
+        (tools / "middle/import.go").write_text(
+            'package middle\nimport _ "github.com/RecastIR/forge/tools/leaf"\n')
+        (tools / "unrelated/probe.s").write_text("// outside the dependency closure\n")
+        assembly = tools / "leaf/probe.s"
+        host = self.initial["target"]["os"]
+        assembly.write_text(f"//go:build !{host}\n\n// inactive\n")
+        built = self.invoke(cwd=repo)
+        self.assertEqual(built.returncode, 0, built)
+        receipt = Path(built.stdout.strip())
+        record = json.loads(receipt.read_bytes())
+        self.assertIsNone(record["quick_sha256"])
+        self.assertIn("tools/leaf/package.go", record["inputs"]["compilation"])
+        binary = Path(record["executable"]["path"])
+        self.assertEqual(self.verify(receipt, binary, cwd=repo).returncode, 0)
+        self.assertEqual(self.invoke(*self.filter(receipt, binary), cwd=repo).returncode, 0)
+        assembly.write_text(f"//go:build {host}\n\n// active\n")
+        self.assert_assembly_rejected(repo, receipt, binary, "leaf")
+
+    def test_assembly_appears_before_post_build_discovery(self):
+        previous = self.binary.read_bytes()
+        receipts = set(self.receipt.parent.iterdir())
+        self.addCleanup((self.repo / "tools/ctest-junit/probe.s").unlink, missing_ok=True)
+        result = self.harness("""
+real_go = g['go']
+def add_assembly(driver, env, args, *rest, **kw):
+    result = real_go(driver, env, args, *rest, **kw)
+    if args[0] == 'build':
+        Path('tools/ctest-junit/probe.s').write_text('// introduced after compilation\\n')
+    return result
+g['go'] = add_assembly
+""")
+        self.assert_failure(result, "source_drift")
+        self.assertIn("active local assembly in github.com/RecastIR/forge/tools/ctest-junit: probe.s",
+                      result.stderr)
+        self.assertEqual(self.binary.read_bytes(), previous)
+        self.assertEqual(set(self.receipt.parent.iterdir()), receipts)
+        self.assert_no_staging()
+
     def test_supported_local_dependency_and_wildcard(self):
         repo = Path(self.temp.name) / "complex"
         create_checkout(repo)
