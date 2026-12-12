@@ -1,0 +1,125 @@
+{
+ "i": {
+  "direct": {
+   "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+   "passed": true,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    },
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    }
+   ]
+  },
+  "venv": {
+   "launcher": "/private/tmp/forge-r4-lab/venv/bin/python3.12",
+   "passed": false,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": false,
+     "matches_executable": true
+    }
+   ]
+  }
+ },
+ "r4": {
+  "direct": {
+   "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+   "passed": true,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    },
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    }
+   ]
+  },
+  "venv": {
+   "launcher": "/private/tmp/forge-r4-lab/venv/bin/python3.12",
+   "passed": false,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": false,
+     "matches_executable": true
+    }
+   ]
+  }
+ },
+ "r5": {
+  "direct": {
+   "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+   "passed": true,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    },
+    {
+     "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": true,
+     "matches_executable": true
+    }
+   ]
+  },
+  "venv": {
+   "launcher": "/private/tmp/forge-r4-lab/venv/bin/python3.12",
+   "passed": false,
+   "observations": [
+    {
+     "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+     "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+     "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+     "same_file": true,
+     "arguments_equal": true,
+     "matches_configured": false,
+     "matches_executable": true
+    }
+   ]
+  }
+ }
+}

@@ -110,10 +110,10 @@ def controls():
             if p.is_file() and (p.suffix in (".py", ".go", ".sh") or p.name in ("go.mod", "go.sum"))}
 
 
-def worker(tested, guard):
+def worker(tested, guard, ledger=None):
     # Match the observed native discovery lists to the wider source scan.
     # The session-specific receipt is never a reusable input to this report.
-    evidence = json.loads((HERE/"lifecycle-r4.json").read_bytes())
+    evidence = json.loads((ledger or HERE/"lifecycle-r4.json").read_bytes())
     assert_equal(evidence["head"], tested)
     observations = evidence["observations"]
     contract = observations["combined dependency contract"]
@@ -127,7 +127,7 @@ def worker(tested, guard):
     return result
 
 
-def project(baseline, tested):
+def project(baseline, tested, *, ledger=None, review_inputs=()):
     for name, expected in baseline["other_preserved_sha256"].items():
         assert_equal(digest((ROOT/name).read_bytes()), expected)
     active = set(baseline["active_source_sha256"])
@@ -139,7 +139,7 @@ def project(baseline, tested):
     assert_equal(tools, set(proposal.prior["git"]("ls-files", "tools").decode().splitlines()))
     directories = sorted({relative(p)+"/" for p in (ROOT/"tools").rglob("*") if p.is_dir()} | {"tools/"})
     guard = tools | GUARD_FILES
-    review = controls()
+    review = controls() | set(review_inputs)
     extra = guard | (inherited - removed) | review | {
         proposal.ACTIONS + "native-qualification-round/action.yml", proposal.ACTIONS + "native-setup/action.yml",
     }
@@ -181,11 +181,10 @@ def project(baseline, tested):
     diff = proposal.prior["git"]("diff", "--name-only", "--no-renames", MAIN, tested).decode().splitlines()
     pilot = [p for p in diff if p in proposal.pilot.PRODUCERS or any(
         p == root or p.startswith(root+"/") for root in proposal.pilot.SOURCE_SCOPE)]
-    # The new QR tool on main is unrelated to test admission. A future
-    # rebase would change guarded membership and require fresh provisioning.
+    # R5 integrates the QR tool into its guarded checkout.
     omitted = sorted(p for p in diff if p.startswith("tools/qr-inventory/"))
-    assert_equal(omitted, ["tools/qr-inventory/main.go", "tools/qr-inventory/main_test.go"])
-    return dict(worker=worker(tested, guard), active_paths=len(active), direct=sorted(DIRECT), contracts=records,
+    assert_equal(omitted, [] if ledger else ["tools/qr-inventory/main.go", "tools/qr-inventory/main_test.go"])
+    return dict(worker=worker(tested, guard, ledger), active_paths=len(active), direct=sorted(DIRECT), contracts=records,
                 form_digests=baseline["form_digests"], forms=forms, contract_form_links=sum(len(r["forms"]) for r in records),
                 retained_observations=baseline["historical_observation_objects"], protected=baseline["other_preserved_sha256"],
                 pilot_paths_different_from_main=pilot, main_only_tools=omitted,

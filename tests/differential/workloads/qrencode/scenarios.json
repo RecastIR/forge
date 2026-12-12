@@ -1,0 +1,25 @@
+{
+  "program": "qrencode.exe",
+  "argv0": "Z:\\input\\qrencode.exe",
+  "cwd": "C:\\work",
+  "stdin": "NUL",
+  "command_line": "subprocess.list2cmdline([argv0, *args]) UTF-16LE, CreateProcessW",
+  "environment": {
+    "LC_ALL": "C.UTF-8", "TZ": "UTC",
+    "wine": "tests/differential/reference/guest.py WINE_ENV from pinned reference image",
+    "windows": {"SystemRoot":"C:\\Windows", "WINDIR":"C:\\Windows", "PATH":"C:\\Windows\\System32", "TZ":"UTC", "LC_ALL":"C.UTF-8"}
+  },
+  "policy": "separate exact raw stdout and stderr through EOF, unsigned 32-bit process status, no normalization",
+  "wine_limits": {"startup_seconds":120, "execution_seconds":10, "bytes_per_stream":1048576},
+  "cases": [
+    {"id":"S01","args":["-t","ASCII","Forge"],"purpose":"mixed-case QR encoding"},
+    {"id":"S02","args":["-t","ASCII","-m","0","1234567890"],"purpose":"numeric, no margin"},
+    {"id":"S03","args":["-t","ASCII","-l","H","-m","1","Hello Forge"],"purpose":"high correction, whitespace"},
+    {"id":"S04","args":["-t","ASCII","-8","a b c"],"purpose":"byte mode"},
+    {"id":"S05","args":["-t","ASCII",""],"purpose":"empty string"},
+    {"id":"S06","args":["-t","ASCII","-l","X","Forge"],"purpose":"invalid level"},
+    {"id":"S07","args":["-t","ASCII","-m","-1","Forge"],"purpose":"negative margin"},
+    {"id":"S08","args":[],"purpose":"no arguments"},
+    {"id":"S09","args":["--version"],"purpose":"early success"}
+  ]
+}

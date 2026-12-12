@@ -1,0 +1,180 @@
+{
+ "lifecycle": {
+  "no tools on PATH": [
+   0,
+   ""
+  ],
+  "incorrect expected digest": [
+   70,
+   "receipt mismatch"
+  ],
+  "incomplete publication": [
+   70,
+   "receipt mismatch"
+  ],
+  "malformed trusted receipt": [
+   70,
+   "jsontext: unexpected EOF after offset 1"
+  ],
+  "missing artifact": [
+   70,
+   "worker mismatch"
+  ],
+  "substituted executable": [
+   70,
+   "worker mismatch"
+  ],
+  "additional source baseline": [
+   0,
+   ""
+  ],
+  "same size source changed": [
+   70,
+   "changed input: /var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmp23tiztyn/inputs/policy.go"
+  ],
+  "new assembly": [
+   70,
+   "input membership changed"
+  ],
+  "deleted source": [
+   70,
+   "input membership changed"
+  ],
+  "alias": [
+   70,
+   "changed input: /var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmp23tiztyn/inputs/policy.go"
+  ],
+  "changed Inode": [
+   70,
+   "checkout identity"
+  ],
+  "changed Target": [
+   70,
+   "inapplicable session"
+  ],
+  "changed Version": [
+   70,
+   "inapplicable session"
+  ],
+  "changed revision": [
+   70,
+   "changed input: $GIT_ADMIN/HEAD"
+  ],
+  "writer excluded through exec": true,
+  "writer reacquired after interruption": true
+ },
+ "omissions": {
+  "second_stdout": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "bbdc3fff4331eb61bf996bbbaff80809c6e026d07195b6fa97902977edb5ed62",
+   "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "second_stderr": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "f8f1de3ab2505b9905db0ece2a8510d2ebfa631fc23cbe10d3e2990438d7b60f",
+   "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "receipt_tail": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "e15d2bf0d3e2e5b4775de532484f5fde2a437bee25032206d216420e9375a609",
+   "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "managed_watchdog": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "1d94b5e349388df6478af1a1a3ad188601d725bb625c213e35bd709fb316c3cf",
+   "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "overlap": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "77fc59b734c181e78e8f510aab11c4ddb50cf7546c5cb06469eff7c1d94d3c5c",
+   "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "interval": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "d650328cd86746d5453e1f5c3f0c7ea3c66e96e2433c61046dd4de7da58f56f5",
+   "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "method": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "69f0b2388bc63d0c1a16adb18b3674571e47bc7bc4fde2407db60e6370ed972f",
+   "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "terminal": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "15b4c5704a0f03993883251f5f8a57118170475b6bc9900bf58538a8f8baec5e",
+   "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "artifact": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "ed4db05e302c675051d45c49407807351d7e420a90e6396fe1e34334eb128567",
+   "xml": "d9f512e8b828b0d099ac806f8014a95bee4de5a34252fefc2876fd6964b7575c",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "configured_lock": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "dc5f7e6c58c97511b60f2bceb3a9dc3eaab4c762f97292da6403ba6c67c7294e",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772"
+  },
+  "fixture": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "8c4374a0b2a3ff7ddc124b3d359073786a483a2ee8a97993ed4977cc3fa4a754",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9452baa44b4b55f031cef7dcb978df8d63206b43a49b72cf24700319aede76ed"
+  },
+  "wrong_command": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "a59e7d3b95956d670b45863b65554ad77d82690c0b78a2df0bc3f5ad83cffb0e",
+   "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "split_truncation": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "8b4c6e26e776f0960af507aafc00782ce4fc8c7bc66f277a732db06653623c88",
+   "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "nonmandatory_failure": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "b8c9cb81455c42c3911f112401bdd6610a6b40772d0f32690e05b207ef688619",
+   "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "nonmandatory_duplicate": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "889f9116ae5ef50641f7962c98601ce6ac4ba2738da624a54193a615eed58574",
+   "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "lift": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "66823ff75ff34494b9a63e1d118c9f57d543e81d153a27368e162f62ac003d5f",
+   "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  }
+ }
+}

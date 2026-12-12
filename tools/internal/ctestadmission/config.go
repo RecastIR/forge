@@ -105,7 +105,22 @@ func (p settings) disabled() bool {
 	return true
 }
 
-func configure(data []byte, preset string, required, liftGroups []string) (map[string]string, error) {
+// ValidateConfigured validates the original capture independently of report
+// membership. BuildDir is the producer's physical preset directory, never
+// the directory holding a replay copy. The returned digests own their bytes.
+func (s Selection) ValidateConfigured(data []byte, preset, buildDir string) (map[string]string, error) {
+	required := s.Native
+	switch preset {
+	case "release":
+		required = s.Release
+	case "dev", "sanitize":
+	default:
+		return nil, errors.New("unknown CTest preset")
+	}
+	return configure(data, preset, buildDir, required, s.Groups)
+}
+
+func configure(data []byte, preset, buildDir string, required, liftGroups []string) (map[string]string, error) {
 	if len(data) > maxConfiguredBytes {
 		return nil, fmt.Errorf("%w: configured inventory exceeds %d bytes", errLimit, maxConfiguredBytes)
 	}
@@ -141,6 +156,9 @@ func configure(data []byte, preset string, required, liftGroups []string) (map[s
 	}
 	if invalid != nil {
 		return nil, invalid
+	}
+	if buildDir != "" && rows["fixtures"].Command[3] != buildDir+"/fixtures/"+config {
+		return nil, errors.New("configured inventory belongs to another build directory")
 	}
 	return commands, nil
 }

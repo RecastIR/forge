@@ -44,6 +44,11 @@ def identity(data):
     return digest(v2.encoded(data))
 
 
+LOCAL = ("ctestinput", "ctestadmission")
+if os.getenv("R5_STAGE") == "1":
+    LOCAL += ("ctestpublish", "cteststage")
+
+
 def discover(driver, work, contract, root):
     # Reuse the pinned compiler-discovery assertions, extending only the
     # local allowlist and the root used to resolve the candidate's files.
@@ -59,7 +64,7 @@ def discover(driver, work, contract, root):
             before = reviewed.discover(driver, env)
             same(before, expected["discovery"])
             reviewed.ROOT, reviewed.TOOLS = root, root / "tools"
-            reviewed.LOCAL = original[2] | {v2.MODULE + "/internal/" + p for p in ("ctestinput", "ctestadmission")}
+            reviewed.LOCAL = original[2] | {v2.MODULE + "/internal/" + p for p in LOCAL}
             after = reviewed.discover(driver, env)
             for name in reviewed.EXTERNAL:
                 same(after["packages"][name], before["packages"][name])
@@ -122,8 +127,8 @@ def run(work):
     revision = git(ROOT, "rev-parse", os.environ.get("WORKER_REV", "HEAD") + "^{commit}").decode().strip()
     root = work / "candidate"
     root.mkdir()
-    inputs = ["tools/" + name for name in ("go.mod", "go.sum", "vendor", "ctest-junit", "internal/ctestinput",
-                                            "internal/ctestreport", "internal/ctestadmission")]
+    inputs = ["tools/" + name for name in ("go.mod", "go.sum", "vendor", "ctest-junit", "internal/ctestreport")]
+    inputs += ["tools/internal/" + package for package in LOCAL]
     with tarfile.open(fileobj=io.BytesIO(git(ROOT, "archive", revision, "--", *inputs))) as snapshot:
         snapshot.extractall(root, filter="data")
     files = reviewed.inventory(root)

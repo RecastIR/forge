@@ -102,6 +102,11 @@ func (j Job) acquire(cap Capability, mode int) (*os.File, receipt, error) {
 // Accept the existing reader syntax, including -- before a report. Never let
 // a flag select another checkout. Leave report names and worker errors intact.
 func boundRoot(args []string, root string) bool {
+	if len(args) > 0 && args[0] == "--replay-stage" {
+		return len(args) == 7 && args[1] == "--scope" &&
+			(args[2] == "dev" || args[2] == "sanitize" || args[2] == "release" || args[2] == "native") &&
+			args[3] == "--run-id" && args[4] != "" && args[5] == "--evidence" && strings.HasPrefix(args[6], "/")
+	}
 	// Admission fixes the root and both canonical inventories in the worker.
 	// Only the configured evidence and report paths vary by operation.
 	if len(args) > 0 && args[0] == "--admit" {

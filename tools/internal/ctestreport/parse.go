@@ -73,6 +73,9 @@ func scan(data []byte, collect bool, budget *admissionBudget) (*Report, *Problem
 		if !partial {
 			start = d.InputOffset() + bom
 		}
+		if budget != nil && budget.ctx.Err() != nil {
+			return nil, &Problem{"cancelled", budget.ctx.Err().Error(), start}
+		}
 		t, err := d.ReadToken()
 		if err == io.EOF {
 			return r, nil
