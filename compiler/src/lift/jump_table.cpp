@@ -100,6 +100,17 @@ namespace forge::x86 {
             return prefix.checkedBound(cmp, width, *guard, load, tableRva);
         }
 
+        // CMP bounds only the low dword. Its in-range edge must clear the upper
+        // bits of the same register before the full-width address calculation.
+        bool guardedSelfCopy(const Step &cmp, const Step &guard, const Step &copy,
+                             const InstructionOperands &ops, unsigned index) {
+            return cmp.opcode == "CMP32ri8" && above(guard) &&
+                   (copy.opcode == "MOV32rr" || copy.opcode == "MOV32rr_REV") &&
+                   ops.reg(cmp, cmp.inst.getOperand(0), 32).index == index &&
+                   ops.reg(copy, copy.inst.getOperand(0), 32).index == index &&
+                   ops.reg(copy, copy.inst.getOperand(1), 32).index == index;
+        }
+
         RelativeTable heldTable(Prefix &prefix, const Step &jump, const Step &load,
                                 const Step &copy, const InstructionOperands &ops,
                                 JumpTableReader::ReachingLea reachingLea) {
@@ -107,13 +118,8 @@ namespace forge::x86 {
             const auto &cmp = prefix.take(unknown);
             const auto &base = load.inst.getOperand(1);
             const auto index = ops.reg(load, load.inst.getOperand(3), 64).index;
-            // Require a dword self-copy on the in-range edge. An earlier call's
-            // result and the CMP alone say nothing about the upper index bits.
-            if ((copy.opcode != "MOV32rr" && copy.opcode != "MOV32rr_REV") || !above(guard) ||
-                cmp.opcode != "CMP32ri8" ||
-                ops.reg(cmp, cmp.inst.getOperand(0), 32).index != index ||
-                ops.reg(copy, copy.inst.getOperand(0), 32).index != index ||
-                ops.reg(copy, copy.inst.getOperand(1), 32).index != index ||
+
+            if (!guardedSelfCopy(cmp, guard, copy, ops, index) ||
                 load.inst.getOperand(0).getReg() != load.inst.getOperand(3).getReg() ||
                 !nonvolatile(ops.reg(load, base, 64).index)) {
                 jump.reject(FailureCode::UnsupportedControlFlow, unknown);
@@ -156,20 +162,23 @@ namespace forge::x86 {
             }
         }
 
-        RelativeTable frameTable(Prefix &prefix, const Step &jump, const Step &add,
+        RelativeTable splitTable(Prefix &prefix, const Step &jump, const Step &add,
                                  const Step &second, const InstructionOperands &ops,
                                  JumpTableReader::ReachingLea reachingLea) {
             const auto &extend = prefix.take(unknown);
             const auto &load = prefix.take(unknown);
             const auto &first = prefix.take(unknown);
             const auto &scale = prefix.take(unknown);
-            const auto &reload = prefix.take(unknown);
+            const auto &index = prefix.take(unknown);
             const auto &guard = prefix.take(unknown);
             const auto &cmp = prefix.take(unknown);
 
+            const bool frame = cmp.opcode == "CMP32mi8" && above(guard) &&
+                               index.opcode == "MOV32rm" &&
+                               ops.reg(index, index.inst.getOperand(0), 32).index == 0;
             if (extend.opcode != "CDQE" || load.opcode != "MOV32rm" || first.opcode != "LEA64r" ||
-                scale.opcode != "LEA64r" || reload.opcode != "MOV32rm" || !above(guard) ||
-                cmp.opcode != "CMP32mi8") {
+                scale.opcode != "LEA64r" ||
+                (!frame && !guardedSelfCopy(cmp, guard, index, ops, 0))) {
                 jump.reject(FailureCode::UnsupportedControlFlow, unknown);
             }
 
@@ -180,7 +189,6 @@ namespace forge::x86 {
             const auto scaled = ops.decodeAddress(scale, 1, false);
             const auto address = ops.decodeAddress(load, 1, true);
             if (ops.reg(jump, jump.inst.getOperand(0), 64).index != 0 ||
-                ops.reg(reload, reload.inst.getOperand(0), 32).index != 0 ||
                 ops.reg(load, load.inst.getOperand(0), 32).index != 0 || offset == target ||
                 ops.reg(scale, scale.inst.getOperand(0), 64).index == rspIndex || scaled.base ||
                 !scaled.index || scaled.index->index != 0 || scaled.scale != 4 ||
@@ -198,7 +206,10 @@ namespace forge::x86 {
                             "relative jump-table bases differ");
             }
 
-            prefix.checkFrameIndex(cmp, reload, ops, reachingLea);
+            if (frame) {
+                prefix.checkFrameIndex(cmp, index, ops, reachingLea);
+            }
+
             return prefix.checkedBound(cmp, 32, guard, load, table);
         }
     } // namespace
@@ -227,7 +238,7 @@ namespace forge::x86 {
         }
 
         if (load.opcode == "LEA64r") {
-            return frameTable(prefix, jump, add, load, operands, reachingLea);
+            return splitTable(prefix, jump, add, load, operands, reachingLea);
         }
 
         if (load.opcode != "MOVSX64rm32") {
