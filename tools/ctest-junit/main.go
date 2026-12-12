@@ -2,6 +2,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -107,6 +108,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
 		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage)
+		return writeErr(err, "")
+	}
+	if len(args) == 1 && args[0] == "--provisioning-selection-sha256" {
+		if _, err := policySelections(); err != nil {
+			return fail(5, "internal", "selection_data", err.Error(), "", nil)
+		}
+		_, err := fmt.Fprintf(stdout, "%x\n", sha256.Sum256(embeddedSelections))
 		return writeErr(err, "")
 	}
 	opts, err := parseOptions(args)

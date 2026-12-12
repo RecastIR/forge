@@ -1,0 +1,28 @@
+{
+  "go1.27.4": {
+    "darwin/amd64": {
+      "archive": "go1.27.4.darwin-amd64.tar.gz",
+      "archive_sha256": "2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38f43",
+      "tree_sha256": "0c6243aa80a9b32a1f74097a8da705a03690c6a16f815d15ec430b5dc871f738",
+      "driver_sha256": "74db2ff72e1c459f5d7ca5a475f7ffce289cc8781b2397bea84e98ecb90228c7"
+    },
+    "darwin/arm64": {
+      "archive": "go1.27.4.darwin-arm64.tar.gz",
+      "archive_sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+      "tree_sha256": "0598a2e4a03b4cab90e58b11e45ef748f64982637113b6eb7307fc7b8d22af46",
+      "driver_sha256": "d4f87582b3289f95d5913feeda16a0682e6ec9ac37b48a600b32b00fb58b1b81"
+    },
+    "linux/amd64": {
+      "archive": "go1.27.4.linux-amd64.tar.gz",
+      "archive_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+      "tree_sha256": "31c1d932c1cf9cf3379842f11bc223d5102b98ca9d6d4d8ce5a32f29ce30e49a",
+      "driver_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+    },
+    "linux/arm64": {
+      "archive": "go1.27.4.linux-arm64.tar.gz",
+      "archive_sha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+      "tree_sha256": "909cbd6ac24eac01247e9e610537f04148217776b77e2f728a040f0f76b9083b",
+      "driver_sha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005"
+    }
+  }
+}

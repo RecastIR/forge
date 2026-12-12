@@ -4,7 +4,16 @@ inputs:
   preset:
     description: dev or sanitize
     required: true
+  provision-ctest-junit:
+    description: Provision a candidate reader for separate validation
+    default: 'false'
 outputs:
+  ctest-junit-executable:
+    description: Absolute executable path when explicitly provisioned
+    value: ${{ steps.reader.outputs.executable }}
+  ctest-junit-receipt:
+    description: Absolute session receipt path when explicitly provisioned
+    value: ${{ steps.reader.outputs.receipt }}
   stages:
     description: Required stage outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
@@ -29,6 +38,11 @@ runs:
       with:
         presets: ${{ inputs.preset }}
         compiler-cache: 'true'
+    - name: Provision the candidate CTest JUnit reader
+      id: reader
+      if: ${{ inputs.provision-ctest-junit == 'true' }}
+      continue-on-error: true
+      uses: ./.github/actions/ctest-junit-provision
     - name: Verify the compilation resource observer
       shell: bash
       run: python -B tests/benchmarks/compilation/test_observer.py
@@ -66,6 +80,7 @@ runs:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}native-timings-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: |
           build/${{ inputs.preset }}/required-tests.xml
+          ${{ steps.reader.outputs.receipt }}
           build/${{ inputs.preset }}/stages.tsv
           build/${{ inputs.preset }}/inventory.json
           build/${{ inputs.preset }}/producer.json

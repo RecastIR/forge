@@ -4,7 +4,16 @@ inputs:
   compiler-cache:
     description: Use the optional compiler cache for the admitted production presets
     default: 'false'
+  provision-ctest-junit:
+    description: Provision a candidate reader for separate validation
+    default: 'false'
 outputs:
+  ctest-junit-executable:
+    description: Absolute executable path when explicitly provisioned
+    value: ${{ steps.reader.outputs.executable }}
+  ctest-junit-receipt:
+    description: Absolute session receipt path when explicitly provisioned
+    value: ${{ steps.reader.outputs.receipt }}
   stages:
     description: Preset verification outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
@@ -25,6 +34,11 @@ runs:
     - name: Qualify changed shared-scalar research fixtures
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
       uses: ./.github/actions/shared-scalar-qualification
+    - name: Provision the candidate CTest JUnit reader
+      id: reader
+      if: ${{ inputs.provision-ctest-junit == 'true' }}
+      continue-on-error: true
+      uses: ./.github/actions/ctest-junit-provision
     - name: Verify Release and Xcode presets offline
       id: verify
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
@@ -82,6 +96,7 @@ runs:
           ${{ runner.temp }}/quality
           ${{ runner.temp }}/forge-host.json
           ${{ runner.temp }}/presets.tsv
+          ${{ steps.reader.outputs.receipt }}
           ${{ runner.temp }}/presets-ccache.log
           build/release/required-tests.xml
           build/release/exec-retirement/**
