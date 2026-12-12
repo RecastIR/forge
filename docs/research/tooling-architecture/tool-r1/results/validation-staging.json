@@ -1,0 +1,187 @@
+[
+ {
+  "root": "/workspace/forge/docs/research/tooling-architecture/tool-r1",
+  "command": [
+   "python3.12",
+   "-B",
+   "xml/supplement.py"
+  ],
+  "code": 0,
+  "tail": "ok  \tforge.invalid/experiment\t0.673s\noriginal vet and 54 ordered-stream comparisons passed\nok  \tforge.invalid/experiment\t0.730s\nstdlib vet and 54 ordered-stream comparisons passed\nok  \tforge.local/research/xml\t0.199s\nxmltext vet and 54 ordered-stream comparisons passed\nok  \tforge.local/research/xml\t0.282s\nhelium vet and 54 ordered-stream comparisons passed\n"
+ },
+ {
+  "root": "/workspace/forge/docs/research/tooling-architecture/tool-r1",
+  "command": [
+   "gofmt",
+   "-l",
+   "gate",
+   "session",
+   "xml"
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/workspace/forge/docs/research/tooling-architecture/tool-r1/session",
+  "command": [
+   "go",
+   "vet",
+   "-buildvcs=false",
+   "./..."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/tmp/tmp8joamuet/original",
+  "command": [
+   "go",
+   "vet",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/tmp/tmp8joamuet/original",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-race",
+   "-count=1",
+   "."
+  ],
+  "code": 0,
+  "tail": "ok  \tforge.invalid/experiment\t1.040s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/stdlib",
+  "command": [
+   "go",
+   "vet",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/tmp/tmp8joamuet/stdlib",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-race",
+   "-count=1",
+   "."
+  ],
+  "code": 0,
+  "tail": "ok  \tforge.invalid/experiment\t1.040s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/xmltext",
+  "command": [
+   "go",
+   "vet",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/tmp/tmp8joamuet/xmltext",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-race",
+   "-count=1",
+   "."
+  ],
+  "code": 0,
+  "tail": "ok  \tforge.local/research/xml\t1.045s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/xmltext",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-run=^$",
+   "-fuzz=^FuzzScanReport$",
+   "-fuzztime=15s",
+   "-parallel=2",
+   "."
+  ],
+  "code": 0,
+  "tail": "02 (19697/sec), new interesting: 137 (total: 144)\nfuzz: elapsed: 9s, execs: 113702 (0/sec), new interesting: 137 (total: 144)\nfuzz: elapsed: 12s, execs: 113702 (0/sec), new interesting: 137 (total: 144)\nfuzz: elapsed: 15s, execs: 113702 (0/sec), new interesting: 137 (total: 144)\nfuzz: elapsed: 16s, execs: 113702 (0/sec), new interesting: 137 (total: 144)\nPASS\nok  \tforge.local/research/xml\t16.133s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/xmltext",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-run=^$",
+   "-fuzz=^FuzzMandatory$",
+   "-fuzztime=15s",
+   "-parallel=2",
+   "."
+  ],
+  "code": 0,
+  "tail": "ed: 6s, execs: 10131 (0/sec), new interesting: 29 (total: 31)\nfuzz: elapsed: 9s, execs: 10131 (0/sec), new interesting: 29 (total: 31)\nfuzz: elapsed: 12s, execs: 10131 (0/sec), new interesting: 29 (total: 31)\nfuzz: elapsed: 15s, execs: 10131 (0/sec), new interesting: 29 (total: 31)\nfuzz: elapsed: 16s, execs: 10131 (0/sec), new interesting: 29 (total: 31)\nPASS\nok  \tforge.local/research/xml\t16.026s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/xmltext",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-run=^$",
+   "-fuzz=^FuzzLift$",
+   "-fuzztime=15s",
+   "-parallel=2",
+   "."
+  ],
+  "code": 0,
+  "tail": "ec), new interesting: 97 (total: 101)\nfuzz: elapsed: 9s, execs: 130659 (11925/sec), new interesting: 106 (total: 110)\nfuzz: elapsed: 12s, execs: 196184 (21836/sec), new interesting: 125 (total: 129)\nfuzz: elapsed: 15s, execs: 250800 (18209/sec), new interesting: 138 (total: 142)\nfuzz: elapsed: 15s, execs: 250800 (0/sec), new interesting: 138 (total: 142)\nPASS\nok  \tforge.local/research/xml\t15.077s\n"
+ },
+ {
+  "root": "/tmp/tmp8joamuet/helium",
+  "command": [
+   "go",
+   "vet",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/tmp/tmp8joamuet/helium",
+  "command": [
+   "go",
+   "test",
+   "-buildvcs=false",
+   "-mod=readonly",
+   "-race",
+   "-count=1",
+   "."
+  ],
+  "code": 0,
+  "tail": "ok  \tforge.local/research/xml\t1.047s\n"
+ }
+]

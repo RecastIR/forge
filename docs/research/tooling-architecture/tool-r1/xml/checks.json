@@ -1,0 +1,34 @@
+{
+ "original": {
+  "current": 54,
+  "frozen_cases": 53,
+  "synthetic_controls": 21,
+  "rejected_comparator_mutants": 12,
+  "a1_cpu2_retained_reports": 3,
+  "xml_compatibility_controls": 8
+ },
+ "stdlib": {
+  "current": 54,
+  "frozen_cases": 53,
+  "synthetic_controls": 21,
+  "rejected_comparator_mutants": 12,
+  "a1_cpu2_retained_reports": 3,
+  "xml_compatibility_controls": 8
+ },
+ "xmltext": {
+  "current": 54,
+  "frozen_cases": 53,
+  "synthetic_controls": 21,
+  "rejected_comparator_mutants": 12,
+  "a1_cpu2_retained_reports": 3,
+  "xml_compatibility_controls": 8
+ },
+ "helium": {
+  "current": 54,
+  "frozen_cases": 53,
+  "synthetic_controls": 21,
+  "rejected_comparator_mutants": 12,
+  "a1_cpu2_retained_reports": 3,
+  "xml_compatibility_controls": 8
+ }
+}

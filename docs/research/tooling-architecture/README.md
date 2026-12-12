@@ -1,5 +1,7 @@
 # TOOL.0 · Repository tooling architecture
 
+The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.

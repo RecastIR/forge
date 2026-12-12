@@ -1,0 +1,72 @@
+{
+    "encoding/xml": {
+        "<p:r/>": "accepted",
+        "<r a='1'b='2'/>": "accepted",
+        "<r x='1' x='2'/>": "accepted",
+        "<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''/>": "accepted",
+        "<r/>": "accepted",
+        "<r/><r/>": "accepted",
+        "<r>\u0001</r>": "XML syntax error on line 1: illegal character code U+0001",
+        "<r>&#xD800;</r>": "accepted",
+        "<r>&bogus;</r>": "XML syntax error on line 1: invalid character entity &bogus;",
+        "<r></z>": "accepted",
+        "<r><?bad:x?></r>": "accepted",
+        "<r>]]></r>": "XML syntax error on line 1: unescaped ]]> not in CDATA section"
+    },
+    "gosax": {
+        "<p:r/>": "accepted",
+        "<r a='1'b='2'/>": "accepted",
+        "<r x='1' x='2'/>": "accepted",
+        "<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''/>": "accepted",
+        "<r/>": "accepted",
+        "<r/><r/>": "accepted",
+        "<r>\u0001</r>": "accepted",
+        "<r>&#xD800;</r>": "accepted",
+        "<r>&bogus;</r>": "invalid escape sequence: \"bogus\"",
+        "<r></z>": "accepted",
+        "<r><?bad:x?></r>": "panic: runtime error: slice bounds out of range [:-1]",
+        "<r>]]></r>": "accepted"
+    },
+    "helium": {
+        "<p:r/>": "namespace 'p' not found at line 1, column 5\n -> '<p:r' <-- around here",
+        "<r a='1'b='2'/>": "space required at line 1, column 9\n -> '<r a='1'' <-- around here",
+        "<r x='1' x='2'/>": "duplicate attribute is not allowed at line 1, column 15\n -> '<r x='1' x='2'' <-- around here",
+        "<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''/>": "duplicate attribute is not allowed at line 1, column 49\n -> '<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''' <-- around here",
+        "<r/>": "accepted",
+        "<r/><r/>": "extra content at document end at line 1, column 5\n -> '<r/>' <-- around here",
+        "<r>\u0001</r>": "invalid char data at line 1, column 4\n -> '<r>' <-- around here",
+        "<r>&#xD800;</r>": "invalid char at line 1, column 12\n -> '<r>&#xD800;' <-- around here",
+        "<r>&bogus;</r>": "undeclared entity at line 1, column 11\n -> '<r>&bogus;' <-- around here",
+        "<r></z>": "expected end tag 'r' at line 1, column 6\n -> '<r></' <-- around here",
+        "<r><?bad:x?></r>": "colons are forbidden from PI names 'bad:x' at line 1, column 11\n -> '<r><?bad:x' <-- around here",
+        "<r>]]></r>": "misplaced CDATA end ']]>' at line 1, column 4\n -> '<r>' <-- around here"
+    },
+    "xmltext": {
+        "<p:r/>": "XML syntax error on line 1, column 2: unbound namespace prefix p",
+        "<r a='1'b='2'/>": "XML syntax error on line 1, column 9: expected whitespace between attributes",
+        "<r x='1' x='2'/>": "XML syntax error on line 1, column 10: duplicate attribute x",
+        "<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''/>": "XML syntax error on line 1, column 43: duplicate attribute b:x (same name as a:x)",
+        "<r/>": "accepted",
+        "<r/><r/>": "XML syntax error on line 1, column 5: multiple root elements",
+        "<r>\u0001</r>": "XML syntax error on line 1, column 4: illegal character code U+0001",
+        "<r>&#xD800;</r>": "XML syntax error on line 1, column 4: invalid character entity &#xD800;",
+        "<r>&bogus;</r>": "XML syntax error on line 1, column 4: invalid character entity &bogus;",
+        "<r></z>": "XML syntax error on line 1, column 4: element <r> closed by </z>",
+        "<r><?bad:x?></r>": "XML syntax error on line 1, column 6: processing instruction target bad:x contains a colon",
+        "<r>]]></r>": "XML syntax error on line 1, column 4: unescaped ]]> not in CDATA section"
+    },
+    "xmltokenizer": {
+        "<p:r/>": "accepted",
+        "<r a='1'b='2'/>": "accepted",
+        "<r x='1' x='2'/>": "accepted",
+        "<r xmlns:a='urn:x' xmlns:b='urn:x' a:x='' b:x=''/>": "accepted",
+        "<r/>": "accepted",
+        "<r/><r/>": "accepted",
+        "<r>\u0001</r>": "accepted",
+        "<r>&#xD800;</r>": "accepted",
+        "<r>&bogus;</r>": "accepted",
+        "<r></z>": "accepted",
+        "<r><?bad:x?></r>": "accepted",
+        "<r>]]></r>": "accepted"
+    }
+}

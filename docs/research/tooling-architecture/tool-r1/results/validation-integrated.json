@@ -1,0 +1,110 @@
+[
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/integration/test_process_inventory.py"
+  ],
+  "code": 0,
+  "tail": "...............\n----------------------------------------------------------------------\nRan 15 tests in 2.474s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/test_workspace.py"
+  ],
+  "code": 0,
+  "tail": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.190s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/test_workspace_reference.py"
+  ],
+  "code": 0,
+  "tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.279s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/test_coverage.py"
+  ],
+  "code": 0,
+  "tail": "..................................................Debug differential generator must be Xcode or Ninja.\n.........\n----------------------------------------------------------------------\nRan 59 tests in 21.411s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/test_qualification_evidence.py"
+  ],
+  "code": 0,
+  "tail": "..................................................................\n----------------------------------------------------------------------\nRan 66 tests in 9.226s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/qualification.py",
+   "--base-ref",
+   "8ad875fa00ec1c9030191f0a828325993e09a683",
+   "--format",
+   "json",
+   "--structural-only"
+  ],
+  "code": 0,
+  "tail": "pe\": \"Bounded obligations only; no overall ISA certification denominator.\",\n  \"mode\": \"structural-only\",\n  \"evidence\": {\n    \"mode\": \"structural-only\",\n    \"pilot\": {\n      \"status\": \"not-run\",\n      \"reason\": \"Historical evidence not validated in structural-only mode.\"\n    },\n    \"incomplete\": false,\n    \"ordinary_evidence\": \"Case definitions only; no retained execution evidence imported.\"\n  }\n}\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/differential/qualification.py",
+   "--base-ref",
+   "8ad875fa00ec1c9030191f0a828325993e09a683",
+   "--format",
+   "json"
+  ],
+  "code": 0,
+  "tail": "       \"tests/differential/coverage-baseline.json\",\n          \"tests/integration/test_executable.py\",\n          \"tests/integration/test_functions.py\",\n          \"tests/integration/test_indirect.py\",\n          \"tests/integration/test_process.py\",\n          \"tests/unit/integer.cpp\"\n        ]\n      }\n    },\n    \"target\": \"HEAD\",\n    \"target_revision\": \"8ad875fa00ec1c9030191f0a828325993e09a683\"\n  }\n}\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "make",
+   "format-check"
+  ],
+  "code": 2,
+  "tail": "CMake Error at cmake/llvm.cmake:65 (message):\n  Forge requires stable LLVM 23.x.  Set LLVM_DIR or LLVM_CONFIG to your LLVM\n  23 installation.\nCall Stack (most recent call first):\n  cmake/quality.cmake:5 (include)\n\n\nmake: *** [Makefile:15: format-check] Error 1\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "make",
+   "lint"
+  ],
+  "code": 2,
+  "tail": "Forge: Run make provision PRESET=lint BUILD_DIR=/workspace/forge/build/lint first.\nmake: *** [Makefile:9: lint] Error 1\n"
+ },
+ {
+  "root": "/workspace/forge",
+  "command": [
+   "git",
+   "diff",
+   "--check",
+   "8ad875fa00ec1c9030191f0a828325993e09a683"
+  ],
+  "code": 0,
+  "tail": ""
+ }
+]

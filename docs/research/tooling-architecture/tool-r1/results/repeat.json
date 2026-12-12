@@ -1,0 +1,276 @@
+{
+ "build_to_gate": [
+  {"phase":"cold","total":11209513826,"publish":11191246707,"gate":{"ns":17953062,"user":0.014497,"system":0.00519,"rss":117293056}},
+  {"phase":"cached","total":2336952668,"publish":2316614301,"gate":{"ns":19844912,"user":0.013099,"system":0.010246,"rss":117293056}},
+  {"phase":"cold","total":9959796817,"publish":9938016536,"gate":{"ns":21423169,"user":0.021637999999999998,"system":0.0032459999999999998,"rss":117293056}},
+  {"phase":"cached","total":2288215792,"publish":2273792352,"gate":{"ns":14113088,"user":0.007904,"system":0.008598,"rss":117293056}},
+  {"phase":"cold","total":9805431606,"publish":9786600705,"gate":{"ns":18515054,"user":0.016503,"system":0.00577,"rss":117293056}},
+  {"phase":"cached","total":2265952519,"publish":2250381118,"gate":{"ns":15294281,"user":0.01534,"system":0.002753,"rss":117293056}},
+  {"phase":"cold","total":9595854957,"publish":9579469275,"gate":{"ns":16121713,"user":0.003245,"system":0.017223,"rss":117293056}},
+  {"phase":"cached","total":2204008685,"publish":2188646419,"gate":{"ns":15168255,"user":0.011491999999999999,"system":0.00548,"rss":117293056}},
+  {"phase":"cold","total":9882808291,"publish":9868823560,"gate":{"ns":13762190,"user":0.016385999999999998,"system":0.0,"rss":117293056}},
+  {"phase":"cached","total":2344864408,"publish":2329879803,"gate":{"ns":14721326,"user":0.010027,"system":0.006797999999999999,"rss":117293056}}
+ ],
+ "warm": {
+  "original": [
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     183\t   1616596 ns/op\t  565895 B/op\t    3890 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      21\t  13644451 ns/op\t 2752022 B/op\t    6930 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     196\t   1809326 ns/op\t  565671 B/op\t    3888 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      19\t  13459928 ns/op\t 2760637 B/op\t    6968 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     175\t   1651690 ns/op\t  565597 B/op\t    3887 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      18\t  13915643 ns/op\t 2755033 B/op\t    6941 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     188\t   1569663 ns/op\t  565881 B/op\t    3889 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      20\t  13443010 ns/op\t 2765846 B/op\t    6977 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     195\t   1550134 ns/op\t  566473 B/op\t    3895 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      19\t  15743390 ns/op\t 2763370 B/op\t    6977 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     180\t   1614794 ns/op\t  565797 B/op\t    3888 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      21\t  13366795 ns/op\t 2758563 B/op\t    6961 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     189\t   1606876 ns/op\t  565845 B/op\t    3889 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      19\t  14755565 ns/op\t 2754048 B/op\t    6946 allocs/op",
+    "PASS"
+   ]
+  ],
+  "stdlib": [
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     174\t   1730241 ns/op\t  566093 B/op\t    3891 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      19\t  16408882 ns/op\t 2759247 B/op\t    6861 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     176\t   1638793 ns/op\t  565952 B/op\t    3890 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      22\t  14672988 ns/op\t 2759647 B/op\t    6858 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     176\t   1645869 ns/op\t  565975 B/op\t    3890 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      20\t  13727722 ns/op\t 2746889 B/op\t    6848 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     187\t   1543341 ns/op\t  566619 B/op\t    3896 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      22\t  14070695 ns/op\t 2748800 B/op\t    6848 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     176\t   1815780 ns/op\t  565985 B/op\t    3890 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      22\t  14016829 ns/op\t 2749686 B/op\t    6830 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     171\t   1719683 ns/op\t  566561 B/op\t    3896 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      19\t  13474778 ns/op\t 2749666 B/op\t    6844 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.invalid/experiment",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     159\t   1812614 ns/op\t  566376 B/op\t    3894 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      20\t  13703556 ns/op\t 2755514 B/op\t    6874 allocs/op",
+    "PASS"
+   ]
+  ],
+  "xmltext": [
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     187\t   1590214 ns/op\t  565736 B/op\t    3888 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      85\t   3592285 ns/op\t 1870270 B/op\t    4939 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     142\t   1953448 ns/op\t  566237 B/op\t    3893 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      84\t   3455408 ns/op\t 1866499 B/op\t    4924 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     188\t   1732110 ns/op\t  565370 B/op\t    3884 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      57\t   4827424 ns/op\t 1868554 B/op\t    4936 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     192\t   1594806 ns/op\t  565996 B/op\t    3891 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      99\t   3659453 ns/op\t 1862472 B/op\t    4912 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     195\t   1557092 ns/op\t  566299 B/op\t    3893 allocs/op",
+    "BenchmarkAdmission/complete-2       \t     100\t   4022821 ns/op\t 1865949 B/op\t    4918 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     193\t   1584899 ns/op\t  565900 B/op\t    3890 allocs/op",
+    "BenchmarkAdmission/complete-2       \t     100\t   3994384 ns/op\t 1862662 B/op\t    4913 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     187\t   1540331 ns/op\t  565638 B/op\t    3887 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      96\t   3216857 ns/op\t 1862267 B/op\t    4912 allocs/op",
+    "PASS"
+   ]
+  ],
+  "helium": [
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     182\t   1637144 ns/op\t  566048 B/op\t    3891 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      46\t   6712740 ns/op\t 5464919 B/op\t    4740 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     192\t   1592094 ns/op\t  565496 B/op\t    3886 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      46\t   6090630 ns/op\t 5465270 B/op\t    4742 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     180\t   1634046 ns/op\t  566280 B/op\t    3893 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      48\t   5828535 ns/op\t 5464877 B/op\t    4741 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     136\t   2041380 ns/op\t  565286 B/op\t    3884 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      54\t   5430039 ns/op\t 5465081 B/op\t    4741 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     183\t   1607256 ns/op\t  565373 B/op\t    3885 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      42\t   6588761 ns/op\t 5465196 B/op\t    4742 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     100\t   2940327 ns/op\t  566089 B/op\t    3892 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      55\t   5490597 ns/op\t 5465112 B/op\t    4741 allocs/op",
+    "PASS"
+   ],
+   [
+    "goos: linux",
+    "goarch: amd64",
+    "pkg: forge.local/research/xml",
+    "cpu: INTEL(R) XEON(R) PLATINUM 8573C",
+    "BenchmarkAdmission/policy-2         \t     145\t   1914514 ns/op\t  565874 B/op\t    3889 allocs/op",
+    "BenchmarkAdmission/complete-2       \t      50\t   5784205 ns/op\t 5464806 B/op\t    4740 allocs/op",
+    "PASS"
+   ]
+  ]
+ }
+}
