@@ -10,6 +10,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
 
 func TestReportFacts(t *testing.T) {
@@ -39,8 +41,12 @@ func TestReportFacts(t *testing.T) {
 		{Attributes: map[string]string{"name": ""}},
 		{Attributes: map[string]string{}},
 	}
-	got, problem := scanReport([]byte(input), true)
-	if problem != nil || !reflect.DeepEqual(got, want) {
+	r, problem := ctestreport.Parse([]byte(input))
+	if problem != nil {
+		t.Fatal(problem)
+	}
+	got := projectV1(r)
+	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("parsed facts = %#v, error = %#v, want %#v", got, problem, want)
 	}
 }
@@ -79,8 +85,8 @@ func TestMalformedAndUnsupportedXML(t *testing.T) {
 	}
 	for _, test := range inputs {
 		t.Run(test.label, func(t *testing.T) {
-			got, problem := scanReport([]byte(test.input), true)
-			if got != nil || problem == nil || problem.code != test.code {
+			got, problem := ctestreport.Parse([]byte(test.input))
+			if got != nil || problem == nil || problem.Code != test.code {
 				t.Fatalf("got facts %#v, diagnosis %#v; want %s and no facts", got, problem, test.code)
 			}
 		})
@@ -157,8 +163,8 @@ func FuzzScanReport(f *testing.F) {
 	}
 
 	f.Fuzz(func(t *testing.T, input []byte) {
-		cases, fullProblem := scanReport(input, true)
-		_, walkProblem := scanReport(input, false)
+		cases, fullProblem := ctestreport.Parse(input)
+		walkProblem := ctestreport.Validate(input)
 		if !reflect.DeepEqual(fullProblem, walkProblem) {
 			t.Fatalf("validation differs with projection: %#v, %#v", fullProblem, walkProblem)
 		}
@@ -168,7 +174,7 @@ func FuzzScanReport(f *testing.F) {
 			}
 			return
 		}
-		value := report{schemaVersion, cases}
+		value := report{schemaVersion, projectV1(cases)}
 		raw, err := json.Marshal(value)
 		if err != nil {
 			t.Fatal(err)
@@ -189,28 +195,28 @@ func BenchmarkReport(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
-	cases, problem := scanReport(raw, true)
+	cases, problem := ctestreport.Parse(raw)
 	if problem != nil {
-		b.Fatal(problem.message)
+		b.Fatal(problem.Message)
 	}
 	for _, task := range []struct {
 		name string
 		run  func() error
 	}{
 		{"Parse", func() error {
-			if _, problem := scanReport(raw, false); problem != nil {
-				return errors.New(problem.message)
+			if problem := ctestreport.Validate(raw); problem != nil {
+				return errors.New(problem.Message)
 			}
 			return nil
 		}},
 		{"Project", func() error {
-			if _, problem := scanReport(raw, true); problem != nil {
-				return errors.New(problem.message)
+			if _, problem := ctestreport.Parse(raw); problem != nil {
+				return errors.New(problem.Message)
 			}
 			return nil
 		}},
 		{"Serialize", func() error {
-			return json.NewEncoder(io.Discard).Encode(report{schemaVersion, cases})
+			return json.NewEncoder(io.Discard).Encode(report{schemaVersion, projectV1(cases)})
 		}},
 	} {
 		b.Run(task.name, func(b *testing.B) {

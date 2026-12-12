@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"encoding/xml"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -10,7 +11,48 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
+
+// Build the existing policy fixtures through the public report boundary.
+func fixture(t *testing.T, rows ...testcase) *ctestreport.Report {
+	t.Helper()
+	var buf bytes.Buffer
+	buf.WriteString("<r>")
+	for _, c := range rows {
+		buf.WriteString("<testcase")
+		for k, v := range c.Attributes {
+			fmt.Fprintf(&buf, " %s=\"", k)
+			xml.EscapeText(&buf, []byte(v))
+			buf.WriteString("\"")
+		}
+		buf.WriteString(">")
+		if c.Failure {
+			buf.WriteString("<failure/>")
+		}
+		if c.Skipped {
+			buf.WriteString("<skipped/>")
+		}
+		if c.Error {
+			buf.WriteString("<error/>")
+		}
+		for name, text := range map[string]*string{"system-out": c.SystemOut, "system-err": c.SystemErr} {
+			if text != nil {
+				buf.WriteString("<" + name + ">")
+				xml.EscapeText(&buf, []byte(*text))
+				buf.WriteString("</" + name + ">")
+			}
+		}
+		buf.WriteString("</testcase>")
+	}
+	buf.WriteString("</r>")
+	r, p := ctestreport.Parse(buf.Bytes())
+	if p != nil {
+		t.Fatal(p)
+	}
+	return r
+}
 
 func ran(name string) testcase {
 	return testcase{Attributes: map[string]string{"name": name, "status": "run"}}
@@ -32,16 +74,16 @@ func TestMandatoryCases(t *testing.T) {
 		{"skipped", testcase{Attributes: one.Attributes, Skipped: true}, "skipped"},
 		{"error", testcase{Attributes: one.Attributes, Error: true}, "error"},
 	} {
-		if got := tt.c.executionProblem(); got != tt.want {
+		if got := executionProblem(fixture(t, tt.c).At(0)); got != tt.want {
 			t.Errorf("%s: got %q", tt.label, got)
 		}
-		missing, p := selection.missingOracles([]testcase{tt.c}, []string{"cli"}, "")
+		missing, p := selection.missingOracles(fixture(t, tt.c), []string{"cli"}, "")
 		if p != nil || (len(missing) == 0) != (tt.want == "") {
 			t.Errorf("%s: missing %v, problem %v", tt.label, missing, p)
 		}
 	}
 	cases := []testcase{one, ran("unknown"), one, ran("fixtures")}
-	missing, p := selection.missingOracles(cases, []string{"absent", "fixtures", "cli", "another"}, "")
+	missing, p := selection.missingOracles(fixture(t, cases...), []string{"absent", "fixtures", "cli", "another"}, "")
 	if p != nil || !slices.Equal(missing, []string{"absent", "cli", "another"}) {
 		t.Fatalf("missing order %v, problem %v", missing, p)
 	}
@@ -49,9 +91,9 @@ func TestMandatoryCases(t *testing.T) {
 
 func TestStableEvidence(t *testing.T) {
 	selection := mustSelections(t)
-	cases, p := scanReport([]byte(`<r><testcase name="native"><system-out>old</system-out><system-err>keep</system-err></testcase>
+	cases, p := ctestreport.Parse([]byte(`<r><testcase name="native"><system-out>old</system-out><system-err>keep</system-err></testcase>
     <testcase name="" status="run"/><testcase name="native" status=""><failure/><skipped/><error/><system-out/><system-out>ignore</system-out></testcase>
-    <testcase name="native" status="run"/></r>`), true)
+    <testcase name="native" status="run"/></r>`))
 	if p != nil {
 		t.Fatal(p)
 	}
@@ -84,8 +126,8 @@ func TestPolicyPrecedence(t *testing.T) {
 		{[]testcase{errCase, out, ran("native")}, "truncated", "truncated"},
 		{[]testcase{other}, "missing_oracles", ""},
 	} {
-		got := selection.checkPolicy(tt.cases, selection.Release, "")
-		_, p := selection.projectEvidence(tt.cases, "")
+		got := selection.checkPolicy(fixture(t, tt.cases...), selection.Release, "")
+		_, p := selection.projectEvidence(fixture(t, tt.cases...), "")
 		if got == nil || got.code != tt.cli || (p == nil) != (tt.projection == "") || p != nil && p.code != tt.projection {
 			t.Errorf("got %v / %v, want %s / %s", got, p, tt.cli, tt.projection)
 		}
@@ -144,21 +186,82 @@ func FuzzMandatory(f *testing.F) {
 		c.Failure, c.Skipped, c.Error = markers&1 != 0, markers&2 != 0, markers&4 != 0
 		c.SystemOut = &text
 		required := []string{"cli"}
-		before, _ := json.Marshal(c)
-		got := selection.checkPolicy([]testcase{c}, required, "")
+		single := fixture(t, c)
+		before, _ := json.Marshal(projectV1(single))
+		got := selection.checkPolicy(single, required, "")
 		ok := status == "run" && markers&7 == 0 && !strings.Contains(text, truncation)
 		if (got == nil) != ok {
 			t.Fatalf("single result %v, want pass=%v", got, ok)
 		}
-		duplicated := []testcase{c, c}
+		duplicated := fixture(t, c, c)
 		if selection.checkPolicy(duplicated, required, "") == nil {
 			t.Fatal("duplicate accepted")
 		}
 		a, x := selection.projectEvidence(duplicated, "")
 		b, y := selection.projectEvidence(duplicated, "")
-		after, _ := json.Marshal(c)
+		after, _ := json.Marshal(projectV1(single))
 		if !bytes.Equal(before, after) || !reflect.DeepEqual(a, b) || !reflect.DeepEqual(x, y) {
 			t.Fatal("projection mutated facts or was nondeterministic")
 		}
 	})
+}
+
+func TestOrderedTruncation(t *testing.T) {
+	selection := mustSelections(t)
+	if strings.Count(truncation, "[") != 1 {
+		t.Fatal("matcher requires unique opening byte")
+	}
+	for _, channel := range []string{"system-out", "system-err"} {
+		wrap := func(s string) string { return "<" + channel + ">" + s + "</" + channel + ">" }
+		for i := 0; i <= len(truncation); i++ {
+			input := "<r><testcase name='native'>" + wrap("before[["+truncation[:i]) + wrap("") + wrap(truncation[i:]) + "</testcase></r>"
+			r, p := ctestreport.Parse([]byte(input))
+			if p != nil {
+				t.Fatal(p)
+			}
+			e := selection.checkPolicy(r, selection.Release, "")
+			_, v := selection.projectEvidence(r, "")
+			for _, problem := range []*policyError{e, v} {
+				if problem == nil || problem.code != "truncated" || problem.message != "native: truncated CTest "+channel {
+					t.Fatalf("%s split %d: %v", channel, i, problem)
+				}
+			}
+		}
+	}
+	a, b := truncation[:25], truncation[25:]
+	for _, body := range []string{
+		"<system-out>" + a + "</system-out><system-err>" + b + "</system-err>",
+		"<system-out>" + a + "</system-out></testcase><testcase name='native'><system-out>" + b + "</system-out>",
+		"<system-out><b/>" + truncation + "</system-out>",
+		"<p:system-out>" + truncation + "</p:system-out>",
+		"<system-out>" + a + "</system-out><system-out>!" + b + "</system-out>",
+	} {
+		r, p := ctestreport.Parse([]byte("<r xmlns:p='urn:n'><testcase name='native'>" + body + "</testcase></r>"))
+		if p != nil {
+			t.Fatal(p)
+		}
+		if _, e := selection.projectEvidence(r, ""); e != nil {
+			t.Fatal(e)
+		}
+	}
+}
+
+func TestTruncationCommands(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "streams.xml")
+	for _, channel := range []string{"system-out", "system-err"} {
+		for _, cut := range []int{0, 26} {
+			wrap := func(text string) string { return "<" + channel + ">" + text + "</" + channel + ">" }
+			input := "<r><testcase name='cli'>" + wrap("first"+truncation[:cut]) + wrap(truncation[cut:]) + "</testcase></r>"
+			if err := os.WriteFile(path, []byte(input), 0600); err != nil {
+				t.Fatal(err)
+			}
+			for _, mode := range []string{"--policy", "--evidence"} {
+				var out, stderr bytes.Buffer
+				exit := run([]string{mode, path}, &out, &stderr)
+				if exit != 1 || out.Len() != 0 || !strings.Contains(stderr.String(), "cli: truncated CTest "+channel) {
+					t.Fatalf("%s %s %d: exit %d, diagnostic %q", mode, channel, cut, exit, stderr.String())
+				}
+			}
+		}
+	}
 }

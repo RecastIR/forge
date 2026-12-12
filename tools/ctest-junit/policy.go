@@ -6,6 +6,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
 
 const truncation = "[This part of the test output was removed since it exceeds the threshold of "
@@ -44,29 +46,59 @@ func anonymous(i int) *policyError {
 	return &policyError{"missing_name", fmt.Sprintf("testcase[%d] is missing the 'name' attribute", i)}
 }
 
+// The marker contains just one '['. On mismatch the only possible
+// overlapping start is the current byte. Carry a partial match across
+// direct children of this channel only, without joining whole streams.
+func truncated(c ctestreport.Case, channel ctestreport.Channel) bool {
+	matched := 0
+	for stream := range c.Streams() {
+		if stream.Channel != channel {
+			continue
+		}
+		text := stream.Text
+		for len(text) > 0 {
+			if matched == 0 {
+				i := strings.IndexByte(text, truncation[0])
+				if i < 0 {
+					break
+				}
+				text = text[i:]
+			}
+			if text[0] == truncation[matched] {
+				matched++
+				if matched == len(truncation) {
+					return true
+				}
+				text = text[1:]
+			} else {
+				matched = 0
+			}
+		}
+	}
+	return false
+}
+
 // Check every occurrence, even one whose text is later overwritten. Python
 // finishes the truncation scan before requiring a name for this stream.
-func (selection selections) streams(cases []testcase, element string) (map[string]string, *policyError) {
+func (selection selections) streams(cases *ctestreport.Report, element string) (map[string]string, *policyError) {
 	selected := make(map[string]string)
 	var missing *policyError
-	for i, t := range cases {
-		name, ok := t.Attributes["name"]
+	for i, t := range cases.Cases() {
+		name, ok := t.Attribute("name")
 		if !ok && missing == nil {
 			missing = anonymous(i)
 		}
 
-		stream := t.SystemOut
-		if element == "system-err" {
-			stream = t.SystemErr
-		}
-		if stream == nil {
+		channel := ctestreport.Channel(element)
+		stream, present := t.First(channel)
+		if !present {
 			continue
 		}
-		if slices.Contains(selection.Native, name) && strings.Contains(*stream, truncation) {
+		if slices.Contains(selection.Native, name) && truncated(t, channel) {
 			return nil, &policyError{"truncated", name + ": truncated CTest " + element}
 		}
 		if slices.Contains(selection.Behavior, name) {
-			selected[name] = *stream
+			selected[name] = stream
 		}
 	}
 	if missing != nil {
@@ -75,8 +107,8 @@ func (selection selections) streams(cases []testcase, element string) (map[strin
 	return selected, nil
 }
 
-func (t testcase) executionProblem() string {
-	switch status, ok := t.Attributes["status"]; {
+func executionProblem(t ctestreport.Case) string {
+	switch status, ok := t.Attribute("status"); {
 	case !ok:
 		return "missing_status"
 	case status != "run":
@@ -91,10 +123,10 @@ func (t testcase) executionProblem() string {
 	return ""
 }
 
-func (selection selections) missingOracles(cases []testcase, required []string, root string) ([]string, *policyError) {
-	byName := make(map[string][]int, len(cases))
-	for i, t := range cases {
-		name := t.Attributes["name"]
+func (selection selections) missingOracles(cases *ctestreport.Report, required []string, root string) ([]string, *policyError) {
+	byName := make(map[string][]int, cases.Len())
+	for i, t := range cases.Cases() {
+		name, _ := t.Attribute("name")
 		byName[name] = append(byName[name], i)
 	}
 
@@ -106,8 +138,8 @@ func (selection selections) missingOracles(cases []testcase, required []string, 
 			missing = append(missing, name)
 			continue
 		}
-		t := cases[positions[0]]
-		if t.executionProblem() != "" {
+		t := cases.At(positions[0])
+		if executionProblem(t) != "" {
 			missing = append(missing, name)
 			continue
 		}
@@ -123,14 +155,14 @@ func (selection selections) missingOracles(cases []testcase, required []string, 
 			}
 			inventory = groups
 		}
-		if t.SystemOut == nil || validateLift(name, inventory[name], *t.SystemOut) != nil {
+		if text, ok := t.First(ctestreport.Stdout); !ok || validateLift(name, inventory[name], text) != nil {
 			missing = append(missing, name)
 		}
 	}
 	return missing, nil
 }
 
-func (selection selections) checkPolicy(cases []testcase, required []string, root string) *policyError {
+func (selection selections) checkPolicy(cases *ctestreport.Report, required []string, root string) *policyError {
 	missing, problem := selection.missingOracles(cases, required, root)
 	if problem != nil {
 		return problem
@@ -148,15 +180,15 @@ func (selection selections) checkPolicy(cases []testcase, required []string, roo
 	return nil
 }
 
-func (selection selections) projectEvidence(cases []testcase, root string) (evidence, *policyError) {
-	rows := make([]caseRow, len(cases))
-	for i, t := range cases {
-		name, ok := t.Attributes["name"]
+func (selection selections) projectEvidence(cases *ctestreport.Report, root string) (evidence, *policyError) {
+	rows := make([]caseRow, cases.Len())
+	for i, t := range cases.Cases() {
+		name, ok := t.Attribute("name")
 		if !ok {
 			return evidence{}, anonymous(i)
 		}
 		rows[i] = caseRow{name, nil, t.Failure, t.Skipped, t.Error}
-		if status, ok := t.Attributes["status"]; ok {
+		if status, ok := t.Attribute("status"); ok {
 			rows[i].status = &status
 		}
 	}
