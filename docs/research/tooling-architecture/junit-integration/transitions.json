@@ -1,17 +1,110 @@
 {
   "status": "proposal only, no successors approved or activated",
   "base": "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+  "decision_review": "0b5643d1d2a078a91acd0b8614d20b6bd30e8a12",
+  "decisions": "TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
+  "selection": {
+    "owner": "tools/ctest-junit/selections.json",
+    "python_loader": "tests/integration/ctest_selections.py",
+    "go_loader": "tools/ctest-junit/selections.go",
+    "generated_definitions_allowed": false
+  },
+  "deferred": [
+    "scoped immutable reuse investigation",
+    "producer delegation",
+    "retirement"
+  ],
+  "retain": "Python in-process callers, independent rereads, producer admission and aggregate verification",
   "unresolved": "null future digests require final source, reviewed predecessor and complete form projection",
   "preserve": "case, manifest, inputs, definitions, configurations, scope, limitations, observations, comparison policy, references, all original form obligations and associations except selected ID",
   "applicability": "Only this integrated base. Recompute for any drift. No fresh execution or support claim.",
   "stages": {
     "tool2d2": {
+      "reviews": [
+        "tool2d2s",
+        "tool2d2b",
+        "tool2d2g",
+        "tool2d2f"
+      ],
       "change": [
-        "tools/test-forge.sh",
         ".github/actions/native-test/action.yml",
         ".github/actions/presets-quality/action.yml",
         "Makefile",
         "tests/differential/test_coverage.py",
+        "tests/integration/lift_inventory.py",
+        "tests/integration/test_build.py",
+        "tools/ctest-junit/selections.go",
+        "tools/native_oracles.py",
+        "tools/test-forge.sh"
+      ],
+      "bind": [
+        ".github/actions/presets-quality/action.yml",
+        "CMakePresets.json",
+        "Makefile",
+        "cmake/workflow.py",
+        "tests/differential/test_coverage.py",
+        "tests/integration/ctest_selections.py",
+        "tests/integration/test_build.py",
+        "tools/build-ctest-junit.sh",
+        "tools/ctest-junit/lift.go",
+        "tools/ctest-junit/main.go",
+        "tools/ctest-junit/parse.go",
+        "tools/ctest-junit/policy.go",
+        "tools/ctest-junit/selections.go",
+        "tools/ctest-junit/selections.json",
+        "tools/ctest-junit/xml_compat.go",
+        "tools/go.mod"
+      ],
+      "evidence": [
+        "Darwin provisioning",
+        "adverse controls",
+        "aggregate",
+        "compatibility",
+        "concurrency",
+        "executable identity",
+        "filter",
+        "gate",
+        "installed cost",
+        "ordinary",
+        "producer",
+        "registration",
+        "replay",
+        "selection",
+        "trial"
+      ],
+      "prerequisite": "shared data consumed by both languages before any active Go authority",
+      "applies_to": "all listed contracts via changed whole-file bindings",
+      "to_sha256": null,
+      "to_form_sha256": null
+    }
+  },
+  "independent_reviews": {
+    "tool2d2s": {
+      "purpose": "canonical shared selection data and both loaders",
+      "change": [
+        "tools/native_oracles.py",
+        "tests/integration/lift_inventory.py",
+        "tools/ctest-junit/selections.go",
+        "tests/differential/test_coverage.py"
+      ],
+      "bind": [
+        "tools/ctest-junit/selections.json",
+        "tests/integration/ctest_selections.py",
+        "tools/ctest-junit/selections.go"
+      ],
+      "evidence": [
+        "selection",
+        "registration",
+        "producer",
+        "trial"
+      ]
+    },
+    "tool2d2b": {
+      "purpose": "build once and verify executable identity",
+      "change": [
+        "Makefile",
+        ".github/actions/native-test/action.yml",
+        ".github/actions/presets-quality/action.yml",
         "tests/integration/test_build.py"
       ],
       "bind": [
@@ -24,130 +117,46 @@
         "tools/go.mod",
         "tools/build-ctest-junit.sh",
         "Makefile",
-        "docs/research/tooling-architecture/junit-policy/selections.py",
         ".github/actions/presets-quality/action.yml",
-        "cmake/workflow.py",
-        "CMakePresets.json",
-        "tests/differential/test_coverage.py",
         "tests/integration/test_build.py"
       ],
       "evidence": [
-        "gate",
-        "filter",
-        "ordinary",
-        "compatibility",
-        "replay"
-      ],
-      "applies_to": "all listed contracts via changed whole-file binding",
-      "to_sha256": null,
-      "to_form_sha256": null
+        "Darwin provisioning",
+        "concurrency",
+        "executable identity",
+        "installed cost"
+      ]
     },
-    "tool2d3s": {
+    "tool2d2g": {
+      "purpose": "standalone native and Release gates",
       "change": [
-        "tools/native_oracles.py",
-        "tests/integration/lift_inventory.py",
-        "tools/ctest-junit/selections.go",
-        "tools/build-ctest-junit.sh",
+        "tools/test-forge.sh",
         "tests/differential/test_coverage.py"
       ],
       "bind": [
-        "tools/ctest-junit/selections.json",
-        "tests/integration/ctest_selections.py"
-      ],
-      "unbind": [
-        "docs/research/tooling-architecture/junit-policy/selections.py"
-      ],
-      "evidence": [
-        "selection",
-        "gate",
-        "filter",
-        "ordinary",
-        "trial",
-        "compatibility",
-        "replay"
-      ],
-      "applies_to": "all listed contracts via changed whole-file binding",
-      "to_sha256": null,
-      "to_form_sha256": null
-    },
-    "tool2d3p": {
-      "change": [
-        "tools/host_evidence.py",
-        ".github/workflows/ci.yml",
         "tests/differential/test_coverage.py"
       ],
-      "reviews": [
-        "tool2d3t",
-        "tool2d3h"
-      ],
-      "bind": [
-        "tools/ctest_projection.py",
-        ".github/workflows/ci.yml",
-        "tools/qualify-native-ctest.py",
-        "tests/integration/test_qualify_native_ctest.py",
-        "tests/differential/compare_hosts.py"
-      ],
       "evidence": [
+        "gate",
         "producer",
-        "trial",
-        "ordinary",
-        "compatibility",
-        "replay"
-      ],
-      "applies_to": "all listed contracts via changed whole-file binding",
-      "to_sha256": null,
-      "to_form_sha256": null
+        "adverse controls"
+      ]
     },
-    "tool2d4": {
+    "tool2d2f": {
+      "purpose": "CTest filter generation and transport",
       "change": [
-        "tools/native_oracles.py",
-        "tests/integration/lift_inventory.py",
+        "tools/test-forge.sh",
         "tests/differential/test_coverage.py"
       ],
-      "unbind": [
-        "tools/native_oracles.py"
+      "bind": [
+        "cmake/workflow.py",
+        "CMakePresets.json",
+        "tests/differential/test_coverage.py"
       ],
       "evidence": [
-        "zero live users",
-        "ordinary",
-        "gate",
         "filter",
-        "trial",
-        "compatibility",
-        "replay"
-      ],
-      "applies_to": "all listed contracts via changed whole-file binding",
-      "to_sha256": null,
-      "to_form_sha256": null
-    }
-  },
-  "independent_reviews": {
-    "tool2d3t": {
-      "change": [
-        "tools/qualify-native-ctest.py",
-        "tests/integration/test_qualify_native_ctest.py",
-        ".github/workflows/bench-native.yml",
-        "tools/ctest_projection.py"
-      ],
-      "evidence": [
-        "trial",
-        "replay"
-      ],
-      "directly_selected": [],
-      "rollback": "retain 3s callers until joint activation with 3p"
-    },
-    "tool2d3h": {
-      "change": [
-        "tests/differential/compare_hosts.py",
-        ".github/workflows/bench-native.yml",
-        "tools/ctest_projection.py"
-      ],
-      "evidence": [
-        "compatibility",
-        "replay"
-      ],
-      "directly_selected": [],
-      "rollback": "retain 3s callers until joint activation with 3p"
+        "registration"
+      ]
     }
   },
   "runtime": {
@@ -223,10 +232,6 @@
     "docs/research/cpu3e-memory-events/capture_linux.py": {
       "selected_count": 10,
       "base_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da"
-    },
-    "docs/research/tooling-architecture/junit-policy/selections.py": {
-      "selected_count": 0,
-      "base_sha256": "22ce334720d3b0faaa7f9d690d2415a116acc815a351ce7c55a4cc44483d2f93"
     },
     "runtime/CMakeLists.txt": {
       "selected_count": 10,
@@ -600,10 +605,6 @@
       "selected_count": 0,
       "base_sha256": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed"
     },
-    "tools/ctest_projection.py": {
-      "selected_count": 0,
-      "base_sha256": null
-    },
     "tools/go.mod": {
       "selected_count": 0,
       "base_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63"
@@ -778,27 +779,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.crossing-rejection.tool2d2.v1",
+          "proposed": "managed.crossing-rejection.tool2d2combined.v1",
           "rollback": "managed.crossing-rejection.a1cpu2.v2",
-          "source_count": 61
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.crossing-rejection.tool2d3s.v1",
-          "rollback": "managed.crossing-rejection.tool2d2.v1",
           "source_count": 62
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.crossing-rejection.tool2d3p.v1",
-          "rollback": "managed.crossing-rejection.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.crossing-rejection.tool2d4.v1",
-          "rollback": "managed.crossing-rejection.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -823,27 +806,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.exact-width.tool2d2.v1",
+          "proposed": "managed.exact-width.tool2d2combined.v1",
           "rollback": "managed.exact-width.a1cpu2.v2",
-          "source_count": 61
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.exact-width.tool2d3s.v1",
-          "rollback": "managed.exact-width.tool2d2.v1",
           "source_count": 62
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.exact-width.tool2d3p.v1",
-          "rollback": "managed.exact-width.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.exact-width.tool2d4.v1",
-          "rollback": "managed.exact-width.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -870,27 +835,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-and32mi.tool2d2.v1",
+          "proposed": "managed.memory-and32mi.tool2d2combined.v1",
           "rollback": "managed.memory-and32mi.a1cpu2.v2",
-          "source_count": 62
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.memory-and32mi.tool2d3s.v1",
-          "rollback": "managed.memory-and32mi.tool2d2.v1",
           "source_count": 63
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.memory-and32mi.tool2d3p.v1",
-          "rollback": "managed.memory-and32mi.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.memory-and32mi.tool2d4.v1",
-          "rollback": "managed.memory-and32mi.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -917,27 +864,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp32mi.tool2d2.v1",
+          "proposed": "managed.memory-cmp32mi.tool2d2combined.v1",
           "rollback": "managed.memory-cmp32mi.a1cpu2.v2",
-          "source_count": 62
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.memory-cmp32mi.tool2d3s.v1",
-          "rollback": "managed.memory-cmp32mi.tool2d2.v1",
           "source_count": 63
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.memory-cmp32mi.tool2d3p.v1",
-          "rollback": "managed.memory-cmp32mi.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.memory-cmp32mi.tool2d4.v1",
-          "rollback": "managed.memory-cmp32mi.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -964,27 +893,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp32mr.tool2d2.v1",
+          "proposed": "managed.memory-cmp32mr.tool2d2combined.v1",
           "rollback": "managed.memory-cmp32mr.a1cpu2.v2",
-          "source_count": 62
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.memory-cmp32mr.tool2d3s.v1",
-          "rollback": "managed.memory-cmp32mr.tool2d2.v1",
           "source_count": 63
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.memory-cmp32mr.tool2d3p.v1",
-          "rollback": "managed.memory-cmp32mr.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.memory-cmp32mr.tool2d4.v1",
-          "rollback": "managed.memory-cmp32mr.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1011,27 +922,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-cmp64mi32.tool2d2.v1",
+          "proposed": "managed.memory-cmp64mi32.tool2d2combined.v1",
           "rollback": "managed.memory-cmp64mi32.a1cpu2.v2",
-          "source_count": 62
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.memory-cmp64mi32.tool2d3s.v1",
-          "rollback": "managed.memory-cmp64mi32.tool2d2.v1",
           "source_count": 63
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.memory-cmp64mi32.tool2d3p.v1",
-          "rollback": "managed.memory-cmp64mi32.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.memory-cmp64mi32.tool2d4.v1",
-          "rollback": "managed.memory-cmp64mi32.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1058,27 +951,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.memory-or32rm.tool2d2.v1",
+          "proposed": "managed.memory-or32rm.tool2d2combined.v1",
           "rollback": "managed.memory-or32rm.a1cpu2.v2",
-          "source_count": 62
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.memory-or32rm.tool2d3s.v1",
-          "rollback": "managed.memory-or32rm.tool2d2.v1",
           "source_count": 63
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.memory-or32rm.tool2d3p.v1",
-          "rollback": "managed.memory-or32rm.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.memory-or32rm.tool2d4.v1",
-          "rollback": "managed.memory-or32rm.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1104,27 +979,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.prior-store.tool2d2.v1",
+          "proposed": "managed.prior-store.tool2d2combined.v1",
           "rollback": "managed.prior-store.a1cpu2.v2",
-          "source_count": 61
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.prior-store.tool2d3s.v1",
-          "rollback": "managed.prior-store.tool2d2.v1",
           "source_count": 62
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.prior-store.tool2d3p.v1",
-          "rollback": "managed.prior-store.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.prior-store.tool2d4.v1",
-          "rollback": "managed.prior-store.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1150,27 +1007,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.rep-progress.tool2d2.v1",
+          "proposed": "managed.rep-progress.tool2d2combined.v1",
           "rollback": "managed.rep-progress.a1cpu2.v2",
-          "source_count": 61
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.rep-progress.tool2d3s.v1",
-          "rollback": "managed.rep-progress.tool2d2.v1",
           "source_count": 62
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.rep-progress.tool2d3p.v1",
-          "rollback": "managed.rep-progress.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.rep-progress.tool2d4.v1",
-          "rollback": "managed.rep-progress.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1195,27 +1034,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "managed.scalar-faults.tool2d2.v1",
+          "proposed": "managed.scalar-faults.tool2d2combined.v1",
           "rollback": "managed.scalar-faults.a1cpu2.v2",
-          "source_count": 61
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "managed.scalar-faults.tool2d3s.v1",
-          "rollback": "managed.scalar-faults.tool2d2.v1",
           "source_count": 62
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "managed.scalar-faults.tool2d3p.v1",
-          "rollback": "managed.scalar-faults.tool2d3s.v1",
-          "source_count": 67
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "managed.scalar-faults.tool2d4.v1",
-          "rollback": "managed.scalar-faults.tool2d3p.v1",
-          "source_count": 66
         }
       ]
     },
@@ -1239,27 +1060,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.flag_add.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.flag_add.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.flag_add.a1cpu2.v1",
-          "source_count": 57
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.flag_add.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.flag_add.tool2d2.v1",
           "source_count": 58
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.flag_add.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.flag_add.tool2d3s.v1",
-          "source_count": 63
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.flag_add.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.flag_add.tool2d3p.v1",
-          "source_count": 62
         }
       ]
     },
@@ -1287,27 +1090,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.imul_immediate.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.imul_immediate.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
-          "source_count": 69
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.imul_immediate.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.imul_immediate.tool2d2.v1",
           "source_count": 70
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.imul_immediate.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.imul_immediate.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.imul_immediate.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.imul_immediate.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1335,27 +1120,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
-          "source_count": 70
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.memory_and32mi.tool2d2.v1",
           "source_count": 71
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.memory_and32mi.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.memory_and32mi.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1383,27 +1150,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
-          "source_count": 70
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mi.tool2d2.v1",
           "source_count": 71
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mi.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mi.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1431,27 +1180,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
-          "source_count": 70
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mr.tool2d2.v1",
           "source_count": 71
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mr.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp32mr.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1479,27 +1210,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
-          "source_count": 70
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp64mi32.tool2d2.v1",
           "source_count": 71
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp64mi32.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.memory_cmp64mi32.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1527,27 +1240,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
-          "source_count": 70
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.memory_or32rm.tool2d2.v1",
           "source_count": 71
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.memory_or32rm.tool2d3s.v1",
-          "source_count": 75
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.memory_or32rm.tool2d3p.v1",
-          "source_count": 74
         }
       ]
     },
@@ -1575,27 +1270,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.observe_add_byte.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.observe_add_byte.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.observe_add_byte.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1623,27 +1300,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ah.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ah.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ah.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1671,27 +1330,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ax.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ax.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_ax.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1719,27 +1360,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_eax.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_eax.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.observe_mov_eax.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1767,27 +1390,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.observe_shr_dword.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.observe_shr_dword.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.observe_shr_dword.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1813,27 +1418,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_alias.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_alias.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_alias.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_alias.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_alias.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_alias.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_alias.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_alias.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1859,27 +1446,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_carry_borrow.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_carry_borrow.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_carry_borrow.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1905,27 +1474,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_flag_preserve.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_flag_preserve.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_flag_preserve.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1951,27 +1502,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_join.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_join.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_join.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_join.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_join.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_join.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_join.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_join.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -1997,27 +1530,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_shift.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_shift.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_shift.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_shift.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_shift.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_shift.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_shift.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_shift.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -2043,27 +1558,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.sequence_stack.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.sequence_stack.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
-          "source_count": 58
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.sequence_stack.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.sequence_stack.tool2d2.v1",
           "source_count": 59
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.sequence_stack.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.sequence_stack.tool2d3s.v1",
-          "source_count": 64
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.sequence_stack.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.sequence_stack.tool2d3p.v1",
-          "source_count": 63
         }
       ]
     },
@@ -2088,27 +1585,9 @@
       "transitions": [
         {
           "stage": "tool2d2",
-          "proposed": "ordinary.arithmetic.shift_dword.tool2d2.v1",
+          "proposed": "ordinary.arithmetic.shift_dword.tool2d2combined.v1",
           "rollback": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
-          "source_count": 57
-        },
-        {
-          "stage": "tool2d3s",
-          "proposed": "ordinary.arithmetic.shift_dword.tool2d3s.v1",
-          "rollback": "ordinary.arithmetic.shift_dword.tool2d2.v1",
           "source_count": 58
-        },
-        {
-          "stage": "tool2d3p",
-          "proposed": "ordinary.arithmetic.shift_dword.tool2d3p.v1",
-          "rollback": "ordinary.arithmetic.shift_dword.tool2d3s.v1",
-          "source_count": 63
-        },
-        {
-          "stage": "tool2d4",
-          "proposed": "ordinary.arithmetic.shift_dword.tool2d4.v1",
-          "rollback": "ordinary.arithmetic.shift_dword.tool2d3p.v1",
-          "source_count": 62
         }
       ]
     }

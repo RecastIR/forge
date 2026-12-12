@@ -8,9 +8,12 @@ The [TOOL.2b reader](junit-reader/README.md) supplies typed testcase facts.
 [TOOL.2c](junit-policy/README.md) evaluates experimental mandatory-oracle
 policy and CI.5 results in Go. Python owns all active gates.
 
-[TOOL.2d.1](junit-integration/README.md) proposes build-once integration,
-caller boundaries and reviewable qualification transitions. TOOL-D13 through
-TOOL-D18 await maintainer disposition.
+The maintainer accepted [TOOL-D13 through TOOL-D18](junit-integration/decisions.md)
+at [TOOL.2d.1 revision 0b5643d1](https://github.com/RecastIR/forge/commit/0b5643d1d2a078a91acd0b8614d20b6bd30e8a12)
+with a sequencing amendment. [TOOL.2d.2](junit-integration/decisions.md#implementation-roadmap)
+establishes shared declarative selections before any active Go transition.
+Provisioning, gates and filters receive separate reviews. No activation or
+native allocation is authorized. [Research bundle](junit-integration/README.md)
 
 **Architectural decisions accepted December 10, 2026.** The maintainer approved TOOL-D01 through TOOL-D12 within their documented scopes, conditions and exclusions. TOOL.1 has an accepted scope for developer offline replay using the existing Go module. Slot A remains available independently for A1’s zlib PE inventory. The most consequential migration cost is changing an observer's source identity and re-establishing its evidence. Changing the interpreter is a much smaller decision.
 

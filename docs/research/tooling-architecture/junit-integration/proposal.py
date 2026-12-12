@@ -21,12 +21,13 @@ COMPARE = "tests/differential/compare_hosts.py"
 CI = ".github/workflows/ci.yml"
 BENCH = ".github/workflows/bench-native.yml"
 SELECTIONS = "tools/ctest-junit/selections.json"
-GENERATOR = HERE.parent.relative_to(ROOT).as_posix() + "/junit-policy/selections.py"
+GO_LOADER = "tools/ctest-junit/selections.go"
+BUILDER = "tools/build-ctest-junit.sh"
 LOADER = "tests/integration/ctest_selections.py"
 TRIAL_TEST = "tests/integration/test_qualify_native_ctest.py"
 BUILD_TEST = "tests/integration/test_build.py"
 COVERAGE_TEST = "tests/differential/test_coverage.py"
-ADAPTER = "tools/ctest_projection.py"
+REVIEWED = "0b5643d1d2a078a91acd0b8614d20b6bd30e8a12"
 
 
 def proposal(base):
@@ -37,48 +38,45 @@ def proposal(base):
     production = sorted(p for p in footprint["candidate_sources"] if not p.endswith("_test.go"))
     for path, digest in footprint["candidate_sources"].items():
         assert_equal(digest, prior["verify_path"](base, path))
-    stages = {
-        "tool2d2": dict(change=[SHELL, NATIVE, PRESETS, "Makefile", COVERAGE_TEST, BUILD_TEST],
-                        bind=production + ["tools/go.mod", "tools/build-ctest-junit.sh", "Makefile",
-                                           GENERATOR, PRESETS, "cmake/workflow.py", "CMakePresets.json",
-                                           COVERAGE_TEST, BUILD_TEST],
-                        evidence=["gate", "filter", "ordinary", "compatibility", "replay"]),
-        "tool2d3s": dict(change=[ORACLE, LIFT, "tools/ctest-junit/selections.go", "tools/build-ctest-junit.sh",
-                                 COVERAGE_TEST],
-                         bind=[SELECTIONS, LOADER], unbind=[GENERATOR],
-                         evidence=["selection", "gate", "filter", "ordinary", "trial", "compatibility", "replay"]),
-        "tool2d3p": dict(change=[HOST, CI, COVERAGE_TEST], reviews=["tool2d3t", "tool2d3h"],
-                         bind=[ADAPTER, CI, TRIAL, TRIAL_TEST, COMPARE],
-                         evidence=["producer", "trial", "ordinary", "compatibility", "replay"]),
-        "tool2d4": dict(change=[ORACLE, LIFT, COVERAGE_TEST],
-                        unbind=[ORACLE], evidence=["zero live users", "ordinary", "gate", "filter",
-                                                  "trial", "compatibility", "replay"]),
-    }
+    # Four independent reviews contribute to one prospective activation.
+    # selections.go becomes the embedded data loader at the same path.
     reviews = {
-        "tool2d3t": dict(change=[TRIAL, TRIAL_TEST, BENCH, ADAPTER], evidence=["trial", "replay"]),
-        "tool2d3h": dict(change=[COMPARE, BENCH, ADAPTER], evidence=["compatibility", "replay"]),
+        "tool2d2s": dict(purpose="canonical shared selection data and both loaders",
+                         change=[ORACLE, LIFT, GO_LOADER, COVERAGE_TEST],
+                         bind=[SELECTIONS, LOADER, GO_LOADER],
+                         evidence=["selection", "registration", "producer", "trial"]),
+        "tool2d2b": dict(purpose="build once and verify executable identity",
+                         change=["Makefile", NATIVE, PRESETS, BUILD_TEST],
+                         bind=production + ["tools/go.mod", BUILDER, "Makefile", PRESETS, BUILD_TEST],
+                         evidence=["Darwin provisioning", "concurrency", "executable identity", "installed cost"]),
+        "tool2d2g": dict(purpose="standalone native and Release gates",
+                         change=[SHELL, COVERAGE_TEST], bind=[COVERAGE_TEST],
+                         evidence=["gate", "producer", "adverse controls"]),
+        "tool2d2f": dict(purpose="CTest filter generation and transport",
+                         change=[SHELL, COVERAGE_TEST], bind=["cmake/workflow.py", "CMakePresets.json", COVERAGE_TEST],
+                         evidence=["filter", "registration"]),
     }
-    # A conservative common extension for the ordinary and managed observers.
-    for step in stages.values():
-        step["applies_to"] = "all listed contracts via changed whole-file binding"
-        step["to_sha256"] = None
-        step["to_form_sha256"] = None
+
+    def combined(field):
+        return sorted({item for review in reviews.values() for item in review[field]})
+
+    stage = dict(reviews=list(reviews), change=combined("change"), bind=combined("bind"),
+                 evidence=sorted({*combined("evidence"), "ordinary", "aggregate", "compatibility", "replay"}),
+                 prerequisite="shared data consumed by both languages before any active Go authority",
+                 applies_to="all listed contracts via changed whole-file bindings",
+                 to_sha256=None, to_form_sha256=None)
     sources = set(footprint["active_source_sha256"])
-    paths = sources | {INVENTORY, "tests/differential/qualification_evidence.py",
-                       "tools/build-shared-scalar.sh", BENCH}
-    paths.update(p for s in stages.values() for k in ("change", "bind") for p in s.get(k, []))
+    paths = sources | set(stage["change"]) | set(stage["bind"]) | {
+        TRIAL, TRIAL_TEST, COMPARE, BENCH, CI, "tools/build-shared-scalar.sh",
+    }
     bindings = {}
     for path in sorted(paths):
-        present = (ROOT / path).is_file()
-        if not present and path not in {SELECTIONS, LOADER, ADAPTER, "tools/build-ctest-junit.sh"}:
-            raise ValueError(f"missing transition input {path}")
+        planned = path in {SELECTIONS, LOADER, BUILDER}
+        if planned and (ROOT / path).exists():
+            raise ValueError(f"reassess proposed input already present at {path}")
         bindings[path] = dict(selected_count=sum(path in c["sources"] for c in active.values()),
-                              base_sha256=prior["verify_path"](base, path) if present else None)
-    for review in reviews.values():
-        if any(bindings[path]["selected_count"] for path in review["change"]):
-            raise ValueError("independent review now changes a bound file")
-        review["directly_selected"] = []
-        review["rollback"] = "retain 3s callers until joint activation with 3p"
+                              base_sha256=None if planned else prior["verify_path"](base, path))
+
     rows = []
     for entry in footprint["selected"]:
         name = entry["id"]
@@ -88,34 +86,34 @@ def proposal(base):
         scope = set(contract["sources"])
         if not {SHELL, ORACLE, LIFT, INVENTORY, NATIVE, HOST}.issubset(scope):
             raise ValueError(f"reassess the shared observer scope for {name}")
-        chain = []
-        previous = name
-        for tag, stage in stages.items():
-            if not scope.intersection(stage["change"]):
-                raise ValueError(f"{name} no longer shares the {tag} change")
-            successor = name.rsplit(".", 2)[0] + "." + tag + ".v1"
-            if successor in contracts:
-                raise ValueError(f"existing successor {successor}")
-            scope.update(stage.get("bind", []))
-            scope.difference_update(stage.get("unbind", []))
-            chain.append(dict(stage=tag, proposed=successor, rollback=previous, source_count=len(scope)))
-            previous = successor
+        # The earlier split proposal was never active. Roll back directly to
+        # the actual selected object and distinguish the new scope by name.
+        successor = name.rsplit(".", 2)[0] + ".tool2d2combined.v1"
+        if successor in contracts:
+            raise ValueError(f"existing successor {successor}")
+        scope.update(stage["bind"])
+        if not set(stage["change"]).issubset(scope):
+            raise ValueError(f"unbound change for {name}")
+        transition = dict(stage="tool2d2", proposed=successor, rollback=name, source_count=len(scope))
         rows.append(dict(selected=name, from_sha256=entry["contract_sha256"], case=entry["case"],
                          forms=forms, observations=contract["observations"],
                          comparison_policy=contract["comparison_policy"],
                          configurations=sorted(contract["definition"]["configurations"]),
                          family="managed" if entry["case"].startswith("managed/") else "ordinary",
-                         transitions=chain))
+                         transitions=[transition]))
     assert_equal(sorted({f for r in rows for f in r["forms"]}), footprint["forms_to_review_at_authority_cutover"])
-    for tag in stages:
-        ids = [t["proposed"] for r in rows for t in r["transitions"] if t["stage"] == tag]
-        assert_equal(len(set(ids)), len(rows))
+    assert_equal(len({r["transitions"][0]["proposed"] for r in rows}), len(rows))
     return dict(status="proposal only, no successors approved or activated", base=footprint["base"],
+                decision_review=REVIEWED, decisions="TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
+                selection=dict(owner=SELECTIONS, python_loader=LOADER, go_loader=GO_LOADER,
+                               generated_definitions_allowed=False),
+                deferred=["scoped immutable reuse investigation", "producer delegation", "retirement"],
+                retain="Python in-process callers, independent rereads, producer admission and aggregate verification",
                 unresolved="null future digests require final source, reviewed predecessor and complete form projection",
                 preserve="case, manifest, inputs, definitions, configurations, scope, limitations, observations, "
                          "comparison policy, references, all original form obligations and associations except selected ID",
                 applicability="Only this integrated base. Recompute for any drift. No fresh execution or support claim.",
-                stages=stages, independent_reviews=reviews,
+                stages={"tool2d2": stage}, independent_reviews=reviews,
                 runtime=dict(toolchain="go1.27.4", compiler_distribution_sha256=None, binary_sha256=None,
                              report_sha256=None, configured_inventory_sha256=None, producer_revision=None,
                              receipt="resolve for each authorized platform, role, run and attempt"),
