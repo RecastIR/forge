@@ -126,3 +126,51 @@ func decodeArguments(raw jsontext.Value, out *[]string) error {
 	}
 	return nil
 }
+
+// Python's decoder accepts bare NaN and infinities. On a syntax rejection,
+// quote only whole non-finite tokens outside strings to let the same policy
+// identify the failed numeric property. The result is never admissible.
+func quoteNonfinite(data []byte) ([]byte, bool) {
+	const delimiters = "[]{}:, \t\r\n"
+	var quoted []byte
+	start := 0
+	for i := 0; i < len(data); {
+		switch {
+		case data[i] == '"':
+			i++
+			for i < len(data) {
+				c := data[i]
+				i++
+				if c == '"' {
+					break
+				}
+				if c == '\\' {
+					i++
+				}
+			}
+		case bytes.IndexByte([]byte(delimiters), data[i]) >= 0:
+			i++
+		default:
+			end := i + 1
+			for end < len(data) && data[end] != '"' && bytes.IndexByte([]byte(delimiters), data[end]) < 0 {
+				end++
+			}
+			switch string(data[i:end]) {
+			case "NaN", "Infinity", "-Infinity":
+				if len(quoted)+len(data)-start+2 > maxConfiguredBytes {
+					return nil, false
+				}
+				quoted = append(quoted, data[start:i]...)
+				quoted = append(quoted, '"')
+				quoted = append(quoted, data[i:end]...)
+				quoted = append(quoted, '"')
+				start = end
+			}
+			i = end
+		}
+	}
+	if quoted == nil {
+		return nil, false
+	}
+	return append(quoted, data[start:]...), true
+}

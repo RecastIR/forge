@@ -50,6 +50,7 @@ func TestConfiguredCommands(t *testing.T) {
 		{`"value":95}`, `"value":95},{"name":"TIMEOUT","value":95}`, "duplicate process inventory key"},
 		{"95", `"95"`, "invalid scheduling"}, {"77", "true", "invalid scheduling"},
 		{"95", "null", "invalid scheduling"}, {"95", "95.0001", "invalid scheduling"},
+		{"95", "NaN", "invalid scheduling"}, {"95", "Infinity", "invalid scheduling"}, {"95", "-Infinity", "invalid scheduling"},
 		{"RESOURCE_LOCK", "OTHER", "invalid scheduling"}, {"fixtures/Release", "fixtures/Debug", "wrong process fixture"},
 		{"-arch", "-architecture", "wrong native CTest command"}, {"arm64", "x86_64", "wrong native CTest command"},
 		{"/llvm/opt", "/llvm/../llvm/opt", "wrong native CTest command"}, {"--sdk", "--sdk2", "wrong native CTest command"},
@@ -97,6 +98,34 @@ func TestInvalidJSON(t *testing.T) {
 		if err := checkJSON([]byte(input), 64, "test"); err == nil {
 			t.Errorf("accepted %q", input)
 		}
+	}
+}
+
+func TestInventoryDiagnostics(t *testing.T) {
+	for _, tc := range []struct{ raw, want string }{
+		{`{}`, "'tests'"},
+		{`{"tests":null}`, "'NoneType' object is not iterable"},
+		{`{"tests":[{}]}`, "'name'"},
+		{`{"tests":[1]}`, "'int' object is not subscriptable"},
+		{`{"tests":["abc"]}`, "string indices must be integers, not 'str'"},
+		{`{"tests":[`, "Expecting value: line 1 column 11 (char 10)"},
+		{`{"tests": []}x`, "Extra data: line 1 column 14 (char 13)"},
+		{strings.Replace(releaseRegistration, `"command":`, `"command":null,"ignored":`, 1), "'NoneType' object is not iterable"},
+		{strings.Replace(releaseRegistration, `"properties":`, `"properties":null,"ignored":`, 1), "'NoneType' object is not iterable"},
+	} {
+		if _, err := checkRelease(tc.raw); err == nil || err.Error() != tc.want {
+			t.Errorf("expected %q, got %v", tc.want, err)
+		}
+	}
+	// Recovering a numeric field diagnostic must never accept invalid
+	// constants, even if they occur only in unrelated metadata.
+	invalid := strings.Replace(releaseRegistration, `"tests"`, `"ignored":NaN,"tests"`, 1)
+	if _, err := checkRelease(invalid); err == nil {
+		t.Error("accepted invalid JSON after diagnostic recovery")
+	}
+	quoted := strings.Replace(releaseRegistration, `"tests"`, `"ignored":"\" NaN Infinity","tests"`, 1)
+	if _, err := checkRelease(quoted); err != nil {
+		t.Fatal(err)
 	}
 }
 

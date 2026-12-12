@@ -110,8 +110,19 @@ func configure(data []byte, preset string, required, liftGroups []string) (map[s
 		return nil, fmt.Errorf("%w: configured inventory exceeds %d bytes", errLimit, maxConfiguredBytes)
 	}
 	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
-	if err := checkJSON(data, 64, "configured inventory"); err != nil {
-		return nil, err
+	invalid := checkJSON(data, 64, "configured inventory")
+	if invalid != nil {
+		if errors.Is(invalid, errLimit) || errors.Is(invalid, duplicateKey) {
+			return nil, invalid
+		}
+		// Recover only the field-specific diagnostic for Python's non-JSON
+		// constants. The original failure remains binding even if a constant
+		// occurs in ignored metadata and all policy checks otherwise pass.
+		var found bool
+		data, found = quoteNonfinite(data)
+		if !found || checkJSON(data, 64, "configured inventory") != nil {
+			return nil, invalid
+		}
 	}
 	rows, err := configuredRows(data, preset, required, liftGroups)
 	if err != nil {
@@ -124,7 +135,14 @@ func configure(data []byte, preset string, required, liftGroups []string) (map[s
 			return nil, err
 		}
 	}
-	return configuredProcesses(rows, config, preset)
+	commands, err := configuredProcesses(rows, config, preset)
+	if err != nil {
+		return nil, err
+	}
+	if invalid != nil {
+		return nil, invalid
+	}
+	return commands, nil
 }
 
 func configuredRows(data []byte, preset string, required, liftGroups []string) (map[string]registration, error) {
@@ -143,9 +161,13 @@ func configuredRows(data []byte, preset string, required, liftGroups []string) (
 
 	var tests []*registration
 	if err := json.Unmarshal(input.Tests, &tests); err != nil {
-		var e *json.SemanticError
-		if errors.As(err, &e) && len(e.JSONValue) > 0 {
-			return nil, indexError(e.JSONValue)
+		var raw []jsontext.Value
+		if json.Unmarshal(input.Tests, &raw) == nil {
+			for _, row := range raw {
+				if row.Kind() != '{' {
+					return nil, indexError(row)
+				}
+			}
 		}
 		return nil, errors.New("invalid configured CTest inventory")
 	}
