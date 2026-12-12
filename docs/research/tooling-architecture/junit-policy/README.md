@@ -1,5 +1,7 @@
 # TOOL.2c · Experimental native-oracle policy
 
+[TOOL.2c.1 inventory reproductions and D04 review](inventory-failures.md)
+
 The existing CTest reader now has an opt-in mandatory gate and evidence
 projection. Python remains the sole active authority. These commands do
 not perform producer admission, CI qualification or a native test run.

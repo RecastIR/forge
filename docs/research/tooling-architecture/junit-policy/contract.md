@@ -80,3 +80,30 @@ separately. Passed-case counts already require nonnegative integers.
 identifies the report, zero-based occurrence and absent name attribute at
 the operation that needs it. Keep original Python errors in the replay.
 Preserve exact success, filter, missing-oracle and truncation CLI bytes.
+
+## D04 — Canonical inventory failure classification
+
+**Proposed, pending explicit maintainer acceptance.** The canonical lift
+inventory is qualification configuration. When an operation reaches a
+selected lift group with exactly one successful testcase, acquire and
+validate the canonical inventory as a whole. The first eligible group
+loads the file and subsequent groups share the validated inventory for
+that invocation.
+
+If the inventory cannot be acquired or validated, return `lift_inventory`
+with diagnostic kind `input_access`, exit 3 and empty stdout. If the
+inventory is valid, an invalid lift observation contributes the affected
+group to the ordered missing-oracle list. Filters, parser-only reads,
+Release policy and native operations with no eligible lift groups complete
+their own checks without opening the file.
+
+After report access and XML parsing, native policy computes missing
+oracles before validating streams. A required inventory failure therefore
+wins before truncation, anonymous names or ordinary missing results.
+Evidence checks names and streams before missing oracles. An earlier
+name or stream defect can win and still leaves stdout empty. For both
+paths, the [reproductions](inventory-failures.md) specify the differences
+from Python for inaccessible files, malformed definitions and compound
+failures. Any acceptance applies to the shadow candidate and those
+reproduced differences. TOOL.2d must review caller expectations before
+changing qualification authority.

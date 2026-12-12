@@ -28,40 +28,51 @@ reinterpreted as the shadow executable.
 
 ## Proposed transition, subject to separate approval
 
-1. Refresh integrated main, including any application-track changes.
-   Review every Dev, Sanitize and Release producer, trial/host comparison,
-   producer verification and aggregate caller. Verify D01 against each
-   supported CTest version, host and configuration, including namespaces,
-   encodings and failure reports. Inventory any consumer of Python exception
-   text, argparse output or in-process functions. Obtain owner disposition
-   for the deliberate diagnostic and fixture-count differences at cutover.
-2. Establish a single selection owner. Promote the reviewed Go definitions
-   and retire the temporary generator when all active readers use them.
-   Keep group registration and test execution consistent with the single
-   CI.5 inventory. Retain producer-side in-memory checks and independent
-   references. Maintain Python ownership of configured inventory, every
-   executed status, deterministic nonempty stdout and aggregate evidence.
-   Define a reviewed adapter for Python callers to consume the complete
-   projection, including failure and partial-output handling, before
-   switching any caller.
-3. Review the source closure of the build-once executable, compiler,
-   module, parser, policy, inventory, caller adapters and active producer.
-   Name successors for every affected selected contract and reconcile
-   referring forms (29 at this base) with the protected baseline reviewer.
-   Preserve every original contract, intermediate identity and failed
-   capture. Recompute the dynamic inventories and historical replay.
-   Never substitute new source hashes for earlier identities.
-4. Obtain separate runner authorization for real native Dev, Sanitize and
-   Release gates, trial and supported host comparison, independent
-   references and aggregate qualification. Compare new evidence against
-   pinned behavior and adverse controls. Confirm resource budgets, offline
-   tool availability and actual callers on each supported platform.
-5. Switch only approved callers with their corresponding reviewed evidence.
-   On drift, missing prerequisites or a failed gate, restore the last
-   qualified Python caller and its matching contract selection together.
-   Preserve both outcomes. Never silently retry a rejected report through
-   a weaker gate. Retire the old report path and the facts adapter only
-   after zero live consumers, successful replay, rollback review and
-   qualification-owner sign-off. Preserve the historical source objects.
+1. Refresh integrated main and inventory every active caller. Verify D01
+   against each supported CTest version, host and configuration, including
+   namespaces, encodings and failure reports. Before any caller changes,
+   trace D02, the fixture-count rule and D04 through shell status handling,
+   stderr retention, Python exception handlers and aggregate results.
+   Compare exit 1 and exit 3 handling, empty stdout on rejection and the
+   different policy and evidence precedence for name, stream and inventory
+   failures. D04 requires explicit acceptance before this review proceeds
+   to an authority change. [Inventory controls](inventory-failures.md)
 
-This proposal authorizes no transition, native allocation or workflow change.
+2. Review the consumer categories independently.
+
+   | Consumer | Cutover evidence required |
+   | --- | --- |
+   | Standalone native and Release gates | Run the build-once command against actual Dev, Sanitize and Release reports. Check per-stage exit/diagnostic handling, offline tool availability, complete gating and rejected-report retention. Compare the same adverse and retained inputs under both policies. |
+   | CTest filter generation | Check exact native and Release filter bytes, final LF, shell escaping and the actual selected CTest inventory. Verify lazy operation when the lift inventory is inaccessible. |
+   | In-process Python projection consumers | Review trial measurement/reread and host comparison independently. Exercise a proposed adapter's full projection decoding, exception/status handling, timeout, path selection and empty stdout on failure. Measure end-to-end Python caller time and memory with a Go child on representative accepted and rejected reports. Standalone Go timings establish only the standalone invocation advantage. |
+   | Python producer admission and aggregate verification | Trace configured inventory, deterministic stdout, exact executed-test admission, independent references and aggregate qualification before switching any upstream consumer. Verify record and verification paths still exercise the pinned Python producer contract. Treat any producer migration as a separate authority decision. |
+
+3. Review the source closure before proposing an active switch. Bind the
+   build-once executable, compiler, module, parser, policy, inventory,
+   caller adapters and active producer. Name successors for the affected
+   selected contracts and reconcile referring forms with the protected
+   baseline reviewer. Preserve original contracts, intermediate identities
+   and failed captures. Recompute dynamic inventories and historical
+   replay. Obtain separate runner authorization for native Dev, Sanitize
+   and Release gates, trial and supported host comparison, independent
+   references and aggregate qualification.
+
+4. Stage independently reviewable changes. First qualify and switch the
+   standalone native and Release gate callers, with filter generation a
+   separately reviewed exact-selection change. Evaluate in-process
+   projection migration in a later change using caller-level compatibility
+   and measured cost. Establish a single selection owner and retire the
+   temporary generator only after its active users have moved and CTest
+   registration and producer validation still agree. Retain Python
+   producer admission and aggregate verification through these stages.
+
+5. Pair each approved caller switch with its reviewed evidence and rollback
+   path. On drift, missing prerequisites or a failed gate, restore the
+   last qualified Python caller and its matching contract selection
+   together and preserve both outcomes. Require an explicit rollback
+   decision before evaluating a rejected report again. Retire the old
+   report path and facts adapter after zero live consumers, successful
+   replay, rollback review and qualification-owner sign-off. Preserve
+   historical source objects.
+
+This is a proposal for separately authorized TOOL.2d work.

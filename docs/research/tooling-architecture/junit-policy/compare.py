@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "junit-reader"))
 import validate as reader
 from validate import REPLAY, assert_equal, read_json
+from inventory_controls import compare_inventory
 
 ROOT = REPLAY.CHECKOUT
 FROZEN = read_json((reader.CORPUS / "observations.json").read_bytes())
@@ -239,12 +240,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", required=True, type=Path)
     parser.add_argument("--record", type=Path)
+    parser.add_argument("--inventory-record", type=Path)
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 12) or sys.get_int_max_str_digits() != 4300:
         parser.error("use Python 3.12 with the default 4300-digit limit")
     with tempfile.TemporaryDirectory(prefix="forge-policy-") as temp:
-        results = compare(args.binary.resolve(), Path(temp))
+        binary = args.binary.resolve()
+        results = compare(binary, Path(temp))
+        inventory = compare_inventory(binary, Path(temp) / "inventory")
     if args.record:
         args.record.write_text(json.dumps(results, indent=2) + "\n")
+    if args.inventory_record:
+        args.inventory_record.write_text(json.dumps(inventory, indent=2) + "\n")
+    checked = sum("disposition" not in trial for trial in inventory["inventory_and_precedence"])
+    print(f"{checked}/{len(inventory['inventory_and_precedence'])} inventory and precedence controls, "
+          f"{len(inventory['lazy'])} lazy controls matched declared outcomes")
     print(f"{len(results['frozen'])} frozen, {len(results['controls'])} additional, "
           f"{len(results['a1_cpu2'])} retained reports matched declared outcomes")

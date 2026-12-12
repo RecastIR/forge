@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 
 from compare import ROOT, REPLAY, compare_frozen, reader, synthetic
 from controls import lift_controls, policy_controls
+from inventory_controls import GROUPS, reject_inventory_mutant
 
 # label, case, file, unique original source, replacement. Never touch the checkout.
 EDITS = [
@@ -50,7 +51,7 @@ def build(work, source, before, after):
 
 def challenge(work, binary):
     cases = {item["id"]: item for item in REPLAY.MANIFEST["cases"]}
-    results = []
+    results, inventory_results = [], []
     with reader.frozen_sources(work / "pinned") as (owner, producer):
         REPLAY.native_oracles, REPLAY.host_evidence = owner, producer
         inputs = REPLAY.MANIFEST["inputs"]
@@ -81,16 +82,30 @@ def challenge(work, binary):
                                 "difference": str(error).splitlines()[0].split(":", 1)[0]})
             else:
                 raise ValueError(f"surviving candidate mutation {label}")
-    return results
+        raw = REPLAY.source_bytes(inputs["ci5_dev"])
+        for label, replacement, missing in (
+            ("skip_inventory_failure", "return missing, nil", ()),
+            ("fabricate_missing_oracles", "missing = append(missing, name); continue", GROUPS),
+        ):
+            folder = work / label
+            folder.mkdir()
+            mutant = build(folder, "policy", 'return nil, &policyError{"lift_inventory", err.Error()}', replacement)
+            inventory_results.append({"mutation": label, **reject_inventory_mutant(binary, mutant, folder,
+                                                                                     raw, missing)})
+    return results, inventory_results
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", required=True, type=Path)
     parser.add_argument("--record", type=Path)
+    parser.add_argument("--inventory-record", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="policy-mutants-") as temp:
-        results = challenge(Path(temp), args.binary.resolve())
+        results, inventory = challenge(Path(temp), args.binary.resolve())
     if args.record:
         args.record.write_text(json.dumps(results, indent=2) + "\n")
     print(f"Rejected {len(results)} compiled policy mutants")
+    if args.inventory_record:
+        args.inventory_record.write_text(json.dumps(inventory, indent=2) + "\n")
+    print(f"Rejected {len(inventory)} additional compiled inventory mutants in both modes")
