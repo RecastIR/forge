@@ -2,6 +2,8 @@
 
 **[TOOL-D13 through TOOL-D18 accepted with a sequencing amendment](decisions.md)** at [`0b5643d1d2a078a91acd0b8614d20b6bd30e8a12`](https://github.com/RecastIR/forge/commit/0b5643d1d2a078a91acd0b8614d20b6bd30e8a12). Python remains the only active native-oracle and producer-admission authority. This package runs portable experiments. It changes no production entry point, workflow, association, baseline, mandatory dependency or test selection.
 
+The combined candidate adds [shared selections](selection.md), [opt-in provisioning](provisioning.md) and [consumption reassessment](boundary.md). See the [2b.1 measurements, controls and open decisions](boundary-validation.md).
+
 ## Review summary
 
 - A prebuilt Go gate saved 22.80 ms on the retained Dev report here. A fresh build cost 4.82 s. **Do not justify provisioning by a predicted CI speedup.** The accepted rationale is maintainability and ownership. Actual Darwin provisioning and installed cost remain unverified.

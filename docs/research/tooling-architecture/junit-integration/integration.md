@@ -1,10 +1,10 @@
 # Selection and standalone integration
 
-[TOOL-D13–D15](decisions.md) establish the architecture. The implementation below remains prospective. Review selections (2s), provisioning (2b), gates (2g) and filters (2f) independently.
+[TOOL-D13–D15](decisions.md) establish the architecture. The [selection implementation](selection.md) is available on the 2s candidate. The [provisioning candidate](provisioning.md) is available for independent review. Gate and filter integration remain prospective. Review selections (2s), provisioning (2b), gates (2g) and filters (2f) independently.
 
 ## One selection owner
 
-Current [ordered Python declarations](../../../../tools/native_oracles.py#L14) expand three [lift groups](../../../../tests/integration/lift_inventory.py#L5) in place. There are 54 native names, seven Release names and three deterministic streams. The [generated Go copy](../../../../tools/ctest-junit/selections.go) records the hashes of both Python files. [selections.py](../junit-policy/selections.py) compares rendered bytes only when explicitly run. An ordinary Go build has no such freshness check.
+The [integrated incumbent](https://github.com/RecastIR/forge/blob/cd3a0bbe59dfc94000d8213194b713c0bbe07333/tools/native_oracles.py#L14) expanded three lift groups in place. The historical generated Go copy recorded the hashes of both Python files. The 2s candidate uses a [shared JSON source](../../../../tools/ctest-junit/selections.json) for both languages.
 
 | Choice | Distribution and source review | Cost and failure modes | Disposition |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Embed the file using `go:embed`. A private Python data loader in `tests/integrat
 
 ## Build once
 
-Propose `make tools-ctest-junit`, a dedicated explicit Make target analogous to [TOOL.1](../../../../tools/build-shared-scalar.sh). Ordinary Make, provision, runtime and unrelated CTest targets gain no Go prerequisite. Use `<BUILD_ROOT>/tools/bin/ctest-junit` with default `build`. The new target and launcher described here are future work.
+Propose `make tools-ctest-junit`, a dedicated explicit Make target analogous to [TOOL.1](../../../../tools/build-shared-scalar.sh). Ordinary Make, provision, runtime and unrelated CTest targets gain no Go prerequisite. Use `<BUILD_ROOT>/tools/bin/ctest-junit` with default `build`. See the [implemented target and session interface](provisioning.md#developer-interface). The gate and filter callers described below are planned handoffs.
 
 1. Resolve relative roots from the physical repository root and accept absolute paths. Reuse TOOL.1 checks for Git metadata, tracked trees, aliases, build-owned directories, unrelated files and symlinks. Quote spaces throughout. Restrict this prototype to stable, trusted source and build directories, one checkout per root. Require native Linux/Darwin amd64 or arm64, reject translated Darwin builds. Native Forge production remains Darwin arm64.
 2. Parse the single exact `toolchain go1.27.4` in [tools/go.mod](../../../../tools/go.mod). Use the official host archive with verified checksum or an equivalently verified job install. Check `go version`, host OS and architecture. No automatic upgrade. Build in `tools` with the standard library, clean environment, trusted PATH, `GOTOOLCHAIN=local GOWORK=off GOENV=off GOPROXY=off GOSUMDB=off GOFLAGS= CGO_ENABLED=0`, explicit native GOOS/GOARCH and `GOCACHE=<BUILD_ROOT>/tools/cache/<pin>-<os>-<arch>`. Run `go build -mod=readonly -trimpath -buildvcs=false -o STAGED ./ctest-junit`. The compilation cache owns compiled objects only.

@@ -17,6 +17,7 @@ func ran(name string) testcase {
 }
 
 func TestMandatoryCases(t *testing.T) {
+	selection := mustSelections(t)
 	one := ran("cli")
 	for _, tt := range []struct {
 		label string
@@ -34,38 +35,40 @@ func TestMandatoryCases(t *testing.T) {
 		if got := tt.c.executionProblem(); got != tt.want {
 			t.Errorf("%s: got %q", tt.label, got)
 		}
-		missing, p := missingOracles([]testcase{tt.c}, []string{"cli"}, "")
+		missing, p := selection.missingOracles([]testcase{tt.c}, []string{"cli"}, "")
 		if p != nil || (len(missing) == 0) != (tt.want == "") {
 			t.Errorf("%s: missing %v, problem %v", tt.label, missing, p)
 		}
 	}
 	cases := []testcase{one, ran("unknown"), one, ran("fixtures")}
-	missing, p := missingOracles(cases, []string{"absent", "fixtures", "cli", "another"}, "")
+	missing, p := selection.missingOracles(cases, []string{"absent", "fixtures", "cli", "another"}, "")
 	if p != nil || !slices.Equal(missing, []string{"absent", "cli", "another"}) {
 		t.Fatalf("missing order %v, problem %v", missing, p)
 	}
 }
 
 func TestStableEvidence(t *testing.T) {
+	selection := mustSelections(t)
 	cases, p := scanReport([]byte(`<r><testcase name="native"><system-out>old</system-out><system-err>keep</system-err></testcase>
     <testcase name="" status="run"/><testcase name="native" status=""><failure/><skipped/><error/><system-out/><system-out>ignore</system-out></testcase>
     <testcase name="native" status="run"/></r>`), true)
 	if p != nil {
 		t.Fatal(p)
 	}
-	result, problem := projectEvidence(cases, "")
+	result, problem := selection.projectEvidence(cases, "")
 	if problem != nil {
 		t.Fatal(problem)
 	}
 	rows, err := json.Marshal(result.Cases)
 	if err != nil || string(rows) != `[["","run",false,false,false],["native",null,false,false,false],["native","",true,true,true],["native","run",false,false,false]]` ||
 		!reflect.DeepEqual(result.Behavior, map[string]string{"native": ""}) || !reflect.DeepEqual(result.Stderr, map[string]string{"native": "keep"}) ||
-		!slices.Equal(result.Missing, nativeRequired) {
+		!slices.Equal(result.Missing, selection.Native) {
 		t.Fatalf("evidence %s, %v %v %v (%v)", rows, result.Behavior, result.Stderr, result.Missing, err)
 	}
 }
 
 func TestPolicyPrecedence(t *testing.T) {
+	selection := mustSelections(t)
 	marker := "prefix" + truncation + "10"
 	out, errCase, other := ran("native"), ran("cli"), ran("other")
 	out.SystemOut = &marker
@@ -81,8 +84,8 @@ func TestPolicyPrecedence(t *testing.T) {
 		{[]testcase{errCase, out, ran("native")}, "truncated", "truncated"},
 		{[]testcase{other}, "missing_oracles", ""},
 	} {
-		got := checkPolicy(tt.cases, releaseRequired, "")
-		_, p := projectEvidence(tt.cases, "")
+		got := selection.checkPolicy(tt.cases, selection.Release, "")
+		_, p := selection.projectEvidence(tt.cases, "")
 		if got == nil || got.code != tt.cli || (p == nil) != (tt.projection == "") || p != nil && p.code != tt.projection {
 			t.Errorf("got %v / %v, want %s / %s", got, p, tt.cli, tt.projection)
 		}
@@ -90,10 +93,11 @@ func TestPolicyPrecedence(t *testing.T) {
 }
 
 func TestPolicyCommand(t *testing.T) {
+	selection := mustSelections(t)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "report.xml")
 	var xml strings.Builder
-	for _, name := range releaseRequired {
+	for _, name := range selection.Release {
 		fmt.Fprintf(&xml, `<testcase name="%s" status="run"/>`, name)
 	}
 	for _, tt := range []struct {
@@ -131,6 +135,7 @@ func TestPolicyCommand(t *testing.T) {
 }
 
 func FuzzMandatory(f *testing.F) {
+	selection := mustSelections(f)
 	f.Add("run", uint8(0), "ok")
 	f.Add("Run", uint8(7), truncation)
 	f.Fuzz(func(t *testing.T, status string, markers uint8, text string) {
@@ -140,17 +145,17 @@ func FuzzMandatory(f *testing.F) {
 		c.SystemOut = &text
 		required := []string{"cli"}
 		before, _ := json.Marshal(c)
-		got := checkPolicy([]testcase{c}, required, "")
+		got := selection.checkPolicy([]testcase{c}, required, "")
 		ok := status == "run" && markers&7 == 0 && !strings.Contains(text, truncation)
 		if (got == nil) != ok {
 			t.Fatalf("single result %v, want pass=%v", got, ok)
 		}
 		duplicated := []testcase{c, c}
-		if checkPolicy(duplicated, required, "") == nil {
+		if selection.checkPolicy(duplicated, required, "") == nil {
 			t.Fatal("duplicate accepted")
 		}
-		a, x := projectEvidence(duplicated, "")
-		b, y := projectEvidence(duplicated, "")
+		a, x := selection.projectEvidence(duplicated, "")
+		b, y := selection.projectEvidence(duplicated, "")
 		after, _ := json.Marshal(c)
 		if !bytes.Equal(before, after) || !reflect.DeepEqual(a, b) || !reflect.DeepEqual(x, y) {
 			t.Fatal("projection mutated facts or was nondeterministic")

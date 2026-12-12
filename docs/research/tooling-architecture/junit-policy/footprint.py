@@ -23,8 +23,8 @@ def verify(base, tracked, paths):
     return {p: prior["verify_path"](base, p) for p in actual}
 
 
-def inspect(base):
-    result = prior["inspect"](base)
+def dynamic_inputs(base, *, candidate_action_changes=None):
+    candidate_action_changes = candidate_action_changes or {}
     tracked = set(prior["git"]("ls-tree", "-r", "--name-only", "-z", base).decode().split("\0"))
     manifest = "docs/research/block-recovery/fixtures/manifest-v2.json"
     fixtures = json.loads(prior["base_file"](base, manifest))["fixtures"]
@@ -45,9 +45,19 @@ def inspect(base):
                    "docs/research/tooling-architecture/junit-corpus/",
                    "docs/research/application-workloads/a1-cpu2/evidence/", ".github/"):
         for path in sorted(p for p in tracked if p.startswith(prefix)):
-            prior["verify_path"](base, path)
-    result["dynamic_inputs"] = {k: {"count": len(v), "paths_and_sha256_digest": REPLAY.digest(
+            if path in candidate_action_changes:
+                expected = candidate_action_changes[path]
+                assert_equal(REPLAY.digest(prior["base_file"](base, path)), expected["base_sha256"])
+                assert_equal(REPLAY.digest((ROOT / path).read_bytes()), expected["tool2d2b_sha256"])
+            else:
+                prior["verify_path"](base, path)
+    return {k: {"count": len(v), "paths_and_sha256_digest": REPLAY.digest(
         json.dumps(v, sort_keys=True, separators=(",", ":")).encode())} for k, v in dynamic.items()}
+
+
+def inspect(base):
+    result = prior["inspect"](base)
+    result["dynamic_inputs"] = dynamic_inputs(base)
     result["candidate_sources"] = {p.relative_to(ROOT).as_posix(): REPLAY.digest(p.read_bytes())
                                    for p in sorted((ROOT / "tools/ctest-junit").glob("*.go"))}
     return result

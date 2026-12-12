@@ -13,6 +13,14 @@ The maintainer **accepted TOOL-D13 through TOOL-D18** at [reviewed revision `0b5
 | TOOL-D17 · qualification | [Source review](qualification.md) reaches 29 selected cases and 29 affected forms at this base. | Accept append-only transitions. Retain historical objects and recompute every affected identity against actual integrated main and the final implementation. | Qualification and reference owners and protected reviewer @ziflex must review exact projections. Historical observations cannot qualify a new authority. Share fresh evidence only where scope, bytes and provenance agree. |
 | TOOL-D18 · rollback and retirement | [Failures](diagnostics.md) can signify incomplete evidence, invalid configuration or genuine rejection. | Require explicit restoration of the last qualified bundle and separate, audited retirement. No automatic fallback, erased evidence or indefinite unreviewed dual authority. | Maintainer, caller, qualification and protected owners must review reversal and verification. Require zero live users and original owner approval for removal. Preserve justified Python responsibilities. |
 
+## Proposed TOOL-D14 amendment for 2b.1
+
+Retain one verified native build per local session or consuming job. BUILD owns verified acquisition, offline Go discovery, compilation and ordered publication. The external launcher owns checkout, current applicability, independent executable verification and lock lifetime. The Go reader owns report parsing and policy when explicitly invoked. Keep the existing bootstrap and support native Linux and Darwin amd64/arm64, with native Darwin arm64 qualification still required. Establish the bounded scan only on exact agreement with discovery. Require fresh enumeration and hashes at consumption and retain Go revalidation for uncertain cases. Use one explicit v2 pair. No cross-job reuse or authority transition.
+
+[Lifecycle proof, alternatives and limitations](boundary.md) · [Resource and validation evidence](boundary-validation.md) · [2g handoff](provisioning.md#ci-boundary-and-2g-handoff)
+
+This proposal records the approved diagnostic correction and conditional receipt amendment. It does not grant qualification or authorization for 2g.
+
 ## Implementation roadmap
 
 ### TOOL.2d.2 · four independent reviews

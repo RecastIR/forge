@@ -8,6 +8,7 @@ import (
 // The benchmark driver verifies complete CLI and projection outcomes against
 // Python first. Keep allocation and warm in-process samples separate from I/O.
 func BenchmarkPolicy(b *testing.B) {
+	selection := mustSelections(b)
 	path := os.Getenv("FORGE_JUNIT_BENCH_REPORT")
 	if path == "" {
 		b.Skip("set FORGE_JUNIT_BENCH_REPORT to an authenticated input")
@@ -16,9 +17,9 @@ func BenchmarkPolicy(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
-	required := nativeRequired
+	required := selection.Native
 	if os.Getenv("FORGE_JUNIT_SUITE") == "release" {
-		required = releaseRequired
+		required = selection.Release
 	}
 	scan := func() []testcase {
 		cases, p := scanReport(raw, true)
@@ -29,9 +30,9 @@ func BenchmarkPolicy(b *testing.B) {
 	}
 	const root = "../.."
 	cases := scan()
-	expected := checkPolicy(cases, required, root)
+	expected := selection.checkPolicy(cases, required, root)
 	check := func(cases []testcase) {
-		p := checkPolicy(cases, required, root)
+		p := selection.checkPolicy(cases, required, root)
 		if (p == nil) != (expected == nil) || p != nil && *p != *expected {
 			b.Fatal(p)
 		}
@@ -44,7 +45,7 @@ func BenchmarkPolicy(b *testing.B) {
 		{"Policy", func() { check(cases) }},
 		{"Complete", func() { check(scan()) }},
 		{"Evidence", func() {
-			if _, p := projectEvidence(scan(), root); p != nil {
+			if _, p := selection.projectEvidence(scan(), root); p != nil {
 				b.Fatal(p)
 			}
 		}},
@@ -64,17 +65,17 @@ func BenchmarkPolicy(b *testing.B) {
 			outputs[t.Attributes["name"]] = *t.SystemOut
 		}
 	}
-	if _, present := outputs[liftGroups[0]]; !present {
+	if _, present := outputs[selection.Groups[0]]; !present {
 		return
 	}
 	b.Run("Lift", func(b *testing.B) {
 		b.ReportAllocs()
 		for b.Loop() {
-			inventory, err := loadInventory(root)
+			inventory, err := selection.loadInventory(root)
 			if err != nil {
 				b.Fatal(err)
 			}
-			for _, name := range liftGroups {
+			for _, name := range selection.Groups {
 				if err := validateLift(name, inventory[name], outputs[name]); err != nil {
 					b.Fatal(err)
 				}

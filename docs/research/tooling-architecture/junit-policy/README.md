@@ -89,11 +89,9 @@ above 64 bits, including Python's default 4,300-digit limit and integer
 negative zero. Only disassembly uses a minimum. Approval of the stricter
 fixture count applies to the candidate alone.
 
-[selections.py](selections.py) imports the integrated Python selection owner
-in an isolated interpreter and renders [the generated definitions](../../../../tools/ctest-junit/selections.go)
-with both source digests. The comparison checks their bytes, including
-order and provenance. If the owner changes, review applicability before
-running `python3.12 -I -B docs/research/tooling-architecture/junit-policy/selections.py --write`.
-The generator has no role in builds or historical replay. There is no
-generated case inventory. The temporary selection copy expires at the
-[qualified transition](cutover.md).
+Both languages consume [the canonical ordered selections](../../../../tools/ctest-junit/selections.json).
+[The current comparison](selection_checks.py) checks exact ordered contents and regex bytes
+against the integrated incumbent. The [original generator](https://github.com/RecastIR/forge/blob/cd3a0bbe59dfc94000d8213194b713c0bbe07333/docs/research/tooling-architecture/junit-policy/selections.py)
+and [generated declarations](https://github.com/RecastIR/forge/blob/cd3a0bbe59dfc94000d8213194b713c0bbe07333/tools/ctest-junit/selections.go)
+remain available at the recorded revision.
+[Candidate reproduction and scope](../junit-integration/selection.md)

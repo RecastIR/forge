@@ -46,7 +46,7 @@ func anonymous(i int) *policyError {
 
 // Check every occurrence, even one whose text is later overwritten. Python
 // finishes the truncation scan before requiring a name for this stream.
-func streams(cases []testcase, element string) (map[string]string, *policyError) {
+func (selection selections) streams(cases []testcase, element string) (map[string]string, *policyError) {
 	selected := make(map[string]string)
 	var missing *policyError
 	for i, t := range cases {
@@ -62,10 +62,10 @@ func streams(cases []testcase, element string) (map[string]string, *policyError)
 		if stream == nil {
 			continue
 		}
-		if slices.Contains(nativeRequired, name) && strings.Contains(*stream, truncation) {
+		if slices.Contains(selection.Native, name) && strings.Contains(*stream, truncation) {
 			return nil, &policyError{"truncated", name + ": truncated CTest " + element}
 		}
-		if slices.Contains(behaviorTests, name) {
+		if slices.Contains(selection.Behavior, name) {
 			selected[name] = *stream
 		}
 	}
@@ -91,7 +91,7 @@ func (t testcase) executionProblem() string {
 	return ""
 }
 
-func missingOracles(cases []testcase, required []string, root string) ([]string, *policyError) {
+func (selection selections) missingOracles(cases []testcase, required []string, root string) ([]string, *policyError) {
 	byName := make(map[string][]int, len(cases))
 	for i, t := range cases {
 		name := t.Attributes["name"]
@@ -111,13 +111,13 @@ func missingOracles(cases []testcase, required []string, root string) ([]string,
 			missing = append(missing, name)
 			continue
 		}
-		if !slices.Contains(liftGroups, name) {
+		if !slices.Contains(selection.Groups, name) {
 			continue
 		}
 
 		// Only an otherwise successful lift group needs the canonical file.
 		if inventory == nil {
-			groups, err := loadInventory(root)
+			groups, err := selection.loadInventory(root)
 			if err != nil {
 				return nil, &policyError{"lift_inventory", err.Error()}
 			}
@@ -130,14 +130,14 @@ func missingOracles(cases []testcase, required []string, root string) ([]string,
 	return missing, nil
 }
 
-func checkPolicy(cases []testcase, required []string, root string) *policyError {
-	missing, problem := missingOracles(cases, required, root)
+func (selection selections) checkPolicy(cases []testcase, required []string, root string) *policyError {
+	missing, problem := selection.missingOracles(cases, required, root)
 	if problem != nil {
 		return problem
 	}
 
 	for _, element := range []string{"system-out", "system-err"} {
-		if _, problem := streams(cases, element); problem != nil {
+		if _, problem := selection.streams(cases, element); problem != nil {
 			return problem
 		}
 	}
@@ -148,7 +148,7 @@ func checkPolicy(cases []testcase, required []string, root string) *policyError 
 	return nil
 }
 
-func projectEvidence(cases []testcase, root string) (evidence, *policyError) {
+func (selection selections) projectEvidence(cases []testcase, root string) (evidence, *policyError) {
 	rows := make([]caseRow, len(cases))
 	for i, t := range cases {
 		name, ok := t.Attributes["name"]
@@ -162,15 +162,15 @@ func projectEvidence(cases []testcase, root string) (evidence, *policyError) {
 	}
 	slices.SortStableFunc(rows, func(a, b caseRow) int { return strings.Compare(a.name, b.name) })
 
-	out, problem := streams(cases, "system-out")
+	out, problem := selection.streams(cases, "system-out")
 	if problem != nil {
 		return evidence{}, problem
 	}
-	stderr, problem := streams(cases, "system-err")
+	stderr, problem := selection.streams(cases, "system-err")
 	if problem != nil {
 		return evidence{}, problem
 	}
-	missing, problem := missingOracles(cases, nativeRequired, root)
+	missing, problem := selection.missingOracles(cases, selection.Native, root)
 	if problem != nil {
 		return evidence{}, problem
 	}

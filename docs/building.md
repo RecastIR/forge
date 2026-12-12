@@ -281,6 +281,13 @@ failure it appends `exit status 1` to stderr. The direct executable emits the
 validator's own diagnostic. Ordinary Make and runtime-only builds use their
 existing tool requirements. [Evidence and replay](research/shared-scalar-memory/evidence/README.md#validate-current-v2-evidence) · [Accepted tooling decisions](research/tooling-architecture/roadmap.md#accepted-tool1-scope) · [TOOL.1 observations](research/tooling-architecture/validation.md#tool1-offline-build-and-replay)
 
+## Provision the CTest JUnit reader
+
+`make tools-ctest-junit` explicitly builds the native Go reader and prints a
+session receipt path. Use that path and the published executable for verified
+reuse in the same checkout. See the pinned distribution, receipt and launch
+commands in the [provisioning guide](research/tooling-architecture/junit-integration/provisioning.md).
+
 ## Lint compilation databases
 
 `make lint` configures the `lint` preset with Unix Makefiles and refreshes
