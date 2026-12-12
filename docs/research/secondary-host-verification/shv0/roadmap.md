@@ -1,6 +1,6 @@
 # Conditional roadmap
 
-**No implementation, new runner assignment or qualification campaign is authorized here.** The milestones below are proposed review questions, not project gates.
+**No implementation, new runner assignment or qualification campaign is authorized here.** The [accepted decisions](decisions.md) use these milestones to guide reconsideration. They impose no project gates.
 
 ## 1. Preserve the signal
 
@@ -16,7 +16,7 @@ Review at the first frozen A2 success/error matrix with **ten consecutive compar
 2. Require the measured intervention to clear both incremental runner consumption and the [engineering-hour break-even](economics.md) within 24 months under a central case. Show the pessimistic case. Keep mandatory Darwin work in the denominator. If minutes increase, require an explicit maintainer tradeoff for a uniquely important correctness benefit.
 3. A single reproducible, high-impact correctness defect invisible to cheaper approaches can justify **earlier research review** independently of throughput. Report severity, incidence, evidence independence and projected upkeep. A reproduced x64 issue already diagnosable through B does not by itself justify C or D.
 
-These sample thresholds are proposed decision aids, not statistical confidence guarantees. If there are too few observations, wait for natural workload evidence. If no unique benefit emerges, retain DEFER or close the implementation proposal. Any renewed work remains within the parent task limit.
+These sample thresholds guide review without guaranteeing statistical confidence. If there are too few observations, wait for natural workload evidence. If no unique benefit emerges, retain DEFER or close the implementation proposal. Any renewed work remains within the parent task limit.
 
 ## 3. Separately reviewable native Linux ARM64 experiment
 

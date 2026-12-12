@@ -1,6 +1,6 @@
 # SHV.0 · Should Forge add a secondary verification host?
 
-**DEFER a new Linux execution profile.** Keep macOS ARM64 as the sole production target and preserve Windows x64 as the next production host. A2 can proceed independently. Focus near-term review on an LLVM equality discrepancy and on failures already detectable before native assignment.
+**DEFER a new Linux execution profile.** The maintainer [accepted all five decisions](decisions.md) on December 12, 2026. Keep macOS ARM64 as the sole production target and preserve Windows x64 as the next production host. A2 can proceed independently. Focus near-term review on an LLVM equality discrepancy and on failures already detectable before native assignment.
 
 Research only, based on [accepted main 1cc33fb9](baseline.md). No compiler, runtime, test, CI or qualification behavior changed.
 
@@ -19,6 +19,6 @@ Research only, based on [accepted main 1cc33fb9](baseline.md). No compiler, runt
 
 ## Research record
 
-[Baseline and publication guard](baseline.md) · [Dependency analysis](architecture.md) · [Machine inventory](inventory.json) · [Alternatives](alternatives.md) · [Evidence model](verification.md) · [Proposed decisions](decisions.md) · [Validation, costs and limitations](validation.md) · [Campaign ledger](evidence/campaign.tsv)
+[Baseline and publication guard](baseline.md) · [Dependency analysis](architecture.md) · [Machine inventory](inventory.json) · [Alternatives](alternatives.md) · [Evidence model](verification.md) · [Accepted decisions](decisions.md) · [Validation, costs and limitations](validation.md) · [Campaign ledger](evidence/campaign.tsv)
 
-All decisions are proposals. The inventory is descriptive. Draft PR creation would start the ordinary workflow under the inspected triggers, so publication is limited to the research branch.
+Implementation and hosted execution require separate authorization. The inventory is descriptive. Draft PR creation would start the ordinary workflow under the inspected triggers, so publication is limited to the research branch.
