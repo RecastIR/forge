@@ -8,6 +8,8 @@ The maintainer accepted [TOOL.R3 sealed sessions](tool-r3/README.md#maintainer-a
 
 The maintainer accepted [TOOL.R4](tool-r4/README.md#maintainer-acceptance) at [`5129679`](https://github.com/RecastIR/forge/commit/5129679b441118edde7f1d2af4f664065e236924) as the unified Go completed-report admission candidate for sealed shadow sessions. Mutable v2 remains available on historical dependency-free checkouts. The Python gate and all independent verification owners retain authority.
 
+[TOOL.R5](tool-r5/README.md) replays completed native CTest stages in one sealed Go operation. [Validation and qualification](tool-r5/validation.md) and [operation costs](tool-r5/performance.md) are available for independent review. Active callers still use Python.
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.
