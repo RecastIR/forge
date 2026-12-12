@@ -301,6 +301,7 @@ jobs:
       - id: native
         uses: ./.github/actions/native-test
         with:
+          provision-ctest-junit: 'true'
           preset: dev
       - name: Prepare independently validated CPU reference inputs
         id: cpu3c_prepare
@@ -612,6 +613,7 @@ jobs:
       - id: native
         uses: ./.github/actions/native-test
         with:
+          provision-ctest-junit: 'true'
           preset: sanitize
       - name: Download validated Windows fixture inputs
         id: differential_inputs
@@ -655,6 +657,7 @@ jobs:
       - id: verify
         uses: ./.github/actions/presets-quality
         with:
+          provision-ctest-junit: 'true'
           compiler-cache: 'true'
 
   quality-linux:

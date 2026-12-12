@@ -29,7 +29,10 @@ The combined presets allocation also runs the Release `guest_process`,
 the immutable specialized-target execution controls. Its `release` stage checks the
 fresh `build/release/required-tests.xml` for every selected test; missing,
 duplicate, skipped, failed or errored results fail the stage. The Release
-selection and validation share the list in `tools/native_oracles.py`.
+filter in Python and protected Go validation share
+[`selections.json`](../tools/ctest-junit/selections.json). This combined draft
+requires [Go 1.27.4 for standalone gates](building.md#provision-the-ctest-junit-reader).
+Python independently verifies complete native execution.
 `./tools/test-forge.sh --native-presets` runs this selection locally after
 provisioning. Hosted diagnostics retain its JUnit and CTest log. Xcode Debug
 and Release continue to check their existing CLI preset behavior.
@@ -154,8 +157,8 @@ against its configured inventory and JUnit, and checks each producer against
 the checkout and its actual workflow attempt. Successful siblings can supply
 their original artifacts during a targeted rerun of the same workflow and SHA.
 A new Windows fixture publication requires corresponding differential evidence.
-The mandatory CTests are the oracles in
-[`tools/native_oracles.py`](../tools/native_oracles.py). Each must appear once in
+The mandatory CTests come from
+[the canonical selection](../tools/ctest-junit/selections.json). Each must appear once in
 the dev and sanitize JUnit and inventory, and must have run and passed.
 A configured but skipped, failed or missing oracle fails the gate.
 

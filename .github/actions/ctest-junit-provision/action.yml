@@ -15,6 +15,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
+        exec 2> >(tee "$RUNNER_TEMP/ctest-junit.log" >&2)
         if [[ $(uname -s) != Darwin || $(uname -m) != arm64 ]]; then
           echo 'This action requires a native Darwin arm64 job.' >&2
           exit 1
@@ -24,6 +25,7 @@ runs:
         fi
     - name: Set up the official Go distribution
       if: ${{ steps.installed.outputs.go == '' }}
+      id: setup
       uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
       with:
         go-version: '1.27.4'
@@ -37,9 +39,15 @@ runs:
         VERIFIED_GO: ${{ steps.installed.outputs.go }}
       run: |
         set -euo pipefail
+        exec 2> >(tee -a "$RUNNER_TEMP/ctest-junit.log" >&2)
         export FORGE_CTEST_JUNIT_GO="${VERIFIED_GO:-$(command -v go)}"
         export BUILD_ROOT="$RUNNER_TEMP/forge-ctest-junit"
         receipt=$(/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/build-ctest-junit.sh)
         executable=$(python3 -I -B -c 'import json, sys; print(json.load(open(sys.argv[1]))["executable"]["path"])' "$receipt")
         printf 'executable=%s\nreceipt=%s\n' "$executable" "$receipt" >> "$GITHUB_OUTPUT"
+    - name: Record reader provisioning outcomes
+      if: ${{ !cancelled() }}
+      shell: bash
+      run: |
+        echo "installed=${{ steps.installed.outcome }} setup=${{ steps.setup.outcome }} build=${{ steps.build.outcome }}" >> "$RUNNER_TEMP/ctest-junit.log"

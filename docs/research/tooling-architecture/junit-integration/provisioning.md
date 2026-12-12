@@ -1,6 +1,6 @@
 # TOOL.2d.2b.1 · Provisioning and session verification
 
-The explicit target builds and verifies a native reader from the embedded canonical selections. Python retains active gate, filter and producer authority. The combined candidate remains unqualified pending its later authority reviews and fresh evidence. [Accepted decisions](decisions.md) · [Selection review](selection.md) · [Prospective transition](transitions.json)
+The explicit target builds and verifies a native reader from the embedded canonical selections. The [2g candidate](gates.md) uses it for standalone gates. Python retains filter and producer authority. The combined candidate remains unqualified pending its later authority reviews and fresh evidence. [Accepted decisions](decisions.md) · [Selection review](selection.md) · [Prospective transition](transitions.json)
 
 [Accepted D14 amendment](decisions.md#accepted-tool-d14-amendment-for-2b1) · [Responsibility matrix](boundary.md) · [Original 2b specification](https://github.com/RecastIR/forge/blob/633a533ff57ff335d38abb880dd3b5ffdaf7641c/docs/research/tooling-architecture/junit-integration/provisioning.md)
 
@@ -57,13 +57,7 @@ Provisioning errors include the failed boundary and retain subprocess diagnostic
 
 ## CI boundary and 2g handoff
 
-The [provisioning action](../../../../.github/actions/ctest-junit-provision/action.yml) is available through the optional `provision-ctest-junit` input on [native-test](../../../../.github/actions/native-test/action.yml) and [presets-quality](../../../../.github/actions/presets-quality/action.yml). Their existing callers, including the matched-host compatibility roles, leave it disabled. When explicitly exercised, the action validates a preinstalled native distribution or selects the exact release using the pinned setup action before network denial. It then builds under the native offline sandbox and emits job-local `ctest-junit-executable` and `ctest-junit-receipt` outputs on the enclosing action. Provisioning failure does not block the independent Python stages in 2b. The receipt joins the existing diagnostic artifacts when present.
-
-**2b.1 is complete and F1 is closed.** The handoff is ready for separate 2g review. No gate or filter switch is authorized. Provision a new v2 pair after the verifier update. If the closure gains active local assembly, fail the affected operation, report the package and file, and require a supported source set before reprovisioning. A cached product or an earlier receipt cannot override the restriction.
-
-Provision once per job and use only the successful step outputs. Do not insert a separate `verify` ahead of `run`. Revalidate under the shared lock for each operation through `run` itself. Preserve the earlier build or CTest failure without launching a reader. Do not query the compiler for a matching simple session or invoke Python policy after a failed Go launch or rejected result. The Python producer still performs its own admission. The optional hooks stay disabled here.
-
-In 2g, opt in independently for Dev, Sanitize, Release and the corresponding matched-host roles. Pass the provision step's two paths explicitly to the gate inside the existing sandbox. Keep them in the same checkout and job, including recursive shell calls. Use the protected `run` command above after the relevant Make or CTest operation succeeds. A supplied stale or missing pair fails that gate. Keep the producer's independent Python admission, configured inventory checks and failed-report retention. Activation, required gate status and filter integration remain separate reviews.
+The [2g session integration](gates.md#session-lifetime) enables the existing provisioning action for ordinary and matched Dev, Sanitize and provisioned Release roles. The [original handoff](https://github.com/RecastIR/forge/blob/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec/docs/research/tooling-architecture/junit-integration/provisioning.md#ci-boundary-and-2g-handoff) remains available. F1 remains closed. Provision a new v2 pair after changing checkout revision. Keep the accepted local assembly restriction, shared lock and independently verified executable.
 
 ## Validation record
 

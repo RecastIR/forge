@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -68,6 +69,8 @@ class Integration(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(dir=ROOT / "build")
         cls.addClassCleanup(tmp.cleanup)
         cls.work = Path(tmp.name)
+        cls.receipt = Path(subprocess.check_output(
+            ["make", "--no-print-directory", "tools-ctest-junit", "BUILD_ROOT=build"], cwd=ROOT, text=True).strip())
         for prefix in ("hosted", "hosted-second", "hosted-third"):
             list(cpu2(prefix, cls.work))
 
@@ -163,12 +166,20 @@ class Integration(unittest.TestCase):
             failure = subprocess.run([BINARY, "--evidence"], stdout=subprocess.PIPE, stderr=full, timeout=15)
             self.assertEqual((failure.returncode, failure.stdout), (5, b""))
 
-    def test_native_shell_copy(self):
+    def protected_fixture(self):
         fixture = test_coverage.StageOrchestrationTests()
         self.addCleanup(fixture.doCleanups)
         repo, script, env = fixture.preset_environment()
-        command = shlex.join([str(BINARY), "--policy", "--root", str(ROOT)])
-        script.write_text(script.read_text().replace("python3 -B tools/native_oracles.py", command))
+        # The verifier resolves its own physical checkout for receipt validation.
+        tools = repo / "tools"
+        shutil.copy2(ROOT / "tools/build-ctest-junit.sh", tools)
+        (tools / "provision_ctest_junit.py").symlink_to(ROOT / "tools/provision_ctest_junit.py")
+        shutil.copy2(ROOT / "tests/integration/lift-inventory.json", repo / "tests/integration")
+        env.update(FORGE_CTEST_JUNIT_RECEIPT=str(self.receipt), FORGE_CTEST_JUNIT_EXECUTABLE=str(BINARY))
+        return repo, script, env
+
+    def test_native_shell_copy(self):
+        repo, script, env = self.protected_fixture()
         (repo / "tools/make").write_text("""#!/bin/sh
 set -eu
 test ! -e "$REPORT" || exit 43
@@ -200,12 +211,7 @@ cp "$JUNIT_FIXTURE" "$REPORT"
                     self.assertEqual((result.stdout, result.stderr), (b"", b""))
 
     def test_release_shell(self):
-        # Replace only the invocations in test_coverage's disposable shell copy.
-        fixture = test_coverage.StageOrchestrationTests()
-        self.addCleanup(fixture.doCleanups)
-        repo, script, env = fixture.preset_environment()
-        command = shlex.join([str(BINARY), "--policy", "--root", str(ROOT)])
-        script.write_text(script.read_text().replace("python3 -B tools/native_oracles.py", command))
+        repo, script, env = self.protected_fixture()
         fixture_xml = Path(env["JUNIT_FIXTURE"])
         valid = fixture_xml.read_bytes()
         target = repo / "build/release" / REPORT
@@ -228,8 +234,10 @@ cp "$JUNIT_FIXTURE" "$REPORT"
                                         "xcode_release_ctest=success", "layout=success"])
             self.assertEqual(target.exists(), kind not in ("missing", "make"))
             if expected in (3, 4):
-                self.assertEqual(read_json(result.stderr)["kind"], "input_access" if expected == 3 else "xml")
-                self.assertNotIn(b"CTest", result.stderr)
+                raw, context = result.stderr.splitlines()
+                self.assertEqual(read_json(raw)["kind"], "input_access" if expected == 3 else "xml")
+                self.assertNotIn(b"CTest", raw)
+                self.assertEqual(context, f"Could not read Release CTest report: {target}".encode())
             if kind == "xml":
                 self.assertEqual(target.read_bytes(), b"invalid")
 

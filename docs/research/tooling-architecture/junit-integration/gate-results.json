@@ -1,0 +1,303 @@
+{
+  "baseline": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+  "reviewed_boundary": "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec",
+  "environment": {
+    "os": "linux",
+    "arch": "amd64",
+    "go": "go1.27.4",
+    "python": "3.12.14",
+    "cmake_ctest": "4.5.1",
+    "unicorn": "2.1.4",
+    "network": "IPv4 and IPv6 socket creation denied inside the provisioning control"
+  },
+  "candidate_python_files": 300,
+  "direct_imports": {
+    "docs/research/tooling-architecture/junit-corpus/replay.py": [
+      "host_evidence",
+      "native_oracles"
+    ],
+    "docs/research/tooling-architecture/junit-integration/adapter.py": [
+      "native_oracles"
+    ],
+    "docs/research/tooling-architecture/junit-integration/bench.py": [
+      "host_evidence",
+      "lift_inventory",
+      "native_oracles"
+    ],
+    "docs/research/tooling-architecture/junit-policy/selections.py": [
+      "lift_inventory",
+      "native_oracles"
+    ],
+    "docs/research/tooling-architecture/junit-reader/validate.py": [
+      "host_evidence",
+      "native_oracles"
+    ],
+    "tests/differential/compare_hosts.py": [
+      "host_evidence",
+      "native_oracles"
+    ],
+    "tests/differential/coverage_report.py": [
+      "host_evidence"
+    ],
+    "tests/differential/qualification_evidence.py": [
+      "host_evidence"
+    ],
+    "tests/differential/test_coverage.py": [
+      "lift_evidence_fixtures",
+      "lift_inventory",
+      "native_oracles"
+    ],
+    "tests/differential/test_memory_qualification.py": [
+      "host_evidence"
+    ],
+    "tests/integration/lift_evidence_fixtures.py": [
+      "lift_inventory"
+    ],
+    "tests/integration/lift_inventory.py": [
+      "ctest_selections"
+    ],
+    "tests/integration/test_functions.py": [
+      "lift_inventory"
+    ],
+    "tests/integration/test_qualify_native_ctest.py": [
+      "lift_evidence_fixtures",
+      "native_oracles"
+    ],
+    "tools/host_evidence.py": [
+      "lift_inventory",
+      "native_oracles"
+    ],
+    "tools/native_oracles.py": [
+      "ctest_selections",
+      "lift_inventory"
+    ],
+    "tools/qualify-native-ctest.py": [
+      "native_oracles"
+    ]
+  },
+  "reader_controls": {
+    "selection": 40,
+    "frozen_behavior": 53,
+    "parser_xml": 29,
+    "policy": 87,
+    "inventory_and_precedence": 34,
+    "lazy": 14,
+    "mutation_rejections": 29,
+    "retained_cpu2": 3,
+    "integration_probes": 11,
+    "runtime_only_filter_intersections": {
+      "native": 6,
+      "release": 2
+    },
+    "build_config_probes": 3,
+    "compiled_mutations": 17,
+    "provisioning": 31,
+    "gate_tests": 10
+  },
+  "reader_record_sha256": {
+    "equivalence-current.json": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce",
+    "inventory-current.json": "44b3800096029fb143e44ff41a1dc549bf1a23d5aae0108628a5b108cab0a068",
+    "inventory-mutations-current.json": "0f2350e0fb161dbafde3781962d29c7ff8053011ec60d17a8726f55adf09d3e8",
+    "mutations-current.json": "91870350d7d4b37b70dc7f517c81a5b8ea07038b834229a39351abe2966f20de"
+  },
+  "integration": [
+    "test_earlier_failure",
+    "test_independent_producer",
+    "test_invalid_sessions",
+    "test_output_failure",
+    "test_preset_steps_after_reader_failure",
+    "test_reader_usage",
+    "test_reports",
+    "test_sessions",
+    "test_unavailable",
+    "test_job_scope_and_outcomes"
+  ],
+  "session_trace": [
+    {
+      "mode": "native",
+      "supplied": false,
+      "exec_images": 77,
+      "executing_pids": 65,
+      "policy_reads": 2,
+      "go_builds": 1,
+      "go_driver_execs": 9
+    },
+    {
+      "mode": "all",
+      "supplied": false,
+      "exec_images": 85,
+      "executing_pids": 72,
+      "policy_reads": 2,
+      "go_builds": 1,
+      "go_driver_execs": 9
+    },
+    {
+      "mode": "all",
+      "supplied": true,
+      "exec_images": 53,
+      "executing_pids": 44,
+      "policy_reads": 2,
+      "go_builds": 0,
+      "go_driver_execs": 0
+    },
+    {
+      "mode": "native-dev",
+      "supplied": true,
+      "exec_images": 24,
+      "executing_pids": 20,
+      "policy_reads": 1,
+      "go_builds": 0,
+      "go_driver_execs": 0
+    },
+    {
+      "mode": "native-sanitize",
+      "supplied": true,
+      "exec_images": 24,
+      "executing_pids": 20,
+      "policy_reads": 1,
+      "go_builds": 0,
+      "go_driver_execs": 0
+    },
+    {
+      "mode": "native-presets",
+      "supplied": true,
+      "exec_images": 34,
+      "executing_pids": 29,
+      "policy_reads": 1,
+      "go_builds": 0,
+      "go_driver_execs": 0
+    }
+  ],
+  "python_regression": {
+    "test_coverage": {
+      "tests": 58,
+      "skips": 0,
+      "failures": [
+        {
+          "case": "test_cpu3c_named_claims_require_every_new_ordinary_configuration (__main__.HostedQualificationAcceptanceTests.test_cpu3c_named_claims_require_every_new_ordinary_configuration)",
+          "expression": "self.assertEqual(result, 0)",
+          "result": "AssertionError: 1 != 0"
+        },
+        {
+          "case": "test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)",
+          "expression": "self.assertTrue(all(row[\"status\"] == \"unavailable\" for row in report[\"acceptance\"][\"claims\"]))",
+          "result": "AssertionError: False is not true"
+        },
+        {
+          "case": "test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)",
+          "expression": "self.assertEqual(result, 0)",
+          "result": "AssertionError: 1 != 0"
+        },
+        {
+          "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')",
+          "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+          "result": "AssertionError: 'stale' != 'unavailable'"
+        },
+        {
+          "case": "test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')",
+          "expression": "self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)",
+          "result": "AssertionError: 'stale' != 'partial'"
+        },
+        {
+          "case": "test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)",
+          "expression": "self.assertEqual(result, 0)",
+          "result": "AssertionError: 1 != 0"
+        },
+        {
+          "case": "test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)",
+          "expression": "self.assertEqual(observation[\"status\"], \"qualified\")",
+          "result": "AssertionError: 'stale' != 'qualified'"
+        },
+        {
+          "case": "test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate (__main__.HostedQualificationAcceptanceTests.test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate)",
+          "expression": "self.assertEqual(result, 0)",
+          "result": "AssertionError: 1 != 0"
+        },
+        {
+          "case": "test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)",
+          "expression": "self.assertEqual(len(report[\"acceptance\"][\"failures\"]), 2)",
+          "result": "AssertionError: 3 != 2"
+        }
+      ],
+      "main": {
+        "tests": 58,
+        "skips": 0,
+        "failures": []
+      },
+      "matches_2b1_and_recorded_2b": true
+    },
+    "test_memory_dependencies": {
+      "tests": 16,
+      "skips": 1,
+      "failures": []
+    },
+    "test_memory_event_reference": {
+      "tests": 35,
+      "skips": 15,
+      "failures": []
+    },
+    "test_memory_events": {
+      "tests": 22,
+      "skips": 0,
+      "failures": []
+    },
+    "test_memory_qualification": {
+      "tests": 111,
+      "skips": 0,
+      "failures": []
+    },
+    "test_memory_variants": {
+      "tests": 9,
+      "skips": 1,
+      "failures": []
+    },
+    "test_qualification": {
+      "tests": 78,
+      "skips": 0,
+      "failures": []
+    },
+    "test_qualification_evidence": {
+      "tests": 66,
+      "skips": 0,
+      "failures": [
+        {
+          "case": "test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)",
+          "expression": "self.assertEqual(forms[name][\"status\"], \"qualified\")",
+          "result": "AssertionError: 'stale' != 'qualified'"
+        },
+        {
+          "case": "test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims (__main__.HostedOrdinaryAssociationTests.test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims)",
+          "expression": "self.assertTrue(all(row[\"kind\"] == \"sequence\" and row[\"status\"] == \"qualified\" for row in sequences))",
+          "result": "AssertionError: False is not true"
+        },
+        {
+          "case": "test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)",
+          "expression": "self.assertEqual(len(qualified), 13)",
+          "result": "AssertionError: 0 != 13"
+        },
+        {
+          "case": "test_memory_instruction_requires_both_live_owners (__main__.HostedOrdinaryAssociationTests.test_memory_instruction_requires_both_live_owners)",
+          "expression": "self.assertEqual(passed[\"acceptance\"][\"status\"], \"passed\")",
+          "result": "AssertionError: 'failed' != 'passed'"
+        }
+      ],
+      "main": {
+        "tests": 66,
+        "skips": 0,
+        "failures": []
+      },
+      "matches_2b1_and_recorded_2b": true
+    },
+    "test_qualification_scalability": {
+      "tests": 10,
+      "skips": 0,
+      "failures": []
+    },
+    "test_qualify_native_ctest": {
+      "tests": 5,
+      "skips": 0,
+      "failures": []
+    }
+  },
+  "hosted_allocations": 0
+}

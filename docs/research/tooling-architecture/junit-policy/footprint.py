@@ -48,7 +48,7 @@ def dynamic_inputs(base, *, candidate_action_changes=None):
             if path in candidate_action_changes:
                 expected = candidate_action_changes[path]
                 assert_equal(REPLAY.digest(prior["base_file"](base, path)), expected["base_sha256"])
-                assert_equal(REPLAY.digest((ROOT / path).read_bytes()), expected["tool2d2b_sha256"])
+                assert_equal(REPLAY.digest((ROOT / path).read_bytes()), expected["tool2d2g_sha256"])
             else:
                 prior["verify_path"](base, path)
     return {k: {"count": len(v), "paths_and_sha256_digest": REPLAY.digest(

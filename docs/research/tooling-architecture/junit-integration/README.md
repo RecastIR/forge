@@ -1,8 +1,8 @@
 # TOOL.2d.1 · Go tooling integration and qualification transition
 
-**[TOOL-D13 through TOOL-D18 accepted with a sequencing amendment](decisions.md)** at [`0b5643d1d2a078a91acd0b8614d20b6bd30e8a12`](https://github.com/RecastIR/forge/commit/0b5643d1d2a078a91acd0b8614d20b6bd30e8a12). Python remains the only active native-oracle and producer-admission authority. This package runs portable experiments. It changes no production entry point, workflow, association, baseline, mandatory dependency or test selection.
+**[TOOL-D13 through TOOL-D18 accepted with a sequencing amendment](decisions.md)** at [`0b5643d1d2a078a91acd0b8614d20b6bd30e8a12`](https://github.com/RecastIR/forge/commit/0b5643d1d2a078a91acd0b8614d20b6bd30e8a12). Integrated main retains its qualified Python authority. The combined draft changes candidate shell gates and job-local provisioning. Python still owns producer admission and Release filtering. No association, protected baseline or test selection changes.
 
-The combined candidate adds [shared selections](selection.md), [opt-in provisioning](provisioning.md) and [consumption reassessment](boundary.md). See the [2b.1 measurements, controls and F1 closure](boundary-validation.md).
+The combined candidate adds [shared selections](selection.md), [provisioning](provisioning.md), [consumption reassessment](boundary.md) and [standalone gates, validation and 2f handoff](gates.md). See the [2b.1 measurements, controls and F1 closure](boundary-validation.md).
 
 ## Review summary
 
@@ -16,7 +16,7 @@ The combined candidate adds [shared selections](selection.md), [opt-in provision
 
 | Question | Evidence and recommendation |
 | --- | --- |
-| Who consumes each result? | [57 entry points and responsibilities](consumers.tsv) · [Call graph, producer admission and aggregate](ownership.md) |
+| Who consumes each result? | [Current candidate callers](gates.md#active-caller-inventory) · [57 historical entry points](consumers.tsv) · [Call graph, producer admission and aggregate](ownership.md) |
 | Who defines selections and installs the tool? | [Ownership alternatives, developer and CI provisioning](integration.md) |
 | Where can the standalone boundary move? | [Gates, filters and input applicability](integration.md#standalone-boundary) · [Diagnostic compatibility](diagnostics.md) |
 | What is repeat work worth? | [Caller measurements and alternatives](measurements.md) · [Report identities, samples and outcomes](callers.json) · [Build samples](builds.json) |

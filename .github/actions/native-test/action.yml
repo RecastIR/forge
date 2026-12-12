@@ -5,8 +5,8 @@ inputs:
     description: dev or sanitize
     required: true
   provision-ctest-junit:
-    description: Provision a candidate reader for separate validation
-    default: 'false'
+    description: Provision the mandatory gate reader in this job (a missing pair fails the gate)
+    required: true
 outputs:
   ctest-junit-executable:
     description: Absolute executable path when explicitly provisioned
@@ -31,7 +31,7 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: |
-        for receipt in required-tests.xml inventory.json producer.json; do
+        for receipt in required-tests.xml inventory.json producer.json ctest-junit.log ctest-junit-receipt.json; do
           rm -f "build/$PRESET/$receipt"
         done
     - uses: ./.github/actions/native-setup
@@ -49,6 +49,8 @@ runs:
     - name: Build and verify the native preset offline
       id: verify
       env:
+        FORGE_CTEST_JUNIT_RECEIPT: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.receipt || '' }}
+        FORGE_CTEST_JUNIT_EXECUTABLE: ${{ steps.reader.outcome == 'success' && steps.reader.outputs.executable || '' }}
         PRESET: ${{ inputs.preset }}
         FORGE_MEMORY_EVENT_CONFIGURATION: ${{ inputs.preset }}
         FORGE_MEMORY_EVENT_EVIDENCE: ${{ github.workspace }}/build/${{ inputs.preset }}/memory-events.json
@@ -72,6 +74,21 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: python3 -B tools/host_evidence.py record "$PRESET" "build/$PRESET"
+    # Keep the timing artifact rooted at the preset directory for downstream readers.
+    - name: Preserve reader diagnostics
+      if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        PRESET: ${{ inputs.preset }}
+        RECEIPT: ${{ steps.reader.outputs.receipt }}
+      run: |
+        mkdir -p "build/$PRESET"
+        if [[ -f "$RUNNER_TEMP/ctest-junit.log" ]]; then
+          cp "$RUNNER_TEMP/ctest-junit.log" "build/$PRESET/"
+        fi
+        if [[ -f "$RECEIPT" ]]; then
+          cp "$RECEIPT" "build/$PRESET/ctest-junit-receipt.json"
+        fi
     - name: Preserve native test timings
       id: timing
       if: ${{ !cancelled() }}
@@ -80,7 +97,8 @@ runs:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}native-timings-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: |
           build/${{ inputs.preset }}/required-tests.xml
-          ${{ steps.reader.outputs.receipt }}
+          build/${{ inputs.preset }}/ctest-junit.log
+          build/${{ inputs.preset }}/ctest-junit-receipt.json
           build/${{ inputs.preset }}/stages.tsv
           build/${{ inputs.preset }}/inventory.json
           build/${{ inputs.preset }}/producer.json

@@ -955,6 +955,31 @@ fi''')):
             path = tools / name
             path.write_text(f"#!/bin/sh\n{command}\n")
             path.chmod(0o755)
+        # This suite also runs without Go. Isolate the protected command here,
+        # then exercise the same fixture with a real session in test_probe.py.
+        reader = tools / "build-ctest-junit.sh"
+        reader.write_text("""#!/usr/bin/env python3
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+from native_oracles import RELEASE_REQUIRED, missing_oracles, oracle_streams
+
+assert sys.argv[1:-1] == ["run", "--receipt", "/receipt", "--executable", "/reader", "--",
+                         "--policy", "--root", str(Path.cwd()), "--suite", "release", "--"]
+try:
+    cases = ElementTree.parse(sys.argv[-1]).findall(".//testcase")
+    for stream in ("system-out", "system-err"):
+        oracle_streams(cases, stream)
+    if missing_oracles(cases, RELEASE_REQUIRED):
+        sys.exit("Missing mandatory CTest")
+except ValueError as error:
+    sys.exit(str(error))
+except OSError:
+    sys.exit(3)
+except ElementTree.ParseError:
+    sys.exit(4)
+""")
+        reader.chmod(0o755)
         for configuration in ("Debug", "Release"):
             binary = repo / "build" / "xcode" / configuration / "forge"
             binary.parent.mkdir(parents=True)
@@ -965,6 +990,7 @@ fi''')):
         fixture = repo / "junit.xml"
         ElementTree.ElementTree(suite).write(fixture)
         env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
+                   FORGE_CTEST_JUNIT_RECEIPT="/receipt", FORGE_CTEST_JUNIT_EXECUTABLE="/reader",
                    FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS="-DPython3_EXECUTABLE=/bin/python3",
                    FORGE_CI_TIMING_FILE="", GITHUB_OUTPUT=str(repo / "outcomes"), GITHUB_STEP_SUMMARY="",
                    FORGE_RELEASE_PROVISION="success", FORGE_XCODE_PROVISION="success", FORGE_PRESET_CCACHE="",
