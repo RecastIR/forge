@@ -1,0 +1,70 @@
+# A1.2 · Upstream zlib Adler-32
+
+**Prepared for review. Independent Windows x64 and macOS ARM64 execution is pending.**
+The Linux host reproduced both PEs, verified the original selected graphs and generated four ARM64 objects.
+Four additional Linux x64 products ran the ten cases each and matched the frozen observations.
+The qualifying comparison has **0/20 Windows records, 0/40 native ARM64 records and 0/40 same-PE matches**.
+No hosted allocation has been initiated.
+
+[Reproduction and checks](validation.md) · [Proposed allocation](campaign.md) · [Exact identities](evidence/preparation.json) · [Checksums](evidence/SHA256SUMS)
+
+## Provenance
+
+Inspected main and local compiler/runtime sources were `8ad875fa00ec1c9030191f0a828325993e09a683` after PR #106.
+The clean local preparation, supplemental execution and adverse controls used
+`5d08155d89daeb52816c0f8a5def79015bcdcff4`, tree `089cffcf68d618e9afac814962d1b53104d180b9`.
+Publication of this report does not change those producer identities.
+
+[CI.6 run 48956426210, attempt 2](../../compilation-validation/ci6c3/attempt-2/README.md)
+tested `4229677841f8036888e3594e48a7541e592ee59c`, tree `41d735b66dd9d28c2e242dfd32341422ffd52e62`.
+The 15 intervening paths to main contain documentation and retained evidence only. The 23 paths from
+closure publication `29d097d75e3da70b30627c7160179e7858717b09` to main are TOOL documentation and research.
+All 134 bound sources matched. The entire qualification baseline matches the tested Git blob,
+including 430 predecessors, 29 active successors and approved form and observation transitions.
+The [EXEC fixture closure](../a1-exec1/qualification-closure.md) remains separate from this application.
+
+## Frozen workload
+
+The five retained upstream Git objects match madler/zlib at `51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf`.
+The unchanged [driver and recipe](../../../../tests/differential/workloads/zlib-adler32/README.md)
+produced byte-identical pairs. The regenerated corpus SHA-256 is `36d3dbc9397752b857d2b61dfca6a391bbaa3ff79c1200fda5ab7727cefc8bf6`.
+
+| PE | Bytes | SHA-256 | Blocks / sites | Direct call → adler32_z RVA |
+|---|---:|---|---:|---|
+| Debug | 128017 | `bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f` | 35 / 415 | 15c4 → 19a0 |
+| Release | 120037 | `cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f` | 31 / 309 | 157b → 15b0 |
+
+Fresh recovery at exported RVA `0x1530` and independent traversal matched all 724 linked sites,
+bytes, owners, successors and call continuations. Zero reachable imports, unresolved targets or
+unrecognized steps. The [CPU2 ledgers](../a1-cpu2/README.md) include all ten CPU1 IMUL sites and
+the nine Debug memory sites. Whole-image CRT and TLS remain outside the lifted closure.
+
+## Execution matrix
+
+| PE | Product | Static ARM64 object SHA-256 prefix | Linux x64 checks / elapsed seconds | Windows | macOS vs Windows |
+|---|---|---|---|---|---|
+| Debug | baseline | `9e5680a380da` | 10/10 · 0.01564 | pending | pending |
+| Debug | default&lt;O2&gt; | `a88c562ca575` | 10/10 · 0.01510 | same Debug reference | pending |
+| Release | baseline | `2ef0dbec5016` | 10/10 · 0.01452 | pending | pending |
+| Release | default&lt;O2&gt; | `e6ebdd9b5aac` | 10/10 · 0.01892 | same Release reference | pending |
+
+Each supplemental stream contained 111,950 bytes, SHA-256 `84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00`.
+Cases 8 and 9 each returned checksum 835101582. All four processes exited zero with empty stderr
+and confirmed retirement. All four were rejected by the macOS host check. No substitute reference
+enters the matrix.
+
+## Memory and resource safety
+
+The generated descriptor at `0x140000000` has 12 rows in both modules. The read-only row at
+RVA `0x5000` contains the 160-byte case table. The writable interval `[0x8000,0xac4c)`
+contains the aligned workspace `[0x8040,0xabf0)`. The observer uses checked copies and
+the descriptor-relative guest address. Generated storage stays module-owned.
+
+Each Linux product retained one registration for ten full initializations. The observer left each
+initialization activation before checked entry, kept the actual full64 return, and used a fresh
+activation for readback. The raw WSV1 snapshots preserve the reserved byte, which is checked
+outside A1V1. Detach, thread destruction, instance destruction, direct reap and empty group
+were confirmed. Windows Job and Darwin process settlement still require actual captures.
+
+Any eventual result is bounded to these PEs, ten inputs and selected computation. No new
+instruction qualification, loader or CRT capability, general zlib compatibility or performance claim follows.

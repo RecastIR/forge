@@ -1,0 +1,270 @@
+{
+  "source": {
+    "base": "8ad875fa00ec1c9030191f0a828325993e09a683",
+    "head": "5d08155d89daeb52816c0f8a5def79015bcdcff4",
+    "tree": "089cffcf68d618e9afac814962d1b53104d180b9",
+    "changes": {
+      "4229677841f8036888e3594e48a7541e592ee59c": [
+        "docs/research/application-workloads/a1-exec1/qualification-closure.md",
+        "docs/research/compilation-validation/ci6c3/README.md",
+        "docs/research/compilation-validation/ci6c3/SHA256SUMS",
+        "docs/research/compilation-validation/ci6c3/archive.json",
+        "docs/research/compilation-validation/ci6c3/attempt-2/README.md",
+        "docs/research/compilation-validation/ci6c3/attempt-2/SHA256SUMS",
+        "docs/research/compilation-validation/ci6c3/attempt-2/attempt-2.tar.xz",
+        "docs/research/compilation-validation/ci6c3/attempt-2/closure.json",
+        "docs/research/compilation-validation/ci6c3/hosted-receipts.tar.xz.part-00",
+        "docs/research/compilation-validation/ci6c3/hosted-receipts.tar.xz.part-01",
+        "docs/research/compilation-validation/ci6c3/hosted-receipts.tar.xz.part-02",
+        "docs/research/compilation-validation/ci6c3/portable-validation.json",
+        "docs/research/compilation-validation/ci6c3/preflight.json",
+        "docs/research/compilation-validation/ci6c3/run.json",
+        "docs/research/compilation-validation/ci6c3/wine-capture-failure.json"
+      ],
+      "29d097d75e3da70b30627c7160179e7858717b09": [
+        "docs/research/tooling-architecture/README.md",
+        "docs/research/tooling-architecture/junit-integration/README.md",
+        "docs/research/tooling-architecture/junit-integration/adapter.py",
+        "docs/research/tooling-architecture/junit-integration/applicability.json",
+        "docs/research/tooling-architecture/junit-integration/bench.py",
+        "docs/research/tooling-architecture/junit-integration/build-controls.json",
+        "docs/research/tooling-architecture/junit-integration/build_check.py",
+        "docs/research/tooling-architecture/junit-integration/builds.go",
+        "docs/research/tooling-architecture/junit-integration/builds.json",
+        "docs/research/tooling-architecture/junit-integration/callers.json",
+        "docs/research/tooling-architecture/junit-integration/consumers.tsv",
+        "docs/research/tooling-architecture/junit-integration/decisions.md",
+        "docs/research/tooling-architecture/junit-integration/diagnostics.md",
+        "docs/research/tooling-architecture/junit-integration/integration.md",
+        "docs/research/tooling-architecture/junit-integration/inventory-delta.json",
+        "docs/research/tooling-architecture/junit-integration/measurements.md",
+        "docs/research/tooling-architecture/junit-integration/ownership.md",
+        "docs/research/tooling-architecture/junit-integration/proposal.py",
+        "docs/research/tooling-architecture/junit-integration/qualification.md",
+        "docs/research/tooling-architecture/junit-integration/reports.py",
+        "docs/research/tooling-architecture/junit-integration/test_probe.py",
+        "docs/research/tooling-architecture/junit-integration/transitions.json",
+        "docs/research/tooling-architecture/junit-integration/validation.md"
+      ]
+    },
+    "contracts": 459,
+    "baseline": "ba491e096f8d1d12e06560000717494c62e418e227945c709ad39775238b7779",
+    "bound_sources": 134,
+    "upstream": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf",
+    "corpus": "36d3dbc9397752b857d2b61dfca6a391bbaa3ff79c1200fda5ab7727cefc8bf6",
+    "inputs": 10
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "products": {
+    "Debug": {
+      "builds": [
+        {
+          "bytes": 128017,
+          "sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+          "inputs": "45f92bd62ab3e3f20346258d825612b6930895285f82614669876919f27eea52",
+          "commands": "b21f8111b855af959aa6b719c3f9253e5ef3009410f68ee4724e8c7d40811642",
+          "log": "a30f6bbc932980366b4ce8f0eee807611ae31fb85a508eeb31eb9a0f6e59f3ed"
+        },
+        {
+          "bytes": 128017,
+          "sha256": "bf6fa937c65483cd2a78ecd7b4fd194438131a6d47ecf7dbb8f5f2a486337a4f",
+          "inputs": "45f92bd62ab3e3f20346258d825612b6930895285f82614669876919f27eea52",
+          "commands": "6ba31a2e7f183cabb2ff85d0ced43c734166b269432b0a048074c4284c895d4f",
+          "log": "33a879bec69a55f2532f06c33d8e833ba8b4957bcb99a4320b8a3d43cba2c0de"
+        }
+      ],
+      "inventory": {
+        "blocks": 35,
+        "sites": 415,
+        "graph": "893dcc70725a91a84d627dc11a86e30eb667504f92a37c8c199fed2685d78b46",
+        "ledger": "8ca9d497c0b2dfcdab10f087e0f0796d56a55130c120aa0519f792753fa2f647"
+      },
+      "static": {
+        "rows": [
+          [
+            5368725504,
+            160,
+            3
+          ],
+          [
+            5368729600,
+            224,
+            1
+          ],
+          [
+            5368729856,
+            2240,
+            1
+          ],
+          [
+            5368733696,
+            636,
+            1
+          ],
+          [
+            5368737792,
+            500,
+            1
+          ],
+          [
+            5368741888,
+            11340,
+            3
+          ],
+          [
+            5368753232,
+            272,
+            3
+          ],
+          [
+            5368754176,
+            81,
+            1
+          ],
+          [
+            5368758272,
+            400,
+            3
+          ],
+          [
+            5368759008,
+            748,
+            3
+          ],
+          [
+            5368762368,
+            96,
+            3
+          ],
+          [
+            5368766464,
+            16,
+            3
+          ]
+        ],
+        "canonical": "fc8741ec7090ff06c8691e8f93c60cec51837e71f1ea10e7db3ea23fe96b2513",
+        "baseline": {
+          "verified": true,
+          "compiler_ir": "fc8741ec7090ff06c8691e8f93c60cec51837e71f1ea10e7db3ea23fe96b2513",
+          "arm64_object": "9e5680a380da29a4c5bcab01a4c15ded65cb45cdbeb495825a44507f45776556"
+        },
+        "o2": {
+          "verified": true,
+          "compiler_ir": "96a2525dc80b28a1413b4c95e4ed14cb2f7ed9270342ec81121503c8d8dab2cd",
+          "arm64_object": "a88c562ca57511c5baf251e3abecf24fc12af92287449bda97b49ff047d5ff49"
+        }
+      }
+    },
+    "Release": {
+      "builds": [
+        {
+          "bytes": 120037,
+          "sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+          "inputs": "01fbae78f0df3c6dea8c6830366912627ef0b0bdbb90b67d044451ba4f590ed2",
+          "commands": "99ea573028d06b55485fdd4306247ec5e28b981edb3b96edd15fc96b373f9cdf",
+          "log": "d043890f4a01189e5cf9488e6bff35679fc44ba4a448e4337a26a9671bc0a980"
+        },
+        {
+          "bytes": 120037,
+          "sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+          "inputs": "01fbae78f0df3c6dea8c6830366912627ef0b0bdbb90b67d044451ba4f590ed2",
+          "commands": "b7cb06b8852ede58a7bd7c08836f0e6ea6c3034c0c2765188d19702dae06f344",
+          "log": "c55651cda938bbcfe7b87ca342aa9821061ba7311a6054587e135fce9977f129"
+        }
+      ],
+      "inventory": {
+        "blocks": 31,
+        "sites": 309,
+        "graph": "8deaae138dd63b22b755378fa382fa3d8ebffd63fd047954fb6dcca2984de707",
+        "ledger": "23db7b685c2792b03a09efe2bb01b34913f58360a609627fc9facd45405f2b0a"
+      },
+      "static": {
+        "rows": [
+          [
+            5368725504,
+            160,
+            3
+          ],
+          [
+            5368729600,
+            256,
+            1
+          ],
+          [
+            5368729888,
+            2240,
+            1
+          ],
+          [
+            5368733696,
+            600,
+            1
+          ],
+          [
+            5368737792,
+            484,
+            1
+          ],
+          [
+            5368741888,
+            11340,
+            3
+          ],
+          [
+            5368753232,
+            272,
+            3
+          ],
+          [
+            5368754176,
+            81,
+            1
+          ],
+          [
+            5368758272,
+            400,
+            3
+          ],
+          [
+            5368759008,
+            748,
+            3
+          ],
+          [
+            5368762368,
+            96,
+            3
+          ],
+          [
+            5368766464,
+            16,
+            3
+          ]
+        ],
+        "canonical": "d114b348287a8050df32056b509e92da0acfdf75b867aa94a6e09aa09cc2d077",
+        "baseline": {
+          "verified": true,
+          "compiler_ir": "d114b348287a8050df32056b509e92da0acfdf75b867aa94a6e09aa09cc2d077",
+          "arm64_object": "2ef0dbec5016f1f66db9bc4d7eeab52bb24a495386bc4c5f5ea2637ad35e873c"
+        },
+        "o2": {
+          "verified": true,
+          "compiler_ir": "f07661fb1d5f891104b1448c29550053e566f7171aa745367b5aee21807c859f",
+          "arm64_object": "e6ebdd9b5aacf192057386ec5b3f5879797922df5a508be9faf02b27733bc977"
+        }
+      }
+    }
+  },
+  "tools": {
+    "a1_static_observer": "c008ba7c1d82af3be6fd574852fde7089fc4f780e2ced30b8ac0dd91cb86e798",
+    "tests/lift_contract": "77d9fb3b49432e0390ad74aa386352dedb0b66f9aa79a7568ac6cca5169bb6e7",
+    "opt": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+    "llc": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+    "llvm-objdump": "7952ce3fa0f4648cf9abc75e0f587b294eaf7faf89b587ff862f789deda6a045",
+    "llvm-readobj": "cf0bcfc310992da94f3d64a50bf2587a10d3cee4bf1c349c084e9ab891a4755d"
+  },
+  "image": "sha256:a0cf8bcc40dcfa362dbaf46d8635f9963c760c4f5b78ad6ab665cb77cdc2bd6b",
+  "seconds": 3.323413153000047,
+  "child_cpu": 1.3310119999999999,
+  "child_peak_rss_kib": 214612
+}
