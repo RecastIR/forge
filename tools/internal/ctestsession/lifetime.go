@@ -134,7 +134,7 @@ func (j Job) Run(cap Capability, args []string) error {
 	}
 	defer lock.Close()
 	start = phase("acquire", start)
-	live, err := scan(j.Revision)
+	live, err := j.scan()
 	if err != nil || !reflect.DeepEqual(live, r.Source) || !boundRoot(args, r.Source.Root) {
 		return fmt.Errorf("inapplicable checkout or source: %v", err)
 	}

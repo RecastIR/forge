@@ -2,6 +2,8 @@
 # Job-owned entry point. Invoke a trusted copy from the detached checkout root.
 set -eu
 umask 077
+unset TAR_OPTIONS GZIP CDPATH PERL5OPT PERL5LIB
+export GIT_NO_REPLACE_OBJECTS=1
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
 fail() { echo "sealed-ctest: $*" >&2; exit 70; }
 digest() {
@@ -36,6 +38,7 @@ check_source() {
     cmp "$0" tools/sealed-ctest.sh || fail "bootstrap drift"
 }
 check_source
+[ ! -e "$(git rev-parse --absolute-git-dir)/locked" ] || fail "worktree already owned"
 case "$(uname -s)" in
     Linux) os=linux ;;
     Darwin)
@@ -59,7 +62,14 @@ git archive --format=tar "$rev" tools/go.mod tools/ctest-session tools/internal/
 mkdir "$job/src"
 tar -xf "$job/bootstrap.tar" -C "$job/src"
 src=$job/src/tools
-cmp "$0" "$src/sealed-ctest.sh"
+compare_inputs() {
+    cmp "$0" "$src/sealed-ctest.sh"
+    cmp tools/go.mod "$src/go.mod"
+    cmp tools/ctest-junit-go-distributions.json "$src/ctest-junit-go-distributions.json"
+    diff -r tools/ctest-session "$src/ctest-session"
+    diff -r tools/internal/ctestsession "$src/internal/ctestsession"
+}
+compare_inputs
 pin() {
     awk -F '"' -v target="$os/$arch" -v key="$1" '
         $2 == target { selected=1 }
@@ -94,5 +104,8 @@ compiler() {
 )
 chmod 500 "$job/owner"
 check_source
+compare_inputs
 owner=$(digest "$job/owner")
+# Cooperating jobs reserve the linked tree. Git's lock does not prevent edits.
+git worktree lock --reason "forge-ctest:$job" "$(pwd -P)"
 printf '%s\n%s\n' "$job" "$owner"

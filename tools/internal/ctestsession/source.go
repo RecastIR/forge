@@ -2,6 +2,7 @@
 package ctestsession
 
 import (
+	"crypto/sha1"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -68,7 +69,8 @@ type checkout struct {
 
 // Enumeration is policy, not a list supplied by the receipt. Include ignored,
 // inactive and nested files so newly eligible packages and embeds cannot hide.
-func scan(revision string) (checkout, error) {
+func (j Job) scan() (checkout, error) {
+	revision := j.Revision
 	var c checkout
 	root, err := os.Getwd()
 	if err != nil {
@@ -97,7 +99,7 @@ func scan(revision string) (checkout, error) {
 	if filepath.Base(filepath.Dir(c.Git)) != "worktrees" || filepath.Base(filepath.Dir(filepath.Dir(c.Git))) != ".git" {
 		return c, fmt.Errorf("unsupported git layout")
 	}
-	for name, want := range map[string]string{"HEAD": revision, "gitdir": dot, "commondir": "../.."} {
+	for name, want := range map[string]string{"HEAD": revision, "gitdir": dot, "commondir": "../..", "locked": "forge-ctest:" + j.Root} {
 		got, err := read(filepath.Join(c.Git, name))
 		if err != nil || got != want+"\n" {
 			return c, fmt.Errorf("changed worktree %s", name)
@@ -161,8 +163,13 @@ func (c checkout) authenticate() error {
 		if !ok || !(strings.HasPrefix(meta, "100644 blob ") || strings.HasPrefix(meta, "100755 blob ")) {
 			return fmt.Errorf("unsupported Git entry %s", name)
 		}
-		data, err := git("cat-file", "blob", strings.TrimPrefix(strings.TrimPrefix(meta, "100644 blob "), "100755 blob "))
-		if err != nil || sum([]byte(data)) != c.Sources[name] {
+		// SHA-1 here is only the Git object format. Independently bind
+		// the live bytes by SHA-256 in the session.
+		data, err := os.ReadFile(name)
+		blob := sha1.New()
+		fmt.Fprintf(blob, "blob %d%c", len(data), 0)
+		blob.Write(data)
+		if err != nil || sum(data) != c.Sources[name] || hex.EncodeToString(blob.Sum(nil)) != meta[len("100644 blob "):] {
 			return fmt.Errorf("unverified source %s", name)
 		}
 		count++

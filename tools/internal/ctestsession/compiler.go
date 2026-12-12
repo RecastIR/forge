@@ -160,7 +160,9 @@ func inspect(path, pkg string) (executable, error) {
 	settings := []string{"-buildmode=exe", "-compiler=gc", "-trimpath=true", "CGO_ENABLED=0", "GOARCH=" + runtime.GOARCH, "GOOS=" + runtime.GOOS, feature()}
 	for _, setting := range b.Settings {
 		field := setting.Key + "=" + setting.Value
-		if !slices.Contains(settings, field) && !(setting.Key == "-pgo" && strings.HasSuffix(field, "default.pgo")) {
+		if setting.Key == "-pgo" && pkg == reader && strings.HasSuffix(field, "default.pgo") {
+			settings = append(settings, field)
+		} else if !slices.Contains(settings, field) {
 			return result, fmt.Errorf("unexpected build setting %q", field)
 		}
 	}

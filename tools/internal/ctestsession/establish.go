@@ -55,7 +55,7 @@ func (j Job) Establish() (Capability, error) {
 	r := receipt{Schema: 1, Job: j, Host: target, Target: target, Version: pin, Flags: flags}
 	start := time.Now()
 	var err error
-	if r.Source, err = scan(j.Revision); err != nil {
+	if r.Source, err = j.scan(); err != nil {
 		return zero, err
 	}
 	if err = r.Source.authenticate(); err != nil {
@@ -127,7 +127,7 @@ func (j Job) Establish() (Capability, error) {
 			return zero, fmt.Errorf("discovery drift %s: %v", name, err)
 		}
 	}
-	if got, err := scan(j.Revision); err != nil || !reflect.DeepEqual(got, r.Source) {
+	if got, err := j.scan(); err != nil || !reflect.DeepEqual(got, r.Source) {
 		return zero, fmt.Errorf("source drift: %v", err)
 	}
 	start = phase("post_build", start)

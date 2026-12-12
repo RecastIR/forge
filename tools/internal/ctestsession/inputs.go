@@ -2,6 +2,7 @@ package ctestsession
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -21,6 +22,10 @@ type review struct {
 	Packages                                                  []string
 }
 
+func checksum(value string) bool {
+	raw, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(value, "h1:"))
+	return strings.HasPrefix(value, "h1:") && err == nil && len(raw) == 32
+}
 func (r *review) verify(c checkout) error {
 	deps := map[string]string{}
 	for key, h := range c.Sources {
@@ -35,7 +40,7 @@ func (r *review) verify(c checkout) error {
 		return nil
 	}
 	sums := r.Module + " " + r.Version + " " + r.Sum + "\n" + r.Module + " " + r.Version + "/go.mod " + r.ModSum + "\n"
-	if r.Module == "" || r.Version == "" || !validHex(r.Revision, 40) || r.Target != target || !strings.HasPrefix(r.Sum, "h1:") || !strings.HasPrefix(r.ModSum, "h1:") || c.Sources["tools/go.mod"] != r.ModuleSHA || c.Sources["tools/go.sum"] != sum([]byte(sums)) || len(r.Packages) == 0 || len(deps) == 0 || !maps.Equal(deps, r.Vendor) {
+	if r.Module == "" || r.Version == "" || !validHex(r.Revision, 40) || r.Target != target || !checksum(r.Sum) || !checksum(r.ModSum) || c.Sources["tools/go.mod"] != r.ModuleSHA || c.Sources["tools/go.sum"] != sum([]byte(sums)) || len(r.Packages) == 0 || len(deps) == 0 || !maps.Equal(deps, r.Vendor) {
 		return fmt.Errorf("dependency review mismatch")
 	}
 	return nil
