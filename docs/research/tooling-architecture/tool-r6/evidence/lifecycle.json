@@ -1,0 +1,249 @@
+{
+ "head": "9e8739a30a2cf245ee425096a96d5f0528b45e73",
+ "host": "Darwin/arm64",
+ "observations": {
+  "branch layout rejected": true,
+  "incorrect archive": true,
+  "Rosetta rejected": true,
+  "duplicate job": true,
+  "invalid job owner": true,
+  "modified driver": true,
+  "modified installation": true,
+  "valid": {
+   "sha256": "518c6680e20f1cfb3bdba37f5df0d72b4d4d348b8332a7dff217fc0fc9c1850a"
+  },
+  "wrong checkout": true,
+  "unbound root": true,
+  "wrong digest": true,
+  "wrong session": true,
+  "changed embed": true,
+  "changed module": true,
+  "changed same size and mtime": true,
+  "changed bootstrap": true,
+  "changed launcher source": true,
+  "changed cross-language input": true,
+  "changed inventory": true,
+  "added new.go": true,
+  "added new.s": true,
+  "added default.pgo": true,
+  "added data.txt": true,
+  "added tag.go": true,
+  "deleted source": true,
+  "source alias": true,
+  "renamed source": true,
+  "changed HEAD": true,
+  "changed locked": true,
+  "changed gitdir": true,
+  "combined dependency contract": {
+   "ReviewSHA": "5bb3ea884a6e20295ceacd4d89c17eae0299d6500446c75354186151c04b6465",
+   "BootstrapModuleSHA": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
+   "Target": "darwin/arm64",
+   "Flags": [
+    "-mod=vendor",
+    "-trimpath",
+    "-buildvcs=false"
+   ],
+   "BootstrapFlags": [
+    "-mod=readonly",
+    "-trimpath",
+    "-buildvcs=false",
+    "-pgo=off",
+    "-ldflags",
+    "-X main.revision=9e8739a30a2cf245ee425096a96d5f0528b45e73"
+   ],
+   "Bootstrap": {
+    "Packages": {
+     "github.com/RecastIR/forge/tools/ctest-session": [
+      "tools/ctest-session/main.go"
+     ],
+     "github.com/RecastIR/forge/tools/internal/ctestsession": [
+      "tools/internal/ctestsession/compiler.go",
+      "tools/internal/ctestsession/establish.go",
+      "tools/internal/ctestsession/inputs.go",
+      "tools/internal/ctestsession/lifetime.go",
+      "tools/internal/ctestsession/platform_darwin.go",
+      "tools/internal/ctestsession/policy.go",
+      "tools/internal/ctestsession/source.go"
+     ]
+    },
+    "StandardSHA": "cfe17cedac58220944c4bf0462afdb93c75e6b4cae31852421813196cb77bf20"
+   },
+   "Compilation": {
+    "Packages": {
+     "github.com/RecastIR/forge/tools/ctest-junit": [
+      "tools/ctest-junit/admit.go",
+      "tools/ctest-junit/main.go",
+      "tools/ctest-junit/parse.go",
+      "tools/ctest-junit/selections.go",
+      "tools/ctest-junit/stage.go",
+      "tools/ctest-junit/selections.json"
+     ],
+     "github.com/RecastIR/forge/tools/internal/ctestadmission": [
+      "tools/internal/ctestadmission/admit.go",
+      "tools/internal/ctestadmission/config.go",
+      "tools/internal/ctestadmission/config_json.go",
+      "tools/internal/ctestadmission/config_process.go",
+      "tools/internal/ctestadmission/digest.go",
+      "tools/internal/ctestadmission/lift.go",
+      "tools/internal/ctestadmission/limits.go",
+      "tools/internal/ctestadmission/policy.go",
+      "tools/internal/ctestadmission/process.go",
+      "tools/internal/ctestadmission/process_inventory.go"
+     ],
+     "github.com/RecastIR/forge/tools/internal/ctestinput": [
+      "tools/internal/ctestinput/read.go"
+     ],
+     "github.com/RecastIR/forge/tools/internal/ctestpublish": [
+      "tools/internal/ctestpublish/publish.go"
+     ],
+     "github.com/RecastIR/forge/tools/internal/ctestreport": [
+      "tools/internal/ctestreport/admission.go",
+      "tools/internal/ctestreport/input.go",
+      "tools/internal/ctestreport/parse.go",
+      "tools/internal/ctestreport/profile.go",
+      "tools/internal/ctestreport/report.go"
+     ],
+     "github.com/RecastIR/forge/tools/internal/cteststage": [
+      "tools/internal/cteststage/config.go",
+      "tools/internal/cteststage/handoff.go",
+      "tools/internal/cteststage/live.go",
+      "tools/internal/cteststage/live_plan.go",
+      "tools/internal/cteststage/live_process.go",
+      "tools/internal/cteststage/run.go"
+     ],
+     "github.com/go-xml-experiment/xml/internal/xmlname": [
+      "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlname/name.go"
+     ],
+     "github.com/go-xml-experiment/xml/internal/xmlopts": [
+      "tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts/opts.go"
+     ],
+     "github.com/go-xml-experiment/xml/xmltext": [
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/chars.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/charset.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/decoder.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/element.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/encescape.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/encoder.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/engine.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/errors.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/export.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/intern.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/kernel_scalar.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/kind.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/legacysettings.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/options.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/parse.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/release.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/starttag.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/textdecode.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/textscan.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/token.go",
+      "tools/vendor/github.com/go-xml-experiment/xml/xmltext/v1lex.go"
+     ]
+    },
+    "StandardSHA": "b6315593c3330ba743011a50e9bbc4eb535aef76daed36b60f3abea19bff67e0"
+   }
+  },
+  "isolated bootstrap": true,
+  "bootstrap rejects go.sum": true,
+  "bootstrap rejects vendor": true,
+  "admission rejects --root": true,
+  "admission rejects --process-inventory": true,
+  "admission rejects --lift-inventory": true,
+  "dependency change tools/go.mod": true,
+  "dependency change tools/go.sum": true,
+  "dependency change tools/vendor/modules.txt": true,
+  "dependency change tools/vendor/github.com/go-xml-experiment/xml/LICENSE": true,
+  "dependency change tools/vendor/github.com/go-xml-experiment/xml/xmltext/decoder.go": true,
+  "dependency change tools/internal/ctestreport/profile.go": true,
+  "dependency change tools/ctest-junit/selections.json": true,
+  "dependency remove tools/ctest-junit/main.go": true,
+  "dependency add tools/ctest-junit/default.pgo": true,
+  "dependency add tools/vendor/github.com/go-xml-experiment/xml/xmltext/extra.s": true,
+  "dependency add tools/internal/ctestreport/extra.go": true,
+  "dependency link tools/internal/ctestreport/alias.go": true,
+  "dependency change docs/research/tooling-architecture/tool-r2/contract.json": true,
+  "dependency change tests/integration/process-inventory.json": true,
+  "dependency activate tools/vendor/github.com/go-xml-experiment/xml/xmltext/kernel_simd_arm64.go": true,
+  "dependency add tools/vendor/github.com/go-xml-experiment/xml/new/package.go": true,
+  "dependency remove tools/vendor/github.com/go-xml-experiment/xml/internal/xmlopts/opts.go": true,
+  "receipt linked module": true,
+  "receipt policy": true,
+  "receipt bootstrap module": true,
+  "receipt worker build mode": true,
+  "receipt corrupt": true,
+  "receipt duplicate": true,
+  "receipt unknown": true,
+  "receipt missing": true,
+  "receipt type": true,
+  "receipt incompatible target": true,
+  "receipt incorrect association": true,
+  "incomplete publication": true,
+  "substituted inode": true,
+  "modified worker": true,
+  "modified launcher": true,
+  "failed exec": true,
+  "failed exec unlock": true,
+  "foreign cleanup": true,
+  "foreign file retained": true,
+  "observed build drift": true,
+  "interrupted construction": true,
+  "queued reader rejected": true,
+  "compiled omission source": {
+   "sha256": "3e40eb2b5ac677c280e7cf851e5db8ff5a2f9b5e86c75d78a610a9e8005db6a2",
+   "observed": true
+  },
+  "compiled omission artifact": {
+   "sha256": "f945684258b7edafab94901a174bfd0f4eee52fe2b0f31dc25eef1a377bbc146",
+   "observed": true
+  },
+  "compiled omission lifetime": {
+   "sha256": "2e03f070e2d3eb51139ec503975ae5b452dcb17b9f2f103420d170c5a50fabe1",
+   "observed": true
+  },
+  "interrupted publication": true,
+  "failed compilation": true,
+  "compiler and cache removed": true,
+  "protected admission inherits lock": true,
+  "Darwin admission exec trace": {
+   "images": [
+    "owner",
+    "worker"
+   ],
+   "shell_events": "0x60000000",
+   "worker_events": "0x20000000",
+   "exit_events": "0x80000000"
+  },
+  "compiler-free admission dev": {
+   "report": "a92ca23bd4c66a4c14c9e013d9368ead7e85f0f011e194f0772e8c8ced00e2f5",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+   "status": 0,
+   "stdout": "",
+   "stderr": "- guest_process process 30.135s (target 75s), managed 22.553s (target 50s), combined 52.689s (target 125s), observed owner span 52.474s, inter-group gap 0.171s, fixture 15.7791s. Forced cleanup excluded.\n"
+  },
+  "compiler-free admission sanitize": {
+   "report": "7d525ce739ef5962798daf476a1f95007e2b507fd5973b7caffa948ef9ab50bc",
+   "inventory": "86bc02bf8016eb17eb1d55ce08c3aa410f84dc66823de31f8d4145ad49efa9d1",
+   "status": 0,
+   "stdout": "",
+   "stderr": "- guest_process process 57.877s (target 75s), managed 32.784s (target 50s), combined 90.661s (target 125s), observed owner span 587.616s, inter-group gap 497.373s, fixture 12.4171s. Forced cleanup excluded.\n"
+  },
+  "compiler-free admission release": {
+   "report": "4af326444a2a7beb00c729666cb7951d8294d5d38de8459f5a9cfb1890bc026f",
+   "inventory": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+   "status": 0,
+   "stdout": "",
+   "stderr": "- guest_process process 24.109s (target 45s), observed owner span 23.898s, inter-group gap 0.000s, fixture 9.51431s. Forced cleanup excluded.\n"
+  },
+  "admission propagation wrong run": true,
+  "admission propagation missing inventory": true,
+  "malformed input": true,
+  "bad arguments": true,
+  "shared through exec": true,
+  "retirement blocked": true,
+  "interrupted reader": true,
+  "successful reader": true,
+  "exclusive retirement": true,
+  "retired capability": true
+ }
+}

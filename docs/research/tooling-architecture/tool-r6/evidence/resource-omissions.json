@@ -1,0 +1,122 @@
+[
+ {
+  "omission": "r2-later",
+  "test": "TestOwnershipAndOrder",
+  "assertion": "parse_test.go:40: [{system-out later 149}]"
+ },
+ {
+  "omission": "r2-namespace",
+  "test": "TestOwnershipAndOrder",
+  "assertion": "parse_test.go:40: [{system-out éx& 67} {system-err  136} {system-out later 149} {system-out ignore 179}]"
+ },
+ {
+  "omission": "r2-empty",
+  "test": "TestOwnershipAndOrder",
+  "assertion": "parse_test.go:23: empty name lost"
+ },
+ {
+  "omission": "r2-tail",
+  "test": "TestOwnershipAndOrder",
+  "assertion": "parse_test.go:40: [{system-out éx&tail 67} {system-err  136} {system-out later 149}]"
+ },
+ {
+  "omission": "r2-early",
+  "test": "TestDiagnostics",
+  "assertion": "parse_test.go:80: \"<r><testcase/></wrong>\" got (*ctestreport.Problem)(nil), want malformed_xml at 14 and no facts"
+ },
+ {
+  "omission": "r2-offset",
+  "test": "TestDiagnostics",
+  "assertion": "parse_test.go:80: \"\\ufeff<!--é--><!DOCTYPE r SYSTEM 'file:///absent'><r/>\" got &ctestreport.Problem{Code:\"unsupported_dtd\", Message:\"document type declarations are outside the CTes"
+ },
+ {
+  "omission": "r2-malformed",
+  "test": "TestDiagnostics",
+  "assertion": "parse_test.go:80: \"<r><testcase/></r><again/>\" got (*ctestreport.Problem)(nil), want malformed_xml at 18 and no facts"
+ },
+ {
+  "omission": "r2-name",
+  "test": "TestReviewedNameProfile",
+  "assertion": "parse_test.go:121: \"<Ĳ/>\": <nil>"
+ },
+ {
+  "omission": "r2-borrow",
+  "test": "TestOwnershipAndOrder",
+  "assertion": "parse_test.go:29: borrowed attribute changed"
+ },
+ {
+  "omission": "acquisition",
+  "test": "TestRead",
+  "assertion": "read_test.go:28: [97 98 99 100 101] <nil>"
+ },
+ {
+  "omission": "probe",
+  "test": "TestIncompleteOrOverlong",
+  "assertion": "read_test.go:56: {abcde 4 4 <address>} [] multiple Read calls return no data or error"
+ },
+ {
+  "omission": "replacement",
+  "test": "TestReplacedFile",
+  "assertion": "read_test.go:80: [] <nil>"
+ },
+ {
+  "omission": "maxDepth",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxAttributes",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxAttributeBytes",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxMarkupBytes",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxStreamBytes",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxCases",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxStreams",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "maxRetainedBytes",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "namespace-expansion",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "attribute-values",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "stream-charge",
+  "test": "TestAdmissionBounds",
+  "assertion": "admission_test.go:68: expected limit, got (*ctestreport.Problem)(nil)"
+ },
+ {
+  "omission": "split-copy",
+  "test": "TestAdmissionSplitOwnership",
+  "assertion": "admission_test.go:107: scratch data escaped or crossed streams"
+ }
+]

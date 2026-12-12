@@ -1,0 +1,72 @@
+test_ambient_environment_and_build_root_aliases (__main__.Provisioning.test_ambient_environment_and_build_root_aliases) ... ok
+test_assembly_added_to_quick_session (__main__.Provisioning.test_assembly_added_to_quick_session) ... ok
+test_assembly_appears_before_post_build_discovery (__main__.Provisioning.test_assembly_appears_before_post_build_discovery) ... ok
+test_changed_production_module_and_cross_language_inputs (__main__.Provisioning.test_changed_production_module_and_cross_language_inputs) ... ok
+test_drift_between_consumption_checks (__main__.Provisioning.test_drift_between_consumption_checks) ... ok
+test_failed_compilation_preserves_existing_executable (__main__.Provisioning.test_failed_compilation_preserves_existing_executable) ... ok
+test_failed_concurrent_publication_preserves_successful_pair (__main__.Provisioning.test_failed_concurrent_publication_preserves_successful_pair) ... ok
+test_failed_executable_and_receipt_renames (__main__.Provisioning.test_failed_executable_and_receipt_renames) ... ok
+test_independent_manifest_and_identity_mutations (__main__.Provisioning.test_independent_manifest_and_identity_mutations) ... ok
+test_interrupted_publication_and_stale_after_replacement (__main__.Provisioning.test_interrupted_publication_and_stale_after_replacement) ... ok
+test_interrupted_receipt_publication (__main__.Provisioning.test_interrupted_receipt_publication) ... ok
+test_invalid_receipts_and_substituted_identities (__main__.Provisioning.test_invalid_receipts_and_substituted_identities) ... ok
+test_missing_incorrect_and_unverified_toolchain (__main__.Provisioning.test_missing_incorrect_and_unverified_toolchain) ... ok
+test_missing_modified_executable_and_receipt (__main__.Provisioning.test_missing_modified_executable_and_receipt) ... ok
+test_non_build_change_and_added_go_file (__main__.Provisioning.test_non_build_change_and_added_go_file) ... ok
+test_offline_build_and_separate_absolute_space_root (__main__.Provisioning.test_offline_build_and_separate_absolute_space_root) ... ok
+test_protected_paths_and_unrelated_destinations (__main__.Provisioning.test_protected_paths_and_unrelated_destinations) ... ok
+test_run_directory_and_content_changes (__main__.Provisioning.test_run_directory_and_content_changes) ... ok
+test_run_retains_shared_lock_until_reader_exits (__main__.Provisioning.test_run_retains_shared_lock_until_reader_exits) ... ok
+test_run_without_go_and_revalidation_with_go (__main__.Provisioning.test_run_without_go_and_revalidation_with_go) ... ok
+test_selection_change_missing_invalid_and_mismatch (__main__.Provisioning.test_selection_change_missing_invalid_and_mismatch) ... ok
+test_simultaneous_same_inputs_and_incompatible_checkout (__main__.Provisioning.test_simultaneous_same_inputs_and_incompatible_checkout) ... ok
+test_source_drift_during_real_compilation (__main__.Provisioning.test_source_drift_during_real_compilation) ... ok
+test_supported_local_dependency_and_wildcard (__main__.Provisioning.test_supported_local_dependency_and_wildcard) ... ok
+test_transitive_assembly_becomes_active (__main__.Provisioning.test_transitive_assembly_becomes_active) ... ok
+test_two_consumers_block_real_replacement_until_both_exit (__main__.Provisioning.test_two_consumers_block_real_replacement_until_both_exit) ... ok
+test_unchanged_size_and_times_and_missing_compiler (__main__.Provisioning.test_unchanged_size_and_times_and_missing_compiler) ... ok
+test_unexpected_module_dependency (__main__.Provisioning.test_unexpected_module_dependency) ... ok
+test_valid_repeated_use_without_build (__main__.Provisioning.test_valid_repeated_use_without_build) ... ok
+test_verified_distribution_and_native_target (__main__.Provisioning.test_verified_distribution_and_native_target) ... ok
+test_wrong_binary_format_and_target (__main__.Provisioning.test_wrong_binary_format_and_target) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 55.696s
+
+OK
+test_ambient_environment_and_build_root_aliases (__main__.Provisioning.test_ambient_environment_and_build_root_aliases) ... ok
+test_assembly_added_to_quick_session (__main__.Provisioning.test_assembly_added_to_quick_session) ... ok
+test_assembly_appears_before_post_build_discovery (__main__.Provisioning.test_assembly_appears_before_post_build_discovery) ... ok
+test_changed_production_module_and_cross_language_inputs (__main__.Provisioning.test_changed_production_module_and_cross_language_inputs) ... ok
+test_drift_between_consumption_checks (__main__.Provisioning.test_drift_between_consumption_checks) ... ok
+test_failed_compilation_preserves_existing_executable (__main__.Provisioning.test_failed_compilation_preserves_existing_executable) ... ok
+test_failed_concurrent_publication_preserves_successful_pair (__main__.Provisioning.test_failed_concurrent_publication_preserves_successful_pair) ... ok
+test_failed_executable_and_receipt_renames (__main__.Provisioning.test_failed_executable_and_receipt_renames) ... ok
+test_independent_manifest_and_identity_mutations (__main__.Provisioning.test_independent_manifest_and_identity_mutations) ... ok
+test_interrupted_publication_and_stale_after_replacement (__main__.Provisioning.test_interrupted_publication_and_stale_after_replacement) ... ok
+test_interrupted_receipt_publication (__main__.Provisioning.test_interrupted_receipt_publication) ... ok
+test_invalid_receipts_and_substituted_identities (__main__.Provisioning.test_invalid_receipts_and_substituted_identities) ... ok
+test_missing_incorrect_and_unverified_toolchain (__main__.Provisioning.test_missing_incorrect_and_unverified_toolchain) ... ok
+test_missing_modified_executable_and_receipt (__main__.Provisioning.test_missing_modified_executable_and_receipt) ... ok
+test_non_build_change_and_added_go_file (__main__.Provisioning.test_non_build_change_and_added_go_file) ... ok
+test_offline_build_and_separate_absolute_space_root (__main__.Provisioning.test_offline_build_and_separate_absolute_space_root) ... ok
+test_protected_paths_and_unrelated_destinations (__main__.Provisioning.test_protected_paths_and_unrelated_destinations) ... ok
+test_run_directory_and_content_changes (__main__.Provisioning.test_run_directory_and_content_changes) ... ok
+test_run_retains_shared_lock_until_reader_exits (__main__.Provisioning.test_run_retains_shared_lock_until_reader_exits) ... ok
+test_run_without_go_and_revalidation_with_go (__main__.Provisioning.test_run_without_go_and_revalidation_with_go) ... ok
+test_selection_change_missing_invalid_and_mismatch (__main__.Provisioning.test_selection_change_missing_invalid_and_mismatch) ... ok
+test_simultaneous_same_inputs_and_incompatible_checkout (__main__.Provisioning.test_simultaneous_same_inputs_and_incompatible_checkout) ... ok
+test_source_drift_during_real_compilation (__main__.Provisioning.test_source_drift_during_real_compilation) ... ok
+test_supported_local_dependency_and_wildcard (__main__.Provisioning.test_supported_local_dependency_and_wildcard) ... ok
+test_transitive_assembly_becomes_active (__main__.Provisioning.test_transitive_assembly_becomes_active) ... ok
+test_two_consumers_block_real_replacement_until_both_exit (__main__.Provisioning.test_two_consumers_block_real_replacement_until_both_exit) ... ok
+test_unchanged_size_and_times_and_missing_compiler (__main__.Provisioning.test_unchanged_size_and_times_and_missing_compiler) ... ok
+test_unexpected_module_dependency (__main__.Provisioning.test_unexpected_module_dependency) ... ok
+test_valid_repeated_use_without_build (__main__.Provisioning.test_valid_repeated_use_without_build) ... ok
+test_verified_distribution_and_native_target (__main__.Provisioning.test_verified_distribution_and_native_target) ... ok
+test_wrong_binary_format_and_target (__main__.Provisioning.test_wrong_binary_format_and_target) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 55.794s
+
+OK
