@@ -1,0 +1,6 @@
+test_write_failure (__main__.Integration.test_write_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 8.631s
+
+OK

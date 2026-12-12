@@ -1,0 +1,176 @@
+{
+ "pin": "00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec",
+ "selection": "2c8c7999ee88d49dca7010309501933ab9b43cb885481575dee161d7f1ef30a4",
+ "original": {
+  "binary": "2023ec8958ab401888be4655751c1137326c64e51b5450c2d844ad08708258dc",
+  "prior": {
+   "frozen_cases": 53,
+   "synthetic_controls": 21,
+   "rejected_comparator_mutants": 12,
+   "a1_cpu2_retained_reports": 3,
+   "xml_compatibility_controls": 8
+  },
+  "additional": 87,
+  "frozen": 53,
+  "retained": 3,
+  "inventory": 34,
+  "lazy": 14,
+  "comparison": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce"
+ },
+ "compiled_policy": [
+  {
+   "mutation": "release_filter",
+   "control": "release_regex",
+   "outcome": "rejected",
+   "difference": "value[1]"
+  },
+  {
+   "mutation": "duplicate_pass",
+   "control": "duplicate_mandatory",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "status_ignored",
+   "control": "unexpected_status",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "ignore_error",
+   "control": "error_marker",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "boolean_to_number",
+   "control": "ci5_complete_native",
+   "outcome": "rejected",
+   "difference": "value.cases[0][2]"
+  },
+  {
+   "mutation": "missing_order",
+   "control": "native_compound",
+   "outcome": "rejected",
+   "difference": "value[2]"
+  },
+  {
+   "mutation": "release_truncation",
+   "control": "release_native_system-out",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "ignore_stderr",
+   "control": "truncated_system-err",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "first_present",
+   "control": "overwrite_system-out_last",
+   "outcome": "rejected",
+   "difference": "value.behavior.native"
+  },
+  {
+   "mutation": "anonymous_pass",
+   "control": "native_anonymous",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "wrong_occurrence",
+   "control": "missing_name",
+   "outcome": "rejected",
+   "difference": "value.message"
+  },
+  {
+   "mutation": "weak_oracle",
+   "control": "lift_independent_oracle_omitted",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "exact_disassembly",
+   "control": "lift_disassembly_above_minimum",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "coerced_completion",
+   "control": "lift_strict_true",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  },
+  {
+   "mutation": "omitted_completion",
+   "control": "lift_completion_removed",
+   "outcome": "rejected",
+   "difference": "value[0]"
+  }
+ ],
+ "compiled_inventory": [
+  {
+   "mutation": "skip_inventory_failure",
+   "input": "missing_file",
+   "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+   "faulty_missing_oracles": [],
+   "outcome": "rejected",
+   "policy": {
+    "exit": 0,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "",
+    "rejected": "value[0]: 0 != 3"
+   },
+   "evidence": {
+    "exit": 0,
+    "stdout_bytes": 18777,
+    "stdout_sha256": "9e5bc2f0ea45075974ad68ad534bd6ed6bb99f023ab74a9f28c425f107d8b168",
+    "stderr": "",
+    "rejected": "value[0]: 0 != 3"
+   }
+  },
+  {
+   "mutation": "fabricate_missing_oracles",
+   "input": "missing_file",
+   "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+   "faulty_missing_oracles": [
+    "lift_general",
+    "lift_cyclic_state",
+    "lift_writable_code"
+   ],
+   "outcome": "rejected",
+   "policy": {
+    "exit": 1,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+    "rejected": "value[0]: 1 != 3"
+   },
+   "evidence": {
+    "exit": 0,
+    "stdout_bytes": 18832,
+    "stdout_sha256": "d079415179016d8b8e66c1841ae091e5b18e3db62facf754f302eb2f206fb57e",
+    "stderr": "",
+    "rejected": "value[0]: 0 != 3"
+   }
+  }
+ ],
+ "candidate": {
+  "binary": "80c9851ca4b757b3bca8f5e7177f89b3224023758e375a5a6fb620fa77053052",
+  "prior": {
+   "frozen_cases": 53,
+   "synthetic_controls": 21,
+   "rejected_comparator_mutants": 12,
+   "a1_cpu2_retained_reports": 3,
+   "xml_compatibility_controls": 8
+  },
+  "additional": 87,
+  "frozen": 53,
+  "retained": 3,
+  "inventory": 34,
+  "lazy": 14,
+  "comparison": "5432f54ad430fe2c9b7f44fae577e2377f29b3a8f832250617e9e8a1b27b3bce"
+ }
+}
