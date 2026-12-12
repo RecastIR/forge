@@ -139,7 +139,7 @@ def packaging(binary, expected, root, work):
     go = work / "go"
     shutil.copy2(ROOT / "tools/go.mod", work)
     shutil.copy2(ROOT / "tools/go.sum", work)
-    for name in ("internal/ctestreport", "internal/ctestinput", "internal/ctestadmission", "vendor"):
+    for name in ("internal/ctestreport", "internal/ctestinput", "internal/ctestadmission", "internal/ctestpublish", "internal/cteststage", "vendor"):
         shutil.copytree(ROOT / "tools" / name, work / name)
     go.mkdir()
     for path in (ROOT / "tools/ctest-junit").glob("*.go"):

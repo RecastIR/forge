@@ -1,0 +1,54 @@
+{
+ "dev": {
+  "registered": 89,
+  "original_sha256": "5371cd68adc2711b315fd633c66b04153371cb88039d48e5ec3a8ad1ad5156c6",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpds357aoo/build \u03c0 dev/products/required-tests.xml"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "sanitize": {
+  "registered": 89,
+  "original_sha256": "501356f85bdcc5c05f107a909c55fbfddacd822526022226247703ac9cbbeefe",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpds357aoo/build \u03c0 sanitize/products/required-tests.xml",
+   "--timeout",
+   "900"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "release": {
+  "registered": 7,
+  "original_sha256": "86d715a8c96dd64cbd521aba6f4a2471a6de8b584079f6d48aeee23f28e78b43",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "/private/var/folders/8d/bv_x3_xj6gnfldg8n7zmq7q00000gn/T/tmpds357aoo/build \u03c0 release/products/required-tests.xml",
+   "-R",
+   "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ }
+}

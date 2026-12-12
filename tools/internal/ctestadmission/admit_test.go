@@ -45,7 +45,7 @@ func BenchmarkAdmission(b *testing.B) {
 		run  func() int
 	}{
 		{"Parse", func() int { parse(); return expected }},
-		{"Policy", func() int { return selection.evaluate(req, report).Status }},
+		{"Policy", func() int { return selection.evaluate(req, report, nil).Status }},
 		{"Complete", func() int { return selection.Admit(req).Status }},
 	} {
 		b.Run(step.name, func(b *testing.B) {

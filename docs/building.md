@@ -289,6 +289,10 @@ report this restriction. Replay [mutable v2](research/tooling-architecture/junit
 in a separate checkout at `3e7fca9a113c5dadccb4b7405dcc48244a5f7440` with
 its matching receipt and compiler. Python retains the active gate.
 
+On Darwin arm64, the [completed-stage replay](research/tooling-architecture/tool-r5/README.md#sealed-invocation)
+uses that same sealed job with private copies of the original CTest report and
+preflight inventory. Keep its timing, output and summary files separate from CI.
+
 ## Lint compilation databases
 
 `make lint` configures the `lint` preset with Unix Makefiles and refreshes
