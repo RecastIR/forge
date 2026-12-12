@@ -64,7 +64,24 @@ Deterministic clocks cover before-start and before-admission cancellation, failu
 
 The direct Homebrew CPython 3.12.16 passed all 15 process inventory tests on integrated main, R4 and R5. The virtual environment on each tree failed the same `CommandInvocation.test_ctest_producer_and_consumer` Sanitize check. Its configured command begins with the versioned Cellar framework `bin/python3.12`. The child reports `/opt/homebrew/opt/python@3.12/bin/python3.12`. Both identify the same file. The remaining arguments match, including the products. The receipt digest matches the child spelling only. Direct execution uses the same spelling at both ends.
 
-The independent observer records the existing test's verdict. It does not alter validation. Propose a separate configuration fix that selects and verifies a stable child-visible interpreter spelling when registering the command. Test direct, venv and changed-product cases before acceptance. Keep exact lexical command binding. Resolving aliases during validation would hide real command changes.
+The independent observer records the existing test's verdict without changing validation.
+
+### Interpreter registration corrective obligation
+
+**Open, separate from R5 acceptance.** The observed failure originates in the [disposable Sanitize fixture](../../../../tests/integration/test_process_inventory.py#L220-L247), which explicitly registers `sys._base_executable`. The [build_config test](../../../../tests/integration/test_build.py#L290-L292) invokes that suite, so a fixture error can still fail a native job. The [production registrations](../../../../tests/CMakeLists.txt#L743-L752) use `Python3_EXECUTABLE` for both process groups. Their exposure depends on the interpreter spelling chosen at configuration.
+
+At `d2c3433` on Darwin arm64, four fresh Sanitize configurations used the real project, cache-only Conan 2.34.0, LLVM 23.1.5 and CMake/CTest 4.5.1. Each ran `CACHE_ONLY=1 make provision PRESET=sanitize` and `make configure PRESET=sanitize BUILD_TESTING=ON` under a distinct external `BUILD_ROOT`. All 89 registrations from `ctest --test-dir "$BUILD_ROOT/sanitize" -C Debug --show-only=json-v1` passed `native_oracles.configured_commands` in every configuration.
+
+| Interpreter selection | Registered launcher | Exact digest match for process and managed |
+| --- | --- | --- |
+| [Native setup](../../../../.github/actions/native-setup/action.yml#L38-L42) style explicit `-DPython3_EXECUTABLE`, CPython 3.12.16 | Venv `bin/python` | Both matched |
+| [Documented local setup](../../../building.md#python-and-conan), active 3.12.16 venv, no override | Venv `bin/python3.12` | Both matched |
+| Explicit 3.12.16 `sys._base_executable` as in the fixture | Cellar framework `bin/python3.12` | Both differed. Child reported `/opt/homebrew/opt/python@3.12/bin/python3.12` |
+| Automatic discovery with venv bin on PATH but no active venv or override | `/opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15` | Both differed. Homebrew 3.15.2 reported `/opt/homebrew/opt/python@3.15/bin/python3.15` |
+
+For each group, a disposable CTest probe retained the registered interpreter, `-B` and product arguments, replacing only the test script with an inert observer calling the existing [command_digest](../../../../tests/integration/process_execution.py#L187-L206). The observer compared the digest to the probe's own exact configured argv. All arguments after the launcher matched. The two differing spellings in each mismatch identified the same file. These are local registration and launcher observations. No guest execution, production receipt or hosted result was obtained.
+
+The mismatch can therefore reach production registration when a framework alias is selected. It was confined to the nested fixture under the two tested venv setups. A separate review must cover both paths, including changed-product and wrong-launcher negatives, before selecting a correction. Preserve the [exact command comparison](../../../../tests/integration/process_inventory.py#L137-L150). Same-file identity is diagnostic only. No correction was selected or applied here.
 
 ## Qualification applicability
 

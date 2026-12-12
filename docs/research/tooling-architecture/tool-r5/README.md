@@ -4,6 +4,16 @@
 
 The [stage owner](../../../../tools/internal/cteststage/run.go) consumes completed observations. A caller identifies the run, supplies the original preflight capture and associates a newly completed report with it. One verified process sequences the applicable stages, calls [R4 admission](../../../../tools/internal/ctestadmission/admit.go) in process and publishes the results. Nothing from a report becomes a command. There is no worker pool, second gate, transfer of parsed facts or new operational Python dependency.
 
+## Maintainer acceptance
+
+On December 12, 2026, the maintainer accepted [TOOL.R5 at `d2c3433522781a109201f4e285bf4279c01e9ca3`](https://github.com/RecastIR/forge/commit/d2c3433522781a109201f4e285bf4279c01e9ca3) as the reviewed Go operation-owner candidate for **completed-stage replay only**. Acceptance covers typed configuration, evidence binding, sequential in-process R4 admission, shared publication, failure propagation and the protected lifetime of one sealed operation.
+
+The maintainer accepted the [stage compatibility differences](validation.md#stage-evidence) and [measured performance and resource costs](performance.md). Preserve the [R4 XML and JSON ceilings](../tool-r4/README.md#maintainer-acceptance) and process one report at a time without carrying report facts into the next admission. The measured 756.59 MiB stress peak is a local observation. No further parser or launcher optimization is authorized.
+
+Acceptance includes the [A2.1 reconciliation](validation.md#reviewed-revisions) and [377-path prospective assessment](validation.md#qualification-applicability). Preserve all 13 inherited assertion failures and their original assertions. Track [interpreter registration](validation.md#interpreter-registration-corrective-obligation) separately with exact lexical command binding.
+
+Replay establishes neither live execution provenance nor guest-process settlement. It confers no production admission or qualification. Python and the independent verification owners retain authority. Keep [draft PR #120](https://github.com/RecastIR/forge/pull/120) unmerged. No authority transition, hosted allocation, successor activation or merge into main is authorized.
+
 ## Ownership today and in replay
 
 | Responsibility | Active owner | R5 shadow and remaining handoff |
