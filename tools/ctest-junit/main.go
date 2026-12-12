@@ -12,7 +12,9 @@ import (
 	"strings"
 
 	"github.com/RecastIR/forge/tools/internal/ctestadmission"
+	"github.com/RecastIR/forge/tools/internal/ctestpublish"
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
+	"github.com/RecastIR/forge/tools/internal/cteststage"
 )
 
 const schemaVersion = 1
@@ -34,14 +36,7 @@ type testcase struct {
 	SystemErr  *string           `json:"system_err"`
 }
 
-type diagnostic struct {
-	SchemaVersion int    `json:"schema_version"`
-	Kind          string `json:"kind"`
-	Code          string `json:"code"`
-	Message       string `json:"message"`
-	Path          string `json:"path,omitempty"`
-	ByteOffset    *int64 `json:"byte_offset,omitempty"`
-}
+type diagnostic = ctestpublish.Diagnostic
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
@@ -105,11 +100,7 @@ func parseOptions(args []string) (options, error) {
 
 func run(args []string, stdout, stderr io.Writer) int {
 	fail := func(status int, kind, code, message, path string, offset *int64) int {
-		item := diagnostic{schemaVersion, kind, code, message, path, offset}
-		if err := json.NewEncoder(stderr).Encode(item); err != nil {
-			return 5
-		}
-		return status
+		return ctestpublish.Failure(stderr, status, kind, code, message, path, offset)
 	}
 	writeErr := func(err error, path string) int {
 		if err != nil {
@@ -119,7 +110,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage+"\n       "+admissionUsage)
+		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage+"\n       "+admissionUsage+"\n       "+cteststage.Usage+"\n       "+cteststage.LiveUsage)
 		return writeErr(err, "")
 	}
 	if len(args) == 1 && args[0] == "--provisioning-selection-sha256" {
@@ -129,12 +120,14 @@ func run(args []string, stdout, stderr io.Writer) int {
 		_, err := fmt.Fprintf(stdout, "%x\n", sha256.Sum256(embeddedSelections))
 		return writeErr(err, "")
 	}
+	if len(args) > 0 && args[0] == "--live-stage" {
+		return liveStage(args, stdout, stderr)
+	}
+	if len(args) > 0 && args[0] == "--replay-stage" {
+		return replayStage(args, stdout, stderr)
+	}
 	if len(args) > 0 && args[0] == "--admit" {
-		out := admit(args)
-		if out.Kind != "" {
-			return fail(out.Status, out.Kind, out.Code, out.Detail, out.Path, out.Offset)
-		}
-		return publish(out, stderr)
+		return publish(admit(args), stderr)
 	}
 	opts, err := parseOptions(args)
 	if err != nil {

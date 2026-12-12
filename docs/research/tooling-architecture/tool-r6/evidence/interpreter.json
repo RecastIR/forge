@@ -1,0 +1,1052 @@
+{
+  "sources": {
+    "main": {
+      "revision": "137e807786a8c94cd017415fd80c4fbf3cadbdb3",
+      "sha256": {
+        "Makefile": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116",
+        "cmake/workflow.py": "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "CMakePresets.json": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "conanfile.py": "b35548f206fb1eea4dd69a9415d8eb8cf2d755ea60d48bf5be15b8a981ff4a96",
+        "conan.lock": "7398a25e3f8928bdffe427d7eb5311c9be61d37511d96c06338d0babcb618f93",
+        "conan/profiles/macos-arm64-appleclang": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "requirements-build.txt": "ba968b59c319ee627805d59a03c486f9630bb58c90b3c0d5cb24bb699c42b1f3",
+        ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+        "tests/CMakeLists.txt": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+        "tools/native_oracles.py": "0f5e974696db94fddb47b18d403172fd6e9f19f85ed6d0849ed018b32d31fa04",
+        "tests/integration/test_build.py": "de606cc2eb6cd2624977f4ba4406fa9e7cfe234da9f9d912afa903e9684264ce",
+        "tests/integration/test_process_inventory.py": "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+        "tests/integration/test_process.py": "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6",
+        "tests/integration/process_execution.py": "3ad040d93f2832b62909bd289bc5d6cddc214af188408484133cfb481d7c10c6",
+        "tests/integration/process_inventory.py": "c74b39fa9f5fd5f8fb14ab8b2760aa272107bdec816c3c6c44197cd8a75b5c36",
+        "tests/integration/process-inventory.json": "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43",
+        "tests/integration/lift_inventory.py": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/process_evidence_fixtures.py": "3d1212153aea1634cc96641c26df8dda5ced18b9feedafbeaff25921c58fb33a",
+        "tests/integration/lift_evidence_fixtures.py": "7d5eab9d2cbbc19cc9e4fee5ec3fd47099d006c07255b3fefecff59e37e16c8c"
+      }
+    },
+    "r5": {
+      "revision": "016ab9f7830195a8ef5ed9c9ee91b33e6c5a6ce9",
+      "sha256": {
+        "Makefile": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337",
+        "cmake/workflow.py": "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "CMakePresets.json": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "conanfile.py": "b35548f206fb1eea4dd69a9415d8eb8cf2d755ea60d48bf5be15b8a981ff4a96",
+        "conan.lock": "7398a25e3f8928bdffe427d7eb5311c9be61d37511d96c06338d0babcb618f93",
+        "conan/profiles/macos-arm64-appleclang": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "requirements-build.txt": "ba968b59c319ee627805d59a03c486f9630bb58c90b3c0d5cb24bb699c42b1f3",
+        ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+        "tests/CMakeLists.txt": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+        "tools/native_oracles.py": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0",
+        "tests/integration/test_build.py": "de606cc2eb6cd2624977f4ba4406fa9e7cfe234da9f9d912afa903e9684264ce",
+        "tests/integration/test_process_inventory.py": "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+        "tests/integration/test_process.py": "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6",
+        "tests/integration/process_execution.py": "3ad040d93f2832b62909bd289bc5d6cddc214af188408484133cfb481d7c10c6",
+        "tests/integration/process_inventory.py": "c74b39fa9f5fd5f8fb14ab8b2760aa272107bdec816c3c6c44197cd8a75b5c36",
+        "tests/integration/process-inventory.json": "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43",
+        "tests/integration/lift_inventory.py": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/process_evidence_fixtures.py": "3d1212153aea1634cc96641c26df8dda5ced18b9feedafbeaff25921c58fb33a",
+        "tests/integration/lift_evidence_fixtures.py": "7d5eab9d2cbbc19cc9e4fee5ec3fd47099d006c07255b3fefecff59e37e16c8c",
+        "docs/research/tooling-architecture/tool-r5/environment.py": "e205bb1d58eb8568b6824b37b3f334bca8032e70dd5b1f8979b909783bd96fa1",
+        "tests/integration/ctest_selections.py": "e5140f737ad2dda65c671d1d765abac3d6558f3880cd9ed082e4bd108d073b6a",
+        "tools/ctest-junit/selections.json": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4"
+      }
+    },
+    "r6": {
+      "revision": "2e8e43f926b931a668c428a0989ff0ba4258cef1",
+      "sha256": {
+        "Makefile": "a4f16bff5c50330edc8d436ee33e8818f5f11726b2de70382d0d5b0f3cefc337",
+        "cmake/workflow.py": "b48596e949ac5f8efe6238868a4303cb91d338ef7f9b541d555fedac5b1b656e",
+        "CMakeLists.txt": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7",
+        "CMakePresets.json": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "conanfile.py": "b35548f206fb1eea4dd69a9415d8eb8cf2d755ea60d48bf5be15b8a981ff4a96",
+        "conan.lock": "7398a25e3f8928bdffe427d7eb5311c9be61d37511d96c06338d0babcb618f93",
+        "conan/profiles/macos-arm64-appleclang": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "requirements-build.txt": "ba968b59c319ee627805d59a03c486f9630bb58c90b3c0d5cb24bb699c42b1f3",
+        ".github/actions/native-setup/action.yml": "eb1d74b89df926efec6ce61c4767677ecad18030c0627f569c9c1014255cc7e9",
+        "tests/CMakeLists.txt": "772e24374be98592f293c84ee70fe54fa9ac93701d2ee49533e3a12743ca4c01",
+        "tools/native_oracles.py": "276ba93d13ed5381c512b2eaf701e3e3bfdb06d200ad47dab45470419b69f2b0",
+        "tests/integration/test_build.py": "de606cc2eb6cd2624977f4ba4406fa9e7cfe234da9f9d912afa903e9684264ce",
+        "tests/integration/test_process_inventory.py": "1d8c5f19291b66e4d3f812c6779dad24ce041e3a810e4ab3a43b5f61ce4dab1a",
+        "tests/integration/test_process.py": "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6",
+        "tests/integration/process_execution.py": "3ad040d93f2832b62909bd289bc5d6cddc214af188408484133cfb481d7c10c6",
+        "tests/integration/process_inventory.py": "c74b39fa9f5fd5f8fb14ab8b2760aa272107bdec816c3c6c44197cd8a75b5c36",
+        "tests/integration/process-inventory.json": "a72e82e609baef2296352cb96a14190f13dd7967fb3fc0b94f061078611f0e43",
+        "tests/integration/lift_inventory.py": "be01b7cb8e817919f9122ccd1ad8fdfdf6841feae437da326e9342149309fad5",
+        "tests/integration/lift-inventory.json": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "tests/integration/process_evidence_fixtures.py": "3d1212153aea1634cc96641c26df8dda5ced18b9feedafbeaff25921c58fb33a",
+        "tests/integration/lift_evidence_fixtures.py": "7d5eab9d2cbbc19cc9e4fee5ec3fd47099d006c07255b3fefecff59e37e16c8c",
+        "docs/research/tooling-architecture/tool-r5/environment.py": "e205bb1d58eb8568b6824b37b3f334bca8032e70dd5b1f8979b909783bd96fa1",
+        "tests/integration/ctest_selections.py": "e5140f737ad2dda65c671d1d765abac3d6558f3880cd9ed082e4bd108d073b6a",
+        "tools/ctest-junit/selections.json": "614553edd37326f519453d36bbdc31d179009b6c7438861c95dd3e645f6b2ac4"
+      }
+    }
+  },
+  "host": "macOS-26.7.3-arm64-arm-64bit",
+  "observer_sha256": "1d22f4487bc79708f55dcb16f354e23f21a3d02c522bcd534cf6c04113ca0b7f",
+  "tools": {
+    "conan": "Conan version 2.34.0",
+    "cmake": "cmake version 4.5.1",
+    "ctest": "ctest version 4.5.1",
+    "$LLVM/bin/llvm-config": "23.1.5"
+  },
+  "nested": {
+    "main": {
+      "direct": {
+        "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "passed": true,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          },
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          }
+        ]
+      },
+      "venv": {
+        "launcher": "$VENV/bin/python",
+        "passed": false,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": false,
+            "matches_executable": true
+          }
+        ],
+        "failure": "wrong process producer, command or interval"
+      }
+    },
+    "r5": {
+      "direct": {
+        "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "passed": true,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          },
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          }
+        ]
+      },
+      "venv": {
+        "launcher": "$VENV/bin/python",
+        "passed": false,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": false,
+            "matches_executable": true
+          }
+        ],
+        "failure": "wrong process producer, command or interval"
+      }
+    },
+    "r6": {
+      "direct": {
+        "launcher": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "passed": true,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          },
+          {
+            "configured": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": true,
+            "matches_executable": true
+          }
+        ]
+      },
+      "venv": {
+        "launcher": "$VENV/bin/python",
+        "passed": false,
+        "observations": [
+          {
+            "configured": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "original": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "same_file": true,
+            "arguments_equal": true,
+            "matches_configured": false,
+            "matches_executable": true
+          }
+        ],
+        "failure": "wrong process producer, command or interval"
+      }
+    }
+  },
+  "sanitizer_registration": {
+    "pinned": {
+      "override": "$VENV/bin/python",
+      "active_venv": true,
+      "configured": 89,
+      "capture_sha256": "0ba3cea22ce3697b50fd8cb8e8f1225fa1a545f5917a956c3cd36d6f813d2314",
+      "groups": {
+        "process": {
+          "registration": [
+            "$VENV/bin/python",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=process",
+            "$WORK/pinned/sanitize/forge",
+            "$WORK/pinned/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/pinned/sanitize/tests/lift_contract",
+            "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/pinned/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "f606c8afcc52250ad6c32b47f1fdc7cbefb58de5b968f8b5916030b14563cf1b",
+          "probe_sha256": "498c9fb680af16b24d3709a7407871df1934d82cc751cfa4ff19ebb63ef8141d",
+          "same_file": true,
+          "child": {
+            "executable": "$VENV/bin/python",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/pinned/probe/observe.py",
+              "--group=process",
+              "$WORK/pinned/sanitize/forge",
+              "$WORK/pinned/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/pinned/sanitize/tests/lift_contract",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/pinned/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/pinned/probe/observe.py",
+              "--group=process",
+              "$WORK/pinned/sanitize/forge",
+              "$WORK/pinned/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/pinned/sanitize/tests/lift_contract",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/pinned/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "digest": "498c9fb680af16b24d3709a7407871df1934d82cc751cfa4ff19ebb63ef8141d"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        },
+        "managed": {
+          "registration": [
+            "$VENV/bin/python",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=managed",
+            "$WORK/pinned/sanitize/forge",
+            "$WORK/pinned/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/pinned/sanitize/tests/lift_contract",
+            "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/pinned/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "19be881afaf6808151cfaf93fa9976e363b9afd91dff91a864a44641a0f24447",
+          "probe_sha256": "daef073af4525d8d2bef7cb1aacc8da88b7c1c318be8a51a8a199e083be5cbb1",
+          "same_file": true,
+          "child": {
+            "executable": "$VENV/bin/python",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/pinned/probe/observe.py",
+              "--group=managed",
+              "$WORK/pinned/sanitize/forge",
+              "$WORK/pinned/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/pinned/sanitize/tests/lift_contract",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/pinned/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/pinned/probe/observe.py",
+              "--group=managed",
+              "$WORK/pinned/sanitize/forge",
+              "$WORK/pinned/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/pinned/sanitize/tests/lift_contract",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/pinned/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/pinned/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "digest": "daef073af4525d8d2bef7cb1aacc8da88b7c1c318be8a51a8a199e083be5cbb1"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        }
+      }
+    },
+    "active": {
+      "override": null,
+      "active_venv": true,
+      "configured": 89,
+      "capture_sha256": "98d49fa5cda6349265cd280c4dabff47bc286fe4f15da94a1ff2d9c0893c63e6",
+      "groups": {
+        "process": {
+          "registration": [
+            "$VENV/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=process",
+            "$WORK/active/sanitize/forge",
+            "$WORK/active/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/active/sanitize/tests/lift_contract",
+            "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/active/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "c130150dc62cab8bf49399875cfededd0d4e66d813f160c59a53165d8c8a2bb6",
+          "probe_sha256": "ae17cf40e1225f200451f2c06793068f0826810a9a3bbb3cabd6f6b466d1541e",
+          "same_file": true,
+          "child": {
+            "executable": "$VENV/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/active/probe/observe.py",
+              "--group=process",
+              "$WORK/active/sanitize/forge",
+              "$WORK/active/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/active/sanitize/tests/lift_contract",
+              "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/active/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/active/probe/observe.py",
+              "--group=process",
+              "$WORK/active/sanitize/forge",
+              "$WORK/active/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/active/sanitize/tests/lift_contract",
+              "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/active/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "digest": "ae17cf40e1225f200451f2c06793068f0826810a9a3bbb3cabd6f6b466d1541e"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        },
+        "managed": {
+          "registration": [
+            "$VENV/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=managed",
+            "$WORK/active/sanitize/forge",
+            "$WORK/active/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/active/sanitize/tests/lift_contract",
+            "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/active/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "3e4d339f1374590079a672660af6f14e297dd2be06b3da3bb6cf875beadbc2ee",
+          "probe_sha256": "bf407dd80504deda3721e3309fc39c3d8b1648c6046c91568587243b40df340b",
+          "same_file": true,
+          "child": {
+            "executable": "$VENV/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/active/probe/observe.py",
+              "--group=managed",
+              "$WORK/active/sanitize/forge",
+              "$WORK/active/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/active/sanitize/tests/lift_contract",
+              "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/active/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/active/probe/observe.py",
+              "--group=managed",
+              "$WORK/active/sanitize/forge",
+              "$WORK/active/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/active/sanitize/tests/lift_contract",
+              "$WORK/active/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/active/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/active/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "digest": "bf407dd80504deda3721e3309fc39c3d8b1648c6046c91568587243b40df340b"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        }
+      }
+    },
+    "direct": {
+      "override": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "active_venv": true,
+      "configured": 89,
+      "capture_sha256": "9badcaf7a9bc33e032e3a71cc68ec5390a25ee3923ea2ae0826ed5d2d9f13215",
+      "groups": {
+        "process": {
+          "registration": [
+            "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=process",
+            "$WORK/direct/sanitize/forge",
+            "$WORK/direct/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/direct/sanitize/tests/lift_contract",
+            "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/direct/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "2180e462a7e3a2b1964a76caa50ce705302d120402cd4670502689a55fe2c248",
+          "probe_sha256": "628388532b4be633cc715346c08670319b8fb4e66a399182b7e383c0fc6696c1",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/direct/probe/observe.py",
+              "--group=process",
+              "$WORK/direct/sanitize/forge",
+              "$WORK/direct/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/direct/sanitize/tests/lift_contract",
+              "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/direct/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/direct/probe/observe.py",
+              "--group=process",
+              "$WORK/direct/sanitize/forge",
+              "$WORK/direct/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/direct/sanitize/tests/lift_contract",
+              "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/direct/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "digest": "628388532b4be633cc715346c08670319b8fb4e66a399182b7e383c0fc6696c1"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        },
+        "managed": {
+          "registration": [
+            "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=managed",
+            "$WORK/direct/sanitize/forge",
+            "$WORK/direct/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/direct/sanitize/tests/lift_contract",
+            "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/direct/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "1bb2ba234715036b261c522308c1292e2f5dbf7b318b1da45ca46b5994d1a042",
+          "probe_sha256": "aba3711519f653f7a647b4fd6ce1b7d75666e4debaa4c3a327af90029deebc41",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/direct/probe/observe.py",
+              "--group=managed",
+              "$WORK/direct/sanitize/forge",
+              "$WORK/direct/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/direct/sanitize/tests/lift_contract",
+              "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/direct/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/direct/probe/observe.py",
+              "--group=managed",
+              "$WORK/direct/sanitize/forge",
+              "$WORK/direct/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/direct/sanitize/tests/lift_contract",
+              "$WORK/direct/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/direct/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/direct/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "digest": "aba3711519f653f7a647b4fd6ce1b7d75666e4debaa4c3a327af90029deebc41"
+          },
+          "accepts": {
+            "configured": true,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        }
+      }
+    },
+    "base": {
+      "override": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "active_venv": true,
+      "configured": 89,
+      "capture_sha256": "068d312c9002d3d166288077af792f98a3e1fe77e9911d36fe6ea74f0eeb909e",
+      "groups": {
+        "process": {
+          "registration": [
+            "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=process",
+            "$WORK/base/sanitize/forge",
+            "$WORK/base/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/base/sanitize/tests/lift_contract",
+            "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/base/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "d0822158927b1d6cbcc79293fb631263e1938e9f863ca74dba84972da64f7544",
+          "probe_sha256": "ad4fb84c64203242592b40a17aa3d756e67dc26e3fd1958f6d1943ec27595aeb",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/base/probe/observe.py",
+              "--group=process",
+              "$WORK/base/sanitize/forge",
+              "$WORK/base/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/base/sanitize/tests/lift_contract",
+              "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/base/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/base/probe/observe.py",
+              "--group=process",
+              "$WORK/base/sanitize/forge",
+              "$WORK/base/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/base/sanitize/tests/lift_contract",
+              "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/base/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "digest": "e1c1a787670e49dad8c3b7ecc02198e90ad64c90ec0e927f3505743f6462191d"
+          },
+          "accepts": {
+            "configured": false,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        },
+        "managed": {
+          "registration": [
+            "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=managed",
+            "$WORK/base/sanitize/forge",
+            "$WORK/base/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/base/sanitize/tests/lift_contract",
+            "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/base/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "255ca1c723eec0fa1eb10230a74ef3f7d7b14bfdefd991b9d1ded6fb705018f5",
+          "probe_sha256": "b9ab5e62169b91025d1fb93c8aa8b43a88781885223bccd44a18eeb8503362ef",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "version": "3.12.16",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/base/probe/observe.py",
+              "--group=managed",
+              "$WORK/base/sanitize/forge",
+              "$WORK/base/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/base/sanitize/tests/lift_contract",
+              "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/base/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/base/probe/observe.py",
+              "--group=managed",
+              "$WORK/base/sanitize/forge",
+              "$WORK/base/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/base/sanitize/tests/lift_contract",
+              "$WORK/base/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/base/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/base/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "digest": "f606b5bb62a15689858e8594f98f81b4390b3a24068aae77705aa9077dce4022"
+          },
+          "accepts": {
+            "configured": false,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        }
+      }
+    },
+    "discovery": {
+      "override": null,
+      "active_venv": false,
+      "configured": 89,
+      "capture_sha256": "422376c448cd8185874c559d900ddccbbd28bbc37b3aa2becf44f1f788fbbc1f",
+      "groups": {
+        "process": {
+          "registration": [
+            "/opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=process",
+            "$WORK/discovery/sanitize/forge",
+            "$WORK/discovery/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/discovery/sanitize/tests/lift_contract",
+            "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/discovery/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "77b640440c4287217d27b2444c8c67ff26fc71db882b14db29688dbbbdb34dae",
+          "probe_sha256": "ff6461ef937f4e781312b855d429406ab3200ad94afca045f5317f95d484f6e8",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "version": "3.15.2",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/discovery/probe/observe.py",
+              "--group=process",
+              "$WORK/discovery/sanitize/forge",
+              "$WORK/discovery/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/discovery/sanitize/tests/lift_contract",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/discovery/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/discovery/probe/observe.py",
+              "--group=process",
+              "$WORK/discovery/sanitize/forge",
+              "$WORK/discovery/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/discovery/sanitize/tests/lift_contract",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/discovery/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "digest": "386f17c89b7628df57f680bc615d6878be2d438f7516892d494fa828edba1a66"
+          },
+          "accepts": {
+            "configured": false,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        },
+        "managed": {
+          "registration": [
+            "/opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+            "-B",
+            "$SOURCE/tests/integration/test_process.py",
+            "--group=managed",
+            "$WORK/discovery/sanitize/forge",
+            "$WORK/discovery/sanitize/fixtures/Debug",
+            "$LLVM/bin/opt",
+            "$LLVM/bin/llc",
+            "$WORK/discovery/sanitize/tests/lift_contract",
+            "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+            "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+            "$WORK/discovery/sanitize/libforge_runtime.a",
+            "xcrun",
+            "--sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            "/usr/bin/c++",
+            "-fsanitize=address,undefined",
+            "-arch",
+            "arm64"
+          ],
+          "registration_sha256": "7f4c86979205864d9891414056018c0e92a613692e8a6d3c4088469f624d8175",
+          "probe_sha256": "9bc675d2216c297a6c600627e95c711d4429433f799d1f85e070e83fd7cc7233",
+          "same_file": true,
+          "child": {
+            "executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "version": "3.15.2",
+            "original": [
+              "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python",
+              "-B",
+              "$WORK/discovery/probe/observe.py",
+              "--group=managed",
+              "$WORK/discovery/sanitize/forge",
+              "$WORK/discovery/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/discovery/sanitize/tests/lift_contract",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/discovery/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "argv": [
+              "$WORK/discovery/probe/observe.py",
+              "--group=managed",
+              "$WORK/discovery/sanitize/forge",
+              "$WORK/discovery/sanitize/fixtures/Debug",
+              "$LLVM/bin/opt",
+              "$LLVM/bin/llc",
+              "$WORK/discovery/sanitize/tests/lift_contract",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+              "$WORK/discovery/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+              "$WORK/discovery/sanitize/libforge_runtime.a",
+              "xcrun",
+              "--sdk",
+              "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+              "/usr/bin/c++",
+              "-fsanitize=address,undefined",
+              "-arch",
+              "arm64"
+            ],
+            "base": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "digest": "4e59fa76cdb07aa01137a4d13c1b63c0adae70e0ab3547431a82d39709a44697"
+          },
+          "accepts": {
+            "configured": false,
+            "child_visible": true,
+            "wrong_launcher": false,
+            "wrong_product": false
+          }
+        }
+      }
+    }
+  }
+}

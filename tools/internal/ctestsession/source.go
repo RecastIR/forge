@@ -23,7 +23,8 @@ const (
 )
 
 var guarded = []string{
-	"tools", reviewedContract,
+	"tools", reviewedContract, "cmake/workflow.py", "Makefile", "CMakePresets.json",
+	"docs/research/tooling-architecture/tool-r6/handoff.py",
 	"tests/integration/ctest_selections.py", "tests/integration/lift_inventory.py",
 	"tests/integration/lift-inventory.json", processInventory,
 }

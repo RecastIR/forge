@@ -1,0 +1,39 @@
+{
+ "revision": "9e8739a30a2cf245ee425096a96d5f0528b45e73",
+ "bootstrap": {
+  "wall_ns": 6660134167,
+  "cpu_s": 15.781628000000001,
+  "rss_bytes": 304873472
+ },
+ "establish": {
+  "wall_ns": 2298537750,
+  "cpu_s": 5.428254,
+  "rss_bytes": 134135808
+ },
+ "worker": "518c6680e20f1cfb3bdba37f5df0d72b4d4d348b8332a7dff217fc0fc9c1850a",
+ "receipt_sha256": "a27fa69f66ac25988ee7ba57c606f7d38754425f508b24ec5893d226e5065675",
+ "compiler_and_cache_removed": true,
+ "retirement": {
+  "interrupted": -15,
+  "blocked_with_both_locks": true,
+  "reader_exit": 0,
+  "bad_receipt": 70,
+  "reservation_retained": true
+ },
+ "continuation": {
+  "combined": 1,
+  "release": 2,
+  "output": [
+   "release=failure",
+   "xcode_debug=success",
+   "xcode_release_build=success",
+   "xcode_release_ctest=success",
+   "layout=success"
+  ]
+ },
+ "retire": {
+  "wall_ns": 47233042,
+  "cpu_s": 0.011585,
+  "rss_bytes": 5832704
+ }
+}

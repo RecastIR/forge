@@ -1,0 +1,54 @@
+{
+ "dev": {
+  "registered": 89,
+  "original_sha256": "dfaa19e04ca8a2f36c4ec83fcd1752838135d46c845fca1292922cf83facb412",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmp6cytx1k7/build π dev/products/required-tests.xml"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "sanitize": {
+  "registered": 89,
+  "original_sha256": "1d3aebcb414fd6cd9daa0cd836edc2d68af039e92c884dc72ba61ae87fee0392",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmp6cytx1k7/build π sanitize/products/required-tests.xml",
+   "--timeout",
+   "900"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ },
+ "release": {
+  "registered": 7,
+  "original_sha256": "61d491d329d1b7b8396d1cdc586505446f33fdc18674c353751acd1bac786906",
+  "argv": [
+   "--test-output-size-passed",
+   "1048576",
+   "--test-output-size-failed",
+   "1048576",
+   "--output-junit",
+   "$OUT/tmp/tmp6cytx1k7/build π release/products/required-tests.xml",
+   "-R",
+   "^(cli|execution_observation|fixtures|guest_process|native_executable|runtime_contract|runtime_process_admission)$"
+  ],
+  "rejected": [
+   "missing",
+   "incompatible"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+ok 	github.com/RecastIR/forge/tools/backing-storage	0.186s
+ok 	github.com/RecastIR/forge/tools/block-recovery	4.452s
+ok 	github.com/RecastIR/forge/tools/compilation-units	0.706s
+ok 	github.com/RecastIR/forge/tools/ctest-junit	0.204s
+?  	github.com/RecastIR/forge/tools/ctest-session	[no test files]
+ok 	github.com/RecastIR/forge/tools/internal/ctestadmission	0.262s
+ok 	github.com/RecastIR/forge/tools/internal/ctestinput	0.165s
+?  	github.com/RecastIR/forge/tools/internal/ctestpublish	[no test files]
+ok 	github.com/RecastIR/forge/tools/internal/ctestreport	0.318s
+ok 	github.com/RecastIR/forge/tools/internal/ctestsession	0.653s
+ok 	github.com/RecastIR/forge/tools/internal/cteststage	0.225s
+ok 	github.com/RecastIR/forge/tools/internal/research	0.177s
+ok 	github.com/RecastIR/forge/tools/qr-inventory	0.161s
+?  	github.com/RecastIR/forge/tools/region-cache	[no test files]
+ok 	github.com/RecastIR/forge/tools/shared-scalar	1.390s

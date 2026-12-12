@@ -1,0 +1,314 @@
+{
+ "deny-alias": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 76,
+   "sha256": "321287561187f8a9f1a8c9ce26783f8a67fc7c56c8fde1d99dd1c068a7cf019b"
+  },
+  "first_failure": "expected physical directory \"$OUT/live-rq4b38xx/alias\""
+ },
+ "deny-configuration": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 182,
+   "sha256": "eae056cf61d658e2af00432b79dfe5c82cd8b3bc8c02d05089a5f5faf8745051"
+  },
+  "first_failure": "Forge: PRESET=dev supports CONFIG=Debug, got Release. Select a matching preset or BUILD_DIR."
+ },
+ "deny-marker": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 161,
+   "sha256": "a9cfe09a9422f698cdddb8d0f6b5bde8e87434a7ddd4e228a8ffbb3510aaefc2"
+  },
+  "first_failure": "Forge: Unsettled operation. Preserve the build and select a fresh root."
+ },
+ "deny-preset": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 39,
+   "sha256": "e50e71267e5db6c2ba39e98f83630fa675e06c1c6abedd51001fb1b006235a50"
+  },
+  "first_failure": "ctest-session: incompatible live stage"
+ },
+ "deny-publication": {
+  "stdout": {
+   "bytes": 2004,
+   "sha256": "cbe77b44161f20abf757d2f05d3953506d1c92c752e93dc4ae56ecdb055d35cf"
+  },
+  "stderr": {
+   "bytes": 542,
+   "sha256": "d4d4bceeb4c9c19247a19ca2e8b9f76b5fce233a067b2dc6b624082c8a10e572"
+  },
+  "first_failure": "Forge: [Errno 21] Is a directory: '$OUT/live-rq4b38xx/deny-publication'"
+ },
+ "deny-repeat": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 52,
+   "sha256": "db087e42ef39563dca7ddf8e1856ea37b084444ee134e5ad4663a6a76c5f0e8d"
+  },
+  "first_failure": "unexpected CTest arguments, repeat or rerun request"
+ },
+ "deny-rerun": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 52,
+   "sha256": "db087e42ef39563dca7ddf8e1856ea37b084444ee134e5ad4663a6a76c5f0e8d"
+  },
+  "first_failure": "unexpected CTest arguments, repeat or rerun request"
+ },
+ "deny-revision": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 39,
+   "sha256": "e50e71267e5db6c2ba39e98f83630fa675e06c1c6abedd51001fb1b006235a50"
+  },
+  "first_failure": "ctest-session: incompatible live stage"
+ },
+ "deny-run": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 30,
+   "sha256": "987872a42135562c3e93dbf272527296d716417f0aa0b7a0e5f1278ed38031d0"
+  },
+  "first_failure": "conflicting FORGE_TEST_RUN_ID"
+ },
+ "deny-source": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 23,
+   "sha256": "7b5c52864e0c09fa9a2c9a908ba59f8199c3bf3e5274bb77263efc78706b45b1"
+  },
+  "first_failure": "staged source identity"
+ },
+ "deny-workers": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 91,
+   "sha256": "998a4e7a54268ddf2e9fd0b7a86449cdc05d3fc30e180906585ea35f9b9e50f2"
+  },
+  "first_failure": "CTEST_PARALLEL_LEVEL must be a decimal integer from 1 to 2147483647 without leading zeros."
+ },
+ "deny-wrong-build": {
+  "stdout": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+   "bytes": 46,
+   "sha256": "3623af9a7ae945238a3f2d15a0d666173455f62d30985d08d0403d36eee1ab46"
+  },
+  "first_failure": "BUILD_DIR differs from selected configuration"
+ },
+ "duplicate/test": {
+  "stdout": {
+   "bytes": 2136,
+   "sha256": "9f426ff08db146b017b8ed493fd3d2a6cbc5845ec41c8774d1c73cace413597b"
+  },
+  "stderr": {
+   "bytes": 358,
+   "sha256": "e9e05338c21e8424af33eb0bd454d5e584e6d96850e0bd8c24e3df0b472fdbeb"
+  }
+ },
+ "explicit/run-dev": {
+  "stdout": {
+   "bytes": 12441,
+   "sha256": "540708ed9e9e7c9d93a82fd6128fda59dcef70d414964ad67ba450977f648c1b"
+  },
+  "stderr": {
+   "bytes": 458,
+   "sha256": "7f6c0a6749bc275fe1464ee1605831f783447faec634c8d082fe8a80b0418be5"
+  }
+ },
+ "explicit/run-release": {
+  "stdout": {
+   "bytes": 2984,
+   "sha256": "8e5524a3389f377652baa226aeb038e5467b7ba8232a95b5f92efd8e9d378f40"
+  },
+  "stderr": {
+   "bytes": 398,
+   "sha256": "6cbd8bd9cee2c53938c50fa08439a643e42f1d544ae5fbe36abf523e75eea653"
+  }
+ },
+ "explicit/run-sanitize": {
+  "stdout": {
+   "bytes": 12558,
+   "sha256": "d5dec53e78f3daad130956e09bdf59091fef2574b02d4647a983f3b600d1481c"
+  },
+  "stderr": {
+   "bytes": 458,
+   "sha256": "8560169d377cb658a9ce42ebb69c934446069d58dd7356dfb50d7de3dbce5efd"
+  }
+ },
+ "fail/test": {
+  "stdout": {
+   "bytes": 12494,
+   "sha256": "41daa2a338091c431ac36d5e6a39dec90db859006ef888a68bcc8fb0b30c8536"
+  },
+  "stderr": {
+   "bytes": 615,
+   "sha256": "217cc0336af619273e7b9512dfeaabd1db152aef2b00891486b571095aad75e5"
+  }
+ },
+ "fixture/test": {
+  "stdout": {
+   "bytes": 2132,
+   "sha256": "ebf4220df1947b43cd08850bb7efb9e65dbc60f86fbe3c4417c8b3ab38d46cba"
+  },
+  "stderr": {
+   "bytes": 347,
+   "sha256": "39135cce4e00d0488a4ab2ddb57dbcb3c6c559979090705578dcfa1d7f6941dd"
+  }
+ },
+ "missing_extra/test": {
+  "stdout": {
+   "bytes": 2144,
+   "sha256": "3d29c90e1b8e426271bae0c4896964aca910829e13e284f3241cbb2a0bc44dd6"
+  },
+  "stderr": {
+   "bytes": 362,
+   "sha256": "7af2bdbfe71dfebb6bb5eb93086594cff7d3c701dfe3f4f8f090535c62ed7c51"
+  }
+ },
+ "missing_mandatory/test": {
+  "stdout": {
+   "bytes": 2152,
+   "sha256": "19f191383ffdb282900b6466145de6124c2347a323cf2697feb993876fa57993"
+  },
+  "stderr": {
+   "bytes": 366,
+   "sha256": "3c65ec17792afb717ff38ac6113d2e538a85f129ea0cc0bf97902727db9c1ab1"
+  }
+ },
+ "reject/test": {
+  "stdout": {
+   "bytes": 12435,
+   "sha256": "37c93b4cf658ff202d21fb21310d475533e48bc597e5272ab1be30f2d446954e"
+  },
+  "stderr": {
+   "bytes": 549,
+   "sha256": "f513fd69a25a9a682a7e0c4867fb5462a7b3c49426420865e85c4e00880ae0be"
+  }
+ },
+ "release-fail/test": {
+  "stdout": {
+   "bytes": 3061,
+   "sha256": "3ccaaea31ff5ac849a5fe8c3a0f08a7d489c50cefef1da656cab592d31d90d26"
+  },
+  "stderr": {
+   "bytes": 338,
+   "sha256": "bda9ef20a95e260f2f496be1ad29f574571a58f24b005921693653467ccbd749"
+  }
+ },
+ "release-reject/test": {
+  "stdout": {
+   "bytes": 3002,
+   "sha256": "7982c38b50a08dfa5e9a798a486920d6120aba77cb32dfd29ace65673f611f4c"
+  },
+  "stderr": {
+   "bytes": 523,
+   "sha256": "3b7d5238bdab2a2e1d7f03eea16cb8390675e2f466819e16e7ce5d7f7a65b7e7"
+  }
+ },
+ "standard/pair": {
+  "stdout": {
+   "bytes": 22117,
+   "sha256": "53d58dc6e7d9cf74e5541b0efde85c16a206e66f69238b7a35ddc6c528028f8d"
+  },
+  "stderr": {
+   "bytes": 404,
+   "sha256": "67a15e0d195dd9ccf8de0d1b281b608b393edd062f3f08cd7b1a79250057129c"
+  }
+ },
+ "standard/run-dev": {
+  "stdout": {
+   "bytes": 12462,
+   "sha256": "eaed3641fa2930bce4f572e3a22add360123a1b4489af48c5c23ba652d19e933"
+  },
+  "stderr": {
+   "bytes": 202,
+   "sha256": "9d72f1783cb2b6dc077d329e179975399c33b2a079c95713bd7375cbec938d4d"
+  }
+ },
+ "standard/run-release": {
+  "stdout": {
+   "bytes": 3005,
+   "sha256": "1efd9c7702d96ba9381f234363bd92b5aed521ef6d072ccda0a2e33fc3cebc5f"
+  },
+  "stderr": {
+   "bytes": 142,
+   "sha256": "6cc32af895320b556cdb30c7278adddf319d8c747121ca2342943ed7c1bc2cdb"
+  }
+ },
+ "standard/run-sanitize": {
+  "stdout": {
+   "bytes": 12579,
+   "sha256": "4608b32c2c989a8ef1556475dc04709cd11489bcc4a49227875bd5b9bead77a7"
+  },
+  "stderr": {
+   "bytes": 202,
+   "sha256": "6019c3c7e257afaa49f89633e312ee6203c8fe845917222284acdace441210ff"
+  }
+ },
+ "unexpected/test": {
+  "stdout": {
+   "bytes": 2138,
+   "sha256": "505866c2744e2d3b2cb06a4bb70e6ba99972adf851460ffdd783d7dddd9c9a3a"
+  },
+  "stderr": {
+   "bytes": 359,
+   "sha256": "096fbdba9adc466c7b0642a9b177c9fc4c760edeec8cb4a7ab7ccb125f7f66e8"
+  }
+ },
+ "watchdog/test": {
+  "stdout": {
+   "bytes": 2134,
+   "sha256": "49c5ec077f176e2e2f23be009f37caace2a36e7f5d0c93575588579147f6b08d"
+  },
+  "stderr": {
+   "bytes": 348,
+   "sha256": "aedc775c1e499c7b7dc28782882d9bbd24544ee1711d0ac7aeebd3aeb3ec42fa"
+  }
+ },
+ "wrong_command/test": {
+  "stdout": {
+   "bytes": 2144,
+   "sha256": "58ff42636b649f65bb834ae12be3cd4daa3bccb492933818db1ae0d34219c991"
+  },
+  "stderr": {
+   "bytes": 340,
+   "sha256": "7a6f7fb010efa15dbc3e0617a854d6f38a4783734c6d052852e9a91a9207cefd"
+  }
+ }
+}

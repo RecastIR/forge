@@ -195,11 +195,15 @@ def dependency_controls(tree, job, create, run, denied, record):
                 if name.startswith("github.com/go-xml-experiment/xml/")}
     linked = ref["module"]["path"] + "@" + ref["module"]["version"]
     compiled = record["Compilation"]["Packages"]
+    local = {"ctest-junit", "internal/ctestreport", "internal/ctestinput", "internal/ctestadmission"}
+    if os.getenv("R5_STAGE") == "1":
+        local.update(("internal/cteststage", "internal/ctestpublish"))
+    packages = set(expected) | {"github.com/RecastIR/forge/tools/" + name for name in local}
     observe("combined dependency contract",
             record["ReviewSHA"] == digest(tree / contract) == policy and record["Worker"]["LinkedModule"] == linked
             and actual == deps and record["Flags"] == ref["flags"] and record["Owner"]["LinkedModule"] == ""
             and all(compiled[n] == files for n, files in expected.items())
-            and len(compiled) == 7 and len(record["Bootstrap"]["Packages"]) == 2,
+            and set(compiled) == packages and len(record["Bootstrap"]["Packages"]) == 2,
             {k: record[k] for k in ("ReviewSHA", "BootstrapModuleSHA", "Target", "Flags",
                                      "BootstrapFlags", "Bootstrap", "Compilation")})
     staged = job / "src/tools"

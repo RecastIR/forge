@@ -102,6 +102,11 @@ func (j Job) acquire(cap Capability, mode int) (*os.File, receipt, error) {
 // Accept the existing reader syntax, including -- before a report. Never let
 // a flag select another checkout. Leave report names and worker errors intact.
 func boundRoot(args []string, root string) bool {
+	if len(args) > 0 && args[0] == "--replay-stage" {
+		return len(args) == 7 && args[1] == "--scope" &&
+			(args[2] == "dev" || args[2] == "sanitize" || args[2] == "release" || args[2] == "native") &&
+			args[3] == "--run-id" && args[4] != "" && args[5] == "--evidence" && strings.HasPrefix(args[6], "/")
+	}
 	// Admission fixes the root and both canonical inventories in the worker.
 	// Only the configured evidence and report paths vary by operation.
 	if len(args) > 0 && args[0] == "--admit" {
@@ -146,6 +151,13 @@ func (j Job) Run(cap Capability, args []string) error {
 	}
 	defer lock.Close()
 	start = phase("acquire", start)
+	if len(args) > 0 && args[0] == "--live-stage" {
+		if len(args) != 9 || args[1] != "--scope" || (args[2] != "native" && args[2] != "dev" && args[2] != "sanitize" && args[2] != "release") ||
+			args[3] != "--run-id" || args[4] == "" || args[5] != "--evidence" || !strings.HasPrefix(args[6], "/") ||
+			args[7] != "--revision" || args[8] != j.Revision {
+			return fmt.Errorf("incompatible live stage")
+		}
+	}
 	live, err := j.scan()
 	if err != nil || !reflect.DeepEqual(live, r.Source) || !boundRoot(args, r.Source.Root) {
 		return fmt.Errorf("inapplicable checkout or source: %v", err)
@@ -160,7 +172,15 @@ func (j Job) Run(cap Capability, args []string) error {
 	if _, _, errno := syscall.Syscall(syscall.SYS_FCNTL, lock.Fd(), syscall.F_SETFD, 0); errno != 0 {
 		return errno
 	}
-	err = syscall.Exec(worker, append([]string{worker}, args...), os.Environ())
+	env := os.Environ()
+	if len(args) > 0 && args[0] == "--live-stage" {
+		// The worker retains the session, external programs must not inherit it.
+		if err = os.Setenv("FORGE_SEALED_LOCK_FD", fmt.Sprint(lock.Fd())); err != nil {
+			return err
+		}
+		env = os.Environ()
+	}
+	err = syscall.Exec(worker, append([]string{worker}, args...), env)
 	runtime.KeepAlive(lock)
 	return err
 }

@@ -2,11 +2,15 @@
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
-The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) remains unmerged pending coordinated review with TOOL.R3. TOOL.R4 owns bounded admission.
+The maintainer accepted [TOOL.R2](tool-r2/README.md#maintainer-acceptance) at [`90d2233`](https://github.com/RecastIR/forge/commit/90d22331b387d1d013e54bd738929e5f08fb7cd6) for subsequent candidate integration. [PR #116](https://github.com/RecastIR/forge/pull/116) is integrated on the common candidate. TOOL.R4 owns bounded admission.
 
 The maintainer accepted [TOOL.R3 sealed sessions](tool-r3/README.md#maintainer-acceptance) for subsequent candidate integration. The [R4 handoff](tool-r3/handoff.md#combined-revision-validation) requires fresh evidence on the combined R2/R3 revision.
 
 The maintainer accepted [TOOL.R4](tool-r4/README.md#maintainer-acceptance) at [`5129679`](https://github.com/RecastIR/forge/commit/5129679b441118edde7f1d2af4f664065e236924) as the unified Go completed-report admission candidate for sealed shadow sessions. Mutable v2 remains available on historical dependency-free checkouts. The Python gate and all independent verification owners retain authority.
+
+The maintainer accepted [TOOL.R5](tool-r5/README.md#maintainer-acceptance) at [`d2c3433`](https://github.com/RecastIR/forge/commit/d2c3433522781a109201f4e285bf4279c01e9ca3) for sealed replay of completed native CTest stages only. Python retains active authority. [Interpreter registration](tool-r5/validation.md#interpreter-registration-corrective-obligation) remains a separate corrective obligation.
+
+The maintainer accepted [TOOL.R6](tool-r6/README.md#maintainer-acceptance) at [`7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) for opt-in live CTest operations in isolated, disposable fixtures. Production registration applicability and quarantine enforcement remain open. Python retains authority.
 
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a

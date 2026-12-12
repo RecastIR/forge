@@ -140,7 +140,7 @@ func (c compiler) discover(tree checkout, pkg string, r *review) (closure, error
 		return out, fmt.Errorf("target dependency closure")
 	}
 	if pkg == reader {
-		local := []string{reader, module + "/internal/ctestreport", module + "/internal/ctestinput", module + "/internal/ctestadmission"}
+		local := []string{reader, module + "/internal/ctestreport", module + "/internal/ctestinput", module + "/internal/ctestadmission", module + "/internal/ctestpublish", module + "/internal/cteststage"}
 		if len(out.Packages) != len(local)+len(external) {
 			return out, fmt.Errorf("unexpected worker package closure")
 		}

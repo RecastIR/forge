@@ -164,3 +164,110 @@ case_caller:
 .section .jtcall,"dr"
 .Lcase_table:
     .long .Lcase_call-.Lcase_table, .Lcase_done-.Lcase_table
+
+# The checked dword is reloaded before RAX is reused for the table address.
+.text
+.globl frame_switch
+.seh_proc frame_switch
+frame_switch:
+    pushq %rbp
+    .seh_pushreg %rbp
+    subq $32, %rsp
+    .seh_stackalloc 32
+    leaq 32(%rsp), %rbp
+    .seh_setframe %rbp, 32
+    .seh_endprologue
+    movl %ecx, -8(%rbp)
+    .space 3, 0x90  # Room for a negative control between the guard and reload.
+.Lframe_guard:
+    cmpl $2, -8(%rbp)
+    ja .Lframe_default
+    movl -8(%rbp), %eax
+    leaq (,%rax,4), %rdx
+    leaq .Lframe_table(%rip), %rax
+    movl (%rdx,%rax), %eax
+    cltq
+    leaq .Lframe_table(%rip), %rdx
+    addq %rdx, %rax
+    jmp *%rax
+.Lframe_shared:
+    movl $37, %eax
+    adcq $0, %rax
+    jmp .Lframe_return
+.Lframe_one:
+    movl $61, %eax
+    jmp .Lframe_return
+.Lframe_default:
+    movl $95, %eax
+.Lframe_return:
+    addq $32, %rsp
+    popq %rbp
+    ret
+.seh_endproc
+.section .jtframe,"dr"
+.Lframe_table:
+    .long .Lframe_shared-.Lframe_table, .Lframe_one-.Lframe_table, .Lframe_shared-.Lframe_table
+.section .drectve
+.ascii " -export:frame_switch"
+
+# A nonvolatile address spans a returning call and a table-discovered loop.
+.text
+.globl held_switch
+.seh_proc held_switch
+held_switch:
+    pushq %rdi
+    .seh_pushreg %rdi
+    subq $32, %rsp
+    .seh_stackalloc 32
+    .seh_endprologue
+    leaq .Lheld_table(%rip), %rdi
+.Lheld_loop:
+    callq .Lindex
+    cmpl $-1, %eax
+    je .Lheld_default
+.Lheld_guard:
+    cmpl $3, %eax
+    ja .Lheld_default
+    movl %eax, %eax
+    movslq (%rdi,%rax,4), %rax
+    addq %rdi, %rax
+    jmp *%rax
+.Lheld_repeat:
+    callq .Lresume
+    .space 7, 0x90  # Late incoming definition controls.
+    movl $1, %ecx
+    jmp .Lheld_loop
+.Lheld_shared:
+    movl $74, %eax
+    jmp .Lheld_return
+.Lheld_one:
+    movl $17, %eax
+    jmp .Lheld_return
+.Lheld_default:
+    movl $81, %eax
+.Lheld_return:
+    addq $32, %rsp
+    popq %rdi
+    ret
+.Lheld_long:
+    .space 1024, 0x90  # Only the budget control reaches this path.
+    jmp .Lheld_loop
+.seh_endproc
+.seh_proc .Lindex
+.Lindex:
+    .seh_endprologue
+    movq %rcx, %rax  # Keep dirty high bits until the guarded dword copy.
+    ret
+.seh_endproc
+.seh_proc .Lresume
+.Lresume:
+    .seh_endprologue
+    .space 2, 0x90  # A corrupt callee must fail its existing ABI return check.
+    ret
+.seh_endproc
+.section .jtheld,"dr"
+.Lheld_table:
+    .long .Lheld_shared-.Lheld_table, .Lheld_one-.Lheld_table
+    .long .Lheld_shared-.Lheld_table, .Lheld_repeat-.Lheld_table
+.section .drectve
+.ascii " -export:held_switch"
