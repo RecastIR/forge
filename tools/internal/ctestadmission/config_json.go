@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -13,6 +14,7 @@ const (
 	maxConfiguredBytes = 16 << 20
 	maxRecordBytes     = 1 << 20
 	maxJSONMembers     = 4096
+	maxIntegerDigits   = 4300 // default CPython 3.12 json.loads integer conversion
 )
 
 var duplicateKey = errors.New("duplicate process inventory key")
@@ -22,7 +24,7 @@ var duplicateKey = errors.New("duplicate process inventory key")
 func checkJSON(raw []byte, maxDepth int, subject string) error {
 	d := jsontext.NewDecoder(bytes.NewBuffer(raw))
 	for {
-		_, err := d.ReadToken()
+		token, err := d.ReadToken()
 		if err != nil {
 			if errors.Is(err, jsontext.ErrDuplicateName) {
 				return duplicateKey
@@ -31,6 +33,16 @@ func checkJSON(raw []byte, maxDepth int, subject string) error {
 				return nil
 			}
 			return invalidJSON(raw, d, err)
+		}
+
+		// Python converts every integer, including unconsumed metadata,
+		// before applying any configuration policy. Float syntax takes a
+		// different conversion path. Signs do not count as decimal digits.
+		if token.Kind() == '0' {
+			digits := strings.TrimPrefix(token.String(), "-")
+			if len(digits) > maxIntegerDigits && !strings.ContainsAny(digits, ".eE") {
+				return fmt.Errorf("Exceeds the limit (%d digits) for integer string conversion: value has %d digits; use sys.set_int_max_str_digits() to increase the limit", maxIntegerDigits, len(digits))
+			}
 		}
 
 		depth := d.StackDepth()

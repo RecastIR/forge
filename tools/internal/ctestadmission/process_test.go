@@ -1,8 +1,11 @@
 package ctestadmission
 
 import (
+	"crypto/sha256"
 	"errors"
+	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -46,6 +49,40 @@ func TestProducerDigests(t *testing.T) {
 	cmd := []string{"/usr/bin/🐋/ø/<>&\x7f\u2028", "\"foo\"\n\t\u0001", "e\u0301", "é", "%"}
 	if got, err := producerDigest(cmd); err != nil || got != "f10eb54617af5a4b3791c6d3659b0a3317979e6f97bbf2c2849d3ef1f8e5c78c" {
 		t.Fatalf("command digest %q: %v", got, err)
+	}
+}
+
+func TestDurationDecimalProfile(t *testing.T) {
+	// CPython 3.12. The expected input to hashlib.sha256 was
+	// ''.join(f'{i:x}:{unicodedata.decimal(chr(i))}\n' for i in
+	// range(128, 0x110000) if chr(i).isdecimal()).encode()
+	h := sha256.New()
+	for r := rune(128); r <= 0x10ffff; r++ {
+		if digit := decimalDigit(r); digit != r {
+			fmt.Fprintf(h, "%x:%c\n", r, digit)
+		}
+	}
+	if fmt.Sprintf("%x", h.Sum(nil)) != "64227fe76d62ee50177bff5dedaf95ec817dc3035f049e44e3075588ae3a3740" {
+		t.Fatal("decimal profile differs from Python 3.12")
+	}
+	if _, ok := duration("\U00010d47\U00010d45", 95); ok {
+		t.Fatal("accepted digits added after Unicode 15")
+	}
+}
+
+func TestMethodSignedZero(t *testing.T) {
+	// Python process_inventory.validate_output accepts integer -0 in this
+	// archived Dev method. Its digest distinguishes -0.0, false and null.
+	const method = "test_writable_code_is_not_emitted"
+	const row = `["passed","test_writable_code_is_not_emitted",{"subtests":3,"batches":-0,"calls":7,"products":0,"occurrences":0,"sha256":"1fbbaf0909c5fda39687b45563e4d0c9d43c762f26e621e05be4d682348106fa"}]`
+	group := readProcessMethods(t)["process"]
+	index := slices.Index(group.order, method) + 1
+	for _, n := range []string{"0", "-0", "-0.0", "0e1", "-1", "null", "false", "4294967296"} {
+		raw := []byte(strings.Replace(row, "-0", n, 1))
+		err := new(observed).readRecord(raw, "process", index, group)
+		if (err == nil) != (n == "-0" || n == "0") {
+			t.Errorf("batches %s: %v", n, err)
+		}
 	}
 }
 

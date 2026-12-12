@@ -21,22 +21,27 @@ var sha256Text = regexp.MustCompile("^[a-f0-9]{64}$")
 
 // Sorted fields maintain the producer's canonical encoding. Pointers keep
 // absent and null counts distinct from a (valid) explicitly reported zero.
+// Decode signed integers so JSON -0 canonicalizes to 0 as in json.loads.
 type methodSummary struct {
-	Batches     *uint32 `json:"batches"`
-	Calls       *uint32 `json:"calls"`
-	Occurrences *uint32 `json:"occurrences"`
-	Products    *uint32 `json:"products"`
-	SHA256      string  `json:"sha256"`
-	Subtests    *uint32 `json:"subtests"`
+	Batches     *int32 `json:"batches"`
+	Calls       *int32 `json:"calls"`
+	Occurrences *int32 `json:"occurrences"`
+	Products    *int32 `json:"products"`
+	SHA256      string `json:"sha256"`
+	Subtests    *int32 `json:"subtests"`
 }
 
 func (m methodSummary) valid() bool {
-	return m.Subtests != nil && m.Batches != nil && m.Calls != nil &&
-		m.Products != nil && m.Occurrences != nil && sha256Text.MatchString(m.SHA256)
+	for _, count := range [...]*int32{m.Subtests, m.Batches, m.Calls, m.Products, m.Occurrences} {
+		if count == nil || *count < 0 {
+			return false
+		}
+	}
+	return sha256Text.MatchString(m.SHA256)
 }
 
-func (m methodSummary) counts() [5]uint32 {
-	return [5]uint32{*m.Subtests, *m.Batches, *m.Calls, *m.Products, *m.Occurrences}
+func (m methodSummary) counts() [5]int32 {
+	return [5]int32{*m.Subtests, *m.Batches, *m.Calls, *m.Products, *m.Occurrences}
 }
 
 type methodGroup struct {

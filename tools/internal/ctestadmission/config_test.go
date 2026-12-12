@@ -93,6 +93,24 @@ func TestJSONLimitEdges(t *testing.T) {
 	}
 }
 
+func TestIgnoredMetadataIntegerConversion(t *testing.T) {
+	const detail = "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+	for _, sign := range []string{"", "-"} {
+		for _, tc := range []struct {
+			count        int
+			suffix, want string
+		}{
+			{4299, "", ""}, {4300, "", ""}, {4301, "", detail}, {4301, "e-4300", ""}, {4301, ".0", ""},
+		} {
+			number := sign + strings.Repeat("1", tc.count) + tc.suffix
+			_, err := checkRelease(`{"metadata":[` + number + `],` + releaseRegistration[1:])
+			if (err == nil) != (tc.want == "") || err != nil && err.Error() != tc.want {
+				t.Errorf("%s%d digits %s: %v", sign, tc.count, tc.suffix, err)
+			}
+		}
+	}
+}
+
 func TestInvalidJSON(t *testing.T) {
 	for _, input := range []string{"", "   ", `{"tests":`, `{"tests":[]}{}`, `{"tests": [{}`, `{"tests":[],"unused":{"a":1,"a":0}}`} {
 		if err := checkJSON([]byte(input), 64, "test"); err == nil {

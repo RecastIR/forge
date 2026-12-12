@@ -23,7 +23,7 @@ import (
 type nanoseconds struct{ value big.Int }
 
 func (n *nanoseconds) UnmarshalJSON(raw []byte) error {
-	if len(raw) <= 4300 && raw[0] >= '1' && raw[0] <= '9' {
+	if len(raw) <= maxIntegerDigits && raw[0] >= '1' && raw[0] <= '9' {
 		if _, ok := n.value.SetString(string(raw), 10); ok {
 			return nil
 		}
@@ -70,6 +70,15 @@ func duration(text string, watchdog int) (float64, bool) {
 
 func decimalDigit(r rune) rune {
 	if r > 127 && unicode.IsDigit(r) {
+		// Go 1.27 uses Unicode 17. Keep decimal ranges absent from the
+		// CPython 3.12 Unicode 15 table unconverted so float parsing fails.
+		switch {
+		case r >= 0x10d40 && r <= 0x10d49, r >= 0x116d0 && r <= 0x116e3,
+			r >= 0x11bf0 && r <= 0x11bf9, r >= 0x11de0 && r <= 0x11de9,
+			r >= 0x16130 && r <= 0x16139, r >= 0x16d70 && r <= 0x16d79,
+			r >= 0x1ccf0 && r <= 0x1ccf9, r >= 0x1e5f1 && r <= 0x1e5fa:
+			return r
+		}
 		// Nd code points form contiguous runs of decimal ten-digit sets.
 		start := r
 		for unicode.IsDigit(start - 1) {
