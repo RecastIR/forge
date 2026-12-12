@@ -672,8 +672,9 @@ namespace {
               "reading a supported nonvolatile source disqualified a leaf");
     }
 
-    void checkJumpTable(const AnalyzedImage &analysis) {
-        const auto entry = exportedRva(analysis, "cfg_jump_table");
+    void checkJumpTable(const AnalyzedImage &analysis, llvm::StringRef name, unsigned count,
+                        unsigned duplicate, llvm::StringRef loadOpcode) {
+        const auto entry = exportedRva(analysis, name);
         const RecoveredFunctionGroup first(analysis, entry);
         const RecoveredFunctionGroup repeated(analysis, entry);
         const auto &function = first.function(entry);
@@ -690,16 +691,24 @@ namespace {
         const auto &again = repeated.function(entry).graph.at(dispatch->first);
         const auto mapped = analysis.image().mapRva(jump.rva, jump.next - jump.rva);
         const auto &table = block.table.value();
-        check(mapped && table.count == 5 && block.successors.size() == 5 &&
+        check(mapped && table.count == count && block.successors.size() == count &&
                   block.successors == again.successors && again.steps.back().rva == jump.rva &&
                   jump.opcode == "JMP64r" && function.instructionContaining(jump.rva) == &jump &&
                   jump.bytes.data() == mapped->bytes.data(),
               "dispatch identity, source bytes or repeated recovery differ");
 
-        const auto &guard = function.graph.at(table.compareRva);
+        const auto after = function.graph.upper_bound(table.compareRva);
+        check(after != function.graph.begin(), "table comparison precedes the function");
+        const auto &guard = std::prev(after)->second;
+        const auto *load = function.instructionContaining(table.loadRva);
+        check(load && load->rva == table.loadRva && load->opcode == loadOpcode &&
+                  table.loadRva >= dispatch->first && table.loadRva < jump.rva,
+              "table read does not name the displacement load");
         check(guard.exit == x86::Flow::Conditional && guard.steps.back().rva == table.guardRva &&
-                  guard.successors[1] == dispatch->first &&
-                  block.successors[0] == block.successors[1],
+                  guard.steps.size() >= 2 &&
+                  guard.steps[guard.steps.size() - 2].rva == table.compareRva &&
+                  guard.successors.size() == 2 && guard.successors[1] == dispatch->first &&
+                  block.successors[0] == block.successors[duplicate],
               "range guard or duplicate table edge lost");
 
         for (unsigned i = 0; i < table.count; ++i) {
@@ -1317,7 +1326,8 @@ int main(int argc, char **argv) try {
     const AnalyzedImage jumps(
         std::make_unique<ParsedImage>(InputFile(argv[3]), ParsePolicy::Inspection),
         DebugInfo::Omit);
-    checkJumpTable(jumps);
+    checkJumpTable(jumps, "cfg_jump_table", 5, 1, "MOVSX64rm32");
+    checkJumpTable(jumps, "frame_switch", 3, 2, "MOV32rm");
     const AnalyzedImage indirect(
         std::make_unique<ParsedImage>(InputFile(argv[4]), ParsePolicy::Inspection),
         DebugInfo::Omit);

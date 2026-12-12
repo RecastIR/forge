@@ -164,3 +164,48 @@ case_caller:
 .section .jtcall,"dr"
 .Lcase_table:
     .long .Lcase_call-.Lcase_table, .Lcase_done-.Lcase_table
+
+# The checked dword is reloaded before RAX is reused for the table address.
+.text
+.globl frame_switch
+.seh_proc frame_switch
+frame_switch:
+    pushq %rbp
+    .seh_pushreg %rbp
+    subq $32, %rsp
+    .seh_stackalloc 32
+    leaq 32(%rsp), %rbp
+    .seh_setframe %rbp, 32
+    .seh_endprologue
+    movl %ecx, -8(%rbp)
+    .space 3, 0x90  # Room for a negative control between the guard and reload.
+.Lframe_guard:
+    cmpl $2, -8(%rbp)
+    ja .Lframe_default
+    movl -8(%rbp), %eax
+    leaq (,%rax,4), %rdx
+    leaq .Lframe_table(%rip), %rax
+    movl (%rdx,%rax), %eax
+    cltq
+    leaq .Lframe_table(%rip), %rdx
+    addq %rdx, %rax
+    jmp *%rax
+.Lframe_shared:
+    movl $37, %eax
+    adcq $0, %rax
+    jmp .Lframe_return
+.Lframe_one:
+    movl $61, %eax
+    jmp .Lframe_return
+.Lframe_default:
+    movl $95, %eax
+.Lframe_return:
+    addq $32, %rsp
+    popq %rbp
+    ret
+.seh_endproc
+.section .jtframe,"dr"
+.Lframe_table:
+    .long .Lframe_shared-.Lframe_table, .Lframe_one-.Lframe_table, .Lframe_shared-.Lframe_table
+.section .drectve
+.ascii " -export:frame_switch"

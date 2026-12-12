@@ -39,6 +39,49 @@ class JumpTables(GuestExecution):
                                       (0x4000000000000002, 43)]:
                     self.expect(exe, index, 42, result)
 
+    def check_switch(self, name, cases):
+        root = self.exports[name]
+        ir = self.work / f"{name}.ll"
+        for base in (self.image_base, self.image_base + 0x3210000):
+            ir.write_bytes(run(os.environ["FORGE_TEST_LIFT_CONTRACT"], "--emit-rebased", IMAGE,
+                               hex(root), hex(base)))
+            for exe in self.compile_variants(ir):
+                for index, expected in cases:
+                    self.expect(exe, index, 42, expected)
+
+    def test_frame_switch(self):
+        # Negative displacements set carry on ADD. The case consumes that flag.
+        self.check_switch("frame_switch", [(0, 38), (1, 61), (2, 38), (3, 95),
+                                           (-1, 95), (0x100000001, 61)])
+
+    def test_frame_switch_refusals(self):
+        root = self.exports["frame_switch"]
+        start = self.layout.file_offset(root)
+        jump = root + 55
+        self.assertEqual(self.original[start+16:start+25], bytes.fromhex("83 7d f8 02 77 35 8b 45 f8"))
+        for offset, patch, reason in [
+                (5, "48 8d 6b 20 90", "frame-relative"),  # Not RSP-derived.
+                (13, "83 7d f8 02 77 38 89 55 f8", "unrecognized"),  # Store after JA.
+                (19, "ff", "budget"),
+                (20, "7f", "unrecognized"),
+                (24, "fc", "frame-relative"),  # Different dword.
+                (28, "45", "unrecognized"),  # Scale two.
+                (42, "42", "unrecognized"),  # Extra scale on the load.
+                (43, "90 90", "unrecognized"),  # No CDQE.
+                (48, "00", "bases differ"),
+                (54, "c8", "unrecognized"),
+                (57, "31 ed eb d3", "address definition lost")]:  # Late EBP write and backedge.
+            with self.subTest(offset=offset):
+                self.rejects(root, jump, [(start+offset, bytes.fromhex(patch))], reason)
+
+        table = self.layout.u32(self.headers[".jtframe"] + 12)
+        for dest, reason, code in [(root+22, "bypasses proof", "LIFT_UNSUPPORTED_CONTROL_FLOW"),
+                                   (root+41, "enters an instruction", "LIFT_INVALID_BRANCH_TARGET"),
+                                   (self.exports["entry"], "outside validated function",
+                                    "LIFT_UNSUPPORTED_CONTROL_FLOW")]:
+            edits = [(self.layout.file_offset(table), struct.pack("<i", dest-table))]
+            self.rejects(root, jump, edits, reason, target=dest, code=code)
+
     def test_unexpected_runtime_target_traps(self):
         ir = self.work / "mismatch.ll"
         run(FORGE, "lift", IMAGE, "--rva", hex(self.exports["entry"]),
