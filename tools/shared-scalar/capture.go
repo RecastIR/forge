@@ -99,12 +99,17 @@ func capture(root, output, llvm string, iterations int, timeout time.Duration) (
 		if linkDriver, err = r.command("link-driver-path", root, "xcrun", "--find", "clang++"); err != nil {
 			return err
 		}
-		for _, item := range []struct{ id, flag string }{{"sdk-version", "--show-sdk-version"}, {"sdk-path", "--show-sdk-path"}} {
-			if _, err = r.command(item.id, root, "xcrun", "--sdk", "macosx", item.flag); err != nil {
-				return err
-			}
+		if _, err = r.command("sdk-version", root, "xcrun", "--sdk", "macosx", "--show-sdk-version"); err != nil {
+			return err
+		}
+		sdk, err := r.command("sdk-path", root, "xcrun", "--sdk", "macosx", "--show-sdk-path")
+		if err != nil {
+			return err
 		}
 		if _, err = r.command("os-version", root, "sw_vers"); err != nil {
+			return err
+		}
+		if _, err = r.command("apple-cxx-header-search", root, appleHeaderSearch(linkDriver, sdk, e.NativeTarget)...); err != nil {
 			return err
 		}
 	}
@@ -174,6 +179,32 @@ func verifyToolFiles(tools []toolRecord) error {
 	return nil
 }
 
+func appleHeaderSearch(driver, sdk, target string) []string {
+	return []string{driver, "-std=c++20", "--target=" + target, "-isysroot", sdk, "-E", "-v", "-x", "c++", "/dev/null"}
+}
+
+func appleHeaderFlags(driver, sdk, search string) ([]string, error) {
+	_, search, started := strings.Cut(search, "#include <...> search starts here:\n")
+	search, _, ended := strings.Cut(search, "End of search list.")
+	if !started || !ended {
+		return nil, fmt.Errorf("missing Apple C++ include search list")
+	}
+	sdkHeaders := filepath.Join(sdk, "usr", "include", "c++", "v1")
+	toolchainHeaders := filepath.Join(filepath.Dir(driver), "..", "include", "c++", "v1")
+	for _, line := range strings.Split(search, "\n") {
+		header := strings.TrimSpace(line)
+		if !strings.HasSuffix(header, "/include/c++/v1") {
+			continue
+		}
+		clean := filepath.Clean(header)
+		if !filepath.IsAbs(header) || (clean != sdkHeaders && clean != toolchainHeaders) {
+			return nil, fmt.Errorf("Apple driver selected libc++ headers outside its SDK and toolchain: %s", header)
+		}
+		return []string{"-nostdinc++", "-isystem", header}, nil
+	}
+	return nil, fmt.Errorf("missing Apple libc++ headers in C++ include search list")
+}
+
 func experimentPlan(e evidence, output string) ([]step, error) {
 	tool := make(map[string]string)
 	for _, item := range e.Tools {
@@ -191,14 +222,26 @@ func experimentPlan(e evidence, output string) ([]step, error) {
 	sources := filepath.Join(e.Output, "sources", fixtureDir)
 	path := func(name string) string { return filepath.Join(e.Output, name) }
 	sysroot := []string{}
+	var headerFlags []string
 	if e.GOOS == "darwin" {
-		sdk, err := os.ReadFile(filepath.Join(output, "logs/sdk-path.stdout"))
-		if err != nil || strings.TrimSpace(string(sdk)) == "" {
+		sdkPath, err := os.ReadFile(filepath.Join(output, "logs/sdk-path.stdout"))
+		sdk := strings.TrimSpace(string(sdkPath))
+		if err != nil || !filepath.IsAbs(sdk) {
 			return nil, fmt.Errorf("missing native SDK path")
 		}
-		sysroot = []string{"-isysroot", strings.TrimSpace(string(sdk))}
+		sysroot = []string{"-isysroot", sdk}
+		search, err := os.ReadFile(filepath.Join(output, "logs/apple-cxx-header-search.stderr"))
+		if err != nil {
+			return nil, fmt.Errorf("read Apple C++ include search evidence: %w", err)
+		}
+		// Keep the pinned frontend with headers chosen by the driver that links the SDK libc++.
+		headerFlags, err = appleHeaderFlags(tool["link-driver"], sdk, string(search))
+		if err != nil {
+			return nil, err
+		}
 	}
-	environment := []string{tool["clang++"], "-std=c++20", "--target=" + e.NativeTarget}
+	environment := append([]string{tool["clang++"]}, headerFlags...)
+	environment = append(environment, "-std=c++20", "--target="+e.NativeTarget)
 	environment = append(environment, sysroot...)
 	environment = append(environment, "-dM", "-E", "-x", "c++", "-include", "version", "/dev/null")
 	add("cxx-environment", environment)
@@ -222,8 +265,9 @@ func experimentPlan(e evidence, output string) ([]step, error) {
 		var objects []string
 		for _, input := range []string{"native", "helpers"} {
 			base := config + "/native/" + input
-			flags := []string{tool["clang++"], "-std=c++20", "-pthread", "-Wall", "-Wextra", "-Werror",
-				"-" + config, "--target=" + e.NativeTarget}
+			flags := append([]string{tool["clang++"]}, headerFlags...)
+			flags = append(flags, "-std=c++20", "-pthread", "-Wall", "-Wextra", "-Werror",
+				"-"+config, "--target="+e.NativeTarget)
 			flags = append(flags, sysroot...)
 			add(config+"-"+input+"-compile", append(append([]string{}, flags...), "-c",
 				filepath.Join(sources, input+".cpp"), "-o", path(base+".o")), base+".o")

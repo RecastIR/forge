@@ -3,83 +3,83 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "862602d890e3145a763abbfcfaa13a7f062edce2262559ac146d698477594c53"
+      "contract_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
     },
     {
       "id": "x86-64.and.m32-imm32",
-      "contract_sha256": "85a8aae4b67c7cf4d823cf947ab29eee7a1477438b6defb01830fd61f5e8e119"
+      "contract_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
     },
     {
       "id": "x86-64.cmp.m32-imm32",
-      "contract_sha256": "c58f9edaa0026a9cd2441cfa28c6d80ef5d6cdf1c30ea57c199aa0724043d410"
+      "contract_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
     },
     {
       "id": "x86-64.cmp.m32-r32",
-      "contract_sha256": "ebf28833ab6dc5cd6a54d1dd7cb353f55e61f6e51be72f069e7e1fa1e582598e"
+      "contract_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
     },
     {
       "id": "x86-64.cmp.m64-imm32",
-      "contract_sha256": "993174001f5f40de99350412c36950b6dc09d2b25e2f438cd90f937ec3ebbbd9"
+      "contract_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
     },
     {
       "id": "x86-64.imul.r32-r32-imm32",
-      "contract_sha256": "ae48b31f082e5307020caae8bacbe37d9fff1a7121fee2acec7d89c58401d735"
+      "contract_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "034d568311236a8727511746690012e1f4366b2679e14f0d244bf9b66ff7b228"
+      "contract_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "1282265f2b3487599ac003990a6d84c281ef5c308e536d8edbfd0b86380ad120"
+      "contract_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "60382b5963261b62c69d1b6b95349a758292eaa7f29284f15e5f5b2a665b9eae"
+      "contract_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "a6763b98f6159529cef895dfac174e067ef8eb58dd0143feffc881d80966d87f"
+      "contract_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "c03a04313278e4b080eca2cb0588c528b25973ecb428236e31001964f11f36f4"
+      "contract_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "421368c6c56712f5293aad77611f1eb43c909fb6a89b23eb24b759e87cecb455"
+      "contract_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "0ac2bb6c4193f4b80cb55299394c7b637a50365869ac1f60d5fa6d9b102621c9"
+      "contract_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "9b38e45166a6142c8a1549e66deb209798fe5e3176b8b53221fd11791cdbcb9c"
+      "contract_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "ebb33565e84bf67b80dc1c3b14b4921be70e853b60723a3019dbc78bc5c67167"
+      "contract_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "9a55ac8590071a7a31d45fc9c013731e94911129d5772d01dde7f8720296a891"
+      "contract_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
     },
     {
       "id": "x86-64.observation.managed-crossing-rejection",
-      "contract_sha256": "c20993a1a1c83281e09d7dcf62c7815eba63fd3e77b7be737a7f45ef7767524a"
+      "contract_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
     },
     {
       "id": "x86-64.observation.managed-exact-width",
-      "contract_sha256": "02240e76f5651776c0f28b5c727b55995794d8d4b68d3e91437b6f990416f99c"
+      "contract_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
     },
     {
       "id": "x86-64.observation.managed-rep-progress",
-      "contract_sha256": "52a603089c1020d90822030a0486e37c532447cbfc8294d60aef988e7a1bb961"
+      "contract_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
     },
     {
       "id": "x86-64.observation.managed-scalar-faults",
-      "contract_sha256": "1d0b3806b5dfb7e373da1beb262f20592dacf332b76e56a0b555db26f28cbb81"
+      "contract_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -87,7 +87,7 @@
     },
     {
       "id": "x86-64.or.r32-m32",
-      "contract_sha256": "ede8f5556ab5249c9291c3f301f6399ee53e366b00dae6dd1a1ede6f977808d3"
+      "contract_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
     },
     {
       "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
@@ -95,31 +95,31 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "4ffad696c79424daeb67c2c65f18141b42ddd9a7128266b6e6e94b2e281eaa4a"
+      "contract_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "5190c932e80e1d501ada3b8ae9a56aa6d864ced27bb38cf812408667bdf5a379"
+      "contract_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "b8d64a8bf2522f04d708f8eefaf6b897f0c67d1f9765b9ac75e2d5fe6e3711a4"
+      "contract_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "0eadaf251e789041d522bfec98463d878a5c085ff3ea7d5f6c1baf9e1b871178"
+      "contract_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "0ca3cf46ceebb6eecdf0e86873c2702b32a7c177261e1ddcc7422365671604e9"
+      "contract_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "213059f9a3363f3d0425903f6fe0f08f58d16b564986563d190d1ef64cf99c2c"
+      "contract_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
     },
     {
       "id": "x86-64.sequence.managed-prior-store",
-      "contract_sha256": "e5124cf63478e91d1836c9cebe1a789de5a8764854acee0c70840d78e100c18e"
+      "contract_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -127,7 +127,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "b1ebd7b049f49ca106e0c97b56ad4cf31a71a352f49875767a92fcb1cf4ca44c"
+      "contract_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
     }
   ],
   "changes": [
@@ -5536,6 +5536,354 @@
       "from_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896",
       "to_sha256": "b1ebd7b049f49ca106e0c97b56ad4cf31a71a352f49875767a92fcb1cf4ca44c",
       "reason": "Proposed CI.6b native process split and shared producer validation. Source applicability only. Pending separate review, with no new qualification claim."
+    },
+    {
+      "from_sha256": "862602d890e3145a763abbfcfaa13a7f062edce2262559ac146d698477594c53",
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
+    },
+    {
+      "from_sha256": "85a8aae4b67c7cf4d823cf947ab29eee7a1477438b6defb01830fd61f5e8e119",
+      "id": "x86-64.and.m32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
+    },
+    {
+      "from_sha256": "c58f9edaa0026a9cd2441cfa28c6d80ef5d6cdf1c30ea57c199aa0724043d410",
+      "id": "x86-64.cmp.m32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
+    },
+    {
+      "from_sha256": "ebf28833ab6dc5cd6a54d1dd7cb353f55e61f6e51be72f069e7e1fa1e582598e",
+      "id": "x86-64.cmp.m32-r32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
+    },
+    {
+      "from_sha256": "993174001f5f40de99350412c36950b6dc09d2b25e2f438cd90f937ec3ebbbd9",
+      "id": "x86-64.cmp.m64-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
+    },
+    {
+      "from_sha256": "ae48b31f082e5307020caae8bacbe37d9fff1a7121fee2acec7d89c58401d735",
+      "id": "x86-64.imul.r32-r32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
+    },
+    {
+      "from_sha256": "034d568311236a8727511746690012e1f4366b2679e14f0d244bf9b66ff7b228",
+      "id": "x86-64.mov.ah-dl.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
+    },
+    {
+      "from_sha256": "1282265f2b3487599ac003990a6d84c281ef5c308e536d8edbfd0b86380ad120",
+      "id": "x86-64.mov.ax-dx.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
+    },
+    {
+      "from_sha256": "60382b5963261b62c69d1b6b95349a758292eaa7f29284f15e5f5b2a665b9eae",
+      "id": "x86-64.mov.eax-edx.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
+    },
+    {
+      "from_sha256": "a6763b98f6159529cef895dfac174e067ef8eb58dd0143feffc881d80966d87f",
+      "id": "x86-64.observation.differential-flag-add",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
+    },
+    {
+      "from_sha256": "c03a04313278e4b080eca2cb0588c528b25973ecb428236e31001964f11f36f4",
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
+    },
+    {
+      "from_sha256": "421368c6c56712f5293aad77611f1eb43c909fb6a89b23eb24b759e87cecb455",
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
+    },
+    {
+      "from_sha256": "0ac2bb6c4193f4b80cb55299394c7b637a50365869ac1f60d5fa6d9b102621c9",
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
+    },
+    {
+      "from_sha256": "9b38e45166a6142c8a1549e66deb209798fe5e3176b8b53221fd11791cdbcb9c",
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
+    },
+    {
+      "from_sha256": "ebb33565e84bf67b80dc1c3b14b4921be70e853b60723a3019dbc78bc5c67167",
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
+    },
+    {
+      "from_sha256": "9a55ac8590071a7a31d45fc9c013731e94911129d5772d01dde7f8720296a891",
+      "id": "x86-64.observation.differential-shift-dword",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
+    },
+    {
+      "from_sha256": "c20993a1a1c83281e09d7dcf62c7815eba63fd3e77b7be737a7f45ef7767524a",
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
+    },
+    {
+      "from_sha256": "02240e76f5651776c0f28b5c727b55995794d8d4b68d3e91437b6f990416f99c",
+      "id": "x86-64.observation.managed-exact-width",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
+    },
+    {
+      "from_sha256": "52a603089c1020d90822030a0486e37c532447cbfc8294d60aef988e7a1bb961",
+      "id": "x86-64.observation.managed-rep-progress",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
+    },
+    {
+      "from_sha256": "1d0b3806b5dfb7e373da1beb262f20592dacf332b76e56a0b555db26f28cbb81",
+      "id": "x86-64.observation.managed-scalar-faults",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
+    },
+    {
+      "from_sha256": "ede8f5556ab5249c9291c3f301f6399ee53e366b00dae6dd1a1ede6f977808d3",
+      "id": "x86-64.or.r32-m32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
+    },
+    {
+      "from_sha256": "4ffad696c79424daeb67c2c65f18141b42ddd9a7128266b6e6e94b2e281eaa4a",
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
+    },
+    {
+      "from_sha256": "5190c932e80e1d501ada3b8ae9a56aa6d864ced27bb38cf812408667bdf5a379",
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
+    },
+    {
+      "from_sha256": "b8d64a8bf2522f04d708f8eefaf6b897f0c67d1f9765b9ac75e2d5fe6e3711a4",
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
+    },
+    {
+      "from_sha256": "0eadaf251e789041d522bfec98463d878a5c085ff3ea7d5f6c1baf9e1b871178",
+      "id": "x86-64.sequence.differential-sequence-join",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
+    },
+    {
+      "from_sha256": "0ca3cf46ceebb6eecdf0e86873c2702b32a7c177261e1ddcc7422365671604e9",
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
+    },
+    {
+      "from_sha256": "213059f9a3363f3d0425903f6fe0f08f58d16b564986563d190d1ef64cf99c2c",
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
+    },
+    {
+      "from_sha256": "e5124cf63478e91d1836c9cebe1a789de5a8764854acee0c70840d78e100c18e",
+      "id": "x86-64.sequence.managed-prior-store",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
+    },
+    {
+      "from_sha256": "b1ebd7b049f49ca106e0c97b56ad4cf31a71a352f49875767a92fcb1cf4ca44c",
+      "id": "x86-64.shr.r32-cl.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
+    },
+    {
+      "from_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8",
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
+    },
+    {
+      "from_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8",
+      "id": "x86-64.and.m32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
+    },
+    {
+      "from_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b",
+      "id": "x86-64.cmp.m32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
+    },
+    {
+      "from_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571",
+      "id": "x86-64.cmp.m32-r32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
+    },
+    {
+      "from_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321",
+      "id": "x86-64.cmp.m64-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
+    },
+    {
+      "from_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405",
+      "id": "x86-64.imul.r32-r32-imm32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
+    },
+    {
+      "from_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079",
+      "id": "x86-64.mov.ah-dl.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
+    },
+    {
+      "from_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1",
+      "id": "x86-64.mov.ax-dx.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
+    },
+    {
+      "from_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76",
+      "id": "x86-64.mov.eax-edx.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
+    },
+    {
+      "from_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203",
+      "id": "x86-64.observation.differential-flag-add",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
+    },
+    {
+      "from_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb",
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
+    },
+    {
+      "from_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c",
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
+    },
+    {
+      "from_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af",
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
+    },
+    {
+      "from_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9",
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
+    },
+    {
+      "from_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937",
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
+    },
+    {
+      "from_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413",
+      "id": "x86-64.observation.differential-shift-dword",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
+    },
+    {
+      "from_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda",
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
+    },
+    {
+      "from_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60",
+      "id": "x86-64.observation.managed-exact-width",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
+    },
+    {
+      "from_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9",
+      "id": "x86-64.observation.managed-rep-progress",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
+    },
+    {
+      "from_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017",
+      "id": "x86-64.observation.managed-scalar-faults",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
+    },
+    {
+      "from_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a",
+      "id": "x86-64.or.r32-m32",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
+    },
+    {
+      "from_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4",
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
+    },
+    {
+      "from_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592",
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
+    },
+    {
+      "from_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391",
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
+    },
+    {
+      "from_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058",
+      "id": "x86-64.sequence.differential-sequence-join",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
+    },
+    {
+      "from_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750",
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
+    },
+    {
+      "from_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927",
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
+    },
+    {
+      "from_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc",
+      "id": "x86-64.sequence.managed-prior-store",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
+    },
+    {
+      "from_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896",
+      "id": "x86-64.shr.r32-cl.leaf",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
     }
   ],
   "observation_contracts": [
@@ -5585,6 +5933,12 @@
       "id": "managed.crossing-rejection.ci6.v1",
       "case": "managed/crossing-rejection",
       "contract_sha256": "e8068ca6b9895d5b5f09fe32fe6db9444b5e23a8f9be6e0b1ee59027bfc96e62",
+      "active": false
+    },
+    {
+      "id": "managed.crossing-rejection.ci6c1.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0",
       "active": true
     },
     {
@@ -5693,6 +6047,12 @@
       "id": "managed.exact-width.ci6.v1",
       "case": "managed/exact-width",
       "contract_sha256": "687aa38b0b3e04d31638cc21a29217aad7b22f447e6198caa24538d15a2154b3",
+      "active": false
+    },
+    {
+      "id": "managed.exact-width.ci6c1.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c",
       "active": true
     },
     {
@@ -5777,6 +6137,12 @@
       "id": "managed.memory-and32mi.ci6.v1",
       "case": "managed/memory-and32mi",
       "contract_sha256": "7c31b73ca71908a4d3f47270a1f5629cf40b33335f6f6ebc99a65cb118ee17c5",
+      "active": false
+    },
+    {
+      "id": "managed.memory-and32mi.ci6c1.v1",
+      "case": "managed/memory-and32mi",
+      "contract_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961",
       "active": true
     },
     {
@@ -5801,6 +6167,12 @@
       "id": "managed.memory-cmp32mi.ci6.v1",
       "case": "managed/memory-cmp32mi",
       "contract_sha256": "6198f33e26bc8562b43a3fbee65d6d551110131065c5009f69e12c5c287a0299",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mi.ci6c1.v1",
+      "case": "managed/memory-cmp32mi",
+      "contract_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72",
       "active": true
     },
     {
@@ -5825,6 +6197,12 @@
       "id": "managed.memory-cmp32mr.ci6.v1",
       "case": "managed/memory-cmp32mr",
       "contract_sha256": "6307e3aa0df77212957ca60251099a59018ee92dde38562af28764a0dcf0219b",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp32mr.ci6c1.v1",
+      "case": "managed/memory-cmp32mr",
+      "contract_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5",
       "active": true
     },
     {
@@ -5849,6 +6227,12 @@
       "id": "managed.memory-cmp64mi32.ci6.v1",
       "case": "managed/memory-cmp64mi32",
       "contract_sha256": "dd97ce6bdc0b5f9805bc2ce7b0b40a1ffc4a3c138f5a37b0a5fd3d334da7a62b",
+      "active": false
+    },
+    {
+      "id": "managed.memory-cmp64mi32.ci6c1.v1",
+      "case": "managed/memory-cmp64mi32",
+      "contract_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67",
       "active": true
     },
     {
@@ -5873,6 +6257,12 @@
       "id": "managed.memory-or32rm.ci6.v1",
       "case": "managed/memory-or32rm",
       "contract_sha256": "80b18c37fa52e1bae147156056ed54c0397a0a7a968c682308774a8e40145af4",
+      "active": false
+    },
+    {
+      "id": "managed.memory-or32rm.ci6c1.v1",
+      "case": "managed/memory-or32rm",
+      "contract_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244",
       "active": true
     },
     {
@@ -5921,6 +6311,12 @@
       "id": "managed.prior-store.ci6.v1",
       "case": "managed/prior-store",
       "contract_sha256": "591e476b85205126cf3e5e20b99a276bb2287d499c5960f9d0721a7afde5f5b0",
+      "active": false
+    },
+    {
+      "id": "managed.prior-store.ci6c1.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617",
       "active": true
     },
     {
@@ -6029,6 +6425,12 @@
       "id": "managed.rep-progress.ci6.v1",
       "case": "managed/rep-progress",
       "contract_sha256": "b4f117e0db19081c0b5bf0ca83c5c98e173d8e25408aa4417c6d6083f21451fc",
+      "active": false
+    },
+    {
+      "id": "managed.rep-progress.ci6c1.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8",
       "active": true
     },
     {
@@ -6137,6 +6539,12 @@
       "id": "managed.scalar-faults.ci6.v1",
       "case": "managed/scalar-faults",
       "contract_sha256": "59101b0dbe7bdc9bb1e37143fa141595be42b0081bf105615f86fe9c156a5fc6",
+      "active": false
+    },
+    {
+      "id": "managed.scalar-faults.ci6c1.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c",
       "active": true
     },
     {
@@ -6257,6 +6665,12 @@
       "id": "ordinary.arithmetic.flag_add.ci6.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "c61f79a0c495a3d273cb0dbe571b4b8bd4c8e5ccaec3a6b93703cb0116ba1ade",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.ci6c1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f",
       "active": true
     },
     {
@@ -6389,6 +6803,12 @@
       "id": "ordinary.arithmetic.imul_immediate.ci6.v1",
       "case": "differential/arithmetic/imul_immediate",
       "contract_sha256": "4ce3b14737d37597992e4aae70ae0b2f1fc72ad1da6ba6e5b558c95eae30413a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+      "case": "differential/arithmetic/imul_immediate",
+      "contract_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee",
       "active": true
     },
     {
@@ -6407,6 +6827,12 @@
       "id": "ordinary.arithmetic.memory_and32mi.ci6.v1",
       "case": "differential/arithmetic/memory_and32mi",
       "contract_sha256": "6bf0c98b919eb1f886e452cf2947013e76fdd035304c283a7f48c1d6b5acf1f5",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+      "case": "differential/arithmetic/memory_and32mi",
+      "contract_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9",
       "active": true
     },
     {
@@ -6425,6 +6851,12 @@
       "id": "ordinary.arithmetic.memory_cmp32mi.ci6.v1",
       "case": "differential/arithmetic/memory_cmp32mi",
       "contract_sha256": "bff2b3d645fcdfe6f4e3a175d0dedb3b79278450cade8423d5e213378056d966",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "contract_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814",
       "active": true
     },
     {
@@ -6443,6 +6875,12 @@
       "id": "ordinary.arithmetic.memory_cmp32mr.ci6.v1",
       "case": "differential/arithmetic/memory_cmp32mr",
       "contract_sha256": "ef4943c3c1dce7cfd9c1953b9f9707b1ed61914c609923235c56247aeb57563c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "contract_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc",
       "active": true
     },
     {
@@ -6461,6 +6899,12 @@
       "id": "ordinary.arithmetic.memory_cmp64mi32.ci6.v1",
       "case": "differential/arithmetic/memory_cmp64mi32",
       "contract_sha256": "2d0336a1543e10d5459faf3d6415fca7992cba94008b606b65d6aea3de4929c8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "contract_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323",
       "active": true
     },
     {
@@ -6479,6 +6923,12 @@
       "id": "ordinary.arithmetic.memory_or32rm.ci6.v1",
       "case": "differential/arithmetic/memory_or32rm",
       "contract_sha256": "ceab52390e44ab90236740a326a42bcb4b459f9ad553c39139cddb7e3ca06c11",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+      "case": "differential/arithmetic/memory_or32rm",
+      "contract_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427",
       "active": true
     },
     {
@@ -6539,6 +6989,12 @@
       "id": "ordinary.arithmetic.observe_add_byte.ci6.v1",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "6a6dd5900d6bab877f6c85c73d014bb23b4452028a8b0d08d486bd55d1a539f0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93",
       "active": true
     },
     {
@@ -6683,6 +7139,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.ci6.v1",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "4c1844837ca049da162af9a948def6f14bc2c3d2a99a16fc75dc05b03f268943",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e",
       "active": true
     },
     {
@@ -6827,6 +7289,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.ci6.v1",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "1c717293c58877e690c5caf8ad69e0a23e21fca35830ccfd17e1251ba9e4ecda",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585",
       "active": true
     },
     {
@@ -6971,6 +7439,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.ci6.v1",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "5091ff78a4418095d2d7be6b3adee5bb892bf4afe0f6ed193ace7eceb89a09fe",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30",
       "active": true
     },
     {
@@ -7115,6 +7589,12 @@
       "id": "ordinary.arithmetic.observe_shr_dword.ci6.v1",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "1c09e1b8889a475058193bc1ff9fa1efafac2e905b5cc2e4e792aa68d3ea2573",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda",
       "active": true
     },
     {
@@ -7259,6 +7739,12 @@
       "id": "ordinary.arithmetic.sequence_alias.ci6.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "c1ad604ba36371ef2e3fa32033ae62d3834694e7f567d9815dbbfdb7fbd90182",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73",
       "active": true
     },
     {
@@ -7385,6 +7871,12 @@
       "id": "ordinary.arithmetic.sequence_carry_borrow.ci6.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "defd55aea97cf8e4135d2fd4e38184c208b9cb15a327e9dce9eb9fd895e18289",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953",
       "active": true
     },
     {
@@ -7511,6 +8003,12 @@
       "id": "ordinary.arithmetic.sequence_flag_preserve.ci6.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "8fb03a26242714f5ab1ff93786a34f712688ee812e6839cb51af150250107bf3",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b",
       "active": true
     },
     {
@@ -7637,6 +8135,12 @@
       "id": "ordinary.arithmetic.sequence_join.ci6.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "e57077dc979759609df14ac12190e368742a8f021b82a153d4716f143aad50da",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972",
       "active": true
     },
     {
@@ -7763,6 +8267,12 @@
       "id": "ordinary.arithmetic.sequence_shift.ci6.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "f2a2382edf23d3c00b338fd2793874febc000e891a8fd900ec2214369ca25164",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d",
       "active": true
     },
     {
@@ -7889,6 +8399,12 @@
       "id": "ordinary.arithmetic.sequence_stack.ci6.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "b3c468ec923d5ce282e4942f962e3a0a1371433130432fff895a624de53be5c0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77",
       "active": true
     },
     {
@@ -8015,6 +8531,12 @@
       "id": "ordinary.arithmetic.shift_dword.ci6.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "a47730586a2db18172169c8f777f80d65cc0f20a05e056d9901338379d016cf8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866",
       "active": true
     },
     {
@@ -13816,6 +14338,470 @@
       "to_id": "managed.scalar-faults.ci6.v1",
       "to_sha256": "59101b0dbe7bdc9bb1e37143fa141595be42b0081bf105615f86fe9c156a5fc6",
       "reason": "Proposed CI.6b native process split and shared producer validation. Source applicability only. Pending separate review, with no new qualification claim."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.ci6.v1",
+      "from_sha256": "c61f79a0c495a3d273cb0dbe571b4b8bd4c8e5ccaec3a6b93703cb0116ba1ade",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.flag_add.ci6c1.v1",
+      "to_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f"
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.ci6.v1",
+      "from_sha256": "4ce3b14737d37597992e4aae70ae0b2f1fc72ad1da6ba6e5b558c95eae30413a",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+      "to_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee"
+    },
+    {
+      "case": "differential/arithmetic/memory_and32mi",
+      "from_id": "ordinary.arithmetic.memory_and32mi.ci6.v1",
+      "from_sha256": "6bf0c98b919eb1f886e452cf2947013e76fdd035304c283a7f48c1d6b5acf1f5",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+      "to_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "from_id": "ordinary.arithmetic.memory_cmp32mi.ci6.v1",
+      "from_sha256": "bff2b3d645fcdfe6f4e3a175d0dedb3b79278450cade8423d5e213378056d966",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+      "to_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "from_id": "ordinary.arithmetic.memory_cmp32mr.ci6.v1",
+      "from_sha256": "ef4943c3c1dce7cfd9c1953b9f9707b1ed61914c609923235c56247aeb57563c",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+      "to_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "from_id": "ordinary.arithmetic.memory_cmp64mi32.ci6.v1",
+      "from_sha256": "2d0336a1543e10d5459faf3d6415fca7992cba94008b606b65d6aea3de4929c8",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+      "to_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323"
+    },
+    {
+      "case": "differential/arithmetic/memory_or32rm",
+      "from_id": "ordinary.arithmetic.memory_or32rm.ci6.v1",
+      "from_sha256": "ceab52390e44ab90236740a326a42bcb4b459f9ad553c39139cddb7e3ca06c11",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+      "to_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427"
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.ci6.v1",
+      "from_sha256": "6a6dd5900d6bab877f6c85c73d014bb23b4452028a8b0d08d486bd55d1a539f0",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+      "to_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.ci6.v1",
+      "from_sha256": "4c1844837ca049da162af9a948def6f14bc2c3d2a99a16fc75dc05b03f268943",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+      "to_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.ci6.v1",
+      "from_sha256": "1c717293c58877e690c5caf8ad69e0a23e21fca35830ccfd17e1251ba9e4ecda",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+      "to_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.ci6.v1",
+      "from_sha256": "5091ff78a4418095d2d7be6b3adee5bb892bf4afe0f6ed193ace7eceb89a09fe",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+      "to_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30"
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.ci6.v1",
+      "from_sha256": "1c09e1b8889a475058193bc1ff9fa1efafac2e905b5cc2e4e792aa68d3ea2573",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+      "to_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda"
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.ci6.v1",
+      "from_sha256": "c1ad604ba36371ef2e3fa32033ae62d3834694e7f567d9815dbbfdb7fbd90182",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+      "to_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73"
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.ci6.v1",
+      "from_sha256": "defd55aea97cf8e4135d2fd4e38184c208b9cb15a327e9dce9eb9fd895e18289",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+      "to_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953"
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.ci6.v1",
+      "from_sha256": "8fb03a26242714f5ab1ff93786a34f712688ee812e6839cb51af150250107bf3",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+      "to_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b"
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.ci6.v1",
+      "from_sha256": "e57077dc979759609df14ac12190e368742a8f021b82a153d4716f143aad50da",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+      "to_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972"
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.ci6.v1",
+      "from_sha256": "f2a2382edf23d3c00b338fd2793874febc000e891a8fd900ec2214369ca25164",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+      "to_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d"
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.ci6.v1",
+      "from_sha256": "b3c468ec923d5ce282e4942f962e3a0a1371433130432fff895a624de53be5c0",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+      "to_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77"
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.ci6.v1",
+      "from_sha256": "a47730586a2db18172169c8f777f80d65cc0f20a05e056d9901338379d016cf8",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+      "to_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866"
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.ci6.v1",
+      "from_sha256": "e8068ca6b9895d5b5f09fe32fe6db9444b5e23a8f9be6e0b1ee59027bfc96e62",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.crossing-rejection.ci6c1.v1",
+      "to_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0"
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.ci6.v1",
+      "from_sha256": "687aa38b0b3e04d31638cc21a29217aad7b22f447e6198caa24538d15a2154b3",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.exact-width.ci6c1.v1",
+      "to_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c"
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": "managed.memory-and32mi.ci6.v1",
+      "from_sha256": "7c31b73ca71908a4d3f47270a1f5629cf40b33335f6f6ebc99a65cb118ee17c5",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-and32mi.ci6c1.v1",
+      "to_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961"
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": "managed.memory-cmp32mi.ci6.v1",
+      "from_sha256": "6198f33e26bc8562b43a3fbee65d6d551110131065c5009f69e12c5c287a0299",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp32mi.ci6c1.v1",
+      "to_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72"
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": "managed.memory-cmp32mr.ci6.v1",
+      "from_sha256": "6307e3aa0df77212957ca60251099a59018ee92dde38562af28764a0dcf0219b",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp32mr.ci6c1.v1",
+      "to_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5"
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": "managed.memory-cmp64mi32.ci6.v1",
+      "from_sha256": "dd97ce6bdc0b5f9805bc2ce7b0b40a1ffc4a3c138f5a37b0a5fd3d334da7a62b",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp64mi32.ci6c1.v1",
+      "to_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67"
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": "managed.memory-or32rm.ci6.v1",
+      "from_sha256": "80b18c37fa52e1bae147156056ed54c0397a0a7a968c682308774a8e40145af4",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-or32rm.ci6c1.v1",
+      "to_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244"
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.ci6.v1",
+      "from_sha256": "591e476b85205126cf3e5e20b99a276bb2287d499c5960f9d0721a7afde5f5b0",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.prior-store.ci6c1.v1",
+      "to_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617"
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.ci6.v1",
+      "from_sha256": "b4f117e0db19081c0b5bf0ca83c5c98e173d8e25408aa4417c6d6083f21451fc",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.rep-progress.ci6c1.v1",
+      "to_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8"
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.ci6.v1",
+      "from_sha256": "59101b0dbe7bdc9bb1e37143fa141595be42b0081bf105615f86fe9c156a5fc6",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.scalar-faults.ci6c1.v1",
+      "to_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c"
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+      "from_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.flag_add.ci6c1.v1",
+      "to_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f"
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+      "from_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+      "to_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee"
+    },
+    {
+      "case": "differential/arithmetic/memory_and32mi",
+      "from_id": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+      "from_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+      "to_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "from_id": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+      "from_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+      "to_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "from_id": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+      "from_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+      "to_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc"
+    },
+    {
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "from_id": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+      "from_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+      "to_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323"
+    },
+    {
+      "case": "differential/arithmetic/memory_or32rm",
+      "from_id": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+      "from_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+      "to_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427"
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+      "from_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+      "to_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+      "from_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+      "to_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+      "from_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+      "to_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585"
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+      "from_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+      "to_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30"
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+      "from_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+      "to_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda"
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+      "from_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+      "to_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73"
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+      "from_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+      "to_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953"
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+      "from_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+      "to_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b"
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+      "from_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+      "to_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972"
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+      "from_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+      "to_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d"
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+      "from_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+      "to_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77"
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+      "from_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+      "to_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866"
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu2.v2",
+      "from_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.crossing-rejection.ci6c1.v1",
+      "to_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0"
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu2.v2",
+      "from_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.exact-width.ci6c1.v1",
+      "to_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c"
+    },
+    {
+      "case": "managed/memory-and32mi",
+      "from_id": "managed.memory-and32mi.a1cpu2.v2",
+      "from_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-and32mi.ci6c1.v1",
+      "to_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961"
+    },
+    {
+      "case": "managed/memory-cmp32mi",
+      "from_id": "managed.memory-cmp32mi.a1cpu2.v2",
+      "from_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp32mi.ci6c1.v1",
+      "to_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72"
+    },
+    {
+      "case": "managed/memory-cmp32mr",
+      "from_id": "managed.memory-cmp32mr.a1cpu2.v2",
+      "from_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp32mr.ci6c1.v1",
+      "to_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5"
+    },
+    {
+      "case": "managed/memory-cmp64mi32",
+      "from_id": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "from_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-cmp64mi32.ci6c1.v1",
+      "to_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67"
+    },
+    {
+      "case": "managed/memory-or32rm",
+      "from_id": "managed.memory-or32rm.a1cpu2.v2",
+      "from_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.memory-or32rm.ci6c1.v1",
+      "to_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244"
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu2.v2",
+      "from_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.prior-store.ci6c1.v1",
+      "to_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617"
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu2.v2",
+      "from_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.rep-progress.ci6c1.v1",
+      "to_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8"
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu2.v2",
+      "from_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "reason": "CI.6c.1 proposal pending maintainer approval. Bind terminal command identity to the exact configured CPython launcher after verifying the Darwin framework interpreter, and validate genuine CTest execution and receipt admission. Preserve the case definition, effects, obligations, reference, comparison and scope.",
+      "to_id": "managed.scalar-faults.ci6c1.v1",
+      "to_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c"
     }
   ]
 }
