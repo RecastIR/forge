@@ -35,7 +35,15 @@ def trial(tmp, dest):
     def save():
         dest.write_text(json.dumps(data, indent=1) + "\n")
 
-    reports = {r["preset"]: p for r, p in cases(tmp) if r["case"] == "original"}
+    prepared = {r["preset"]: (r, p) for r, p in cases(tmp) if r["case"] == "original"}
+    reports = {role: p for role, (_, p) in prepared.items()}
+
+    def output(role, name):
+        # R1 and the Python incumbent additionally report process observations.
+        # Use the original authenticated per-role stderr for these operations.
+        if name in ("python", "r1-admit"):
+            return b"", prepared[role][0]["python_stderr"].encode()
+        return b"", b""
     v2root = tmp / "legacy"
     _, binary, receipt = bench.original.install_trial(v2root)
     r1, record = publish(tmp, tmp / "proto-cache", "original")
@@ -81,7 +89,9 @@ def trial(tmp, dest):
                 for name in names[i % len(group):] + names[:i % len(group)]:
                     root, cmd = group[name]
                     sample, streams = bench.invoke(cmd, root)
-                    if expected is None:
+                    if role != "filter":
+                        expected = output(role, name)
+                    elif expected is None:
                         expected = streams
                     current.same(streams, expected)
                     rows.setdefault(role + "/" + name, []).append(sample)
@@ -118,7 +128,7 @@ def trial(tmp, dest):
                     if role == "filter":
                         assert streams[0].startswith(b"^(") and not streams[1]
                     else:
-                        current.same(streams, (b"", b""))
+                        current.same(streams, output(role, name))
                 end = time.perf_counter_ns()
                 if name == "r3":
                     retire([*job, *active])
