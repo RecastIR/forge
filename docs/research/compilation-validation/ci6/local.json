@@ -1,0 +1,760 @@
+{
+  "scope": "Local diagnostic measurements only",
+  "source": "0caf52fc65e2f6529742cf5d445767f8248ce068",
+  "host": "Mac14,6 Darwin arm64 26.7.3 25G342, 12 logical CPUs, 103079215104 bytes, Xcode 27.2 27B52, SDK 27.2, LLVM 23.1.5, CMake 4.5.1, Python 3.12.16, Unicorn 2.1.4",
+  "presets": {
+    "dev": {
+      "tests": 88,
+      "workers": 3,
+      "command": [
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/venv/bin/python",
+        "-B",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/tests/integration/test_process.py",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/forge",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/fixtures/Debug",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/opt",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/llc",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/lift_contract",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/libforge_runtime.a",
+        "xcrun",
+        "--sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "/usr/bin/c++",
+        "-arch",
+        "arm64"
+      ],
+      "files": {
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/venv/bin/python": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/forge": "b4a547b208baad6aab421aa71fc2463d889095c9588cf3aad468b03d3054ff75",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/lift_contract": "8e761abe21655dd436510542cc0724ce69729a7042eba054fd15a4c942dff106",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/CMakeFiles/process_harness.dir/support/process.cpp.o": "9face984b31dbe2283fdf56d437ab2ae905c2c10cdfc58c7476f09e8c46d52dc",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o": "fef8d24d4106bb04a3755db719f1464372b512ee8b072aaf4e9ed67a7557bd01",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/dev/libforge_runtime.a": "b06f2c6ab793389797efb7c7d1ea3fdb927ba335ab6a0a52b56d1e63cb38a5ba"
+      }
+    },
+    "sanitize": {
+      "tests": 88,
+      "workers": 2,
+      "command": [
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/venv/bin/python",
+        "-B",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/tests/integration/test_process.py",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/forge",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/fixtures/Debug",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/opt",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/llc",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/lift_contract",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/libforge_runtime.a",
+        "xcrun",
+        "--sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "/usr/bin/c++",
+        "-fsanitize=address,undefined",
+        "-arch",
+        "arm64"
+      ],
+      "files": {
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/venv/bin/python": "92c58b6032c27880fc0d4c3dd37bf5cd89bb3a34d4e16c489bda96f686f5de8e",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/tests/integration/test_process.py": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/forge": "5c99d8b155505b27f271409a3cb53f9dda81ff8f82e13e568684150db99ba7f0",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/opt": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+        "/Users/timofeivoronov/Work/src/github.com/RecastIR/forge/build/tools/llvm-23.1.5/bin/llc": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/lift_contract": "1d6ea752cf7c1a47bf4969737848f798654b7cb4368f0a4c387c3913505be04b",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/CMakeFiles/process_harness.dir/support/process.cpp.o": "d2a1995cb73ab79b5a7bfe7c44d690e72582a16f4df0dfb23099ec135f80d1ba",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/tests/CMakeFiles/abi_service_harness.dir/support/abi_services.cpp.o": "21f6f0e3c0a39d0ba5bb657d6919a637eee9bea04767fd96aa7caa0950a409fc",
+        "/Users/timofeivoronov/.codex/worktrees/ci6a/forge/build/sanitize/libforge_runtime.a": "1618a771ffc193551e5f539c819c03745752d5932ab315f45dd7b5990bae41e3"
+      }
+    }
+  },
+  "trials": {
+    "dev-u1": {
+      "wall": 72.89,
+      "user": 36.14,
+      "system": 13.58,
+      "maximum_resident_set_bytes": 313278464,
+      "seconds": {
+        "fixtures": 6.69291,
+        "guest_process": 66.1806
+      },
+      "memory_capture_seconds": 24.52702816692181,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.0544513346394524,
+        "total_seconds": 0.19465504202526063
+      },
+      "owner_replay_seconds": 0.346914,
+      "manifest_sha256": "28f298c42832e3883651fc56508e6b05334f6dfb3486c2ebdbcd68428d471fac",
+      "raw_capture_sha256": "47db061e9c10bf77382d3aded7cd71b492853f58b7d921d588d1fa8108559f70",
+      "junit_sha256": "81793501d80642b396d3647223cfd884e85872b8ed578b3509f2c56be9bab7c4",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36
+    },
+    "dev-p1": {
+      "wall": 67.74,
+      "user": 35.49,
+      "system": 13.62,
+      "maximum_resident_set_bytes": 311132160,
+      "seconds": {
+        "fixtures": 6.66105,
+        "guest_process": 61.0675
+      },
+      "memory_capture_seconds": 23.16846987500321,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.05876141716726124,
+        "total_seconds": 0.20044324989430606
+      },
+      "owner_replay_seconds": 0.330636,
+      "manifest_sha256": "c4df83bfa5d4cf43085bd8e36f6673a32609bcbfce2f3f822db6bfe0c0f212c7",
+      "raw_capture_sha256": "b1c47f020845d4b67269d309014f56188804b41bf5c40398de5094e761ba08de",
+      "junit_sha256": "ba15b14f48a8c7fff66539479c292da4f8e6478ba8fdfab4ee5d91eb3fceb20c",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "spans": {
+        "__init__": [
+          904,
+          1.779777
+        ],
+        "communicate": [
+          904,
+          50.492702
+        ],
+        "file_digest": [
+          123,
+          0.207285
+        ],
+        "guest": [
+          204,
+          31.887206
+        ],
+        "host": [
+          2,
+          0.007203
+        ],
+        "identity": [
+          1791,
+          1.593872
+        ],
+        "inspect": [
+          38,
+          1.01842
+        ],
+        "lift": [
+          100,
+          2.533345
+        ],
+        "link": [
+          204,
+          9.143777
+        ],
+        "metadata": [
+          93,
+          0.990171
+        ],
+        "object": [
+          204,
+          4.609815
+        ],
+        "optimize": [
+          93,
+          2.522775
+        ],
+        "provenance": [
+          6,
+          0.049302
+        ],
+        "recorder.artifact": [
+          234,
+          0.27907
+        ],
+        "recorder.finish": [
+          1,
+          0.029027
+        ],
+        "recorder.save": [
+          396,
+          6.123651
+        ],
+        "reference": [
+          2,
+          0.009844
+        ],
+        "retain": [
+          237,
+          0.044665
+        ],
+        "subtest": [
+          250,
+          87.294948
+        ],
+        "validate_trace": [
+          196,
+          0.005959
+        ],
+        "verify": [
+          47,
+          0.572172
+        ],
+        "version": [
+          4,
+          0.040342
+        ],
+        "wait": [
+          2707,
+          1.851857
+        ]
+      }
+    },
+    "dev-p2": {
+      "wall": 69.0,
+      "user": 35.48,
+      "system": 13.1,
+      "maximum_resident_set_bytes": 323256320,
+      "seconds": {
+        "fixtures": 6.05891,
+        "guest_process": 62.9299
+      },
+      "memory_capture_seconds": 23.620781208970584,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.053990087122656405,
+        "total_seconds": 0.18839625001419336
+      },
+      "owner_replay_seconds": 0.346006,
+      "manifest_sha256": "386d4ee8634c654a702384e957a27e654abbc576b897176a30b4d1159bfc39af",
+      "raw_capture_sha256": "9ee9e16ace8267f48a1fde212994ff2e787890be20b0267166d048632b8fbae5",
+      "junit_sha256": "c7167581c756ca4ba75739d02cb252bd86e85e528a147232e92c25fec3777c7a",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "spans": {
+        "__init__": [
+          904,
+          1.767139
+        ],
+        "communicate": [
+          904,
+          52.41078
+        ],
+        "file_digest": [
+          123,
+          0.196182
+        ],
+        "guest": [
+          204,
+          33.96263
+        ],
+        "host": [
+          2,
+          0.006636
+        ],
+        "identity": [
+          1791,
+          1.55422
+        ],
+        "inspect": [
+          38,
+          1.019122
+        ],
+        "lift": [
+          100,
+          2.583809
+        ],
+        "link": [
+          204,
+          9.062252
+        ],
+        "metadata": [
+          93,
+          0.993101
+        ],
+        "object": [
+          204,
+          4.619813
+        ],
+        "optimize": [
+          93,
+          2.512471
+        ],
+        "provenance": [
+          6,
+          0.044396
+        ],
+        "recorder.artifact": [
+          234,
+          0.274193
+        ],
+        "recorder.finish": [
+          1,
+          0.028575
+        ],
+        "recorder.save": [
+          396,
+          6.068759
+        ],
+        "reference": [
+          2,
+          0.008812
+        ],
+        "retain": [
+          237,
+          0.037019
+        ],
+        "subtest": [
+          250,
+          89.855126
+        ],
+        "validate_trace": [
+          196,
+          0.00557
+        ],
+        "verify": [
+          47,
+          0.5435
+        ],
+        "version": [
+          4,
+          0.037138
+        ],
+        "wait": [
+          2707,
+          1.844658
+        ]
+      },
+      "fixture_commands": {
+        "llvm-dlltool": 23,
+        "llvm-mc": 392,
+        "lld-link": 311,
+        "clang": 32,
+        "llvm-readobj": 8
+      }
+    },
+    "dev-u2": {
+      "wall": 69.94,
+      "user": 34.11,
+      "system": 12.94,
+      "maximum_resident_set_bytes": 319242240,
+      "seconds": {
+        "fixtures": 5.74551,
+        "guest_process": 64.1814
+      },
+      "memory_capture_seconds": 24.717566290986724,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.05424174992367625,
+        "total_seconds": 0.1871335000032559
+      },
+      "owner_replay_seconds": 0.33571,
+      "manifest_sha256": "de2ebf49e1f3af9cab304b341e120537f8a1a031ec2001f2c87a5c6fa37e827b",
+      "raw_capture_sha256": "9fff68c411f4adc02e3dc7c9fd1be4200c4df9dca01b3a7bb56a98cdf35b9afe",
+      "junit_sha256": "3ebd9312c7851533e385913e483baf8bd72942292ec9221ba7be55edc93bfb0a",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36
+    },
+    "dev-split": {
+      "wall": 61.22,
+      "user": 31.74,
+      "system": 10.7,
+      "maximum_resident_set_bytes": 306167808,
+      "seconds": {
+        "local_process": 37.7382,
+        "local_managed": 23.4674
+      },
+      "memory_capture_seconds": 23.15503733290825,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.05421553773339838,
+        "total_seconds": 0.18681512505281717
+      },
+      "owner_replay_seconds": 0.346994,
+      "manifest_sha256": "b95ca15f7377c12289b1bc3ee19218c45c581920782efcb9696bb1971b60dcce",
+      "raw_capture_sha256": "35a70fadca083c3602abd538b79bfe8bcf9299cdfa2ae9cb8290b0c17ea07553",
+      "junit_sha256": "3a555b7e322563c3e0821287577832658587d646aa7cf19f91123c193f57870e",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "partition": {
+        "process": {
+          "seconds_by_method": {
+            "test_app_type_argument": 0.540321042,
+            "test_app_type_fatal_routes": 2.017942791,
+            "test_atomic_access_contract": 0.999623167,
+            "test_atomic_backing_alignment": 0.476218875,
+            "test_bounded_table_calls": 1.370922167,
+            "test_cmp16mi_read_boundaries": 0.553159667,
+            "test_critical_section_checkpoints": 1.957039625,
+            "test_dynamic_memcpy": 0.515093417,
+            "test_generalized_service_abi": 1.061073292,
+            "test_header_entry": 0.533238,
+            "test_import_tail_activation": 1.609128792,
+            "test_native_fault_retirement": 8.90726425,
+            "test_persistent_cursor_occurrences": 1.272482625,
+            "test_pointer_service_and_fault_order": 0.560278667,
+            "test_rebased_writable_alias": 0.494930875,
+            "test_repeated_store_after_void_service": 0.493150292,
+            "test_repeated_store_partial_fault": 1.101215292,
+            "test_repeated_store_zero_count": 0.983159791,
+            "test_return_slot_continuations": 0.962923042,
+            "test_scalar_crosses_image_intervals": 2.518546,
+            "test_scalar_faults": 0.964805958,
+            "test_scalar_stack_boundaries": 1.885942916,
+            "test_stack_guard_and_service_failures": 1.866827667,
+            "test_store_then_faulting_load": 0.481655958,
+            "test_tail_transfers": 2.825954166,
+            "test_virtual_protect": 0.553137917,
+            "test_writable_code_is_not_emitted": 0.149527709
+          },
+          "launches": 623
+        },
+        "managed": {
+          "seconds_by_method": {
+            "test_memory_event_qualification": 23.381920375
+          },
+          "launches": 283
+        }
+      },
+      "fixture_seconds": "5.77353"
+    },
+    "sanitize-u1": {
+      "wall": 87.01,
+      "user": 44.12,
+      "system": 16.09,
+      "maximum_resident_set_bytes": 280494080,
+      "seconds": {
+        "fixtures": 6.13125,
+        "guest_process": 80.8651
+      },
+      "memory_capture_seconds": 29.05667199997697,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.05395216809120029,
+        "total_seconds": 0.18859725003130734
+      },
+      "owner_replay_seconds": 0.431896,
+      "manifest_sha256": "526b39657cfb6b1d8643ce071e130c1452fa63e9fccd2ab844ae3402c7929c20",
+      "raw_capture_sha256": "439b34eded1d86d6ab1d2382be46a496009e9add6cf2b95fd35d65e0f00a47b5",
+      "junit_sha256": "98ef172300af3a8bfa13bb238543e8ba4c5746fcbf6e379ecd36b43463f56400",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36
+    },
+    "sanitize-p1": {
+      "wall": 81.48,
+      "user": 43.79,
+      "system": 15.66,
+      "maximum_resident_set_bytes": 298385408,
+      "seconds": {
+        "fixtures": 5.91809,
+        "guest_process": 75.552
+      },
+      "memory_capture_seconds": 27.702880292083137,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.054670749232172966,
+        "total_seconds": 0.18904608394950628
+      },
+      "owner_replay_seconds": 0.432874,
+      "manifest_sha256": "2a609e2bbf58e354cf06e1ae47d8b76eac2d0136a8b7c814e34e9a36d624a5e6",
+      "raw_capture_sha256": "65061ac0a59c522af2eb8c8b5ef0a4b8343eeb7576fb91208f66a3f73b9f549e",
+      "junit_sha256": "44c2401424920b1dca029a5980a72044541722f89bd5441ecdbf9713e83003d1",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "spans": {
+        "__init__": [
+          904,
+          1.681911
+        ],
+        "communicate": [
+          904,
+          64.199631
+        ],
+        "file_digest": [
+          123,
+          0.263398
+        ],
+        "guest": [
+          204,
+          40.517756
+        ],
+        "host": [
+          2,
+          0.006423
+        ],
+        "identity": [
+          1791,
+          2.526158
+        ],
+        "inspect": [
+          38,
+          1.688888
+        ],
+        "lift": [
+          100,
+          4.377839
+        ],
+        "link": [
+          204,
+          11.911533
+        ],
+        "metadata": [
+          93,
+          1.630564
+        ],
+        "object": [
+          204,
+          4.457711
+        ],
+        "optimize": [
+          93,
+          2.414003
+        ],
+        "provenance": [
+          6,
+          0.044834
+        ],
+        "recorder.artifact": [
+          234,
+          0.566718
+        ],
+        "recorder.finish": [
+          1,
+          0.027849
+        ],
+        "recorder.save": [
+          396,
+          5.979843
+        ],
+        "reference": [
+          2,
+          0.00873
+        ],
+        "retain": [
+          237,
+          0.044977
+        ],
+        "subtest": [
+          250,
+          106.601872
+        ],
+        "validate_trace": [
+          196,
+          0.006312
+        ],
+        "verify": [
+          47,
+          0.528599
+        ],
+        "version": [
+          4,
+          0.036904
+        ],
+        "wait": [
+          2707,
+          1.794309
+        ]
+      }
+    },
+    "sanitize-p2": {
+      "wall": 85.0,
+      "user": 44.45,
+      "system": 15.94,
+      "maximum_resident_set_bytes": 276676608,
+      "seconds": {
+        "fixtures": 6.48503,
+        "guest_process": 78.4928
+      },
+      "memory_capture_seconds": 28.344053416047245,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.056785376043990254,
+        "total_seconds": 0.19088325009215623
+      },
+      "owner_replay_seconds": 0.427773,
+      "manifest_sha256": "b00bc313015b7b10bfd11fcb1fd3c0200bc1e359bf8451f4f00049cf498af3bf",
+      "raw_capture_sha256": "52d28d5774b76f7a894a519acd5c831b5f20fc3d6aa332f39f66ab2935bc9a97",
+      "junit_sha256": "a977bf1c212aee8a65cb8a3190c37782e03700a02cab94e6c97c8f11d6177456",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "spans": {
+        "__init__": [
+          904,
+          1.673176
+        ],
+        "communicate": [
+          904,
+          67.151922
+        ],
+        "file_digest": [
+          123,
+          0.266055
+        ],
+        "guest": [
+          204,
+          43.466729
+        ],
+        "host": [
+          2,
+          0.006877
+        ],
+        "identity": [
+          1791,
+          2.497622
+        ],
+        "inspect": [
+          38,
+          1.707636
+        ],
+        "lift": [
+          100,
+          4.410583
+        ],
+        "link": [
+          204,
+          11.883094
+        ],
+        "metadata": [
+          93,
+          1.648608
+        ],
+        "object": [
+          204,
+          4.468959
+        ],
+        "optimize": [
+          93,
+          2.465989
+        ],
+        "provenance": [
+          6,
+          0.047097
+        ],
+        "recorder.artifact": [
+          234,
+          0.549025
+        ],
+        "recorder.finish": [
+          1,
+          0.027825
+        ],
+        "recorder.save": [
+          396,
+          5.920991
+        ],
+        "reference": [
+          2,
+          0.008822
+        ],
+        "retain": [
+          237,
+          0.045938
+        ],
+        "subtest": [
+          250,
+          110.853281
+        ],
+        "validate_trace": [
+          196,
+          0.006594
+        ],
+        "verify": [
+          47,
+          0.530169
+        ],
+        "version": [
+          4,
+          0.037994
+        ],
+        "wait": [
+          2707,
+          1.835461
+        ]
+      },
+      "fixture_commands": {
+        "llvm-dlltool": 23,
+        "llvm-mc": 392,
+        "lld-link": 311,
+        "clang": 32,
+        "llvm-readobj": 8
+      }
+    },
+    "sanitize-u2": {
+      "wall": 83.76,
+      "user": 44.57,
+      "system": 16.08,
+      "maximum_resident_set_bytes": 278364160,
+      "seconds": {
+        "fixtures": 6.79792,
+        "guest_process": 76.9473
+      },
+      "memory_capture_seconds": 28.235957834054716,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.053597083780914545,
+        "total_seconds": 0.18901412503328174
+      },
+      "owner_replay_seconds": 0.431624,
+      "manifest_sha256": "edbfe7cc6d3b6bb57266ec9abb5b2a3ab71be24fdcb1b659b3d8eb120f426191",
+      "raw_capture_sha256": "7ef732cba5af17fcaade6f0a41a282b5b5808fc34b357bd2e16f867ae35ff657",
+      "junit_sha256": "8929f9511f52769b8de784c17d9c07ddb0cf96f04aad249d9faf8b44338b47cd",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36
+    },
+    "sanitize-split": {
+      "wall": 77.54,
+      "user": 40.58,
+      "system": 13.67,
+      "maximum_resident_set_bytes": 276152320,
+      "seconds": {
+        "local_process": 48.7374,
+        "local_managed": 28.7931
+      },
+      "memory_capture_seconds": 28.466986250015907,
+      "reference_seconds": {
+        "reference_execution_seconds": 0.05892983579542488,
+        "total_seconds": 0.19290399993769825
+      },
+      "owner_replay_seconds": 0.435591,
+      "manifest_sha256": "fdd9154c6ff7971991191ca784d937808e74aa3cc8e64f6970e261af9c8d269f",
+      "raw_capture_sha256": "b1d86359fd16810ad1241416b3e789c0362ecdda6a1353aec3078905d16d1e3c",
+      "junit_sha256": "8494802ac93ecf00b8c5fa1a1795713e22464b25c3e093682c7b96f175ca508a",
+      "validated_raw_families": 10,
+      "validated_retirement_records": 36,
+      "partition": {
+        "process": {
+          "seconds_by_method": {
+            "test_app_type_argument": 0.6837325,
+            "test_app_type_fatal_routes": 2.797779042,
+            "test_atomic_access_contract": 1.341391541,
+            "test_atomic_backing_alignment": 0.653416875,
+            "test_bounded_table_calls": 1.703087,
+            "test_cmp16mi_read_boundaries": 0.729428625,
+            "test_critical_section_checkpoints": 2.438208542,
+            "test_dynamic_memcpy": 0.690104667,
+            "test_generalized_service_abi": 1.364869125,
+            "test_header_entry": 0.700847417,
+            "test_import_tail_activation": 1.920110208,
+            "test_native_fault_retirement": 11.369654083,
+            "test_persistent_cursor_occurrences": 1.557704375,
+            "test_pointer_service_and_fault_order": 0.720484167,
+            "test_rebased_writable_alias": 0.654738458,
+            "test_repeated_store_after_void_service": 0.610228292,
+            "test_repeated_store_partial_fault": 1.275225125,
+            "test_repeated_store_zero_count": 1.301108667,
+            "test_return_slot_continuations": 1.293312209,
+            "test_scalar_crosses_image_intervals": 3.382329833,
+            "test_scalar_faults": 1.275225333,
+            "test_scalar_stack_boundaries": 2.422121875,
+            "test_stack_guard_and_service_failures": 2.474327583,
+            "test_store_then_faulting_load": 0.639783541,
+            "test_tail_transfers": 3.689027833,
+            "test_virtual_protect": 0.705283625,
+            "test_writable_code_is_not_emitted": 0.260645333
+          },
+          "launches": 623
+        },
+        "managed": {
+          "seconds_by_method": {
+            "test_memory_event_qualification": 28.708099625
+          },
+          "launches": 283
+        }
+      },
+      "fixture_seconds": "5.80167"
+    }
+  }
+}

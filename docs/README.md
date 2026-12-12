@@ -88,6 +88,7 @@ and remaining proposed composition.
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
 - [Compilation validation reliability and execution budgets (BUILD.0c)](research/compilation-validation-reliability.md)
+- [Guest process inventory, timing evidence and proposed execution budgets (CI.6a)](research/compilation-validation/ci6/README.md)
 - [Compilation-unit architecture and cross-unit contracts (BUILD.1)](research/compilation-unit-architecture.md)
 - [Publication identity and compiler backend lifetimes (BUILD.1a)](research/compilation-backend-lifetimes.md)
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
@@ -108,5 +109,5 @@ and remaining proposed composition.
 
 - [A1.CPU.1 exact immediate multiply candidate](research/application-workloads/a1-cpu1/README.md) records instruction semantics, CPU-D9 obligations, contract successors and the immutable zlib re-inventory.
 
-- [A1.EXEC.1 bounded workspace observation candidate](research/application-workloads/a1-exec1/README.md) — integrated workspace observations pass native/Windows comparison; ordinary qualification remains blocked by the fourth allocation's unconfirmed SBB process retirement.
+- [A1.EXEC.1 bounded workspace observation candidate](research/application-workloads/a1-exec1/README.md) — workspace observations matched Windows. The fourth allocation left SBB retirement unconfirmed and the fifth timed out in Sanitize. EXEC remains frozen pending CI.6.
 - [A1.CPU.2 exact memory-operand candidate](research/application-workloads/a1-cpu2/README.md) records five instruction claims, checked-memory controls, proposed successors and the frozen workload classifier closure.

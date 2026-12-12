@@ -1,6 +1,14 @@
 # A1.EXEC.1 selected-root workspace candidate
 
 **Disposition: workspace observations pass; ordinary qualification is blocked.**
+The [fifth ordinary allocation](hosted-qualification-fifth.md) timed out in
+Sanitize `guest_process` after 120.035 s. Dev passed 88/88 and Sanitize
+passed 87/88. Release differential passed 82/82 and all 26 mandatory
+negatives passed. Debug differential did not run. All 19 ordinary and five
+managed selections remain blocked without a Sanitize producer. EXEC is frozen
+pending [CI.6a review](../../compilation-validation/ci6/README.md) and
+separately authorized implementation and qualification.
+
 Accepted main `4f6690db7b742966c0aa8b4ab2b79e0f8349161c` now supplies the qualified
 CPU2 forms. The [main reconciliation](main-reconciliation.md) retains both tasks'
 contracts and evidence. The [authorized activation](contract-activation.md) installs
@@ -10,8 +18,8 @@ tested the integrated producer `28aba557c6a698d7d8940e580544a0a6fefa8b88`.
 Dev and Sanitize each passed 88/88 CTests; all four native workspace variants
 passed and matched actual same-PE Windows observations. Debug `arithmetic/flag_sbb`
 O2 left process-group retirement unconfirmed after an `Operation not permitted`
-probe, so Sanitize and the mandatory regression gate failed. No retry or A1.2
-execution followed; PR #106 remains draft and unmerged.
+probe, so Sanitize and the mandatory regression gate failed. That attempt was never
+retried. PR #106 remains draft and unmerged.
 
 The [A1.EXEC.1b investigation](retirement-investigation.md) leaves the cause
 unresolved. The separately authorized [Darwin diagnostic](retirement-diagnostic.md)
@@ -208,12 +216,12 @@ install exactly 29 `.a1exec1.v2` successors and 29 dependent form transitions.
 All 372 predecessor objects remain; 96 active source bindings match the integrated
 candidate. No instruction obligations or comparison/cleanup rules were weakened.
 
-All four authorized ordinary allocations have settled. Their observations and
+All five authorized ordinary allocations have settled. Their observations and
 failed acceptance remain separate. CPU2 overlapped the second allocation; the
 third and fourth had no overlapping workflow. The old conditional failed-job
 rerun remains unconsumed and cannot qualify the integrated revision. The fourth
-run used its own separately authorized fresh allocation. No further allocation,
-rerun or implementation correction is authorized. Existing CI.5 grouping,
+and fifth runs each used separately authorized fresh allocations. No further
+allocation, rerun or implementation correction is authorized. Existing CI.5 grouping,
 execution budgets/watchdogs, runner assignments and all 24 mandatory selections
 remain intact.
 
@@ -224,11 +232,12 @@ blocks its acceptance. The second run's Release observations passed, but its fai
 Sanitize stage prevented Debug and aggregate qualification. The corrected third run
 has no Dev/Sanitize native observations because neither job acquired a runner. The
 fourth run supplies complete native/Windows workspace observations, but its Debug
-SBB process-owner failure blocks ordinary acceptance. All 19 current ordinary
-selections fail closed; all five managed selections qualify. The five CPU2 forms
-remain historically qualified in main; this run does not replace their producer.
-The next prerequisite is resolution of the existing process-owner blocker and
-separately authorized successful ordinary qualification. A1.2 must then build each
+SBB process-owner failure blocks ordinary acceptance. In that fourth run,
+all 19 ordinary selections failed closed and all five managed selections
+qualified. The fifth run's independent timeout blocks both sets. The five
+CPU2 forms remain historically qualified in main. The fourth failure stays
+unresolved under Disposition D. A1.2 requires CI.6 closure and separately
+authorized successful ordinary qualification. A1.2 must then build each
 native product from its exact frozen PE, use the same corpus and this adapter, and
 execute the original Windows PE normally under the existing reference process owner.
 It must retain raw A1V1 streams, separate native reserved-byte evidence, exact
