@@ -98,10 +98,13 @@ def trial(tmp, dest):
                     assert json.loads(Path(os.fsdecode(new)).read_bytes())["executable"]["sha256"] == data["worker"]["sha"]
                 elif name == "r3":
                     active = timed([WRAPPER, "establish", *job])[1].split()
+                elif name == "r1-admit":
+                    original, detail = publish(tmp, tmp / "proto-cache", "original")
+                    current.same(detail["hashes"], data["prototype"])
                 setup = time.perf_counter_ns() - start
                 for role in (["dev"] * 10 if i % 2 == 0 else ["filter", "release"] + ["dev"] * 8):
                     if name == "r1-admit" and role == "filter":
-                        root, cmd = C, [*r1, "--policy", "--suite", "release", "--ctest-regex"]
+                        root, cmd = C, [*original, "--policy", "--suite", "release", "--ctest-regex"]
                     else:
                         root, cmd = commands[role][name]
                     cmd = cmd.copy()
@@ -109,6 +112,8 @@ def trial(tmp, dest):
                         cmd[3] = new
                     elif name == "r3":
                         cmd[4:6] = active
+                    elif name == "r1-admit":
+                        cmd[:3] = original
                     _, streams = bench.invoke(cmd, root)
                     if role == "filter":
                         assert streams[0].startswith(b"^(") and not streams[1]
@@ -120,9 +125,13 @@ def trial(tmp, dest):
                 rows.setdefault("ten/" + name, []).append(dict(setup=setup, operations=end-start-setup,
                                                                total=time.perf_counter_ns()-start))
             save()
+        # Trace a fresh job-local establishment before deleting the actual
+        # installation and cache. Trace consumption again after their removal.
+        data["traces"]["establish"] = trace([WRAPPER, "establish", *job], W, tmp / "trace")
+        for part in ("go", "cache"):
+            shutil.rmtree(job[0] / part)
         for name, (root, cmd) in commands["filter"].items():
             data["traces"][name] = trace(cmd, root, tmp / "trace")
-        data["traces"]["establish"] = trace([WRAPPER, "establish", *job], W, tmp / "trace")
         phases = data["traces"]["r3"]["images"]
         assert set(phases) <= {"sealed-ctest.sh", "uname", "sha256sum", "owner", "worker"}
         data["retire"] = retire(cap)
