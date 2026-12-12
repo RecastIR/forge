@@ -24,8 +24,8 @@ import sys
 sys.path.insert(0, sys.argv[1])
 import adler as a
 root = Path(sys.argv[2])
-run = "supplemental-5d08155d89daeb52816c0f8a5def79015bcdcff4"
-a.verify_bundle(root / "linux", "linux", run, "527542d35ba8db94011097cc24e5e0009065ad10dd76c8011f2b99a064adebac")
+run = "supplemental-f49afd461c0dfc5c7c7c534b1b2975b706fc1495"
+a.verify_bundle(root / "linux", "linux", run, "dc398ed94a77fa273484083850d68cf3113c40f1d8f66288ba2c60400b8dbe55")
 for config in a.PES:
     a.pe_file(root / "inputs", config)
     rows = a.descriptor(root / "prepared" / config / "lifted.ll", config)
@@ -78,16 +78,20 @@ cmake -S . -B "$core" -G Ninja -DFORGE_BUILD_CLI=OFF \
   -DPython3_EXECUTABLE="$(command -v python)" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
   -DCMAKE_PROJECT_Forge_INCLUDE="$PWD/docs/research/application-workloads/a1-1/observe.cmake"
 cmake --build "$core" --target a1_static_observer lift_contract runtime_contract runtime_memory_qualification -j3
-python -B "$A/prepare.py" "$output" "$core" build/tmp/prepared
-python -B "$A/capture.py" linux "$output" build/tmp/linux --prepared build/tmp/prepared --core "$core"
+python -B "$A/prepare.py" "$output" "$core" build/tmp/checked
+python -B "$A/capture.py" linux "$output" build/tmp/supplemental --prepared build/tmp/checked --core "$core"
 ```
 
 The local core build reused the frozen Forge CLI container and function metadata only.
 The observer, LLVM inspection, disassembly, linked table check, independent graph walk and
-checked lift ran afresh. Preparation took 3.323 s, 1.331 child CPU seconds and 214612 KiB
+checked lift ran afresh. Preparation took 2.443 s, 1.223 child CPU seconds and 214700 KiB
 peak child RSS. The static target was `arm64-apple-macosx11.0.0`. Supplemental execution
 explicitly used llc's Linux x64 override after LLVM verification. The four build/execution
-attempts consumed 2.325 cumulative child CPU seconds and 59544 KiB maximum child RSS.
+attempts consumed 2.381 cumulative child CPU seconds and 59464 KiB maximum child RSS.
+The archive stores checked/ under prepared/ and supplemental/ under linux/.
+An independent output-directory replay changed only the first ModuleID path comment in each
+optimized module. The canonical modules, graphs, ledgers and all four ARM64 objects remained
+byte-identical. Each compiler-input hash includes the original comment.
 The per-process elapsed times include capture and cleanup. No timing comparison is inferred.
 
 ## Checks

@@ -1,8 +1,8 @@
 {
   "source": {
     "base": "8ad875fa00ec1c9030191f0a828325993e09a683",
-    "head": "5d08155d89daeb52816c0f8a5def79015bcdcff4",
-    "tree": "089cffcf68d618e9afac814962d1b53104d180b9",
+    "head": "f49afd461c0dfc5c7c7c534b1b2975b706fc1495",
+    "tree": "7001a0aa3dcbd184479ad87289dd79258d3c3a6c",
     "changes": {
       "4229677841f8036888e3594e48a7541e592ee59c": [
         "docs/research/application-workloads/a1-exec1/qualification-closure.md",
@@ -150,7 +150,7 @@
         },
         "o2": {
           "verified": true,
-          "compiler_ir": "96a2525dc80b28a1413b4c95e4ed14cb2f7ed9270342ec81121503c8d8dab2cd",
+          "compiler_ir": "4603abdc380de20c14055e7c4d8b7bf8ab3bb1a15366ba352a3f5e139f435991",
           "arm64_object": "a88c562ca57511c5baf251e3abecf24fc12af92287449bda97b49ff047d5ff49"
         }
       }
@@ -249,7 +249,7 @@
         },
         "o2": {
           "verified": true,
-          "compiler_ir": "f07661fb1d5f891104b1448c29550053e566f7171aa745367b5aee21807c859f",
+          "compiler_ir": "77915ee3d1eab1be612c10319be07a2b430539da5c1a91bbb7030163777513bf",
           "arm64_object": "e6ebdd9b5aacf192057386ec5b3f5879797922df5a508be9faf02b27733bc977"
         }
       }
@@ -264,7 +264,7 @@
     "llvm-readobj": "cf0bcfc310992da94f3d64a50bf2587a10d3cee4bf1c349c084e9ab891a4755d"
   },
   "image": "sha256:a0cf8bcc40dcfa362dbaf46d8635f9963c760c4f5b78ad6ab665cb77cdc2bd6b",
-  "seconds": 3.323413153000047,
-  "child_cpu": 1.3310119999999999,
-  "child_peak_rss_kib": 214612
+  "seconds": 2.443488132999846,
+  "child_cpu": 1.223473,
+  "child_peak_rss_kib": 214700
 }

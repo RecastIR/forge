@@ -12,7 +12,7 @@ No hosted allocation has been initiated.
 
 Inspected main and local compiler/runtime sources were `8ad875fa00ec1c9030191f0a828325993e09a683` after PR #106.
 The clean local preparation, supplemental execution and adverse controls used
-`5d08155d89daeb52816c0f8a5def79015bcdcff4`, tree `089cffcf68d618e9afac814962d1b53104d180b9`.
+`f49afd461c0dfc5c7c7c534b1b2975b706fc1495`, tree `7001a0aa3dcbd184479ad87289dd79258d3c3a6c`.
 Publication of this report does not change those producer identities.
 
 [CI.6 run 48956426210, attempt 2](../../compilation-validation/ci6c3/attempt-2/README.md)
@@ -43,10 +43,10 @@ the nine Debug memory sites. Whole-image CRT and TLS remain outside the lifted c
 
 | PE | Product | Static ARM64 object SHA-256 prefix | Linux x64 checks / elapsed seconds | Windows | macOS vs Windows |
 |---|---|---|---|---|---|
-| Debug | baseline | `9e5680a380da` | 10/10 · 0.01564 | pending | pending |
-| Debug | default&lt;O2&gt; | `a88c562ca575` | 10/10 · 0.01510 | same Debug reference | pending |
-| Release | baseline | `2ef0dbec5016` | 10/10 · 0.01452 | pending | pending |
-| Release | default&lt;O2&gt; | `e6ebdd9b5aac` | 10/10 · 0.01892 | same Release reference | pending |
+| Debug | baseline | `9e5680a380da` | 10/10 · 0.01471 | pending | pending |
+| Debug | default&lt;O2&gt; | `a88c562ca575` | 10/10 · 0.01905 | same Debug reference | pending |
+| Release | baseline | `2ef0dbec5016` | 10/10 · 0.01313 | pending | pending |
+| Release | default&lt;O2&gt; | `e6ebdd9b5aac` | 10/10 · 0.01425 | same Release reference | pending |
 
 Each supplemental stream contained 111,950 bytes, SHA-256 `84c2aa4158e003ddab13febee007b7de9add7f5dc9f543460cce66379556cd00`.
 Cases 8 and 9 each returned checksum 835101582. All four processes exited zero with empty stderr

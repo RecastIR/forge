@@ -31,7 +31,11 @@ Both jobs verify the same [input ZIP](evidence/inputs.zip) with SHA-256
 `65514c3aad386bc08980f3efca415f925858bdfe59a3c13d4ab28f194e1c2902`.
 The PE archive contains only the original Debug and Release executable bytes.
 Windows runs with Git line-ending conversion disabled to preserve bound sources.
-Each native executable receives decimal RVA 32832, its own WSI1 request path and its lifecycle path.
+Both native builds use Ninja. Debug selects the existing baseline differential deployment
+target, Apple compilers, SDK and Debug flags. The Release build starts without those overrides.
+The template passed a local YAML parse and Bash syntax checks. PowerShell and hosted runner
+behavior remain untested. Each native executable receives decimal RVA 32832, its own WSI1
+request path and its lifecycle path.
 The checked entry receives the case ID and descriptor-relative guest VA. No fixture data export,
 synthetic result, Wine process or supplemental Linux artifact is used.
 
