@@ -9,7 +9,7 @@ import (
 
 var declaration = regexp.MustCompile(`^<\?xml[ \t\r\n]+version[ \t\r\n]*=[ \t\r\n]*("1\.[0-9]+"|'1\.[0-9]+')([ \t\r\n]+encoding[ \t\r\n]*=[ \t\r\n]*("[A-Za-z][A-Za-z0-9._-]*"|'[A-Za-z][A-Za-z0-9._-]*'))?([ \t\r\n]+standalone[ \t\r\n]*=[ \t\r\n]*("yes"|"no"|'yes'|'no'))?[ \t\r\n]*\?>$`)
 
-func xmlInput(data []byte) ([]byte, int64, *Problem) {
+func xmlInput(data []byte, bounded bool) ([]byte, int64, *Problem) {
 	const bom = "\xef\xbb\xbf"
 	var offset int64
 	if bytes.HasPrefix(data, []byte(bom)) {
@@ -24,6 +24,9 @@ func xmlInput(data []byte) ([]byte, int64, *Problem) {
 	}
 	if bytes.HasPrefix(data, []byte("<?xml")) && len(data) > 5 && xmlSpace(data[5]) {
 		end := bytes.Index(data, []byte("?>"))
+		if bounded && (end > maxMarkupBytes-2 || end < 0 && len(data) > maxMarkupBytes) {
+			return nil, offset, limitProblem("markup token bytes", maxMarkupBytes, offset)
+		}
 		if end < 0 {
 			return nil, offset, &Problem{"malformed_xml", "incomplete XML declaration", offset}
 		}

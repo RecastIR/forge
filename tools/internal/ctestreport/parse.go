@@ -33,17 +33,17 @@ type directText struct {
 
 // Parse borrows immutable input for this call only. No decoder views escape.
 func Parse(data []byte) (*Report, *Problem) {
-	return scan(data, true)
+	return scan(data, true, nil)
 }
 
 // Validate checks the same input without materializing observations.
 func Validate(data []byte) *Problem {
-	_, p := scan(data, false)
+	_, p := scan(data, false, nil)
 	return p
 }
 
-func scan(data []byte, collect bool) (*Report, *Problem) {
-	raw, bom, p := xmlInput(data)
+func scan(data []byte, collect bool, budget *admissionBudget) (*Report, *Problem) {
+	raw, bom, p := xmlInput(data, budget != nil)
 	if p != nil {
 		return nil, p
 	}
@@ -52,13 +52,17 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 	}
 	// Grammar bounds preserve the existing size contract. Even a minimal
 	// opening tag needs three bytes and each attribute at least five.
+	token, depth, attributes := max(1, len(raw)), 1+len(raw)/3, 1+len(raw)/5
+	if budget != nil {
+		token, depth, attributes = maxMarkupBytes, maxDepth, maxAttributes
+	}
 	// With at most 1 MiB in the entire document a complete text run
 	// is already bounded. Splitting it would repeatedly grow the builder.
 	d := x.NewDecoderBytes(raw,
 		x.SplitText(len(raw) > 1<<20),
-		x.MaxTokenSize(max(1, len(raw))),
-		x.MaxDepth(1+len(raw)/3),
-		x.MaxAttributes(1+len(raw)/5),
+		x.MaxTokenSize(token),
+		x.MaxDepth(depth),
+		x.MaxAttributes(attributes),
 	)
 	defer d.Release()
 	r := new(Report)
@@ -74,6 +78,11 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 			return r, nil
 		}
 		if err != nil {
+			if budget != nil {
+				if p := decoderLimit(err, start); p != nil {
+					return nil, p
+				}
+			}
 			return nil, &Problem{"malformed_xml", err.Error(), start}
 		}
 		partial = t.Partial()
@@ -100,7 +109,10 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 					parent.stream.stopped = true
 				}
 				if n.Space == "" {
-					f = r.start(parent.occurrence, n.Local, start)
+					f, p = r.start(parent.occurrence, n.Local, start, budget != nil)
+					if p != nil {
+						return nil, p
+					}
 				}
 			}
 			for a := t.Attrs(); a.Next(); {
@@ -108,6 +120,9 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 					return nil, &Problem{"malformed_xml", "unsupported attribute name", start}
 				}
 				key := a.Name()
+				if budget != nil && len(a.Value()) > maxAttributeBytes {
+					return nil, limitProblem("decoded attribute bytes", maxAttributeBytes, start)
+				}
 				if key.Space == x.XMLNSNamespace {
 					if bytes.IndexByte(a.Value(), '}') >= 0 {
 						return nil, &Problem{"malformed_xml", "invalid namespace binding", start}
@@ -115,6 +130,11 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 					continue
 				}
 				if f.occurrence >= 0 {
+					if budget != nil {
+						if p := budget.attribute(key, len(a.Value()), start); p != nil {
+							return nil, p
+						}
+					}
 					c := &r.cases[f.occurrence]
 					if c.attrs == nil {
 						c.attrs = make([]attribute, 0, a.Len())
@@ -128,7 +148,9 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 		case x.Text, x.CData:
 			if len(stack) > 0 {
 				if s := stack[len(stack)-1].stream; s != nil && !s.stopped {
-					s.text.Write(t.Text())
+					if p := s.write(t, start, budget); p != nil {
+						return nil, p
+					}
 				}
 			}
 		case x.EndElement:
@@ -145,14 +167,17 @@ func scan(data []byte, collect bool) (*Report, *Problem) {
 	}
 }
 
-func (r *Report) start(parent int, local string, start int64) frame {
+func (r *Report) start(parent int, local string, start int64, bounded bool) (frame, *Problem) {
 	f := frame{occurrence: -1}
 	if local == "testcase" {
+		if bounded && len(r.cases) >= maxCases {
+			return f, limitProblem("testcase occurrences", maxCases, start)
+		}
 		f.occurrence = len(r.cases)
 		r.cases = append(r.cases, Case{Offset: start})
 	}
 	if parent < 0 {
-		return f
+		return f, nil
 	}
 
 	c := &r.cases[parent]
@@ -164,9 +189,12 @@ func (r *Report) start(parent int, local string, start int64) frame {
 	case "error":
 		c.Error = true
 	case "system-out", "system-err":
+		if bounded && len(c.streams) >= maxStreams {
+			return f, limitProblem("direct streams per testcase", maxStreams, start)
+		}
 		f.stream = &directText{channel: Channel(local), start: start}
 	}
-	return f
+	return f, nil
 }
 
 // Strict xmltext has already validated the QName. Its fifth-edition
