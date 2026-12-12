@@ -1,8 +1,20 @@
 # TOOL.R4 · Completed CTest report admission
 
-**Shadow only.** Python retains the active gate and all qualification decisions. This branch integrates the accepted reader and sealed-session work for independent review. It changes no workflow, CMake preflight, active caller, Release filter, protected qualification baseline or existing association.
+**Shadow only.** Python retains the active gate and all qualification decisions. This branch changes no workflow, CMake preflight, active caller, Release filter, protected qualification baseline or existing association.
 
 [Sealed use](lifecycle.md) · [Independent validation](validation.md) · [Build and dependency evidence](offline.md) · [Resource limits](resources.md) · [Measurements](performance.md) · [Qualification impact](qualification.md) · [Remaining Python owners](python-inventory.md)
+
+## Maintainer acceptance
+
+On December 12, 2026, the maintainer accepted [TOOL.R4 at `5129679b441118edde7f1d2af4f664065e236924`](https://github.com/RecastIR/forge/commit/5129679b441118edde7f1d2af4f664065e236924) as the reviewed unified Go completed-report admission candidate. Acceptance covers the combined R2/R3 implementation, [authenticated xmltext dependency](offline.md), dependency-free bootstrap, typed admission package, single parse per report and [native Darwin arm64 sealed-session evidence](lifecycle.md#native-observations).
+
+The maintainer accepted all [nine XML ceilings](resources.md) and the [JSON bounds](../../../../tools/internal/ctestadmission/config_json.go). The configured inventory allows 16 MiB and nesting depth 64. Each canonical inventory and each process or lift record allows 1 MiB and depth 32. Collections allow 4,096 members and integer conversion allows 4,300 decimal digits. The valid-JSON contract intentionally rejects bare `NaN`, `Infinity` and `-Infinity` even in ignored metadata.
+
+The [717.53 MiB peak RSS](resources.md#full-worker-memory-checks) is a local observation. It guarantees neither a memory ceiling nor a safe concurrency level. Future integration must preserve per-operation accounting and assess aggregate memory across concurrent admissions.
+
+The maintainer accepted the [measured performance trade-offs](performance.md). Evaluate future costs at the complete operation-owner boundary. Do not start another standalone launcher or parser optimization campaign. Carry the [virtual-environment Sanitize command-binding discrepancy](validation.md#local-quality-checks) into preflight integration as an existing environment compatibility finding. It reproduced on main, the common candidate and R4.
+
+Keep [draft PR #118](https://github.com/RecastIR/forge/pull/118) unmerged. Preserve [historical mutable v2](#developer-compatibility), independent producer and aggregate verification, and all original [qualification records](qualification.md). Acceptance authorizes no active authority transition, successor activation, hosted allocation or production qualification.
 
 ## Reviewed inputs
 
@@ -57,6 +69,6 @@ The [reader D01 and D02 decisions](../junit-reader/xml-compatibility.md) and [po
 
 ## Proposed next task · operation owner
 
-After independent review, consider an opt-in offline comparison at the owner of the completed CTest stage. Use retained preflight, report and run evidence from successful and failed Make invocations. Compare complete stage ordering, diagnostics, inherited environment, cancellation, output errors and session teardown, including preservation of the original Make failure even if the diagnostic call fails. Establish whether a real multi-operation caller benefits at local construction cost. Keep the Python gate authoritative, leave Release filter selection alone and require fresh owner and qualification decisions before changing a caller.
+Subject to separate authorization, consider an opt-in offline comparison at the owner of the completed CTest stage. Use retained preflight, report and run evidence from successful and failed Make invocations. Compare complete stage ordering, diagnostics, inherited environment, cancellation, output errors and session teardown, including preservation of the original Make failure even if the diagnostic call fails. Establish whether a real multi-operation caller benefits at local construction cost. Keep the Python gate authoritative, leave Release filter selection alone and require fresh owner and qualification decisions before changing a caller.
 
 Preflight and CTest execution, guest settlement and BUILD.1-V, independent producer evidence, reference execution, matched hosts, trial and aggregate qualification each retain separate owners and evidence reads. A successful report proves none of those responsibilities. Native qualification, hosted allocation, successor activation, 2g and production cutover remain outside R4.
