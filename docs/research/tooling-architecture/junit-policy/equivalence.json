@@ -1,0 +1,2416 @@
+{
+  "authority": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "prior": {
+    "frozen_cases": 53,
+    "synthetic_controls": 21,
+    "rejected_comparator_mutants": 12,
+    "a1_cpu2_retained_reports": 3,
+    "xml_compatibility_controls": 8
+  },
+  "frozen": [
+    {
+      "id": "ci5_complete_native",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5",
+      "python_producer": true
+    },
+    {
+      "id": "release_specialized",
+      "cli_release": 0,
+      "rows": 7,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "6670abd98099c5f4f8a18db0bcae95abb16febbf7222b6f1a90a1a88c11e4775"
+    },
+    {
+      "id": "historical_pre_ci5",
+      "cli_native": 1,
+      "rows": 79,
+      "missing": [
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "d69797368efba0aaa2aa949869f2ff7964b367fafe288f2e6e6e480459b55cc1",
+      "python_producer": false
+    },
+    {
+      "id": "native_regex",
+      "filter_bytes": "exact"
+    },
+    {
+      "id": "release_regex",
+      "filter_bytes": "exact"
+    },
+    {
+      "id": "nested_unicode",
+      "rows": 2,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "execution_observation",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_process_admission",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "fc10563a2f83e3edd84cd6e72340bf52b41e8ae3f31f9caff447a389b8f9c203"
+    },
+    {
+      "id": "empty_report",
+      "rows": 0,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "execution_observation",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_process_admission",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "2e0361ad3ad7dfa397a3806f78261cafc70e397ad7d3833643b350c93e8769dd"
+    },
+    {
+      "id": "namespace_ignored",
+      "rows": 0,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "execution_observation",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_process_admission",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "2e0361ad3ad7dfa397a3806f78261cafc70e397ad7d3833643b350c93e8769dd"
+    },
+    {
+      "id": "missing_file",
+      "diagnostic": "input_access"
+    },
+    {
+      "id": "malformed_xml",
+      "diagnostic": "xml"
+    },
+    {
+      "id": "incomplete_xml",
+      "diagnostic": "xml"
+    },
+    {
+      "id": "invalid_encoding",
+      "diagnostic": "xml"
+    },
+    {
+      "id": "missing_required",
+      "cli_native": 1,
+      "rows": 80,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "829d21abe8fe0ff0bae9684e8e6cdc3f190e6c039eb8875f30c9af5ed1f98da0",
+      "python_producer": false
+    },
+    {
+      "id": "failed_sibling",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "b4c8aa5f5a56de54bc74fdf713bdda01025413f128b0df8978da24b839a1d801",
+      "python_producer": false
+    },
+    {
+      "id": "error_marker",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "1baac3f9ac1d10d9b2e78fbd6c09a28d56372764d358d24fd2c5cde576bb5535",
+      "python_producer": false
+    },
+    {
+      "id": "skipped_case",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "31371a0108c2f790dd8d6fa661af5ba78101c26611a58d80b76a0dc1972b4791",
+      "python_producer": false
+    },
+    {
+      "id": "missing_status",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "73e776e0d46dea43b5ceffd8b2fe4b9f7a686950215ab83ab964d86c92a5019c",
+      "python_producer": false
+    },
+    {
+      "id": "unexpected_status",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "e6f9efdabb46555cf11f6f14de1d2e311c51e900d55904aecf38a10f08aca2ba",
+      "python_producer": false
+    },
+    {
+      "id": "duplicate_mandatory",
+      "cli_native": 1,
+      "rows": 82,
+      "missing": [
+        "cli"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "16e437dad64571209c642c3bcc208f1e127259a79628578176b85c96e9360123",
+      "python_producer": false
+    },
+    {
+      "id": "unexpected_case",
+      "cli_native": 0,
+      "rows": 82,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "1361dfe7c7a2cda7dcea416936c8ff7e143adebf3cfdfb5597523ef7b17066dc",
+      "python_producer": false
+    },
+    {
+      "id": "missing_deterministic_stream",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "658f4889220124e1a2edb8b42eb345bb80784917c3050c385dd2354e9626d51f",
+      "python_producer": false
+    },
+    {
+      "id": "empty_deterministic_stream",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "dfac0dad6afd894399092af5da6b92da55804a19562ddf0c1f871590675eccf0",
+      "python_producer": false
+    },
+    {
+      "id": "truncated_system-out",
+      "cli_native": 1,
+      "diagnostic": "cli: truncated CTest system-out",
+      "python_producer": false
+    },
+    {
+      "id": "truncated_system-err",
+      "cli_native": 1,
+      "diagnostic": "cli: truncated CTest system-err",
+      "python_producer": false
+    },
+    {
+      "id": "incomplete_lift_success",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "missing_lift_group",
+      "cli_native": 1,
+      "rows": 80,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "cd2c703bfaf9d3a946dabd915247feed5244c66980cac4870fe8a1f569bd73a3",
+      "python_producer": false
+    },
+    {
+      "id": "duplicate_lift_group",
+      "cli_native": 1,
+      "rows": 82,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "1011889312238b188533aa278176bbd8e5400c4454c2bb79218413db5bb84c8a",
+      "python_producer": false
+    },
+    {
+      "id": "configured_inventory_missing",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5",
+      "python_producer": false
+    },
+    {
+      "id": "configured_inventory_duplicate",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5",
+      "python_producer": false
+    },
+    {
+      "id": "configured_lift_watchdog",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5",
+      "python_producer": false
+    },
+    {
+      "id": "release_missing_required",
+      "cli_release": 1
+    },
+    {
+      "id": "release_not_full_native",
+      "cli_native": 1
+    },
+    {
+      "id": "missing_name",
+      "diagnostic": "missing_name"
+    },
+    {
+      "id": "selected_streams",
+      "rows": 3,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "cpp_style",
+        "dependencies",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "execution_observation",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_process_admission",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "native"
+        ],
+        "stderr": [
+          "codegen"
+        ]
+      },
+      "projection_sha256": "17372a67f551bde40ba0c2d6cb5864696b273afe6c3aa9747dedd326f5dfefaf"
+    },
+    {
+      "id": "unrequired_failure",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "e92463462812523e09bf9dab77f0b2a2c5278f3a10428824ac8d1db5850e71e6",
+      "python_producer": false
+    },
+    {
+      "id": "unreadable_directory",
+      "diagnostic": "input_access"
+    },
+    {
+      "id": "cli_no_report",
+      "diagnostic": "usage"
+    },
+    {
+      "id": "cli_invalid_suite",
+      "diagnostic": "usage"
+    },
+    {
+      "id": "cli_regex_with_report",
+      "diagnostic": "usage"
+    },
+    {
+      "id": "a1_hosted_dev",
+      "cli_native": 0,
+      "rows": 84,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "0a03db001233088ba0b67ea25f31f506c45c1b5a98ccec600672e115667d54dc",
+      "python_producer": true
+    },
+    {
+      "id": "a1_hosted_sanitize",
+      "cli_native": 0,
+      "rows": 84,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "0a03db001233088ba0b67ea25f31f506c45c1b5a98ccec600672e115667d54dc",
+      "python_producer": true
+    },
+    {
+      "id": "a1_hosted_release",
+      "cli_release": 0,
+      "rows": 7,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "6670abd98099c5f4f8a18db0bcae95abb16febbf7222b6f1a90a1a88c11e4775"
+    },
+    {
+      "id": "a1_missing_new_case",
+      "cli_native": 0,
+      "rows": 83,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "89fc45c610f242c164d690e9f9061618baf40ca68d91de87f871e2e26acfc2fa",
+      "python_producer": false
+    },
+    {
+      "id": "lift_case_record_removed",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_case_record_duplicated",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_subtests_reduced",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_subtests_increased",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_independent_oracle_omitted",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_writable_code"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f",
+      "python_producer": false
+    },
+    {
+      "id": "lift_operation_count_changed",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_disassembly_below_minimum",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_writable_code"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f",
+      "python_producer": false
+    },
+    {
+      "id": "lift_completion_removed",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_general"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026",
+      "python_producer": false
+    },
+    {
+      "id": "lift_fixture_inspection_removed",
+      "cli_native": 1,
+      "rows": 81,
+      "missing": [
+        "lift_writable_code"
+      ],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f",
+      "python_producer": false
+    },
+    {
+      "id": "lift_disassembly_above_minimum",
+      "cli_native": 0,
+      "rows": 81,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5",
+      "python_producer": true
+    }
+  ],
+  "controls": [
+    {
+      "id": "native_cli_system-out",
+      "input_sha256": "d33b90c88195b30e3c557268ebda1b9ccf03ab62135b5facccb9e83f63ea3989",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "cli: truncated CTest system-out",
+      "projection_error": "cli: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "native_native_system-out",
+      "input_sha256": "fa85e33af39d322ee16e9a1779ad29a3452546565f5bf79ba35fb449e9358f64",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-out",
+      "projection_error": "native: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "native_unselected_system-out",
+      "input_sha256": "834a1c211d2167d967c056ad438cb527a7bbe69e24e33b518181b629a967becb",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "fd7873b3868fa4793a522c2c2d8a91e786c8ca65cbd77f742c39642271db484b"
+    },
+    {
+      "id": "native_cli_system-err",
+      "input_sha256": "7f57c8d927bcd6a8b32cf3050888a173f81bd03f5cac543901b8a0cf1591a621",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "cli: truncated CTest system-err",
+      "projection_error": "cli: truncated CTest system-err",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "native_native_system-err",
+      "input_sha256": "344b69a957fa1b644abfdfae8d3f5ed156351346b21ba90e02729c14e342eaff",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-err",
+      "projection_error": "native: truncated CTest system-err",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "native_unselected_system-err",
+      "input_sha256": "4966e974f1aadc3053bfcb7638523406b911cccd48cd504a30f78225fdf75b39",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "fd7873b3868fa4793a522c2c2d8a91e786c8ca65cbd77f742c39642271db484b"
+    },
+    {
+      "python_projection_failure": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "python_cli_exception": "KeyError: 'name'",
+      "candidate_diagnostic": "testcase[81] is missing the 'name' attribute",
+      "id": "native_anonymous",
+      "input_sha256": "1683699ba4414110125504e194a3786e95bd87c5591aa02b13f3ca8617edfeca",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "name",
+      "projection_error": "name",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "native_empty_name",
+      "input_sha256": "1033c6338e6ba971be53388e746c1a98b64d4ab76cc5f74bfa063b7c1e2b6017",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "3c19678fa91213ba92222bf48bf9168d02f2bce268e8d47c83037035864c02ee"
+    },
+    {
+      "id": "native_status_None",
+      "input_sha256": "0d770148d16a77a278d4375386f108f2ca82ed0194a3d5dab711d6bb594b7fca",
+      "suite": "native",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "73e776e0d46dea43b5ceffd8b2fe4b9f7a686950215ab83ab964d86c92a5019c"
+    },
+    {
+      "id": "native_status_",
+      "input_sha256": "3c8ae353c30aaba02fc2521e946da7f6eaad2ae9b48b6118c0931d80c42ba9e7",
+      "suite": "native",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "b5c88dcba292d96127c5ecd866c4338ea4d06e005d6af367b4e7b9ddea73e980"
+    },
+    {
+      "id": "native_status_Run",
+      "input_sha256": "b54649dff5dfcf4e6e2786f29bade6f103514b807dfd114ee8a74156879f3476",
+      "suite": "native",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "6d534fbc1c3f67c391611c88f1c1d50cd7d66b870754b6e8a2f20bb553714dc2"
+    },
+    {
+      "id": "native_compound",
+      "input_sha256": "600ca5e6cfd5c052babf7307db58b4dc4bdd690712673fe2749c21d076e6f2cd",
+      "suite": "native",
+      "selected_missing": [
+        "cli",
+        "fixtures",
+        "runtime_contract"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "716e733ce3c34c34f81b4ba4e7afce91b465f778fd7aab8196de0bfad886ca21"
+    },
+    {
+      "id": "release_cli_system-out",
+      "input_sha256": "77b9bc3a4274f2385fded2a461d593b8e148a604eec7c1b30506b6b0a11c0ee7",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "cli: truncated CTest system-out",
+      "projection_error": "cli: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "release_native_system-out",
+      "input_sha256": "f6952fe1b6f9d564a80043baab01d77a88178a2a490b413fe35697435ba6bf72",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-out",
+      "projection_error": "native: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "release_unselected_system-out",
+      "input_sha256": "4d8ac6b06cdd525a8433604f57e83190922cd893ec0a865338f0d8b466215e2c",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "ddbca2c8e2e3007aff22801ef365e4118f2612506c4e68a63e94f991051eabeb"
+    },
+    {
+      "id": "release_cli_system-err",
+      "input_sha256": "1cef56ebd6e4da3e669d9733932d5d5422c81d7f14c1174c0961961c01931ddb",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "cli: truncated CTest system-err",
+      "projection_error": "cli: truncated CTest system-err",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "release_native_system-err",
+      "input_sha256": "344beef2bbe400fd6f922bf92b7b856cfe2f33e0f84a8f9e88561fb3d6aaa723",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-err",
+      "projection_error": "native: truncated CTest system-err",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "release_unselected_system-err",
+      "input_sha256": "b763e10eb5c1cff00b113921c66b735a6f0d7f9bf082e2fe3c3ab49424238057",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "ddbca2c8e2e3007aff22801ef365e4118f2612506c4e68a63e94f991051eabeb"
+    },
+    {
+      "python_projection_failure": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "python_cli_exception": "KeyError: 'name'",
+      "candidate_diagnostic": "testcase[7] is missing the 'name' attribute",
+      "id": "release_anonymous",
+      "input_sha256": "7563376c9f05aeff4a7499c5380605731da48b3a103dcf7fa7191fcc1ee7f3d6",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "name",
+      "projection_error": "name",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "release_empty_name",
+      "input_sha256": "69f6521fc4a8652cac94f1d82a35c79e1d4f7d28e2e4e5af8ade65371903c644",
+      "suite": "release",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "03b39452f399718ed034d2e8322548e14640bdc7245dd85c8a55509e0afb6f55"
+    },
+    {
+      "id": "release_status_None",
+      "input_sha256": "5f6c9f31516f0414388d10a60635c77c0819a995b2092193ea54673070a46124",
+      "suite": "release",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "15acbcec171a4d93382556c7c2e3afb52b8e9f6274e53adee4b80c8042b9905c"
+    },
+    {
+      "id": "release_status_",
+      "input_sha256": "415a261933c317f7868f480937ea3e10cfaf496b82fa43c4395b2f0d067533d2",
+      "suite": "release",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "f4eacb264f2de05380ffa281b5fabb40ee7e0c934b2d787be0e93cc994e888eb"
+    },
+    {
+      "id": "release_status_Run",
+      "input_sha256": "4e8dff0bcd5aea23e1c6b93cdeb7e78c2b6d6f38e42b614b72e6add4d1328024",
+      "suite": "release",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "4ebcc750b498bf1ada430211121d2d13f6f7a768cfe11e545872618c2913f933"
+    },
+    {
+      "id": "release_compound",
+      "input_sha256": "e7721137c3d685145111551342d47bb8d08d76e81a690631516b0fd82bf9688f",
+      "suite": "release",
+      "selected_missing": [
+        "cli",
+        "fixtures",
+        "runtime_contract"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "58dbc34f093e0618c53cf7dc4cfa0e3fba9ad641804dc9386ffaf0f38a399aa9"
+    },
+    {
+      "id": "overwrite_system-out_absent",
+      "input_sha256": "9ea4d7bf4540e93f107fe09f23935fd41493cbdf09b74aae9e316562ecf1fe13",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "566a799ef06a86477a35c7e69eeb4f154d70116b59dd826c621e659c1e04cad1"
+    },
+    {
+      "id": "overwrite_system-out_empty",
+      "input_sha256": "63ee6cc60f984a2a9cadd2e756ef4f3a012aa363d955ec98a80108e17ee915cc",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "ef7fd1ddf4aa806c26a321845336cf9f7d02ddb1883d03d989a655e9e7ee0b59"
+    },
+    {
+      "id": "overwrite_system-out_last",
+      "input_sha256": "54da6b4a15dc6580949286a3307ce100fa9f05d38e07fcbdd81c47a2050fd001",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "185254b9226c964d3916ca43b8aba969dfd89c62ba21683de45aab8f0c35c29c"
+    },
+    {
+      "id": "overwritten_truncation_system-out",
+      "input_sha256": "302c93ec65cdb56cea187fe64ffafb8e41708b47db6f584b0ae8f385a5d3fcbe",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-out",
+      "projection_error": "native: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "overwrite_system-err_absent",
+      "input_sha256": "4fa8e18c654db8f8871f6a4f5dfad71a2fbc20b97300fbf247e91941a1f373c2",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "d208fdfa22ca9c95a78d7e4fbfabfd2552684831b3509dd9eeb88d0f9835d905"
+    },
+    {
+      "id": "overwrite_system-err_empty",
+      "input_sha256": "db3e9a3fc0c18e0d9f5150f34cd1ff8991f26976f90b43a091224b789154849b",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "7d45b22862d59aebe0e525a89a3867fe7a86a3de36415c62a52f5c841cc3ed91"
+    },
+    {
+      "id": "overwrite_system-err_last",
+      "input_sha256": "35c8d02291ce07a2f93b95f2e3f040b6e090713e535841b63dbb63db823c3f52",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "43b5b6d833f4f0203d4385d484044d4f42fb3530f64a53a498f6d0371ed2bf5c"
+    },
+    {
+      "id": "overwritten_truncation_system-err",
+      "input_sha256": "9565939f3c3ef1e0e738e9a9cbc4afe34e4802d23cc4ac5b66517ef5b9b7d4d6",
+      "suite": "native",
+      "selected_missing": [
+        "native"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "native: truncated CTest system-err",
+      "projection_error": "native: truncated CTest system-err",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "truncation_near_match",
+      "input_sha256": "dae0b543e4381618f3f697f8c0b59a10a1c5b37e266d604a15bcd259ba18cf53",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "failed_nonrequired",
+      "input_sha256": "1d3c52dfe79632ad2d37efd11ba035b9f745cb4ebddb0c0a866f50afe0fcd501",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "ef92757026621fc1b4faaafd261129202f5716c94b18a3893758302219d12b46"
+    },
+    {
+      "python_projection_failure": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "python_cli_exception": "KeyError: 'name'",
+      "candidate_diagnostic": "testcase[81] is missing the 'name' attribute",
+      "id": "anonymous_before_stderr",
+      "input_sha256": "ac834c36b372fde2e402e6449ca72b365b8546b3e9a221ce903aa7d579954b2b",
+      "suite": "native",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "name",
+      "projection_error": "name",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "python_projection_failure": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "id": "stdout_before_anonymous",
+      "input_sha256": "c48259b8961cfedd9760925498b48bcaa92c4d627eadfbc78b8a079bf65cc1c0",
+      "suite": "native",
+      "selected_missing": [
+        "cli"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "fixtures: truncated CTest system-out",
+      "projection_error": "name",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "id": "stdout_before_stderr_and_missing",
+      "input_sha256": "5e67869b04e9203800a7808657879576d3d08930051365601f327df6eff7a537",
+      "suite": "native",
+      "selected_missing": [
+        "runtime_contract"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "fixtures: truncated CTest system-out",
+      "projection_error": "fixtures: truncated CTest system-out",
+      "strict_fixture": false,
+      "projection_sha256": null
+    },
+    {
+      "python_selected_missing": [],
+      "completion_record": "lift record [\"complete\", \"lift_writable_code\", {\"forge inspect\": true}]",
+      "id": "lift_strict_true",
+      "input_sha256": "6a11ea3b854e2681256c33576e49840979c736cf35fc2a85cfd018e33150d743",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 0,
+      "candidate_exit": 1,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": true,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "python_selected_missing": [],
+      "completion_record": "lift record [\"complete\", \"lift_writable_code\", {\"forge inspect\": 1.0}]",
+      "id": "lift_strict_1.0",
+      "input_sha256": "76a03ef607dc9a60f5e450fd6bf419b34edf7f8ef23ddbfa7a636eb5b2fe9b54",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 0,
+      "candidate_exit": 1,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": true,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "python_selected_missing": [],
+      "completion_record": "lift record [\"complete\", \"lift_writable_code\", {\"forge inspect\": 1e0}]",
+      "id": "lift_strict_1e0",
+      "input_sha256": "88352f8e3edfc6a45de688e0b578bb89fc08e82ef05f28260878b12848e90713",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 0,
+      "candidate_exit": 1,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": true,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "python_selected_missing": [],
+      "completion_record": "lift record [\"complete\", \"lift_writable_code\", {\"forge inspect\": 1.00000000000000001}]",
+      "id": "lift_strict_1.00000000000000001",
+      "input_sha256": "dfb856829997f5819f24d61b97006718d45a4e5d3b9efb40efa6e45524c03b3c",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 0,
+      "candidate_exit": 1,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": true,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_0",
+      "input_sha256": "4ac7bf9c34befbc413ea3ee12ee432c66c2aef7c75a50b2595c9adc22fc34b7d",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_2",
+      "input_sha256": "351d455a4f7fc7558025b40c217c267bf5c925eb7d90ea9a8c01e7b99be98385",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_null",
+      "input_sha256": "12ef07a5e30e3bd8c2a11b6cd98260c99c7a2048d8f4474996491f6962e367aa",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_\"1\"",
+      "input_sha256": "d7e37b252f060ad7b3e79e25cf85ed447ccf590416e59711bf4d73c2a8be9994",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_false",
+      "input_sha256": "269eb725a84cef458c6040114c1376a320f89e2ddc47c3766617699a55809089",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_fixture_-1",
+      "input_sha256": "ec10f879e3a805a7b27049b5e8f4af7406366766f680b6f31247d5eaffe96397",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_true",
+      "input_sha256": "42035a7383d70b277fe4424ef3d4c5f79ddf5c1e9572d6fe19e76a2dfa923422",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_6.0",
+      "input_sha256": "fe3411ba3b740cf13ffb207c0d3c86990e609fa25a294493f846f7a93e67c0c1",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_6e0",
+      "input_sha256": "066acdff8e2ff3580c1e3b87339c11a4a7ee249f9aac34c8ec63f1a255066c6c",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_-1",
+      "input_sha256": "62d1049ecb169ccde9157f556b48dd89ef9b545491f966b9484d61819213bb55",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_null",
+      "input_sha256": "dff3a3fb560dfaa8fb1f6e14b591abda849819006a3803d10fe199a119e88aa3",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_\"6\"",
+      "input_sha256": "682977d6d09e48119caa91a0e4a0d36bb0f639b361255888fa91cccecd49604c",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_1e9999",
+      "input_sha256": "9d433614fb35d02be539798d7e6f9a57bc9740d06185a8bf62833273b335db28",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_NaN",
+      "input_sha256": "0c27afcae2aa7379c9900217edbcdb0d36c3d6b2e5d03cd4d87cb0c22eefec22",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_count_18446744073709551616",
+      "input_sha256": "0aa4975710d0701880cc54a7073de0d29edd06a23f4a23a7180f3de37c5d50f8",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_objdump_over64",
+      "input_sha256": "244bb542ad7ec8987169ae296029e555cc3ef407ae987a50473241a5a4bc4ae2",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_objdump_digit_limit",
+      "input_sha256": "dcc485980169a86af3318681ef2196841a5f8ea3e05c8338e5aff12f55d991fc",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_objdump_over_limit",
+      "input_sha256": "9e9d1461bbc890e0f011c753edf92c576c366a8af7fe32a60ad99fe15a3ae722",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_objdump_float",
+      "input_sha256": "2e2923852787c30564099b2d748e6a71d0000583b7d01983773ac034d13b7d1e",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_objdump_negative",
+      "input_sha256": "ed12c84afd5c51bf283c7f2907947739d25a5fdae1467705a3d228f699e8ff98",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_zero_min_-0",
+      "input_sha256": "d72b7ff0ea1789067b198f4a171a9e9efcb159abd81a8c1282b9f34e3c156eaa",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_zero_min_9",
+      "input_sha256": "c489f97b0051e1f564d65329fa0b7aba264e6f7448763acf11c7a7ffe7b48a58",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_duplicate_nested",
+      "input_sha256": "7aebb24fa3fffcec6d9db0d1596c88db9b7ba794ca4d838d1ca102c168e5acfa",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_duplicate_fixture",
+      "input_sha256": "bfe7da7e46ed06ac9db58b07eeddb8ad52dd442bbfd7bf98fbb0d40fb21bf3e5",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_null_subtests",
+      "input_sha256": "65ab02f5267c9304a06985ab218ee1d1f660c93feb5dd79f09b061cf4bbbd3b7",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_null_counts",
+      "input_sha256": "9b16bf45fa89e905223e9fd6951186a5354659f9ec1caed0c96fec90104cef3c",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_unknown_operation",
+      "input_sha256": "8cf90edafef10ca9893863bf42a7014a121168e5e79e108b2b1a73713373ffe2",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_independent_count",
+      "input_sha256": "948d69abe0cd43bb53f3580f3e8d3d7e490f283e4f0259ebce0cab3a45cc2ca0",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_wrong_group",
+      "input_sha256": "4838af5e24eb7c0bfac7716307ce52bf8b906c93002ad5dc6b814f32eb43d46d",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_wrong_prefix",
+      "input_sha256": "b8806f6b811cd9fdf70ce12da127919c4ae04bcfea0dba070c11dc1c97947421",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_extra_field",
+      "input_sha256": "43506cb232116802239e771c95b8a47eda74665400528d5de77f237f6f32828e",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_missing_field",
+      "input_sha256": "f71e88aabb551245d26acdbf93f2f11b56f0dd3941f227036543b88c38395db0",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_invalid_json",
+      "input_sha256": "2a1d2b6a7e3604cc39f8835f480c2e05c8052973f25c57df47106c235682cef6",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_trailing_value",
+      "input_sha256": "127f7de40ab14f05181378555aeba28d36ca50041cb350a793a32bfba11b1346",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_unknown_record",
+      "input_sha256": "3bd55e95c82963faf5be783b93bae348f0a2edcf78a9262b9e56252261a3ff4c",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_extra_completion",
+      "input_sha256": "7a69521c9bd293b065d9658bbf3fb69ee7813328d6ea09920d066a38242d4f8b",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_missing_selected",
+      "input_sha256": "2a8153c15aa8f83edab23ea00a57414779cd590aae44b3959ac0177f72182229",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_swapped_cases",
+      "input_sha256": "feb450107df2de3bd303f39ef990cd299654ea6835aed1132e3e284b07ff55a3",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_selection_order",
+      "input_sha256": "165bfb3fa98e7cd6d7b48dff3c6fab618a0339595a90a35bc7c5c363326caf7e",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_subtest_order",
+      "input_sha256": "74897d71e60ac9a0a93dd913599702afa91877ea6d9d3addd7be5b2f4aa083de",
+      "suite": "native",
+      "selected_missing": [
+        "lift_writable_code"
+      ],
+      "python_exit": 1,
+      "candidate_exit": 1,
+      "python_producer": false,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+    },
+    {
+      "id": "lift_line_0d0a",
+      "input_sha256": "668abb8f1616422a2848c48388efb3bc118f2110a29b6baa811d412af750d7ff",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_line_0d",
+      "input_sha256": "5c5e5f45050e05caf43e2bc38931e936942bb9bf284fb2a3aeefc0a4255bcb23",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_line_c285",
+      "input_sha256": "cec6ba5fbdee824f60960f7b2ad2f20f8ac0bae8d2a1457379154a34a784f6c9",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_line_e280a8",
+      "input_sha256": "e0c9ccac0c85df3fa1c9945fcf40bb971517c010ce92e9cd414623ad6ff5f887",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_line_e280a9",
+      "input_sha256": "ea485df677e0173c7864be2ce6c80f04027e7235d1bb0c81deb7c8e67c00de78",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    },
+    {
+      "id": "lift_long_line",
+      "input_sha256": "6d991c1cb3bebfd2033c06a0d2875448cb47342739d6a49f85fdda973cbc590b",
+      "suite": "native",
+      "selected_missing": [],
+      "python_exit": 0,
+      "candidate_exit": 0,
+      "python_producer": true,
+      "cli_error": "",
+      "projection_error": "",
+      "strict_fixture": false,
+      "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+    }
+  ],
+  "a1_cpu2": [
+    {
+      "id": "a1_cpu2_dev",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "member_sha256": "c57a25e3274b54a80b36ff05ae437a8ef544edcf1bbdf194e520722491523242",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "suite": "native",
+      "cli_exit": 0,
+      "rows": 86,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "405b1770ac24adc27ac5a4a861b249b67cd68f72a6a48d1f471756c6b2634364"
+    },
+    {
+      "id": "a1_cpu2_sanitize",
+      "testcases": 86,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "member_sha256": "4c1c0ee4604ec77e258360ff1f9664d8f7507d8130c72de570eaa73735982c5a",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "suite": "native",
+      "cli_exit": 0,
+      "rows": 86,
+      "missing": [],
+      "streams": {
+        "behavior": [
+          "codegen",
+          "differential",
+          "native"
+        ],
+        "stderr": []
+      },
+      "projection_sha256": "405b1770ac24adc27ac5a4a861b249b67cd68f72a6a48d1f471756c6b2634364"
+    },
+    {
+      "id": "a1_cpu2_release",
+      "testcases": 7,
+      "archive": "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz",
+      "archive_sha256": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+      "member": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "member_sha256": "5ecd5697cb757a772809462f4f7e664c93326cecb6f67b9e280345220c09e94f",
+      "tested_producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+      "run": 48860423553,
+      "attempt": 1,
+      "suite": "release",
+      "cli_exit": 0,
+      "rows": 7,
+      "missing": [
+        "architectural_observations",
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_service_abi",
+        "guest_stack",
+        "independent_cpu_reference",
+        "input_lifetime",
+        "integer_semantics",
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_ir_smoke",
+        "runtime_memory_qualification",
+        "runtime_reservation",
+        "runtime_sleep_adapter",
+        "sequence_observations",
+        "unicorn_reference_reset",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "streams": {
+        "behavior": [],
+        "stderr": []
+      },
+      "projection_sha256": "6670abd98099c5f4f8a18db0bcae95abb16febbf7222b6f1a90a1a88c11e4775"
+    }
+  ]
+}
