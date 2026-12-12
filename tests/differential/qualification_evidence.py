@@ -408,8 +408,19 @@ _MANAGED_MEMORY_OPERAND_EMITTER = ("8684dd4d5fbab5644d492fa6999606395f4b975526ba
                                    "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d")
 
 
+# CI.6 separates the command layouts without reducing the CPU2 reference.
+_MANAGED_SPLIT_EMITTER = ("0814dffe82149cbc1c7e16f70d53dd3122fd1fd2398ae13f96e44da44d596ae6",
+                          "d1391c9b853310c96a6baff44f9adfe28ba257d87c4289605c64ad1ad67b96c6")
+
+
+def memory_emitter(receipt):
+    sources = receipt.get("source_files", {})
+    return tuple(sources.get("tests/integration/" + name) for name in ("memory_events.py", "test_process.py"))
+
+
 # Updated only with the reviewed recorder/test_process source transition.
 _MANAGED_V2_EMITTERS = {
+    _MANAGED_SPLIT_EMITTER,
     _MANAGED_MEMORY_OPERAND_EMITTER,
     _MANAGED_V2_PRE_HOST_EMITTER,
     _MANAGED_V2_PRE_EXEC_EMITTER,
@@ -423,10 +434,9 @@ _MANAGED_V2_EMITTERS = {
 
 def memory_families(receipt):
     owner = managed_owner()
-    sources = receipt.get("source_files", {})
-    emitter = tuple(sources.get(name) for name in
-                    ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
-    return tuple(owner.FAMILIES) if emitter == _MANAGED_MEMORY_OPERAND_EMITTER else owner.LEGACY_FAMILIES
+    if memory_emitter(receipt) in (_MANAGED_MEMORY_OPERAND_EMITTER, _MANAGED_SPLIT_EMITTER):
+        return tuple(owner.FAMILIES)
+    return owner.LEGACY_FAMILIES
 
 
 def memory_producer_contract(receipt):
@@ -438,8 +448,7 @@ def memory_producer_contract(receipt):
     if owner.digest(sources) == _MANAGED_V1_PRODUCER:
         expected = owner.LEGACY_SCHEMA
     else:
-        emitter = tuple(sources.get(name) for name in
-                        ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
+        emitter = memory_emitter(receipt)
         if emitter not in _MANAGED_V2_EMITTERS:
             raise MissingEvidence("managed producer contract requires review: unrecognized recorder source identity")
         expected = owner.SCHEMA
@@ -589,14 +598,15 @@ def memory_source_applicability(receipt, target, *, supplemental=False):
     owner = managed_owner()
     legacy = receipt.get("schema") == owner.LEGACY_SCHEMA
     before = field(receipt, "source_files", dict)
-    emitter = tuple(before.get(name) for name in
-                    ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
+    emitter = memory_emitter(receipt)
     if legacy:
         scope = owner.LEGACY_SOURCE_PATHS
     elif emitter == _MANAGED_V2_PRE_HOST_EMITTER:
         scope = owner.PRE_HOST_SOURCE_PATHS
     elif emitter == _MANAGED_V2_PRE_EXEC_EMITTER:
         scope = owner.PRE_EXEC_SOURCE_PATHS
+    elif emitter in _MANAGED_V2_EMITTERS and emitter != _MANAGED_SPLIT_EMITTER:
+        scope = owner.PRE_SPLIT_SOURCE_PATHS
     else:
         scope = owner.SOURCE_PATHS
     pilot.require(set(before) == set(scope) and before == receipt.get("source_files_after"),
@@ -621,6 +631,24 @@ def memory_source_applicability(receipt, target, *, supplemental=False):
         if dirty:
             result.update(status="changed", working_changes=dirty)
     return result
+
+
+def bind_memory_command(command, receipt, group):
+    split = group is not None
+    identities = receipt["tools"]
+    offset = int(split)
+    pilot.require(len(command) > 11 + offset and Path(command[2]).name == "test_process.py"
+                  and command[1] == "-B" and (not split or command[3] == "--group=" + group)
+                  and command[11 + offset:] == receipt["linker_argv"],
+                  "managed process linker differs from its native CTest")
+    for key, index in (("forge", 3), ("opt", 5), ("llc", 6), ("lift_contract", 7),
+                       ("process_harness", 8), ("abi_harness", 9), ("runtime", 10)):
+        pilot.require(identities[key]["path"] == command[index + offset],
+                      "managed process input differs from its native CTest: " + key)
+    for item in receipt.get("setup_commands", []):
+        if item["stage"] == "fixture-inspection":
+            pilot.require(str(Path(item["argv"][2]).parent) == command[4 + offset],
+                          "managed fixture differs from its native CTest")
 
 
 def memory_hosted_producer(path, receipt, target):
@@ -652,18 +680,20 @@ def memory_hosted_producer(path, receipt, target):
                       "managed capture uses a different tested native tool: " + name)
     pilot.require(identities["runtime"]["sha256"] == producer["archives"]["libforge_runtime.a"],
                   "managed capture uses a different native runtime")
-    host_evidence.verify(path.parent, preset, host["label"], host["toolchain"], producer["run_id"], target)
+    split = memory_emitter(receipt) == _MANAGED_SPLIT_EMITTER
+    if split:
+        pilot.require(path.name == "memory-events.json" and not path.is_symlink()
+                      and sha256(path.read_bytes()) == producer["process_evidence"][path.name],
+                      "managed capture is not the admitted native artifact")
+    host_evidence.verify(path.parent, preset, host["label"], host["toolchain"], producer["run_id"], target,
+                         historical=not split)
     inventory = read_json(path.parent / "inventory.json")
-    tests = [row for row in inventory["tests"] if row["name"] == "guest_process"]
-    pilot.require(len(tests) == 1 and len(tests[0].get("command", [])) > 11,
-                  "managed native producer lacks its configured guest_process command")
-    command = tests[0]["command"]
-    pilot.require(Path(command[2]).name == "test_process.py" and command[1] == "-B"
-                  and command[11:] == receipt["linker_argv"], "managed process linker differs from its native CTest")
-    for name, index in (("forge", 3), ("opt", 5), ("llc", 6), ("lift_contract", 7),
-                        ("process_harness", 8), ("abi_harness", 9), ("runtime", 10)):
-        pilot.require(identities[name]["path"] == command[index],
-                      "managed process input differs from its native CTest: " + name)
+    tests = inventory["tests"]
+    for name, group in ([("guest_process", "process"), ("guest_process_managed", "managed")] if split
+                        else [("guest_process", None)]):
+        matches = [row for row in tests if row["name"] == name]
+        pilot.require(len(matches) == 1, "managed native producer lacks its configured " + name + " command")
+        bind_memory_command(matches[0]["command"], receipt, group)
     return {"run_id": producer["run_id"], "role": preset,
             "producer_sha256": sha256((path.parent / "producer.json").read_bytes()),
             "junit_sha256": sha256((path.parent / "required-tests.xml").read_bytes())}
@@ -1138,8 +1168,15 @@ def current_memory_receipt(path, receipt, target, *, hosted):
     pilot.require(preset in {"dev", "sanitize", "supplemental-linux"}, "unknown managed native configuration")
     supplemental = preset == "supplemental-linux"
     pilot.require(not hosted or not supplemental, "supplemental Linux evidence cannot supply hosted target qualification")
-    pilot.require(not hosted or set(receipt["source_files"]) == set(owner.SOURCE_PATHS),
-                  "fresh hosted managed qualification requires the current source scope")
+    if hosted:
+        historical = (memory_emitter(receipt) == _MANAGED_MEMORY_OPERAND_EMITTER
+                      and target == receipt.get("source_revision") and target != History(ROOT).commit("HEAD"))
+        scope = owner.PRE_SPLIT_SOURCE_PATHS if historical else owner.SOURCE_PATHS
+        pilot.require(set(receipt["source_files"]) == set(scope)
+                      and (historical or memory_emitter(receipt) == _MANAGED_SPLIT_EMITTER),
+                      "fresh hosted managed qualification requires the current source scope")
+        pilot.require(receipt.get("collection_finished") is True and receipt.get("capture_complete") is True,
+                      "managed native capture is incomplete")
     if not supplemental:
         pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
                       "managed target evidence requires the production native platform")

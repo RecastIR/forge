@@ -1,0 +1,483 @@
+{
+  "disposition": "Merge conflicts resolved; contract activation and hosted qualification remain blocked pending authorization.",
+  "producer": "978695b8a2eb50f0e1d2e79f16d8a76666d33ed4",
+  "parents": [
+    "a0d7607411b1f438874011faa9c2bb638a9f17e7",
+    "4f6690db7b742966c0aa8b4ab2b79e0f8349161c"
+  ],
+  "producer_tree": "48ec78c644a5a3a7db5f7b9be79513597a29548a",
+  "production_compiler_and_runtime": "byte-identical to accepted main",
+  "qualification": {
+    "retained_contracts": 372,
+    "active_contracts": 29,
+    "main_forms_unchanged": true,
+    "mandatory_hosted_selections": 24,
+    "proposed_successors": 29,
+    "proposed_form_transitions": 29,
+    "successors_installed": false,
+    "native_qualification": "not performed for this integration",
+    "historical_records": "unchanged; not joined to qualify the merged observer"
+  },
+  "ctest": {
+    "summary": {
+      "name": "Linux-c++",
+      "tests": "16",
+      "failures": "0",
+      "disabled": "0",
+      "skipped": "0",
+      "hostname": "fc015af372d7",
+      "time": "63",
+      "timestamp": "2026-12-11T20:54:19"
+    },
+    "tests": [
+      {
+        "name": "runtime_contract",
+        "classname": "runtime_contract",
+        "time": "0.877769",
+        "status": "run"
+      },
+      {
+        "name": "runtime_memory_qualification",
+        "classname": "runtime_memory_qualification",
+        "time": "26.1468",
+        "status": "run"
+      },
+      {
+        "name": "execution_observation",
+        "classname": "execution_observation",
+        "time": "0.257704",
+        "status": "run"
+      },
+      {
+        "name": "windows_fixture_manifests",
+        "classname": "windows_fixture_manifests",
+        "time": "0.0760374",
+        "status": "run"
+      },
+      {
+        "name": "windows_fixture_manifest_validation",
+        "classname": "windows_fixture_manifest_validation",
+        "time": "0.0750987",
+        "status": "run"
+      },
+      {
+        "name": "windows_fixture_shape",
+        "classname": "windows_fixture_shape",
+        "time": "0.161665",
+        "status": "run"
+      },
+      {
+        "name": "windows_entry_lifecycle",
+        "classname": "windows_entry_lifecycle",
+        "time": "0.738945",
+        "status": "run"
+      },
+      {
+        "name": "entry_lifecycle_observer",
+        "classname": "entry_lifecycle_observer",
+        "time": "0.156104",
+        "status": "run"
+      },
+      {
+        "name": "workspace_observations",
+        "classname": "workspace_observations",
+        "time": "0.26136",
+        "status": "run"
+      },
+      {
+        "name": "workspace_reference",
+        "classname": "workspace_reference",
+        "time": "0.205173",
+        "status": "run"
+      },
+      {
+        "name": "memory_operand_observations",
+        "classname": "memory_operand_observations",
+        "time": "0.0640629",
+        "status": "run"
+      },
+      {
+        "name": "entry_lifecycle_evidence",
+        "classname": "entry_lifecycle_evidence",
+        "time": "3.45267",
+        "status": "run"
+      },
+      {
+        "name": "cpp_style",
+        "classname": "cpp_style",
+        "time": "27.7345",
+        "status": "run"
+      },
+      {
+        "name": "fixtures",
+        "classname": "fixtures",
+        "time": "3.50892",
+        "status": "run"
+      },
+      {
+        "name": "memory_operand_contract",
+        "classname": "memory_operand_contract",
+        "time": "0.0237786",
+        "status": "run"
+      },
+      {
+        "name": "lift_contract",
+        "classname": "lift_contract",
+        "time": "0.0469844",
+        "status": "run"
+      }
+    ]
+  },
+  "python_checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_coverage.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 11.175,
+      "log": "check-00-test_coverage.log",
+      "tests": 58,
+      "summary": "FAILED (failures=9)"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_workspace.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.318,
+      "log": "check-01-test_workspace.log",
+      "tests": 12,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_workspace_reference.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.214,
+      "log": "check-02-test_workspace_reference.log",
+      "tests": 2,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_imul_reference.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.367,
+      "log": "check-03-test_imul_reference.log",
+      "tests": 9,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_operand_observations.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "log": "check-04-test_memory_operand_observations.log",
+      "tests": 4,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.879,
+      "log": "check-05-test_qualification.log",
+      "tests": 78,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification_scalability.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.168,
+      "log": "check-06-test_qualification_scalability.log",
+      "tests": 10,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_qualification_evidence.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 7.097,
+      "log": "check-07-test_qualification_evidence.log",
+      "tests": 66,
+      "summary": "FAILED (failures=4)"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.025,
+      "log": "check-08-test_memory_qualification.log",
+      "tests": 111,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_memory_dependencies.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.593,
+      "log": "check-09-test_memory_dependencies.log",
+      "tests": 16,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_events.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.516,
+      "log": "check-10-test_memory_events.log",
+      "tests": 22,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_variants.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.777,
+      "log": "check-11-test_memory_variants.log",
+      "tests": 9,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/integration/test_memory_event_reference.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.57,
+      "log": "check-12-test_memory_event_reference.log",
+      "tests": 35,
+      "summary": "OK (skipped=8)"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_architectural_observations.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "log": "check-13-test_architectural_observations.log",
+      "tests": 5,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_sequence_observations.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.165,
+      "log": "check-14-test_sequence_observations.log",
+      "tests": 9,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/differential/test_campaign.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.967,
+      "log": "check-15-test_campaign.log",
+      "tests": 34,
+      "summary": "OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/research/guest-instruction-qualification/test_independent_reference.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.944,
+      "log": "check-16-test_independent_reference.log",
+      "tests": 124,
+      "summary": "OK"
+    }
+  ],
+  "structural_validation": "passed",
+  "historical_replay": "passed",
+  "formatting": "passed",
+  "workflow_validation": {
+    "status": "passed",
+    "jobs": 16,
+    "duplicate_keys_or_step_ids": false,
+    "runner_dependencies_timeouts_and_concurrency_unchanged": true
+  },
+  "commands": [
+    "cmake --build build/tmp/core-dev -j2",
+    "cmake --build build/tmp/core-dev --target a1_static_observer -j2",
+    "ctest --test-dir build/tmp/core-dev -R '^(runtime_contract|runtime_memory_qualification|execution_observation|windows_fixture_manifests|windows_fixture_manifest_validation|windows_fixture_shape|windows_entry_lifecycle|entry_lifecycle_observer|entry_lifecycle_evidence|workspace_observations|workspace_reference|memory_operand_observations|memory_operand_contract|lift_contract|cpp_style)$' --output-on-failure --output-junit /workspace/a1exec1-main-reconciliation/focused-ctest.xml",
+    "python3 -B tests/differential/qualification.py --structural-only --base-ref 4f6690db7b742966c0aa8b4ab2b79e0f8349161c --format json",
+    "python3 -B tests/differential/qualification.py --base-ref 4f6690db7b742966c0aa8b4ab2b79e0f8349161c --format json",
+    "make format-check",
+    "make lint LINT_DATABASE=build/tmp/core-dev/compile_commands.json",
+    "python3 -B docs/research/application-workloads/a1-exec1/local.py --llvm /workspace/toolchains/LLVM-23.1.5-Linux-X64/bin --core build/tmp/core-dev --output /workspace/a1exec1-main-reconciliation/workspace-linux"
+  ],
+  "tool_path_prefix": "/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin",
+  "lint": "blocked: reduced compile database lacks CLI and full-build helper commands; not a pass",
+  "local_workspace": {
+    "configurations": [
+      "debug",
+      "release"
+    ],
+    "image_bases": [
+      "0x140000000",
+      "0x180000000"
+    ],
+    "variants": [
+      "baseline",
+      "o2"
+    ],
+    "products": 8,
+    "case_invocations": 32,
+    "control_processes": 32,
+    "result": "passed: checked initialization, translated reads/stores, complete readback, independent results and retirement controls",
+    "reference_scope": "supplemental native Linux x86-64 only; not macOS ARM64 or independent Windows qualification",
+    "raw_receipts": "workspace-linux/receipt.json",
+    "resources": {
+      "wall_seconds": 4.562012959002459,
+      "child_user_seconds": 2.955176,
+      "child_system_seconds": 1.09457,
+      "child_max_rss_kib": 57856,
+      "commands": 46,
+      "products": 8,
+      "invocations": 32,
+      "control_processes": 32,
+      "hosted_allocations": 0
+    }
+  },
+  "resource_limits": {
+    "hosted_allocations": 0,
+    "workflow_reruns": 0,
+    "build_parallelism": 2,
+    "build_and_test_total_cpu": "not measured; workspace timing is separately measured"
+  },
+  "historical_files_sha256": {
+    "docs/research/application-workloads/a1-cpu2/README.md": "1ba3d2fefcbc9ca79b388c75f5fc47c169d357d235516c1ef80039e8d59dd393",
+    "docs/research/application-workloads/a1-cpu2/and32mi.md": "3f900c9ef6afe3588bdb9af806061403ffc48358ccde8109c8111e65ae36169e",
+    "docs/research/application-workloads/a1-cpu2/cmp32mi.md": "52794f450836862dbaeee23d29830c50ec44a48b57d14181b89351a6e6b54f41",
+    "docs/research/application-workloads/a1-cpu2/cmp32mr.md": "6331278c8faa7d7b5945f045b8f996d5a7391773fca76dd67a7c9d8f187a3779",
+    "docs/research/application-workloads/a1-cpu2/cmp64mi32.md": "caa438895efb2abe2e9bb48b47fa1beadce0930036501c7c5a3f01e4b8951fa6",
+    "docs/research/application-workloads/a1-cpu2/contract-transitions.json": "98299c4208429b5acbf2bb29b2986679624a53b11ab2c64dc6ecdb4591907253",
+    "docs/research/application-workloads/a1-cpu2/evidence/Debug-instructions.tsv": "8ca9d497c0b2dfcdab10f087e0f0796d56a55130c120aa0519f792753fa2f647",
+    "docs/research/application-workloads/a1-cpu2/evidence/Debug-recovery.txt": "893dcc70725a91a84d627dc11a86e30eb667504f92a37c8c199fed2685d78b46",
+    "docs/research/application-workloads/a1-cpu2/evidence/Release-instructions.tsv": "23db7b685c2792b03a09efe2bb01b34913f58360a609627fc9facd45405f2b0a",
+    "docs/research/application-workloads/a1-cpu2/evidence/Release-recovery.txt": "8deaae138dd63b22b755378fa382fa3d8ebffd63fd047954fb6dcca2984de707",
+    "docs/research/application-workloads/a1-cpu2/evidence/SHA256SUMS": "20d6ac21a7494ef8caa279ee963c2be7e05898532f4c2c0d2c86307b4d34ef39",
+    "docs/research/application-workloads/a1-cpu2/evidence/archive.json": "50bd4c6e68e0c53e4a39489bcab9276b3b8b984a6ca7c474d46cc403261ed44b",
+    "docs/research/application-workloads/a1-cpu2/evidence/compilation-summary.log.gz": "5c5e3f77142dad854bd2c401e53301e71fc8919d0afd22a8d004089065cb7097",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-receipts.sha256": "f8dd81f2d504fd0f0aefd0ee40ba493858e70920e0c495402cb744e3057b38c7",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-receipts.tar.xz": "af69b10c4842289a173bc4c6d18003f44e9432a7b503032d89b8264ee60f5fd2",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-run.json": "d27a94ca481f07a440e822c933e2ad90836a5b718121f51a5dcdb0c12c505e17",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-receipts.sha256": "ae223669e06c784606e90b5f6749a115570e3dc8cd03edca139af03ab590e6fa",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-receipts.tar.xz": "752223f360d38d76263c3d697ed4b23c1caddfe5a9726ff71bd6cde05f21084f",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-second-run.json": "fe39f10ece99b9044a0322f12e742819a64f8e87990672d00d68acc72418acc3",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.sha256": "b9f26f0d0a8c12ab8d1546c91ffa68fd529887826974e3c419d9295f3852e617",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-receipts.tar.xz": "3a60a79042cdda73e8eb4b6f98ce940dd78dfcb8bec192c335d3f19105941dec",
+    "docs/research/application-workloads/a1-cpu2/evidence/hosted-third-run.json": "ac59bcdad16ab14ccaa702e0058a5df4569086ed9345cb5770f02038c306997c",
+    "docs/research/application-workloads/a1-cpu2/evidence/inventory.json": "395087861fc1f3fd9ad005525dc8735bf7e5dec12855d37554e8d7c3b08e5082",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-files.json": "b2661909278487c35be299d7275c773388f41ee7f09a662bf163dc0d5b084991",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-receipts.tar.xz": "1eece25f387964a556ed27953ca9365d9faf4ebe27c817f57a143a5131021ab4",
+    "docs/research/application-workloads/a1-cpu2/evidence/local-results.json": "27c1bb15252d6fc53972c8ed09ce0288077ca63de8a6f2161b2807706d42058d",
+    "docs/research/application-workloads/a1-cpu2/evidence/publication-preflight.json": "05e2ee4e3b1d3263f85414ef72b38aea2ab00b5525fc975b88fce586c94af226",
+    "docs/research/application-workloads/a1-cpu2/evidence/resources.json": "95d21fb195aaa9b4f467c1034ec314de5bcae787ce4899d288d594add1cba79c",
+    "docs/research/application-workloads/a1-cpu2/evidence/sources.json": "20ecfbc3456f6dd726cfd14481a100201b3135cd09cd607009d51d773ed34158",
+    "docs/research/application-workloads/a1-cpu2/followup-transitions.json": "307616c0bb2769d25f8bee40c7bdea4d9ed33d9f08622a114e0f8937d838ea24",
+    "docs/research/application-workloads/a1-cpu2/followup.md": "d7766be063e49f460ac7a83052e978915004b365a67dd4450fa6d035ebf82520",
+    "docs/research/application-workloads/a1-cpu2/hosted-qualification.md": "8591771a2ec7150932e3bd2f66ee704402077d832a47a076e8131ae871257834",
+    "docs/research/application-workloads/a1-cpu2/inspect.go": "844a9a90e2cfd8180a2c8c48377f5459093ac2cdd7645c4ce7ba6461af3f47d0",
+    "docs/research/application-workloads/a1-cpu2/or32rm.md": "b420484a60c7cf6105ea02a5287d43b78d34a7268bb2ba554c033c3c50efc94e",
+    "docs/research/application-workloads/a1-cpu2/qualification.md": "a2421e82d830e76dbb10949ef80b1199990fb5bb3d8b421c3cb0f5287869bb42",
+    "docs/research/application-workloads/a1-cpu2/second-qualification.md": "f3e7c8f22fcbe9414c1f001a075a20d112ff2869e486fb923802393a026e81e0",
+    "docs/research/application-workloads/a1-cpu2/validation.md": "455df497fef806ab24f96d1280800213f9ccf04d23796370d903d747aa49ab2d",
+    "docs/research/application-workloads/a1-exec1/authorized-correction.md": "8fbc14647fed321ecb055f0b60895d5248b8bcc565ac3552e6248c7a0028c4d1",
+    "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+    "docs/research/application-workloads/a1-exec1/evidence/archive.json": "eb823d52e9e087b6b57e397c483ea6660e86fc5331a78b551e660b1974d3f2c3",
+    "docs/research/application-workloads/a1-exec1/evidence/authorized-correction-validation.json": "87eb770adc797e1e0fa8e27e667ccff6d3b0651413a3e1493044306075467944",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight-archive.json": "95343fb31b6911c22739fe59b164d702b3e0cbd4f045a58d9f06b1909bb7a3f6",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight.json": "ea6fe9e6d7ca9048cfbca1b3697ec3024460b503f2daae82a1d236566ed59272",
+    "docs/research/application-workloads/a1-exec1/evidence/failed-job-rerun-preflight.tar.xz": "f0807fbd9289df5f90b2bf689824f33a00c9c93f9b97bebb8f25f99a2e314372",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-archive.json": "ae5dbd2d7e3c822055501e5dc1ad1310c371537f79af0ef732a11a43f5927186",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.sha256": "4fa24ee1f7477dc00a30da40184d3aee0d267c6940cd2c362ad04ac0d3e2f716",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-receipts.tar.xz": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+    "docs/research/application-workloads/a1-exec1/evidence/hosted-run.json": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+    "docs/research/application-workloads/a1-exec1/evidence/local-receipts.zip": "3d376b98b5b6579fcbe0b4ee29a9039089f124ccd1e7e62393e9bec0aec6e68d",
+    "docs/research/application-workloads/a1-exec1/evidence/native-linux.json": "4a6d8ac4feda367ccb8f70bc60bc5e0f1a74fde5a9e2398ac7f8015afecd2f42",
+    "docs/research/application-workloads/a1-exec1/evidence/pending-shared-correction.json": "e4072ba9ca7dd85f8c27fe73baaac39cf2bb08ee1b1ab18031dd849c03d63a26",
+    "docs/research/application-workloads/a1-exec1/evidence/producer.json": "517452c5d802468893ce2cd2b54c769f54c17392b096320215c91f7ea96f1c0e",
+    "docs/research/application-workloads/a1-exec1/evidence/publication-check.json": "162d2527946e363dffc092042d1914665fc83b5bc56b024621a799a6e0fd1915",
+    "docs/research/application-workloads/a1-exec1/evidence/release-applicability.json": "e104234ac818417de443da2a1d15828514429d358422c68491736bac8efbea5f",
+    "docs/research/application-workloads/a1-exec1/evidence/resources.json": "2be59ffe6fe60ebb75d6d2c74246b79a290f8cdbc6cb61c48dbb3a93b00f8c36",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-archive.json": "d4690f327b9bad6d278c91eb179f0f26c67cc894dc22a16da97df5579b6f9a94",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.sha256": "a23b533444cd3bfe43c091a28475383ea52247b174581f3cd6332c2898de297a",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-receipts.tar.xz": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013",
+    "docs/research/application-workloads/a1-exec1/evidence/second-hosted-run.json": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+    "docs/research/application-workloads/a1-exec1/evidence/sources.sha256": "56eafe74a9ec6987b969cb5d7dbe28bbbc62ba21210aae1ed0242d1c52bfc4b2",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-archive.json": "0b7987753a49f42e556f50043be7488a55dc0d9404986276ed06ebd5960ac2ab",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.sha256": "c228cf23de395168de0acec746ec6b03ee3f1d288d6863bb3e4e0d9ea56e9123",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-receipts.tar.xz": "3ae65b3cbf587cf5de64bd4b793812beb9081fcef659f675e83282efad3143ec",
+    "docs/research/application-workloads/a1-exec1/evidence/third-hosted-run.json": "ced471d45bde8c4f2c40457f3a87d507953dc6684c42e27438861a2490ff5e23",
+    "docs/research/application-workloads/a1-exec1/failed-job-rerun-preflight.md": "fa823fbf7d483edbc45c42c06d23c41ecb6489feb64aa6d0e72729d30c333529",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-second.md": "5a114e2f03216736a3f773b847e9ce2207c9c6b3d101d1e878a427953b8737b6",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification-third.md": "d58c512b503ad2815a2c8ab571cb9f15034059d0fe4a701b2b9bcb00c9952f94",
+    "docs/research/application-workloads/a1-exec1/hosted-qualification.md": "368530747c711a979f982693145eded67bad675f380a1e1827459d87f0e7acc9",
+    "docs/research/application-workloads/a1-exec1/local.py": "e68f0304e0d7e0798c8ca079986401cc87e043f6bddf3ac21a7443e1daa86d1c",
+    "docs/research/application-workloads/a1-exec1/validation.md": "7ea54ead57ee566cb0490f846271494e1cc5a0bfca63144c7ee176910f0470e1"
+  },
+  "relevant_source_sha256": {
+    ".github/workflows/ci.yml": "2016ef76ba7e7ecef4904debd8695eb4f9212a295d2f5e97a963812dfa2ec43a",
+    "tests/CMakeLists.txt": "322d26d0f1b82a3ceb42169ec01871423389d038a79d3e51148aca36389866e8",
+    "cmake/analysis-owners.json": "fa8ae570a33c3ca080c9d24f844606270ef892d44238ebc2437416899eb0d6be",
+    "tests/differential/cases.json": "6c7c1b836da62304394302bc9f02d69d7243bce330f3b5f68477f3681a81ef40",
+    "tests/differential/coverage-baseline.json": "512a96b1f696637cc70885660e721642b6d6b83f8e368e074c68a844c602b4e3",
+    "tests/differential/coverage_report.py": "f653aae39774f8b43b5df46cc4d62729fc98a6f8f13c2c32d53bb67149d23dc8",
+    "tests/differential/reference/imul.py": "d87d7149b68870e5c05ff83c9e1d067c2da379f61ca3a46a1b70851bef34fe9b",
+    "tests/differential/reference/workspace_reference.py": "c454fc24c1b85ce9fb899d62a955ab7e1e8f8c114a12c1d3600c7f3f4b88fd98",
+    "tests/differential/test_workspace_reference.py": "6295bdd3d74313f228f5ab6069f17f79271048fc8de9d273acd28a7ddb1e7d9e",
+    "tests/support/workspace.cpp": "4fa1cbe188c2e4755080e5b3e393696cafc1d10773b2a1d75d0145b8c6b43347",
+    "tests/differential/qualification-associations.json": "8cd97bb2e496241aa5aedc07d20ec02da86647d3346e6992be651bc37e9f6a79",
+    "tests/differential/qualification-baseline.json": "82e4cfa83edb382def81d6ac5950d4db4f104767167c0a714b8c6fcdb9686b3d",
+    "docs/research/application-workloads/a1-exec1/main-reconciliation-proposal.json": "335238d3efaf46bde5b617e2acc963ac8f077074a078c1faa2c59f3e97507ca7"
+  },
+  "memory_safety": "Existing backing, activation and process owners retained. Sixteen focused CTests and eight supplemental workspace products passed. No new sanitizer run or instrumentation claim."
+}

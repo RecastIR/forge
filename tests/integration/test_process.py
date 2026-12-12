@@ -1,4 +1,5 @@
 """Run the single compiled process artifact against fresh, simultaneously registered instances."""
+from contextlib import contextmanager
 from pathlib import Path
 import hashlib
 import json
@@ -16,11 +17,21 @@ from execution_observation import native_returns, scenario_contract, validate_tr
 
 from pe_layout import Layout
 import memory_events
+import process_execution
+import process_inventory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
 from amsg_exit import expected_fatal_message
 
-FORGE, FIXTURES, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = sys.argv[1:]
+arguments = sys.argv[1:]
+GROUP = None
+if arguments and arguments[0].startswith("--group"):
+    if arguments[0] not in ("--group=process", "--group=managed"):
+        sys.exit("unknown guest process group")
+    GROUP = arguments.pop(0).split("=")[1]
+if any(arg.startswith("--group") for arg in arguments):
+    sys.exit("unexpected guest process selector")
+FORGE, FIXTURES, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = arguments
 STACK_END = 0x70001000
 ENTRY_RSP = STACK_END - 40
 READ, WRITE = 1, 2
@@ -109,7 +120,8 @@ def retirement_evidence():
     event = json.loads(Path(event_file).read_text()) if event_file else {}
     sources = ("tests/integration/test_process.py", "tests/integration/execution_observation.py",
                "tests/support/process.cpp", "tests/support/abi_services.h",
-               "tests/fixtures/executable-execution-retirement.s", "tests/fixtures/generate.py")
+               "tests/fixtures/executable-execution-retirement.s", "tests/fixtures/generate.py",
+               *process_inventory.SOURCES)
     producer = dict(
         schema="forge.execution-retirement-producer.v3",
         revision=run("git", "-C", root, "rev-parse", "HEAD").strip(),
@@ -141,6 +153,19 @@ def retirement_evidence():
 
 
 class ProcessExecution(unittest.TestCase):
+    observer = None
+
+    @contextmanager
+    def subTest(self, **kwargs):
+        if self.observer:
+            params = {k: process_execution.normalize(v) for k, v in kwargs.items()}
+            self.observer.subtests.append(params)
+            self.observer.progress("enter", len(self.observer.subtests), params)
+        with super().subTest(**kwargs):
+            yield
+        if self.observer:
+            self.observer.progress("leave", params)
+
     def test_native_fault_retirement(self):
         pe = Path(FIXTURES) / "executable-execution-retirement.exe"
         pe_bytes, module = METADATA.read(pe)
@@ -213,6 +238,10 @@ class ProcessExecution(unittest.TestCase):
             path=str(evidence["folder"] / "manifest.json"), complete=manifest["complete"],
             records=len(manifest["records"]), sha256=file_digest(evidence["folder"] / "manifest.json")), sort_keys=True))
 
+        if self.observer:
+            self.observer.publication(evidence["folder"] / "manifest.json")
+
+    @process_execution.batch
     def exercise_retirement(self, pe, pe_bytes, module, exports, effects, cases, root, evidence):
         base = int(module["image_base_va"], 16)
         rva = exports[root]
@@ -320,6 +349,7 @@ class ProcessExecution(unittest.TestCase):
                     # JUnit validator independently rejects diagnostic truncation.
                     print("EXEC_RETIREMENT " + json.dumps(record, sort_keys=True, separators=(",", ":")))
 
+    @process_execution.batch
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
                  observe=None, probe_app_type=False, section_mode=None, expected_stderr=None,
                  atomic_backing=False, recorder=None, record=None):
@@ -454,9 +484,10 @@ class ProcessExecution(unittest.TestCase):
                             recorder.save()
                         raise
 
-    @unittest.skipUnless(os.environ.get("FORGE_MEMORY_EVENT_EVIDENCE"), "CPU.3e retained capture not requested")
     def test_memory_event_qualification(self):
         """Retain the bounded matrix through the existing native process owner."""
+        if not os.environ.get("FORGE_MEMORY_EVENT_EVIDENCE"):
+            self.skipTest("CPU.3e retained capture not requested")
         recorder = memory_events.Recorder(
             os.environ["FORGE_MEMORY_EVENT_EVIDENCE"],
             {"forge": FORGE, "lift_contract": LIFT, "opt": OPT, "llc": LLC,
@@ -473,7 +504,8 @@ class ProcessExecution(unittest.TestCase):
 
             try:
                 save_reference(capture(Path(FIXTURES), Path(OPT).resolve().with_name("llvm-readobj"),
-                                       checkpoint=save_reference))
+                                       checkpoint=save_reference,
+                                       **({"progress": self.observer.reference} if self.observer else {})))
             except Exception as error:
                 # Preserve the last completed checkpoint when an unexpected producer
                 # error escapes. It cannot establish reference success or erase targets.
@@ -524,6 +556,8 @@ class ProcessExecution(unittest.TestCase):
                                 raise
         finally:
             recorder.finish()
+            if self.observer:
+                self.observer.publication(recorder.path)
 
     def test_critical_section_checkpoints(self):
         trace = "901:0 902:1 903:2 904:1 905:0 906:absent 907:0 908:1 909:0 910:absent return 42"
@@ -833,4 +867,6 @@ class ProcessExecution(unittest.TestCase):
 if __name__ == "__main__":
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         sys.exit(77)
+    if GROUP:
+        sys.exit(process_execution.execute(ProcessExecution, GROUP, Path(FORGE).parent))
     unittest.main(argv=[__file__], verbosity=2)

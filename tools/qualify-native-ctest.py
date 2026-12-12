@@ -19,7 +19,7 @@ import threading
 import time
 from xml.etree import ElementTree
 
-from native_oracles import BEHAVIOR_TESTS, junit_evidence
+from native_oracles import BEHAVIOR_TESTS, configured_commands, junit_evidence, process as process_policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +83,7 @@ def setup(build, evidence, preset, schedule):
     with (setup_dir / "build.log").open("wb") as log:
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     inventory = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
+    configured_commands(inventory["tests"], preset)
     names = [test["name"] for test in inventory["tests"]]
     if not names or len(set(names)) != len(names):
         raise ValueError("The configured CTest inventory is empty or contains duplicate names")
@@ -217,13 +218,17 @@ def reap_trial(process):
 def run_ctest(build, evidence, workers, profile=False):
     result = evidence / "required-tests.xml"
     command = OFFLINE + ctest_command(build) + ["--parallel", str(workers), "--verbose", "--output-on-failure",
-                                               "--test-output-size-passed", "1048576", "--output-junit", str(result)]
+                                               "--test-output-size-passed", "1048576", "--test-output-size-failed", "1048576",
+                                               "--output-junit", str(result)]
     measurements = {"command": command, "workers": workers, "process_samples": 0, "sample_errors": [],
                     "peak_rss": {"rss_kib": 0}, "timed_out": False}
     measurements["memory_before"] = record_memory(measurements)
     known = {}
     done = threading.Event()
     env = os.environ | {"CTEST_PARALLEL_LEVEL": str(workers), "FORGE_TEST_PROVISIONING": "1"}
+    env.update(FORGE_TEST_RUN_ID=process_policy.digest(str(evidence.resolve())),
+               FORGE_MEMORY_EVENT_CONFIGURATION=build.name,
+               FORGE_MEMORY_EVENT_EVIDENCE=str(evidence / "memory-events.json"))
     if profile:
         directory = evidence / "integration-profile"
         directory.mkdir()
@@ -272,6 +277,12 @@ def measure(build, evidence, round_id, order, profile=False):
     for workers in order:
         trial = trial_dir(evidence, round_id, workers)
         trial.mkdir(parents=True)
+        if (build / "guest-process.active").exists():
+            raise RuntimeError("Unsettled guest process operation, preserve this build")
+        current = json.loads(checked_output(ctest_command(build) + ["--show-only=json-v1"]))
+        commands = configured_commands(current["tests"], build.name)
+        if commands != configured_commands(read_json(evidence / "setup/inventory.json")["tests"], build.name):
+            raise ValueError("native process commands changed after setup")
         if fixture_root.is_dir():
             shutil.rmtree(fixture_root)
         for log in ctest_logs.glob("Last*.log"):
@@ -280,6 +291,9 @@ def measure(build, evidence, round_id, order, profile=False):
         measurements = run_ctest(build, trial, workers, profile)
         for log in ctest_logs.glob("Last*.log"):
             shutil.copyfile(log, trial / log.name)
+        if ((build / "guest-process.active").exists()
+                or measurements.get("cleanup", {}).get("after_settling") != [] or measurements.get("cleanup_error")):
+            raise RuntimeError(f"Could not verify clean subprocess exit. See {trial / 'resources.json'}")
         with (trial / "ctest.log").open(encoding="utf-8", errors="replace") as log:
             findings = "".join(line for line in log if SANITIZER.search(line))
         (trial / "sanitizer.log").write_text(findings, encoding="utf-8")
@@ -287,6 +301,8 @@ def measure(build, evidence, round_id, order, profile=False):
         write_json(trial / "build-identity.json", build_identity(build))
         try:
             observation = junit_evidence(trial / "required-tests.xml")
+            cases = ElementTree.parse(trial / "required-tests.xml").findall(".//testcase")
+            process_policy.results(cases, commands=commands, preset=build.name, run=process_policy.digest(str(trial.resolve())))
         except (OSError, ElementTree.ParseError, KeyError, ValueError) as error:
             observation = {"junit_error": str(error)}
         observation["metadata"] = capture(OFFLINE + [str(build / "forge"), "inspect",
@@ -295,15 +311,13 @@ def measure(build, evidence, round_id, order, profile=False):
         print(f"{build.name} round {round_id} at {workers}: {measurements['seconds']}s, "
               f"CTest exit {measurements['ctest_exit']}, "
               f"sampled peak RSS {measurements['peak_rss']['rss_kib'] / 1024:.1f} MiB", flush=True)
-        if measurements.get("cleanup", {}).get("after_settling") != [] or measurements.get("cleanup_error"):
-            raise RuntimeError(f"Could not verify clean subprocess exit. See {trial / 'resources.json'}")
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def read_trial(trial):
+def read_trial(trial, commands, preset):
     data = {"errors": []}
     for name in ("behavior", "resources", "fixtures", "build-identity"):
         try:
@@ -315,6 +329,8 @@ def read_trial(trial):
             data["errors"].append(str(error))
     try:
         junit = junit_evidence(trial / "required-tests.xml")
+        cases = ElementTree.parse(trial / "required-tests.xml").findall(".//testcase")
+        process_policy.results(cases, commands=commands, preset=preset, run=process_policy.digest(str(trial.resolve())))
         for field in junit:
             if junit[field] != data.get("behavior", {}).get(field):
                 raise ValueError(f"{trial}: JUnit and behavior evidence disagree on {field}")
@@ -383,13 +399,15 @@ def trial_passed(row):
 
 
 def compare(evidence, plan):
-    inventory = sorted(test["name"] for test in read_json(evidence / "setup/inventory.json")["tests"])
+    tests = read_json(evidence / "setup/inventory.json")["tests"]
+    commands = configured_commands(tests, plan["preset"])
+    inventory = sorted(test["name"] for test in tests)
     identity = read_json(evidence / "setup/build-identity.json")
-    baseline = read_trial(trial_dir(evidence, 1, 1))
+    baseline = read_trial(trial_dir(evidence, 1, 1), commands, plan["preset"])
     rows = []
     for round_id, order in enumerate(plan["rounds"], 1):
         for workers in order:
-            trial = read_trial(trial_dir(evidence, round_id, workers))
+            trial = read_trial(trial_dir(evidence, round_id, workers), commands, plan["preset"])
             rows.append(summarize_trial(trial, baseline, inventory, identity, round_id, workers))
 
     serial = {row["round"]: row for row in rows if row["workers"] == 1}

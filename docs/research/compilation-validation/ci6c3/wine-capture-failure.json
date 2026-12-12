@@ -1,0 +1,79 @@
+{
+  "args": [
+    "28"
+  ],
+  "attribution": "unresolved",
+  "exit_record": false,
+  "failure_record": {
+    "state": "missing"
+  },
+  "lifecycle": {
+    "cleanup": {
+      "membership": {
+        "complete": true,
+        "error": null,
+        "pids": []
+      },
+      "required": false,
+      "status": "not-required"
+    },
+    "command": [
+      "/usr/lib/wine/wine64",
+      "Z:\\opt\\forge\\capture.exe",
+      "Z:\\input\\crt-stream-reference.exe",
+      "65536",
+      "inherit"
+    ],
+    "errors": [],
+    "failure_kinds": [],
+    "guest_status": 1,
+    "last_observation": "exited",
+    "observations": [
+      {
+        "event": "created",
+        "seconds": 0.000223
+      },
+      {
+        "event": "running",
+        "seconds": 0.000228
+      },
+      {
+        "event": "exited",
+        "seconds": 0.003392,
+        "status": 1
+      }
+    ],
+    "outcome": "completed",
+    "ownership": {
+      "limitation": "descendants that call setsid or setpgid leave the observed boundary",
+      "mechanism": "process-group"
+    },
+    "phase": "completed",
+    "pid": 557,
+    "platform": "linux",
+    "private": false,
+    "process_terminated": true,
+    "redirection": {
+      "stderr": "handle",
+      "stdout": "handle"
+    },
+    "schema": "forge.reference-lifecycle.v2",
+    "streams": {},
+    "termination": {
+      "deadline_expired": false,
+      "diagnostic_window_seconds": null,
+      "ended_by": "guest-before-deadline",
+      "late_status": null,
+      "observed_alive_seconds": 0.003388,
+      "window_outcome": "not-observed"
+    },
+    "timeout_seconds": 30
+  },
+  "parent_exit": 1,
+  "parent_failure": null,
+  "pe": "crt-stream-reference.exe",
+  "ready": false,
+  "schema": "forge.wine-capture-failure.v2",
+  "stderr": null,
+  "stdout": null
+}

@@ -274,12 +274,14 @@ if(APPLE)
   set_target_properties(forge_native_harness PROPERTIES OSX_ARCHITECTURES arm64)
 endif()
 if(DEFINED FORGE_DIFFERENTIAL_IR OR DEFINED FORGE_DIFFERENTIAL_CASES OR CMAKE_EXPORT_COMPILE_COMMANDS)
+  add_library(workspace OBJECT EXCLUDE_FROM_ALL support/workspace.cpp)
+  target_link_libraries(workspace PRIVATE forge_runtime)
   add_library(runtime_pairs OBJECT EXCLUDE_FROM_ALL support/runtime_pairs.cpp)
   target_link_libraries(runtime_pairs PRIVATE forge_runtime)
   foreach(harness decimal_pairs calculate_pairs)
     add_library(${harness} OBJECT EXCLUDE_FROM_ALL support/decimal_pairs.cpp)
   endforeach()
-  foreach(harness decimal_pairs calculate_pairs runtime_pairs)
+  foreach(harness decimal_pairs calculate_pairs runtime_pairs workspace)
     configure_forge_cxx(${harness})
     if(APPLE)
       set_target_properties(${harness} PROPERTIES OSX_ARCHITECTURES arm64)
@@ -308,7 +310,7 @@ if(DEFINED FORGE_DIFFERENTIAL_IR OR DEFINED FORGE_DIFFERENTIAL_CASES)
     if(IS_ABSOLUTE "${CMAKE_MAKE_PROGRAM}")
       string(APPEND shared_inputs "\n${CMAKE_MAKE_PROGRAM}")
     endif()
-    foreach(harness decimal_pairs calculate_pairs runtime_pairs)
+    foreach(harness decimal_pairs calculate_pairs runtime_pairs workspace)
       string(APPEND shared_inputs "\n$<JOIN:$<TARGET_OBJECTS:${harness}>,\n>")
     endforeach()
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/native-inputs-$<CONFIG>.txt"
@@ -347,7 +349,7 @@ if(DEFINED FORGE_DIFFERENTIAL_IR OR DEFINED FORGE_DIFFERENTIAL_CASES)
     endif()
     add_dependencies(${target} ${target}_objects)
     target_link_libraries(${target} PRIVATE "${object}")
-    if(harness STREQUAL "runtime_pairs")
+    if(harness STREQUAL "runtime_pairs" OR harness STREQUAL "workspace")
       target_link_libraries(${target} PRIVATE forge_runtime)
     endif()
     target_link_options(${target} PRIVATE ${sanitizer_link_flags})
@@ -506,6 +508,15 @@ set_tests_properties(unicorn_reference_reset PROPERTIES SKIP_RETURN_CODE 77 TIME
 add_test(NAME architectural_observations COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_architectural_observations.py")
 set_tests_properties(architectural_observations PROPERTIES TIMEOUT 60)
+
+add_test(NAME workspace_observations COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_workspace.py")
+set_tests_properties(workspace_observations PROPERTIES TIMEOUT 30)
+
+add_test(NAME workspace_reference COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_workspace_reference.py")
+set_tests_properties(workspace_reference PROPERTIES TIMEOUT 60)
+
 add_test(NAME imul_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_imul_reference.py")
 set_tests_properties(imul_reference PROPERTIES TIMEOUT 60)
@@ -727,9 +738,20 @@ if(APPLE)
     "${fixtures}/lstrlen.exe" "${opt}" "${llc}" "$<TARGET_OBJECTS:string_service_harness>"
     "$<TARGET_FILE:forge_runtime>" "$<TARGET_FILE:lift_contract>" ${harness_linker})
   set_tests_properties(guest_lstrlen PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 90)
-  add_test(NAME guest_process COMMAND "${Python3_EXECUTABLE}" -B
-    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_process.py" "$<TARGET_FILE:forge>"
-    "${fixtures}" "${opt}" "${llc}" "$<TARGET_FILE:lift_contract>" "$<TARGET_OBJECTS:process_harness>"
-    "$<TARGET_OBJECTS:abi_service_harness>" "$<TARGET_FILE:forge_runtime>" ${harness_linker})
-  set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 120)
+  set(process_products "$<TARGET_FILE:forge>" "${fixtures}" "${opt}" "${llc}" "$<TARGET_FILE:lift_contract>"
+    "$<TARGET_OBJECTS:process_harness>" "$<TARGET_OBJECTS:abi_service_harness>" "$<TARGET_FILE:forge_runtime>" ${harness_linker})
+  set(process_owner "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_process.py")
+  if(FORGE_PRESET MATCHES "^(dev|sanitize|release)$")
+    add_test(NAME guest_process COMMAND ${process_owner} --group=process ${process_products})
+    set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK guest_process
+      SKIP_RETURN_CODE 77 TIMEOUT 95)
+    if(NOT FORGE_PRESET STREQUAL "release")
+      add_test(NAME guest_process_managed COMMAND ${process_owner} --group=managed ${process_products})
+      set_tests_properties(guest_process_managed PROPERTIES FIXTURES_REQUIRED pe_images RESOURCE_LOCK guest_process
+        SKIP_RETURN_CODE 77 TIMEOUT 65)
+    endif()
+  else()
+    add_test(NAME guest_process COMMAND ${process_owner} ${process_products})
+    set_tests_properties(guest_process PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 120)
+  endif()
 endif()

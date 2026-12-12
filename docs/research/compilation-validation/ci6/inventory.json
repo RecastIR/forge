@@ -1,0 +1,10319 @@
+{
+  "observer": "Diagnostic comparison only. Calls are [phase, tool, PE basename, timeout seconds, guest occurrences, status].",
+  "source_sha256": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+  "summary": {
+    "process": {
+      "inspect": 28,
+      "lift": 71,
+      "optimize": 64,
+      "object": 146,
+      "link": 146,
+      "guest": 146,
+      "methods": 27,
+      "launches": 622,
+      "subtests": 162,
+      "batches": 64,
+      "occurrences": 424,
+      "provenance": 3,
+      "verify": 18
+    },
+    "managed": {
+      "provenance": 3,
+      "host": 2,
+      "version": 4,
+      "reference": 2,
+      "inspect": 10,
+      "lift": 29,
+      "verify": 29,
+      "object": 58,
+      "link": 58,
+      "guest": 58,
+      "optimize": 29,
+      "methods": 1,
+      "launches": 282,
+      "subtests": 88,
+      "batches": 29,
+      "occurrences": 206
+    },
+    "retirement_subset": {
+      "inspect": 1,
+      "provenance": 3,
+      "lift": 9,
+      "optimize": 9,
+      "verify": 18,
+      "object": 36,
+      "link": 36,
+      "guest": 36,
+      "methods": 1,
+      "launches": 148,
+      "subtests": 45,
+      "batches": 9,
+      "occurrences": 196
+    },
+    "all": {
+      "inspect": 38,
+      "lift": 100,
+      "optimize": 93,
+      "object": 204,
+      "link": 204,
+      "guest": 204,
+      "methods": 28,
+      "launches": 904,
+      "subtests": 250,
+      "batches": 93,
+      "occurrences": 630,
+      "provenance": 6,
+      "host": 2,
+      "version": 4,
+      "reference": 2,
+      "verify": 47
+    }
+  },
+  "methods": {
+    "test_app_type_argument": {
+      "subtests": [
+        {
+          "image": "crt-app-type-argument",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-app-type-argument",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "crt-app-type-argument",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "__set_app_type"
+              ],
+              [
+                "msvcrt.dll",
+                "_amsg_exit"
+              ]
+            ],
+            "probe_app_type": true,
+            "expected_stderr": "0d0a72756e74696d65206572726f722052363030380d0a2d20417267756d656e742073746f7261676520616c6c6f636174696f6e206661696c65640d0a0d0a72756e74696d65206572726f722052363030380d0a2d20417267756d656e742073746f7261676520616c6c6f636174696f6e206661696c65640d0a"
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "f957b84ccdf73237ec6ae0658508b5e8ae625ab041832bee3e18371892480c47"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "crt-app-type-argument.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-app-type-argument.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_app_type_fatal_routes": {
+      "subtests": [
+        {
+          "variant": "conflict"
+        },
+        {
+          "image": "crt-app-type-fatal-conflict",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-app-type-fatal-conflict",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "variant": "gui"
+        },
+        {
+          "image": "crt-app-type-fatal-gui",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-app-type-fatal-gui",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "variant": "gui-unknown"
+        },
+        {
+          "image": "crt-app-type-fatal-gui-unknown",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-app-type-fatal-gui-unknown",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "variant": "gui-newline"
+        },
+        {
+          "image": "crt-app-type-fatal-gui-newline",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-app-type-fatal-gui-newline",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "crt-app-type-fatal-conflict",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "__set_app_type"
+              ],
+              [
+                "msvcrt.dll",
+                "_amsg_exit"
+              ]
+            ],
+            "expected_stderr": "0d0a72756e74696d65206572726f722052363030380d0a2d20417267756d656e742073746f7261676520616c6c6f636174696f6e206661696c65640d0a"
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "7577a865cc96f76d1ea89f7139a9b65732d7a5239badcd4784a0de4aa71d771c"
+        },
+        {
+          "fixture": "crt-app-type-fatal-gui",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "__set_app_type"
+              ],
+              [
+                "msvcrt.dll",
+                "_amsg_exit"
+              ]
+            ],
+            "expected_stderr": ""
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "8c6a28b34242abde60c6b1fa106d86918ce07125263bd22b98f083c0e1baf419"
+        },
+        {
+          "fixture": "crt-app-type-fatal-gui-unknown",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "__set_app_type"
+              ],
+              [
+                "msvcrt.dll",
+                "_amsg_exit"
+              ]
+            ],
+            "expected_stderr": ""
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "7577a865cc96f76d1ea89f7139a9b65732d7a5239badcd4784a0de4aa71d771c"
+        },
+        {
+          "fixture": "crt-app-type-fatal-gui-newline",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "__set_app_type"
+              ],
+              [
+                "msvcrt.dll",
+                "_amsg_exit"
+              ]
+            ],
+            "expected_stderr": ""
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "7577a865cc96f76d1ea89f7139a9b65732d7a5239badcd4784a0de4aa71d771c"
+        }
+      ],
+      "operations": {
+        "inspect": 4,
+        "lift": 4,
+        "optimize": 4,
+        "object": 8,
+        "link": 8,
+        "guest": 8
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "crt-app-type-fatal-conflict.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-app-type-fatal-conflict.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "crt-app-type-fatal-gui.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-app-type-fatal-gui.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "crt-app-type-fatal-gui-unknown.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-app-type-fatal-gui-unknown.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "crt-app-type-fatal-gui-newline.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-app-type-fatal-gui-newline.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_atomic_access_contract": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "atomic_readonly",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "atomic_readonly",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "atomic_unaligned",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "atomic_unaligned",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "atomic_readonly",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "eefdf005ddc5e8b59e990e39ea8f286c14cc15187fdb968510d3884d0b46df96"
+        },
+        {
+          "fixture": "stack",
+          "entry": "atomic_unaligned",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "35061440ca978f5b1bba40ab5054bf9a8b5de6dc1474da2aaeaf07cd926b9764"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_atomic_backing_alignment": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "atomic_readonly",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "atomic_readonly",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "atomic_readonly",
+          "options": {
+            "atomic_backing": true
+          },
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "554d0f1e28ca58636c5a1194e32ff9b7bde266c6802281ebdf7d5b2ba9d1ef67"
+        }
+      ],
+      "operations": {
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ]
+      ]
+    },
+    "test_bounded_table_calls": {
+      "subtests": [
+        {
+          "image": "executable-forward-call",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-forward-call",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-bounded-call",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-bounded-call",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-forward-call",
+          "entry": null,
+          "options": {
+            "base": 268435456,
+            "imports": [
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        },
+        {
+          "fixture": "executable-bounded-call",
+          "entry": null,
+          "options": {
+            "base": 268435456
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        }
+      ],
+      "operations": {
+        "inspect": 2,
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-forward-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-forward-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "executable-bounded-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-bounded-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_cmp16mi_read_boundaries": {
+      "subtests": [
+        {
+          "image": "adjacent.exe",
+          "entry": "compare_at",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "compare_at",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "adjacent.exe",
+          "entry": "compare_at",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ],
+            "probe": true
+          },
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cases_sha256": "3b40d3743b3d7b3d5cb0426e5bf1306d6dde0d671cdc6c7f9ead1619cb7fa160"
+        }
+      ],
+      "operations": {
+        "inspect": 2,
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-cmp16mi.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          6,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          6,
+          0
+        ]
+      ]
+    },
+    "test_critical_section_checkpoints": {
+      "subtests": [
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "critical-section",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "critical-section",
+          "entry": null,
+          "options": {
+            "base": null,
+            "imports": [
+              [
+                "kernel32.dll",
+                "InitializeCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "EnterCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "LeaveCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "DeleteCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "msvcrt.dll",
+                "_initterm"
+              ]
+            ],
+            "section_mode": "run"
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "0e0f07c6dbcc19a288ed2360d3b6370c916e7da8c8f8bb14ab8d0b2d59729066"
+        },
+        {
+          "fixture": "critical-section",
+          "entry": null,
+          "options": {
+            "base": 6442450944,
+            "imports": [
+              [
+                "kernel32.dll",
+                "InitializeCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "EnterCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "LeaveCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "DeleteCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "msvcrt.dll",
+                "_initterm"
+              ]
+            ],
+            "section_mode": "run"
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "0e0f07c6dbcc19a288ed2360d3b6370c916e7da8c8f8bb14ab8d0b2d59729066"
+        },
+        {
+          "fixture": "critical-section",
+          "entry": null,
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "InitializeCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "EnterCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "LeaveCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "DeleteCriticalSection"
+              ],
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "msvcrt.dll",
+                "_initterm"
+              ]
+            ],
+            "section_mode": "section-contention"
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "12011417955e64a6a3232a93f1c2e6f59a34c92048bea542f9823c5726e5f679"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 3,
+        "optimize": 3,
+        "object": 6,
+        "link": 6,
+        "guest": 6
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "critical-section.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "critical-section.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "critical-section.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "critical-section.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_dynamic_memcpy": {
+      "subtests": [
+        {
+          "image": "crt-service-buffers.exe",
+          "entry": "copy_four",
+          "mode": "process.ll"
+        },
+        {
+          "image": "crt-service-buffers.exe",
+          "entry": "copy_four",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "crt-service-buffers.exe",
+          "entry": "copy_four",
+          "options": {
+            "imports": [
+              [
+                "msvcrt.dll",
+                "memcpy"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "409715d60fed3c805b246116a581710e91ea8ff9c8d806fef918c82859ae4bbf"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "crt-service-buffers.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "crt-service-buffers.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ]
+      ]
+    },
+    "test_generalized_service_abi": {
+      "subtests": [
+        {
+          "image": "service-abi",
+          "entry": "six",
+          "mode": "process.ll"
+        },
+        {
+          "image": "service-abi",
+          "entry": "six",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "service-abi",
+          "entry": "write_call",
+          "mode": "process.ll"
+        },
+        {
+          "image": "service-abi",
+          "entry": "write_call",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "service-abi",
+          "entry": "six",
+          "options": {
+            "imports": [
+              [
+                "forgeabi.dll",
+                "Six"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "1a3c5a6034d097c0c64b22a2c6c79088300ae8ee59d6021e1ead99742f9fa396"
+        },
+        {
+          "fixture": "service-abi",
+          "entry": "write_call",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "forgeabi.dll",
+                "WriteProbe"
+              ]
+            ],
+            "probe": true
+          },
+          "ids": [
+            0,
+            1,
+            2
+          ],
+          "cases_sha256": "0a5eb727f3cae5a92fe565e23966b2dac373858d4ce17bccab63dcda838138a1"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "service-abi.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "service-abi.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "service-abi.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          3,
+          0
+        ]
+      ]
+    },
+    "test_header_entry": {
+      "subtests": [
+        {
+          "image": "add",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "add",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "add",
+          "entry": null,
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2
+          ],
+          "cases_sha256": "ee87db8728340b255110fd98df0b636a5bb3a0eef914101bec146c4e8415630c"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 2,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "add.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "add.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "add.exe",
+          10,
+          0,
+          1
+        ]
+      ]
+    },
+    "test_import_tail_activation": {
+      "subtests": [
+        {
+          "image": "executable-import-tail",
+          "entry": "unbalanced",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-import-tail",
+          "entry": "unbalanced",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-import-tail",
+          "entry": "clobber",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-import-tail",
+          "entry": "clobber",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-import-tail",
+          "entry": "failed_adapter_caller",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-import-tail",
+          "entry": "failed_adapter_caller",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-import-tail",
+          "entry": "unbalanced",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ]
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "626f402aee15f986e9f3271e9f9c56144c1e2760da02faebb6315ee0a0fb082f"
+        },
+        {
+          "fixture": "executable-import-tail",
+          "entry": "clobber",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ]
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "add74e93575aa7518a4b18ca0ef68f135072aec64e2876fc00416b6b30066a72"
+        },
+        {
+          "fixture": "executable-import-tail",
+          "entry": "failed_adapter_caller",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ],
+            "probe": true,
+            "fail_get": true
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "54ccb82795401a14890bdb6c103d9b2bd43be27d564e12ea0b7504848ecd4332"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 3,
+        "optimize": 3,
+        "object": 6,
+        "link": 6,
+        "guest": 6
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-import-tail.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-import-tail.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-import-tail.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-import-tail.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_memory_event_qualification": {
+      "subtests": [
+        {
+          "memory_reference": "independent"
+        },
+        {
+          "memory_family": "scalar-faults",
+          "memory_group": "load32"
+        },
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "scalar-faults",
+          "memory_group": "write32-readonly"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "exact-width",
+          "memory_group": "width-1"
+        },
+        {
+          "image": "stack",
+          "entry": "access_b",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "access_b",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "exact-width",
+          "memory_group": "width-2"
+        },
+        {
+          "image": "stack",
+          "entry": "access_w",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "access_w",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "exact-width",
+          "memory_group": "width-4"
+        },
+        {
+          "image": "stack",
+          "entry": "access_l",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "access_l",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "exact-width",
+          "memory_group": "width-8"
+        },
+        {
+          "image": "stack",
+          "entry": "access_q",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "access_q",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "prior-store",
+          "memory_group": "observed"
+        },
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "prior-store",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "rep-progress",
+          "memory_group": "up-observed"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "rep-progress",
+          "memory_group": "up-public-control"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "rep-progress",
+          "memory_group": "down-observed"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "rep-progress",
+          "memory_group": "down-public-control"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "crossing-rejection",
+          "memory_group": "load32"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "load32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "load32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "crossing-rejection",
+          "memory_group": "store-rejection"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-and32mi",
+          "memory_group": "observed"
+        },
+        {
+          "image": "image",
+          "entry": "memory_and32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_and32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-and32mi",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "image",
+          "entry": "memory_and32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_and32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-and32mi",
+          "memory_group": "crossing"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_and32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_and32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mr",
+          "memory_group": "observed"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mr",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mr",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mr",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mr",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mr",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mr",
+          "memory_group": "crossing"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp32mr",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp32mr",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mi",
+          "memory_group": "observed"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mi",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp32mi",
+          "memory_group": "crossing"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp32mi",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp32mi",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp64mi32",
+          "memory_group": "observed"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp64mi32",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-cmp64mi32",
+          "memory_group": "crossing"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_cmp64mi32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-or32rm",
+          "memory_group": "observed"
+        },
+        {
+          "image": "image",
+          "entry": "memory_or32rm",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_or32rm",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-or32rm",
+          "memory_group": "public-control"
+        },
+        {
+          "image": "image",
+          "entry": "memory_or32rm",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "memory_or32rm",
+          "mode": "process.o2.ll"
+        },
+        {
+          "memory_family": "memory-or32rm",
+          "memory_group": "crossing"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_or32rm",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "memory_or32rm",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "image",
+          "entry": "load32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "first",
+            "second",
+            "last-permitted",
+            "later-byte-unmapped",
+            "first-byte-unmapped",
+            "extent-overflow"
+          ],
+          "cases_sha256": "c388578324bde1f44571604da7ec2b24b3a2dfa2ed9d7f07100bf11acaafc96c"
+        },
+        {
+          "fixture": "image",
+          "entry": "write32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "readonly"
+          ],
+          "cases_sha256": "b1a7520f38e1ffbd0ec6955f1e207ee3d9755335d923fcb4d078acd8b7af0f55"
+        },
+        {
+          "fixture": "stack",
+          "entry": "access_b",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "offset-0",
+            "offset-1"
+          ],
+          "cases_sha256": "f1bf4c9d26849afed626017457d0e4c9e6f74155f354bb0d260a511e1cb7e1d6"
+        },
+        {
+          "fixture": "stack",
+          "entry": "access_w",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "offset-0",
+            "offset-1"
+          ],
+          "cases_sha256": "ee6095e1b555af7f0fa062184c751124d6ad6f68131b3eda6b242f0b37f9b18b"
+        },
+        {
+          "fixture": "stack",
+          "entry": "access_l",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "offset-0",
+            "offset-1"
+          ],
+          "cases_sha256": "fec88301b45a8e1107d93b26be3c38552c852877c02ebc9840ddd45997b27d0a"
+        },
+        {
+          "fixture": "stack",
+          "entry": "access_q",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "offset-0",
+            "offset-1"
+          ],
+          "cases_sha256": "c37e3ab776f13317196ca64d67204d4f8a2800e862a1f491dc7829afc52aa3c4"
+        },
+        {
+          "fixture": "stack",
+          "entry": "store_then_load",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "success-0",
+            "unmapped-0",
+            "protected-return-0",
+            "uninitialized-0",
+            "success-8877388612",
+            "unmapped-8877388612",
+            "protected-return-8877388612",
+            "uninitialized-8877388612"
+          ],
+          "cases_sha256": "5967f62d1d6e16fcf201cf766da5af2609156180c2a03ef1f66489bd5ce0820b"
+        },
+        {
+          "fixture": "stack",
+          "entry": "store_then_load",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "success",
+            "unmapped"
+          ],
+          "cases_sha256": "1acbb3211970acdcc7632a2603d39ae8f37c762a00937b66622b8705fb24bad4"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_to_address",
+          "options": {
+            "observe": "repeat"
+          },
+          "ids": [
+            "partial",
+            "zero-count"
+          ],
+          "cases_sha256": "9df200f3b1528798aa30b185f24ca934beeed0ce887a29bebed6661fdedcc17a"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_to_address",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "partial",
+            "zero-count"
+          ],
+          "cases_sha256": "78bd35b771d77babe03f3fd73ec111c824c96fcb31b187a1d1aeafd8a8a4beed"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_down_to_address",
+          "options": {
+            "observe": "repeat"
+          },
+          "ids": [
+            "partial",
+            "zero-count"
+          ],
+          "cases_sha256": "3266dde7d398b82ee61de59e0fb49f2ae012594e8da33416d7bc0fe43c7e4fa7"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_down_to_address",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "partial",
+            "zero-count"
+          ],
+          "cases_sha256": "01ee37527680c36cac3c231d8aa4bb01543ace4aa01c84fe468de1589324b704"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "load32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "left",
+            "right",
+            "fully-accessible-crossing",
+            "later-byte-unmapped"
+          ],
+          "cases_sha256": "434f82c14a3734b1b83af20377f7c98656879ec06171c962b77481a135b22c96"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "write32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "fully-accessible-crossing"
+          ],
+          "cases_sha256": "180dba3a0b306d74c116c431bbe53cc3a1c0f117a25d12304b32a7889be0720a"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_and32mi",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+          ],
+          "cases_sha256": "8599d3a90d6d471bd98ac057a7421f44027cfe36c0a58c8b1c2b718247247ea3"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_and32mi",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "stack",
+            "unmapped"
+          ],
+          "cases_sha256": "f4043fbcb92edeb587074bcc69e93c4649eb8af2d13f646480f9f960f81d6b95"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "memory_and32mi",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "accessible-crossing"
+          ],
+          "cases_sha256": "f0428d1747d2d9343e550eeb698883b0d4c45cf80a866fc59df595cb45e91331"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp32mr",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+          ],
+          "cases_sha256": "3c9e55129e625d2a692c88702a2bea743c5ae80f3769dfce19214fe9f712dd48"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp32mr",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "stack",
+            "unmapped"
+          ],
+          "cases_sha256": "668a0a0ac62d7c9002ae50c95ddd8b032e52ebb81fd9f4eb0144a186b6027fa4"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "memory_cmp32mr",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "accessible-crossing"
+          ],
+          "cases_sha256": "f0428d1747d2d9343e550eeb698883b0d4c45cf80a866fc59df595cb45e91331"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp32mi",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+          ],
+          "cases_sha256": "3c9e55129e625d2a692c88702a2bea743c5ae80f3769dfce19214fe9f712dd48"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp32mi",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "stack",
+            "unmapped"
+          ],
+          "cases_sha256": "668a0a0ac62d7c9002ae50c95ddd8b032e52ebb81fd9f4eb0144a186b6027fa4"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "memory_cmp32mi",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "accessible-crossing"
+          ],
+          "cases_sha256": "f0428d1747d2d9343e550eeb698883b0d4c45cf80a866fc59df595cb45e91331"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp64mi32",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+          ],
+          "cases_sha256": "f792f8b2544499df1ea26afeff53dc2fe5fe768c24e6d19579a56647655c4c9c"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_cmp64mi32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "stack",
+            "unmapped"
+          ],
+          "cases_sha256": "668a0a0ac62d7c9002ae50c95ddd8b032e52ebb81fd9f4eb0144a186b6027fa4"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "memory_cmp64mi32",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "accessible-crossing"
+          ],
+          "cases_sha256": "f0428d1747d2d9343e550eeb698883b0d4c45cf80a866fc59df595cb45e91331"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_or32rm",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            "stack",
+            "image",
+            "readonly",
+            "unmapped",
+            "overflow",
+            "protected-return",
+            "uninitialized",
+            "later-uninitialized",
+            "later-unmapped",
+            "stack-boundary"
+          ],
+          "cases_sha256": "932847e693997a63e4c954d37e52bc01aee7956f518d6848e9f03b9ad2f77031"
+        },
+        {
+          "fixture": "image",
+          "entry": "memory_or32rm",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "stack",
+            "unmapped"
+          ],
+          "cases_sha256": "3bb06b0e5007247163c7a1d3b62affe0e0405c1809825b88e4e54a030e565703"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "memory_or32rm",
+          "options": {
+            "observe": null
+          },
+          "ids": [
+            "accessible-crossing"
+          ],
+          "cases_sha256": "f0428d1747d2d9343e550eeb698883b0d4c45cf80a866fc59df595cb45e91331"
+        }
+      ],
+      "operations": {
+        "provenance": 3,
+        "host": 2,
+        "version": 4,
+        "reference": 2,
+        "inspect": 10,
+        "lift": 29,
+        "verify": 29,
+        "object": 58,
+        "link": 58,
+        "guest": 58,
+        "optimize": 29
+      },
+      "calls": [
+        [
+          "provenance",
+          "git",
+          null,
+          null,
+          0,
+          0
+        ],
+        [
+          "provenance",
+          "git",
+          null,
+          null,
+          0,
+          0
+        ],
+        [
+          "provenance",
+          "git",
+          null,
+          null,
+          0,
+          0
+        ],
+        [
+          "host",
+          "uname",
+          null,
+          null,
+          0,
+          0
+        ],
+        [
+          "host",
+          "file",
+          null,
+          null,
+          0,
+          0
+        ],
+        [
+          "version",
+          "llvm-readobj",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "reference",
+          "llvm-readobj",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "reference",
+          "llvm-readobj",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "version",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "version",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "version",
+          "xcrun",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          6,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          6,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          10,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_native_fault_retirement": {
+      "subtests": [
+        {
+          "root": "direct"
+        },
+        {
+          "root": "direct",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "direct",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "direct",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "direct",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "before_call"
+        },
+        {
+          "root": "before_call",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "before_call",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "before_call",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "before_call",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "indirect"
+        },
+        {
+          "root": "indirect",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "indirect",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "indirect",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "indirect",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "runtime"
+        },
+        {
+          "root": "runtime",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "runtime",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "runtime",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "runtime",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "runtime_then_fault"
+        },
+        {
+          "root": "runtime_then_fault",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "runtime_then_fault",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "runtime_then_fault",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "runtime_then_fault",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "callback"
+        },
+        {
+          "root": "callback",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "callback",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "callback",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "callback",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "repeat"
+        },
+        {
+          "root": "repeat",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "repeat",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "repeat",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "repeat",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "repeat_down"
+        },
+        {
+          "root": "repeat_down",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "repeat_down",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "repeat_down",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "repeat_down",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        },
+        {
+          "root": "exit_root"
+        },
+        {
+          "root": "exit_root",
+          "variant": "retirement.ll",
+          "traced": false
+        },
+        {
+          "root": "exit_root",
+          "variant": "retirement.ll",
+          "traced": true
+        },
+        {
+          "root": "exit_root",
+          "variant": "retirement.o2.ll",
+          "traced": false
+        },
+        {
+          "root": "exit_root",
+          "variant": "retirement.o2.ll",
+          "traced": true
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "direct",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "cases_sha256": "a38a988a62f689782f80c0b69466127752e5b2772e90ffbc018c37f0bda0755f"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "before_call",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "64cfd071b9c584423f49b164a9fe738a5fe4382721b4de64aaa0fb4de3808747"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "indirect",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "cases_sha256": "a38a988a62f689782f80c0b69466127752e5b2772e90ffbc018c37f0bda0755f"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "runtime",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "8f79d4f591570b32d9cacf179e6087a5a183cfc2961a2dfce7af940aca5dcc41"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "runtime_then_fault",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "8f79d4f591570b32d9cacf179e6087a5a183cfc2961a2dfce7af940aca5dcc41"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "callback",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "a9535c0cae7621c67abce58440ff9fdba0267253d93a676ecd776004e1bf4e5a"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "repeat",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "39a2ff9928b7b67fda2bc6dffb45ecc6a19c1aa8d062cce6b46a0160dbaaae2b"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "repeat_down",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cases_sha256": "c7dc96dbd3b939c43e8771da0e0d860e2ef0dabaccf2856b60cc25b87e4de1bd"
+        },
+        {
+          "fixture": "executable-execution-retirement.exe",
+          "entry": "exit_root",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2
+          ],
+          "cases_sha256": "a11d5e291d4cb88f6357221e06c7c01795d13c3f0467b4754fc8d3da42de6e3f"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "provenance": 3,
+        "lift": 9,
+        "optimize": 9,
+        "verify": 18,
+        "object": 36,
+        "link": 36,
+        "guest": 36
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "provenance",
+          "git",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "provenance",
+          "git",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "provenance",
+          "git",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          5,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-execution-retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.trace.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "verify",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "retirement.o2.trace.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "retirement.o2.trace.exe",
+          null,
+          30,
+          3,
+          0
+        ]
+      ]
+    },
+    "test_persistent_cursor_occurrences": {
+      "subtests": [
+        {
+          "image": "executable-cursor-call",
+          "entry": "check",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-cursor-call",
+          "entry": "check",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-cursor-call",
+          "entry": "check",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-cursor-call",
+          "entry": "check",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-cursor-call",
+          "entry": "check",
+          "options": {
+            "base": 5368709120
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        },
+        {
+          "fixture": "executable-cursor-call",
+          "entry": "check",
+          "options": {
+            "base": 6442450944
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-cursor-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-cursor-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-cursor-call.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_pointer_service_and_fault_order": {
+      "subtests": [
+        {
+          "image": "lstrlen",
+          "entry": "string_length",
+          "mode": "process.ll"
+        },
+        {
+          "image": "lstrlen",
+          "entry": "string_length",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "lstrlen",
+          "entry": "string_length",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "lstrlenA"
+              ]
+            ],
+            "probe": true
+          },
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "28bd7af3336fdbf9b81850906c68b591ae96e06c51429fd832cc5eaacf77e62f"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "lstrlen.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "lstrlen.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ]
+      ]
+    },
+    "test_rebased_writable_alias": {
+      "subtests": [
+        {
+          "image": "image",
+          "entry": "update_alias",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "update_alias",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "image",
+          "entry": "update_alias",
+          "options": {
+            "base": 268435456
+          },
+          "ids": [
+            0,
+            1,
+            2
+          ],
+          "cases_sha256": "be0aada09aa01e801ffa5aeccb46a8096187002da9a052fd54225c074b56b005"
+        }
+      ],
+      "operations": {
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          3,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          3,
+          0
+        ]
+      ]
+    },
+    "test_repeated_store_after_void_service": {
+      "subtests": [
+        {
+          "image": "service-abi",
+          "entry": "repeat_after_void",
+          "mode": "process.ll"
+        },
+        {
+          "image": "service-abi",
+          "entry": "repeat_after_void",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "service-abi",
+          "entry": "repeat_after_void",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b7fda33e0f14f4cc4ce04446cf6a67d60206644acc80ecf7a9c5e34c4c82d815"
+        }
+      ],
+      "operations": {
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "service-abi.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_repeated_store_partial_fault": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "repeat_to_address",
+          "options": {
+            "observe": "repeat"
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "f9bb57bd30b2b4dd6c37125d0fe4c98c6c9313a3b9a9eb476ea3900e6210501f"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_down_to_address",
+          "options": {
+            "observe": "repeat"
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "3950339be930d6647a890cc6df2aa769c0a10beb4156a9b57927a2fbcbf66ad6"
+        }
+      ],
+      "operations": {
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_repeated_store_zero_count": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_to_address",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "repeat_down_to_address",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "repeat_to_address",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "a32f1b6bc9238c0d4bcabbda44c347d08645461b8602957ecea04f3f602617b6"
+        },
+        {
+          "fixture": "stack",
+          "entry": "repeat_down_to_address",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "a32f1b6bc9238c0d4bcabbda44c347d08645461b8602957ecea04f3f602617b6"
+        }
+      ],
+      "operations": {
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_return_slot_continuations": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "tail_nine",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "tail_nine",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "recursive-continuation",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "recursive-continuation",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "tail_nine",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "2f32108fd748b63fad245c68e70ef049ef952724eaa2c0d8c3ec1397dc3be4a6"
+        },
+        {
+          "fixture": "recursive-continuation",
+          "entry": null,
+          "options": {},
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "839581e8c16e570467fddec19061af49e28b940bbbb92f2281f9e33e39ae9696"
+        }
+      ],
+      "operations": {
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4,
+        "inspect": 1
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "recursive-continuation.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "recursive-continuation.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_scalar_crosses_image_intervals": {
+      "subtests": [
+        {
+          "image": "adjacent.exe",
+          "entry": "load32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "load32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "update",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "update",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "update",
+          "mode": "process.ll"
+        },
+        {
+          "image": "adjacent.exe",
+          "entry": "update",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "adjacent.exe",
+          "entry": "load32",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "434f82c14a3734b1b83af20377f7c98656879ec06171c962b77481a135b22c96"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "write32",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "5e82a484720cb67b8ec00cd89eda810b65393d4d276055a2c50598eb4814afcf"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "update",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "2a692585eeb9c12ab49e15ed2e62b19747bc14a73b7013c3027be8f720d284f4"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "write32",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "62e24d871cf9e2171c78528d719d20a6e38357239e81058ca87c1bee17475245"
+        },
+        {
+          "fixture": "adjacent.exe",
+          "entry": "update",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "41d23a7c1b296032a50223f6443f0f6a5b9e776ca1ffe2618e3da16778751d57"
+        }
+      ],
+      "operations": {
+        "inspect": 5,
+        "lift": 5,
+        "optimize": 5,
+        "object": 10,
+        "link": 10,
+        "guest": 10
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "inspect",
+          "forge",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "adjacent.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_scalar_faults": {
+      "subtests": [
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "image",
+          "entry": "load32",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "ca38ddb0b079b7d8e7382c0bd6b21e2295a061dba94f0489aaba2787248b5d5f"
+        },
+        {
+          "fixture": "image",
+          "entry": "write32",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "a51c1830da040464f3957fe4617e24e64ffc2cf57d2652b39a211545eba49773"
+        }
+      ],
+      "operations": {
+        "lift": 2,
+        "optimize": 2,
+        "object": 4,
+        "link": 4,
+        "guest": 4
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_scalar_stack_boundaries": {
+      "subtests": [
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "load32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "write32",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "image",
+          "entry": "update",
+          "mode": "process.ll"
+        },
+        {
+          "image": "image",
+          "entry": "update",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "scalar_boundary_prefix",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "scalar_boundary_prefix",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "image",
+          "entry": "load32",
+          "options": {},
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "4856a9f693c4f7b62dcef32f11e6b020b430e250572f00240fbcef0712925b90"
+        },
+        {
+          "fixture": "image",
+          "entry": "write32",
+          "options": {},
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "c07ceecf1e4d8df8a1f3628ff7c4724f0c48c34dca1ae80783839d20dc73b701"
+        },
+        {
+          "fixture": "image",
+          "entry": "update",
+          "options": {},
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "d55d93c504c0d2bb1305fdf1e8e7d769b409cb1ef549f9316c69c9b1fefed89e"
+        },
+        {
+          "fixture": "stack",
+          "entry": "scalar_boundary_prefix",
+          "options": {},
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "cases_sha256": "5d4f6a4e5d0da2c6d83c48fb89d88484a52dea7387de08d9bfb1c97ccbc131a4"
+        }
+      ],
+      "operations": {
+        "lift": 4,
+        "optimize": 4,
+        "object": 8,
+        "link": 8,
+        "guest": 8
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "image.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          8,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          8,
+          0
+        ]
+      ]
+    },
+    "test_stack_guard_and_service_failures": {
+      "subtests": [
+        {
+          "image": "checked-memory",
+          "entry": "guard_then_service",
+          "mode": "process.ll"
+        },
+        {
+          "image": "checked-memory",
+          "entry": "guard_then_service",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "checked-memory",
+          "entry": "guard_then_service",
+          "mode": "process.ll"
+        },
+        {
+          "image": "checked-memory",
+          "entry": "guard_then_service",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "call_misaligned",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "call_misaligned",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "call_bad_teardown",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "call_bad_teardown",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "checked-memory",
+          "entry": "guard_then_service",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ],
+            "probe": true
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "84de9e84681157402e82d2687e7d689bccbd0a5f8ff6e1fd05b318046056647e"
+        },
+        {
+          "fixture": "checked-memory",
+          "entry": "guard_then_service",
+          "options": {
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ],
+            "probe": true,
+            "fail_get": true
+          },
+          "ids": [
+            0
+          ],
+          "cases_sha256": "cbf38e556e8ce4a28486516b8e0b5b9fdf630285cbfb0f9e65ce2bdedc988a87"
+        },
+        {
+          "fixture": "stack",
+          "entry": "call_misaligned",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "add74e93575aa7518a4b18ca0ef68f135072aec64e2876fc00416b6b30066a72"
+        },
+        {
+          "fixture": "stack",
+          "entry": "call_bad_teardown",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "626f402aee15f986e9f3271e9f9c56144c1e2760da02faebb6315ee0a0fb082f"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 4,
+        "optimize": 4,
+        "object": 8,
+        "link": 8,
+        "guest": 8
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "checked-memory.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "checked-memory.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "checked-memory.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_store_then_faulting_load": {
+      "subtests": [
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.ll"
+        },
+        {
+          "image": "stack",
+          "entry": "store_then_load",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "stack",
+          "entry": "store_then_load",
+          "options": {
+            "observe": "store"
+          },
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cases_sha256": "84a2b0de04912279d80935588c8d5ad4581265ffb1cc5ce3770e984968e4c5a4"
+        }
+      ],
+      "operations": {
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "lift",
+          "lift_contract",
+          "stack.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          4,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          4,
+          0
+        ]
+      ]
+    },
+    "test_tail_transfers": {
+      "subtests": [
+        {
+          "image": "executable-tail-jump",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": null,
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_register",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_register",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "nested_clobber",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "nested_clobber",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_stack",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_stack",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "pivot",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "pivot",
+          "mode": "process.o2.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_memory",
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-tail-jump",
+          "entry": "bad_memory",
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-tail-jump",
+          "entry": null,
+          "options": {
+            "base": 268435456,
+            "imports": [
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        },
+        {
+          "fixture": "executable-tail-jump",
+          "entry": "bad_register",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "add74e93575aa7518a4b18ca0ef68f135072aec64e2876fc00416b6b30066a72"
+        },
+        {
+          "fixture": "executable-tail-jump",
+          "entry": "nested_clobber",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "add74e93575aa7518a4b18ca0ef68f135072aec64e2876fc00416b6b30066a72"
+        },
+        {
+          "fixture": "executable-tail-jump",
+          "entry": "bad_stack",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "626f402aee15f986e9f3271e9f9c56144c1e2760da02faebb6315ee0a0fb082f"
+        },
+        {
+          "fixture": "executable-tail-jump",
+          "entry": "pivot",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "add74e93575aa7518a4b18ca0ef68f135072aec64e2876fc00416b6b30066a72"
+        },
+        {
+          "fixture": "executable-tail-jump",
+          "entry": "bad_memory",
+          "options": {},
+          "ids": [
+            0
+          ],
+          "cases_sha256": "0812eeffb81a5954bf53b1b26513598014f598d2e509dc5d6a1695de7bda0370"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 6,
+        "optimize": 6,
+        "object": 12,
+        "link": 12,
+        "guest": 12
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-tail-jump.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          1,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          1,
+          0
+        ]
+      ]
+    },
+    "test_virtual_protect": {
+      "subtests": [
+        {
+          "image": "executable-virtual-protect",
+          "entry": null,
+          "mode": "process.ll"
+        },
+        {
+          "image": "executable-virtual-protect",
+          "entry": null,
+          "mode": "process.o2.ll"
+        }
+      ],
+      "batches": [
+        {
+          "fixture": "executable-virtual-protect",
+          "entry": null,
+          "options": {
+            "base": 268435456,
+            "imports": [
+              [
+                "kernel32.dll",
+                "GetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "SetLastError"
+              ],
+              [
+                "kernel32.dll",
+                "VirtualProtect"
+              ]
+            ]
+          },
+          "ids": [
+            0,
+            1
+          ],
+          "cases_sha256": "b45239e5dbd5b20379a10006eccc3034624f3d60eee235ed5804e9de93b954c8"
+        }
+      ],
+      "operations": {
+        "inspect": 1,
+        "lift": 1,
+        "optimize": 1,
+        "object": 2,
+        "link": 2,
+        "guest": 2
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "executable-virtual-protect.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "executable-virtual-protect.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "optimize",
+          "opt",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.exe",
+          null,
+          30,
+          2,
+          0
+        ],
+        [
+          "object",
+          "llc",
+          null,
+          30,
+          0,
+          0
+        ],
+        [
+          "link",
+          "xcrun",
+          "process.o2.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "guest",
+          "process.o2.exe",
+          null,
+          30,
+          2,
+          0
+        ]
+      ]
+    },
+    "test_writable_code_is_not_emitted": {
+      "subtests": [
+        {
+          "root": "call_callee"
+        },
+        {
+          "root": "call_leaf"
+        },
+        {
+          "root": "wc_root"
+        }
+      ],
+      "batches": [],
+      "operations": {
+        "inspect": 1,
+        "lift": 6
+      },
+      "calls": [
+        [
+          "inspect",
+          "forge",
+          "writable-code.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          10,
+          0,
+          1
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          10,
+          0,
+          1
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          30,
+          0,
+          0
+        ],
+        [
+          "lift",
+          "lift_contract",
+          "writable-code.exe",
+          10,
+          0,
+          1
+        ]
+      ]
+    }
+  }
+}

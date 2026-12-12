@@ -289,6 +289,7 @@ class BuildConfig(BuildCase):
 
     def test_native_qualification_evidence(self):
         self.invoke(sys.executable, "-B", SOURCE / "tests/integration/test_qualify_native_ctest.py")
+        self.invoke(sys.executable, "-B", SOURCE / "tests/integration/test_process_inventory.py")
 
     @unittest.skipUnless(sys.platform == "darwin" and platform.machine() == "arm64", "requires native Apple Silicon")
     def test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo(self):

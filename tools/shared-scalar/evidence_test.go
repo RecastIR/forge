@@ -181,6 +181,60 @@ func TestExactCommandCoverageAndConfiguration(t *testing.T) {
 	}
 }
 
+func TestDarwinPlanUsesSelectedAppleHeaders(t *testing.T) {
+	output, e := testCommandEvidence(t)
+	e.GOOS, e.GOARCH, e.NativeTarget = "darwin", "arm64", armTarget
+	sdk := "/selected/MacOSX26.5.sdk"
+	header := sdk + "/usr/include/c++/v1"
+	writeTestFile(t, output, "logs/sdk-path.stdout", sdk+"\n")
+	if _, err := experimentPlan(e, output); err == nil {
+		t.Fatal("Darwin plan accepted missing Apple include evidence")
+	}
+	searchPath := "logs/apple-cxx-header-search.stderr"
+	for _, directory := range []string{"/unrelated/include/c++/v1", "/tools/include"} {
+		writeTestFile(t, output, searchPath, "#include <...> search starts here:\n "+directory+"\nEnd of search list.\n")
+		if _, err := experimentPlan(e, output); err == nil {
+			t.Fatalf("Darwin plan accepted incompatible include evidence: %s", directory)
+		}
+	}
+	writeTestFile(t, output, searchPath, "#include <...> search starts here:\n "+header+"\n "+sdk+"/usr/include\nEnd of search list.\n")
+	plan, err := experimentPlan(e, output)
+	if err != nil {
+		t.Fatal(err)
+	}
+	commands := make(map[string][]string, len(plan))
+	for _, item := range plan {
+		commands[item.id] = item.argv
+	}
+	prefix := []string{"/tools/clang++", "-nostdinc++", "-isystem", header, "-std=c++20"}
+	environment := append(append([]string{}, prefix...), "--target="+armTarget, "-isysroot", sdk,
+		"-dM", "-E", "-x", "c++", "-include", "version", "/dev/null")
+	if !reflect.DeepEqual(commands["cxx-environment"], environment) {
+		t.Fatalf("unexpected C++ environment command: %v", commands["cxx-environment"])
+	}
+	for _, configuration := range []string{"O0", "O2"} {
+		build := filepath.Join(e.Output, configuration, "native")
+		for _, source := range []string{"native", "helpers"} {
+			id := configuration + "-" + source
+			input := filepath.Join(e.Output, "sources", fixtureDir, source+".cpp")
+			flags := append(append([]string{}, prefix...), "-pthread", "-Wall", "-Wextra", "-Werror",
+				"-"+configuration, "--target="+armTarget, "-isysroot", sdk)
+			compile := append(append([]string{}, flags...), "-c", input, "-o", filepath.Join(build, source+".o"))
+			ir := append(append([]string{}, flags...), "-S", "-emit-llvm", input, "-o", filepath.Join(build, source+".ll"))
+			if !reflect.DeepEqual(commands[id+"-compile"], compile) || !reflect.DeepEqual(commands[id+"-ir"], ir) {
+				t.Fatalf("unexpected C++ commands for %s: %v %v", id, commands[id+"-compile"], commands[id+"-ir"])
+			}
+		}
+		link := []string{"/tools/link-driver", "--target=" + armTarget, "--ld-path=/tools/linker", "-pthread",
+			"-isysroot", sdk, filepath.Join(build, "native.o"), filepath.Join(build, "helpers.o"),
+			filepath.Join(build, "atomic-access.o"), "-o", filepath.Join(build, "experiment")}
+		if !reflect.DeepEqual(commands[configuration+"-link"], link) ||
+			!reflect.DeepEqual(commands[configuration+"-link-plan"], append(link, "-###")) {
+			t.Fatalf("unexpected link commands in %s", configuration)
+		}
+	}
+}
+
 func TestToolVersionsRejectUnpinnedOrPartialIdentity(t *testing.T) {
 	output, e := testCommandEvidence(t)
 	for _, tool := range e.Tools {

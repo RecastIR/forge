@@ -235,7 +235,9 @@ class ReplayTests(LocalTest):
                 Path(f"{prefix}.stderr").write_bytes(result.stderr)
             Path(f"{prefix}.exit").write_text(f"{result.returncode}\n")
 
-    def compare(self, name, evidence, *, root=SOURCE, success=False, native=False, diagnostic=b""):
+    def compare(self, name, evidence, *, root=None, success=False, native=False, diagnostic=b""):
+        if root is None:
+            root = self.complete / "sources"
         cwd = SOURCE / "tools"
         args = ["validate", "--root", root, "--evidence", evidence]
         if native:
@@ -273,6 +275,8 @@ class ReplayTests(LocalTest):
         self.compare("native-refusal", self.complete, native=True, diagnostic=(
             b"native macOS ARM64 qualification is BLOCKED: native macOS ARM64 execution unavailable; "
             b"these are supplemental host observations and cross-target lowering only\n"))
+        self.compare("current-source-inapplicable", self.complete, root=SOURCE, diagnostic=(
+            b"source inventory/digests differ from current experiment; historical evidence is inapplicable\n"))
 
     def test_adverse_corpus(self):
         missing, malformed, duplicate = (self.scratch / name for name in ("missing", "malformed", "duplicate"))
@@ -287,10 +291,7 @@ class ReplayTests(LocalTest):
         self.compare("duplicate", duplicate, diagnostic=b"malformed evidence: duplicate or invalid JSON key schema\n")
 
         changed_root = self.scratch / "changed-source"
-        for name in self.source_paths:
-            path = changed_root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(SOURCE / name, path)
+        shutil.copytree(self.complete / "sources", changed_root)
         with (changed_root / RESEARCH / "fixtures/helpers.cpp").open("ab") as stream:
             stream.write(b"\n// Source applicability control\n")
         self.compare("changed-source", self.complete, root=changed_root, diagnostic=(

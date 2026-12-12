@@ -85,6 +85,9 @@ runs:
           ${{ runner.temp }}/presets-ccache.log
           build/release/required-tests.xml
           build/release/exec-retirement/**
+          build/release/inventory.json
+          build/release/process-progress/**
+          build/release/guest-process.active
           build/*/Testing/Temporary/*.log
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn

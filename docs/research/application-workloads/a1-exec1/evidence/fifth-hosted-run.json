@@ -1,0 +1,476 @@
+{
+  "scope": "Historical failure only. No new qualification or authorization.",
+  "run": 48892092174,
+  "attempt": 1,
+  "head": "1ffd4bca785eafc056fe81184cc23ce4d2e42699",
+  "producer": "a66d5a486ebdea96298818480818c5423e80acfa",
+  "tree": "e108f14258b3e83411efa51e91a5e8824607229d",
+  "parents": [
+    "451cb43ea53a6bb6622287350cacacec411176dc",
+    "1ffd4bca785eafc056fe81184cc23ce4d2e42699"
+  ],
+  "disposition": "failure",
+  "created": "2026-12-11T22:46:42Z",
+  "updated": "2026-12-11T23:37:57Z",
+  "elapsed_to_update": 3075,
+  "jobs": [
+    {
+      "id": 150360987749,
+      "name": "runners",
+      "result": "success",
+      "seconds": 9,
+      "log_sha256": "f4c52c392f8075cad2707265df93e510d02414e8b338bcd312e280501dbf6dc3"
+    },
+    {
+      "id": 150360988107,
+      "name": "critical-section-windows",
+      "result": "success",
+      "seconds": 41,
+      "log_sha256": "acb6a38b1db4c67fc42cfc2c8308567a84bc4a40180934d78a928b11eeb68243"
+    },
+    {
+      "id": 150360988146,
+      "name": "windows-fixtures",
+      "result": "success",
+      "seconds": 200,
+      "log_sha256": "ac60edb66c1f500aaa0b24dffd0fa2f525afad409daf1aba635de47b9193246e"
+    },
+    {
+      "id": 150360988162,
+      "name": "dynamic-tls-windows",
+      "result": "success",
+      "seconds": 47,
+      "log_sha256": "e1ec2e85df0e8daa3af0ca6a4e18627931c8bcb2dcf7626925dbe71b4e0aeced"
+    },
+    {
+      "id": 150360988181,
+      "name": "quality-linux",
+      "result": "success",
+      "seconds": 83,
+      "log_sha256": "11f74e4d10775635f28ea6c7ddb7aa074ec6fc04706e0e58ccefe65058b38ed1"
+    },
+    {
+      "id": 150360988264,
+      "name": "matherr-windows",
+      "result": "success",
+      "seconds": 29,
+      "log_sha256": "22465e9492478571602408b85e1da1a52c237bbb6cd7bfeacbcdde7cc63342fc"
+    },
+    {
+      "id": 150361367708,
+      "name": "critical-section-wine",
+      "result": "success",
+      "seconds": 54,
+      "log_sha256": "608c11222e2ee9690fadd1766bf4185940c9ee720969a1576e320583438002af"
+    },
+    {
+      "id": 150361433050,
+      "name": "dynamic-tls-wine",
+      "result": "success",
+      "seconds": 59,
+      "log_sha256": "10812ee53905558dd8f249a18aabf3bd1f225b0e8087a227e377aeef484ad788"
+    },
+    {
+      "id": 150361752230,
+      "name": "macos-presets",
+      "result": "success",
+      "seconds": 1286,
+      "log_sha256": "8e3adb75329b254775f09a99bd64d91aeb234f387799abee4179128ba6eb95df"
+    },
+    {
+      "id": 150362741867,
+      "name": "macos-dev",
+      "result": "success",
+      "seconds": 1778,
+      "log_sha256": "29178de62da4dfdfa49bbf57e7af81fe3c5e33dff9dcc7572f8c76a0938e919e"
+    },
+    {
+      "id": 150362741868,
+      "name": "macos-sanitize",
+      "result": "failure",
+      "seconds": 2190,
+      "log_sha256": "e34704827ad1a7f95dc1db40448f65b3985a41aef2d90e1156c1e29b51a6f359"
+    },
+    {
+      "id": 150384538532,
+      "name": "wine-query-capture",
+      "result": "success",
+      "seconds": 56,
+      "log_sha256": "b316b10b56569e593b502579fe95b077c361f9d828f2d7ed64501854a1491fbe"
+    },
+    {
+      "id": 150384538552,
+      "name": "windows-integer-reference",
+      "result": "success",
+      "seconds": 84,
+      "log_sha256": "0c808b2849e73c457cc55a2eef40eea95227ab536ec60380d890efc6f9383b6c"
+    },
+    {
+      "id": 150384538553,
+      "name": "windows-executable-reference",
+      "result": "success",
+      "seconds": 153,
+      "log_sha256": "40e80c481d80a8b480e2d38e5b99e8024ddd4a84b7dbf738a74a4b8208f23640"
+    },
+    {
+      "id": 150384538612,
+      "name": "legacy-windows-capture",
+      "result": "success",
+      "seconds": 52,
+      "log_sha256": "372e7befbcebe145875a8a15e024c0d5b14be1a71c39fea4fa888ed7782f5590"
+    },
+    {
+      "id": 150386009428,
+      "name": "regression-gate",
+      "result": "failure",
+      "seconds": 49,
+      "log_sha256": "398c38490434a107b680641f7515e9612309491c041bc6edddad6fbfa4132242"
+    }
+  ],
+  "native": {
+    "dev": {
+      "job_inventory": 88,
+      "failures": [],
+      "missing_oracles": [],
+      "inventory_validation": "passed",
+      "producer_present": true,
+      "guest_seconds": "72.2965",
+      "junit_sha256": "5642a8a001463c109875c8989a6cb6a9af4df79e38d8c837ac4aa19a43c119a1",
+      "managed_observations": 206,
+      "managed_groups": 29,
+      "reference": "passed",
+      "capture_seconds": 31.72002012500002,
+      "capture_sha256": "35f0d6ba4a99c9ee4b8db6111f78bb9f06c9d9dfbde40b2230c20ff572a6a75c",
+      "manifest_sha256": "c25fb641b598dfa8744aab71a35651a714225ac4c9aea9121b4306929e67e9d7",
+      "retirement_records": 36,
+      "managed_replay": "hosted"
+    },
+    "sanitize": {
+      "job_inventory": 88,
+      "failures": [
+        "guest_process"
+      ],
+      "missing_oracles": [
+        "guest_process"
+      ],
+      "inventory_validation": "Missing, skipped, failed or unexpected mandatory native CTest",
+      "producer_present": false,
+      "guest_seconds": "120.035",
+      "junit_sha256": "5205b9ca368ab5e07bb0c36fd510c14fcc125fd0c5eefe7f1c6f478b6e49e214",
+      "managed_observations": 206,
+      "managed_groups": 29,
+      "reference": "passed",
+      "capture_seconds": 49.083337375000156,
+      "capture_sha256": "8e4595053661eda241c02b31004bcb4d978674bf457b52fcadb75ebe04d26d68",
+      "manifest_sha256": "5eb1c1755ecc01898b4da7278c81b433db6e850ad83bad13f729235ba0e94834",
+      "retirement_records": 36,
+      "managed_replay": "raw only"
+    }
+  },
+  "assigned_job_seconds": 6170,
+  "assigned_macos_seconds": 5254,
+  "artifacts": [
+    {
+      "id": 16583005064,
+      "name": "wine-crt-stream-observations-a1",
+      "digest": "sha256:dda0ef4cc50cb357b3752643375a115e507b6dfb88a11ce65879766874ba2691",
+      "size_in_bytes": 55929,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16582415032,
+      "name": "native-timings-sanitize-a1",
+      "digest": "sha256:aecce793786ce1ef81fce9039b272d83f64d00317541a1e19eca1f630575b0a5",
+      "size_in_bytes": 67561921,
+      "expires_at": "2026-12-18T23:36:46Z"
+    },
+    {
+      "id": 16582166960,
+      "name": "windows-crt-stream-observations-a1",
+      "digest": "sha256:de60e7d945f602062cab0c50e448a502dba7e0770ffcd9f479612d314e0afe84",
+      "size_in_bytes": 98645,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16582116861,
+      "name": "imul-windows-a1",
+      "digest": "sha256:0f66d481a92194128c8802edd5fe0854555ab9a843d7e332050461b29ed36372",
+      "size_in_bytes": 4876,
+      "expires_at": "2026-12-18T23:34:22Z"
+    },
+    {
+      "id": 16582102595,
+      "name": "regression-coverage",
+      "digest": "sha256:707f44e5db922f6bb5281c323f426ae104cf854565b5542220791db45153e5ae",
+      "size_in_bytes": 446167,
+      "expires_at": "2026-12-18T23:37:51Z"
+    },
+    {
+      "id": 16582062030,
+      "name": "matherr-wine-a1",
+      "digest": "sha256:b1ea29c6757b1708b6ff26146c934d0f3eed405011761bf7c1bc32905ee7172f",
+      "size_in_bytes": 1008,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581957580,
+      "name": "cpu3c-reference-inputs-a1",
+      "digest": "sha256:31a927f3d875c68ea587b1024447743306549960c93b9bec98f1a63b4d1ef96b",
+      "size_in_bytes": 13109,
+      "expires_at": "2026-12-18T23:28:21Z"
+    },
+    {
+      "id": 16581938216,
+      "name": "macos-arm64-differential-release-a1",
+      "digest": "sha256:ebe2745e2def8644e7a8d25f4bf7a12d2af6daafbc287a9a0c9e69fad5a568cf",
+      "size_in_bytes": 3085592,
+      "expires_at": "2026-12-18T23:30:21Z"
+    },
+    {
+      "id": 16581927873,
+      "name": "termination-inputs",
+      "digest": "sha256:5278f6d232a6988541bbb33b6eb9f65c5f6b0c016b278ed1f845331e5545ea89",
+      "size_in_bytes": 13889,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581843033,
+      "name": "entry-lifecycle-inputs",
+      "digest": "sha256:5f99845656be0dbc4ae75a5cb84c0d1175e34a3862e3ea0ea3fe1e95849ea9a4",
+      "size_in_bytes": 31149,
+      "expires_at": "2026-12-18T23:28:53Z"
+    },
+    {
+      "id": 16581837929,
+      "name": "tested-macos-arm64-dev-a1",
+      "digest": "sha256:9f33b09d75500cd43d75cb819bbfa0c0518c1894608832fc61f01e74b6758684",
+      "size_in_bytes": 32156596,
+      "expires_at": "2026-12-18T23:28:14Z"
+    },
+    {
+      "id": 16581773312,
+      "name": "abort-inputs",
+      "digest": "sha256:4868fdd4ec7421e11d353896279a2a0021f7d994817bfde7b85a5c0d9e7ae6a5",
+      "size_in_bytes": 4030,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581758261,
+      "name": "query-inputs",
+      "digest": "sha256:dc5357e5955c09a633e3fa303d6aafd3ddb70c0b61ab83608d935f14fdda26d1",
+      "size_in_bytes": 9336,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581642232,
+      "name": "windows-crt-abort-observations",
+      "digest": "sha256:e9bf898e26cdf7731e2d8fd13551c0fa83cec7227c5cd1830a136dd4b8ea757c",
+      "size_in_bytes": 8485,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581297848,
+      "name": "legacy-windows-observations",
+      "digest": "sha256:5151a913cfc223a13eabb338861fdd22dc612b06741f3e9502eda13fa63fccae",
+      "size_in_bytes": 9469,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16581268159,
+      "name": "workspace-windows-a1",
+      "digest": "sha256:e96ebd4f4c02709cdc76507d8744e24c8e717407dd3832fc5340c122dd2f8316",
+      "size_in_bytes": 4832,
+      "expires_at": "2026-12-18T23:34:25Z"
+    },
+    {
+      "id": 16581153191,
+      "name": "memory-operands-windows-a1",
+      "digest": "sha256:bfc6feaa51620d108aa9ddcee39aaf7d5aeb10508342b5a610348a09e597afcd",
+      "size_in_bytes": 31732,
+      "expires_at": "2026-12-18T23:34:24Z"
+    },
+    {
+      "id": 16581128080,
+      "name": "execution-retirement-windows-a1",
+      "digest": "sha256:ae55fbb9c46acf8a19ed1227e676b5e266bce1c34c767196dca8bfbff2611914",
+      "size_in_bytes": 1930,
+      "expires_at": "2026-12-18T23:34:19Z"
+    },
+    {
+      "id": 16580808193,
+      "name": "cpu3c-windows-reference-a1",
+      "digest": "sha256:793e8ca50e21afa1f8cfc87a5034e5a7337e074620cd4c23dc67b17550d4087a",
+      "size_in_bytes": 3488,
+      "expires_at": "2026-12-18T23:34:17Z"
+    },
+    {
+      "id": 16580702961,
+      "name": "macos-arm64-differential-negative-a1",
+      "digest": "sha256:dd886ab7c67e5e2ebd08bf300e8ff213d4ccd80d82934e9e21d22f50a9e60384",
+      "size_in_bytes": 242959,
+      "expires_at": "2026-12-18T23:33:39Z"
+    },
+    {
+      "id": 16580673640,
+      "name": "wine-query-observations",
+      "digest": "sha256:f256a76aa7d49940e6fe026864d7aee78ce477f5fa1dfbc2131ef973c41d6f57",
+      "size_in_bytes": 5392,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16580642803,
+      "name": "cpu3c-target-outcomes-a1",
+      "digest": "sha256:88c503d2811bbdf0e20aefd445dc93c98a54ff5abde1745c4d0225e397ef67bb",
+      "size_in_bytes": 224039,
+      "expires_at": "2026-12-18T23:28:40Z"
+    },
+    {
+      "id": 16580577901,
+      "name": "windows-query-observations",
+      "digest": "sha256:e5713e2f990c7f3a1bcd560226df6f114f08868121744d327f0523f882ff31ae",
+      "size_in_bytes": 6296,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16580507760,
+      "name": "executable-reference-inputs",
+      "digest": "sha256:d480ce06172d94b9e97fbb50fb70827a4846ff7ba0867cce245c2045a73d67d2",
+      "size_in_bytes": 119522,
+      "expires_at": "2026-12-18T23:28:43Z"
+    },
+    {
+      "id": 16580442776,
+      "name": "native-timings-dev-a1",
+      "digest": "sha256:a90caf7c946297b92a3839fceae832ee22ec7f110492d7569dac09f21d8d49b4",
+      "size_in_bytes": 22384988,
+      "expires_at": "2026-12-18T23:28:04Z"
+    },
+    {
+      "id": 16580339439,
+      "name": "native-diagnostics-sanitize-a1",
+      "digest": "sha256:039f44bb1ef19d3d21542f36a1cd01a373566f8674938e19c6f5476c4632bc71",
+      "size_in_bytes": 82888,
+      "expires_at": "2026-12-18T23:36:56Z"
+    },
+    {
+      "id": 16580258142,
+      "name": "quality-presets-a1",
+      "digest": "sha256:22e85ae4ab92d320b28eabc98983a05285c4f4663c2722b4a6ac6156fa364505",
+      "size_in_bytes": 4950,
+      "expires_at": "2026-12-18T23:18:05Z"
+    },
+    {
+      "id": 16580253121,
+      "name": "diagnostics-presets-a1",
+      "digest": "sha256:7ec317dff30dca7abb411d080427d2819920b7adcf74f8fdd61432261b205497",
+      "size_in_bytes": 936639,
+      "expires_at": "2026-12-18T23:18:06Z"
+    },
+    {
+      "id": 16579721278,
+      "name": "windows-x64-inputs",
+      "digest": "sha256:2abb2875ad539b07d87a28740995a149605ea41094fe221527d22542ff1dc8d6",
+      "size_in_bytes": 20011849,
+      "expires_at": "2026-12-18T22:50:00Z"
+    },
+    {
+      "id": 16579461566,
+      "name": "amsg-observer",
+      "digest": "sha256:6ac43c767a0c0406c698438dc9e41e3b323761e99c2a22bdb6c66c24468659c6",
+      "size_in_bytes": 106954,
+      "expires_at": "2026-12-18T22:49:57Z"
+    },
+    {
+      "id": 16579421281,
+      "name": "dynamic-tls-wine-a1",
+      "digest": "sha256:3d38561c70b174372ab9293917b5438eeeb78f5ebc7917752b229ebe86f346cb",
+      "size_in_bytes": 12041,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16579361556,
+      "name": "matherr-reference-a1",
+      "digest": "sha256:535f20d18081c7dc1f580ba57eea9c6acfeb3fbd7919fd28a5e33b834de38320",
+      "size_in_bytes": 7854,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16579321201,
+      "name": "quality-diagnostics-linux",
+      "digest": "sha256:1293f032abaa6addb6f694cebdeb2a48e6c985f3305e97da7d687e7833d5c09b",
+      "size_in_bytes": 3378,
+      "expires_at": "2026-12-18T22:48:07Z"
+    },
+    {
+      "id": 16579131238,
+      "name": "critical-section-windows-a1",
+      "digest": "sha256:409722d25d8e6c68a5db9ded1f8aa940600b956fd27927691aa052a519a7bef5",
+      "size_in_bytes": 7019,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16578961857,
+      "name": "critical-section-wine-a1",
+      "digest": "sha256:5b3d4329851194afd1b62d4fdf4a8d22a342491c279d8a7ecc206da906df2d9a",
+      "size_in_bytes": 944,
+      "expires_at": "2027-03-11T22:46:42Z"
+    },
+    {
+      "id": 16578016197,
+      "name": "dynamic-tls-windows-a1",
+      "digest": "sha256:c409eb8fedcf7b0d8a6f62941edc35c7e5ebf967119bdbceb912642a982bdea7",
+      "size_in_bytes": 19709,
+      "expires_at": "2027-03-11T22:46:42Z"
+    }
+  ],
+  "ordinary_gate": "failed",
+  "release": {
+    "passed": 82,
+    "failed": 0,
+    "error": 0,
+    "reference_only": 16,
+    "blocked": 2
+  },
+  "debug": "not executed",
+  "negatives": {
+    "passed": 26
+  },
+  "ordinary_claims": {
+    "unknown": 19
+  },
+  "managed_errors": [
+    "[Errno 2] No such file or directory: 'build/quality/sanitize/producer.json'"
+  ],
+  "managed_results": 0,
+  "errors": [
+    "macos-sanitize: sanitize=failure",
+    "macos-sanitize: sanitize_oracles=not_run",
+    "macos-sanitize: native_tools must be a str",
+    "macos-sanitize: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/quality/sanitize/producer.json'",
+    "macos-sanitize: differential_debug=skipped",
+    "macos-sanitize: missing or invalid debug_artifact_id",
+    "macos-sanitize: failure",
+    "debug suite: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/differential/windows-x64/debug'",
+    "debug: zero successful differential executions",
+    "instruction qualification: [Errno 2] No such file or directory: 'build/quality/sanitize/producer.json'",
+    "instruction qualification: required support claim is unknown: x86-64.and.m32-imm32",
+    "instruction qualification: required support claim is unknown: x86-64.cmp.m32-imm32",
+    "instruction qualification: required support claim is unknown: x86-64.cmp.m32-r32",
+    "instruction qualification: required support claim is unknown: x86-64.cmp.m64-imm32",
+    "instruction qualification: required support claim is unknown: x86-64.imul.r32-r32-imm32",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-flag-add",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-observe-add-byte",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-observe-mov-ah",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-observe-mov-ax",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-observe-mov-eax",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-observe-shr-dword",
+    "instruction qualification: required support claim is unknown: x86-64.observation.differential-shift-dword",
+    "instruction qualification: required support claim is unknown: x86-64.or.r32-m32",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-alias",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-carry-borrow",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-flag-preserve",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-join",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-shift",
+    "instruction qualification: required support claim is unknown: x86-64.sequence.differential-sequence-stack"
+  ]
+}

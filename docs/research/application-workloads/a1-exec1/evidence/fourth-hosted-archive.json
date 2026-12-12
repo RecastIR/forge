@@ -1,0 +1,13 @@
+{
+  "files": 6376,
+  "input_bytes": 575809295,
+  "archive_bytes": 15801100,
+  "sha256": "46be4597d6ce051875041771b8857fc7e43d5acd8f75dac42547b1b59100c615",
+  "archive_wall_seconds": 101.525,
+  "archive": "fourth-hosted-receipts.tar.xz",
+  "verified_members": 6376,
+  "all_member_hashes_match": true,
+  "artifact_zips_verified": 37,
+  "zip_wrapper_bytes": 192779265,
+  "scope": "Complete extracted owner evidence and job logs for workflow 48877853344 attempt 1; downloaded ZIP wrappers are not duplicated in this archive. Tested-tool bundle hashes and product replays are retained."
+}

@@ -221,7 +221,7 @@ func identityCommandIDs(e evidence) []string {
 func identityPrefix(e evidence) []string {
 	ids := []string{"revision", "tree-status", "host", "identity-clang++", "identity-opt", "identity-llc", "identity-llvm-objdump", "native-target"}
 	if e.GOOS == "darwin" {
-		ids = append(ids, "link-driver-path", "sdk-version", "sdk-path", "os-version")
+		ids = append(ids, "link-driver-path", "sdk-version", "sdk-path", "os-version", "apple-cxx-header-search")
 	}
 	return append(ids, "identity-link-driver", "linker-path", "identity-linker")
 }
@@ -285,6 +285,7 @@ func validateIdentity(output string, e evidence, commands map[string]commandReco
 		expected["sdk-version"] = []string{"xcrun", "--sdk", "macosx", "--show-sdk-version"}
 		expected["sdk-path"] = []string{"xcrun", "--sdk", "macosx", "--show-sdk-path"}
 		expected["os-version"] = []string{"sw_vers"}
+		expected["apple-cxx-header-search"] = appleHeaderSearch(toolPaths["link-driver"], read("sdk-path"), e.NativeTarget)
 		if read("link-driver-path") != toolPaths["link-driver"] {
 			return fmt.Errorf("selected native link driver identity mismatch")
 		}
@@ -316,8 +317,9 @@ func validateIdentity(output string, e evidence, commands map[string]commandReco
 		return fmt.Errorf("compiler native target incompatible with recorded host")
 	}
 	macros := read("cxx-environment")
+	libcxx := strings.Contains(macros, "#define _LIBCPP_VERSION")
 	if !strings.Contains(macros, "#define __clang_major__ 23") ||
-		(!strings.Contains(macros, "#define __GLIBCXX__") && !strings.Contains(macros, "#define _LIBCPP_VERSION")) {
+		(!libcxx && (e.GOOS == "darwin" || !strings.Contains(macros, "#define __GLIBCXX__"))) {
 		return fmt.Errorf("missing compiler/C++ standard-library environment identity")
 	}
 	for _, tool := range e.Tools {

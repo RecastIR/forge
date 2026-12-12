@@ -1,0 +1,37 @@
+[
+  {
+    "preset": "dev",
+    "group": "process",
+    "reported": "2c11b4b2de32116af35b0da005a8a7781175156e7f1710ea73b393c8154b8ee3",
+    "expected": "ab67e9685aea12f0292f807a45995d4ef1f512df0ace066feaa18d4752595fae",
+    "rejected": "guest_process: wrong process producer, command or interval"
+  },
+  {
+    "preset": "dev",
+    "group": "managed",
+    "reported": "8622fa98654d946eeacf87a3eaeffe7e29e9bd4dc9f6adc2da4e5fc8414ac049",
+    "expected": "137ab00f12a7f713c6e5caf6f06fb8e595a4c4d37fef2c415155dd3a0b5b0d19",
+    "rejected": "guest_process_managed: wrong process producer, command or interval"
+  },
+  {
+    "preset": "sanitize",
+    "group": "process",
+    "reported": "3da88a9b79efe764cb4cde12ff3f21995e4098fa0f55c4a423e6107e5e4637b4",
+    "expected": "515be792547d43ab6b73cf60454a68ceefced45f5d1114d5d4d27fd46c87633f",
+    "rejected": "guest_process: wrong process producer, command or interval"
+  },
+  {
+    "preset": "sanitize",
+    "group": "managed",
+    "reported": "9e5dc3ebcad8b62240e7cb4878a045e4bba96569a21e061766adacdb2ece865a",
+    "expected": "6548fc8672f02dfff1973e2716e940a5e55e22ac42d7e8a1e140b2ff237fe864",
+    "rejected": "guest_process_managed: wrong process producer, command or interval"
+  },
+  {
+    "preset": "release",
+    "group": "process",
+    "reported": "fda2fec489772a0327ea99253f155b3821802e243fc33c566fe704627cb43a6c",
+    "expected": "87d1a59837c8fc4623e0edf307b88c6a1c583353ee75fb8cbf7da46c23ba8f2d",
+    "rejected": "guest_process: wrong process producer, command or interval"
+  }
+]

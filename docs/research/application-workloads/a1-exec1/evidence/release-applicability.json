@@ -1,0 +1,105 @@
+{
+  "pe_sha256": "cc9524715f5bab0ed80e934021e57b7124c99072dd88d7cdf620d9f4b431147f",
+  "root_rva": 5424,
+  "base": 5368709120,
+  "workspace_rva": 32832,
+  "workspace_size": 11184,
+  "case_table_rva": 20480,
+  "case_table_size": 160,
+  "rows": [
+    {
+      "start": 5368725504,
+      "size": 160,
+      "backing": "@image_4000",
+      "permissions": 3,
+      "claim": "@image.backing.claim"
+    },
+    {
+      "start": 5368729600,
+      "size": 256,
+      "backing": "@image_5000",
+      "permissions": 1,
+      "claim": "null"
+    },
+    {
+      "start": 5368729888,
+      "size": 2240,
+      "backing": "getelementptr inbounds (i8, ptr @image_5000, i64 288)",
+      "permissions": 1,
+      "claim": "null"
+    },
+    {
+      "start": 5368733696,
+      "size": 600,
+      "backing": "@image_6000",
+      "permissions": 1,
+      "claim": "null"
+    },
+    {
+      "start": 5368737792,
+      "size": 484,
+      "backing": "@image_7000",
+      "permissions": 1,
+      "claim": "null"
+    },
+    {
+      "start": 5368741888,
+      "size": 11340,
+      "backing": "@image_8000",
+      "permissions": 3,
+      "claim": "@image.backing.claim.1"
+    },
+    {
+      "start": 5368753232,
+      "size": 272,
+      "backing": "getelementptr inbounds (i8, ptr @image_8000, i64 11344)",
+      "permissions": 3,
+      "claim": "@image.backing.claim.1"
+    },
+    {
+      "start": 5368754176,
+      "size": 81,
+      "backing": "@image_b000",
+      "permissions": 1,
+      "claim": "null"
+    },
+    {
+      "start": 5368758272,
+      "size": 400,
+      "backing": "@image_c000",
+      "permissions": 3,
+      "claim": "@image.backing.claim.2"
+    },
+    {
+      "start": 5368759008,
+      "size": 748,
+      "backing": "getelementptr inbounds (i8, ptr @image_c000, i64 736)",
+      "permissions": 3,
+      "claim": "@image.backing.claim.2"
+    },
+    {
+      "start": 5368762368,
+      "size": 96,
+      "backing": "@image_d000",
+      "permissions": 3,
+      "claim": "@image.backing.claim.3"
+    },
+    {
+      "start": 5368766464,
+      "size": 16,
+      "backing": "@image_e000",
+      "permissions": 3,
+      "claim": "@image.backing.claim.4"
+    }
+  ],
+  "rebased_base": 6442450944,
+  "executed": false,
+  "artifacts": {
+    "Release.o": "2ef0dbec5016f1f66db9bc4d7eeab52bb24a495386bc4c5f5ea2637ad35e873c",
+    "Release.ll": "d114b348287a8050df32056b509e92da0acfdf75b867aa94a6e09aa09cc2d077",
+    "Release-rebased.ll": "1c9403cabf768be6e90215072e5903ea794487d4c5c44e78e2a42563b621ce1b",
+    "Release-o2.ll": "71524bb015360160800de8503370db01f5e35d8eee552b72a93d7186c9acef76",
+    "Release-rebased.o": "57211cbb11e283b339d6d8324c3cd675d53eed1103366f34f40464905d9d7187",
+    "Release-o2-arm64.o": "e6ebdd9b5aacf192057386ec5b3f5879797922df5a508be9faf02b27733bc977"
+  }
+}

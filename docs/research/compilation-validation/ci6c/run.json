@@ -1,0 +1,452 @@
+{
+  "run": 48926454932,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "trigger": "46f49f14d340cf8c19c5705b1a23e8e1c44bfdc2",
+  "producer": "fba52ff3f6cf525c5937898db81709b2ebe24482",
+  "tree": "d66640d75955389d1dc2523d57bf2e92178b9fc4",
+  "created_at": "2026-12-12T03:40:42Z",
+  "updated_at": "2026-12-12T04:13:55Z",
+  "elapsed_to_update_seconds": 1993.0,
+  "assigned_job_seconds": 5329.0,
+  "assigned_macos_seconds": 4608.0,
+  "macos_queue_seconds": 8.0,
+  "jobs": [
+    {
+      "id": 150478024094,
+      "name": "quality-linux",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_name": "GitHub Actions 1000006855",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:47Z",
+      "completed_at": "2026-12-12T03:42:19Z",
+      "assigned_seconds": 92.0,
+      "queue_seconds": 4.0,
+      "failed_steps": [],
+      "skipped_steps": [
+        "Run actions/setup-python@v5",
+        "Provision Linux lint dependencies",
+        "Analyze Linux-owned sources",
+        "Run actions/upload-artifact@v4"
+      ]
+    },
+    {
+      "id": 150478024327,
+      "name": "runners",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_name": "GitHub Actions 1000006856",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:47Z",
+      "completed_at": "2026-12-12T03:41:01Z",
+      "assigned_seconds": 14.0,
+      "queue_seconds": 4.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478024385,
+      "name": "windows-fixtures",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006858",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:45Z",
+      "completed_at": "2026-12-12T03:40:58Z",
+      "assigned_seconds": 13.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [
+        "Verify host and runner contracts"
+      ],
+      "skipped_steps": [
+        "Prepare the pinned MinGW and Wine images",
+        "Build reproducible PEs, capture references, and verify Wine boundaries",
+        "Build the fatal CRT observer with the pinned MinGW toolchain",
+        "Run actions/upload-artifact@v4",
+        "Transfer matching validated inputs"
+      ]
+    },
+    {
+      "id": 150478024405,
+      "name": "critical-section-windows",
+      "runner_labels": [
+        "windows-2022"
+      ],
+      "runner_name": "GitHub Actions 1000006857",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:46Z",
+      "completed_at": "2026-12-12T03:41:16Z",
+      "assigned_seconds": 30.0,
+      "queue_seconds": 3.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478024414,
+      "name": "dynamic-tls-windows",
+      "runner_labels": [
+        "windows-2022"
+      ],
+      "runner_name": "GitHub Actions 1000006859",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:45Z",
+      "completed_at": "2026-12-12T03:41:13Z",
+      "assigned_seconds": 28.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478024475,
+      "name": "matherr-windows",
+      "runner_labels": [
+        "windows-2022"
+      ],
+      "runner_name": "GitHub Actions 1000006860",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:40:43Z",
+      "started_at": "2026-12-12T03:40:45Z",
+      "completed_at": "2026-12-12T03:41:20Z",
+      "assigned_seconds": 35.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478118713,
+      "name": "macos-dev",
+      "runner_labels": [
+        "macos-26"
+      ],
+      "runner_name": "GitHub Actions 1000006861",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T03:41:01Z",
+      "started_at": "2026-12-12T03:41:03Z",
+      "completed_at": "2026-12-12T04:03:19Z",
+      "assigned_seconds": 1336.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [
+        "Run ./.github/actions/native-test",
+        "Observe independent CPU baseline, O2 and Unicorn outcomes",
+        "Retain deliberate target failure with independent CPU reference"
+      ],
+      "skipped_steps": [
+        "Preserve failed CPU input preparation diagnostics",
+        "Package entry-lifecycle research inputs",
+        "Run actions/upload-artifact@v4",
+        "Download validated Windows fixture inputs",
+        "Compare Release fixtures",
+        "Run the negative differential suite"
+      ]
+    },
+    {
+      "id": 150478118747,
+      "name": "macos-sanitize",
+      "runner_labels": [
+        "macos-26"
+      ],
+      "runner_name": "GitHub Actions 1000006862",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T03:41:01Z",
+      "started_at": "2026-12-12T03:41:04Z",
+      "completed_at": "2026-12-12T04:13:12Z",
+      "assigned_seconds": 1928.0,
+      "queue_seconds": 3.0,
+      "failed_steps": [
+        "Run ./.github/actions/native-test"
+      ],
+      "skipped_steps": [
+        "Download validated Windows fixture inputs",
+        "Compare Debug fixtures"
+      ]
+    },
+    {
+      "id": 150478181686,
+      "name": "dynamic-tls-wine",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006863",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:41:13Z",
+      "started_at": "2026-12-12T03:41:15Z",
+      "completed_at": "2026-12-12T03:42:15Z",
+      "assigned_seconds": 60.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478201468,
+      "name": "critical-section-wine",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006864",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T03:41:17Z",
+      "started_at": "2026-12-12T03:41:18Z",
+      "completed_at": "2026-12-12T03:42:11Z",
+      "assigned_seconds": 53.0,
+      "queue_seconds": 1.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150478519606,
+      "name": "macos-presets",
+      "runner_labels": [
+        "macos-26"
+      ],
+      "runner_name": "GitHub Actions 1000006865",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T03:42:19Z",
+      "started_at": "2026-12-12T03:42:22Z",
+      "completed_at": "2026-12-12T04:04:46Z",
+      "assigned_seconds": 1344.0,
+      "queue_seconds": 3.0,
+      "failed_steps": [
+        "Run ./.github/actions/presets-quality"
+      ],
+      "skipped_steps": []
+    },
+    {
+      "id": 150484903429,
+      "name": "wine-query-capture",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006869",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T04:03:19Z",
+      "started_at": "2026-12-12T04:03:21Z",
+      "completed_at": "2026-12-12T04:04:36Z",
+      "assigned_seconds": 75.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150484903432,
+      "name": "windows-executable-reference",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006866",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T04:03:19Z",
+      "started_at": "2026-12-12T04:03:23Z",
+      "completed_at": "2026-12-12T04:06:30Z",
+      "assigned_seconds": 187.0,
+      "queue_seconds": 4.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150484903455,
+      "name": "legacy-windows-capture",
+      "runner_labels": [
+        "windows-2022"
+      ],
+      "runner_name": "GitHub Actions 1000006867",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T04:03:19Z",
+      "started_at": "2026-12-12T04:03:21Z",
+      "completed_at": "2026-12-12T04:04:08Z",
+      "assigned_seconds": 47.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "id": 150484903478,
+      "name": "windows-integer-reference",
+      "runner_labels": [
+        "windows-2022"
+      ],
+      "runner_name": "GitHub Actions 1000006868",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T04:03:19Z",
+      "started_at": "2026-12-12T04:03:21Z",
+      "completed_at": "2026-12-12T04:04:08Z",
+      "assigned_seconds": 47.0,
+      "queue_seconds": 2.0,
+      "failed_steps": [],
+      "skipped_steps": [
+        "Run actions/download-artifact@v4",
+        "Run actions/download-artifact@v4",
+        "Capture ordinary IMUL on native Windows x64",
+        "Run actions/upload-artifact@v4",
+        "Capture exact memory operands on native Windows x64",
+        "Run actions/upload-artifact@v4",
+        "Capture ordinary workspace on native Windows x64",
+        "Run actions/upload-artifact@v4",
+        "Create a fresh Windows evidence directory",
+        "Observe integer, CRT, page protection and startup behavior on Windows x64",
+        "Run actions/upload-artifact@v4"
+      ]
+    },
+    {
+      "id": 150487945780,
+      "name": "regression-gate",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000006870",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T04:13:12Z",
+      "started_at": "2026-12-12T04:13:15Z",
+      "completed_at": "2026-12-12T04:13:55Z",
+      "assigned_seconds": 40.0,
+      "queue_seconds": 3.0,
+      "failed_steps": [
+        "Qualify independent CPU execution and original failure control",
+        "Reconcile required executions with observed behavior",
+        "Qualify managed memory events from existing native producers"
+      ],
+      "skipped_steps": [
+        "Download Linux analysis inventory",
+        "Run actions/download-artifact@v4",
+        "Download Debug evidence",
+        "Download Release evidence",
+        "Download negative evidence",
+        "Download native Windows IMUL observations",
+        "Download native Windows memory-operand observations",
+        "Download native Windows workspace observations"
+      ]
+    }
+  ],
+  "native": {
+    "dev": {
+      "required": 89,
+      "inventory_receipts": [
+        "artifacts/native-timings-dev-a1/inventory.json"
+      ],
+      "producer_receipts": [],
+      "retained_quarantine_markers": [],
+      "junit": "artifacts/native-timings-dev-a1/required-tests.xml",
+      "configured": 89,
+      "passed": 88,
+      "nonpassing": {
+        "failed": [
+          "windows_reference_runner"
+        ]
+      },
+      "groups": {
+        "guest_process": {
+          "seconds": 26.8373,
+          "engineering_target": 75,
+          "watchdog": 95,
+          "passed": true,
+          "over_target": false,
+          "over_watchdog": false
+        },
+        "guest_process_managed": {
+          "seconds": 20.6115,
+          "engineering_target": 50,
+          "watchdog": 65,
+          "passed": true,
+          "over_target": false,
+          "over_watchdog": false
+        }
+      },
+      "test_body_seconds": 47.4488,
+      "fixture_seconds": 15.3182,
+      "native_timing_summaries": [
+        "2026-12-12T04:02:51.5810280Z - Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.3182s, guest_process 26.8373s, guest_process_managed 20.6115s"
+      ]
+    },
+    "sanitize": {
+      "required": 89,
+      "inventory_receipts": [
+        "artifacts/native-timings-sanitize-a1/inventory.json"
+      ],
+      "producer_receipts": [],
+      "retained_quarantine_markers": [],
+      "junit": "artifacts/native-timings-sanitize-a1/required-tests.xml",
+      "configured": 89,
+      "passed": 88,
+      "nonpassing": {
+        "failed": [
+          "windows_reference_runner"
+        ]
+      },
+      "groups": {
+        "guest_process": {
+          "seconds": 70.7881,
+          "engineering_target": 75,
+          "watchdog": 95,
+          "passed": true,
+          "over_target": false,
+          "over_watchdog": false
+        },
+        "guest_process_managed": {
+          "seconds": 35.7675,
+          "engineering_target": 50,
+          "watchdog": 65,
+          "passed": true,
+          "over_target": false,
+          "over_watchdog": false
+        }
+      },
+      "test_body_seconds": 106.5556,
+      "fixture_seconds": 17.0134,
+      "native_timing_summaries": [
+        "2026-12-12T04:12:51.3741880Z - Native CTest incomplete. Recorded times may include forced cleanup. fixtures 17.0134s, guest_process 70.7881s, guest_process_managed 35.7675s"
+      ]
+    },
+    "release": {
+      "required": 7,
+      "inventory_receipts": [
+        "artifacts/diagnostics-presets-a1/forge/forge/build/release/inventory.json"
+      ],
+      "producer_receipts": [],
+      "retained_quarantine_markers": [],
+      "junit": "artifacts/diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+      "configured": 7,
+      "passed": 7,
+      "nonpassing": {},
+      "groups": {
+        "guest_process": {
+          "seconds": 26.7364,
+          "engineering_target": 45,
+          "watchdog": 95,
+          "passed": true,
+          "over_target": false,
+          "over_watchdog": false
+        }
+      },
+      "test_body_seconds": 26.7364,
+      "fixture_seconds": 16.1258,
+      "native_timing_summaries": [
+        "2026-12-12T03:55:11.0815520Z - Native CTest incomplete. Recorded times may include forced cleanup. fixtures 16.1258s, guest_process 26.7364s"
+      ]
+    }
+  }
+}
