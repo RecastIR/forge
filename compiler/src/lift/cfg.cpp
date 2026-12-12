@@ -703,12 +703,9 @@ namespace forge::x86 {
             std::vector<uint32_t> work{use.rva};
             const auto visit = [&](const Step &step) {
                 if (step.opcode == "LEA64r" && step.inst.getOperand(0).getReg() == reg) {
-                    if (producer && producer != &step) {
-                        return false;
-                    }
-
+                    const bool agrees = !producer || producer == &step;
                     producer = &step;
-                    return true;
+                    return agrees;
                 }
 
                 if (clobbersRegister(step, reg, view, info, regs)) {

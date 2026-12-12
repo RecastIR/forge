@@ -22,6 +22,13 @@ namespace forge::x86 {
                 return (--cursor)->second;
             }
 
+            uint32_t tableAddress(const Step &lea, const InstructionOperands &ops) const;
+            RelativeTable checkedBound(const Step &cmp, unsigned width, const Step &guard,
+                                       const Step &load, uint32_t tableRva) const;
+            void checkFrameIndex(const Step &cmp, const Step &reload,
+                                 const InstructionOperands &ops,
+                                 JumpTableReader::ReachingLea reachingLea) const;
+
           private:
             std::map<uint32_t, Step>::const_iterator first, cursor;
             const Step &jump;
@@ -36,7 +43,7 @@ namespace forge::x86 {
                    guard.inst.getOperand(1).getImm() == unsignedAbove;
         }
 
-        uint32_t tableAddress(const Step &lea, const Step &jump, const InstructionOperands &ops) {
+        uint32_t Prefix::tableAddress(const Step &lea, const InstructionOperands &ops) const {
             const auto table = ops.ripRva(lea, 1);
             if (!table || *table < 0 || *table > UINT32_MAX) {
                 jump.reject(FailureCode::UnsupportedControlFlow,
@@ -47,8 +54,8 @@ namespace forge::x86 {
             return static_cast<uint32_t>(*table);
         }
 
-        RelativeTable checkedBound(const Step &jump, const Step &cmp, const Step &guard,
-                                   const Step &load, uint32_t tableRva, unsigned width) {
+        RelativeTable Prefix::checkedBound(const Step &cmp, unsigned width, const Step &guard,
+                                           const Step &load, uint32_t tableRva) const {
             const auto imm = cmp.inst.getOperand(cmp.inst.getNumOperands() - 1).getImm();
             const auto bound = static_cast<uint64_t>(imm) & maskTrailingOnes<uint64_t>(width);
 
@@ -90,7 +97,7 @@ namespace forge::x86 {
                 jump.reject(FailureCode::UnsupportedControlFlow, unbounded);
             }
 
-            return checkedBound(jump, cmp, *guard, load, tableRva, width);
+            return prefix.checkedBound(cmp, width, *guard, load, tableRva);
         }
 
         RelativeTable heldTable(Prefix &prefix, const Step &jump, const Step &load,
@@ -118,12 +125,12 @@ namespace forge::x86 {
                             "unproven reaching relative jump-table base");
             }
 
-            return checkedBound(jump, cmp, guard, load, tableAddress(*lea, jump, ops), 32);
+            return prefix.checkedBound(cmp, 32, guard, load, prefix.tableAddress(*lea, ops));
         }
 
-        void checkFrameIndex(const Step &jump, const Step &cmp, const Step &reload,
-                             const InstructionOperands &ops,
-                             JumpTableReader::ReachingLea reachingLea) {
+        void Prefix::checkFrameIndex(const Step &cmp, const Step &reload,
+                                     const InstructionOperands &ops,
+                                     JumpTableReader::ReachingLea reachingLea) const {
             constexpr StringLiteral failure = "unproven frame-relative jump-table index";
             const auto slot = ops.decodeAddress(cmp, 0, true);
             const auto read = ops.decodeAddress(reload, 1, true);
@@ -185,14 +192,14 @@ namespace forge::x86 {
                 jump.reject(FailureCode::UnsupportedControlFlow, unknown);
             }
 
-            const auto table = tableAddress(first, jump, ops);
-            if (table != tableAddress(second, jump, ops)) {
+            const auto table = prefix.tableAddress(first, ops);
+            if (table != prefix.tableAddress(second, ops)) {
                 jump.reject(FailureCode::UnsupportedControlFlow,
                             "relative jump-table bases differ");
             }
 
-            checkFrameIndex(jump, cmp, reload, ops, reachingLea);
-            return checkedBound(jump, cmp, guard, load, table, 32);
+            prefix.checkFrameIndex(cmp, reload, ops, reachingLea);
+            return prefix.checkedBound(cmp, 32, guard, load, table);
         }
     } // namespace
 
@@ -247,7 +254,7 @@ namespace forge::x86 {
         }
 
         return boundedTable(prefix, jump, operands, address.index->index, load,
-                            tableAddress(lea, jump, operands));
+                            prefix.tableAddress(lea, operands));
     }
 
     SmallVector<uint32_t, 2> JumpTableReader::targets(const Step &jump, RelativeTable table,
