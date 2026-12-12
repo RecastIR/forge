@@ -1,0 +1,410 @@
+{
+  "dev": {
+    "command_bindings": {
+      "managed": {
+        "expected": "137ab00f12a7f713c6e5caf6f06fb8e595a4c4d37fef2c415155dd3a0b5b0d19",
+        "matches": false,
+        "reported": "8622fa98654d946eeacf87a3eaeffe7e29e9bd4dc9f6adc2da4e5fc8414ac049"
+      },
+      "process": {
+        "expected": "ab67e9685aea12f0292f807a45995d4ef1f512df0ace066feaa18d4752595fae",
+        "matches": false,
+        "reported": "2c11b4b2de32116af35b0da005a8a7781175156e7f1710ea73b393c8154b8ee3"
+      }
+    },
+    "group_owner_seconds": {
+      "managed": 20.378794625,
+      "process": 26.695693667
+    },
+    "group_seconds": {
+      "managed": 20.6115,
+      "process": 26.8373
+    },
+    "independently_checked_occurrences": {
+      "managed": 206,
+      "process": 424
+    },
+    "inter_group_gap_seconds": 0.2343649160000041,
+    "inventory_sha256": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d",
+    "junit_sha256": "d026cc036c9e18a0f8efc6eb453fef03696b465b6655030e60336fc65ce264f1",
+    "owner_span_seconds": 47.308853208,
+    "process_command_binding_passed": false,
+    "process_error": "guest_process: wrong process producer, command or interval",
+    "raw_evidence": {
+      "managed": {
+        "capture_complete": true,
+        "collection_finished": true,
+        "complete": null,
+        "document_fields": [
+          "capture_complete",
+          "catalog_sha256",
+          "collection_finished",
+          "comparison_policy",
+          "configuration",
+          "elapsed_seconds",
+          "families",
+          "host",
+          "inputs",
+          "linker_argv",
+          "metadata",
+          "production_source_objects",
+          "reference",
+          "run_id",
+          "schema",
+          "setup_commands",
+          "source_files",
+          "source_files_after",
+          "source_revision",
+          "tools"
+        ],
+        "matching_terminal_digest": true,
+        "path": "artifacts/native-timings-dev-a1/memory-events.json",
+        "producer": null,
+        "raw_owner_replay": {
+          "capture_seconds": 19.775623917000075,
+          "contract": "v2",
+          "families": {
+            "crossing-rejection": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "exact-width": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-and32mi": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp32mi": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp32mr": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp64mi32": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-or32rm": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "prior-store": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "rep-progress": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "scalar-faults": {
+              "baseline": "passed",
+              "o2": "passed"
+            }
+          },
+          "reference_cases": 31,
+          "reference_costs": {
+            "reference_execution_seconds": 0.12960195900041072,
+            "total_seconds": 0.4378199999998742
+          },
+          "reference_mutations": 5,
+          "reference_status": "passed",
+          "result": "passed"
+        },
+        "sha256": "ee5ec37d4fa0da6891489a0eefba19132878da9ced4cdd5663c1d3645abfca23"
+      },
+      "process": {
+        "complete": true,
+        "document_fields": [
+          "complete",
+          "configuration",
+          "files",
+          "producer",
+          "records",
+          "schema"
+        ],
+        "matching_terminal_digest": true,
+        "path": "artifacts/native-timings-dev-a1/exec-retirement/run-s6gw1sjb/manifest.json",
+        "producer": {
+          "bytes": 4154,
+          "path": "producer.json",
+          "sha256": "08d2c364aa3e708c8aedaf10ea82ce4af7c32bc2ceaaf625fe6fd2ab99ff6477"
+        },
+        "raw_owner_replay": {
+          "records": 36,
+          "result": "passed"
+        },
+        "records": 36,
+        "sha256": "fd47308051f78f6ca215240762bd50458dd99e131758f19c7dc0566ab885148b"
+      }
+    },
+    "suite_reader": {
+      "exit": 1,
+      "output": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 15.3182s, guest_process 26.8373s, guest_process_managed 20.6115s\nRequired CTest oracles did not pass exactly once: windows_reference_runner. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    "terminal_records": {
+      "managed": {
+        "artifact": "ee5ec37d4fa0da6891489a0eefba19132878da9ced4cdd5663c1d3645abfca23",
+        "command": "8622fa98654d946eeacf87a3eaeffe7e29e9bd4dc9f6adc2da4e5fc8414ac049",
+        "end_ns": 1549975007416,
+        "preset": "dev",
+        "run": "48926454932-1-fba52ff3f6cf525c5937898db81709b2ebe24482",
+        "start_ns": 1529596212791
+      },
+      "process": {
+        "artifact": "fd47308051f78f6ca215240762bd50458dd99e131758f19c7dc0566ab885148b",
+        "command": "2c11b4b2de32116af35b0da005a8a7781175156e7f1710ea73b393c8154b8ee3",
+        "end_ns": 1529361847875,
+        "preset": "dev",
+        "run": "48926454932-1-fba52ff3f6cf525c5937898db81709b2ebe24482",
+        "start_ns": 1502666154208
+      }
+    },
+    "test_body_seconds": 47.4488,
+    "watchdogs": {
+      "managed": 65,
+      "process": 95
+    }
+  },
+  "release": {
+    "command_bindings": {
+      "process": {
+        "expected": "87d1a59837c8fc4623e0edf307b88c6a1c583353ee75fb8cbf7da46c23ba8f2d",
+        "matches": false,
+        "reported": "fda2fec489772a0327ea99253f155b3821802e243fc33c566fe704627cb43a6c"
+      }
+    },
+    "group_owner_seconds": {
+      "process": 26.105836542
+    },
+    "group_seconds": {
+      "process": 26.7364
+    },
+    "independently_checked_occurrences": {
+      "process": 424
+    },
+    "inter_group_gap_seconds": 0.0,
+    "inventory_sha256": "9b21baf20f8b95aee0cfd96707b362100fea20617295b44045c4c4371133938e",
+    "junit_sha256": "2e9412f798e203084080028f7699de8229e1b85c7fe9d178fb0d0627dfb2f0ce",
+    "owner_span_seconds": 26.105836542,
+    "process_command_binding_passed": false,
+    "process_error": "guest_process: wrong process producer, command or interval",
+    "raw_evidence": {
+      "process": {
+        "complete": true,
+        "document_fields": [
+          "complete",
+          "configuration",
+          "files",
+          "producer",
+          "records",
+          "schema"
+        ],
+        "matching_terminal_digest": true,
+        "path": "artifacts/diagnostics-presets-a1/forge/forge/build/release/exec-retirement/run-t1uk8jb8/manifest.json",
+        "producer": {
+          "bytes": 4164,
+          "path": "producer.json",
+          "sha256": "e8433ae423935331279e09a6c3948b619e331c6d23bbf1756cc3c17a9bb0a42a"
+        },
+        "raw_owner_replay": {
+          "records": 36,
+          "result": "passed"
+        },
+        "records": 36,
+        "sha256": "b7ab0e472ed0e2b0f78015439259894b4cd3b87b442e436e762459be803313c9"
+      }
+    },
+    "suite_reader": {
+      "exit": 1,
+      "output": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 16.1258s, guest_process 26.7364s\nCould not validate mandatory CTest results: guest_process: wrong process producer, command or interval\n"
+    },
+    "terminal_records": {
+      "process": {
+        "artifact": "b7ab0e472ed0e2b0f78015439259894b4cd3b87b442e436e762459be803313c9",
+        "command": "fda2fec489772a0327ea99253f155b3821802e243fc33c566fe704627cb43a6c",
+        "end_ns": 910440950333,
+        "preset": "release",
+        "run": "48926454932-1-fba52ff3f6cf525c5937898db81709b2ebe24482",
+        "start_ns": 884335113791
+      }
+    },
+    "test_body_seconds": 26.7364,
+    "watchdogs": {
+      "process": 95
+    }
+  },
+  "sanitize": {
+    "command_bindings": {
+      "managed": {
+        "expected": "6548fc8672f02dfff1973e2716e940a5e55e22ac42d7e8a1e140b2ff237fe864",
+        "matches": false,
+        "reported": "9e5dc3ebcad8b62240e7cb4878a045e4bba96569a21e061766adacdb2ece865a"
+      },
+      "process": {
+        "expected": "515be792547d43ab6b73cf60454a68ceefced45f5d1114d5d4d27fd46c87633f",
+        "matches": false,
+        "reported": "3da88a9b79efe764cb4cde12ff3f21995e4098fa0f55c4a423e6107e5e4637b4"
+      }
+    },
+    "group_owner_seconds": {
+      "managed": 35.612379875,
+      "process": 70.472594208
+    },
+    "group_seconds": {
+      "managed": 35.7675,
+      "process": 70.7881
+    },
+    "independently_checked_occurrences": {
+      "managed": 206,
+      "process": 424
+    },
+    "inter_group_gap_seconds": 443.59798041700003,
+    "inventory_sha256": "86bc02bf8016eb17eb1d55ce08c3aa410f84dc66823de31f8d4145ad49efa9d1",
+    "junit_sha256": "29f0ea9ddd4f7c374c883e2108edddfa3417547166d11043f7670020b885b3cb",
+    "owner_span_seconds": 549.6829545,
+    "process_command_binding_passed": false,
+    "process_error": "guest_process: wrong process producer, command or interval",
+    "raw_evidence": {
+      "managed": {
+        "capture_complete": true,
+        "collection_finished": true,
+        "complete": null,
+        "document_fields": [
+          "capture_complete",
+          "catalog_sha256",
+          "collection_finished",
+          "comparison_policy",
+          "configuration",
+          "elapsed_seconds",
+          "families",
+          "host",
+          "inputs",
+          "linker_argv",
+          "metadata",
+          "production_source_objects",
+          "reference",
+          "run_id",
+          "schema",
+          "setup_commands",
+          "source_files",
+          "source_files_after",
+          "source_revision",
+          "tools"
+        ],
+        "matching_terminal_digest": true,
+        "path": "artifacts/native-timings-sanitize-a1/memory-events.json",
+        "producer": null,
+        "raw_owner_replay": {
+          "capture_seconds": 34.605793791999986,
+          "contract": "v2",
+          "families": {
+            "crossing-rejection": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "exact-width": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-and32mi": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp32mi": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp32mr": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-cmp64mi32": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "memory-or32rm": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "prior-store": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "rep-progress": {
+              "baseline": "passed",
+              "o2": "passed"
+            },
+            "scalar-faults": {
+              "baseline": "passed",
+              "o2": "passed"
+            }
+          },
+          "reference_cases": 31,
+          "reference_costs": {
+            "reference_execution_seconds": 0.12815312500015352,
+            "total_seconds": 0.46765095799992196
+          },
+          "reference_mutations": 5,
+          "reference_status": "passed",
+          "result": "passed"
+        },
+        "sha256": "b0b118c1859e5f8eab93bce497149cbe339f4eb0d1c949817e5977f4a1cd2a67"
+      },
+      "process": {
+        "complete": true,
+        "document_fields": [
+          "complete",
+          "configuration",
+          "files",
+          "producer",
+          "records",
+          "schema"
+        ],
+        "matching_terminal_digest": true,
+        "path": "artifacts/native-timings-sanitize-a1/exec-retirement/run-gjpg9w90/manifest.json",
+        "producer": {
+          "bytes": 4200,
+          "path": "producer.json",
+          "sha256": "7d96c447cc87cf3cac24f9627ffa527fc26692c7feaaad9e39a3926e55a14fdc"
+        },
+        "raw_owner_replay": {
+          "records": 36,
+          "result": "passed"
+        },
+        "records": 36,
+        "sha256": "fd64903fbb24e2be28de9e5535082bbdb44c6250f75113a2b89dd325c93dba1c"
+      }
+    },
+    "suite_reader": {
+      "exit": 1,
+      "output": "- Native CTest incomplete. Recorded times may include forced cleanup. fixtures 17.0134s, guest_process 70.7881s, guest_process_managed 35.7675s\nRequired CTest oracles did not pass exactly once: windows_reference_runner. Activate the documented build-tools environment before running the native gate.\n"
+    },
+    "terminal_records": {
+      "managed": {
+        "artifact": "b0b118c1859e5f8eab93bce497149cbe339f4eb0d1c949817e5977f4a1cd2a67",
+        "command": "9e5dc3ebcad8b62240e7cb4878a045e4bba96569a21e061766adacdb2ece865a",
+        "end_ns": 2019356294583,
+        "preset": "sanitize",
+        "run": "48926454932-1-fba52ff3f6cf525c5937898db81709b2ebe24482",
+        "start_ns": 1983743914708
+      },
+      "process": {
+        "artifact": "fd64903fbb24e2be28de9e5535082bbdb44c6250f75113a2b89dd325c93dba1c",
+        "command": "3da88a9b79efe764cb4cde12ff3f21995e4098fa0f55c4a423e6107e5e4637b4",
+        "end_ns": 1540145934291,
+        "preset": "sanitize",
+        "run": "48926454932-1-fba52ff3f6cf525c5937898db81709b2ebe24482",
+        "start_ns": 1469673340083
+      }
+    },
+    "test_body_seconds": 106.5556,
+    "watchdogs": {
+      "managed": 65,
+      "process": 95
+    }
+  }
+}
