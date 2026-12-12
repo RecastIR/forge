@@ -30,6 +30,7 @@ type Request struct {
 type Outcome struct {
 	Status           int
 	Note, Detail     string
+	IncompleteNote   string // used only when publishing the success note fails
 	Kind, Code, Path string
 	Offset           *int64
 }
@@ -188,7 +189,7 @@ func (s Selection) evaluate(req Request, report *ctestreport.Report) Outcome {
 			break
 		}
 	}
-	return Outcome{Note: summary(processes.rows, fixture)}
+	return Outcome{Note: summary(processes.rows, fixture), IncompleteNote: incomplete(report)}
 }
 
 func complete(report *ctestreport.Report, expected []string) bool {

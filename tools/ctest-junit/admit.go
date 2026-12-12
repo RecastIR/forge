@@ -61,7 +61,17 @@ func summaryError(err error) string {
 func publish(out ctestadmission.Outcome, stderr io.Writer) int {
 	if path := os.Getenv("GITHUB_STEP_SUMMARY"); path != "" {
 		if err := appendNote(path, out.Note); err != nil {
-			if _, werr := fmt.Fprintln(stderr, summaryError(err)); werr != nil {
+			message := summaryError(err)
+			// The incumbent enters its incomplete-run handler after a failed
+			// success append. Preserve both errors if that write also fails.
+			if out.Status == 0 && out.IncompleteNote != "" {
+				if second := appendNote(path, out.IncompleteNote); second != nil {
+					message += "\n\nDuring handling of the above exception, another exception occurred:\n\n" + summaryError(second)
+				} else {
+					message = out.IncompleteNote + "\nCould not validate mandatory CTest results: " + ctestadmission.FileError(err)
+				}
+			}
+			if _, werr := fmt.Fprintln(stderr, message); werr != nil {
 				return 5
 			}
 			return 1
