@@ -3,10 +3,11 @@
 [Attempt 1](attempt-1/README.md) used this allocation and failed at Release
 receipt admission. The following is the original proposal as reviewed at
 `1e8f2e2e89cce9c417be0751856dc3f819fb3bfe`. There is no remaining authorization.
+See the [fresh A1.2a proposal](#fresh-a12a-proposal) for the corrected campaign.
 
 ## Reviewed proposal
 
-[The review template](campaign.yml.in) is outside the workflow directory. No trigger
+[The original review template](https://github.com/RecastIR/forge/blob/1e8f2e2e89cce9c417be0751856dc3f819fb3bfe/docs/research/application-workloads/a1-2/campaign.yml.in) is outside the workflow directory. No trigger
 branch or active workflow is part of this publication. The application occupies one development
 slot. TOOL.2d may use the other independently. No competing native allocation, imported
 TOOL changes, ordinary CI rerun or automatic retry is requested.
@@ -73,3 +74,37 @@ logs and retirement facts even if the job fails. Localize by PE, optimization, c
 lifecycle event, guest RVA or failing runtime operation and source producer. Preserve unknowns
 where a terminal event did not supply an address. Report an actual application defect as a
 separate minimal corrective task. No fallback, adjusted expectation, rerun or merge is authorized.
+
+## Fresh A1.2a proposal
+
+**Requires separate approval.** Run the complete matrix from the corrected draft
+head. The capture and admission sources are part of reference identity, so the
+fresh campaign produces its own Windows references and native comparisons.
+[Attempt 1](attempt-1/README.md) retains its consumed allocation, rejected Release
+receipt and 20 Debug matches.
+
+| Allocation | Scope | Ceiling |
+|---|---|---:|
+| Windows x64 (`windows-2022`) | Launch the original Debug and Release PEs once each. Reopen both completed receipts and raw streams before publishing the manifest. Require 20 records total. | 10 min |
+| macOS ARM64 (`macos-26`) | Reopen both downloaded references before native setup. Build and execute baseline and LLVM `default<O2>` for each PE. Require 40 same-PE comparisons total. | 45 min |
+| Total | 20 Windows records and 40 native comparisons | 55 assigned min |
+
+Use the [updated inert template](campaign.yml.in) and the same frozen input ZIP
+and runner limits specified above. Approval must pin the exact corrective head,
+input digest and runner window. Verify main, PR #113's open draft state, producer
+inputs and local qualification before rendering the template. Confirm the new
+research ref is absent and check runner availability and competing allocations,
+including TOOL.2d.2r. After approval, use the creation-only branch procedure above
+and record the workflow-only child as the producer. Permit one attempt.
+
+Each new capture receipt records the measured `elapsed_ns`, derived `seconds`, and
+the performance counter implementation and reported resolution. Both Windows
+receipts must pass identity, timing, observation and settlement checks before the
+manifest digest is exported. Preserve uploaded failure evidence when admission
+fails. The macOS job reopens the digest-pinned bundle and both receipts before
+provisioning and uses the admitted references for its native comparisons.
+
+Use the independent reopening procedure above with the new run ID, trigger SHA,
+and two manifest digests. Retain the original artifacts, logs, and checksum records
+for this campaign. A failed or partial result closes the allocation with its
+observed disposition. The proposal authorizes zero hosted executions.

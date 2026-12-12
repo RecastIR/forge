@@ -1,6 +1,7 @@
 """Frozen A1.2 admission. No process launching or checksum computation here."""
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -150,8 +151,19 @@ def verify_bundle(folder, mode, run, digest):
 
 def completed(folder):
     row = read(folder / "receipt.json")
-    require(row["stage"] == "completed" and "error" not in row and row["seconds"] > 0,
+    elapsed_ns = row.get("elapsed_ns")
+    require(row["stage"] == "completed" and "error" not in row and type(elapsed_ns) is int and elapsed_ns > 0,
             f"incomplete capture: {folder}")
+    seconds = row.get("seconds")
+    require(type(seconds) is float and seconds == elapsed_ns / 1_000_000_000,
+            f"capture seconds differ from elapsed_ns: {folder}")
+    clock = row.get("clock")
+    require(isinstance(clock, dict) and clock.get("name") == "perf_counter_ns"
+            and isinstance(clock.get("implementation"), str) and clock["implementation"],
+            f"missing or invalid capture clock: {folder}")
+    resolution = clock.get("resolution_seconds")
+    require(type(resolution) is float and math.isfinite(resolution) and resolution > 0,
+            f"invalid capture clock resolution: {folder}")
     return row
 
 
@@ -167,3 +179,12 @@ def reference(root, run, config):
     require(row["deadline"] == 20 and row["command"] == command and
             command[0].replace("\\", "/").endswith(f"/{config}-1/bin/{BINARY}"), "Windows command differs")
     return windows(streams(folder, row), row, identity(run, config, "windows", PES[config]))
+
+
+def references(root, run):
+    return {config: reference(root, run, config) for config in PES}
+
+
+def reference_bundle(root, run, digest):
+    verify_bundle(root, "windows", run, digest)
+    return references(root, run)

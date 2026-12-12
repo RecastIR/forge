@@ -8,7 +8,7 @@ import sys
 import adler as a
 import capture
 import native
-from adler import (CPU, PES, VARIANTS, completed, identity, pe_file, read, reference, require, sha,
+from adler import (CPU, PES, VARIANTS, completed, identity, pe_file, read, require, sha,
                    streams, verify_bundle, workspace)
 
 sys.path.insert(0, str(a.ROOT / "cmake"))
@@ -48,7 +48,7 @@ def replay(args):
             and not capture.git("status", "--porcelain"),
             "replay from the captured producer revision")
     windows, mac = args.evidence / "windows", args.evidence / "mac"
-    verify_bundle(windows, "windows", args.run, args.windows_digest)
+    references = a.reference_bundle(windows, args.run, args.windows_digest)
     verify_bundle(mac, "mac", args.run, args.mac_digest)
     tools = read(mac / "tools.json")
     ci_host.validate_host(tools["profile"], "macos-26", "baseline")
@@ -58,7 +58,7 @@ def replay(args):
     matrix = {}
     for config in PES:
         pe_file(args.builds, config)
-        ref = reference(windows, args.run, config)
+        ref = references[config]
         folder = mac / config
         lift = completed(folder)
         require(lift["config"] == config and lift["run"] == args.run and lift["pe"] == PES[config]

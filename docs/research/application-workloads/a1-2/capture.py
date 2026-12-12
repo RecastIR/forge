@@ -28,7 +28,7 @@ def host():
 @contextmanager
 def attempt(folder, details):
     folder.mkdir(parents=True)
-    started = time.monotonic()
+    started = time.perf_counter_ns()
     details.update(host=host(), stage="setup")
     try:
         yield
@@ -50,7 +50,11 @@ def attempt(folder, details):
             details["failure"] = native.failure_facts(error)
         raise
     finally:
-        details.update(seconds=time.monotonic() - started)
+        elapsed_ns = time.perf_counter_ns() - started
+        clock = time.get_clock_info("perf_counter")
+        details.update(elapsed_ns=elapsed_ns, seconds=elapsed_ns / 1_000_000_000,
+                       clock=dict(name="perf_counter_ns", implementation=clock.implementation,
+                                  resolution_seconds=clock.resolution))
         write(folder / "receipt.json", details)
 
 
@@ -246,10 +250,14 @@ def capture(args):
                 "wrong producer or unclean checkout")
     for config in PES:
         pe_file(args.builds, config)
+    if args.mode in ("mac", "windows-preflight"):
+        windows = out if args.mode == "windows-preflight" else out.parent / "windows"
+        references = a.reference_bundle(windows, run, args.windows_digest)
+        if args.mode == "windows-preflight":
+            return
     out.mkdir(parents=True)
     if args.mode == "mac":
         require(system == ("Darwin", "arm64") and platform.mac_ver()[0].startswith("26."), "requires macOS 26 ARM64")
-        a.verify_bundle(out.parent / "windows", "windows", run, args.windows_digest)
         write(out / "tools.json", toolchain(core))
     for config in PES:
         pe = pe_file(args.builds, config)
@@ -266,10 +274,12 @@ def capture(args):
                     record["static"]["o2"]["compiler_ir"] == sha(ir.parent / "optimized.ll") and
                     record["inventory"]["graph"] == sha(CPU / f"{config}-recovery.txt"), "stale preparation")
         else:
-            reference = a.reference(out.parent / "windows", run, config)
+            reference = references[config]
             ir = lift(folder, pe, core, config, run)
         for variant in VARIANTS:
             execute(folder / variant, run, config, variant, core, ir, reference)
+    if args.mode == "windows":
+        a.references(out, run)
     files = a.inventory(out)
     write(out / "manifest.json", dict(run=run, mode=args.mode, files=files))
     print(sha(out / "manifest.json"))
@@ -277,7 +287,7 @@ def capture(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["windows", "mac", "linux"])
+    parser.add_argument("mode", choices=["windows", "windows-preflight", "mac", "linux"])
     parser.add_argument("builds", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--core", type=Path, default=Path("build/dev"))

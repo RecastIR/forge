@@ -7,7 +7,7 @@ The Windows Release receipt recorded zero elapsed seconds. The approved gate
 rejected it before the native Release lift, leaving 20 comparisons unrun.
 The single authorized allocation is consumed.
 
-[Hosted evidence and replay](attempt-1/README.md) · [Local validation](validation.md) · [Original allocation](campaign.md) · [Local identities](evidence/preparation.json) · [Local checksums](evidence/SHA256SUMS)
+[Hosted evidence and replay](attempt-1/README.md) · [Local validation](validation.md) · [Original allocation](campaign.md) · [Fresh A1.2a proposal](campaign.md#fresh-a12a-proposal) · [Local identities](evidence/preparation.json) · [Local checksums](evidence/SHA256SUMS)
 
 ## Provenance
 

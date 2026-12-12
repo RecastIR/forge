@@ -11,6 +11,7 @@ contains one exact PE of each byte-identical pair for the two proposed producers
 LLVM reports and modules, ARM64 objects, original-site ledgers, supplemental Linux executables,
 requests, raw stdout/stderr, lifecycle and process receipts, controls, failed checks and reruns.
 [preparation.json](evidence/preparation.json) identifies every build, graph, compiler input and static object.
+Use the exact supplemental producer to reopen its original receipt format and source identities.
 
 ```sh
 set -eu
@@ -21,7 +22,8 @@ out=$(mktemp -d "$PWD/build/tmp/a12-replay-XXXXXX")
 tar -xJf "$A/evidence/local.tar.xz" -C "$out"
 (cd "$out" && sha256sum -c SHA256SUMS)
 python3 -m zipfile -e "$A/evidence/inputs.zip" "$out/inputs"
-python3 -B - "$A" "$out" <<'PY'
+git worktree add --detach "$out/producer" f49afd461c0dfc5c7c7c534b1b2975b706fc1495
+python3 -B - "$out/producer/$A" "$out" <<'PY'
 from pathlib import Path
 import sys
 sys.path.insert(0, sys.argv[1])

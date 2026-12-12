@@ -62,7 +62,7 @@ jobs:
 
   native:
     needs: windows
-    if: github.run_attempt == '1' && needs.windows.outputs.artifact != '' && needs.windows.outputs.digest != ''
+    if: github.run_attempt == '1' && needs.windows.result == 'success' && needs.windows.outputs.artifact != '' && needs.windows.outputs.digest != ''
     runs-on: macos-26
     timeout-minutes: 45
     env:
@@ -80,14 +80,15 @@ jobs:
           artifact-ids: ${{ needs.windows.outputs.artifact }}
           merge-multiple: true
           path: build/windows
-      - shell: bash
+      - name: Admit both Windows references before native setup
+        shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "APPROVED_HEAD"
-          echo "$WINDOWS_DIGEST  build/windows/manifest.json" | shasum -a 256 -c -
           echo "$INPUT_SHA  $A1/evidence/inputs.zip" | shasum -a 256 -c -
           python3 -m zipfile -e "$A1/evidence/inputs.zip" build/inputs
+          python3 -B "$A1/capture.py" windows-preflight build/inputs build/windows --run "$FORGE_TEST_RUN_ID" --windows-digest "$WINDOWS_DIGEST"
       - uses: ./.github/actions/native-setup
         with:
           presets: dev
