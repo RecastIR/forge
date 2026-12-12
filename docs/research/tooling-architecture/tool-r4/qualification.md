@@ -1,6 +1,6 @@
 # R4 qualification applicability
 
-Python remains authoritative. [Assessment](qualification.json) records the local replay at `bf2047efdd829980da6daefdf36c6321dc3e346a`, the combined implementation exercised by the [sealed lifecycle](lifecycle-r4.json). It also hashes the current review controls. It verifies every live guard file and every directly bound source against the tested revision. A new job must establish its own owner and worker at its own revision.
+Python remains authoritative. [Assessment](qualification.json) records the local replay at `c74154c1af48c7c5cc424d8e493471093f97a9b9`, the combined implementation exercised by the [sealed lifecycle](lifecycle-r4.json). It also hashes the current review controls. It verifies every live guard file and every directly bound source against the tested revision. A new job must establish its own owner and worker at its own revision.
 
 ## Existing qualification evidence
 
@@ -18,7 +18,7 @@ Each failure matches the case, subtest where applicable, assertion expression an
 | Structural | 0 | 29 stale, 2 unqualified, 1 unknown | Not executed |
 | Historical and current | 0 | 31 stale, 1 unknown | Validated |
 
-Both modes exited 0 with no contract changes requiring review in the protected records. Both report the same 29 changed observations. The historical replay validates prior evidence at its recorded identity. It confers no current qualification. The first sandboxed evidence invocation stopped with status 132 during `IndependentSetupOwnerIntegration`. The complete local rerun outside that sandbox produced the four failures above. Only the completed run is counted.
+Both modes exited 0 with no contract changes requiring review in the protected records. Both report the same 29 changed observations. The historical replay validates prior evidence at its recorded identity. It confers no current qualification. An earlier sandboxed evidence run at `bf2047e` stopped with status 132 during `IndependentSetupOwnerIntegration`. Its complete local rerun and the fresh run at `c74154c` outside that sandbox produced the same four failures. Only the completed run at the tested revision is counted.
 
 ## Proposed review boundary
 

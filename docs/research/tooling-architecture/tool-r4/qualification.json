@@ -183,11 +183,15 @@
    ],
    "docs/research/tooling-architecture/tool-r4/corpus.py": [
     null,
-    "11a5cc53245c3905decfd39b7b83377732e177f4919d455950e94be71ea50af8"
+    "67c1723c040c9513d89f9f96899745f610cdd1fd63b1c805b964f5b7cdee22f4"
+   ],
+   "docs/research/tooling-architecture/tool-r4/deny.py": [
+    null,
+    "badf6d021c493c1af1a2e66f5dadc4129a1c961e6f566e9b2db079f4fe0da388"
    ],
    "docs/research/tooling-architecture/tool-r4/history.py": [
     null,
-    "96441ece940a160e50a578d22e8f8f6ffabfcd005a8324d1dbcb7cd8af99cf02"
+    "e0684be80614e68bce19a27373c52108319a7dff823a699b882f0f625ec4442e"
    ],
    "docs/research/tooling-architecture/tool-r4/lifecycle.py": [
     null,
@@ -291,7 +295,7 @@
    ],
    "tools/internal/ctestadmission/config_json.go": [
     null,
-    "07d836d41ed57daf57f94899d7951a6807b362ed3553acde08a03e4cbdc0c9dd"
+    "2481bc66e1073ed689ab1ba14f192bec2b049091f196b9b3d31414b7fcad43d0"
    ],
    "tools/internal/ctestadmission/config_process.go": [
     null,
@@ -299,7 +303,7 @@
    ],
    "tools/internal/ctestadmission/config_test.go": [
     null,
-    "063c4c33bca842bc64ec8df02c3d411e65f8c8a19e8ae924ff61a716bd7ff675"
+    "00b7335cf10dca366e692aba131a6a458f0abdc118536aec90cb9d5876d9bac2"
    ],
    "tools/internal/ctestadmission/digest.go": [
     null,
@@ -327,15 +331,15 @@
    ],
    "tools/internal/ctestadmission/process.go": [
     null,
-    "512eeaf3518e9c746bc12f0a8cc647b3e8e3e19c75352e328922fef3c1101f9b"
+    "30d2d4461230c09196fb730617749a54d772d474751be8e699d08daccc0da830"
    ],
    "tools/internal/ctestadmission/process_inventory.go": [
     null,
-    "fbcd513fd1757afdcc63fb9cf17963a7b45b1a16685be2473d1b04db58cf26bc"
+    "b5288b254de358cfdc6a65c08db3b02fcf147970361353719779b26af6e1ba31"
    ],
    "tools/internal/ctestadmission/process_test.go": [
     null,
-    "59a71bf23f466ab8c100294cbfdc89d8f947be3c66ac8cd1a9308e6431458870"
+    "e37f60b9b56023b2f4c9156df63e478d8bc33b3bbe8cde5c963d13cd60b92764"
    ],
    "tools/internal/ctestinput/read.go": [
     null,
@@ -532,8 +536,8 @@
      "x86-64.observation.managed-crossing-rejection"
     ],
     "id": "managed.crossing-rejection.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -543,8 +547,8 @@
      "x86-64.observation.managed-exact-width"
     ],
     "id": "managed.exact-width.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -554,8 +558,8 @@
      "x86-64.and.m32-imm32"
     ],
     "id": "managed.memory-and32mi.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -565,8 +569,8 @@
      "x86-64.cmp.m32-imm32"
     ],
     "id": "managed.memory-cmp32mi.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -576,8 +580,8 @@
      "x86-64.cmp.m32-r32"
     ],
     "id": "managed.memory-cmp32mr.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -587,8 +591,8 @@
      "x86-64.cmp.m64-imm32"
     ],
     "id": "managed.memory-cmp64mi32.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -598,8 +602,8 @@
      "x86-64.or.r32-m32"
     ],
     "id": "managed.memory-or32rm.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -609,8 +613,8 @@
      "x86-64.sequence.managed-prior-store"
     ],
     "id": "managed.prior-store.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -620,8 +624,8 @@
      "x86-64.observation.managed-rep-progress"
     ],
     "id": "managed.rep-progress.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -631,8 +635,8 @@
      "x86-64.observation.managed-scalar-faults"
     ],
     "id": "managed.scalar-faults.ci6c1.v1",
-    "projected_count": 318,
-    "projected_sha256": "c46ad3c6d4ada832c4a9742c9729a53f05ea5ad41bc4a707cbd731d9b7ca4feb"
+    "projected_count": 319,
+    "projected_sha256": "015b6d39ae036eef6f448316260235a456c48158eb765adca449c782fc01abb5"
    },
    {
     "active": true,
@@ -643,8 +647,8 @@
      "x86-64.observation.differential-flag-add"
     ],
     "id": "ordinary.arithmetic.flag_add.ci6c1.v1",
-    "projected_count": 339,
-    "projected_sha256": "e61aa351d4532e3d79bee9f975736670ec6cf0c9d98873f10417d17163229483"
+    "projected_count": 340,
+    "projected_sha256": "bf87c25eea10e081dbeeb8df141337ae9d4e1f227f6f14bcb0e35f94ee092dbd"
    },
    {
     "active": true,
@@ -654,8 +658,8 @@
      "x86-64.imul.r32-r32-imm32"
     ],
     "id": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "98381387978be64ea3a40e494278f314981f1b89247bb3d374347c5da7bcfc40"
+    "projected_count": 347,
+    "projected_sha256": "604a37a72dd80a23226d43ac36ba25d68aa2ae8df1af5ade6c67badecd1a94db"
    },
    {
     "active": true,
@@ -665,8 +669,8 @@
      "x86-64.and.m32-imm32"
     ],
     "id": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "642bf3d443d32800acc106f39232b0c9e299d176e1d7079b920553b41a3a8727"
+    "projected_count": 347,
+    "projected_sha256": "8375c2df8913916f1776b7d5d9c0e615ff2db8955bcd5c17d34cfc553d072396"
    },
    {
     "active": true,
@@ -676,8 +680,8 @@
      "x86-64.cmp.m32-imm32"
     ],
     "id": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "642bf3d443d32800acc106f39232b0c9e299d176e1d7079b920553b41a3a8727"
+    "projected_count": 347,
+    "projected_sha256": "8375c2df8913916f1776b7d5d9c0e615ff2db8955bcd5c17d34cfc553d072396"
    },
    {
     "active": true,
@@ -687,8 +691,8 @@
      "x86-64.cmp.m32-r32"
     ],
     "id": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "642bf3d443d32800acc106f39232b0c9e299d176e1d7079b920553b41a3a8727"
+    "projected_count": 347,
+    "projected_sha256": "8375c2df8913916f1776b7d5d9c0e615ff2db8955bcd5c17d34cfc553d072396"
    },
    {
     "active": true,
@@ -698,8 +702,8 @@
      "x86-64.cmp.m64-imm32"
     ],
     "id": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "642bf3d443d32800acc106f39232b0c9e299d176e1d7079b920553b41a3a8727"
+    "projected_count": 347,
+    "projected_sha256": "8375c2df8913916f1776b7d5d9c0e615ff2db8955bcd5c17d34cfc553d072396"
    },
    {
     "active": true,
@@ -709,8 +713,8 @@
      "x86-64.or.r32-m32"
     ],
     "id": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
-    "projected_count": 346,
-    "projected_sha256": "642bf3d443d32800acc106f39232b0c9e299d176e1d7079b920553b41a3a8727"
+    "projected_count": 347,
+    "projected_sha256": "8375c2df8913916f1776b7d5d9c0e615ff2db8955bcd5c17d34cfc553d072396"
    },
    {
     "active": true,
@@ -721,8 +725,8 @@
      "x86-64.observation.differential-observe-add-byte"
     ],
     "id": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "6246a1e37788e1c60858a4ac4ac0534ad45f32933085046326285b09a677cb99"
+    "projected_count": 341,
+    "projected_sha256": "93b9daf7c42822181d3a0173c0d0c14117d7d877a28c121bb524ac4ae58f65d5"
    },
    {
     "active": true,
@@ -733,8 +737,8 @@
      "x86-64.observation.differential-observe-mov-ah"
     ],
     "id": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "6246a1e37788e1c60858a4ac4ac0534ad45f32933085046326285b09a677cb99"
+    "projected_count": 341,
+    "projected_sha256": "93b9daf7c42822181d3a0173c0d0c14117d7d877a28c121bb524ac4ae58f65d5"
    },
    {
     "active": true,
@@ -745,8 +749,8 @@
      "x86-64.observation.differential-observe-mov-ax"
     ],
     "id": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "6246a1e37788e1c60858a4ac4ac0534ad45f32933085046326285b09a677cb99"
+    "projected_count": 341,
+    "projected_sha256": "93b9daf7c42822181d3a0173c0d0c14117d7d877a28c121bb524ac4ae58f65d5"
    },
    {
     "active": true,
@@ -757,8 +761,8 @@
      "x86-64.observation.differential-observe-mov-eax"
     ],
     "id": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "6246a1e37788e1c60858a4ac4ac0534ad45f32933085046326285b09a677cb99"
+    "projected_count": 341,
+    "projected_sha256": "93b9daf7c42822181d3a0173c0d0c14117d7d877a28c121bb524ac4ae58f65d5"
    },
    {
     "active": true,
@@ -769,8 +773,8 @@
      "x86-64.shr.r32-cl.leaf"
     ],
     "id": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "6246a1e37788e1c60858a4ac4ac0534ad45f32933085046326285b09a677cb99"
+    "projected_count": 341,
+    "projected_sha256": "93b9daf7c42822181d3a0173c0d0c14117d7d877a28c121bb524ac4ae58f65d5"
    },
    {
     "active": true,
@@ -780,8 +784,8 @@
      "x86-64.sequence.differential-sequence-alias"
     ],
     "id": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -791,8 +795,8 @@
      "x86-64.sequence.differential-sequence-carry-borrow"
     ],
     "id": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -802,8 +806,8 @@
      "x86-64.sequence.differential-sequence-flag-preserve"
     ],
     "id": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -813,8 +817,8 @@
      "x86-64.sequence.differential-sequence-join"
     ],
     "id": "ordinary.arithmetic.sequence_join.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -824,8 +828,8 @@
      "x86-64.sequence.differential-sequence-shift"
     ],
     "id": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -835,8 +839,8 @@
      "x86-64.sequence.differential-sequence-stack"
     ],
     "id": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
-    "projected_count": 340,
-    "projected_sha256": "d2c337dca57a639c330d3b1b73ffe1d8ffb85aeeb22df79120881820ad2fbc39"
+    "projected_count": 341,
+    "projected_sha256": "84863b53eea28b46c27c4377a9237906e08131041d8d6b57349aacbfd88273fe"
    },
    {
     "active": true,
@@ -847,8 +851,8 @@
      "x86-64.shr.r32-cl.leaf"
     ],
     "id": "ordinary.arithmetic.shift_dword.ci6c1.v1",
-    "projected_count": 339,
-    "projected_sha256": "e61aa351d4532e3d79bee9f975736670ec6cf0c9d98873f10417d17163229483"
+    "projected_count": 340,
+    "projected_sha256": "bf87c25eea10e081dbeeb8df141337ae9d4e1f227f6f14bcb0e35f94ee092dbd"
    }
   ],
   "controls": [
@@ -930,6 +934,7 @@
    "docs/research/tooling-architecture/tool-r4/assess.py",
    "docs/research/tooling-architecture/tool-r4/campaign.py",
    "docs/research/tooling-architecture/tool-r4/corpus.py",
+   "docs/research/tooling-architecture/tool-r4/deny.py",
    "docs/research/tooling-architecture/tool-r4/history.py",
    "docs/research/tooling-architecture/tool-r4/lifecycle.py",
    "docs/research/tooling-architecture/tool-r4/offline.py",
@@ -1144,7 +1149,7 @@
    "tools/vendor/github.com/go-xml-experiment/xml/xmltext/"
   ],
   "guarded_files": 143,
-  "guarded_sha256": "1736caf3b0958dbefa8260179bb95f159defb90fa06b1560a0c10dff0f6772d2",
+  "guarded_sha256": "7a46ae6c04a40c1a44e5ebcad15cbfae6ea79d83dee7d87a7f6c1bc00bcd2b8f",
   "main_only_tools": [
    "tools/qr-inventory/main.go",
    "tools/qr-inventory/main_test.go"
@@ -1375,8 +1380,9 @@
    "docs/research/tooling-architecture/tool-r3/measure.py": "a666f293ab4b471f9d74362219594fb49faf61c5c810f1f77efb230e18810772",
    "docs/research/tooling-architecture/tool-r4/assess.py": "e45a07c1fe4c3281a72f1d8b8837e121dc7cb45c11b370e186bc2719dc4d9d04",
    "docs/research/tooling-architecture/tool-r4/campaign.py": "c4c9243c63f86d3029b20b072a7bde0e61c39fdbf939343aa97f06cbb91e655f",
-   "docs/research/tooling-architecture/tool-r4/corpus.py": "11a5cc53245c3905decfd39b7b83377732e177f4919d455950e94be71ea50af8",
-   "docs/research/tooling-architecture/tool-r4/history.py": "96441ece940a160e50a578d22e8f8f6ffabfcd005a8324d1dbcb7cd8af99cf02",
+   "docs/research/tooling-architecture/tool-r4/corpus.py": "67c1723c040c9513d89f9f96899745f610cdd1fd63b1c805b964f5b7cdee22f4",
+   "docs/research/tooling-architecture/tool-r4/deny.py": "badf6d021c493c1af1a2e66f5dadc4129a1c961e6f566e9b2db079f4fe0da388",
+   "docs/research/tooling-architecture/tool-r4/history.py": "e0684be80614e68bce19a27373c52108319a7dff823a699b882f0f625ec4442e",
    "docs/research/tooling-architecture/tool-r4/lifecycle.py": "cd89f88273e3c068e062edb902a70b2aff0bc8898e1df33f137a820078938483",
    "docs/research/tooling-architecture/tool-r4/offline.py": "7a54b458830f6a6b25d4ac681789f1005ab6c05ca86e79a1fa17d32f17fad418",
    "docs/research/tooling-architecture/tool-r4/omissions.py": "84711c035731420c67f7cd92beab3b7c7c2424c7952a5f67e978dea17388ca36",
@@ -1549,18 +1555,18 @@
    "tools/internal/ctestadmission/admit.go": "fcdb80ce39ae19711a0a6e056c542983b8c42b1ec7f839fd19751f9aa3f07e38",
    "tools/internal/ctestadmission/admit_test.go": "bb1c67d2f2b39816c0703b4a8a5b5e4d5828686f4ca603ba17484d90eee23e52",
    "tools/internal/ctestadmission/config.go": "3099af592d00ee4fad9dda5b6c8041a45e8e3da40d963dec102b67fb07f74963",
-   "tools/internal/ctestadmission/config_json.go": "07d836d41ed57daf57f94899d7951a6807b362ed3553acde08a03e4cbdc0c9dd",
+   "tools/internal/ctestadmission/config_json.go": "2481bc66e1073ed689ab1ba14f192bec2b049091f196b9b3d31414b7fcad43d0",
    "tools/internal/ctestadmission/config_process.go": "26fcbd30d3003ef4a6b111d3fa5b77b5ea429c979631e18844f896565335fdb1",
-   "tools/internal/ctestadmission/config_test.go": "063c4c33bca842bc64ec8df02c3d411e65f8c8a19e8ae924ff61a716bd7ff675",
+   "tools/internal/ctestadmission/config_test.go": "00b7335cf10dca366e692aba131a6a458f0abdc118536aec90cb9d5876d9bac2",
    "tools/internal/ctestadmission/digest.go": "f463daf678460ea5484d3266fd2f7d92ca70c74c362249bf053fa5d59f9d4189",
    "tools/internal/ctestadmission/lift.go": "f0fc1feedf3e1b68848ae18c7048c6497d06780c3c59bbf46081cf57fe0d4e62",
    "tools/internal/ctestadmission/lift_benchmark_test.go": "53a078e3843f8581aad8506cbb1469be7edc89682323258b190513c399565e9e",
    "tools/internal/ctestadmission/lift_test.go": "b7d18abcc18f8a1a746dadcad5fc1827bb9177ecf8ad0836a8127f6d3723618c",
    "tools/internal/ctestadmission/limits.go": "10aea15342d7c5d744fd694d34908e7da48f6fce93fa778302e4c6baa3ad45d1",
    "tools/internal/ctestadmission/policy.go": "31ac2b7dd57ddb02286c7f2f3e3b084c6cfc039066a3815493d90798b60bb44d",
-   "tools/internal/ctestadmission/process.go": "512eeaf3518e9c746bc12f0a8cc647b3e8e3e19c75352e328922fef3c1101f9b",
-   "tools/internal/ctestadmission/process_inventory.go": "fbcd513fd1757afdcc63fb9cf17963a7b45b1a16685be2473d1b04db58cf26bc",
-   "tools/internal/ctestadmission/process_test.go": "59a71bf23f466ab8c100294cbfdc89d8f947be3c66ac8cd1a9308e6431458870",
+   "tools/internal/ctestadmission/process.go": "30d2d4461230c09196fb730617749a54d772d474751be8e699d08daccc0da830",
+   "tools/internal/ctestadmission/process_inventory.go": "b5288b254de358cfdc6a65c08db3b02fcf147970361353719779b26af6e1ba31",
+   "tools/internal/ctestadmission/process_test.go": "e37f60b9b56023b2f4c9156df63e478d8bc33b3bbe8cde5c963d13cd60b92764",
    "tools/internal/ctestinput/read.go": "1e18f78c2bb3b4e5f10944a86f99be736459adc39a0a3aedbed4eef9b1e4a071",
    "tools/internal/ctestinput/read_test.go": "71f52b1f621e4e32b3951e10a292f164b099c69e6ab66b3ea400322b3a332bda",
    "tools/internal/ctestreport/admission.go": "fb19d3517be5bae601bb00387e42c4b7c99bb420a538faacedfbb0297bc43022",
@@ -1684,8 +1690,8 @@
    "tests/integration/lift_inventory.py",
    "tests/integration/test_ctest_junit_provisioning.py"
   ],
-  "projected_count": 361,
-  "projected_sha256": "0defc4312d8e70232bec708dbd5c26dd7ea09eb53fada95bfc0543d02d3f7207",
+  "projected_count": 362,
+  "projected_sha256": "a7757f95e270ac5e62aa8f028f2725a28aeba697b2e7e85647e0c783c9fb63c8",
   "protected": {
    "docs/research/application-workloads/a1-cpu1/evidence/hosted-receipts.tar.xz": "f22f11f0ea677ed506ab070c9d8dd6e224018c760afc75f6f09e8788cf330c3e",
    "docs/research/compilation-validation/ci5/local-validation.zip": "79abdff1b6c9c1a9f89adf6c4de9ef410fe9f2c0caca95dba6f544c68144f8fb",
@@ -1715,11 +1721,11 @@
    },
    "Compilation": {
     "files": 44,
-    "inputs_sha256": "99978d20c81097f6ae4638941d430524b84f0f59663f103d8cc0a3347c1c685d",
+    "inputs_sha256": "bee9c3c6d6b1bcb0bb6fd370b1afe742c6cd10d7b8f82ffd646db9a01160590c",
     "standard_sha256": "a385819ff1c636c48b2ba3da7a9b97292cbbb9680e32d613121df0c99c602e88"
    },
    "bootstrap_module_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63",
-   "executable_sha256": "f878f749b91a96d27ad5e9eec95fdff17939bd8dc4a59242da5cfc60d975e0d0",
+   "executable_sha256": "ebdd7e54ced0214c5487ec7dee036c99148d8ce76441d5193155206ba3f89bd3",
    "receipt_schema": 2,
    "target": "darwin/arm64"
   }
@@ -1841,5 +1847,5 @@
   "pilot": "not-run",
   "validation_failures": []
  },
- "tested": "bf2047efdd829980da6daefdf36c6321dc3e346a"
+ "tested": "c74154c1af48c7c5cc424d8e493471093f97a9b9"
 }
