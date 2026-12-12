@@ -231,16 +231,18 @@ impact on the frozen A1 roots.
 
 ## Reviewed native qualification proposal
 
-The proposal below was approved for one attempt on `570a163`.
-The [hosted record](hosted/README.md) reports the results and the two
-conditional jobs that did not execute. The allocation is consumed.
+The [qualification closure](hosted/README.md) accepts the one authorized
+attempt on `570a163`. For A2.REC.1, success of every applicable job under
+the unchanged Forge CI policy supersedes the original requirement for
+16 successes. All 14 applicable jobs passed. The two policy-driven skips
+are accepted for this attempt. The allocation is consumed.
 
 1. Freeze one reviewed candidate and its integration tree. Recheck main,
    source applicability, the local controls and the mandatory job and claim
    lists. Keep both exact qrencode images as static admission progress tests.
 2. Authorize at most one ordinary [CI run](../../../../.github/workflows/ci.yml)
-   on that integration, retaining all 16 required jobs. Use the existing three
-   macOS allocations (Dev, Sanitize and combined presets/quality), Linux
+   on that integration. Require every applicable job to succeed. Use the
+   three macOS allocations (Dev, Sanitize and combined presets/quality), Linux
    quality, Windows references and Wine captures. Keep each differential
    receipt with its tested executable and retain the process, managed,
    combined and Release watchdogs of 95, 65, 160 and 95 seconds respectively.
@@ -254,3 +256,7 @@ conditional jobs that did not execute. The allocation is consumed.
    and admission review. The local scope was synthetic guest execution,
    sanitizers and static application inspection. The implementation phase
    ended before the separately authorized hosted campaign.
+
+Future campaigns must follow the [hosted qualification preflight](../../../testing.md#hosted-qualification-preflight)
+and determine conditional job selection against the exact integration tree
+before triggering a run.

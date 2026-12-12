@@ -1,13 +1,17 @@
 # A2.REC.1 hosted qualification · attempt 1
 
-**Forge CI passed. The requested 16 successful jobs remain incomplete.**
-[Run 49019439309](https://github.com/RecastIR/forge/actions/runs/49019439309/attempts/1)
-recorded **14 successes, two skips and zero failures**. The
-[regression gate](https://github.com/RecastIR/forge/actions/runs/49019439309/job/150790919724)
-qualified all **19 ordinary and five managed claims**, with zero validation
-failures. The single authorized allocation is consumed. No retry, substitute
-capture or policy change was made. [PR #119](https://github.com/RecastIR/forge/pull/119)
-remains a draft for final review.
+**A2.REC.1 hosted qualification accepted.** [Run 49019439309, attempt 1](https://github.com/RecastIR/forge/actions/runs/49019439309/attempts/1)
+recorded **14 successful jobs, two skipped jobs and zero failures**. For this
+task, every applicable job must succeed under the unchanged Forge CI policy.
+This criterion supersedes the original requirement for 16 successes. All
+14 applicable jobs passed.
+
+The [closure decision](closure.json) accepts the tested integration tree
+`3f624affba95a272b9c95e3e770a50dc20633f09` and all **24 mandatory claims**
+qualified by the [regression gate](https://github.com/RecastIR/forge/actions/runs/49019439309/job/150790919724)
+(19 ordinary and five managed). There were zero validation failures. The
+single allocation is consumed. [PR #119](https://github.com/RecastIR/forge/pull/119)
+remains unmerged for the maintainer.
 
 [Exact job and claim results](result.json) · [Artifact inventory](artifacts.json) · [Archive](archive.json) · [Implementation and PE evidence](../README.md) · [Reviewed proposal](../validation.md#reviewed-native-qualification-proposal)
 
@@ -27,12 +31,14 @@ and `query_requested=false`.
 | [wine-query-capture](https://github.com/RecastIR/forge/actions/runs/49019439309/job/150787855693) | Requires the query flag and a query artifact. No targeted Wine VirtualQuery capture ran. |
 
 The [existing consumer](https://github.com/RecastIR/forge/blob/570a1635b45196a3de51fbc4cb237cc06d615189/tests/differential/coverage_report.py#L578-L590)
-requires those stages only when selected. GitHub's successful aggregate
-therefore coexists with two missing executions under the stricter review
-requirement. The successful Windows integer and standalone Wine reference
-jobs have separate scopes. Neither fills this gap. An identical trigger
-against the same base and tree would select the same paths. Any additional
-allocation or change to capture selection requires separate review.
+requires those stages only when selected. The A2.REC.1 decision explicitly
+accepts both policy-driven skips for this attempt. Neither job ran, and neither
+contributes qualification evidence. The Windows integer and standalone Wine
+reference jobs retain their separate scopes.
+
+For future campaigns, [preflight](../../../../testing.md#hosted-qualification-preflight)
+must evaluate the workflow conditions against the exact integration tree
+before the trigger. Counting the 16 job definitions missed these exclusions.
 
 ## Exact integration
 
@@ -143,7 +149,9 @@ and a full-history checkout of this publication with the CI.6 producer.
 The following restores the transient merge object in a temporary Git object
 directory. [verify.py](verify.py) reads the archived reports and calls the
 existing evidence validators. It does not launch any archived executable.
-A matching result explicitly preserves `all_16_succeeded: false`.
+A matching result preserves `all_16_succeeded: false`. That field records
+the historical job count. The separate closure decision applies the accepted
+criterion without altering the results or the verifier.
 
 ```bash
 set -euo pipefail

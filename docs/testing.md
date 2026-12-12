@@ -151,6 +151,22 @@ compilation-summary split. Its 257 cases retain serial scheduling, a 30-second
 watchdog and the existing performance targets.
 See the [CI.5 assessment and policy review](research/compilation-validation/ci5/README.md).
 
+## Hosted qualification preflight
+
+Before triggering a hosted campaign, record the event, base and candidate
+commits and the exact integration tree. Evaluate the authoritative workflow's
+job conditions and path filters on that integration using the same comparison
+as the workflow. Record which jobs must run, which skips are expected and why.
+For conditions that depend on producer outputs, record the deciding outputs
+and the expected jobs for each outcome. Repeat the evaluation if the base,
+candidate content or integration tree changes before launch.
+
+After the run, reconcile the actual checkout, producer outputs and job
+outcomes with the preflight. A skipped job supplies no execution evidence.
+Investigate unexpected skips and missing applicable jobs before accepting
+the campaign. [A2.REC.1 capture selection](research/application-workloads/a2-rec1/hosted/README.md#why-two-jobs-did-not-run)
+shows how two path filters affected a 16-job workflow.
+
 ## Hosted macOS runners
 
 `compilation_scalability_summary` retains a 30-second infrastructure watchdog.

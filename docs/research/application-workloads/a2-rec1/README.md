@@ -5,9 +5,10 @@ instruction starts.** Neither PE completes recovery. Debug reaches a second
 switch at `0x3d3a`. Release reaches a register call at `0x17901`. No
 qrencode product was emitted or executed.
 
-[Hosted qualification](hosted/README.md) qualified all 19 ordinary and five
-managed claims. Forge CI passed with 14 successful jobs and two conditional
-skips. The requirement for 16 successful jobs remains unmet.
+**[Hosted qualification accepted](hosted/README.md).** All 14 applicable
+jobs succeeded, two jobs were skipped under the workflow policy and zero
+jobs failed. Acceptance covers all 24 mandatory claims (19 ordinary and
+five managed). Both qrencode graphs remain incomplete.
 
 [Validation, costs and replay](validation.md) · [Preserved A2.1 findings](../a2-1/README.md) · [Original handoff](../a2-1/handoff.md) · [Architecture](../../../program-architecture.md#bounded-indirect-branches)
 
