@@ -1,0 +1,122 @@
+# Inert review copy. Only install on creation of the separately authorized research branch.
+name: A1.2 frozen Adler-32
+on:
+  push:
+    branches: [research/a1-2-1e8f2e2e89cce9c417be0751856dc3f819fb3bfe]
+permissions:
+  contents: read
+  pull-requests: read
+env:
+  A1: docs/research/application-workloads/a1-2
+  FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+  INPUT_SHA: 65514c3aad386bc08980f3efca415f925858bdfe59a3c13d4ab28f194e1c2902
+
+jobs:
+  windows:
+    if: github.repository == 'RecastIR/forge' && github.event.created && github.run_attempt == '1'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.capture.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Check approved trigger and frozen input
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "1e8f2e2e89cce9c417be0751856dc3f819fb3bfe"
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/a1-2.yml
+          test "$(gh api repos/RecastIR/forge/commits/main --jq .sha)" = 8ad875fa00ec1c9030191f0a828325993e09a683
+          test "$(gh api repos/RecastIR/forge/pulls/113 --jq '[.head.sha,.state,.draft] | map(tostring) | join(" ")')" = "1e8f2e2e89cce9c417be0751856dc3f819fb3bfe open true"
+          echo "$INPUT_SHA  $A1/evidence/inputs.zip" | sha256sum -c -
+          python -m zipfile -e "$A1/evidence/inputs.zip" build/inputs
+      - id: capture
+        shell: pwsh
+        run: |
+          python -B "$env:A1/capture.py" windows build/inputs build/windows --run "$env:FORGE_TEST_RUN_ID"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash build/windows/manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+          "digest=$hash" >> $env:GITHUB_OUTPUT
+      - id: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a12-windows-${{ env.FORGE_TEST_RUN_ID }}
+          path: build/windows
+          if-no-files-found: error
+
+  native:
+    needs: windows
+    if: github.run_attempt == '1' && needs.windows.outputs.artifact != '' && needs.windows.outputs.digest != ''
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      FORGE_MACOS_ROLE: dev
+      FORGE_MACOS_LABEL: macos-26
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      WINDOWS_DIGEST: ${{ needs.windows.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows.outputs.artifact }}
+          merge-multiple: true
+          path: build/windows
+      - shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "1e8f2e2e89cce9c417be0751856dc3f819fb3bfe"
+          echo "$WINDOWS_DIGEST  build/windows/manifest.json" | shasum -a 256 -c -
+          echo "$INPUT_SHA  $A1/evidence/inputs.zip" | shasum -a 256 -c -
+          python3 -m zipfile -e "$A1/evidence/inputs.zip" build/inputs
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: dev
+      - name: Run adverse controls and build the checked producer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$A1/test_adler.py" 2>&1 | tee build/controls.log
+          make configure PRESET=dev CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_PROJECT_Forge_INCLUDE=$PWD/$A1/../a1-1/observe.cmake"
+          cmake --build build/dev --target forge a1_static_observer --parallel 3
+      - name: Capture and reopen all products
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CMAKE_ARGS CMAKE_GENERATOR CMAKE_TOOLCHAIN_FILE LDFLAGS
+          python3 -B "$A1/capture.py" mac build/inputs build/mac --run "$FORGE_TEST_RUN_ID" --windows-digest "$WINDOWS_DIGEST"
+          digest=$(shasum -a 256 build/mac/manifest.json | cut -d' ' -f1)
+          echo "mac-manifest=$digest"
+          python3 -B "$A1/replay.py" build/inputs build --run "$FORGE_TEST_RUN_ID" --windows-digest "$WINDOWS_DIGEST" --mac-digest "$digest" | tee build/matrix.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a12-mac-${{ env.FORGE_TEST_RUN_ID }}
+          path: |
+            build/mac
+            !build/mac/*/*/native/**
+            build/mac/*/*/native/tests/lifted.o
+            build/mac/*/*/native/tests/optimized.ll
+            build/mac/*/*/native/bin/differential_workspace
+            build/controls.log
+            build/matrix.json
+          if-no-files-found: error
