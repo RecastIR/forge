@@ -43,9 +43,8 @@ func main() {
 }
 
 type options struct {
-	mode, path, root string
-	required         []string
-	regex            bool
+	mode, path, root, suite string
+	regex                   bool
 }
 
 func parseOptions(args []string) (options, error) {
@@ -55,21 +54,16 @@ func parseOptions(args []string) (options, error) {
 		flags := flag.NewFlagSet("ctest-junit", flag.ContinueOnError)
 		flags.SetOutput(io.Discard)
 		flags.StringVar(&opts.root, "root", ".", "repository root")
-		suite := "native"
+		opts.suite = "native"
 		if opts.mode == "--policy" {
-			flags.StringVar(&suite, "suite", "native", "native or release")
+			flags.StringVar(&opts.suite, "suite", "native", "native or release")
 			flags.BoolVar(&opts.regex, "ctest-regex", false, "print exact filter")
 		}
 		if err := flags.Parse(args[1:]); err != nil {
 			return options{}, err
 		}
-		switch suite {
-		case "native":
-			opts.required = nativeRequired
-		case "release":
-			opts.required = releaseRequired
-		default:
-			return options{}, fmt.Errorf("unknown suite %q", suite)
+		if opts.suite != "native" && opts.suite != "release" {
+			return options{}, fmt.Errorf("unknown suite %q", opts.suite)
 		}
 		if opts.root == "" {
 			return options{}, fmt.Errorf("missing repository root")
@@ -119,8 +113,20 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return fail(2, "invocation", "usage", err.Error(), "", nil)
 	}
+	var selection selections
+	var required []string
+	if opts.mode != "" {
+		selection, err = policySelections()
+		if err != nil {
+			return fail(5, "internal", "selection_data", err.Error(), "", nil)
+		}
+		required = selection.Native
+		if opts.suite == "release" {
+			required = selection.Release
+		}
+	}
 	if opts.regex {
-		_, err := fmt.Fprintln(stdout, filter(opts.required))
+		_, err := fmt.Fprintln(stdout, filter(required))
 		return writeErr(err, "")
 	}
 
@@ -140,9 +146,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 	var rejection *policyError
 	switch opts.mode {
 	case "--policy":
-		rejection = checkPolicy(cases, opts.required, opts.root)
+		rejection = selection.checkPolicy(cases, required, opts.root)
 	case "--evidence":
-		result, rejection = projectEvidence(cases, opts.root)
+		result, rejection = selection.projectEvidence(cases, opts.root)
 	default:
 		return writeErr(json.NewEncoder(stdout).Encode(report{schemaVersion, cases}), path)
 	}

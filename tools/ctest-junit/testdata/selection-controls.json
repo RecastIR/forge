@@ -1,0 +1,237 @@
+{
+  "base": "{\"native\":[\"first\",\"second\",\"codegen\",\"native\",\"differential\",\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"],\"release\":[\"first\",\"second\"],\"behavior\":[\"codegen\",\"native\",\"differential\"],\"lift_groups\":[\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"]}",
+  "cases": [
+    {
+      "id": "valid",
+      "accept": true
+    },
+    {
+      "id": "native_reorder",
+      "before": "[\"first\",\"second\",\"codegen\"",
+      "after": "[\"second\",\"first\",\"codegen\"",
+      "accept": true
+    },
+    {
+      "id": "release_reorder",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"second\",\"first\"]",
+      "accept": true
+    },
+    {
+      "id": "escapes_and_unicode",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"relea\\u0073e\":[\"fir\\u0073t\",\"second\"]",
+      "accept": true
+    },
+    {
+      "id": "surrogate_pair_scalar",
+      "before": "\"native\":[\"first\"",
+      "after": "\"native\":[\"\\ud83d\\ude00\",\"first\"",
+      "accept": true
+    },
+    {
+      "id": "missing_field",
+      "before": ",\"release\":[\"first\",\"second\"]",
+      "after": "",
+      "accept": false
+    },
+    {
+      "id": "unknown_field",
+      "before": "\"release\":",
+      "after": "\"extra\":[\"second\"],\"release\":",
+      "accept": false
+    },
+    {
+      "id": "wrong_key_case",
+      "before": "\"release\":",
+      "after": "\"Release\":",
+      "accept": false
+    },
+    {
+      "id": "duplicate_key",
+      "before": "\"release\":",
+      "after": "\"release\":[\"first\"],\"release\":",
+      "accept": false
+    },
+    {
+      "id": "escaped_duplicate_key",
+      "before": "\"release\":",
+      "after": "\"relea\\u0073e\":[\"first\"],\"release\":",
+      "accept": false
+    },
+    {
+      "id": "null",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":null",
+      "accept": false
+    },
+    {
+      "id": "object",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":{\"first\":1}",
+      "accept": false
+    },
+    {
+      "id": "empty_array",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[]",
+      "accept": false
+    },
+    {
+      "id": "empty_string",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",\"\"]",
+      "accept": false
+    },
+    {
+      "id": "null_item",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",null]",
+      "accept": false
+    },
+    {
+      "id": "boolean_item",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",true]",
+      "accept": false
+    },
+    {
+      "id": "numeric_item",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",1]",
+      "accept": false
+    },
+    {
+      "id": "nonstandard_constant",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",NaN]",
+      "accept": false
+    },
+    {
+      "id": "duplicate_name",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",\"fir\\u0073t\"]",
+      "accept": false
+    },
+    {
+      "id": "duplicate_native",
+      "before": "\"native\":[\"first\"",
+      "after": "\"native\":[\"first\",\"first\"",
+      "accept": false
+    },
+    {
+      "id": "release_absent_from_native",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",\"third\"]",
+      "accept": false
+    },
+    {
+      "id": "release_equals_native",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",\"second\",\"codegen\",\"native\",\"differential\",\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"]",
+      "accept": false
+    },
+    {
+      "id": "release_lift",
+      "before": "\"release\":[\"first\",\"second\"]",
+      "after": "\"release\":[\"first\",\"lift_general\"]",
+      "accept": false
+    },
+    {
+      "id": "behavior_absent_from_native",
+      "before": "\"second\",\"codegen\",\"native\"",
+      "after": "\"second\",\"other\",\"native\"",
+      "accept": false
+    },
+    {
+      "id": "behavior_missing",
+      "before": "\"behavior\":[\"codegen\",\"native\",\"differential\"]",
+      "after": "\"behavior\":[\"codegen\",\"native\"]",
+      "accept": false
+    },
+    {
+      "id": "behavior_reorder",
+      "before": "\"behavior\":[\"codegen\",\"native\",\"differential\"]",
+      "after": "\"behavior\":[\"native\",\"codegen\",\"differential\"]",
+      "accept": false
+    },
+    {
+      "id": "group_missing",
+      "before": "\"lift_groups\":[\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"]",
+      "after": "\"lift_groups\":[\"lift_general\",\"lift_cyclic_state\"]",
+      "accept": false
+    },
+    {
+      "id": "group_duplicate",
+      "before": "\"lift_groups\":[\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"]",
+      "after": "\"lift_groups\":[\"lift_general\",\"lift_general\",\"lift_writable_code\"]",
+      "accept": false
+    },
+    {
+      "id": "group_reorder",
+      "before": "\"lift_groups\":[\"lift_general\",\"lift_cyclic_state\",\"lift_writable_code\"]",
+      "after": "\"lift_groups\":[\"lift_cyclic_state\",\"lift_general\",\"lift_writable_code\"]",
+      "accept": false
+    },
+    {
+      "id": "native_group_missing",
+      "before": "\"differential\",\"lift_general\",\"lift_cyclic_state\"",
+      "after": "\"differential\",\"lift_cyclic_state\"",
+      "accept": false
+    },
+    {
+      "id": "native_group_split",
+      "before": "\"differential\",\"lift_general\",\"lift_cyclic_state\"",
+      "after": "\"differential\",\"lift_general\",\"extra\",\"lift_cyclic_state\"",
+      "accept": false
+    },
+    {
+      "id": "native_group_reorder",
+      "before": "\"differential\",\"lift_general\",\"lift_cyclic_state\"",
+      "after": "\"differential\",\"lift_cyclic_state\",\"lift_general\"",
+      "accept": false
+    },
+    {
+      "id": "lone_high_surrogate",
+      "before": "\"native\":[\"first\"",
+      "after": "\"native\":[\"\\ud800\",\"first\"",
+      "accept": false
+    },
+    {
+      "id": "lone_low_surrogate",
+      "before": "\"native\":[\"first\"",
+      "after": "\"native\":[\"\\udc00\",\"first\"",
+      "accept": false
+    },
+    {
+      "id": "malformed",
+      "rawBase64": "eyJuYXRpdmUiOlsiZmlyc3QiLCJzZWNvbmQiLCJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIiwibGlmdF9nZW5lcmFsIiwibGlmdF9jeWNsaWNfc3RhdGUiLCJsaWZ0X3dyaXRhYmxlX2NvZGUiXSwicmVsZWFzZSI6WyJmaXJzdCIsInNlY29uZCJdLCJiZWhhdmlvciI6WyJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIl0sImxpZnRfZ3JvdXBzIjpbImxpZnRfZ2VuZXJhbCIsImxpZnRfY3ljbGljX3N0YXRlIiwibGlmdF93cml0YWJsZV9jb2RlIl0=",
+      "accept": false
+    },
+    {
+      "id": "trailing_json",
+      "rawBase64": "eyJuYXRpdmUiOlsiZmlyc3QiLCJzZWNvbmQiLCJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIiwibGlmdF9nZW5lcmFsIiwibGlmdF9jeWNsaWNfc3RhdGUiLCJsaWZ0X3dyaXRhYmxlX2NvZGUiXSwicmVsZWFzZSI6WyJmaXJzdCIsInNlY29uZCJdLCJiZWhhdmlvciI6WyJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIl0sImxpZnRfZ3JvdXBzIjpbImxpZnRfZ2VuZXJhbCIsImxpZnRfY3ljbGljX3N0YXRlIiwibGlmdF93cml0YWJsZV9jb2RlIl19IHt9",
+      "accept": false
+    },
+    {
+      "id": "utf8_bom",
+      "rawBase64": "77u/eyJuYXRpdmUiOlsiZmlyc3QiLCJzZWNvbmQiLCJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIiwibGlmdF9nZW5lcmFsIiwibGlmdF9jeWNsaWNfc3RhdGUiLCJsaWZ0X3dyaXRhYmxlX2NvZGUiXSwicmVsZWFzZSI6WyJmaXJzdCIsInNlY29uZCJdLCJiZWhhdmlvciI6WyJjb2RlZ2VuIiwibmF0aXZlIiwiZGlmZmVyZW50aWFsIl0sImxpZnRfZ3JvdXBzIjpbImxpZnRfZ2VuZXJhbCIsImxpZnRfY3ljbGljX3N0YXRlIiwibGlmdF93cml0YWJsZV9jb2RlIl19",
+      "accept": false
+    },
+    {
+      "id": "invalid_utf8",
+      "rawBase64": "eyJuYXRpdmUiOlsi/yIsInNlY29uZCIsImNvZGVnZW4iLCJuYXRpdmUiLCJkaWZmZXJlbnRpYWwiLCJsaWZ0X2dlbmVyYWwiLCJsaWZ0X2N5Y2xpY19zdGF0ZSIsImxpZnRfd3JpdGFibGVfY29kZSJdLCJyZWxlYXNlIjpbImZpcnN0Iiwic2Vjb25kIl0sImJlaGF2aW9yIjpbImNvZGVnZW4iLCJuYXRpdmUiLCJkaWZmZXJlbnRpYWwiXSwibGlmdF9ncm91cHMiOlsibGlmdF9nZW5lcmFsIiwibGlmdF9jeWNsaWNfc3RhdGUiLCJsaWZ0X3dyaXRhYmxlX2NvZGUiXX0=",
+      "accept": false
+    },
+    {
+      "id": "wrong_document_type",
+      "rawBase64": "W10=",
+      "accept": false
+    },
+    {
+      "id": "empty_document",
+      "rawBase64": "IA==",
+      "accept": false
+    }
+  ]
+}

@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parent / "junit-reader"))
 import validate as reader
 from validate import REPLAY, assert_equal, read_json
 from inventory_controls import compare_inventory
+from selection_checks import verify_provenance
 
 ROOT = REPLAY.CHECKOUT
 FROZEN = read_json((reader.CORPUS / "observations.json").read_bytes())
@@ -194,7 +195,7 @@ def retained(binary, folder, owner):
 
 
 def prior_results(binary):
-    subprocess.run([sys.executable, "-I", "-B", HERE / "selections.py"], check=True)
+    verify_provenance(binary)
     subprocess.run([sys.executable, "-B", reader.CORPUS / "replay.py", "--check-raw", "--self-test"], check=True)
     expected = read_json((reader.HERE / "equivalence.json").read_bytes())
     xml = read_json((reader.HERE / "xml-compatibility-controls.json").read_bytes())
