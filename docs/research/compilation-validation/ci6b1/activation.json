@@ -1,0 +1,630 @@
+{
+  "activation": "2811dd3c5e5f0823c73029b0496d0f4ecdd05f70",
+  "tree": "18a9734ce0853bf2a4289be8b5d0473d7de23354",
+  "prior": "862932b86b2f30f92480623d71dfb31aa1aea4b6",
+  "main": "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+  "integration": "321968e70471e546372c350dfb19eb95640b6f59",
+  "proposal_sha256": "923a2ff850bc795b2eb12217287f26eb51e1cc272fc3f9c5eed3e7272557370f",
+  "source_paths": 134,
+  "retained": 401,
+  "appended": 29,
+  "total": 430,
+  "changed_forms": 29,
+  "registries": {
+    "tests/differential/qualification-associations.json": "72362f57202bf43923a71a8c442846fb93f0e69c7329d38825caab78d036e9be",
+    "tests/differential/qualification-baseline.json": "f3c7c92cfcace189b5d2923d7807670b58325e7187fa783e564df0180b3b9250"
+  },
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--base-ref",
+        "862932b86b2f30f92480623d71dfb31aa1aea4b6",
+        "--format",
+        "json",
+        "--structural-only"
+      ],
+      "exit": 0,
+      "output_sha256": "5ec0914611dcc4168b2c5d2e50bf4a4c861002e7ed811a8cd7d01c6f8f63e084",
+      "transitions": 58,
+      "applicable": 29,
+      "validation_failures": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--base-ref",
+        "862932b86b2f30f92480623d71dfb31aa1aea4b6",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "output_sha256": "852cffa5cbd70d5a7815ff298c22dbabed75482abdf15eb33e3061cf00709f35",
+      "transitions": 58,
+      "applicable": 29,
+      "validation_failures": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--base-ref",
+        "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+        "--format",
+        "json",
+        "--structural-only"
+      ],
+      "exit": 0,
+      "output_sha256": "4f9c88fe37bb1e1b85878c2b4d3223d5ab9c87e49f3063273eceeab9f33d0e64",
+      "transitions": 58,
+      "applicable": 29,
+      "validation_failures": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/differential/qualification.py",
+        "--base-ref",
+        "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "output_sha256": "7dd98ca734af309c20b7ddb7548a9a115e3d83e2daf50827b027a3274693538b",
+      "transitions": 58,
+      "applicable": 29,
+      "validation_failures": []
+    }
+  ],
+  "comparison": {
+    "before": "835eae329f08230dd4b0be84eddd1c801a6db610",
+    "reviewed": "862932b86b2f30f92480623d71dfb31aa1aea4b6",
+    "comparisons": [
+      {
+        "profile": "ci6",
+        "archived_junit_sha256": "5f76157add06a71c2cb73893d3f92568303d7740b84ef0b76cf11de8924f82eb",
+        "archived_capture_sha256": "2de03ebc679987ef5a335b175ff394dc39f1e49124f70df1acf445ecd0a88179",
+        "tools": {
+          "abi_harness": "b96a46eb72c62ee475b0c22f4c9d2e2435f1458c794cc283eb9b831064e31e04",
+          "forge": "295f3e86dfb9323c271f21497a5c54f7d3e73ba979b945b2d0bb60fa7b468fa7",
+          "lift_contract": "d58876f11e895267772cf9264f670f40ea3afa2f25a71eb5bd8def9b20cb68dd",
+          "linker": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+          "llc": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+          "opt": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+          "process_harness": "6acb0af846281fe98671d5a739092fac1a9d3051bb9b8f029562fa0542c1c815",
+          "runtime": "d0c99549526474f5656b0689be59b7d4272efce827253a1a0a2fec6c6078bf72"
+        },
+        "linker": [
+          "/tmp/llvm23/bin/clang++",
+          "-pthread",
+          "-Wl,--strip-debug"
+        ],
+        "matched_process_executions": 10,
+        "matched_managed_executions": 58,
+        "matched_failures": [
+          "test_process.ProcessExecution.test_bounded_table_calls (image='executable-forward-call', entry=None, mode='process.ll')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_down_to_address', mode='process.ll', memory_family='rep-progress', memory_group='down-observed')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_down_to_address', mode='process.ll', memory_family='rep-progress', memory_group='down-public-control')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_to_address', mode='process.ll', memory_family='rep-progress', memory_group='up-observed')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_to_address', mode='process.ll', memory_family='rep-progress', memory_group='up-public-control')",
+          "test_process.ProcessExecution.test_repeated_store_after_void_service (image='service-abi', entry='repeat_after_void', mode='process.ll')",
+          "test_process.ProcessExecution.test_repeated_store_zero_count (image='stack', entry='repeat_down_to_address', mode='process.ll')",
+          "test_process.ProcessExecution.test_repeated_store_zero_count (image='stack', entry='repeat_to_address', mode='process.ll')"
+        ],
+        "reference_cases": 31,
+        "mutations": 5,
+        "occurrences": 222,
+        "comparison_sha256": "ef2cd6d86041d2b85e374adaebfe8ebe50fe9e31136df3c6f6b4f1adea7609fe"
+      },
+      {
+        "profile": "ci6san",
+        "archived_junit_sha256": "a1a075aba326c7ff943d2bfdddab2f15320a39fed92723cba87c5ade7fc48139",
+        "archived_capture_sha256": "0f332b36f415a6430faf7a3ff131652e88db2393c9691a843432222142443090",
+        "tools": {
+          "abi_harness": "69acf45333f8e95ac109db7c5f724e91e809b6c5ac23d44708bee2f1a17a0713",
+          "forge": "cf02be77dda3d1645301c1acc59e6f405af5e638f92fd6c638373295283d0835",
+          "lift_contract": "78b3a0d3d12d638a64eaa4f8fae9c3fa5a813e8724512093323eed161029a567",
+          "linker": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+          "llc": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+          "opt": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+          "process_harness": "b703fc21afecadb1108185518cd2ec099ed95f5e0bd5c9efefe8c969a4341907",
+          "runtime": "9cea642d422c131087745fac43dc6f2f3d08d26f708913a4878590abbef15795"
+        },
+        "linker": [
+          "/tmp/llvm23/bin/clang++",
+          "-pthread",
+          "-Wl,--strip-debug",
+          "-fsanitize=address,undefined"
+        ],
+        "matched_process_executions": 10,
+        "matched_managed_executions": 58,
+        "matched_failures": [
+          "test_process.ProcessExecution.test_bounded_table_calls (image='executable-forward-call', entry=None, mode='process.ll')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_down_to_address', mode='process.ll', memory_family='rep-progress', memory_group='down-observed')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_down_to_address', mode='process.ll', memory_family='rep-progress', memory_group='down-public-control')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_to_address', mode='process.ll', memory_family='rep-progress', memory_group='up-observed')",
+          "test_process.ProcessExecution.test_memory_event_qualification (image='stack', entry='repeat_to_address', mode='process.ll', memory_family='rep-progress', memory_group='up-public-control')",
+          "test_process.ProcessExecution.test_repeated_store_after_void_service (image='service-abi', entry='repeat_after_void', mode='process.ll')",
+          "test_process.ProcessExecution.test_repeated_store_zero_count (image='stack', entry='repeat_down_to_address', mode='process.ll')",
+          "test_process.ProcessExecution.test_repeated_store_zero_count (image='stack', entry='repeat_to_address', mode='process.ll')"
+        ],
+        "reference_cases": 31,
+        "mutations": 5,
+        "occurrences": 222,
+        "comparison_sha256": "ab3ad50a72f39b1ee49fc683ccd67ea13c8a2db2ed9333e53ccd986826a96541"
+      }
+    ]
+  },
+  "inventory": {
+    "scope": "Reviewed source equality and projections from archived 88-entry inventories",
+    "names": [
+      "architectural_observations",
+      "asm_info_lifetime",
+      "backend_lifetime",
+      "build_config",
+      "build_provisioning",
+      "cli",
+      "codegen",
+      "compilation_ir_evidence",
+      "compilation_lifetime_evidence",
+      "compilation_scalability_harness",
+      "compilation_scalability_summary",
+      "cpp_style",
+      "dependencies",
+      "differential",
+      "differential_coverage",
+      "discovery",
+      "entry_lifecycle_evidence",
+      "entry_lifecycle_observer",
+      "executable_contract",
+      "executable_object",
+      "executable_readiness",
+      "execution_observation",
+      "fixtures",
+      "guest_checked_memory",
+      "guest_image",
+      "guest_imports",
+      "guest_indirect",
+      "guest_jump",
+      "guest_lstrlen",
+      "guest_process",
+      "guest_process_managed",
+      "guest_service_abi",
+      "guest_stack",
+      "imul_contract",
+      "imul_observations",
+      "imul_reference",
+      "independent_cpu_reference",
+      "input_lifetime",
+      "instruction_qualification",
+      "instruction_qualification_evidence",
+      "instruction_qualification_validation",
+      "integer_semantics",
+      "lift_command",
+      "lift_contract",
+      "lift_cyclic_state",
+      "lift_general",
+      "lift_writable_code",
+      "malformed",
+      "memory_operand_contract",
+      "memory_operand_observations",
+      "metadata",
+      "native",
+      "native_abi_contract",
+      "native_archive_contract",
+      "native_console",
+      "native_executable",
+      "provider_pair_boundary",
+      "provider_pair_evidence",
+      "provider_pair_shape",
+      "recovery_contract",
+      "reference_process_exit",
+      "reference_reliability_evidence",
+      "research_evidence",
+      "runtime_c_smoke",
+      "runtime_contract",
+      "runtime_host_output",
+      "runtime_ir_smoke",
+      "runtime_memory_qualification",
+      "runtime_process_admission",
+      "runtime_reservation",
+      "runtime_sleep_adapter",
+      "runtime_startup_contract",
+      "runtime_target_profile",
+      "sequence_observations",
+      "target_contract",
+      "unicorn_reference_reset",
+      "windows_differential_runner",
+      "windows_entry_lifecycle",
+      "windows_fatal_reference",
+      "windows_fixture_manifest_validation",
+      "windows_fixture_manifests",
+      "windows_fixture_shape",
+      "windows_provider_pair_reference",
+      "windows_reference_lifecycle",
+      "windows_reference_reliability",
+      "windows_reference_runner",
+      "windows_reference_symbolize",
+      "workspace_observations",
+      "workspace_reference"
+    ],
+    "required_count": 57,
+    "release": [
+      "cli",
+      "execution_observation",
+      "fixtures",
+      "guest_process",
+      "native_executable",
+      "runtime_contract",
+      "runtime_process_admission"
+    ],
+    "groups": {
+      "process": {
+        "methods": 27,
+        "digest": "0048871b6861c5eb1b6e612d68d0b38ce985b1ca3c218a6421428d86ecf0f28f",
+        "occurrences": 424
+      },
+      "managed": {
+        "methods": 1,
+        "digest": "9bb8b1d159b04a7448805626cae85788ad578e3bb188d14b53537a3c691f43ca",
+        "occurrences": 206
+      }
+    },
+    "targets": {
+      "process": 75,
+      "managed": 50
+    },
+    "watchdogs": {
+      "process": 95,
+      "managed": 65
+    },
+    "offline_checks": [
+      {
+        "preset": "dev",
+        "original_sha256": "5ef53ac72d442417ec21cdf57b24882d9b8b29d6b54b24170d86fe178a2ec466",
+        "projected_count": 89,
+        "single_omissions_rejected": 89
+      },
+      {
+        "preset": "sanitize",
+        "original_sha256": "97376c5b60efbae2bf2c437aeb2bc674274ae97184986a8730ff29c5512c9160",
+        "projected_count": 89,
+        "single_omissions_rejected": 89
+      }
+    ]
+  },
+  "python": {
+    "reported": 750,
+    "skipped": 1,
+    "failures": 0,
+    "modules": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/memory_event_reference.py",
+          "--fixtures",
+          "/tmp/ci6/fifth/artifacts/native-timings-dev-a1/memory-events.artifacts/inputs",
+          "--readobj",
+          "/tmp/llvm23/bin/llvm-readobj",
+          "--output",
+          "/tmp/ci6b1/reference.json"
+        ],
+        "exit": 0,
+        "seconds": 0.371,
+        "log": "reference.log",
+        "tests": 0,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_coverage.py"
+        ],
+        "exit": 0,
+        "seconds": 16.186,
+        "log": "test_coverage.log",
+        "tests": 59,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification_evidence.py"
+        ],
+        "exit": 0,
+        "seconds": 8.715,
+        "log": "test_qualification_evidence.log",
+        "tests": 66,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_dependencies.py"
+        ],
+        "exit": 0,
+        "seconds": 6.049,
+        "log": "test_memory_dependencies.log",
+        "tests": 16,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_process_inventory.py"
+        ],
+        "exit": 0,
+        "seconds": 1.609,
+        "log": "test_process_inventory.log",
+        "tests": 13,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_qualify_native_ctest.py"
+        ],
+        "exit": 0,
+        "seconds": 0.671,
+        "log": "test_qualify_native_ctest.log",
+        "tests": 6,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_execution_observation.py"
+        ],
+        "exit": 0,
+        "seconds": 0.105,
+        "log": "test_execution_observation.log",
+        "tests": 44,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_workspace.py"
+        ],
+        "exit": 0,
+        "seconds": 0.257,
+        "log": "test_workspace.log",
+        "tests": 12,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_workspace_reference.py"
+        ],
+        "exit": 0,
+        "seconds": 0.221,
+        "log": "test_workspace_reference.log",
+        "tests": 2,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_imul_reference.py"
+        ],
+        "exit": 0,
+        "seconds": 0.353,
+        "log": "test_imul_reference.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_operand_observations.py"
+        ],
+        "exit": 0,
+        "seconds": 0.061,
+        "log": "test_memory_operand_observations.log",
+        "tests": 4,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification.py"
+        ],
+        "exit": 0,
+        "seconds": 18.405,
+        "log": "test_qualification.log",
+        "tests": 78,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_qualification_scalability.py"
+        ],
+        "exit": 0,
+        "seconds": 0.193,
+        "log": "test_qualification_scalability.log",
+        "tests": 10,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_memory_qualification.py"
+        ],
+        "exit": 0,
+        "seconds": 2.281,
+        "log": "test_memory_qualification.log",
+        "tests": 114,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_events.py"
+        ],
+        "exit": 0,
+        "seconds": 0.525,
+        "log": "test_memory_events.log",
+        "tests": 22,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_variants.py"
+        ],
+        "exit": 0,
+        "seconds": 2.004,
+        "log": "test_memory_variants.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/integration/test_memory_event_reference.py",
+          "--capture",
+          "/tmp/ci6b1/reference.json"
+        ],
+        "exit": 0,
+        "seconds": 2.127,
+        "log": "test_memory_event_reference.log",
+        "tests": 35,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_architectural_observations.py"
+        ],
+        "exit": 0,
+        "seconds": 0.067,
+        "log": "test_architectural_observations.log",
+        "tests": 5,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_sequence_observations.py"
+        ],
+        "exit": 0,
+        "seconds": 0.109,
+        "log": "test_sequence_observations.log",
+        "tests": 9,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/differential/test_campaign.py"
+        ],
+        "exit": 0,
+        "seconds": 1.089,
+        "log": "test_campaign.log",
+        "tests": 34,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "docs/research/guest-instruction-qualification/test_independent_reference.py"
+        ],
+        "exit": 0,
+        "seconds": 4.409,
+        "log": "test_independent_reference.log",
+        "tests": 124,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "/tmp/ci6b1/init.py",
+          "python3",
+          "-B",
+          "tests/differential/test_differential.py",
+          "-v"
+        ],
+        "exit": 0,
+        "seconds": 3.146,
+        "log": "test_differential.log",
+        "tests": 73,
+        "skipped": 1
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "/tmp/ci6b1/buildcase.py"
+        ],
+        "exit": 0,
+        "seconds": 2.84,
+        "log": "test_build_focused.log",
+        "tests": 3,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "/tmp/ci6/test_profiles.py",
+          "/tmp/ci6/local",
+          "docs/research/compilation-validation/ci6/inventory.json"
+        ],
+        "exit": 0,
+        "seconds": 0.898,
+        "log": "test_profiles.log",
+        "tests": 3,
+        "skipped": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "/tmp/ci6b1/replay.py"
+        ],
+        "exit": 0,
+        "seconds": 1.924,
+        "log": "fifth_owners.log",
+        "tests": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "retained_history_sha256": "ec9e379b39509df89dd6184f073385cfc617f5349fcdee93061e9dca5b7340f1",
+  "validation_bundle": {
+    "path": "validation.tar.xz",
+    "sha256": "3b535b24b17148be5c35c14ce566eee59e3db1d0ce4df2c79ce38b348a6d8a7a",
+    "bytes": 242460,
+    "members": 209
+  }
+}
