@@ -1,6 +1,6 @@
 # A Go-owned operation, independent evidence owners
 
-**Recommendation for review.** Make Go the long-term implementation language for active Forge-owned tooling. Start with typed packages (B), add orchestration (C) wherever one owner can carry a complete operation, and keep a separate program where the caller needs fresh observations or a different platform. Preserve Make as the developer entry. A single driver that dispatches to every existing Python-shaped command would retain most of the cost.
+**[Accepted direction under R1.1 and R1.2](decisions.md).** Make Go the long-term implementation language for active Forge-owned tooling. Start with typed packages (B), add orchestration (C) wherever one owner can carry a complete operation, and keep a separate program where the caller needs fresh observations or a different platform. Preserve Make as the developer entry. A single driver that dispatches to every existing Python-shaped command would retain most of the cost.
 
 ## What was compared
 

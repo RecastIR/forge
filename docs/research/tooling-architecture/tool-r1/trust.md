@@ -1,6 +1,6 @@
 # Who establishes executable identity?
 
-**Proposed D14 revision, limited to a separately provisioned, sealed job or local session.** A compiler can establish which program to build. Its continued availability does not establish which bytes will execute. Requiring the same usable driver and compiler cache at each invocation is an explicit v2 *installation* condition. Removing it changes that condition and needs approval. The existing [D14 amendment](https://github.com/RecastIR/forge/blob/3e7fca9a113c5dadccb4b7405dcc48244a5f7440/docs/research/tooling-architecture/junit-integration/decisions.md) still governs #112.
+**[R1.3 accepted for independently verified, demonstrably sealed sessions](decisions.md).** A compiler can establish which program to build. Its continued availability does not establish which bytes will execute. Requiring the same usable driver and compiler cache at each invocation is an explicit v2 *installation* condition. The maintainer accepted compiler independence within that narrow scope. Removing the installation check in an implementation still requires separate authorization. The existing [D14 amendment](https://github.com/RecastIR/forge/blob/3e7fca9a113c5dadccb4b7405dcc48244a5f7440/docs/research/tooling-architecture/junit-integration/decisions.md) still governs #112.
 
 ## Necessity matrix
 
