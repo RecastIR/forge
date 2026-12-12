@@ -1,0 +1,1595 @@
+{
+  "status": "proposal only, no successors approved or activated",
+  "base": "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+  "decision_review": "0b5643d1d2a078a91acd0b8614d20b6bd30e8a12",
+  "decisions": "TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
+  "selection": {
+    "owner": "tools/ctest-junit/selections.json",
+    "python_loader": "tests/integration/ctest_selections.py",
+    "go_loader": "tools/ctest-junit/selections.go",
+    "generated_definitions_allowed": false
+  },
+  "deferred": [
+    "scoped immutable reuse investigation",
+    "producer delegation",
+    "retirement"
+  ],
+  "retain": "Python in-process callers, independent rereads, producer admission and aggregate verification",
+  "unresolved": "null future digests require final source, reviewed predecessor and complete form projection",
+  "preserve": "case, manifest, inputs, definitions, configurations, scope, limitations, observations, comparison policy, references, all original form obligations and associations except selected ID",
+  "applicability": "Only this integrated base. Recompute for any drift. No fresh execution or support claim.",
+  "stages": {
+    "tool2d2": {
+      "reviews": [
+        "tool2d2s",
+        "tool2d2b",
+        "tool2d2g",
+        "tool2d2f"
+      ],
+      "change": [
+        ".github/actions/native-test/action.yml",
+        ".github/actions/presets-quality/action.yml",
+        "Makefile",
+        "tests/differential/test_coverage.py",
+        "tests/integration/lift_inventory.py",
+        "tests/integration/test_build.py",
+        "tools/ctest-junit/selections.go",
+        "tools/native_oracles.py",
+        "tools/test-forge.sh"
+      ],
+      "bind": [
+        ".github/actions/presets-quality/action.yml",
+        "CMakePresets.json",
+        "Makefile",
+        "cmake/workflow.py",
+        "tests/differential/test_coverage.py",
+        "tests/integration/ctest_selections.py",
+        "tests/integration/test_build.py",
+        "tools/build-ctest-junit.sh",
+        "tools/ctest-junit/lift.go",
+        "tools/ctest-junit/main.go",
+        "tools/ctest-junit/parse.go",
+        "tools/ctest-junit/policy.go",
+        "tools/ctest-junit/selections.go",
+        "tools/ctest-junit/selections.json",
+        "tools/ctest-junit/xml_compat.go",
+        "tools/go.mod"
+      ],
+      "evidence": [
+        "Darwin provisioning",
+        "adverse controls",
+        "aggregate",
+        "compatibility",
+        "concurrency",
+        "executable identity",
+        "filter",
+        "gate",
+        "installed cost",
+        "ordinary",
+        "producer",
+        "registration",
+        "replay",
+        "selection",
+        "trial"
+      ],
+      "prerequisite": "shared data consumed by both languages before any active Go authority",
+      "applies_to": "all listed contracts via changed whole-file bindings",
+      "to_sha256": null,
+      "to_form_sha256": null
+    }
+  },
+  "independent_reviews": {
+    "tool2d2s": {
+      "purpose": "canonical shared selection data and both loaders",
+      "change": [
+        "tools/native_oracles.py",
+        "tests/integration/lift_inventory.py",
+        "tools/ctest-junit/selections.go",
+        "tests/differential/test_coverage.py"
+      ],
+      "bind": [
+        "tools/ctest-junit/selections.json",
+        "tests/integration/ctest_selections.py",
+        "tools/ctest-junit/selections.go"
+      ],
+      "evidence": [
+        "selection",
+        "registration",
+        "producer",
+        "trial"
+      ]
+    },
+    "tool2d2b": {
+      "purpose": "build once and verify executable identity",
+      "change": [
+        "Makefile",
+        ".github/actions/native-test/action.yml",
+        ".github/actions/presets-quality/action.yml",
+        "tests/integration/test_build.py"
+      ],
+      "bind": [
+        "tools/ctest-junit/lift.go",
+        "tools/ctest-junit/main.go",
+        "tools/ctest-junit/parse.go",
+        "tools/ctest-junit/policy.go",
+        "tools/ctest-junit/selections.go",
+        "tools/ctest-junit/xml_compat.go",
+        "tools/go.mod",
+        "tools/build-ctest-junit.sh",
+        "Makefile",
+        ".github/actions/presets-quality/action.yml",
+        "tests/integration/test_build.py"
+      ],
+      "evidence": [
+        "Darwin provisioning",
+        "concurrency",
+        "executable identity",
+        "installed cost"
+      ]
+    },
+    "tool2d2g": {
+      "purpose": "standalone native and Release gates",
+      "change": [
+        "tools/test-forge.sh",
+        "tests/differential/test_coverage.py"
+      ],
+      "bind": [
+        "tests/differential/test_coverage.py"
+      ],
+      "evidence": [
+        "gate",
+        "producer",
+        "adverse controls"
+      ]
+    },
+    "tool2d2f": {
+      "purpose": "CTest filter generation and transport",
+      "change": [
+        "tools/test-forge.sh",
+        "tests/differential/test_coverage.py"
+      ],
+      "bind": [
+        "cmake/workflow.py",
+        "CMakePresets.json",
+        "tests/differential/test_coverage.py"
+      ],
+      "evidence": [
+        "filter",
+        "registration"
+      ]
+    }
+  },
+  "runtime": {
+    "toolchain": "go1.27.4",
+    "compiler_distribution_sha256": null,
+    "binary_sha256": null,
+    "report_sha256": null,
+    "configured_inventory_sha256": null,
+    "producer_revision": null,
+    "receipt": "resolve for each authorized platform, role, run and attempt"
+  },
+  "current_bindings": {
+    ".github/actions/native-test/action.yml": {
+      "selected_count": 29,
+      "base_sha256": "f93d55818acef93f2ff899eddaa84939af5ec84fc40ca3d4f82fa2de1fa6edb4"
+    },
+    ".github/actions/presets-quality/action.yml": {
+      "selected_count": 0,
+      "base_sha256": "8190fd3d1dd8ab93bc390d73feb7db04ce7afbe28e46b0049eb81462bc985a14"
+    },
+    ".github/workflows/bench-native.yml": {
+      "selected_count": 0,
+      "base_sha256": "2f70b73c7ee0309daa3628fee96ea0da6a8f38f4fbaff35171098acb14504b1c"
+    },
+    ".github/workflows/ci.yml": {
+      "selected_count": 10,
+      "base_sha256": "e9822867b6d82f58f4073664fab07bb5bdf0bd5148376e301e44fa28dbb15cbb"
+    },
+    "CMakeLists.txt": {
+      "selected_count": 29,
+      "base_sha256": "50aadb75a784ff210bd4c10739957563e127b8b6da930638844662c3317e2cf7"
+    },
+    "CMakePresets.json": {
+      "selected_count": 0,
+      "base_sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30"
+    },
+    "Makefile": {
+      "selected_count": 0,
+      "base_sha256": "72f62c4327a1305f8d832eb89e8033ef354f22459c30d84160c3f0b024d73116"
+    },
+    "cmake/dependencies.cmake": {
+      "selected_count": 19,
+      "base_sha256": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e"
+    },
+    "cmake/llvm.cmake": {
+      "selected_count": 29,
+      "base_sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483"
+    },
+    "cmake/native_archive.cmake": {
+      "selected_count": 10,
+      "base_sha256": "5be4af25340cdf36b488e172274c372ff0176d32a4f939016f891dc7b42bf682"
+    },
+    "cmake/native_target.cmake": {
+      "selected_count": 10,
+      "base_sha256": "d3b233f8a98b826dc75a70281efa171c27a313f49313f8bcebcea89407c3064c"
+    },
+    "cmake/native_target.h.in": {
+      "selected_count": 10,
+      "base_sha256": "6ce2f526f4e21d619e06b588745fd8fb38b85cadda5996b9c33c11a1dddbe17c"
+    },
+    "cmake/runtime_target.cmake": {
+      "selected_count": 10,
+      "base_sha256": "e5baa56ed49c87ec33a989962027ec76f3efdd0b40133ca138f7447500be2d79"
+    },
+    "cmake/workflow.py": {
+      "selected_count": 0,
+      "base_sha256": "8615cae38ac84ea51750cfcee60a364dac2ee6ae27004766f9f3d6b475a2e83a"
+    },
+    "compiler/CMakeLists.txt": {
+      "selected_count": 10,
+      "base_sha256": "ce9351111a31965ddcdd478cccbe0e7e37934b6c59c75482fe3dda4ffc80a0d7"
+    },
+    "docs/research/cpu3e-memory-events/capture_linux.py": {
+      "selected_count": 10,
+      "base_sha256": "18836658e3148a83206d50a97f99c80cfe4454bd2d67403d4600f2b0b7d0f8da"
+    },
+    "runtime/CMakeLists.txt": {
+      "selected_count": 10,
+      "base_sha256": "91fa515e35c63565ae2d76725b8ee0f9348b014f77c12c7f0fc6c2d9a1eac0a2"
+    },
+    "tests/CMakeLists.txt": {
+      "selected_count": 29,
+      "base_sha256": "ac7e2efdea780f606b400cee23bdae3d76ae19f6b9df05268a67f0ae2a953317"
+    },
+    "tests/benchmarks/compilation/profile_ownership.py": {
+      "selected_count": 19,
+      "base_sha256": "c091dd68b79e2393e2db982030f1ab6426fc011927bcb87067abe38961718cdc"
+    },
+    "tests/differential/build.py": {
+      "selected_count": 19,
+      "base_sha256": "0beb792183cbd96a38cdc54ada8087cc8277ecf16b35326a86242d36b0a6afa0"
+    },
+    "tests/differential/caller_tables.py": {
+      "selected_count": 19,
+      "base_sha256": "f1f173c1b49f13c6b3e28b8765544ce401a4dcc82de3e92c26df2f953326fefd"
+    },
+    "tests/differential/compare_hosts.py": {
+      "selected_count": 0,
+      "base_sha256": "26358bdad4113baf59100ca6a01b5df479616d0df7b599f8a40dcd52ab0137de"
+    },
+    "tests/differential/comparison.py": {
+      "selected_count": 19,
+      "base_sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff"
+    },
+    "tests/differential/coverage_report.py": {
+      "selected_count": 19,
+      "base_sha256": "a625b839738d3c74c7d60ef94d203de8417418fff32ac82a19aaa3433002231d"
+    },
+    "tests/differential/differential.py": {
+      "selected_count": 19,
+      "base_sha256": "b467dac5b7e698d85e1ecaa9eba042d66b8523c6e6df6a996e295e95dd0a869f"
+    },
+    "tests/differential/evidence.py": {
+      "selected_count": 19,
+      "base_sha256": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c"
+    },
+    "tests/differential/fixture_images.py": {
+      "selected_count": 19,
+      "base_sha256": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638"
+    },
+    "tests/differential/fixtures/CMakeLists.txt": {
+      "selected_count": 19,
+      "base_sha256": "0e3f0fdaf06d3b91fe5e5676ee3a86d3305bf2ed9fd6e596a988303205721b99"
+    },
+    "tests/differential/fixtures/arithmetic/architectural_observations.S": {
+      "selected_count": 5,
+      "base_sha256": "bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc"
+    },
+    "tests/differential/fixtures/arithmetic/decimal_pairs.h": {
+      "selected_count": 19,
+      "base_sha256": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b"
+    },
+    "tests/differential/fixtures/arithmetic/imul_immediate.S": {
+      "selected_count": 1,
+      "base_sha256": "5a64c700fdad225555e5ea8bda39f421269a301deb9a8cefd4ce4628194f226a"
+    },
+    "tests/differential/fixtures/arithmetic/imul_vectors.json": {
+      "selected_count": 1,
+      "base_sha256": "5b05eb7abb4b5d1f575bf328dc6e7a79b9ccf61493502f5a0f17a1a2bea23916"
+    },
+    "tests/differential/fixtures/arithmetic/integer_cases.S": {
+      "selected_count": 2,
+      "base_sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566"
+    },
+    "tests/differential/fixtures/arithmetic/integer_driver.c": {
+      "selected_count": 19,
+      "base_sha256": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f"
+    },
+    "tests/differential/fixtures/arithmetic/memory_operands.S": {
+      "selected_count": 5,
+      "base_sha256": "04fa5b6bba32e60fbd9a8cfda065783cc56afe033cbf43fcd5b95c6250646120"
+    },
+    "tests/differential/fixtures/arithmetic/memory_vectors.json": {
+      "selected_count": 5,
+      "base_sha256": "1bfe16a31ebd794c4cb22e6a4fe564f311a161ad4b7c8f9d31500c70ae8e3ed8"
+    },
+    "tests/differential/fixtures/arithmetic/operand.h": {
+      "selected_count": 29,
+      "base_sha256": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342"
+    },
+    "tests/differential/fixtures/arithmetic/sequence_observations.S": {
+      "selected_count": 6,
+      "base_sha256": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad"
+    },
+    "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json": {
+      "selected_count": 10,
+      "base_sha256": "2627977b8d77387998ce299a9c5896d9744df472fb3edb940f11eb7b94728dfc"
+    },
+    "tests/differential/fixtures/streams.h": {
+      "selected_count": 19,
+      "base_sha256": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69"
+    },
+    "tests/differential/lift_diagnostics.py": {
+      "selected_count": 19,
+      "base_sha256": "df6c512617696dec014d3954b8b7540db8230aa9aaf15fa114d65fdc4a8d6d8e"
+    },
+    "tests/differential/manifests.py": {
+      "selected_count": 19,
+      "base_sha256": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a"
+    },
+    "tests/differential/native.py": {
+      "selected_count": 19,
+      "base_sha256": "f6873e2c694f96242a0735a00a10478bc11124cc7413e70b3d7df78da51fb59e"
+    },
+    "tests/differential/process_owner.py": {
+      "selected_count": 19,
+      "base_sha256": "36169ff6d617de1018711ad862aaf7f6fe34c27db3009c839b69e25b3b161e6c"
+    },
+    "tests/differential/qualification.py": {
+      "selected_count": 10,
+      "base_sha256": "c1e55548184ae8470f0b190e9141a5bc04c3fcba2e6a103b06ed7b983867549b"
+    },
+    "tests/differential/qualification_evidence.py": {
+      "selected_count": 16,
+      "base_sha256": "108f0210528155a8428ed133a2eaa8a6c7bc8321f1afa5939afe5cd99c6bfb8d"
+    },
+    "tests/differential/qualification_observations.py": {
+      "selected_count": 10,
+      "base_sha256": "1addac6b6e9ec56009beb005934525e80e842feed4958e8593a946a7bfd4a729"
+    },
+    "tests/differential/reference/amsg_exit.py": {
+      "selected_count": 10,
+      "base_sha256": "b4eab34074555c521589b48f19bfbdc6d56d92ffafbb41fe4d7e235e6ea85ffd"
+    },
+    "tests/differential/reference/artifacts.py": {
+      "selected_count": 19,
+      "base_sha256": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608"
+    },
+    "tests/differential/reference/capture.c": {
+      "selected_count": 19,
+      "base_sha256": "538e09ae2d93c9e7ac84c52810924dc5622d41e2eedd1af5fcd6c2f4690d636d"
+    },
+    "tests/differential/reference/crt_streams.py": {
+      "selected_count": 16,
+      "base_sha256": "d7e95790fa77c9af183b0033212283e066f5b6a4e474cdc797f7c09a0deabcf9"
+    },
+    "tests/differential/reference/docker_wine.py": {
+      "selected_count": 19,
+      "base_sha256": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73"
+    },
+    "tests/differential/reference/guest.py": {
+      "selected_count": 19,
+      "base_sha256": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e"
+    },
+    "tests/differential/reference/imul.py": {
+      "selected_count": 6,
+      "base_sha256": "39991ef37162ab5359ebb1902f2fcee3b8849bf321b9e9b26d89d7820cf469d9"
+    },
+    "tests/differential/reference/lifecycle.py": {
+      "selected_count": 16,
+      "base_sha256": "8c6f8115bc22c61f421a125c2f1a1db45561022fab1ba21d4669f4231df42e75"
+    },
+    "tests/differential/reference/lifecycle_windows.py": {
+      "selected_count": 6,
+      "base_sha256": "e371eee47b8b624a97eec13ba8ff0769c57691fa4081db576d79d280de0844f7"
+    },
+    "tests/differential/reference/protocol.py": {
+      "selected_count": 19,
+      "base_sha256": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d"
+    },
+    "tests/differential/reference/run.py": {
+      "selected_count": 19,
+      "base_sha256": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543"
+    },
+    "tests/differential/startup.py": {
+      "selected_count": 19,
+      "base_sha256": "77c286f0de96b2d8cd91c71d8807fa5b734981503dc398c75066dcb8905a909f"
+    },
+    "tests/differential/test_architectural_observations.py": {
+      "selected_count": 11,
+      "base_sha256": "c52279a91656e6998911f1507e8bfe30ec6e04ed6a7c517316e8f36bdac922f3"
+    },
+    "tests/differential/test_coverage.py": {
+      "selected_count": 0,
+      "base_sha256": "e184de34ac3607dbc1cceb90b245be86d2d7f0704889f76383299a6c635eb119"
+    },
+    "tests/differential/test_imul_observations.py": {
+      "selected_count": 1,
+      "base_sha256": "ac07694f739b8f38f0a264b17d3ee00ce37e6495fdfe86b169a88a235896c167"
+    },
+    "tests/differential/test_imul_reference.py": {
+      "selected_count": 6,
+      "base_sha256": "d890fdd82beeabc2b983b9c17da798901fc0a508c956b89e705044406eef0948"
+    },
+    "tests/differential/test_memory_dependencies.py": {
+      "selected_count": 10,
+      "base_sha256": "88deb6e1558cacf5e1a6b39d366b9799eee00bf95da255683cb94dc0b4c5045d"
+    },
+    "tests/differential/test_memory_operand_observations.py": {
+      "selected_count": 5,
+      "base_sha256": "2d74fbce1e091f05ac28ec73d316441f1a212fef3b9762a26ab7b1e78d21b7e7"
+    },
+    "tests/differential/test_memory_qualification.py": {
+      "selected_count": 10,
+      "base_sha256": "e1c114425cd19f36b37d9995b9ddfd8b76fa10c9b18f5b38b86b0382a99d9163"
+    },
+    "tests/differential/test_native_differential.py": {
+      "selected_count": 19,
+      "base_sha256": "aa5cbf19870d5b9c79fafae0e437d487c6267b3adcb3e454dbd6efd823837dd1"
+    },
+    "tests/differential/test_sequence_observations.py": {
+      "selected_count": 6,
+      "base_sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836"
+    },
+    "tests/differential/toolchain/Dockerfile": {
+      "selected_count": 19,
+      "base_sha256": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f"
+    },
+    "tests/differential/toolchain/windows-x64.cmake": {
+      "selected_count": 19,
+      "base_sha256": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462"
+    },
+    "tests/fixtures/generate.py": {
+      "selected_count": 16,
+      "base_sha256": "4c505e7c3356ebaf6a2cf2b7c198131b6d93c74912a75ab2bb35416b032b9a82"
+    },
+    "tests/fixtures/image.s": {
+      "selected_count": 10,
+      "base_sha256": "8497dc38b84e8abdac47f974337671c9a381595d3af3d8ea19407d5a606f1482"
+    },
+    "tests/fixtures/imul.s": {
+      "selected_count": 1,
+      "base_sha256": "b6f60d1603034f97b83c714f868cb57e7f71403838445dff2f39afa5facd33e6"
+    },
+    "tests/fixtures/memory-operands.s": {
+      "selected_count": 5,
+      "base_sha256": "a053a24f27604ed99bedcda8a6d6cce1f603ee0d99bee7ff6bad2a297ae650f3"
+    },
+    "tests/fixtures/provider_pair.py": {
+      "selected_count": 10,
+      "base_sha256": "e4c960f0e6b6ce422874dd2d9c1fb43337e478f6a465af4f3ed6cd1da6457366"
+    },
+    "tests/fixtures/stack.s": {
+      "selected_count": 10,
+      "base_sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb"
+    },
+    "tests/integration/cli_case.py": {
+      "selected_count": 29,
+      "base_sha256": "2ef66e50aba4c94cdf7142502c72acdfb349bb29d07f7176ca1625d50a680dec"
+    },
+    "tests/integration/ctest_selections.py": {
+      "selected_count": 0,
+      "base_sha256": null
+    },
+    "tests/integration/execution_observation.py": {
+      "selected_count": 10,
+      "base_sha256": "d60546bd69f24fbadd743e89f4858cc4c426a197fb48b88a39a68140d8150438"
+    },
+    "tests/integration/lift-inventory.json": {
+      "selected_count": 29,
+      "base_sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e"
+    },
+    "tests/integration/lift_inventory.py": {
+      "selected_count": 29,
+      "base_sha256": "7bda676d0c159ee61a03a75cef4f6e13551166de7e0762eb4b372c97963a88ec"
+    },
+    "tests/integration/memory_event_reference.py": {
+      "selected_count": 10,
+      "base_sha256": "19938db504c862ff2910d49264bc745988548c33f84bb5e7b3b7deb68855b0db"
+    },
+    "tests/integration/memory_events.py": {
+      "selected_count": 10,
+      "base_sha256": "8684dd4d5fbab5644d492fa6999606395f4b975526bae7f1b44d2a7a96369b35"
+    },
+    "tests/integration/native_inputs.py": {
+      "selected_count": 10,
+      "base_sha256": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608"
+    },
+    "tests/integration/pe_layout.py": {
+      "selected_count": 29,
+      "base_sha256": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c"
+    },
+    "tests/integration/test_build.py": {
+      "selected_count": 0,
+      "base_sha256": "c5984d320a46adf24f6ec03e054067588221675c6e11401f495a44c5b5102ce0"
+    },
+    "tests/integration/test_functions.py": {
+      "selected_count": 29,
+      "base_sha256": "2850f89701b531d11774f0e4aa18fbd3ef9a039e724990b47db1a95aad5b251f"
+    },
+    "tests/integration/test_memory_event_reference.py": {
+      "selected_count": 10,
+      "base_sha256": "d5bc02713fd4793bbb9ce69e54c70e2bcc5c4d3241cfd9ee78f0790763c05bbe"
+    },
+    "tests/integration/test_memory_events.py": {
+      "selected_count": 10,
+      "base_sha256": "e43da099d58372c957d45540167fe49a64eb0bdf3e0747c3c775db35ebc6c551"
+    },
+    "tests/integration/test_memory_variants.py": {
+      "selected_count": 10,
+      "base_sha256": "9d2050ab9155680e1c4a549d6a90fe4104f443593b2fac2fc7b1987849e44d3b"
+    },
+    "tests/integration/test_process.py": {
+      "selected_count": 10,
+      "base_sha256": "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d"
+    },
+    "tests/integration/test_qualify_native_ctest.py": {
+      "selected_count": 0,
+      "base_sha256": "0efc76b39b3e67529f29b84a71dad3de35d381a879fee8533c8884899315234d"
+    },
+    "tests/integration/unicorn_reference.py": {
+      "selected_count": 10,
+      "base_sha256": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845"
+    },
+    "tests/support/abi_services.cpp": {
+      "selected_count": 10,
+      "base_sha256": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363"
+    },
+    "tests/support/abi_services.h": {
+      "selected_count": 10,
+      "base_sha256": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
+    },
+    "tests/support/decimal_pairs.cpp": {
+      "selected_count": 19,
+      "base_sha256": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+    },
+    "tests/support/process.cpp": {
+      "selected_count": 10,
+      "base_sha256": "15b94f42d0c7445cb7e7aff11bb4331b46f5bdd760a23c57ba9f1039b5df9cf2"
+    },
+    "tests/unit/imul.cpp": {
+      "selected_count": 1,
+      "base_sha256": "f9bc0737d169847e4e491965d863f6d2e6ef34556fd00ebc362b41cd51625a55"
+    },
+    "tests/unit/lift.cpp": {
+      "selected_count": 10,
+      "base_sha256": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923"
+    },
+    "tests/unit/memory_operands.cpp": {
+      "selected_count": 5,
+      "base_sha256": "329214fa197808ae243e818b6f9506220b2078c65d5a232dc93bdce202f61596"
+    },
+    "tools/build-ctest-junit.sh": {
+      "selected_count": 0,
+      "base_sha256": null
+    },
+    "tools/build-shared-scalar.sh": {
+      "selected_count": 0,
+      "base_sha256": "4b95784be1f689ad8f7980b83d354caae1add6969189270788e14e54610c8f30"
+    },
+    "tools/ctest-junit/lift.go": {
+      "selected_count": 0,
+      "base_sha256": "bfc2d8ca5ca45a9486656a7b6738a2e13238d79de9702ce676da024d2c7192f8"
+    },
+    "tools/ctest-junit/main.go": {
+      "selected_count": 0,
+      "base_sha256": "9f245faa28e7235c218d4979a06c403e8ec1b71fbdff80866a0c6b35ae5b27b2"
+    },
+    "tools/ctest-junit/parse.go": {
+      "selected_count": 0,
+      "base_sha256": "165e43eb0246f9f46fd33cdb63130b9977196d2dd4079dc6026874415b0ba3ce"
+    },
+    "tools/ctest-junit/policy.go": {
+      "selected_count": 0,
+      "base_sha256": "86f3653c4eee4b885fa3665f0623f66c2e41ee65ca4c59821e53a49853f13be7"
+    },
+    "tools/ctest-junit/selections.go": {
+      "selected_count": 0,
+      "base_sha256": "077796d03253449467c10eec45e35f652db3ade4d64d8a8fa806ca0b82399292"
+    },
+    "tools/ctest-junit/selections.json": {
+      "selected_count": 0,
+      "base_sha256": null
+    },
+    "tools/ctest-junit/xml_compat.go": {
+      "selected_count": 0,
+      "base_sha256": "8b577b636dd2dab59ac36e82d2acc6964600dde64b65706ee143803f6cd219ed"
+    },
+    "tools/go.mod": {
+      "selected_count": 0,
+      "base_sha256": "00dce77c503c5f5491bafab22e091259ef7a4ab4325ece373de92d04176b6e63"
+    },
+    "tools/host_evidence.py": {
+      "selected_count": 29,
+      "base_sha256": "c073d5e2fae707a3ffb9114cdd29df80b5ae4e498544e51ddaf2153907eab210"
+    },
+    "tools/native_oracles.py": {
+      "selected_count": 29,
+      "base_sha256": "a454b516f51fdca1aa89c56b518b060b674c104c97e33d8846f544af3e2bbf27"
+    },
+    "tools/qualify-native-ctest.py": {
+      "selected_count": 0,
+      "base_sha256": "6b6b41c123598119131546157d3c3d2e7e7758091893fb05ae2665b05681820a"
+    },
+    "tools/test-forge.sh": {
+      "selected_count": 29,
+      "base_sha256": "00101a48c7430eec70c4e35e76566b307b35acbd36ef6594f6145b5fd269a5f9"
+    }
+  },
+  "current_form_digests": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "contract_sha256": "2ea42cf96ca780ab6c1ac5b4aabe3120741df3d30776d6dca4202e4098aa19e8"
+    },
+    {
+      "id": "x86-64.and.m32-imm32",
+      "contract_sha256": "ab6c1d2c6d0125a6ae0211f2170a9aa92fb7377e9e9dae9fc87e9753f7a52db8"
+    },
+    {
+      "id": "x86-64.cmp.m32-imm32",
+      "contract_sha256": "d7d193cdeab84721ca5c2a678d2b2fc127abda47ea0413f47b0470ee0f08f67b"
+    },
+    {
+      "id": "x86-64.cmp.m32-r32",
+      "contract_sha256": "853e7bb575c1d66eb657bf2a92f6a1e901b856faa0c35bd508dec176ea765571"
+    },
+    {
+      "id": "x86-64.cmp.m64-imm32",
+      "contract_sha256": "aae42a6e92f35ba35df7814bfbfb59d53c5619c881de86bec97cfb957d885321"
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "contract_sha256": "30a0aeafcce33245129d008d57e3d4b20398a1f2bcf94d570dae442a65cf9405"
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "contract_sha256": "7f9afcd0de22264a9587ed40d7f19c04d5aaa771d8ba433baf0b8d93813c5079"
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "contract_sha256": "ea2f7cd2eedab5adfccacecf07e66f7dc40a92a66fc581d505c3e6af130cc4d1"
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "contract_sha256": "16437349a4831cc70e1310ca07d5b8bcb84d7f2319b303349f760e172284cd76"
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "contract_sha256": "1985337d31f2f8fb9e2f5a977673573d6b69787343679d2d5a1b5c286642d203"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "contract_sha256": "32ed9f5dcaeeea5a44c51ae7c94fe98c081ddc23cf5104b055d562980b1d7fcb"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "contract_sha256": "a11fba29a3c4ada70a6dc3476034bf1b883393e6c98124ef2947fdc42968f80c"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "contract_sha256": "9e2c5873db47e8c788e8a0fdddd5d5e308cfb35e83d5f21c031107a36497d9af"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "contract_sha256": "bd769c7e0ce2fe6954d3bd977af229bb6c60487458f78c4799982fcfb967c2c9"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "contract_sha256": "c8894a11fcd7f2f66c07b8fff2641cd1a507151ffbddfb030de3a30096c19937"
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "contract_sha256": "92460d5d0b18dac6042b178f42761e12afd5458343ab9f71c041c41dc799c413"
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "contract_sha256": "0f56be67de860e8f616fb2a612721ab4af392b5b1a7ffab558e925f1dfea4eda"
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "contract_sha256": "42363f91047a27c4c6f784530808e290ffb6487808c30dc52b8aa66b212a6c60"
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "contract_sha256": "23e86ab246b9992aa0c2e2bdcc74d30fe3e5aac7f7426f02e2665d7424e0a8c9"
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "contract_sha256": "f9fbfb9c2170bd775a85a54b842705e75d1a5c48ccfb4b1365bde31881fa7017"
+    },
+    {
+      "id": "x86-64.observation.stack-overlap-readback.leaf",
+      "contract_sha256": "83f39be559f173b11c2847929c69ee9490053d733333872da6190cc69d78d043"
+    },
+    {
+      "id": "x86-64.or.r32-m32",
+      "contract_sha256": "4b2db93e46d0a7d29170c2366fd300341693af0fd77968110baa4ed4bd2dba5a"
+    },
+    {
+      "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
+      "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "contract_sha256": "4e9e9fee4b89a5376fc4f6da70ef780d304f603c227d454b4104da86bd55aff4"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "contract_sha256": "da259d886747ebba0959dccf645fa166f3b8e56b4ad874e0b377019972470592"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "contract_sha256": "5344c63e6201f4241a5940e7b55b32fa1e690d857aebb668303ed2c9d25f3391"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "contract_sha256": "79aaaf175155d6da992bf49df9cc3b824d3c987245a7f29a46e117f07e247058"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "contract_sha256": "003f3db9f52d18ecf72c5d96936dc95bcabe9eabf4eb0937049a8ee36124c750"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "contract_sha256": "97bd857e96a45e6ed1504ee7176fb632d652c7880ef9b3950bf4a4d1847cc927"
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "contract_sha256": "ae6ae1ea207ec193d23587261d7b13e661a09c2232516256a3f62f5887d346dc"
+    },
+    {
+      "id": "x86-64.shr.m32-cl.unsupported",
+      "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "contract_sha256": "c7e62d2fc162de97b648e02228b37670870eb8001fa2dbe8a15ab541024dc896"
+    }
+  ],
+  "contracts": [
+    {
+      "selected": "managed.crossing-rejection.a1cpu2.v2",
+      "from_sha256": "f3bd8c763f75cf72a0270f9cb603e6904e4148b8649c5d58381fb19a223d4877",
+      "case": "managed/crossing-rejection",
+      "forms": [
+        "x86-64.observation.managed-crossing-rejection"
+      ],
+      "observations": [
+        "managed-crossing-load-rejection",
+        "managed-crossing-inaccessible-fault",
+        "managed-crossing-store-rejection"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.crossing-rejection.tool2d2combined.v1",
+          "rollback": "managed.crossing-rejection.a1cpu2.v2",
+          "source_count": 62
+        }
+      ]
+    },
+    {
+      "selected": "managed.exact-width.a1cpu2.v2",
+      "from_sha256": "5aca5f80556dc740726c2887cb1157cbd80c6904ea16ceed59fd8eb3403e8774",
+      "case": "managed/exact-width",
+      "forms": [
+        "x86-64.observation.managed-exact-width"
+      ],
+      "observations": [
+        "managed-store-byte-extent",
+        "managed-adjacent-byte-preservation"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.exact-width.tool2d2combined.v1",
+          "rollback": "managed.exact-width.a1cpu2.v2",
+          "source_count": 62
+        }
+      ]
+    },
+    {
+      "selected": "managed.memory-and32mi.a1cpu2.v2",
+      "from_sha256": "9113ef857caa0b1b4e34e8c0b06693dd96bbcda783e00726d22fcb5cdcb8cac4",
+      "case": "managed/memory-and32mi",
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "observations": [
+        "and32mi-checked-access",
+        "and32mi-fault-category",
+        "and32mi-retained-bytes",
+        "and32mi-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.memory-and32mi.tool2d2combined.v1",
+          "rollback": "managed.memory-and32mi.a1cpu2.v2",
+          "source_count": 63
+        }
+      ]
+    },
+    {
+      "selected": "managed.memory-cmp32mi.a1cpu2.v2",
+      "from_sha256": "c44dc99e10753d1a22c0143e5bf5464400b12846db7a15aff17cb83e6e9f1b63",
+      "case": "managed/memory-cmp32mi",
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "observations": [
+        "cmp32mi-checked-access",
+        "cmp32mi-fault-category",
+        "cmp32mi-retained-bytes",
+        "cmp32mi-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.memory-cmp32mi.tool2d2combined.v1",
+          "rollback": "managed.memory-cmp32mi.a1cpu2.v2",
+          "source_count": 63
+        }
+      ]
+    },
+    {
+      "selected": "managed.memory-cmp32mr.a1cpu2.v2",
+      "from_sha256": "2e26ee777342d648fc438d83f253993a7ef3565533819e59b90b2711169deed8",
+      "case": "managed/memory-cmp32mr",
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "observations": [
+        "cmp32mr-checked-access",
+        "cmp32mr-fault-category",
+        "cmp32mr-retained-bytes",
+        "cmp32mr-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.memory-cmp32mr.tool2d2combined.v1",
+          "rollback": "managed.memory-cmp32mr.a1cpu2.v2",
+          "source_count": 63
+        }
+      ]
+    },
+    {
+      "selected": "managed.memory-cmp64mi32.a1cpu2.v2",
+      "from_sha256": "cb4ee520f7082a62d286ec7d9d03d6aeda85e37200a9922288720072126a35f3",
+      "case": "managed/memory-cmp64mi32",
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "observations": [
+        "cmp64mi32-checked-access",
+        "cmp64mi32-fault-category",
+        "cmp64mi32-retained-bytes",
+        "cmp64mi32-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.memory-cmp64mi32.tool2d2combined.v1",
+          "rollback": "managed.memory-cmp64mi32.a1cpu2.v2",
+          "source_count": 63
+        }
+      ]
+    },
+    {
+      "selected": "managed.memory-or32rm.a1cpu2.v2",
+      "from_sha256": "aaccd42db4d66e6701c7a007018de7c952fb4badc42c6681bb6e5f0c4b39854e",
+      "case": "managed/memory-or32rm",
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "observations": [
+        "or32rm-checked-access",
+        "or32rm-fault-category",
+        "or32rm-retained-bytes",
+        "or32rm-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.memory-or32rm.tool2d2combined.v1",
+          "rollback": "managed.memory-or32rm.a1cpu2.v2",
+          "source_count": 63
+        }
+      ]
+    },
+    {
+      "selected": "managed.prior-store.a1cpu2.v2",
+      "from_sha256": "bec506d04604232cbe7e4eeebf9aaabf4dd6ecd6b54d8e24d30e13c25e1b1261",
+      "case": "managed/prior-store",
+      "forms": [
+        "x86-64.sequence.managed-prior-store"
+      ],
+      "observations": [
+        "managed-prior-store",
+        "managed-following-store-suppression",
+        "managed-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.prior-store.tool2d2combined.v1",
+          "rollback": "managed.prior-store.a1cpu2.v2",
+          "source_count": 62
+        }
+      ]
+    },
+    {
+      "selected": "managed.rep-progress.a1cpu2.v2",
+      "from_sha256": "728378dc3ca49a09a9f270bd9ec5ef7c0fd54dff986f335a14e82abbaaf11902",
+      "case": "managed/rep-progress",
+      "forms": [
+        "x86-64.observation.managed-rep-progress"
+      ],
+      "observations": [
+        "managed-rep-committed-prefix",
+        "managed-rep-pending-progress",
+        "managed-zero-count-no-access"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.rep-progress.tool2d2combined.v1",
+          "rollback": "managed.rep-progress.a1cpu2.v2",
+          "source_count": 62
+        }
+      ]
+    },
+    {
+      "selected": "managed.scalar-faults.a1cpu2.v2",
+      "from_sha256": "d042c38e82872e2198284c25d4790cb52ab6f310f20a679b1f27446ac65ac4f6",
+      "case": "managed/scalar-faults",
+      "forms": [
+        "x86-64.observation.managed-scalar-faults"
+      ],
+      "observations": [
+        "managed-scalar-result",
+        "managed-scalar-fault-category"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "configurations": [
+        "dev",
+        "reference",
+        "sanitize"
+      ],
+      "family": "managed",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "managed.scalar-faults.tool2d2combined.v1",
+          "rollback": "managed.scalar-faults.a1cpu2.v2",
+          "source_count": 62
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+      "from_sha256": "bb145e4d6059c6b1ba2733a6056fbfd113bf27451fab0a6177b314464c108e7c",
+      "case": "differential/arithmetic/flag_add",
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-flag-add"
+      ],
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.flag_add.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+          "source_count": 58
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+      "from_sha256": "c290b042d074750368b0b9747bab8727c61d5499878354a599ad8b51d6ebf3d9",
+      "case": "differential/arithmetic/imul_immediate",
+      "forms": [
+        "x86-64.imul.r32-r32-imm32"
+      ],
+      "observations": [
+        "imul-result32",
+        "imul-zero-extension",
+        "imul-cf-of",
+        "imul-source-preservation",
+        "imul-gpr-preservation",
+        "imul-stack-preservation"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.imul_immediate.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+          "source_count": 70
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+      "from_sha256": "93efc8156cdbb5d0902a2ec1391687caf133396efb69aeaf33b6621e25fd56c3",
+      "case": "differential/arithmetic/memory_and32mi",
+      "forms": [
+        "x86-64.and.m32-imm32"
+      ],
+      "observations": [
+        "and32mi-result",
+        "and32mi-defined-flags",
+        "and32mi-memory-preservation",
+        "and32mi-gpr-preservation",
+        "and32mi-stack-preservation",
+        "and32mi-conditional-consumers"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.memory_and32mi.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+          "source_count": 71
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+      "from_sha256": "920a77d4ad265c0fddaeda917d96cfd76fff16861c02b32209905d9eb67893e0",
+      "case": "differential/arithmetic/memory_cmp32mi",
+      "forms": [
+        "x86-64.cmp.m32-imm32"
+      ],
+      "observations": [
+        "cmp32mi-result",
+        "cmp32mi-defined-flags",
+        "cmp32mi-memory-preservation",
+        "cmp32mi-gpr-preservation",
+        "cmp32mi-stack-preservation",
+        "cmp32mi-conditional-consumers"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.memory_cmp32mi.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+          "source_count": 71
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+      "from_sha256": "c9f64da7f7f77b904ad51f258ddf0d0d97cdd0ccd79ea242eaa869ea4f526e47",
+      "case": "differential/arithmetic/memory_cmp32mr",
+      "forms": [
+        "x86-64.cmp.m32-r32"
+      ],
+      "observations": [
+        "cmp32mr-result",
+        "cmp32mr-defined-flags",
+        "cmp32mr-memory-preservation",
+        "cmp32mr-gpr-preservation",
+        "cmp32mr-stack-preservation",
+        "cmp32mr-conditional-consumers"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.memory_cmp32mr.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+          "source_count": 71
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+      "from_sha256": "1ddf484002387fccff55ca4d63983d94ca8ea6d301065b2baf4d2d4a5cdcf37f",
+      "case": "differential/arithmetic/memory_cmp64mi32",
+      "forms": [
+        "x86-64.cmp.m64-imm32"
+      ],
+      "observations": [
+        "cmp64mi32-result",
+        "cmp64mi32-defined-flags",
+        "cmp64mi32-memory-preservation",
+        "cmp64mi32-gpr-preservation",
+        "cmp64mi32-stack-preservation",
+        "cmp64mi32-conditional-consumers"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.memory_cmp64mi32.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+          "source_count": 71
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+      "from_sha256": "234d971ff979fe8f9fd29c0b6d55abf9cae78c9b4c9b093fdee43f6a8c0942f9",
+      "case": "differential/arithmetic/memory_or32rm",
+      "forms": [
+        "x86-64.or.r32-m32"
+      ],
+      "observations": [
+        "or32rm-result",
+        "or32rm-defined-flags",
+        "or32rm-memory-preservation",
+        "or32rm-gpr-preservation",
+        "or32rm-stack-preservation",
+        "or32rm-conditional-consumers"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.memory_or32rm.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+          "source_count": 71
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+      "from_sha256": "04f29948a0aa56f64fc47b1805c7cadb5f2bdb96f469402fdf5559334d973150",
+      "case": "differential/arithmetic/observe_add_byte",
+      "forms": [
+        "x86-64.add.r8-r8.low-byte.leaf",
+        "x86-64.observation.differential-observe-add-byte"
+      ],
+      "observations": [
+        "add-result8",
+        "add-flags-six",
+        "add-parent-preservation",
+        "add-source-preservation",
+        "add-r8-preservation"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.observe_add_byte.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+      "from_sha256": "d23090ec01f3db8872b05d1a4ede44f91c8d9a26c5c7d4adabf4d4b9b5084a92",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "forms": [
+        "x86-64.mov.ah-dl.leaf",
+        "x86-64.observation.differential-observe-mov-ah"
+      ],
+      "observations": [
+        "alias8-written-byte",
+        "alias8-parent-preservation",
+        "alias8-source-preservation",
+        "alias8-r8-preservation",
+        "alias8-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.observe_mov_ah.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+      "from_sha256": "e7d07df653f569bb164c222eabf295a66ff18514d6fecca933634f9a03824e44",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "forms": [
+        "x86-64.mov.ax-dx.leaf",
+        "x86-64.observation.differential-observe-mov-ax"
+      ],
+      "observations": [
+        "alias16-written-word",
+        "alias16-parent-preservation",
+        "alias16-source-preservation",
+        "alias16-r8-preservation",
+        "alias16-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.observe_mov_ax.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+      "from_sha256": "f6184214bd9eea2cc5165f6fe7188488f252cc319bdfe22b9edf633b079eac77",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "forms": [
+        "x86-64.mov.eax-edx.leaf",
+        "x86-64.observation.differential-observe-mov-eax"
+      ],
+      "observations": [
+        "alias32-result",
+        "alias32-zero-extension",
+        "alias32-source-preservation",
+        "alias32-r8-preservation",
+        "alias32-preserved-arithmetic-flags"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.observe_mov_eax.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+      "from_sha256": "881f9e2b4eb5025edfa31bb27754f566b686e0bb3584b92f9e98fc7ec6ea6781",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "forms": [
+        "x86-64.observation.differential-observe-shr-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "observations": [
+        "shr-result32",
+        "shr-flags-four",
+        "shr-parent-register",
+        "shr-count-preservation",
+        "shr-r8-preservation"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.observe_shr_dword.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+      "from_sha256": "e1d20d36fde47c0dc56d2503a7012d23f62e82965ad65539dc64ede611571909",
+      "case": "differential/arithmetic/sequence_alias",
+      "forms": [
+        "x86-64.sequence.differential-sequence-alias"
+      ],
+      "observations": [
+        "sequence-alias-composed-parent",
+        "sequence-alias-source-preservation",
+        "sequence-alias-later-dword-replacement",
+        "sequence-alias-word-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_alias.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+      "from_sha256": "49f992747fdb13f59645f3c1bdb25f9432166090346222b794e9f6d6d95d6779",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "forms": [
+        "x86-64.sequence.differential-sequence-carry-borrow"
+      ],
+      "observations": [
+        "sequence-add-low-result",
+        "sequence-adc-high-result",
+        "sequence-sub-low-result",
+        "sequence-sbb-high-result"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_carry_borrow.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+      "from_sha256": "5961b0fda8b0c73f63afb5817f1d3384a2180d76a155c30d0987e203dcdd2589",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "forms": [
+        "x86-64.sequence.differential-sequence-flag-preserve"
+      ],
+      "observations": [
+        "sequence-cmp-setb-parent",
+        "sequence-cmp-source-preservation",
+        "sequence-cmp-cmovb-result",
+        "sequence-cmp-jb-result"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_flag_preserve.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+      "from_sha256": "ec2bbbdc6643ebe564d3211eeeac0eaedba87ea53286efc102b11e52fe863a80",
+      "case": "differential/arithmetic/sequence_join",
+      "forms": [
+        "x86-64.sequence.differential-sequence-join"
+      ],
+      "observations": [
+        "sequence-join-merged-parent",
+        "sequence-join-adc-result",
+        "sequence-join-source-preservation",
+        "sequence-join-adc-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_join.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+      "from_sha256": "8540c50d2e39755b2edcbd2c44da829eeb23697ff3879f02f12449459fabd341",
+      "case": "differential/arithmetic/sequence_shift",
+      "forms": [
+        "x86-64.sequence.differential-sequence-shift"
+      ],
+      "observations": [
+        "sequence-shr-parent",
+        "sequence-shr-cmovz-result",
+        "sequence-shr-adc-result",
+        "sequence-shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_shift.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+      "from_sha256": "e24b84d54ee413902e2711198204731d393365d64ed116e5f74d64e8881df939",
+      "case": "differential/arithmetic/sequence_stack",
+      "forms": [
+        "x86-64.sequence.differential-sequence-stack"
+      ],
+      "observations": [
+        "sequence-stack-call-readback",
+        "sequence-stack-adjacent-slot",
+        "sequence-stack-adc-result",
+        "sequence-stack-adc-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.sequence_stack.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+          "source_count": 59
+        }
+      ]
+    },
+    {
+      "selected": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+      "from_sha256": "5cf5d4b5a9280b3667231f823653a44580add6c2ee64cd622d15497986dcac36",
+      "case": "differential/arithmetic/shift_dword",
+      "forms": [
+        "x86-64.observation.differential-shift-dword",
+        "x86-64.shr.r32-cl.leaf"
+      ],
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "configurations": [
+        "debug",
+        "release"
+      ],
+      "family": "ordinary",
+      "transitions": [
+        {
+          "stage": "tool2d2",
+          "proposed": "ordinary.arithmetic.shift_dword.tool2d2combined.v1",
+          "rollback": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+          "source_count": 58
+        }
+      ]
+    }
+  ]
+}
