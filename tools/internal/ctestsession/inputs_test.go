@@ -35,7 +35,10 @@ func TestReviewedDependency(t *testing.T) {
 		Vendor: map[string]string{vendor: sum([]byte(body))}}
 	const index = "# " + dep + " " + version + "\n## explicit; go 1.27\n" + dep + "\n"
 	r.Vendor["tools/vendor/modules.txt"] = sum([]byte(index))
-	job := t.TempDir()
+	job, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	t.Chdir(job)
 	must := func(err error) {
 		if err != nil {
@@ -61,6 +64,21 @@ func TestReviewedDependency(t *testing.T) {
 		_, err := (compiler{job}).discover(tree, module+"/fixture", policy)
 		return err
 	}
+	must(discover(&r))
+	// A reviewed source-set alone cannot authorize local assembly even if its
+	// bytes and filename have been included in the independent snapshot.
+	const asm = "tools/vendor/" + dep + "/active.s"
+	write(asm, "//go:build ignore\n\n")
+	r.Vendor[asm] = tree.Sources[asm]
+	must(discover(&r))
+	write(asm, "//go:build "+runtime.GOOS+"\n\n")
+	r.Vendor[asm] = tree.Sources[asm]
+	if err := discover(&r); err == nil || !strings.Contains(err.Error(), "local assembly") {
+		t.Fatalf("active assembly: %v", err)
+	}
+	must(os.Remove(asm))
+	delete(tree.Sources, asm)
+	delete(r.Vendor, asm)
 	must(discover(&r))
 	if discover(nil) == nil {
 		t.Fatal("production accepted dependency")

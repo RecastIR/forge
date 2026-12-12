@@ -50,7 +50,7 @@ case "$(uname -s)" in
 esac
 case "$(uname -m)" in
     x86_64) arch=amd64 feature=GOAMD64=v1 machine=x86-64 ;;
-    aarch64|arm64) arch=arm64 feature=GOARM64=v8.0 machine='aarch64|arm64' ;;
+    aarch64|arm64) arch=arm64 feature=GOARM64=v8.0 machine='(ARM )?(aarch64|arm64)' ;;
     *) fail "unsupported architecture" ;;
 esac
 
@@ -115,6 +115,6 @@ check_source
 compare_inputs
 owner=$(digest "$job/owner")
 # Cooperating jobs reserve the linked tree. Git's lock does not prevent edits.
-trap - EXIT HUP INT TERM
 git worktree lock --reason "forge-ctest:$job" "$(pwd -P)"
+trap - EXIT HUP INT TERM
 printf '%s\n%s\n' "$job" "$owner"
