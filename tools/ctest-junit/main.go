@@ -110,7 +110,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage+"\n       "+admissionUsage+"\n       "+cteststage.Usage)
+		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage+"\n       "+admissionUsage+"\n       "+cteststage.Usage+"\n       "+cteststage.LiveUsage)
 		return writeErr(err, "")
 	}
 	if len(args) == 1 && args[0] == "--provisioning-selection-sha256" {
@@ -119,6 +119,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		}
 		_, err := fmt.Fprintf(stdout, "%x\n", sha256.Sum256(embeddedSelections))
 		return writeErr(err, "")
+	}
+	if len(args) > 0 && args[0] == "--live-stage" {
+		return liveStage(args, stdout, stderr)
 	}
 	if len(args) > 0 && args[0] == "--replay-stage" {
 		return replayStage(args, stdout, stderr)

@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 	"time"
 
@@ -45,4 +46,31 @@ func replayStage(args []string, stdout, stderr io.Writer) int {
 	owner := cteststage.Owner{Selection: selection, Stdout: stdout, Stderr: stderr, Now: time.Now}
 	_, status := owner.Run(ctx, op)
 	return status
+}
+
+func liveStage(args []string, stdout, stderr io.Writer) int {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	pipe := make(chan os.Signal, 1)
+	signal.Notify(pipe, syscall.SIGPIPE)
+	defer signal.Stop(pipe)
+	if raw, ok := os.LookupEnv("FORGE_SEALED_LOCK_FD"); ok {
+		fd, err := strconv.Atoi(raw)
+		if err != nil || fd < 3 {
+			return 70
+		}
+		syscall.CloseOnExec(fd)
+	}
+	job, err := cteststage.ParseLive(args, os.Stdin)
+	if err != nil {
+		fmt.Fprintln(stderr, err)
+		return 2
+	}
+	selection, err := policySelections()
+	if err != nil {
+		fmt.Fprintln(stderr, err)
+		return 5
+	}
+	owner := cteststage.Owner{Selection: selection, Stdout: stdout, Stderr: stderr, Now: time.Now}
+	return owner.RunLive(ctx, job)
 }

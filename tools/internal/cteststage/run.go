@@ -111,6 +111,14 @@ func (o Owner) stage(ctx context.Context, c Config, row Completion) Result {
 		pub.write(pub.Summary, fmt.Sprintf("- %s took %.1fs (exit %d)\n", step, *t.Seconds, *t.Exit), false)
 		pub.write(pub.Timing, fmt.Sprintf("%s\t%.1f\t%d\n", step, *t.Seconds, *t.Exit), false)
 	}
+	return o.finishStage(ctx, c, row, result, &pub, dir, name, start, nil, nil)
+}
+
+// Live callers have already emitted the actual nested timings and observed
+// Make. Replay supplies authenticated historical steps. Keep the verdict and
+// failure ordering identical without replaying side effects.
+func (o Owner) finishStage(ctx context.Context, c Config, row Completion, result Result, pub *publication, dir, name string, start time.Time, verify func() error, live *observation) Result {
+	release := row.Preset == "release"
 	if !release {
 		pub.record(name, start, result.External)
 		start = o.Now()
@@ -129,7 +137,16 @@ func (o Owner) stage(ctx context.Context, c Config, row Completion) Result {
 	}
 	req := ctestadmission.Request{Preset: row.Preset, RunID: c.RunID, Report: filepath.Join(dir, "required-tests.xml"), Inventory: filepath.Join(dir, "inventory.json")}
 	binding := ctestadmission.Binding{ReportSHA: row.ReportSHA, InventorySHA: row.PreflightSHA, BuildDir: filepath.Join(row.BuildRoot, row.Preset)}
+	admitStart := time.Now()
 	out := o.Selection.AdmitBound(ctx, req, binding)
+	if live != nil {
+		live.Admission = time.Since(admitStart).Nanoseconds()
+	}
+	if verify != nil {
+		if err := verify(); err != nil {
+			out = ctestadmission.Outcome{Kind: "input_access", Code: "evidence_drift", Detail: err.Error(), Status: 3}
+		}
+	}
 	if ctx.Err() != nil {
 		if result.Status == 0 {
 			result.Status = 130
@@ -139,6 +156,10 @@ func (o Owner) stage(ctx context.Context, c Config, row Completion) Result {
 	status := ctestpublish.Publish(out, c.Summary, o.Stderr)
 	if result.External != 0 {
 		result.Inspection = &status
+		return pub.finish(result, o.Stderr)
+	}
+	if live != nil && ctx.Err() != nil && status == 0 {
+		result.Status = 130
 		return pub.finish(result, o.Stderr)
 	}
 	result.Oracle = &status

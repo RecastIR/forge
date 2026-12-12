@@ -151,6 +151,13 @@ func (j Job) Run(cap Capability, args []string) error {
 	}
 	defer lock.Close()
 	start = phase("acquire", start)
+	if len(args) > 0 && args[0] == "--live-stage" {
+		if len(args) != 9 || args[1] != "--scope" || (args[2] != "native" && args[2] != "dev" && args[2] != "sanitize" && args[2] != "release") ||
+			args[3] != "--run-id" || args[4] == "" || args[5] != "--evidence" || !strings.HasPrefix(args[6], "/") ||
+			args[7] != "--revision" || args[8] != j.Revision {
+			return fmt.Errorf("incompatible live stage")
+		}
+	}
 	live, err := j.scan()
 	if err != nil || !reflect.DeepEqual(live, r.Source) || !boundRoot(args, r.Source.Root) {
 		return fmt.Errorf("inapplicable checkout or source: %v", err)
@@ -165,7 +172,15 @@ func (j Job) Run(cap Capability, args []string) error {
 	if _, _, errno := syscall.Syscall(syscall.SYS_FCNTL, lock.Fd(), syscall.F_SETFD, 0); errno != 0 {
 		return errno
 	}
-	err = syscall.Exec(worker, append([]string{worker}, args...), os.Environ())
+	env := os.Environ()
+	if len(args) > 0 && args[0] == "--live-stage" {
+		// The worker retains the session, external programs must not inherit it.
+		if err = os.Setenv("FORGE_SEALED_LOCK_FD", fmt.Sprint(lock.Fd())); err != nil {
+			return err
+		}
+		env = os.Environ()
+	}
+	err = syscall.Exec(worker, append([]string{worker}, args...), env)
 	runtime.KeepAlive(lock)
 	return err
 }

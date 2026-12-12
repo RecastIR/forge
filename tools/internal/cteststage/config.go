@@ -1,5 +1,4 @@
-// Package cteststage owns the shadow replay of completed native stages.
-// The caller supplies independent completion observations, never commands to run.
+// Package cteststage owns live shadow CTest operations and completed-stage replay.
 package cteststage
 
 import (
@@ -43,8 +42,15 @@ func RunIdentity(inherited string) (string, error) {
 }
 
 func Parse(args []string, env func(string) string) (Config, error) {
+	if len(args) == 0 || args[0] != "--replay-stage" {
+		return Config{}, errors.New(Usage)
+	}
+	return parseConfig(args, env)
+}
+
+func parseConfig(args []string, env func(string) string) (Config, error) {
 	var c Config
-	if len(args) != 7 || args[0] != "--replay-stage" || args[1] != "--scope" ||
+	if len(args) != 7 || args[1] != "--scope" ||
 		args[3] != "--run-id" || args[4] == "" || args[5] != "--evidence" || !filepath.IsAbs(args[6]) ||
 		!slices.Contains([]string{"dev", "sanitize", "release", "native"}, args[2]) {
 		return c, errors.New(Usage)

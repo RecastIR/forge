@@ -11,7 +11,9 @@ import (
 )
 
 const (
-	maxConfiguredBytes = 16 << 20
+	// MaxConfiguredBytes also bounds the original live CTest capture.
+	MaxConfiguredBytes = 16 << 20
+	maxConfiguredBytes = MaxConfiguredBytes
 	maxRecordBytes     = 1 << 20
 	maxJSONMembers     = 4096
 	maxIntegerDigits   = 4300 // default CPython 3.12 json.loads integer conversion
