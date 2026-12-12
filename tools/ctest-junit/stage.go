@@ -49,11 +49,6 @@ func replayStage(args []string, stdout, stderr io.Writer) int {
 }
 
 func liveStage(args []string, stdout, stderr io.Writer) int {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
-	pipe := make(chan os.Signal, 1)
-	signal.Notify(pipe, syscall.SIGPIPE)
-	defer signal.Stop(pipe)
 	if raw, ok := os.LookupEnv("FORGE_SEALED_LOCK_FD"); ok {
 		fd, err := strconv.Atoi(raw)
 		if err != nil || fd < 3 {
@@ -66,6 +61,11 @@ func liveStage(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, err)
 		return 2
 	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	pipe := make(chan os.Signal, 1)
+	signal.Notify(pipe, syscall.SIGPIPE)
+	defer signal.Stop(pipe)
 	selection, err := policySelections()
 	if err != nil {
 		fmt.Fprintln(stderr, err)

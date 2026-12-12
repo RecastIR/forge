@@ -161,7 +161,8 @@ func (o Owner) liveOutcome(ctx context.Context, a *operation, pub *publication, 
 	if status == 0 {
 		status = r.Execution.status()
 	}
-	if ctx.Err() != nil && (r.Execution.Exit == nil || r.Execution.status() == 0 || *r.Execution.Exit < 0) {
+	if ctx.Err() != nil && (r.Make.Exit == nil || *r.Make.Exit == 0 || *r.Make.Exit == -int(syscall.SIGKILL)) &&
+		(r.Execution.Exit == nil || r.Execution.status() == 0 || *r.Execution.Exit < 0) {
 		status = 130
 	}
 	result := Result{Preset: a.Gate, External: status, Status: status}
@@ -188,10 +189,11 @@ func (o Owner) liveOutcome(ctx context.Context, a *operation, pub *publication, 
 		return a.checkEvidence()
 	}
 	if e := verify(); e != nil {
+		r.Failure = e.Error()
 		row.ReportSHA = ""
 	}
 	before := time.Now()
 	result = o.finishStage(ctx, a.live.Config, row, result, pub, a.dir, name, start, verify, r)
-	r.Publication = time.Since(before).Nanoseconds() - r.Admission
+	r.Publication = time.Since(before).Nanoseconds() - r.Admission - r.Recheck
 	return result
 }

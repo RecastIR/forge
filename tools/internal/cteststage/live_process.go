@@ -10,6 +10,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
+	"strings"
 	"syscall"
 	"time"
 
@@ -67,17 +69,17 @@ func (p process) status() int {
 }
 
 type observation struct {
-	Revision, SourceSHA, Directory, Preset, Config, RunID string
-	Device, Inode                                         uint64
-	Owner, Workers                                        int
-	Executable, ExecutableSHA, EnvironmentSHA             string
-	Make, Registration, Execution                         process
-	PreflightSHA, ReportSHA                               string
-	Validation, Acquisition, Admission, Publication       int64
-	External, Status                                      int
-	Inspection, Oracle                                    *int
-	Failure                                               string
-	Quarantined                                           bool
+	Revision, SourceSHA, Directory, Preset, Config, RunID    string
+	Device, Inode                                            uint64
+	Owner, Workers                                           int
+	Executable, ExecutableSHA, EnvironmentSHA, GeneratedSHA  string
+	Make, Registration, Execution                            process
+	PreflightSHA, ReportSHA                                  string
+	Validation, Acquisition, Admission, Publication, Recheck int64
+	External, Status                                         int
+	Inspection, Oracle                                       *int
+	Failure                                                  string
+	Quarantined                                              bool
 }
 
 type evidenceFile struct {
@@ -169,6 +171,36 @@ type operation struct {
 	inventory, report evidenceFile
 }
 
+// Bind the CMake-generated registration files separately. A postflight
+// listing cannot authenticate the original command graph.
+func generated(dir string) (string, error) {
+	var lines []string
+	err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		switch d.Name() {
+		case "CTestTestfile.cmake", "CMakeCache.txt", "CTestCustom.cmake", "conan_toolchain.cmake":
+			st, e := os.Lstat(path)
+			if e != nil {
+				return e
+			}
+			hash, e := digestFile(path, 16<<20)
+			if e != nil {
+				return e
+			}
+			id := st.Sys().(*syscall.Stat_t)
+			lines = append(lines, fmt.Sprintf("%q %d:%d %s", path, id.Dev, id.Ino, hash))
+		}
+		return nil
+	})
+	if err != nil {
+		return "", err
+	}
+	slices.Sort(lines)
+	return fmt.Sprintf("%x", sha256.Sum256([]byte(strings.Join(lines, "\n")))), nil
+}
+
 func (a *operation) check() error {
 	if err := a.verifyLock(a.lock); err != nil {
 		return err
@@ -176,12 +208,20 @@ func (a *operation) check() error {
 	if err := a.live.verifySource(); err != nil {
 		return err
 	}
+	hash, err := generated(a.dir)
+	if err != nil || hash != a.record.GeneratedSHA {
+		return errors.New("changed generated CTest registration")
+	}
 	return a.inventory.verify()
 }
 
 func (a *operation) checkEvidence() error {
 	if err := a.check(); err != nil {
 		return err
+	}
+	exe, hash, err := executable(a.state.Environment["PATH"])
+	if err != nil || exe != a.record.Executable || hash != a.record.ExecutableSHA {
+		return errors.New("changed executed CTest")
 	}
 	return a.report.verify()
 }
@@ -228,6 +268,11 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 			return err
 		}
 	}
+	generatedSHA, err := generated(a.dir)
+	if err != nil {
+		return err
+	}
+	a.record.GeneratedSHA = generatedSHA
 	var raw inventoryBuffer
 	if err := a.invoke(ctx, o, &a.record.Registration, a.registration, &raw); err != nil {
 		return err
@@ -240,7 +285,6 @@ func (a *operation) preflight(ctx context.Context, o Owner) error {
 	if err := writeNew(path, raw.data.Bytes()); err != nil {
 		return err
 	}
-	var err error
 	a.inventory, err = bindFile(path, ctestadmission.MaxConfiguredBytes)
 	if err != nil || a.inventory.digest != a.record.PreflightSHA {
 		return errors.New("changed original registration")

@@ -143,9 +143,11 @@ func (o Owner) finishStage(ctx context.Context, c Config, row Completion, result
 		live.Admission = time.Since(admitStart).Nanoseconds()
 	}
 	if verify != nil {
+		recheck := time.Now()
 		if err := verify(); err != nil {
 			out = ctestadmission.Outcome{Kind: "input_access", Code: "evidence_drift", Detail: err.Error(), Status: 3}
 		}
+		live.Recheck = time.Since(recheck).Nanoseconds()
 	}
 	if ctx.Err() != nil {
 		if result.Status == 0 {

@@ -13,6 +13,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 )
@@ -191,6 +192,38 @@ func TestProcessStatus(t *testing.T) {
 		if p.status() != n || p.Completed.Before(p.Started) {
 			t.Fatal(p)
 		}
+	}
+}
+
+func TestLivePreservesEarlierMakeFailure(t *testing.T) {
+	l, p := liveFixture(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	makeExit, ctestExit := 2, 0
+	record := &observation{Make: process{Exit: &makeExit}, Execution: process{Exit: &ctestExit}}
+	o := Owner{Stderr: io.Discard, Now: time.Now}
+	result := o.liveOutcome(ctx, &operation{plan: p, live: l, record: record}, &publication{now: time.Now}, time.Now(), nil)
+	if result.Status != 2 || result.Oracle != nil {
+		t.Fatal(result)
+	}
+}
+
+func TestGeneratedInputs(t *testing.T) {
+	_, p := liveFixture(t)
+	path := p.dir + "/CTestTestfile.cmake"
+	if err := writeNew(path, []byte("first")); err != nil {
+		t.Fatal(err)
+	}
+	before, err := generated(p.dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(path, []byte("other"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	after, err := generated(p.dir)
+	if err != nil || before == after {
+		t.Fatal(after, err)
 	}
 }
 
