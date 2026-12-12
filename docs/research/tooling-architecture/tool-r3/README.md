@@ -4,6 +4,16 @@
 
 The common branch joins reconciled [#112](https://github.com/RecastIR/forge/pull/112) at `3e7fca9` and integrated main at `1cc33fb`. Its exact merge is `5dd4d5718283af9f5621ff8b6ad5a69cc523ca77`. The standard-library reader, original verifier, v2 receipts and callers retain their prior meaning. The sealed implementation has no active gate or CI caller. Python still owns admission. Sealing authenticates a program for an operation. It supplies no testcase, configuration, process settlement, producer, reference or qualification verdict.
 
+## Maintainer acceptance
+
+On December 12, 2026 the maintainer accepted TOOL.R3 at [`20322692aa7d137442bea86fbe41de6f90a723e9`](https://github.com/RecastIR/forge/commit/20322692aa7d137442bea86fbe41de6f90a723e9) for subsequent candidate integration. Keep [PR #115](https://github.com/RecastIR/forge/pull/115) unmerged pending coordination with TOOL.R2.
+
+Acceptance covers the verified bootstrap, independently authenticated Go lifecycle owner, job-owned detached linked worktree and conservative live source guard, atomic publication, strict receipts, protected execution and exclusive retirement. Established sealed sessions can run without the compiler. Sealed provisioning and consumption execute no project-owned Python. Ordinary mutable development retains the [accepted v2 contract](../junit-integration/provisioning.md).
+
+The maintainer accepted the [measured recurring improvements and cold-construction costs](performance.md) for this stage. Reopen provisioning optimization only if new evidence from the combined R2/R3 workload warrants it.
+
+Actual xmltext integration and [fresh combined-revision validation](handoff.md#combined-revision-validation) remain separate R4 responsibilities. This decision authorizes no active authority transition, successor activation, hosted allocation or production qualification.
+
 ## Who owns what
 
 The job owns a fresh linked worktree at an independently approved full commit, the reviewed [entry script](../../../../tools/sealed-ctest.sh) held outside that checkout, and private local storage until all readers and writers finish. It supplies a clean execution environment, trusted OS utilities, Git repository, filesystem and stable compiler inputs. Use native Linux or Darwin, amd64 or arm64. Only Linux amd64 has runtime evidence.

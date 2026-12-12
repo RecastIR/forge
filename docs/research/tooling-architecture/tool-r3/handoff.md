@@ -28,6 +28,14 @@ R2 should supply the following review material for joint verification.
 
 In separately authorized R4, review the actual R2 pin and vendor reproducibility first. Wire a single reviewed policy into both worker discoveries, use `-mod=vendor` consistently for worker discovery and build, verify linked Go dependency metadata against exactly that review and bind its digest and source closure in a reviewed receipt version. Keep the bootstrap owner dependency-free, with an independently reviewed module declaration. R3 currently rejects linked third-party metadata. Exercise actual added, removed, changed, target-specific and transitive inputs, the diagnostic contract and the complete resource campaign on the integrated revision.
 
+## Combined revision validation
+
+The [R3 acceptance](README.md#maintainer-acceptance) covers the standard-library witness. R4 must establish exact provenance for the actual xmltext dependency closure, use the same offline module mode for discovery and compilation, and verify the linked executable's dependency metadata against the reviewed closure.
+
+On the exact combined R2/R3 revision, establish fresh sessions and rerun all applicable [lifecycle and omission controls](validation.md#what-the-controls-establish), including compiler and cache removal, source and dependency drift, publication failure, concurrent execution, interruption and retirement. Retain the separate historical replays at their original revisions.
+
+Complete the [outstanding native platform checks](validation.md#platform-limits-and-unsuccessful-observations) on Darwin arm64 and amd64. Cover installation provenance and costs, Rosetta rejection, physical paths and ownership, native executable format, lock inheritance through exec, interruption, concurrency and retirement. Cross-builds and Linux observations cannot discharge these obligations. Hosted capacity requires separate authorization.
+
 ## Publication and consumption interface
 
 The owner issues a 32-hex session ID and lowercase SHA-256 over exact canonical receipt bytes. The trusted caller also holds the job path and authenticated owner SHA-256. All fields are required. Go JSON v2 rejects duplicate and unknown names. A deterministic round trip rejects missing, noncanonical or null substitutions. The receipt is private to this job and schema, separate from v2.

@@ -2,6 +2,8 @@
 
 The maintainer accepted [TOOL.R1 decisions R1.1–R1.7 and the migration roadmap](tool-r1/decisions.md) on December 12, 2026. Go-only active project-owned tooling is the strategic objective. Python retains qualification authority. [Research and measurements](tool-r1/README.md)
 
+The maintainer accepted [TOOL.R3 sealed sessions](tool-r3/README.md#maintainer-acceptance) for subsequent candidate integration. Mutable development retains v2. The [R4 handoff](tool-r3/handoff.md#combined-revision-validation) requires fresh evidence on the combined R2/R3 revision.
+
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
 later, separately reviewed Go comparison.
