@@ -1,0 +1,1205 @@
+{
+ "checks": [
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "malformed_xml",
+    0
+   ],
+   "xml": ""
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "\ufeff"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r>&#xD800;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r>&#xD800;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r>&#1114112;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r>&#1114112;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a x='&#55296;'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a x='&#55296;'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r>a&amp;bad&b;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r>a&amp;bad&b;</r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a x='' x=''/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a x='' x=''/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a xmlns:p='u' xmlns:q='u' p:x='' q:x=''/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a xmlns:p='u' xmlns:q='u' p:x='' q:x=''/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a xmlns:p='u' xmlns:p='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a xmlns:p='u' xmlns:p='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><x:a/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><x:a/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a xmlns='}'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a xmlns='}'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a xmlns:xml='u'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a xmlns:xml='u'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><?a:b?>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><?a:b?>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><!--x--->"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><!--x--->"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><![CDATA["
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><![CDATA["
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r><a x='1'y='2'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r><a x='1'y='2'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "<r></R>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    6
+   ],
+   "r2": [
+    "malformed_xml",
+    6
+   ],
+   "xml": "\ufeff<r></R>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    18
+   ],
+   "r2": [
+    "malformed_xml",
+    18
+   ],
+   "xml": "<r><testcase/></r><extra/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    21
+   ],
+   "r2": [
+    "malformed_xml",
+    21
+   ],
+   "xml": "\ufeff<r><testcase/></r><extra/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    18
+   ],
+   "r2": [
+    "malformed_xml",
+    18
+   ],
+   "xml": "<r><testcase/></r>  trailing"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    21
+   ],
+   "r2": [
+    "malformed_xml",
+    21
+   ],
+   "xml": "\ufeff<r><testcase/></r>  trailing"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    18
+   ],
+   "r2": [
+    "malformed_xml",
+    18
+   ],
+   "xml": "<r><testcase/></r><"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    21
+   ],
+   "r2": [
+    "malformed_xml",
+    21
+   ],
+   "xml": "\ufeff<r><testcase/></r><"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_dtd",
+    21
+   ],
+   "r2": [
+    "unsupported_dtd",
+    21
+   ],
+   "xml": "<?xml version='1.0'?><!DOCTYPE doc><doc/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_dtd",
+    24
+   ],
+   "r2": [
+    "unsupported_dtd",
+    24
+   ],
+   "xml": "\ufeff<?xml version='1.0'?><!DOCTYPE doc><doc/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_dtd",
+    9
+   ],
+   "r2": [
+    "unsupported_dtd",
+    9
+   ],
+   "xml": "<!--\u03c0--><!DOCTYPE a SYSTEM 'urn:none'><a/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_dtd",
+    12
+   ],
+   "r2": [
+    "unsupported_dtd",
+    12
+   ],
+   "xml": "\ufeff<!--\u03c0--><!DOCTYPE a SYSTEM 'urn:none'><a/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_version",
+    0
+   ],
+   "r2": [
+    "unsupported_version",
+    0
+   ],
+   "xml": "<?xml version='1.1' encoding='ASCII'?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_version",
+    3
+   ],
+   "r2": [
+    "unsupported_version",
+    3
+   ],
+   "xml": "\ufeff<?xml version='1.1' encoding='ASCII'?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_encoding",
+    0
+   ],
+   "r2": [
+    "unsupported_encoding",
+    0
+   ],
+   "xml": "<?xml version='1.0' encoding='ASCII'?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "unsupported_encoding",
+    3
+   ],
+   "r2": [
+    "unsupported_encoding",
+    3
+   ],
+   "xml": "\ufeff<?xml version='1.0' encoding='ASCII'?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "malformed_xml",
+    0
+   ],
+   "xml": "<?xml encoding='UTF-8'?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "\ufeff<?xml encoding='UTF-8'?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "malformed_xml",
+    0
+   ],
+   "xml": "<?xml version='1.0' encoding='UTF-8' standalone='true'?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "malformed_xml",
+    3
+   ],
+   "xml": "\ufeff<?xml version='1.0' encoding='UTF-8' standalone='true'?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r><!--<!DOCTYPE x>--><![CDATA[<!DOCTYPE y>]]></r>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r><!--<!DOCTYPE x>--><![CDATA[<!DOCTYPE y>]]></r>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r xmlns:a='u'><a:r xmlns:a='v'/><a:r/></r>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r xmlns:a='u'><a:r xmlns:a='v'/><a:r/></r>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r><testcase a='x\t\r\ny&#13;'/></r>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r><testcase a='x\t\r\ny&#13;'/></r>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\u0132/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\u0132/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \u0132='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \u0132='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\u0132?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\u0132?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\u0140/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\u0140/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \u0140='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \u0140='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\u0140?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\u0140?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\u2070/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\u2070/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \u2070='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \u2070='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\u2070?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\u2070?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\ud800\udc00/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\ud800\udc00/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \ud800\udc00='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \ud800\udc00='v'/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    0
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\ud800\udc00?><r/>"
+  },
+  {
+   "elementtree": false,
+   "extended": [
+    "malformed_xml",
+    3
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\ud800\udc00?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\u00e9/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\u00e9/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \u00e9='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \u00e9='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\u00e9?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\u00e9?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<\ud55c/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<\ud55c/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r \ud55c='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r \ud55c='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?\ud55c?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?\ud55c?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<a\u0300/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<a\u0300/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<r a\u0300='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<r a\u0300='v'/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "<?a\u0300?><r/>"
+  },
+  {
+   "elementtree": true,
+   "extended": [
+    "ok",
+    null
+   ],
+   "r2": [
+    "ok",
+    null
+   ],
+   "xml": "\ufeff<?a\u0300?><r/>"
+  }
+ ],
+ "expat": "expat_2.8.3"
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "first_error": "    parse_test.go:40: [{system-out later 149}]",
+  "mutant": "later",
+  "test": "TestOwnershipAndOrder"
+ },
+ {
+  "first_error": "    parse_test.go:40: [{system-out \u00e9x& 67} {system-err  136} {system-out later 149} {system-out ignore 179}]",
+  "mutant": "namespace",
+  "test": "TestOwnershipAndOrder"
+ },
+ {
+  "first_error": "    parse_test.go:23: empty name lost",
+  "mutant": "empty",
+  "test": "TestOwnershipAndOrder"
+ },
+ {
+  "first_error": "    parse_test.go:40: [{system-out \u00e9x&tail 67} {system-err  136} {system-out later 149}]",
+  "mutant": "tail",
+  "test": "TestOwnershipAndOrder"
+ },
+ {
+  "first_error": "    parse_test.go:80: \"<r><testcase/></wrong>\" got (*ctestreport.Problem)(nil), want malformed_xml at 14 and no facts",
+  "mutant": "early",
+  "test": "TestDiagnostics"
+ },
+ {
+  "first_error": "    parse_test.go:80: \"\\ufeff<!--\u00e9--><!DOCTYPE r SYSTEM 'file:///absent'><r/>\" got &ctestreport.Problem{Code:\"unsupported_dtd\", Message:\"document type declarations are outside the ",
+  "mutant": "offset",
+  "test": "TestDiagnostics"
+ },
+ {
+  "first_error": "    parse_test.go:80: \"<r><testcase/></r><again/>\" got (*ctestreport.Problem)(nil), want malformed_xml at 18 and no facts",
+  "mutant": "malformed",
+  "test": "TestDiagnostics"
+ },
+ {
+  "first_error": "    parse_test.go:121: \"<\u0132/>\": <nil>",
+  "mutant": "name",
+  "test": "TestReviewedNameProfile"
+ },
+ {
+  "first_error": "    policy_test.go:226: system-out split 1: &{missing_oracles Required CTest oracles did not pass exactly once: cli, execution_observation, fixtures, guest_process, native_executab",
+  "mutant": "split",
+  "test": "TestOrderedTruncation"
+ },
+ {
+  "first_error": "    policy_test.go:244: &{truncated native: truncated CTest system-out}",
+  "mutant": "channel",
+  "test": "TestOrderedTruncation"
+ },
+ {
+  "first_error": "    policy_test.go:226: system-err split 0: &{missing_oracles Required CTest oracles did not pass exactly once: cli, execution_observation, fixtures, guest_process, native_executab",
+  "mutant": "stderr",
+  "test": "TestOrderedTruncation"
+ },
+ {
+  "first_error": "    parse_test.go:29: borrowed attribute changed",
+  "mutant": "borrow",
+  "test": "TestOwnershipAndOrder"
+ }
+]
