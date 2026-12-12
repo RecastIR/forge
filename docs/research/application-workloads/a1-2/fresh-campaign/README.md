@@ -1,11 +1,14 @@
 # A1.2a fresh native campaign
 
-**Passed the bounded matrix. Independent milestone acceptance is pending.**
+**Accepted as the evidence for the bounded A1 milestone.**
 Both Windows configurations were admitted, and all 40 native comparisons matched
 their fresh same-PE references. This result uses only [run 49004487761, attempt
 1](https://github.com/RecastIR/forge/actions/runs/49004487761/attempts/1).
 The [original attempt](../attempt-1/README.md) and its incomplete disposition
 remain intact.
+
+The [A1 disposition](../README.md) records the accepted selected-root scope.
+The archived result retains the review state at evidence publication.
 
 ## Provenance and allocation
 
@@ -14,6 +17,7 @@ remain intact.
 | Main | `8ad875fa00ec1c9030191f0a828325993e09a683` |
 | Approved draft PR #113 head | `348e36bd2489130092e0b1287e8cd8d23864ad46` |
 | Trigger and execution producer | `cc1416f44c92030be9462cae783b0302219727fa` |
+| Accepted evidence publication | `9e7857b03f88cc1860142f95f367b26fe82e6bb0` |
 | Trigger tree | `d6ab08d2002bdbbcaed77160ac79b4b00a5c43ac` |
 | Rendered workflow SHA-256 | `614fbefe5449ef3ad3c509d1ecde84483121893ab536ffa03b2df7a3196470e9` |
 | Frozen input ZIP SHA-256 | `65514c3aad386bc08980f3efca415f925858bdfe59a3c13d4ab28f194e1c2902` |

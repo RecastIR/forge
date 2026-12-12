@@ -1,18 +1,31 @@
 # A1.2 · Upstream zlib Adler-32
 
-**The fresh A1.2a matrix passed. Independent milestone acceptance is pending.**
-[Fresh run 49004487761](fresh-campaign/README.md) admitted 20 Windows reference
-records and matched all 40 native comparisons. Both jobs were within their
-assigned ceilings.
+**A1.2a qualification and the A1 milestone are accepted.** The accepted claim
+is bounded selected-root native equivalence of upstream zlib 1.3.1 Adler-32.
+It covers `a1_adler32_case` at RVA `0x1530`, the ten frozen corpus cases,
+and the macOS ARM64 baseline and LLVM `default<O2>` products for the exact
+Debug and Release Windows x64 PEs. It covers the observed checksum, status and
+workspace effects with confirmed process settlement. General zlib compatibility
+and whole-executable support are outside this qualification.
+
+[Run 49004487761, attempt 1](fresh-campaign/README.md) admitted 20 Windows
+reference records and matched all 40 same-PE native comparisons. Both jobs were
+within their assigned ceilings. The approved source revision was
+`348e36bd2489130092e0b1287e8cd8d23864ad46`, the execution producer was
+`cc1416f44c92030be9462cae783b0302219727fa`, and the accepted evidence was
+published at `9e7857b03f88cc1860142f95f367b26fe82e6bb0`. The complete
+matrix was independently reopened from that campaign alone. CI.6 remains the
+prerequisite, with all 459 retained qualification contracts and 134 source
+bindings preserved.
 
 [Original run 49000183321, attempt 1](attempt-1/README.md) captured
 all 20 Windows records. Debug baseline and LLVM default&lt;O2&gt; matched the Debug
 Windows reference and frozen expectations in **20 of 40 required comparisons**.
 The Windows Release receipt recorded zero elapsed seconds. The approved gate
 rejected it before the native Release lift, leaving 20 comparisons unrun.
-The single authorized allocation is consumed.
+The original allocation is consumed.
 
-[Hosted evidence and replay](attempt-1/README.md) · [Local validation](validation.md) · [Original allocation](campaign.md) · [Fresh A1.2a proposal](campaign.md#fresh-a12a-proposal) · [Local identities](evidence/preparation.json) · [Local checksums](evidence/SHA256SUMS)
+[Accepted evidence and replay](fresh-campaign/README.md) · [Original failed campaign](attempt-1/README.md) · [Local validation](validation.md) · [Allocation record](campaign.md) · [Local identities](evidence/preparation.json) · [Local checksums](evidence/SHA256SUMS)
 
 ## Provenance
 
