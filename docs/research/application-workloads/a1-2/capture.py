@@ -114,10 +114,35 @@ def llvm(name):
     return Path(os.environ["LLVM_CONFIG"]).resolve().parent / name
 
 
+@contextmanager
+def differential_environment(config):
+    """Match the existing native differential Ninja profiles for serial builds."""
+    import ci_host
+    settings = {"CMAKE_GENERATOR": "Ninja"}
+    if config == "Debug":
+        settings.update(MACOSX_DEPLOYMENT_TARGET=ci_host.TOOLCHAINS["baseline"].debug_differential_deployment,
+                        CXXFLAGS="-O0 -g -DDEBUG=1")
+        for key, args in (("SDKROOT", ["--sdk", "macosx", "--show-sdk-path"]),
+                          ("CC", ["--find", "clang"]), ("CXX", ["--find", "clang++"])):
+            settings[key] = subprocess.check_output(["xcrun", *args], text=True).strip()
+    previous = {key: os.environ.get(key) for key in settings}
+    try:
+        os.environ.update(settings)
+        yield settings
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
 def build_mac(folder, ir, config, variant, details):
     import native
     details["stage"] = "native build"
-    exe, module = native.build(ir, "workspace", folder, config.lower(), variant)
+    with differential_environment(config) as settings:
+        details["build_environment"] = settings
+        exe, module = native.build(ir, "workspace", folder, config.lower(), variant)
     build = folder / "native"
     shutil.copyfile(build / "tests/lifted.o", folder / "lifted.o")
     shutil.copyfile(build / "libforge_runtime.a", folder / "libforge_runtime.a")

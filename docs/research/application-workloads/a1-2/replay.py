@@ -17,6 +17,14 @@ import ci_host
 
 def check_product(folder, run, config, variant, profile):
     row = completed(folder)
+    settings = row["build_environment"]
+    require(settings["CMAKE_GENERATOR"] == "Ninja", "wrong generator")
+    if config == "Debug":
+        deployment = ci_host.TOOLCHAINS["baseline"].debug_differential_deployment
+        require(settings["MACOSX_DEPLOYMENT_TARGET"] == deployment and settings["CXXFLAGS"] == "-O0 -g -DDEBUG=1"
+                and all(settings[k] for k in ("CC", "CXX", "SDKROOT")), "Debug build profile differs")
+    else:
+        require(settings == {"CMAKE_GENERATOR": "Ninja"}, "Release inherited Debug overrides")
     product = capture.native_inputs(folder, config, variant)
     require(row["llvm_verified"] is True and row["realization"] == product and row["role"] == variant and row["run"] == run
             and row["configuration"] == config and row["pe"] == PES[config], "realization identity differs")

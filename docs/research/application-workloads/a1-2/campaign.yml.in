@@ -102,6 +102,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          unset CMAKE_ARGS CMAKE_GENERATOR CMAKE_TOOLCHAIN_FILE LDFLAGS
           python3 -B "$A1/capture.py" mac build/inputs build/mac --run "$FORGE_TEST_RUN_ID" --windows-digest "$WINDOWS_DIGEST"
           digest=$(shasum -a 256 build/mac/manifest.json | cut -d' ' -f1)
           echo "mac-manifest=$digest"
