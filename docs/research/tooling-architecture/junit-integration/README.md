@@ -4,6 +4,8 @@
 
 The combined candidate adds [shared selections](selection.md), [provisioning](provisioning.md), [consumption reassessment](boundary.md) and [standalone gates, validation and 2f handoff](gates.md). See the [2b.1 measurements, controls and F1 closure](boundary-validation.md).
 
+**Integration hold.** [A1.EXEC.1 changed the authority boundary](gates.md#integrated-main-changed-during-review) after the initial refresh. Review the pinned implementation separately. Reconcile process admission and current qualification identities before 2f.
+
 ## Review summary
 
 - A prebuilt Go gate saved 22.80 ms on the retained Dev report here. A fresh build cost 4.82 s. **Do not justify provisioning by a predicted CI speedup.** The accepted rationale is maintainability and ownership. Actual Darwin provisioning and installed cost remain unverified.

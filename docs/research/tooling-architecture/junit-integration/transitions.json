@@ -1,6 +1,371 @@
 {
-  "status": "proposal only, no successors approved or activated",
+  "status": "reviewed branch only, blocked on new integrated main, no successors approved or activated",
   "base": "cd3a0bbe59dfc94000d8213194b713c0bbe07333",
+  "integrated_drift": {
+    "status": "blocked on A1.EXEC.1 reconciliation, no successor or rollback from the old base applies",
+    "integrated_main": "8ad875fa00ec1c9030191f0a828325993e09a683",
+    "retained_observations": 459,
+    "selected": 29,
+    "changed_owners": [
+      {
+        "case": "differential/arithmetic/flag_add",
+        "reviewed_owner": "ordinary.arithmetic.flag_add.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.flag_add.ci6c1.v1",
+        "integrated_sha256": "bcd3739551fe05ec757686cd61464adc62cc55a82e54ef61b5b05364ad96849f"
+      },
+      {
+        "case": "differential/arithmetic/imul_immediate",
+        "reviewed_owner": "ordinary.arithmetic.imul_immediate.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.imul_immediate.ci6c1.v1",
+        "integrated_sha256": "f9d754b70089a72cad0242d3ca30a838099e76170969f3ef5da8957c1a8cc0ee"
+      },
+      {
+        "case": "differential/arithmetic/memory_and32mi",
+        "reviewed_owner": "ordinary.arithmetic.memory_and32mi.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.memory_and32mi.ci6c1.v1",
+        "integrated_sha256": "7cc887418acd89345cd9ffd5344af81340042394fcfb952bcb7b2fd4bf541fb9"
+      },
+      {
+        "case": "differential/arithmetic/memory_cmp32mi",
+        "reviewed_owner": "ordinary.arithmetic.memory_cmp32mi.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.memory_cmp32mi.ci6c1.v1",
+        "integrated_sha256": "74476aeb1df4c64dee29d19a2993ca8afbc90685c2707618e67596839ee4a814"
+      },
+      {
+        "case": "differential/arithmetic/memory_cmp32mr",
+        "reviewed_owner": "ordinary.arithmetic.memory_cmp32mr.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.memory_cmp32mr.ci6c1.v1",
+        "integrated_sha256": "f1400423c8c091dfccf0f34131ef1a28220900c59dd7d2c8aa8b94405d8d3adc"
+      },
+      {
+        "case": "differential/arithmetic/memory_cmp64mi32",
+        "reviewed_owner": "ordinary.arithmetic.memory_cmp64mi32.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.memory_cmp64mi32.ci6c1.v1",
+        "integrated_sha256": "c69f7747a57d18c8697056e67793c6e1763505f7e679797b12bee557a5706323"
+      },
+      {
+        "case": "differential/arithmetic/memory_or32rm",
+        "reviewed_owner": "ordinary.arithmetic.memory_or32rm.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.memory_or32rm.ci6c1.v1",
+        "integrated_sha256": "a37c53f157248b89af2e97def86bc7190fbd297ff8ad32ce2f95f57d76d97427"
+      },
+      {
+        "case": "differential/arithmetic/observe_add_byte",
+        "reviewed_owner": "ordinary.arithmetic.observe_add_byte.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.observe_add_byte.ci6c1.v1",
+        "integrated_sha256": "f4de7b65bad06e26e2af5b790cf78e1a9942c74fb36653cd17aa76804a51fd93"
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ah",
+        "reviewed_owner": "ordinary.arithmetic.observe_mov_ah.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.observe_mov_ah.ci6c1.v1",
+        "integrated_sha256": "08924f832720e79dfcfc1812fabc060bea616503d09be5417d2128d6add55d0e"
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_ax",
+        "reviewed_owner": "ordinary.arithmetic.observe_mov_ax.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.observe_mov_ax.ci6c1.v1",
+        "integrated_sha256": "d82308c97ef6ce38b10bacce23fd23d6fda0d85c52967992ca3dc2ad524e0585"
+      },
+      {
+        "case": "differential/arithmetic/observe_mov_eax",
+        "reviewed_owner": "ordinary.arithmetic.observe_mov_eax.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.observe_mov_eax.ci6c1.v1",
+        "integrated_sha256": "acd906d557cc3ff89d9b79bc47c138653ffbf76271d9f23bfe4ea672c96b2f30"
+      },
+      {
+        "case": "differential/arithmetic/observe_shr_dword",
+        "reviewed_owner": "ordinary.arithmetic.observe_shr_dword.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.observe_shr_dword.ci6c1.v1",
+        "integrated_sha256": "0f4cb77192c0e48ccf5d9c21ed125169afff121feca2969250cc83200bfcbfda"
+      },
+      {
+        "case": "differential/arithmetic/sequence_alias",
+        "reviewed_owner": "ordinary.arithmetic.sequence_alias.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_alias.ci6c1.v1",
+        "integrated_sha256": "053e512fef230bfc6366f24f19efbb66e84acaab13597ed6be35e4ef99960b73"
+      },
+      {
+        "case": "differential/arithmetic/sequence_carry_borrow",
+        "reviewed_owner": "ordinary.arithmetic.sequence_carry_borrow.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_carry_borrow.ci6c1.v1",
+        "integrated_sha256": "3e18acccd2748e1b278f8edf96459c18cae4f08ab8dd5254433e75aaac1a0953"
+      },
+      {
+        "case": "differential/arithmetic/sequence_flag_preserve",
+        "reviewed_owner": "ordinary.arithmetic.sequence_flag_preserve.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_flag_preserve.ci6c1.v1",
+        "integrated_sha256": "ae3e67ca40fc74b67b18a20a06229a04993b1864cc4de60667db58679451a62b"
+      },
+      {
+        "case": "differential/arithmetic/sequence_join",
+        "reviewed_owner": "ordinary.arithmetic.sequence_join.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_join.ci6c1.v1",
+        "integrated_sha256": "89974ceab607f6e937754a9d0452bae1c92c1599d3e7eed3c0025bf3c9b42972"
+      },
+      {
+        "case": "differential/arithmetic/sequence_shift",
+        "reviewed_owner": "ordinary.arithmetic.sequence_shift.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_shift.ci6c1.v1",
+        "integrated_sha256": "779b5fd8b64360cfaee7aa308ac680a05f932f70f6a3b2ae2ec55d91e2f7987d"
+      },
+      {
+        "case": "differential/arithmetic/sequence_stack",
+        "reviewed_owner": "ordinary.arithmetic.sequence_stack.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.sequence_stack.ci6c1.v1",
+        "integrated_sha256": "3558856b4c84020f7be8b0147da412a6c37a0e5fa662f2fa949f40f0c3bffc77"
+      },
+      {
+        "case": "differential/arithmetic/shift_dword",
+        "reviewed_owner": "ordinary.arithmetic.shift_dword.a1cpu2.v1",
+        "integrated_owner": "ordinary.arithmetic.shift_dword.ci6c1.v1",
+        "integrated_sha256": "b8a95db066728401b44c3bdad7db0eb3a8ee6aaed262f1a2c39e5961a8cd7866"
+      },
+      {
+        "case": "managed/crossing-rejection",
+        "reviewed_owner": "managed.crossing-rejection.a1cpu2.v2",
+        "integrated_owner": "managed.crossing-rejection.ci6c1.v1",
+        "integrated_sha256": "3a66516295d5702d8d5ac1369b5acaeb72ed7c0aff20caa4ec016b0c3311ebb0"
+      },
+      {
+        "case": "managed/exact-width",
+        "reviewed_owner": "managed.exact-width.a1cpu2.v2",
+        "integrated_owner": "managed.exact-width.ci6c1.v1",
+        "integrated_sha256": "db824a3ff36190da05a391caf924e38682c4be168343fdf20b9cbeca17c6527c"
+      },
+      {
+        "case": "managed/memory-and32mi",
+        "reviewed_owner": "managed.memory-and32mi.a1cpu2.v2",
+        "integrated_owner": "managed.memory-and32mi.ci6c1.v1",
+        "integrated_sha256": "0f52628673cd256bf748bda2dd80d9eb5c25c509e02e0e19eae5817468634961"
+      },
+      {
+        "case": "managed/memory-cmp32mi",
+        "reviewed_owner": "managed.memory-cmp32mi.a1cpu2.v2",
+        "integrated_owner": "managed.memory-cmp32mi.ci6c1.v1",
+        "integrated_sha256": "fdb095f88d08a2f5ce7c6f12031ef8c98ae335f8191285c94c593077e689fd72"
+      },
+      {
+        "case": "managed/memory-cmp32mr",
+        "reviewed_owner": "managed.memory-cmp32mr.a1cpu2.v2",
+        "integrated_owner": "managed.memory-cmp32mr.ci6c1.v1",
+        "integrated_sha256": "556d304232fcd94fd320d9d6a32dc35ef051c825fac7fe8a43fc03d94f21edf5"
+      },
+      {
+        "case": "managed/memory-cmp64mi32",
+        "reviewed_owner": "managed.memory-cmp64mi32.a1cpu2.v2",
+        "integrated_owner": "managed.memory-cmp64mi32.ci6c1.v1",
+        "integrated_sha256": "61b2c9eee8d8bc9cae66a076bc8ca9b41677f4790381bd1e9f8030b27ef6be67"
+      },
+      {
+        "case": "managed/memory-or32rm",
+        "reviewed_owner": "managed.memory-or32rm.a1cpu2.v2",
+        "integrated_owner": "managed.memory-or32rm.ci6c1.v1",
+        "integrated_sha256": "b9087da1b6363964f2b1b2ea97436181abbbbb56cfe3c27f2632cc15a26d9244"
+      },
+      {
+        "case": "managed/prior-store",
+        "reviewed_owner": "managed.prior-store.a1cpu2.v2",
+        "integrated_owner": "managed.prior-store.ci6c1.v1",
+        "integrated_sha256": "ba9eda3f97b4a1fd1484e341f97f352de6afa29d2a22330912567ab2e023b617"
+      },
+      {
+        "case": "managed/rep-progress",
+        "reviewed_owner": "managed.rep-progress.a1cpu2.v2",
+        "integrated_owner": "managed.rep-progress.ci6c1.v1",
+        "integrated_sha256": "5867142267beeb171ebed1389f5a1dfea2dc876ecfb5dd7687a58e54507d5ee8"
+      },
+      {
+        "case": "managed/scalar-faults",
+        "reviewed_owner": "managed.scalar-faults.a1cpu2.v2",
+        "integrated_owner": "managed.scalar-faults.ci6c1.v1",
+        "integrated_sha256": "8005368b2b9efbeb1d71b65c7ccbfe7d21a2aba2e592135105b6ddd6bee45b9c"
+      }
+    ],
+    "changed_forms": [
+      {
+        "id": "x86-64.add.r8-r8.low-byte.leaf",
+        "contract_sha256": "379071e7f25449fdfd7577912c16d6df038e25e4659b1e8bdf59453825cf3eaf"
+      },
+      {
+        "id": "x86-64.and.m32-imm32",
+        "contract_sha256": "58dce21c16b607978db0ec9ba11fe288796b7413f2763a2079e1e05fbd7379c6"
+      },
+      {
+        "id": "x86-64.cmp.m32-imm32",
+        "contract_sha256": "3d370288953c20b2e5dce30f78df230b93be705a9442735cce5532cf057f9959"
+      },
+      {
+        "id": "x86-64.cmp.m32-r32",
+        "contract_sha256": "ea9b0acee9516f822a791b40a99fb677a597f06259ea337cb25b2f86d34c5b93"
+      },
+      {
+        "id": "x86-64.cmp.m64-imm32",
+        "contract_sha256": "45f9ea2ce05ecb2481f3bf70f6283d27247bece8bb00ca3d959a2a75418d7dea"
+      },
+      {
+        "id": "x86-64.imul.r32-r32-imm32",
+        "contract_sha256": "52ddb1308fc81ebecb031005e4fc04133eca63c3b9ff266e0c01f81bd57ef108"
+      },
+      {
+        "id": "x86-64.mov.ah-dl.leaf",
+        "contract_sha256": "2b21e4477eea0986c4d66f6142470edb350afabc722a2d004a5696a62b32a5bc"
+      },
+      {
+        "id": "x86-64.mov.ax-dx.leaf",
+        "contract_sha256": "9d59325bac22cb7677ea8f66528d2b1271ab43f70c63141fe2d6c9d100dc6e92"
+      },
+      {
+        "id": "x86-64.mov.eax-edx.leaf",
+        "contract_sha256": "5d35a33a5cc3455926d769b918b56d466d7969ac78caed2f0db63aec0135097c"
+      },
+      {
+        "id": "x86-64.observation.differential-flag-add",
+        "contract_sha256": "6e99213e23388cdc7424eb1bbfb5ec3f13bda30061fa3df9ce95f31ffc0eb376"
+      },
+      {
+        "id": "x86-64.observation.differential-observe-add-byte",
+        "contract_sha256": "4dc58b022bd928ebcd70011dd158e4a7ec2d68732af14709389c0e329b369936"
+      },
+      {
+        "id": "x86-64.observation.differential-observe-mov-ah",
+        "contract_sha256": "2a9877596939342b2c54bd3681168302bba09a2d380068ca61e577e89dc8e7be"
+      },
+      {
+        "id": "x86-64.observation.differential-observe-mov-ax",
+        "contract_sha256": "2fbab2edc22a248cd4bbdc8cb4f6260007ee2678cada51a25ffe59bde26d2806"
+      },
+      {
+        "id": "x86-64.observation.differential-observe-mov-eax",
+        "contract_sha256": "86e84f03455e2089f09f6539d4f1f4e139736f65587a09445ddc14a3acacf68a"
+      },
+      {
+        "id": "x86-64.observation.differential-observe-shr-dword",
+        "contract_sha256": "0b6eac4d9484a6c055b1a6094abc69acbd8fa571df2082bee8c29040f08ebc78"
+      },
+      {
+        "id": "x86-64.observation.differential-shift-dword",
+        "contract_sha256": "2a08f59e34558fe9455a12696d0a6c42a29c245c4d08945af94ef3f109bb721e"
+      },
+      {
+        "id": "x86-64.observation.managed-crossing-rejection",
+        "contract_sha256": "a7f696142d5514093772666fc7b380cb2738aea71608e44e152d428d4446753a"
+      },
+      {
+        "id": "x86-64.observation.managed-exact-width",
+        "contract_sha256": "bf7cbb27f573bb94bff3ca967e185d0a415887f8edfd524104b799803070fb00"
+      },
+      {
+        "id": "x86-64.observation.managed-rep-progress",
+        "contract_sha256": "b51c6e4c8784ac83a95e7c3ae0d473b06053a63c4e9be1c5acd650ba4e6e0eb0"
+      },
+      {
+        "id": "x86-64.observation.managed-scalar-faults",
+        "contract_sha256": "c92d3eee7b0bbf3ab198e0e3e9d63cfeed2bc635b3ad1d2d458222e5df10016a"
+      },
+      {
+        "id": "x86-64.or.r32-m32",
+        "contract_sha256": "86bf6268737f604c5d3a59934aeb25bf751ff922f0dd83aba531b89227eee32c"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-alias",
+        "contract_sha256": "562df1ff0f9564d1cba96f9a9e75636af5465f46c6577b983d4bd53fd9b47dcb"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-carry-borrow",
+        "contract_sha256": "8b3ff23ca00bbbf6831c3388eb7f85c3e0833cedded65519e2e720f6a164a470"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-flag-preserve",
+        "contract_sha256": "9c920c31348a20c3a65c5bc5d9c7d5d81d6a9feca1cc3a8914af90ff354e08c9"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-join",
+        "contract_sha256": "bea2836f0a9ea365e13613b857dc58136aaa4e90009321c0cff112247bd7c896"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-shift",
+        "contract_sha256": "dc8f8228f6b8a4a16ec29b2cc6ec712720104f9a9f6f926b745426f86b6ab4be"
+      },
+      {
+        "id": "x86-64.sequence.differential-sequence-stack",
+        "contract_sha256": "c59c370ed40dd2874bc62bace2b6458026a14f42593a1e6da630f7cdfece8618"
+      },
+      {
+        "id": "x86-64.sequence.managed-prior-store",
+        "contract_sha256": "807967a1e455838b000d4618fb3401e08b419665fa0fdf2b47f67e64c80088c7"
+      },
+      {
+        "id": "x86-64.shr.r32-cl.leaf",
+        "contract_sha256": "3a3c856eb619c4dacf0b0b7a6f2ab1dfde41ea3b41d6d7a298ba62abd5f3ded0"
+      }
+    ],
+    "active_source_count": 134,
+    "added_sources": [
+      ".github/actions/differential-test/action.yml",
+      ".github/actions/presets-quality/action.yml",
+      "CMakePresets.json",
+      "Makefile",
+      "cmake/ci_host.py",
+      "cmake/workflow.py",
+      "docs/research/evidence_revisions.py",
+      "docs/research/guest-instruction-qualification/applicability.py",
+      "docs/research/guest-instruction-qualification/pilot.py",
+      "tests/differential/compare_hosts.py",
+      "tests/differential/fixtures/imports/lstrlen.S",
+      "tests/differential/reference/execution_retirement.py",
+      "tests/differential/reference/workspace_reference.py",
+      "tests/differential/test_coverage.py",
+      "tests/differential/workspace.py",
+      "tests/fixtures/add.c",
+      "tests/fixtures/checked-memory.s",
+      "tests/fixtures/critical-section.s",
+      "tests/fixtures/crt-app-type.s",
+      "tests/fixtures/crt-service-buffers.s",
+      "tests/fixtures/executable-bounded-call.s",
+      "tests/fixtures/executable-cmp16mi.s",
+      "tests/fixtures/executable-cursor-call.s",
+      "tests/fixtures/executable-execution-retirement.s",
+      "tests/fixtures/executable-forward-call.s",
+      "tests/fixtures/executable-import-tail.s",
+      "tests/fixtures/executable-tail-jump.s",
+      "tests/fixtures/executable-virtual-protect.s",
+      "tests/fixtures/leaf-range.s",
+      "tests/fixtures/recursive-continuation.s",
+      "tests/fixtures/service-abi.s",
+      "tests/fixtures/writable-code.s",
+      "tests/integration/lift_evidence_fixtures.py",
+      "tests/integration/process-inventory.json",
+      "tests/integration/process_evidence_fixtures.py",
+      "tests/integration/process_execution.py",
+      "tests/integration/process_inventory.py",
+      "tests/integration/test_build.py",
+      "tests/integration/test_process_inventory.py",
+      "tests/integration/test_qualify_native_ctest.py",
+      "tools/qualify-native-ctest.py"
+    ],
+    "changed_sources": [
+      ".github/actions/native-test/action.yml",
+      ".github/workflows/ci.yml",
+      "tests/CMakeLists.txt",
+      "tests/differential/coverage_report.py",
+      "tests/differential/differential.py",
+      "tests/differential/fixtures/CMakeLists.txt",
+      "tests/differential/native.py",
+      "tests/differential/qualification_evidence.py",
+      "tests/differential/reference/imul.py",
+      "tests/differential/test_memory_qualification.py",
+      "tests/integration/memory_event_reference.py",
+      "tests/integration/memory_events.py",
+      "tests/integration/test_process.py",
+      "tools/host_evidence.py",
+      "tools/native_oracles.py",
+      "tools/test-forge.sh"
+    ],
+    "removed_sources": [],
+    "union_with_existing_candidate_paths": 155,
+    "final_projection": null
+  },
   "decision_review": "f24c80126fbd0ff4a433d083fd4e8ecb2eff0991",
   "decisions": "TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
   "selection": {

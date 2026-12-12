@@ -1,6 +1,21 @@
 # TOOL.2d.2g · Standalone mandatory gates
 
-[Draft #112](https://github.com/RecastIR/forge/pull/112) is a combined candidate for independent review. Integrated main retains qualified Python authority. The 2g changes start at [accepted 2b.1](https://github.com/RecastIR/forge/commit/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec). Main matched [cd3a0bb](https://github.com/RecastIR/forge/commit/cd3a0bbe59dfc94000d8213194b713c0bbe07333) at refresh. No intervening A1.EXEC.1 changes or unmerged application sources entered the candidate.
+[Draft #112](https://github.com/RecastIR/forge/pull/112) is a combined candidate for independent review. Integrated main retains qualified Python authority. The 2g changes start at [accepted 2b.1](https://github.com/RecastIR/forge/commit/00e7906d8ec7bc1a27661a16a4cc4ddbbdb7e6ec). Main matched [cd3a0bb](https://github.com/RecastIR/forge/commit/cd3a0bbe59dfc94000d8213194b713c0bbe07333) at initial refresh. See the subsequent integration block below.
+
+## Integrated main changed during review
+
+**Blocked for integration and 2f.** At the final publication check, [A1.EXEC.1](https://github.com/RecastIR/forge/commit/8ad875fa00ec1c9030191f0a828325993e09a683) had integrated through PR #106. The branch implementation at [4112dd4](https://github.com/RecastIR/forge/commit/4112dd46760a8581c5348811d3c6d67d65df01be) is independently reviewable against 00e7906. It cannot replace the new main gate. A merge preview reported conflicts in test-forge.sh, native_oracles.py and test_coverage.py. No merge, history rewrite, import of application changes or hosted run was performed.
+
+| Boundary | Required reconciliation |
+| --- | --- |
+| Ordered selections | Main now has 57 mandatory native cases in an 89-test complete inventory. Add workspace_observations, workspace_reference and guest_process_managed at their exact places under a new shared-selection review. The seven Release names are unchanged. Preserve the 54-name historical replay separately. |
+| Process observations | Main binds process and managed group records to configured commands, durations, producer identities, inventory and non-overlap. Release also requires a process receipt. Truncation checks now join repeated stream elements. The accepted Go policy lacks these checks. |
+| Shell and producer | Retain preflight, owner interlocks, local capture, failure summaries, progress artifacts, the added Release failed-output limit and full Python admission. Reconcile successful timing summaries with the silent reader contract. Keep the new Python producer, managed and independent workspace verification. Never remove these obligations by resolving a conflict in favor of the older caller. |
+| Provisioning and replay | The cross-language Python source changed and gained process dependencies. Reassess source bindings and disposable checkouts before issuing new receipts. Keep v2, D14 and all archived result objects intact. Re-run controls against each historical authority and current positive and negative process evidence. |
+
+**Observed difference.** A synthetic Release XML containing each of the seven names once with status run and no process stream returned 0 silently under the protected 2g reader. The integrated Python invocation with `--suite release --preset release` returned 1 and identified guest_process. This is a material admission difference even with identical filter bytes. Simply updating the embedded names or invoking Python again as fallback cannot resolve it.
+
+On a clean 8ad875f worktree, coverage (59), qualification evidence (66), process inventory (15), workspace (12) and workspace reference (2) passed. Structural and historical replay returned zero. Reproduce from that checkout using the two qualification commands with `--base-ref HEAD` and the [footprint command](../junit-policy/footprint.py) with `--base HEAD`. Its 29 selected IDs and 29 form hashes changed. The [updated assessment](qualification.md#integrated-main-reassessment) distinguishes these identities from the pinned candidate. None of the 13 old assertion failures has been accepted as an expected result for a future reconciliation.
 
 ## Active caller inventory
 

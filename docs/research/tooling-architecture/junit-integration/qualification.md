@@ -1,5 +1,11 @@
 # Source review and future native evidence
 
+## Integrated main reassessment
+
+**Do not activate the reviewed branch proposal.** [Main advanced to 8ad875f](gates.md#integrated-main-changed-during-review). The `integrated_drift` section of [transitions.json](transitions.json) separately computes all 29 new selected owners, 29 changed form digests, 41 additional direct source paths and 16 changed paths among the previous 93. The new baseline has 459 historical observation objects and 134 selected source paths. No prior selected ID remains active. The native differential dynamic inventory grew to 102. Integrated shared-scalar inputs require their own current hashes.
+
+The union of those 134 paths with the pinned candidate projection is 155 paths. This is an overlap calculation only. The reconciled source tree, active predecessor references, process and workspace obligations, final projection, successor and rollback identities must be regenerated together. The 121-path branch calculation below remains reproducible against cd3a0bb only. The new baseline does not inherit its assertion allowances.
+
 ## Recomputed applicability
 
 At [integrated main](README.md#baseline-and-parallel-work), [the footprint](applicability.json) found 353 retained observation objects, **29 selected** (19 ordinary and 10 managed), 93 distinct bound paths and 32 reviewed form digests. Twenty-two selected contracts each reach one form and seven each reach two. The 36 links reach 29 distinct forms. Stack-overlap readback, cmp-mov-lea-jb and unsupported shr-m32-cl have no selected link here. Zero selected or form digests change in this research revision.

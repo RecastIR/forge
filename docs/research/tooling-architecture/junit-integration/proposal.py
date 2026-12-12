@@ -61,6 +61,32 @@ def baseline_footprint(base, checkout):
         return json.loads(record.read_bytes())
 
 
+def integrated_drift(footprint, paths):
+    """Keep the branch-specific replay separate from the newly integrated authority."""
+    integrated = "8ad875fa00ec1c9030191f0a828325993e09a683"
+    current = json.loads(prior["base_file"](integrated, QUALIFICATION + "qualification-associations.json"))
+    observations = prior["qualification"].observation_projection(current)
+    forms = prior["qualification"].contract_projection(current)
+    selected = {row["case"]: row for row in observations if row["active"]}
+    before = {row["case"]: row for row in footprint["selected"]}
+    assert_equal(sorted(selected), sorted(before))
+    changes = [dict(case=name, reviewed_owner=before[name]["id"], integrated_owner=row["id"],
+                    integrated_sha256=row["contract_sha256"]) for name, row in sorted(selected.items())
+               if row != before[name]]
+    active_ids = {row["id"] for row in selected.values()}
+    sources = {path for contract in current["observation_contracts"] if contract["id"] in active_ids
+               for path in contract["sources"]}
+    previous = footprint["active_source_sha256"]
+    changed = sorted(path for path in set(previous) & sources
+                     if REPLAY.digest(prior["base_file"](integrated, path)) != previous[path])
+    return dict(status="blocked on A1.EXEC.1 reconciliation, no successor or rollback from the old base applies",
+                integrated_main=integrated, retained_observations=len(observations), selected=len(selected),
+                changed_owners=changes, changed_forms=[row for row in forms if row not in footprint["form_digests"]],
+                active_source_count=len(sources), added_sources=sorted(sources - set(previous)),
+                changed_sources=changed, removed_sources=sorted(set(previous) - sources),
+                union_with_existing_candidate_paths=len(sources | paths), final_projection=None)
+
+
 def proposal(base, baseline_checkout, receipt):
     base = prior["git"]("rev-parse", base).decode().strip()
     footprint = baseline_footprint(base, baseline_checkout)
@@ -223,7 +249,8 @@ def proposal(base, baseline_checkout, receipt):
                          transitions=[transition]))
     assert_equal(sorted({f for r in rows for f in r["forms"]}), footprint["forms_to_review_at_authority_cutover"])
     assert_equal(len({r["transitions"][0]["proposed"] for r in rows}), len(rows))
-    return dict(status="proposal only, no successors approved or activated", base=footprint["base"],
+    return dict(status="reviewed branch only, blocked on new integrated main, no successors approved or activated",
+                base=footprint["base"], integrated_drift=integrated_drift(footprint, projected),
                 decision_review=REVIEWED, decisions="TOOL-D13 through TOOL-D18 accepted with sequencing amendment",
                 selection=dict(owner=SELECTIONS, python_loader=LOADER, go_loader=GO_LOADER,
                                generated_definitions_allowed=False),
