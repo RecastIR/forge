@@ -229,7 +229,11 @@ candidate-level renewal. No evidence was rebound. The original CI.6 and A1
 native observations remain historical. The graph comparison narrows the
 impact on the frozen A1 roots.
 
-## Proposed native qualification, pending separate authorization
+## Reviewed native qualification proposal
+
+The proposal below was approved for one attempt on `570a163`.
+The [hosted record](hosted/README.md) reports the results and the two
+conditional jobs that did not execute. The allocation is consumed.
 
 1. Freeze one reviewed candidate and its integration tree. Recheck main,
    source applicability, the local controls and the mandatory job and claim
@@ -248,5 +252,5 @@ impact on the frozen A1 roots.
    new allocation. No automatic retry.
 4. Any fresh A1 campaign or qrencode execution requires its own authorization
    and admission review. The local scope was synthetic guest execution,
-   sanitizers and static application inspection. No hosted workflow, new
-   native workload campaign or follow-up implementation was launched.
+   sanitizers and static application inspection. The implementation phase
+   ended before the separately authorized hosted campaign.
