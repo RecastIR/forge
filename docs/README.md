@@ -45,6 +45,9 @@ records reproducible Windows builds, PE-entry recovery failures and the path to 
 [Bounded relative jump-table recovery (A2.REC.1)](research/application-workloads/a2-rec1/README.md)
 checks both qrencode option switches against the PE bytes and records the next recovery failures.
 
+[Register-guarded split-address tables (A2.REC.2a)](research/application-workloads/a2-rec2a/README.md)
+checks the second Debug switch and traces the next admission failure to the CRT import `atoi`.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
