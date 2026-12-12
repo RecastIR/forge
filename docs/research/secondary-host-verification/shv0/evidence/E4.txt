@@ -1,0 +1,92 @@
+E4 | Rebuild historical runtime and harness from CPU.3e source, verify retained IR, reproduce x86 object bytes and compare exact ordered stdout including expected historical guard failures. Same flags for both IR variants. No retained binary is executed.
+Limits: 1200s, 3 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+mkdir $T/old
+git archive b43a7c661fe509e428a76e63d3a5f15f6c14b603 runtime CMakeLists.txt cmake tests/support tests/differential/fixtures/arithmetic |tar xf - -C $T/old
+cmake -S $T/old -B $T/old-build -G Ninja -DFORGE_RUNTIME_ONLY=ON -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Debug >$T/old-config.log
+cmake --build $T/old-build --target forge_runtime -j3 >$T/old-build.log || { tail -10 $T/old-build.log; exit 1; }
+for h in process abi_services; do
+  $L/clang++ -std=c++20 -I$T/old/runtime/include -fno-rtti -c $T/old/tests/support/$h.cpp -o $T/$h.o
+done
+sha256sum $L/{llc,opt,clang++} $T/{process,abi_services}.o $T/old-build/libforge_runtime.a
+for i in 8 9 10 11; do
+  p=$T/cpu/$(jq -r ".experiments[$i].directory" $T/cpu/report.json)
+  args=$(jq -r ".experiments[$i].executions[0].argv[1:]|join(\" \")" $T/cpu/report.json)
+  for v in baseline o2; do
+    echo "$i $v $args"
+    sha256sum $p/$v.ll
+    $L/opt -passes=verify -disable-output $p/$v.ll
+    $L/llc -mtriple=x86_64-unknown-linux-gnu -relocation-model=pic -filetype=obj $p/$v.ll -o $T/$i-$v.o
+    cmp $T/$i-$v.o $p/$v.linux.o
+    $L/clang++ -pthread -Wl,--strip-debug $T/$i-$v.o $T/process.o $T/abi_services.o $T/old-build/libforge_runtime.a -o $T/$i-$v
+    $T/$i-$v $args |tee $T/$i-$v.out
+    cmp $T/$i-$v.out $p/$v.observed.txt
+  done
+done
+Sat Dec 12 18:20:22 UTC 2026
+CMake Warning (author) at CMakeLists.txt:8 (file):
+  Given path:
+
+    /workspace/forge/build/tmp/shv/old/build
+
+  does not refer to an existing path on disk.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at CMakeLists.txt:9 (file):
+  Given path:
+
+    /workspace/forge/build/tmp/shv/old/build
+
+  does not refer to an existing path on disk.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63  /workspace/llvm/bin/llc
+ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d  /workspace/llvm/bin/opt
+2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2  /workspace/llvm/bin/clang++
+07515c87084eddf125b93828ec514fa06b2259c295e8a3f4fb39bf60203a6bc8  build/tmp/shv/process.o
+b96a46eb72c62ee475b0c22f4c9d2e2435f1458c794cc283eb9b831064e31e04  build/tmp/shv/abi_services.o
+476814a85b92c72893d23c7cc03fbd8e5127133ad333e89588dbadc518152640  build/tmp/shv/old-build/libforge_runtime.a
+8 baseline observe-repeat 1879052240 3 1 0
+c4def1bfe5da0130c3b26df4e47c9beba198078c614371e9634e9c593e518b98  build/tmp/shv/cpu/experiments/008-repeat_to_address/baseline.ll
+entry 5368709120 6582 4096
+edge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3
+8 o2 observe-repeat 1879052240 3 1 0
+c94745d26f68ff56bf2b8c034a3ef65f9424f36e367371c9d249cf8cba9ce4e6  build/tmp/shv/cpu/experiments/008-repeat_to_address/o2.ll
+entry 5368709120 6582 4096
+edge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 retired invocation 0 routing 0 stacks 0 stack 123456789abcdef0/ffffffffffffffff 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 2 rdi 1879052248 df 0 memory 1879052248 2 4
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320
+9 baseline run 1879052240 3 1 0
+ec05c57e40123b2aea144afef2eb1b1bfdbd13e409133febcea7f564840e7de6  build/tmp/shv/cpu/experiments/009-repeat_to_address/baseline.ll
+entry 5368709120 6582 4096
+memory 1879052248 2 4
+guard 3
+9 o2 run 1879052240 3 1 0
+13ccb0734833e11148f0d4bfc0974417f93f5049b58248f3a99555bdba3bd3dd  build/tmp/shv/cpu/experiments/009-repeat_to_address/o2.ll
+entry 5368709120 6582 4096
+memory 1879052248 2 4
+return 1311768467463790320
+10 baseline observe-repeat 1879052264 3 1 0
+795abcdedf8e3c59d87dfe8ef60da76d32b6b75343d5008c654d9e7441e1d4cc  build/tmp/shv/cpu/experiments/010-repeat_down_to_address/baseline.ll
+entry 5368709120 7045 4096
+edge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3
+10 o2 observe-repeat 1879052264 3 1 0
+fd2c78f1abfa5496321f585c14254e340db746d345827afbefa65904070b13af  build/tmp/shv/cpu/experiments/010-repeat_down_to_address/o2.ll
+entry 5368709120 7045 4096
+edge boundary 1879052248 8 2 1 result 2 9 0 1 1879052248 2 4 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 123456789abcdef0/ffffffffffffffff 123456789abcdef0/ffffffffffffffff rcx 1 rdi 1879052248 df 1 memory 1879052248 2 4
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 return 1311768467463790320
+11 baseline run 1879052264 3 1 0
+798be4538fd26d910103119a2151c0a2ab4d1cf831fae5d6b6492e7a21a3b77a  build/tmp/shv/cpu/experiments/011-repeat_down_to_address/baseline.ll
+entry 5368709120 7045 4096
+memory 1879052248 2 4
+guard 3
+11 o2 run 1879052264 3 1 0
+a4e95e2a1fb1ee13086e224d834c93e46c9cab730e05742af10492cb65033b1b  build/tmp/shv/cpu/experiments/011-repeat_down_to_address/o2.ll
+entry 5368709120 7045 4096
+memory 1879052248 2 4
+return 1311768467463790320
+
+real	0m18.036s
+user	0m35.920s
+sys	0m7.026s
+status=0

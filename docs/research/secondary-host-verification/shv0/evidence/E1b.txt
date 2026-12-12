@@ -1,0 +1,17 @@
+E1b | E1 lacked the unsquashed producer. After fetching that exact object, isolate whether provenance resolution allows the historical mismatches to be validated. No fresh capture.
+Limits: 600s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+git rev-parse --verify b43a7c661fe509e428a76e63d3a5f15f6c14b603^{commit}
+python -B tests/differential/test_memory_qualification.py -v HistoricalManagedContract.test_original_v1_receipt_retains_rep_failures_and_limitations
+Sat Dec 12 18:17:05 UTC 2026
+b43a7c661fe509e428a76e63d3a5f15f6c14b603
+test_original_v1_receipt_retains_rep_failures_and_limitations (__main__.HistoricalManagedContract.test_original_v1_receipt_retains_rep_failures_and_limitations) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.956s
+
+OK
+
+real	0m1.146s
+user	0m0.742s
+sys	0m0.401s
+status=0

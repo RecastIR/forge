@@ -1,0 +1,38 @@
+E2 | A standalone Debug Linux build should execute runtime contracts without compiler LLVM. Expect platform exclusions. CMake 4.5.1, GCC 14.2, Ninja, default runtime-only registration.
+Limits: 1200s, 3 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+cmake -G Ninja -S . -B $T/runtime -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Debug >$T/runtime-config.log
+cmake --build $T/runtime -j3 >$T/runtime-build.log
+ctest --test-dir $T/runtime -j2 --output-on-failure
+Sat Dec 12 18:15:51 UTC 2026
+Test project /workspace/forge/build/tmp/shv/runtime
+    Start 1: runtime_contract
+    Start 2: runtime_process_admission
+1/8 Test #2: runtime_process_admission ........   Passed    0.01 sec
+    Start 3: runtime_memory_qualification
+2/8 Test #1: runtime_contract .................Subprocess aborted***Exception:   0.76 sec
+runtime_console_process.cpp:1471: result.kind == FORGE_RT_RETURNED && result.value == expectedError
+
+    Start 4: runtime_sleep_adapter
+3/8 Test #4: runtime_sleep_adapter ............   Passed    0.00 sec
+    Start 5: runtime_reservation
+4/8 Test #5: runtime_reservation ..............   Passed    0.00 sec
+    Start 6: runtime_host_output
+5/8 Test #6: runtime_host_output ..............   Passed    0.00 sec
+    Start 7: runtime_startup_contract
+6/8 Test #7: runtime_startup_contract .........   Passed    0.00 sec
+    Start 8: runtime_c_smoke
+7/8 Test #8: runtime_c_smoke ..................   Passed    0.00 sec
+8/8 Test #3: runtime_memory_qualification .....   Passed   27.63 sec
+
+88% tests passed, 1 tests failed out of 8
+
+Total Test time (real) =  27.64 sec
+
+The following tests FAILED:
+	  1 - runtime_contract (Subprocess aborted)
+Errors while running CTest
+
+real	1m1.571s
+user	1m35.877s
+sys	0m10.856s
+status=8

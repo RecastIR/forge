@@ -1,0 +1,49 @@
+E1 | Historical CPU.3e replay should preserve four mismatches and reject native substitution. Verify archive and owner tests, inspect retained inputs only.
+Limits: 600s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+xz -dc $R/cpu3e-memory-events/evidence-linux.zip.xz >$T/cpu.zip
+echo "f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797  $T/cpu.zip"|sha256sum -c
+unzip -q $T/cpu.zip -d $T/cpu
+sha256sum $R/cpu3e-memory-events/initial-divergence.zip $R/compilation-validation/ci6b/validation.zip $R/compilation-validation/ci6b1/validation.tar.xz $R/application-workloads/a1-cpu2/evidence/local-receipts.tar.xz
+python -B tests/differential/test_memory_qualification.py -v -k original_v1 -k historical_v1 -k supplemental_projection -k native_label_without
+Sat Dec 12 18:15:31 UTC 2026
+build/tmp/shv/cpu.zip: OK
+cef63303c6a2c4925e6699bfe163899087e491620496aafc58bcc526d3a1467b  docs/research/cpu3e-memory-events/initial-divergence.zip
+74e00b9944728986ccb4cc0b426b37d114356f7d6679b07e2cd375c0b4506adb  docs/research/compilation-validation/ci6b/validation.zip
+3b535b24b17148be5c35c14ce566eee59e3db1d0ce4df2c79ce38b348a6d8a7a  docs/research/compilation-validation/ci6b1/validation.tar.xz
+1eece25f387964a556ed27953ca9365d9faf4ebe27c817f57a143a5131021ab4  docs/research/application-workloads/a1-cpu2/evidence/local-receipts.tar.xz
+test_historical_v1_cannot_supply_fresh_hosted_qualification (__main__.HistoricalManagedContract.test_historical_v1_cannot_supply_fresh_hosted_qualification) ... ok
+test_original_v1_receipt_retains_rep_failures_and_limitations (__main__.HistoricalManagedContract.test_original_v1_receipt_retains_rep_failures_and_limitations) ... ERROR
+test_native_label_without_hosted_owner_cannot_fill_cells (__main__.SourceAndObserverControls.test_native_label_without_hosted_owner_cannot_fill_cells) ... ok
+test_supplemental_projection_does_not_fill_any_native_cell (__main__.SourceAndObserverControls.test_supplemental_projection_does_not_fill_any_native_cell) ... ok
+
+======================================================================
+ERROR: test_original_v1_receipt_retains_rep_failures_and_limitations (__main__.HistoricalManagedContract.test_original_v1_receipt_retains_rep_failures_and_limitations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/forge/tests/differential/test_memory_qualification.py", line 872, in test_original_v1_receipt_retains_rep_failures_and_limitations
+    result = evidence.validate_memory_receipt(root / "managed-observations.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/forge/tests/differential/qualification_evidence.py", line 1249, in validate_memory_receipt
+    return legacy_memory_receipt(path, receipt, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/forge/tests/differential/qualification_evidence.py", line 1066, in legacy_memory_receipt
+    applicability = memory_source_applicability(receipt, target, supplemental=supplemental)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/forge/tests/differential/qualification_evidence.py", line 620, in memory_source_applicability
+    pilot.require(history.object_id(revision, name) == value, "managed recorded production tree differs: " + name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/forge/docs/research/evidence_revisions.py", line 95, in object_id
+    self.commit(revision)
+  File "/workspace/forge/docs/research/evidence_revisions.py", line 78, in commit
+    raise MissingHistory(
+evidence_revisions.MissingHistory: revision b43a7c661fe509e428a76e63d3a5f15f6c14b603 is not available in /workspace/forge. The repository is shallow. Fetch it, for example with 'git fetch origin b43a7c661fe509e428a76e63d3a5f15f6c14b603', or pass --history with a repository that contains it. Current files are never substituted.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.722s
+
+FAILED (errors=1)
+
+real	0m1.994s
+user	0m1.309s
+sys	0m0.665s
+status=1

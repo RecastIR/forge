@@ -1,0 +1,105 @@
+E5b | Forward remains divergent with slot 11 fixed. Test only its saved slots 9 and 10, then a native-only same-freeze comparison across a call with a known unchanged cell. If the latter returns zero, Forge, REP and Darwin layout are all unnecessary to demonstrate an inconsistent choice. Diagnostics only.
+Limits: 300s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+f=$T/current/forward
+for s in 1 2 '[12]'; do
+  sed "/%incoming$s = freeze i64 poison/s/poison/123/" $f.base.ll >$T/slot.ll
+  echo "slot suffix $s"
+  $L/opt -passes=verify -disable-output $T/slot.ll
+  $L/llc -mtriple=x86_64-unknown-linux-gnu -relocation-model=pic -filetype=obj $T/slot.ll -o $T/slot.o
+  $L/clang++ -pthread -Wl,--strip-debug $T/current/process.o $T/current/abi_services.o $T/slot.o $T/runtime/libforge_runtime.a -o $T/slot
+  $T/slot run 0 0 0 0
+done
+grep '^target ' $T/linux.ll >$T/same.ll
+cat >>$T/same.ll <<'IR'
+declare i64 @read_cell(ptr)
+define i32 @same(ptr %p) {
+  %v = freeze i64 poison
+  store i64 %v, ptr %p, align 8
+  %saved = load i64, ptr %p, align 8
+  %k = call i64 @read_cell(ptr %p)
+  %after = load i64, ptr %p, align 8
+  %match = icmp eq i64 %after, %saved
+  %r = zext i1 %match to i32
+  ret i32 %r
+}
+IR
+cat >$T/same.c <<'C'
+#include <stdio.h>
+#include <stdint.h>
+uint64_t read_cell(uint64_t *p) { return *p ^ 1; }
+extern int same(uint64_t *);
+int main(void) { uint64_t x=0; printf("equality=%d\n",same(&x)); }
+C
+$L/opt -passes=verify -disable-output $T/same.ll
+for flag in -O0 -O2; do
+  echo "$flag"
+  $L/llc $flag -relocation-model=pic -filetype=obj $T/same.ll -o $T/same.o
+  $L/llvm-objdump -dr --no-show-raw-insn $T/same.o
+  $L/clang -O1 $T/same.c $T/same.o -o $T/same
+  $T/same
+done
+Sat Dec 12 18:21:57 UTC 2026
+slot suffix 1
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+guard 3
+guard 3
+slot suffix 2
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+return 42
+return 42
+slot suffix [12]
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+return 42
+return 42
+-O0
+
+build/tmp/shv/same.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <same>:
+       0:      	subq	$0x18, %rsp
+       4:      	movq	%rdi, 0x8(%rsp)
+       9:      	movq	%rax, (%rdi)
+       c:      	movq	(%rdi), %rax
+       f:      	movq	%rax, 0x10(%rsp)
+      14:      	callq	0x19 <same+0x19>
+		0000000000000015:  R_X86_64_PLT32	read_cell-0x4
+      19:      	movq	0x8(%rsp), %rdi
+      1e:      	movq	0x10(%rsp), %rax
+      23:      	cmpq	%rax, (%rdi)
+      26:      	sete	%al
+      29:      	andb	$0x1, %al
+      2b:      	movzbl	%al, %eax
+      2e:      	addq	$0x18, %rsp
+      32:      	retq
+equality=1
+-O2
+
+build/tmp/shv/same.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <same>:
+       0:      	pushq	%rbx
+       1:      	movq	%rdi, %rbx
+       4:      	movq	%rax, (%rdi)
+       7:      	callq	0xc <same+0xc>
+		0000000000000008:  R_X86_64_PLT32	read_cell-0x4
+       c:      	xorl	%eax, %eax
+       e:      	cmpq	%rax, (%rbx)
+      11:      	sete	%al
+      14:      	popq	%rbx
+      15:      	retq
+equality=0
+
+real	0m1.067s
+user	0m0.653s
+sys	0m0.404s
+status=0

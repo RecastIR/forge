@@ -1,0 +1,24 @@
+E2d | E2c returned EPERM on a local socket. Discriminate a sandbox effect by changing the execution environment for only the socket probe and original runtime_contract. Expect EPIPE and normal completion outside the sandbox. Stop on unexpected failure or 120s per process, two CPUs.
+sha256sum build/tmp/shv/socket build/tmp/shv/runtime/tests/runtime_contract
+time timeout 120 taskset -c 0-1 build/tmp/shv/socket
+time timeout 120 taskset -c 0-1 /workspace/shv-tools/bin/ctest --test-dir build/tmp/shv/runtime -R '^runtime_contract$' --output-on-failure
+c1e0d2f0eb3fbe644f1c9230261f542ee7ea15a7b018e6f20739c516e40b3c7a  build/tmp/shv/socket
+0cf78c678350512d8f9d4395a06bade6e6c14bded92487003dbefea9c574c9fa  build/tmp/shv/runtime/tests/runtime_contract
+Sat Dec 12 18:18:22 UTC 2026
+sent=-1 errno=32 EPIPE=32 EPERM=1 EACCES=13
+
+real	0m0.004s
+user	0m0.004s
+sys	0m0.000s
+Test project /workspace/forge/build/tmp/shv/runtime
+    Start 1: runtime_contract
+1/1 Test #1: runtime_contract .................   Passed    0.77 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.77 sec
+
+real	0m0.878s
+user	0m0.511s
+sys	0m0.174s
+status=0

@@ -1,0 +1,190 @@
+E5 | Do fresh main versions retain the four ordinary failures? Contrast historical default llc with O2 IR and explicit llc -O0, Linux headers only, all concrete entry bits or slot 11 alone. Expect zero-count returns, 17 then guard 3 for void, 42 twice for forward according to the owners. Record any differential without admission. Modified inputs are purely diagnostic.
+Limits: 1800s, 3 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+F=$T/core/fixtures/Debug
+mkdir $T/current
+for h in process abi_services; do
+  $L/clang++ -std=c++20 -Iruntime/include -fno-rtti -c tests/support/$h.cpp -o $T/current/$h.o
+done
+sha256sum $T/current/*.o $T/runtime/libforge_runtime.a $T/core/tests/lift_contract
+$L/clang --target=x86_64-unknown-linux-gnu -S -emit-llvm -x c /dev/null -o $T/linux.ll
+layout=$(grep '^target datalayout' $T/linux.ll)
+for test in up down void forward; do
+  base=0x140000000
+  case $test in
+    up) image=stack; rva=0x19b6; args='1 0';;
+    down) image=stack; rva=0x1b85; args='1 0';;
+    void) image=service-abi; rva=0x113d; args='0 0 0 1';;
+    forward) image=executable-forward-call; base=0x10000000; rva=0x1000; args='0 0 0 0';;
+  esac
+  f=$T/current/$test
+  sha256sum $F/$image.exe
+  $T/core/tests/lift_contract --emit-process $F/$image.exe $rva $base >$f.base.ll
+  grep -E '^target |forge.native.target' $f.base.ll
+  $L/opt -S '-passes=verify,default<O2>,verify' $f.base.ll -o $f.opt.ll
+  sed -e "s/^target datalayout.*/$layout/" -e 's/^target triple.*/target triple = "x86_64-unknown-linux-gnu"/' $f.base.ll >$f.layout.ll
+  sed 's/freeze i64 poison/freeze i64 0/g' $f.base.ll >$f.fixed.ll
+  sed '/%incoming3 = freeze i64 poison/s/poison/121/' $f.base.ll >$f.rdi.ll
+  for v in base opt O0 layout fixed rdi; do
+    ir=$f.$v.ll
+    flags=
+    if [ "$v" = O0 ]; then ir=$f.base.ll; flags=-O0; fi
+    echo "$test $v $args"
+    sha256sum $ir
+    $L/opt -passes=verify -disable-output $ir
+    $L/llc -mtriple=x86_64-unknown-linux-gnu -relocation-model=pic $flags -filetype=obj $ir -o $f.$v.o
+    $L/clang++ -pthread -Wl,--strip-debug $T/current/process.o $T/current/abi_services.o $f.$v.o $T/runtime/libforge_runtime.a -o $f.$v
+    $f.$v run $args
+  done
+done
+Sat Dec 12 18:21:15 UTC 2026
+b96a46eb72c62ee475b0c22f4c9d2e2435f1458c794cc283eb9b831064e31e04  build/tmp/shv/current/abi_services.o
+6acb0af846281fe98671d5a739092fac1a9d3051bb9b8f029562fa0542c1c815  build/tmp/shv/current/process.o
+4b002c60268514e0fd7bd2be753891493dbb6a6c5c3b967ff43fa2bfbb7f99de  build/tmp/shv/runtime/libforge_runtime.a
+5d0f1b80a0b7f4861b504434281c3b5cf93751122f533ef651765afe3a5022ae  build/tmp/shv/core/tests/lift_contract
+2521850fcc1ac850365afc9cdc461e8a32334f8c5f1230c6aa92e81a04acc828  build/tmp/shv/core/fixtures/Debug/stack.exe
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+target triple = "arm64-apple-macosx11.0.0"
+!0 = !{i32 1, !"forge.native.target", !"darwin-arm64-v1\0Aarm64-apple-macosx11.0.0\0Ageneric\0A\0A11.0.0\0Adarwin-arm64\0AMach-O\0Apic\0Asmall\0Ae-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\0Ac5674f92738a3ec9742aa07a52c3db1f6bcf4cfdacb76971b7bf4e4e9f8c3f86"}
+up base 1 0
+b48658a3541cb3e822d8597dd793b044463bb3fdcd622f4c52284124072adba3  build/tmp/shv/current/up.base.ll
+entry 5368709120 6582 4096
+guard 3
+up opt 1 0
+a6d1515e03b7e0f2657ba2d924169e8fea6adec94fe8c9da52a579849955f23b  build/tmp/shv/current/up.opt.ll
+entry 5368709120 6582 4096
+return 1311768467463790320
+up O0 1 0
+b48658a3541cb3e822d8597dd793b044463bb3fdcd622f4c52284124072adba3  build/tmp/shv/current/up.base.ll
+entry 5368709120 6582 4096
+return 1311768467463790320
+up layout 1 0
+8c1b13504fd0dd40481c38603ddcc9d10e1b38d28ede7f6a50e84592022971b7  build/tmp/shv/current/up.layout.ll
+entry 5368709120 6582 4096
+guard 3
+up fixed 1 0
+550b954b8c8ac6056836c4c2305df6d271525ce4fdce86e086dda94dbb63bb26  build/tmp/shv/current/up.fixed.ll
+entry 5368709120 6582 4096
+return 1311768467463790320
+up rdi 1 0
+86560bc3f71bed0352fe338e15ac9e97ceae5252525bfc19185b14994c4e48b7  build/tmp/shv/current/up.rdi.ll
+entry 5368709120 6582 4096
+return 1311768467463790320
+2521850fcc1ac850365afc9cdc461e8a32334f8c5f1230c6aa92e81a04acc828  build/tmp/shv/core/fixtures/Debug/stack.exe
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+target triple = "arm64-apple-macosx11.0.0"
+!0 = !{i32 1, !"forge.native.target", !"darwin-arm64-v1\0Aarm64-apple-macosx11.0.0\0Ageneric\0A\0A11.0.0\0Adarwin-arm64\0AMach-O\0Apic\0Asmall\0Ae-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\0Ac5674f92738a3ec9742aa07a52c3db1f6bcf4cfdacb76971b7bf4e4e9f8c3f86"}
+down base 1 0
+4b1ae70e2636f48a387564aad5c2e41433934d63293c8233eac16543c71bd58d  build/tmp/shv/current/down.base.ll
+entry 5368709120 7045 4096
+guard 3
+down opt 1 0
+37457e2bda23740c03e899e93e3c65d5580429d4346281b709ed30e23ba68cc6  build/tmp/shv/current/down.opt.ll
+entry 5368709120 7045 4096
+return 1311768467463790320
+down O0 1 0
+4b1ae70e2636f48a387564aad5c2e41433934d63293c8233eac16543c71bd58d  build/tmp/shv/current/down.base.ll
+entry 5368709120 7045 4096
+return 1311768467463790320
+down layout 1 0
+e096ec06e134617de31ec231a77a8b80e371fd35eb4f3df5406e4b1037c44b93  build/tmp/shv/current/down.layout.ll
+entry 5368709120 7045 4096
+guard 3
+down fixed 1 0
+39d2ded94b27d87a276598d611855876798c15532923e6f8d7828a1756f48a84  build/tmp/shv/current/down.fixed.ll
+entry 5368709120 7045 4096
+return 1311768467463790320
+down rdi 1 0
+95c7c9b5e803790c9983a233db486c323dd84787603f613477d64bf5265f5193  build/tmp/shv/current/down.rdi.ll
+entry 5368709120 7045 4096
+return 1311768467463790320
+6cf689ac2c80315228e78674ffe0f50ec7ffe55965a33fe08caa6d3072422d08  build/tmp/shv/core/fixtures/Debug/service-abi.exe
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+target triple = "arm64-apple-macosx11.0.0"
+!0 = !{i32 1, !"forge.native.target", !"darwin-arm64-v1\0Aarm64-apple-macosx11.0.0\0Ageneric\0A\0A11.0.0\0Adarwin-arm64\0AMach-O\0Apic\0Asmall\0Ae-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\0Ac5674f92738a3ec9742aa07a52c3db1f6bcf4cfdacb76971b7bf4e4e9f8c3f86"}
+void base 0 0 0 1
+d2a8d32e6da9fb5e058240b03c347661874cc1f4fecdeb2057b0ce6e9f50734f  build/tmp/shv/current/void.base.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+guard 3
+guard 3
+void opt 0 0 0 1
+584c20a6a8b23afead5397033d35959d958efd48ee2bd92a7da7caf0493cd4eb  build/tmp/shv/current/void.opt.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+return 17
+guard 3
+void O0 0 0 0 1
+d2a8d32e6da9fb5e058240b03c347661874cc1f4fecdeb2057b0ce6e9f50734f  build/tmp/shv/current/void.base.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+return 17
+guard 3
+void layout 0 0 0 1
+2aed6523263c69c214875c4762511d12a7457c4a8437cfb5e83368c8514b4492  build/tmp/shv/current/void.layout.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+guard 3
+guard 3
+void fixed 0 0 0 1
+d949a014a7bc61091861bb685767766ee8a1fdd1f73f6286d5b5669d0ccd89fd  build/tmp/shv/current/void.fixed.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+return 17
+guard 3
+void rdi 0 0 0 1
+3befdf4299d65a525a90b7f3744c2070745ea1d6cdbdd54efe6ae9ff3c0250b9  build/tmp/shv/current/void.rdi.ll
+entry 5368709120 4413 4096
+import kernel32.dll SetLastError
+return 17
+guard 3
+dfab5827bc9ecb9a031a91c7d1baba718d1f4b69d343a4596cb1572365b9924b  build/tmp/shv/core/fixtures/Debug/executable-forward-call.exe
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+target triple = "arm64-apple-macosx11.0.0"
+!0 = !{i32 1, !"forge.native.target", !"darwin-arm64-v1\0Aarm64-apple-macosx11.0.0\0Ageneric\0A\0A11.0.0\0Adarwin-arm64\0AMach-O\0Apic\0Asmall\0Ae-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\0Ac5674f92738a3ec9742aa07a52c3db1f6bcf4cfdacb76971b7bf4e4e9f8c3f86"}
+forward base 0 0 0 0
+3671e351b44c689a73dddf4a1edc770617daec67c37200c423f5befce0f726e0  build/tmp/shv/current/forward.base.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+guard 3
+guard 3
+forward opt 0 0 0 0
+419666d7624dac8079e5f9e7c93dd3b4d44872e3443e5a6f304e3c6fbb8746be  build/tmp/shv/current/forward.opt.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+return 42
+return 42
+forward O0 0 0 0 0
+3671e351b44c689a73dddf4a1edc770617daec67c37200c423f5befce0f726e0  build/tmp/shv/current/forward.base.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+return 42
+return 42
+forward layout 0 0 0 0
+af951d7f613758023875a1ccb4de3abd07d226cadea2e472c861102823a83186  build/tmp/shv/current/forward.layout.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+guard 3
+guard 3
+forward fixed 0 0 0 0
+09a34df65d391d1197d4fbfccf4a673d1418928b9fb20817a7de8b8401b2a9df  build/tmp/shv/current/forward.fixed.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+return 42
+return 42
+forward rdi 0 0 0 0
+5d5562d705a2b821bbda5e8fcb73bf3c9a7f0a9e778b805f0b973f4ec7b00eb8  build/tmp/shv/current/forward.rdi.ll
+entry 268435456 4096 4808
+import kernel32.dll GetLastError
+import kernel32.dll SetLastError
+guard 3
+guard 3
+
+real	0m6.155s
+user	0m4.145s
+sys	0m1.995s
+status=0

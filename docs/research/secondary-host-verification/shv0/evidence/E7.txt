@@ -1,0 +1,65 @@
+E7 | The existing two-word harness can call a pure add fixture in both retargeted variants without startup or runtime. Expect 3, zero on wrap and the sign bit. Check Darwin, ELF x64 and ELF ARM64 objects separately. Only x64 ELF is linked and executed. No profile resolution claim.
+Limits: 1200s, 3 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+F=$T/core/fixtures/Debug/add.exe
+sha256sum $F tests/support/native_harness.cpp
+$L/llvm-objdump -d $F
+$T/core/tests/lift_contract --emit-rebased $F 0x1000 0x140000000 >$T/add.base.ll
+grep -E '^target|forge.native.target|@forge_lifted\(' $T/add.base.ll
+$L/opt -S '-passes=verify,default<O2>,verify' $T/add.base.ll -o $T/add.opt.ll
+printf '1 2\nffffffffffffffff 1\n7fffffffffffffff 1\n' >$T/add.in
+printf '3\n0\n8000000000000000\n' >$T/add.expected
+for v in base opt; do
+  for triple in arm64-apple-macosx11.0.0 aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu; do
+    o=$T/add.$v.$triple.o
+    $L/llc -mtriple=$triple -relocation-model=pic -filetype=obj $T/add.$v.ll -o $o
+    sha256sum $o
+    $L/llvm-readobj --file-headers $o |grep -E '^Format:|^Arch:'
+  done
+  $L/clang++ -std=c++20 tests/support/native_harness.cpp $o -o $T/add.$v
+  $T/add.$v <$T/add.in |tee $T/add.$v.out
+  cmp $T/add.expected $T/add.$v.out
+done
+Sat Dec 12 18:22:55 UTC 2026
+8e09641df6197872b610d5a1863378eeabb166d31048496528c70f7abfcff9e3  build/tmp/shv/core/fixtures/Debug/add.exe
+32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1  tests/support/native_harness.cpp
+
+build/tmp/shv/core/fixtures/Debug/add.exe:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000140001000 <entry>:
+140001000: 48 8d 04 11                 	leaq	(%rcx,%rdx), %rax
+140001004: c3                          	retq
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+target triple = "arm64-apple-macosx11.0.0"
+define i64 @forge_lifted(i64 %0, i64 %1) {
+!0 = !{i32 1, !"forge.native.target", !"darwin-arm64-v1\0Aarm64-apple-macosx11.0.0\0Ageneric\0A\0A11.0.0\0Adarwin-arm64\0AMach-O\0Apic\0Asmall\0Ae-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\0Ac5674f92738a3ec9742aa07a52c3db1f6bcf4cfdacb76971b7bf4e4e9f8c3f86"}
+b72dd791c47d2416d8536cea062775a00c82b6668964d52dedd775250b574654  build/tmp/shv/add.base.arm64-apple-macosx11.0.0.o
+Format: Mach-O arm64
+Arch: aarch64
+d51cb671e45774d2147e2af248ffce41f0a31c5966fa80623340fce84c99122a  build/tmp/shv/add.base.aarch64-unknown-linux-gnu.o
+Format: elf64-littleaarch64
+Arch: aarch64
+173b308ccc06100f19b4cbf9d0df8804be0d657e6b33586c26e1ff154183d674  build/tmp/shv/add.base.x86_64-unknown-linux-gnu.o
+Format: elf64-x86-64
+Arch: x86_64
+3
+0
+8000000000000000
+ff7cc00531ad456eb3c5d2d6920cc9f642a1617ef534dce52d9ad8418f50a8dd  build/tmp/shv/add.opt.arm64-apple-macosx11.0.0.o
+Format: Mach-O arm64
+Arch: aarch64
+73d13aaf042190bb06cb1be73497eddb1d755e6bc6cab5bb0157bb8f66b1034b  build/tmp/shv/add.opt.aarch64-unknown-linux-gnu.o
+Format: elf64-littleaarch64
+Arch: aarch64
+417b5ebef4b02e7fed084e0fef8c3727a0e26901edd442bbe703dfa87db9272c  build/tmp/shv/add.opt.x86_64-unknown-linux-gnu.o
+Format: elf64-x86-64
+Arch: x86_64
+3
+0
+8000000000000000
+
+real	0m0.870s
+user	0m0.563s
+sys	0m0.321s
+status=0

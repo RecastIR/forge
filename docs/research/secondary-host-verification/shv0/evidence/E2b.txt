@@ -1,0 +1,85 @@
+E2b | E2 aborted at a shared assertion. Instrument only the diagnostic test copy before that assertion to identify which descriptor policy diverges, keeping runtime unchanged. Expect the failing row to show a distinct guest error or host failure.
+Limits: 120s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+sed '/^        if (expectedError) {/i\        fprintf(stderr,"SHV sig=%d assurance=%d expected=%u kind=%d status=%d value=%llu\\n",signal,int(assure),expectedError,int(result.kind),int(result.status),(unsigned long long)result.value);' tests/unit/runtime_console_process.cpp >$T/console.cpp
+c++ -std=c++20 -g -Itests/unit -I$T/runtime/tests -Iruntime/include -c $T/console.cpp -o $T/console.o
+cd $T/runtime
+c++ -g tests/CMakeFiles/runtime_{transfer,query}_probe.dir/__/runtime/src/core/*.o $(find tests/CMakeFiles/runtime_contract.dir/unit -name '*.o' ! -name runtime_console_process.cpp.o) ../console.o -o ../console libforge_runtime.a
+../console 2>&1 | cat
+Sat Dec 12 18:17:42 UTC 2026
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkRedirection()’:
+build/tmp/shv/console.cpp:159:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  159 |         std::unique_ptr<FILE, decltype(&std::fclose)> firstFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp:160:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  160 |         std::unique_ptr<FILE, decltype(&std::fclose)> secondFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkPutsMemory()’:
+build/tmp/shv/console.cpp:380:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  380 |         std::unique_ptr<FILE, decltype(&std::fclose)> a(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp:381:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  381 |         std::unique_ptr<FILE, decltype(&std::fclose)> b(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkFormatMemory()’:
+build/tmp/shv/console.cpp:571:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  571 |         std::unique_ptr<FILE, decltype(&std::fclose)> out(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkStreamIdentity()’:
+build/tmp/shv/console.cpp:623:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  623 |         std::unique_ptr<FILE, decltype(&std::fclose)> firstFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp:624:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  624 |         std::unique_ptr<FILE, decltype(&std::fclose)> secondFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkStreamWriteRetries()’:
+build/tmp/shv/console.cpp:705:57: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  705 |             std::unique_ptr<FILE, decltype(&std::fclose)> file(std::tmpfile(), std::fclose);
+      |                                                         ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkAbortOutputFailure(const forge_rt_artifact&, bool)’:
+build/tmp/shv/console.cpp:740:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  740 |         std::unique_ptr<FILE, decltype(&std::fclose)> file(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkAbortIsolation()’:
+build/tmp/shv/console.cpp:776:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  776 |         std::unique_ptr<FILE, decltype(&std::fclose)> file(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkStreamTermination()’:
+build/tmp/shv/console.cpp:806:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  806 |         std::unique_ptr<FILE, decltype(&std::fclose)> err(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkFatalDiagnostic(int32_t)’:
+build/tmp/shv/console.cpp:832:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  832 |         std::unique_ptr<FILE, decltype(&std::fclose)> out(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp:833:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  833 |         std::unique_ptr<FILE, decltype(&std::fclose)> err(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkFatalProcessIsolation(int32_t, std::string_view)’:
+build/tmp/shv/console.cpp:856:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  856 |         std::unique_ptr<FILE, decltype(&std::fclose)> firstFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp:857:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  857 |         std::unique_ptr<FILE, decltype(&std::fclose)> secondFile(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkFatalPartialWrite(int32_t, std::string_view)’:
+build/tmp/shv/console.cpp:879:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+  879 |         std::unique_ptr<FILE, decltype(&std::fclose)> file(std::tmpfile(), std::fclose);
+      |                                                     ^
+build/tmp/shv/console.cpp: In function ‘void {anonymous}::checkFileSizePolicy()’:
+build/tmp/shv/console.cpp:1519:53: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+ 1519 |         std::unique_ptr<FILE, decltype(&std::fclose)> file(std::tmpfile(), std::fclose);
+      |                                                     ^
+\r
+runtime error \r
+\r
+runtime error \r
+SHV sig=13 assurance=0 expected=5 kind=1 status=0 value=5
+SHV sig=13 assurance=0 expected=109 kind=1 status=0 value=5
+runtime_console_process.cpp:1472: result.kind == FORGE_RT_RETURNED && result.value == expectedError
+bash: line 8:  3251 Aborted                 ../console 2>&1
+      3252 Done                    | cat
+
+real	0m2.879s
+user	0m1.779s
+sys	0m0.903s
+status=134

@@ -1,0 +1,114 @@
+E5c | Localize E5b to the native backend on the reduced probe. A defined seed should give equality and an intentionally changed cell should give inequality. Inspect equivalent target-C layouts for ARM64 statically. Record the original pattern from the four E5 objects. Diagnostic controls only.
+Limits: 180s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+for v in up down void forward; do
+  echo $v
+  sha256sum $T/current/$v.base.o
+  $L/llvm-objdump -d --no-show-raw-insn $T/current/$v.base.o |awk '/<forge_process_entry>:/,/^$/' |grep -E '0x(48|50|58|a8|b0|b8)\(|leaq.*%rax|callq|movabsq.*181716|movabsq.*100f0e'
+done
+sed 's/freeze i64 poison/freeze i64 123/' $T/same.ll >$T/concrete.ll
+sed 's/return \*p \^ 1;/return ++*p;/' $T/same.c >$T/changed.c
+$L/opt -passes=verify -disable-output $T/concrete.ll
+$L/llc -O2 -relocation-model=pic -filetype=obj $T/concrete.ll -o $T/concrete.o
+for sample in same changed; do
+  echo $sample
+  $L/clang -O1 $T/$sample.c $T/concrete.o -o $T/$sample-control
+  $T/$sample-control
+done
+for target in arm64-apple-macosx11.0.0 aarch64-unknown-linux-gnu; do
+  p=$T/$target
+  { grep '^target ' $p.ll; grep -v '^target ' $T/same.ll; } >$p.same.ll
+  $L/opt -passes=verify -disable-output $p.same.ll
+  $L/llc -O2 -mcpu=generic -relocation-model=pic -filetype=obj $p.same.ll -o $p.same.o
+  $L/llvm-objdump -dr --no-show-raw-insn $p.same.o
+done
+Sat Dec 12 18:26:37 UTC 2026
+up
+b192f2d10bdf0d23ffcf8bc66274134802b0df23c4dd3853c2ec6ddf3c0053f9  build/tmp/shv/current/up.base.o
+     35f:      	movq	%rax, 0xa8(%rdi)
+     366:      	movabsq	$0x100f0e0d0c0b0a09, %rax # imm = 0x100F0E0D0C0B0A09
+     377:      	movq	%rax, 0xb0(%rdi)
+     37e:      	movabsq	$0x1817161514131211, %rax # imm = 0x1817161514131211
+     38f:      	movq	%rax, 0xb8(%rdi)
+     421:      	callq	0x0 <forge_guest_19b6>
+     42e:      	leaq	0x38(%rbx), %rax
+     48a:      	cmpq	%rax, 0x58(%rbx)
+     490:      	cmpq	%r12, 0x58(%rcx)
+down
+7d6005b3117c5e7cd6fc50beeafcd24033b929af4a643f2243bd253a2fdc2e3d  build/tmp/shv/current/down.base.o
+     35f:      	movq	%rax, 0xa8(%rdi)
+     366:      	movabsq	$0x100f0e0d0c0b0a09, %rax # imm = 0x100F0E0D0C0B0A09
+     377:      	movq	%rax, 0xb0(%rdi)
+     37e:      	movabsq	$0x1817161514131211, %rax # imm = 0x1817161514131211
+     38f:      	movq	%rax, 0xb8(%rdi)
+     421:      	callq	0x0 <forge_guest_1b85>
+     42e:      	leaq	0x38(%rbx), %rax
+     48a:      	cmpq	%rax, 0x58(%rbx)
+     490:      	cmpq	%r12, 0x58(%rcx)
+void
+06c3202d276f9064e910d9290e13df84778a8305b4542eee0c9f2867ac309679  build/tmp/shv/current/void.base.o
+     8cf:      	movq	%rax, 0xa8(%rdi)
+     8d6:      	movabsq	$0x100f0e0d0c0b0a09, %rax # imm = 0x100F0E0D0C0B0A09
+     8e7:      	movq	%rax, 0xb0(%rdi)
+     8ee:      	movabsq	$0x1817161514131211, %rax # imm = 0x1817161514131211
+     8ff:      	movq	%rax, 0xb8(%rdi)
+     991:      	callq	0x0 <forge_guest_113d>
+     99e:      	leaq	0x38(%rbx), %rax
+     9fa:      	cmpq	%rax, 0x58(%rbx)
+     a00:      	cmpq	%r12, 0x58(%rcx)
+forward
+6d6e810199de0d66220aa64ee4f0f64ec49d90b62f69563ca51da74c8b2db3bb  build/tmp/shv/current/forward.base.o
+    45e2:      	movq	%rax, 0xa8(%rdi)
+    45e9:      	movabsq	$0x100f0e0d0c0b0a09, %rax # imm = 0x100F0E0D0C0B0A09
+    45fa:      	movq	%rax, 0xb0(%rdi)
+    4601:      	movabsq	$0x1817161514131211, %r12 # imm = 0x1817161514131211
+    4612:      	movq	%rax, 0xb8(%rdi)
+    46a4:      	movq	0xa8(%rdi), %rbp
+    46b7:      	callq	0x0 <forge_guest_1000>
+    46c4:      	leaq	0x38(%rbx), %rax
+    4720:      	cmpq	%rbp, 0x48(%rbx)
+    4726:      	cmpq	%r13, 0x48(%rcx)
+    472c:      	cmpq	%rax, 0x50(%rbx)
+    4732:      	cmpq	%r12, 0x50(%rcx)
+same
+equality=1
+changed
+equality=0
+
+build/tmp/shv/arm64-apple-macosx11.0.0.same.o:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000000000 <ltmp0>:
+       0:      	stp	x20, x19, [sp, #-0x20]!
+       4:      	stp	x29, x30, [sp, #0x10]
+       8:      	mov	x19, x0
+       c:      	str	x8, [x0]
+      10:      	bl	0x10 <ltmp0+0x10>
+		0000000000000010:  ARM64_RELOC_BRANCH26	_read_cell
+      14:      	ldr	x8, [x19]
+      18:      	ldp	x29, x30, [sp, #0x10]
+      1c:      	cmp	x8, x8
+      20:      	cset	w0, eq
+      24:      	ldp	x20, x19, [sp], #0x20
+      28:      	ret
+
+build/tmp/shv/aarch64-unknown-linux-gnu.same.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <same>:
+       0:      	stp	x30, x19, [sp, #-0x10]!
+       4:      	mov	x19, x0
+       8:      	str	x8, [x0]
+       c:      	bl	0xc <same+0xc>
+		000000000000000c:  R_AARCH64_CALL26	read_cell
+      10:      	ldr	x8, [x19]
+      14:      	cmp	x8, x8
+      18:      	cset	w0, eq
+      1c:      	ldp	x30, x19, [sp], #0x10
+      20:      	ret
+
+real	0m0.263s
+user	0m0.130s
+sys	0m0.144s
+status=0

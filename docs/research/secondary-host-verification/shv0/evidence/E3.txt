@@ -1,0 +1,85 @@
+E3 | LLVM 23.1.5 core-only Debug can check PE, IR, native rejection and portable reference layers without a Darwin executable. Expect conditional registration and fixture setup.
+Limits: 1800s, 3 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+cmake -S . -B $T/core -G Ninja -DFORGE_BUILD_CLI=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fno-rtti -DPython3_EXECUTABLE=/workspace/shv-tools/bin/python -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+ctest --test-dir $T/core -N --show-only=json-v1 >$T/registered.json
+cmake --build $T/core --target integer_semantics lift_contract memory_operand_contract target_contract native_abi_contract imul_contract -j3 >$T/core-build.log || { tail -10 $T/core-build.log; exit 1; }
+ctest --test-dir $T/core --output-on-failure -R '^(integer_semantics|windows_fixture_manifests|windows_fixture_manifest_validation|windows_fixture_shape|differential_coverage|unicorn_reference_reset|architectural_observations|imul_reference|memory_operand_observations|imul_observations|sequence_observations|memory_operand_contract|imul_contract|lift_contract|target_contract|native_abi_contract|native_archive_contract|compilation_scalability_summary)$'
+Sat Dec 12 18:18:31 UTC 2026
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3.1")
+-- Found zstd: /usr/lib/x86_64-linux-gnu/libzstd.so
+-- Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR) (found version "")
+-- Using LLVM 23.1.5 at /workspace/llvm/lib/cmake/llvm (tools: /workspace/llvm/bin)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+--   clang: /workspace/llvm/bin/clang
+-- Found Python3: /workspace/shv-tools/bin/python (found suitable version "3.12.14", minimum required is "3.9") found components: Interpreter
+--   llvm-mc: /workspace/llvm/bin/llvm-mc
+--   lld-link: /workspace/llvm/bin/lld-link
+--   llvm-dlltool: /workspace/llvm/bin/llvm-dlltool
+--   clang: /workspace/llvm/bin/clang
+--   llvm-readobj: /workspace/llvm/bin/llvm-readobj
+--   llvm-ar: /workspace/llvm/bin/llvm-ar
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/forge/build/tmp/shv/core
+Test project /workspace/forge/build/tmp/shv/core
+      Start  9: integer_semantics
+ 1/19 Test  #9: integer_semantics .....................   Passed    0.09 sec
+      Start 49: fixtures
+ 2/19 Test #49: fixtures ..............................   Passed    4.24 sec
+      Start 11: native_abi_contract
+ 3/19 Test #11: native_abi_contract ...................   Passed    0.18 sec
+      Start 15: compilation_scalability_summary
+ 4/19 Test #15: compilation_scalability_summary .......   Passed    9.77 sec
+      Start 18: windows_fixture_manifests
+ 5/19 Test #18: windows_fixture_manifests .............   Passed    0.05 sec
+      Start 19: windows_fixture_manifest_validation
+ 6/19 Test #19: windows_fixture_manifest_validation ...   Passed    0.09 sec
+      Start 20: windows_fixture_shape
+ 7/19 Test #20: windows_fixture_shape .................   Passed    0.14 sec
+      Start 30: differential_coverage
+ 8/19 Test #30: differential_coverage .................   Passed   20.44 sec
+      Start 34: unicorn_reference_reset
+ 9/19 Test #34: unicorn_reference_reset ...............   Passed    0.49 sec
+      Start 35: architectural_observations
+10/19 Test #35: architectural_observations ............   Passed    0.07 sec
+      Start 38: imul_reference
+11/19 Test #38: imul_reference ........................   Passed    0.38 sec
+      Start 39: memory_operand_observations
+12/19 Test #39: memory_operand_observations ...........   Passed    0.06 sec
+      Start 40: imul_observations
+13/19 Test #40: imul_observations .....................   Passed    0.06 sec
+      Start 41: sequence_observations
+14/19 Test #41: sequence_observations .................   Passed    0.10 sec
+      Start 53: memory_operand_contract
+15/19 Test #53: memory_operand_contract ...............   Passed    0.02 sec
+      Start 54: imul_contract
+16/19 Test #54: imul_contract .........................   Passed    0.01 sec
+      Start 56: lift_contract
+17/19 Test #56: lift_contract .........................   Passed    0.24 sec
+      Start 58: target_contract
+18/19 Test #58: target_contract .......................   Passed    0.02 sec
+      Start 60: native_archive_contract
+19/19 Test #60: native_archive_contract ...............   Passed    5.19 sec
+
+100% tests passed out of 19
+
+Total Test time (real) =  41.68 sec
+
+real	1m47.266s
+user	3m12.752s
+sys	0m31.125s
+status=0

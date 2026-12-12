@@ -1,0 +1,57 @@
+E6b | Separate E6 textual layout differences from actual record values. Compare the C++ contract observed inside the current Linux runtime archive to each Clang C observation. Expect the fixed profile digest cannot distinguish archives and the Darwin target observations will differ. No archive is admitted.
+Limits: 120s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+cat >$T/words.cpp <<'CPP'
+#include <cstdint>
+#include <cstdio>
+extern "C" const uint64_t forge_runtime_native_contract[],forge_runtime_native_contract_size;
+int main() {
+ for (unsigned i=0; i<forge_runtime_native_contract_size/8; ++i)
+   std::printf("%lld\n",static_cast<long long>(forge_runtime_native_contract[i]));
+}
+CPP
+g++ -std=c++20 $T/words.cpp $T/runtime/libforge_runtime.a -o $T/words
+$T/words >$T/cxx.words
+wc -l $T/cxx.words
+sha256sum $T/cxx.words
+for target in arm64-apple-macosx11.0.0 aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu; do
+  p=$T/$target
+  sed 's/ = dso_local constant/ = constant/' $p.layout |cmp - $T/arm64-apple-macosx11.0.0.layout
+  grep '^@forge_probe_native_contract =' $p.ll |grep -oE 'i64 -?[0-9]+' |cut -d' ' -f2 >$p.words
+  sha256sum $p.words
+  test "$(wc -l <$p.words)" = "$(wc -l <$T/cxx.words)"
+  paste $T/cxx.words $p.words |awk '$1!=$2 {print "mismatch zero-based word", NR-1,$1,$2; n++} END{print "differences",n+0}'
+done
+Sat Dec 12 18:28:14 UTC 2026
+376 build/tmp/shv/cxx.words
+4100a35175cc83b360b38f0dbe8a6af3cc7fc011c2710f0570cfe01c308bf773  build/tmp/shv/cxx.words
+4c1231b713d49e8af75f57c6b9f60b7ad58632e61da9303a22312f99fd55e9ba  build/tmp/shv/arm64-apple-macosx11.0.0.words
+mismatch zero-based word 7 0 1
+mismatch zero-based word 8 0 1
+mismatch zero-based word 9 0 8
+mismatch zero-based word 10 0 1
+mismatch zero-based word 11 0 14
+mismatch zero-based word 12 0 1
+mismatch zero-based word 13 0 4
+mismatch zero-based word 14 0 1
+mismatch zero-based word 22 16 8
+mismatch zero-based word 23 16 8
+mismatch zero-based word 24 16 8
+differences 11
+7c1562dc42919d25ae7933c104a61c2061a2a8b9f864e2a023bc8d8b87a555ab  build/tmp/shv/aarch64-unknown-linux-gnu.words
+mismatch zero-based word 7 0 1
+mismatch zero-based word 9 0 8
+mismatch zero-based word 10 0 1
+mismatch zero-based word 11 0 14
+mismatch zero-based word 12 0 1
+mismatch zero-based word 13 0 4
+mismatch zero-based word 14 0 1
+mismatch zero-based word 18 1 0
+mismatch zero-based word 20 1 0
+differences 9
+4100a35175cc83b360b38f0dbe8a6af3cc7fc011c2710f0570cfe01c308bf773  build/tmp/shv/x86_64-unknown-linux-gnu.words
+differences 0
+
+real	0m0.122s
+user	0m0.084s
+sys	0m0.050s
+status=0

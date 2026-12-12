@@ -1,0 +1,50 @@
+E8 | Independent cross-check on the intermediate records between E4 and E5. Expect only baseline managed REP mismatches for A1.CPU.2 and identical eight failure IDs and messages before/after CI.6b in both configurations. Verify original CI.6b archive bindings.
+Limits: 600s, 2 CPUs. Stop at first unexpected command failure, timeout or completed sample. No retries.
+tar xOf $R/application-workloads/a1-cpu2/evidence/local-receipts.tar.xz a1-cpu2-managed-published/managed-observations.json >$T/a1.json
+jq -r '.source_revision, (.families|to_entries[]|[.key,(.value.groups|length),([.value.groups[].variants.baseline.expected_lines|length]|add),([.value.groups[].variants.baseline|select(.actual_stdout!=.expected_stdout)]|length),([.value.groups[].variants.o2|select(.actual_stdout!=.expected_stdout)]|length)]|@tsv)' $T/a1.json
+jq -r '.families["rep-progress"].groups[].variants.baseline.actual_stdout|split("\n")[]|select(contains("guard 3"))' $T/a1.json
+mkdir $T/split
+tar -xJf $R/compilation-validation/ci6b1/validation.tar.xz -C $T/split --wildcards comparison.json 'ci6*/before/combined.json' 'ci6*/reviewed/process.json' 'ci6*/reviewed/managed.json'
+for b in ci6 ci6san; do
+  q=$T/split/$b
+  jq -S '.failures|sort_by(.id)' $q/before/combined.json >$q/old
+  jq -sS 'map(.failures)|add|sort_by(.id)' $q/reviewed/{process,managed}.json >$q/new
+  cmp $q/old $q/new
+  jq 'length' $q/old
+  sha256sum $q/old
+  for pair in 'linux.xml junit' 'memory-events.json capture'; do
+    set -- $pair
+    unzip -p $R/compilation-validation/ci6b/validation.zip $b-linux/$1 >$q/$1
+    digest=$(jq -r --arg b "$b" --arg k "archived_${2}_sha256" '.comparisons[]|select(.profile==$b)|.[$k]' $T/split/comparison.json)
+    echo "$digest  $q/$1" |sha256sum -c
+  done
+done
+Sat Dec 12 18:23:45 UTC 2026
+7336b608ecf380e25927df6e848c988c56692109
+crossing-rejection	2	5	0	0
+exact-width	4	8	0	0
+memory-and32mi	3	13	0	0
+memory-cmp32mi	3	13	0	0
+memory-cmp32mr	3	13	0	0
+memory-cmp64mi32	3	13	0	0
+memory-or32rm	3	13	0	0
+prior-store	2	10	0	0
+rep-progress	4	8	4	0
+scalar-faults	2	7	0	0
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3
+guard 3
+retired invocation 0 routing 0 stacks 0 stack 0/0 4652474552455401/fefefefefefefefe 0/0 0/0 rcx 0 rdi 1735880461161533969 df 0 guard 3
+guard 3
+8
+3fbb512c50f8d33cc4e2d70e52335969fdd3611721c2ce495347c35d7104677d  build/tmp/shv/split/ci6/old
+build/tmp/shv/split/ci6/linux.xml: OK
+build/tmp/shv/split/ci6/memory-events.json: OK
+8
+3fbb512c50f8d33cc4e2d70e52335969fdd3611721c2ce495347c35d7104677d  build/tmp/shv/split/ci6san/old
+build/tmp/shv/split/ci6san/linux.xml: OK
+build/tmp/shv/split/ci6san/memory-events.json: OK
+
+real	0m0.873s
+user	0m0.546s
+sys	0m0.454s
+status=0
