@@ -1,0 +1,180 @@
+{
+ "lifecycle": {
+  "no tools on PATH": [
+   0,
+   ""
+  ],
+  "incorrect expected digest": [
+   70,
+   "receipt mismatch"
+  ],
+  "incomplete publication": [
+   70,
+   "receipt mismatch"
+  ],
+  "malformed trusted receipt": [
+   70,
+   "jsontext: unexpected EOF after offset 1"
+  ],
+  "missing artifact": [
+   70,
+   "worker mismatch"
+  ],
+  "substituted executable": [
+   70,
+   "worker mismatch"
+  ],
+  "additional source baseline": [
+   0,
+   ""
+  ],
+  "same size source changed": [
+   70,
+   "changed input: /tmp/tmpwptkzq1g/inputs/policy.go"
+  ],
+  "new assembly": [
+   70,
+   "input membership changed"
+  ],
+  "deleted source": [
+   70,
+   "input membership changed"
+  ],
+  "alias": [
+   70,
+   "changed input: /tmp/tmpwptkzq1g/inputs/policy.go"
+  ],
+  "changed Inode": [
+   70,
+   "checkout identity"
+  ],
+  "changed Target": [
+   70,
+   "inapplicable session"
+  ],
+  "changed Version": [
+   70,
+   "inapplicable session"
+  ],
+  "changed revision": [
+   70,
+   "changed input: /workspace/forge/.git/worktrees/candidate/HEAD"
+  ],
+  "writer excluded through exec": true,
+  "writer reacquired after interruption": true
+ },
+ "omissions": {
+  "second_stdout": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "c105525ba649982fce58a48009033a0ebacf2f587e79f8acb9b317c0aba9cea2",
+   "xml": "6b191b3e7cf7b7f416d86d9cc3466daf2c694440b57d640464278ffeb8f17c99",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "second_stderr": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "5fd9fff67636502b7bee9732770ee3aea12372e9a3f92e35f1b6ab7179308ea8",
+   "xml": "ef46e21f7e986bc5d8a3337e869324b9d3f60db108592a89eb23b3198a03584b",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "receipt_tail": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "07f0fdffa8486706a5e07ae3b9a13bb208d2e352a355f3b37a351fafc85df736",
+   "xml": "e91d43e85df571e0733dacdbc5e9e310d05ef2b1e6b37f9dbda986b722eb1015",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "managed_watchdog": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "0fd6ee048c098ac08d0e60ad88c4b60c37d1e310a2feeab80356c296cbea02fb",
+   "xml": "071a3bbba3cf6f111342f5597e12c0aab8fce57bb7431c8dab47fe01aab0507c",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "overlap": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "e3fa6112e4bf802e8c5a2eede6dc3a137f25ba22ddd410fc78ebee39ba069151",
+   "xml": "e6e40fa9fe4b84088f8083ad88608317b1272e3e432bf7761bd350f192658ba0",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "interval": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "01d003d3b100ea51dda3f1b62731d0f60c96d813d182c0bc63f3aff7f8dc791d",
+   "xml": "af7656090cfb851c49b5736beff2d88b2c8e8de980aff30377a6281d58a2bb92",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "method": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "3bf53f340303ac324e48d9416fa9c93a4c3e361c023bc55c220a1dd6c877c866",
+   "xml": "7211aea4710e17ddda9b874658bf46767894f2f5e4665f6bf8ec67d32811b23e",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "terminal": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "aff08ee22f0fdb2dd8cc693b9994b96c291f34bbb0da900e53ef47a19d8ce900",
+   "xml": "469808995d8aae2a9abe94d5affd4cffb6c3ec14eadebb3626b25fa8bad537a2",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "artifact": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "4bac6040d2f5dc0f2eed81185088a0ce5bc5f2359532366892afa24c0c0f5790",
+   "xml": "d9f512e8b828b0d099ac806f8014a95bee4de5a34252fefc2876fd6964b7575c",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "configured_lock": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7bcd156643a63130aa35826fa69925c2d05fd3a726d08decb4e357e3b06899bb",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "c48575553952ae863f15fad19062fc13066d1abf3e712a211d567f2842618772"
+  },
+  "fixture": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "5cea6d1e9ceb1892cf6f4d341676e7d3cc192f59ac2f533917f33efe6f67db27",
+   "xml": "f40347498a01a86a1d8cb4721de19a126b9ce512afd5953a5aa6a07e1408b802",
+   "inventory": "9452baa44b4b55f031cef7dcb978df8d63206b43a49b72cf24700319aede76ed"
+  },
+  "wrong_command": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "81c01f80241712b4e557d8207c43052553aa2abed1b9768f424d00cec535427e",
+   "xml": "1445683a98df09435bf03bd2f182e18a0dc8a0957941080657085715da381f28",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "split_truncation": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7079db8a40f7bdfd8bed9b3142c0be0161a18ec5606c847a5ae626efbfa9ea78",
+   "xml": "3638de37f311b8e0a5a9c7f9d6f36eadee06dadc346966f5329f1ffdd6bd1fd9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  },
+  "nonmandatory_failure": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "eb105ba7c58a0951b2d3d62a96d4fec1d383b83c80b97f71dc9e0fc238ca96c9",
+   "xml": "91be03c7fed91e5a0113bf8a1c7286b6993a60814fc58aa2fe2ecbdde43dd258",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "nonmandatory_duplicate": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "7167da8086db605e9e7994ed37dd1f2dae9c51a59291e8590387a996f9b7d4b0",
+   "xml": "5747fe9be77776b830f425f634c739800afe1a392c2c03b88f0a68b40825eac3",
+   "inventory": "ec6308953ec97a0481aa600a5d98f9394ec7aa48e8f78b9aeb07f3309b6b6b0d"
+  },
+  "lift": {
+   "original": 1,
+   "mutant": 0,
+   "binary": "75bbb3a2e533e0400ac1596a2794e4170f67a80f29700321d8bba1b9aa6d7dba",
+   "xml": "891c3f8c5b0fa7a6e3df263b33cd8baef071d11648e4cc4a8335bcc4f3d606f9",
+   "inventory": "023eca0ad0b04d7db21fadc5e22dafee9222ea729efa9a94115f34e2ed817c65"
+  }
+ }
+}

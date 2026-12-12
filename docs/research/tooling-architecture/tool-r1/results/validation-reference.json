@@ -1,0 +1,101 @@
+[
+ {
+  "root": "/workspace/candidate",
+  "command": [
+   "python3.12",
+   "-B",
+   "docs/research/tooling-architecture/junit-policy/selection_checks.py",
+   "--binary",
+   "/workspace/candidate/build/tools/bin/ctest-junit"
+  ],
+  "code": 0,
+  "tail": "40 shared Python decoding controls matched\nOrdered provenance, exact regex, Make/CTest, packaging and parser independence passed\n"
+ },
+ {
+  "root": "/workspace/candidate",
+  "command": [
+   "python3.12",
+   "-B",
+   "tests/integration/test_ctest_junit_provisioning.py",
+   "-v"
+  ],
+  "code": 0,
+  "tail": "build (__main__.Provisioning.test_valid_repeated_use_without_build) ... ok\ntest_verified_distribution_and_native_target (__main__.Provisioning.test_verified_distribution_and_native_target) ... ok\ntest_wrong_binary_format_and_target (__main__.Provisioning.test_wrong_binary_format_and_target) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 108.260s\n\nOK\n"
+ },
+ {
+  "root": "/workspace/candidate/tools",
+  "command": [
+   "go",
+   "test",
+   "-mod=readonly",
+   "-count=1",
+   "./..."
+  ],
+  "code": 0,
+  "tail": "R/forge/tools/backing-storage\t0.014s\nok  \tgithub.com/RecastIR/forge/tools/block-recovery\t3.527s\nok  \tgithub.com/RecastIR/forge/tools/compilation-units\t1.394s\nok  \tgithub.com/RecastIR/forge/tools/ctest-junit\t0.018s\nok  \tgithub.com/RecastIR/forge/tools/internal/research\t0.009s\n?   \tgithub.com/RecastIR/forge/tools/region-cache\t[no test files]\nok  \tgithub.com/RecastIR/forge/tools/shared-scalar\t2.807s\n"
+ },
+ {
+  "root": "/workspace/candidate/tools",
+  "command": [
+   "go",
+   "vet",
+   "-mod=readonly",
+   "./..."
+  ],
+  "code": 0,
+  "tail": ""
+ },
+ {
+  "root": "/workspace/historic",
+  "command": [
+   "make",
+   "--no-print-directory",
+   "tools-ctest-junit"
+  ],
+  "code": 0,
+  "tail": "/workspace/historic/build/tools/ctest-junit-provisioning/receipts/f1c835ba8a900104762f8ae3e920d9cc.json\n"
+ },
+ {
+  "root": "/workspace/historic",
+  "command": [
+   "python3.12",
+   "-B",
+   "docs/research/tooling-architecture/junit-policy/compare.py",
+   "--binary",
+   "/workspace/historic/build/tools/bin/ctest-junit",
+   "--record",
+   "build/compare.json",
+   "--inventory-record",
+   "build/compare-inventory.json"
+  ],
+  "code": 0,
+  "tail": "ion_count_changed\nCOMPLETE lift_disassembly_below_minimum\nCOMPLETE lift_completion_removed\nCOMPLETE lift_fixture_inspection_removed\nCOMPLETE lift_disassembly_above_minimum\n53/53 complete; 0 failed; 0 unexecuted; 0 corpus errors\nOVERALL COMPLETE\n34/34 inventory and precedence controls, 14 lazy controls matched declared outcomes\n53 frozen, 87 additional, 3 retained reports matched declared outcomes\n"
+ },
+ {
+  "root": "/workspace/historic",
+  "command": [
+   "python3.12",
+   "-B",
+   "docs/research/tooling-architecture/junit-policy/mutations.py",
+   "--binary",
+   "/workspace/historic/build/tools/bin/ctest-junit",
+   "--record",
+   "build/mutations.json",
+   "--inventory-record",
+   "build/mutations-inventory.json"
+  ],
+  "code": 0,
+  "tail": "Rejected 15 compiled policy mutants\nRejected 2 additional compiled inventory mutants in both modes\n"
+ },
+ {
+  "root": "/workspace/historic",
+  "command": [
+   "python3.12",
+   "-B",
+   "docs/research/tooling-architecture/junit-integration/test_probe.py",
+   "-v"
+  ],
+  "code": 0,
+  "tail": "t_reread) ... ok\ntest_native_shell_copy (__main__.Integration.test_native_shell_copy) ... ok\ntest_real_rejections (__main__.Integration.test_real_rejections) ... ok\ntest_release_shell (__main__.Integration.test_release_shell) ... ok\ntest_write_failure (__main__.Integration.test_write_failure) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 9.156s\n\nOK\n"
+ }
+]
