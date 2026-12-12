@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
+	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -14,6 +15,8 @@ import (
 
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
+
+const truncation = ctestadmission.Truncation
 
 // Build the existing policy fixtures through the public report boundary.
 func fixture(t *testing.T, rows ...testcase) *ctestreport.Report {
@@ -74,16 +77,16 @@ func TestMandatoryCases(t *testing.T) {
 		{"skipped", testcase{Attributes: one.Attributes, Skipped: true}, "skipped"},
 		{"error", testcase{Attributes: one.Attributes, Error: true}, "error"},
 	} {
-		if got := executionProblem(fixture(t, tt.c).At(0)); got != tt.want {
+		if got := ctestadmission.ExecutionProblem(fixture(t, tt.c).At(0)); got != tt.want {
 			t.Errorf("%s: got %q", tt.label, got)
 		}
-		missing, p := selection.missingOracles(fixture(t, tt.c), []string{"cli"}, "")
+		missing, p := selection.MissingOracles(fixture(t, tt.c), []string{"cli"}, "")
 		if p != nil || (len(missing) == 0) != (tt.want == "") {
 			t.Errorf("%s: missing %v, problem %v", tt.label, missing, p)
 		}
 	}
 	cases := []testcase{one, ran("unknown"), one, ran("fixtures")}
-	missing, p := selection.missingOracles(fixture(t, cases...), []string{"absent", "fixtures", "cli", "another"}, "")
+	missing, p := selection.MissingOracles(fixture(t, cases...), []string{"absent", "fixtures", "cli", "another"}, "")
 	if p != nil || !slices.Equal(missing, []string{"absent", "cli", "another"}) {
 		t.Fatalf("missing order %v, problem %v", missing, p)
 	}
@@ -97,7 +100,7 @@ func TestStableEvidence(t *testing.T) {
 	if p != nil {
 		t.Fatal(p)
 	}
-	result, problem := selection.projectEvidence(cases, "")
+	result, problem := selection.ProjectEvidence(cases, "")
 	if problem != nil {
 		t.Fatal(problem)
 	}
@@ -126,9 +129,9 @@ func TestPolicyPrecedence(t *testing.T) {
 		{[]testcase{errCase, out, ran("native")}, "truncated", "truncated"},
 		{[]testcase{other}, "missing_oracles", ""},
 	} {
-		got := selection.checkPolicy(fixture(t, tt.cases...), selection.Release, "")
-		_, p := selection.projectEvidence(fixture(t, tt.cases...), "")
-		if got == nil || got.code != tt.cli || (p == nil) != (tt.projection == "") || p != nil && p.code != tt.projection {
+		got := selection.CheckPolicy(fixture(t, tt.cases...), selection.Release, "")
+		_, p := selection.ProjectEvidence(fixture(t, tt.cases...), "")
+		if got == nil || got.Code != tt.cli || (p == nil) != (tt.projection == "") || p != nil && p.Code != tt.projection {
 			t.Errorf("got %v / %v, want %s / %s", got, p, tt.cli, tt.projection)
 		}
 	}
@@ -188,17 +191,17 @@ func FuzzMandatory(f *testing.F) {
 		required := []string{"cli"}
 		single := fixture(t, c)
 		before, _ := json.Marshal(projectV1(single))
-		got := selection.checkPolicy(single, required, "")
+		got := selection.CheckPolicy(single, required, "")
 		ok := status == "run" && markers&7 == 0 && !strings.Contains(text, truncation)
 		if (got == nil) != ok {
 			t.Fatalf("single result %v, want pass=%v", got, ok)
 		}
 		duplicated := fixture(t, c, c)
-		if selection.checkPolicy(duplicated, required, "") == nil {
+		if selection.CheckPolicy(duplicated, required, "") == nil {
 			t.Fatal("duplicate accepted")
 		}
-		a, x := selection.projectEvidence(duplicated, "")
-		b, y := selection.projectEvidence(duplicated, "")
+		a, x := selection.ProjectEvidence(duplicated, "")
+		b, y := selection.ProjectEvidence(duplicated, "")
 		after, _ := json.Marshal(projectV1(single))
 		if !bytes.Equal(before, after) || !reflect.DeepEqual(a, b) || !reflect.DeepEqual(x, y) {
 			t.Fatal("projection mutated facts or was nondeterministic")
@@ -219,10 +222,10 @@ func TestOrderedTruncation(t *testing.T) {
 			if p != nil {
 				t.Fatal(p)
 			}
-			e := selection.checkPolicy(r, selection.Release, "")
-			_, v := selection.projectEvidence(r, "")
-			for _, problem := range []*policyError{e, v} {
-				if problem == nil || problem.code != "truncated" || problem.message != "native: truncated CTest "+channel {
+			e := selection.CheckPolicy(r, selection.Release, "")
+			_, v := selection.ProjectEvidence(r, "")
+			for _, problem := range []*ctestadmission.PolicyError{e, v} {
+				if problem == nil || problem.Code != "truncated" || problem.Message != "native: truncated CTest "+channel {
 					t.Fatalf("%s split %d: %v", channel, i, problem)
 				}
 			}
@@ -240,7 +243,7 @@ func TestOrderedTruncation(t *testing.T) {
 		if p != nil {
 			t.Fatal(p)
 		}
-		if _, e := selection.projectEvidence(r, ""); e != nil {
+		if _, e := selection.ProjectEvidence(r, ""); e != nil {
 			t.Fatal(e)
 		}
 	}

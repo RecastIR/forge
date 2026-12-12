@@ -1,27 +1,25 @@
-package main
+package ctestadmission
 
 import (
 	"encoding/json"
 	"fmt"
-	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
 
-const truncation = "[This part of the test output was removed since it exceeds the threshold of "
+const Truncation = "[This part of the test output was removed since it exceeds the threshold of "
 
-func filter(required []string) string {
-	names := make([]string, len(required))
-	for i, name := range required {
-		names[i] = regexp.QuoteMeta(name)
-	}
-	return "^(" + strings.Join(names, "|") + ")$"
+type Selection struct {
+	Native   []string `json:"native"`
+	Release  []string `json:"release"`
+	Behavior []string `json:"behavior"`
+	Groups   []string `json:"lift_groups"`
 }
 
 // The projection is native even for an input from the Release gate.
-type evidence struct {
+type Evidence struct {
 	Cases    []caseRow         `json:"cases"`
 	Behavior map[string]string `json:"behavior"`
 	Stderr   map[string]string `json:"stderr"`
@@ -38,12 +36,12 @@ func (r caseRow) MarshalJSON() ([]byte, error) {
 	return json.Marshal([5]any{r.name, r.status, r.failure, r.skipped, r.errored})
 }
 
-type policyError struct {
-	code, message string
+type PolicyError struct {
+	Code, Message string
 }
 
-func anonymous(i int) *policyError {
-	return &policyError{"missing_name", fmt.Sprintf("testcase[%d] is missing the 'name' attribute", i)}
+func anonymous(i int) *PolicyError {
+	return &PolicyError{"missing_name", fmt.Sprintf("testcase[%d] is missing the 'name' attribute", i)}
 }
 
 // The marker contains just one '['. On mismatch the only possible
@@ -58,15 +56,15 @@ func truncated(c ctestreport.Case, channel ctestreport.Channel) bool {
 		text := stream.Text
 		for len(text) > 0 {
 			if matched == 0 {
-				i := strings.IndexByte(text, truncation[0])
+				i := strings.IndexByte(text, Truncation[0])
 				if i < 0 {
 					break
 				}
 				text = text[i:]
 			}
-			if text[0] == truncation[matched] {
+			if text[0] == Truncation[matched] {
 				matched++
-				if matched == len(truncation) {
+				if matched == len(Truncation) {
 					return true
 				}
 				text = text[1:]
@@ -80,9 +78,9 @@ func truncated(c ctestreport.Case, channel ctestreport.Channel) bool {
 
 // Check every occurrence, even one whose text is later overwritten. Python
 // finishes the truncation scan before requiring a name for this stream.
-func (selection selections) streams(cases *ctestreport.Report, element string) (map[string]string, *policyError) {
+func (selection Selection) streams(cases *ctestreport.Report, element string) (map[string]string, *PolicyError) {
 	selected := make(map[string]string)
-	var missing *policyError
+	var missing *PolicyError
 	for i, t := range cases.Cases() {
 		name, ok := t.Attribute("name")
 		if !ok && missing == nil {
@@ -95,7 +93,7 @@ func (selection selections) streams(cases *ctestreport.Report, element string) (
 			continue
 		}
 		if slices.Contains(selection.Native, name) && truncated(t, channel) {
-			return nil, &policyError{"truncated", name + ": truncated CTest " + element}
+			return nil, &PolicyError{"truncated", name + ": truncated CTest " + element}
 		}
 		if slices.Contains(selection.Behavior, name) {
 			selected[name] = stream
@@ -107,7 +105,7 @@ func (selection selections) streams(cases *ctestreport.Report, element string) (
 	return selected, nil
 }
 
-func executionProblem(t ctestreport.Case) string {
+func ExecutionProblem(t ctestreport.Case) string {
 	switch status, ok := t.Attribute("status"); {
 	case !ok:
 		return "missing_status"
@@ -123,7 +121,11 @@ func executionProblem(t ctestreport.Case) string {
 	return ""
 }
 
-func (selection selections) missingOracles(cases *ctestreport.Report, required []string, root string) ([]string, *policyError) {
+func (selection Selection) MissingOracles(cases *ctestreport.Report, required []string, root string) ([]string, *PolicyError) {
+	return selection.mandatory(cases, required, root, nil)
+}
+
+func (selection Selection) mandatory(cases *ctestreport.Report, required []string, root string, completed *observations) ([]string, *PolicyError) {
 	byName := make(map[string][]int, cases.Len())
 	for i, t := range cases.Cases() {
 		name, _ := t.Attribute("name")
@@ -139,9 +141,19 @@ func (selection selections) missingOracles(cases *ctestreport.Report, required [
 			continue
 		}
 		t := cases.At(positions[0])
-		if executionProblem(t) != "" {
+		if ExecutionProblem(t) != "" {
 			missing = append(missing, name)
 			continue
+		}
+		if completed != nil {
+			ok, problem := completed.check(name, t)
+			if problem != nil {
+				return nil, problem
+			}
+			if !ok {
+				missing = append(missing, name)
+				continue
+			}
 		}
 		if !slices.Contains(selection.Groups, name) {
 			continue
@@ -149,21 +161,27 @@ func (selection selections) missingOracles(cases *ctestreport.Report, required [
 
 		// Only an otherwise successful lift group needs the canonical file.
 		if inventory == nil {
-			groups, err := selection.loadInventory(root)
+			groups, err := selection.loadInventory(root, completed != nil)
 			if err != nil {
-				return nil, &policyError{"lift_inventory", err.Error()}
+				return nil, inventoryProblem("lift_inventory", err)
 			}
 			inventory = groups
 		}
-		if text, ok := t.First(ctestreport.Stdout); !ok || validateLift(name, inventory[name], text) != nil {
+		text, ok := t.First(ctestreport.Stdout)
+		if completed != nil {
+			if err := boundLift(text); err != nil {
+				return nil, inventoryProblem("lift_inventory", err)
+			}
+		}
+		if !ok || validateLift(name, inventory[name], text) != nil {
 			missing = append(missing, name)
 		}
 	}
 	return missing, nil
 }
 
-func (selection selections) checkPolicy(cases *ctestreport.Report, required []string, root string) *policyError {
-	missing, problem := selection.missingOracles(cases, required, root)
+func (selection Selection) CheckPolicy(cases *ctestreport.Report, required []string, root string) *PolicyError {
+	missing, problem := selection.MissingOracles(cases, required, root)
 	if problem != nil {
 		return problem
 	}
@@ -174,18 +192,17 @@ func (selection selections) checkPolicy(cases *ctestreport.Report, required []st
 		}
 	}
 	if len(missing) != 0 {
-		return &policyError{"missing_oracles", "Required CTest oracles did not pass exactly once: " + strings.Join(missing, ", ") +
-			". Activate the documented build-tools environment before running the native gate."}
+		return &PolicyError{"missing_oracles", missingMessage(missing)}
 	}
 	return nil
 }
 
-func (selection selections) projectEvidence(cases *ctestreport.Report, root string) (evidence, *policyError) {
+func (selection Selection) ProjectEvidence(cases *ctestreport.Report, root string) (Evidence, *PolicyError) {
 	rows := make([]caseRow, cases.Len())
 	for i, t := range cases.Cases() {
 		name, ok := t.Attribute("name")
 		if !ok {
-			return evidence{}, anonymous(i)
+			return Evidence{}, anonymous(i)
 		}
 		rows[i] = caseRow{name, nil, t.Failure, t.Skipped, t.Error}
 		if status, ok := t.Attribute("status"); ok {
@@ -196,15 +213,20 @@ func (selection selections) projectEvidence(cases *ctestreport.Report, root stri
 
 	out, problem := selection.streams(cases, "system-out")
 	if problem != nil {
-		return evidence{}, problem
+		return Evidence{}, problem
 	}
 	stderr, problem := selection.streams(cases, "system-err")
 	if problem != nil {
-		return evidence{}, problem
+		return Evidence{}, problem
 	}
-	missing, problem := selection.missingOracles(cases, selection.Native, root)
+	missing, problem := selection.MissingOracles(cases, selection.Native, root)
 	if problem != nil {
-		return evidence{}, problem
+		return Evidence{}, problem
 	}
-	return evidence{rows, out, stderr, missing}, nil
+	return Evidence{rows, out, stderr, missing}, nil
+}
+
+func missingMessage(missing []string) string {
+	return "Required CTest oracles did not pass exactly once: " + strings.Join(missing, ", ") +
+		". Activate the documented build-tools environment before running the native gate."
 }

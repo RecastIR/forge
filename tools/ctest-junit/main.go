@@ -8,8 +8,10 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"strings"
 
+	"github.com/RecastIR/forge/tools/internal/ctestadmission"
 	"github.com/RecastIR/forge/tools/internal/ctestreport"
 )
 
@@ -43,6 +45,14 @@ type diagnostic struct {
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+}
+
+func filter(required []string) string {
+	names := make([]string, len(required))
+	for i, name := range required {
+		names[i] = regexp.QuoteMeta(name)
+	}
+	return "^(" + strings.Join(names, "|") + ")$"
 }
 
 type options struct {
@@ -109,7 +119,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage)
+		_, err := fmt.Fprintln(stdout, usage+"\n       "+policyUsage+"\n       "+admissionUsage)
 		return writeErr(err, "")
 	}
 	if len(args) == 1 && args[0] == "--provisioning-selection-sha256" {
@@ -118,6 +128,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 		}
 		_, err := fmt.Fprintf(stdout, "%x\n", sha256.Sum256(embeddedSelections))
 		return writeErr(err, "")
+	}
+	if len(args) > 0 && args[0] == "--admit" {
+		out := admit(args)
+		if out.Kind != "" {
+			return fail(out.Status, out.Kind, out.Code, out.Detail, out.Path, out.Offset)
+		}
+		return publish(out, stderr)
 	}
 	opts, err := parseOptions(args)
 	if err != nil {
@@ -152,23 +169,23 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 	// Complete validation before publishing a result. Even a failed output
 	// write must make the command unsuccessful.
-	var result evidence
-	var rejection *policyError
+	var result ctestadmission.Evidence
+	var rejection *ctestadmission.PolicyError
 	switch opts.mode {
 	case "--policy":
-		rejection = selection.checkPolicy(cases, required, opts.root)
+		rejection = selection.CheckPolicy(cases, required, opts.root)
 	case "--evidence":
-		result, rejection = selection.projectEvidence(cases, opts.root)
+		result, rejection = selection.ProjectEvidence(cases, opts.root)
 	default:
 		return writeErr(json.NewEncoder(stdout).Encode(report{schemaVersion, projectV1(cases)}), path)
 	}
 	if rejection != nil {
-		if rejection.code == "lift_inventory" {
-			return fail(3, "input_access", rejection.code, rejection.message, path, nil)
+		if rejection.Code == "lift_inventory" {
+			return fail(3, "input_access", rejection.Code, rejection.Message, path, nil)
 		}
-		if opts.mode == "--policy" && rejection.code != "missing_name" {
-			message := rejection.message
-			if rejection.code == "truncated" {
+		if opts.mode == "--policy" && rejection.Code != "missing_name" {
+			message := rejection.Message
+			if rejection.Code == "truncated" {
 				message = "Could not validate mandatory CTest results: " + message
 			}
 			if _, err := fmt.Fprintln(stderr, message); err != nil {
@@ -176,7 +193,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 			}
 			return 1
 		}
-		return fail(1, "policy", rejection.code, rejection.message, path, nil)
+		return fail(1, "policy", rejection.Code, rejection.Message, path, nil)
 	}
 	if opts.mode == "--evidence" {
 		return writeErr(json.NewEncoder(stdout).Encode(result), path)

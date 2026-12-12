@@ -32,9 +32,9 @@ func BenchmarkPolicy(b *testing.B) {
 	}
 	const root = "../.."
 	cases := scan()
-	expected := selection.checkPolicy(cases, required, root)
+	expected := selection.CheckPolicy(cases, required, root)
 	check := func(cases *ctestreport.Report) {
-		p := selection.checkPolicy(cases, required, root)
+		p := selection.CheckPolicy(cases, required, root)
 		if (p == nil) != (expected == nil) || p != nil && *p != *expected {
 			b.Fatal(p)
 		}
@@ -47,7 +47,7 @@ func BenchmarkPolicy(b *testing.B) {
 		{"Policy", func() { check(cases) }},
 		{"Complete", func() { check(scan()) }},
 		{"Evidence", func() {
-			if _, p := selection.projectEvidence(scan(), root); p != nil {
+			if _, p := selection.ProjectEvidence(scan(), root); p != nil {
 				b.Fatal(p)
 			}
 		}},
@@ -61,28 +61,4 @@ func BenchmarkPolicy(b *testing.B) {
 			}
 		})
 	}
-	outputs := map[string]string{}
-	for _, t := range cases.Cases() {
-		if text, ok := t.First(ctestreport.Stdout); ok {
-			name, _ := t.Attribute("name")
-			outputs[name] = text
-		}
-	}
-	if _, present := outputs[selection.Groups[0]]; !present {
-		return
-	}
-	b.Run("Lift", func(b *testing.B) {
-		b.ReportAllocs()
-		for b.Loop() {
-			inventory, err := selection.loadInventory(root)
-			if err != nil {
-				b.Fatal(err)
-			}
-			for _, name := range selection.Groups {
-				if err := validateLift(name, inventory[name], outputs[name]); err != nil {
-					b.Fatal(err)
-				}
-			}
-		}
-	})
 }
