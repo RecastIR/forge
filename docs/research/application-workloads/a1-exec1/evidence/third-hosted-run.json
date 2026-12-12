@@ -1,0 +1,1204 @@
+{
+  "scope": "This allocation only. Existing owner reports remain authoritative; no prior run is joined to supply missing observations.",
+  "disposition": "blocked: macOS ARM64 runner acquisition failed for Dev and Sanitize; mandatory native evidence missing",
+  "authorization": {
+    "authorization_source": "Explicit user authorization on 2026-12-11: import only the specified shared test file, then exactly one additional ordinary Forge CI run following successful local validation. Exclusive A1.EXEC.1 hosted priority until settlement; hold CPU2. Stop and preserve evidence on failure; no automatic retry or further allocation. Keep PR #106 draft and unmerged; no A1.2.",
+    "allocation_ordinal": 3,
+    "previous_runs": [
+      48769735687,
+      48811671507
+    ],
+    "previous_failures_retained": true,
+    "authorized_import": {
+      "source_commit": "617634ed6cfe74433b3f05ec23661dcac71be663",
+      "path": "tests/differential/reference/test_entry_lifecycle.py",
+      "git_blob": "2edb7d5a838e1f22af4ef0337f7a49328ac05360",
+      "sha256": "39274cc4695e55fa8b91b8268d972ec2a0206aff522713980e727c4786c03d15",
+      "import_commit": "5448a0c40384aba8c7f6322d0a6afdbb343efdb3",
+      "other_cpu2_changes_imported": false
+    },
+    "authorized_head": "e63455745315cb6211de898e6e7d8f78f79464ed",
+    "authorized_tree": "e6955a05e2157210a773108e4435f9169f9d896d",
+    "current_main": "699f6fab47661722377cbd0d5a6c012d49cde258",
+    "original_inspected_baseline": "d180526b10b5eab2ec470d9bc9688802b03aa2af",
+    "active_runs_before_allocation": 0,
+    "pr": 106,
+    "pr_url": "https://github.com/RecastIR/forge/pull/106",
+    "cpu2_hold_comment": "https://github.com/RecastIR/forge/pull/107#issuecomment-7627172295",
+    "cpu2_head": "b33d60b0d4b8eeb531532f805c2e519a9c79ab75",
+    "approved_observation_successors": 19,
+    "approved_dependent_transitions": 24,
+    "local_validation": "local-validation.json",
+    "provenance": "import-provenance.json",
+    "allocation": "One ordinary Forge CI run only; no dedicated campaign, automatic retry, further allocation, merge or A1.2",
+    "trigger_commit": "2d7b497c6855c6593c03584df2385f7980206531",
+    "trigger_tree": "e6955a05e2157210a773108e4435f9169f9d896d",
+    "approved_tree_identical": true,
+    "approved_digests": {
+      "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+      "tests/differential/qualification-associations.json": "c2ce7c93f3e3b06524e4ef59e85888c9577b70bfb637546f8214c7c0d3559a73",
+      "tests/differential/qualification-baseline.json": "367fa00ccff10c2d19e9b567910a06f26aa9eabd341dfbe7a04f3c27d71e1fd8"
+    },
+    "run_id": 48826002312,
+    "run_attempt": 1,
+    "run_url": "https://github.com/RecastIR/forge/actions/runs/48826002312",
+    "created_at": "2026-12-11T16:31:54Z",
+    "tested_producer": "1da74f031d48a856d1e0f5870c08b13732402725",
+    "tested_tree": "e6955a05e2157210a773108e4435f9169f9d896d",
+    "owner_run_id": "48826002312-1-1da74f031d48a856d1e0f5870c08b13732402725",
+    "fixture_artifact_id": "16544533422"
+  },
+  "run": {
+    "id": 48826002312,
+    "attempt": 1,
+    "url": "https://github.com/RecastIR/forge/actions/runs/48826002312",
+    "created_at": "2026-12-11T16:31:54Z",
+    "completed_at": "2026-12-11T16:54:24Z",
+    "conclusion": "failure"
+  },
+  "gates": {
+    "ordinary": "failed",
+    "combined": "failed",
+    "errors": [
+      "macos-dev: stages must be a str",
+      "macos-dev: debug=not_run",
+      "macos-dev: dev_oracles=not_run",
+      "macos-sanitize: stages must be a str",
+      "macos-sanitize: sanitize=not_run",
+      "macos-sanitize: sanitize_oracles=not_run",
+      "windows-executable-reference: stages must be a str",
+      "windows-executable-reference: matherr_wine=not_run",
+      "windows-executable-reference: executable_reference=not_run",
+      "windows-executable-reference: crt_streams=not_run",
+      "windows-executable-reference: crt_vfprintf=not_run",
+      "windows-executable-reference: crt_abort=not_run",
+      "windows-executable-reference: provider_pair=not_run",
+      "windows-integer-reference: cmp16mi=not_run",
+      "windows-integer-reference: prefixed_nop=not_run",
+      "windows-integer-reference: app_type=not_run",
+      "windows-integer-reference: amsg_exit=not_run",
+      "windows-integer-reference: guest_buffers=not_run",
+      "windows-integer-reference: tail_jump=not_run",
+      "windows-integer-reference: math_registration=not_run",
+      "windows-integer-reference: critical_section=not_run",
+      "windows-integer-reference: dynamic_tls=not_run",
+      "windows-integer-reference: bounded_call=not_run",
+      "windows-integer-reference: crt_streams=not_run",
+      "windows-integer-reference: crt_vfprintf=not_run",
+      "windows-integer-reference: virtual_protect=not_run",
+      "windows-integer-reference: startup=not_run",
+      "windows-integer-reference: provider_pair=not_run",
+      "macos-sanitize: native_tools must be a str",
+      "macos-dev: native_tools must be a str",
+      "standalone PE input checksums missing or different across macOS and Wine jobs",
+      "macos-dev: missing or invalid Windows capture decision (capture_requested)",
+      "macos-dev: missing or invalid Windows capture decision (query_requested)",
+      "macos-dev: missing host evidence run ID",
+      "macos-sanitize: missing host evidence run ID",
+      "macos-sanitize: differential_debug=not_run",
+      "macos-sanitize: missing or invalid debug_artifact_id",
+      "macos-sanitize: missing or invalid debug evidence run ID, attempt, or revision",
+      "macos-dev: differential_release=not_run",
+      "macos-dev: missing or invalid release_artifact_id",
+      "macos-dev: missing or invalid release evidence run ID, attempt, or revision",
+      "macos-dev: negative_tests=not_run",
+      "macos-dev: missing or invalid negative_artifact_id",
+      "macos-dev: missing or invalid negative evidence run ID, attempt, or revision",
+      "macos-dev: abandoned",
+      "macos-sanitize: abandoned",
+      "windows-executable-reference: skipped",
+      "negative tests: [Errno 2] No such file or directory: '/home/runner/work/forge/forge/build/differential/negative-tests'",
+      "debug suite: required evidence producer identity is unavailable",
+      "debug: zero successful differential executions",
+      "release suite: required evidence producer identity is unavailable",
+      "release: zero successful differential executions",
+      "instruction qualification: x86-64.imul.r32-r32-imm32: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-observe-add-byte: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-observe-mov-ah: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-observe-mov-ax: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-observe-mov-eax: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-observe-shr-dword: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-alias: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-carry-borrow: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-flag-preserve: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-join: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-shift: support expansion requires qualified current evidence; derived unavailable",
+      "instruction qualification: x86-64.sequence.differential-sequence-stack: support expansion requires qualified current evidence; derived unavailable"
+    ],
+    "ordinary_validation_failures": [
+      "x86-64.imul.r32-r32-imm32: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-flag-add: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-observe-add-byte: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-observe-mov-ah: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-observe-mov-ax: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-observe-mov-eax: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-observe-shr-dword: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.observation.differential-shift-dword: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-alias: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-carry-borrow: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-flag-preserve: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-join: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-shift: support expansion requires qualified current evidence; derived unavailable",
+      "x86-64.sequence.differential-sequence-stack: support expansion requires qualified current evidence; derived unavailable"
+    ],
+    "managed_validation_failures": [
+      "x86-64.observation.managed-crossing-rejection: support expansion requires qualified current evidence; derived unqualified",
+      "x86-64.observation.managed-exact-width: support expansion requires qualified current evidence; derived unqualified",
+      "x86-64.observation.managed-rep-progress: support expansion requires qualified current evidence; derived unqualified",
+      "x86-64.observation.managed-scalar-faults: support expansion requires qualified current evidence; derived unqualified",
+      "x86-64.sequence.managed-prior-store: support expansion requires qualified current evidence; derived unqualified"
+    ]
+  },
+  "selected_claims": [
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "status": "unavailable"
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "status": "unqualified"
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "status": "unqualified"
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "status": "unqualified"
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "status": "unqualified"
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "status": "unqualified"
+    }
+  ],
+  "native_workspace": {
+    "status": "not-executed",
+    "configurations": {
+      "debug": {
+        "executed": 0,
+        "counts": {
+          "passed": 0,
+          "failed": 0,
+          "error": 95,
+          "reference_only": 0,
+          "blocked": 0
+        }
+      },
+      "release": {
+        "executed": 0,
+        "counts": {
+          "passed": 0,
+          "failed": 0,
+          "error": 95,
+          "reference_only": 0,
+          "blocked": 0
+        }
+      }
+    },
+    "tested_dev_and_sanitize_products": "not-produced",
+    "mandatory_negative_tests": "not-run",
+    "lifecycle_and_cleanup": "not-observed; no guest process or workspace activation from these jobs"
+  },
+  "workspace": [
+    {
+      "fixture_id": "workspace/checked",
+      "category": "workspace",
+      "config": "debug",
+      "target": "macos-arm64",
+      "status": "error",
+      "scope": "function",
+      "reference_status": "validated",
+      "report": "debug/workspace/checked/result.json",
+      "qualification_outcomes": [
+        {
+          "status": "unavailable",
+          "scope": "fixture-build",
+          "stage": "case_validation",
+          "reason": "missing full-suite evidence",
+          "fixture_id": "workspace/checked",
+          "config": "debug"
+        }
+      ],
+      "binary_sha256": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+      "reference": {
+        "execution_backend": "wine",
+        "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+        "container_image_id": "sha256:ace012547e2f2e885abba2624379f04dbae431d4d9f5741ef1422e04bf799b2e",
+        "container_platform": "linux/amd64",
+        "docker_host_arch": "x86_64",
+        "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c",
+        "manifest_file": "manifests/workspace_checked.json",
+        "manifest_sha256": "a27e467b59c896215430cc9f0e49a59a8469e6144dbf4fa4f6857309d83c093a",
+        "path": "debug/workspace/checked",
+        "result_sha256": "3ffaf60107aefbae8aa37052cd1111d66d2ae6efc870be86b97ba71a26969604"
+      },
+      "reason": "missing full-suite evidence"
+    },
+    {
+      "fixture_id": "workspace/checked",
+      "category": "workspace",
+      "config": "release",
+      "target": "macos-arm64",
+      "status": "error",
+      "scope": "function",
+      "reference_status": "validated",
+      "report": "release/workspace/checked/result.json",
+      "qualification_outcomes": [
+        {
+          "status": "unavailable",
+          "scope": "fixture-build",
+          "stage": "case_validation",
+          "reason": "missing full-suite evidence",
+          "fixture_id": "workspace/checked",
+          "config": "release"
+        }
+      ],
+      "binary_sha256": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+      "reference": {
+        "execution_backend": "wine",
+        "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+        "container_image_id": "sha256:ace012547e2f2e885abba2624379f04dbae431d4d9f5741ef1422e04bf799b2e",
+        "container_platform": "linux/amd64",
+        "docker_host_arch": "x86_64",
+        "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c",
+        "manifest_file": "manifests/workspace_checked.json",
+        "manifest_sha256": "a27e467b59c896215430cc9f0e49a59a8469e6144dbf4fa4f6857309d83c093a",
+        "path": "release/workspace/checked",
+        "result_sha256": "48cfeec85e50fe9dd8523422cbb84d91e552f5ef98a5834b9982d072ce68a8a9"
+      },
+      "reason": "missing full-suite evidence"
+    }
+  ],
+  "windows_workspace": {
+    "debug": {
+      "receipt_sha256": "ac839f1eb321349573cecc971822ef854113d1012d8bb5852c9b4029ba289fea",
+      "host": {
+        "system": "Windows",
+        "machine": "AMD64",
+        "version": "10.0.20348"
+      },
+      "inputs": {
+        "workspace_checked.exe": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+        "build.json": "c922000c3a09299bb0e6ae6ed2f68f74e933cdaab37bc48cde3d16079cdbbba6",
+        "SHA256SUMS": "fa6043797134217e21ee942ea0e1bf80431f91e9fdae41ba0c7246b5d5083c1b"
+      },
+      "lifecycle": {
+        "schema": "forge.reference-lifecycle.v2",
+        "command": [
+          "D:\\a\\forge\\forge\\build\\fixtures\\windows-x64\\debug\\workspace_checked.exe"
+        ],
+        "pid": 3084,
+        "platform": "win32",
+        "timeout_seconds": 20,
+        "private": false,
+        "ownership": {
+          "mechanism": "job-object",
+          "limitation": null
+        },
+        "redirection": {
+          "stdout": "pipe",
+          "stderr": "pipe"
+        },
+        "observations": [
+          {
+            "event": "created",
+            "seconds": 0.0
+          },
+          {
+            "event": "running",
+            "seconds": 0.0
+          },
+          {
+            "event": "exited",
+            "seconds": 0.016,
+            "status": 0
+          },
+          {
+            "event": "eof",
+            "seconds": 0.016,
+            "stream": "stdout"
+          },
+          {
+            "event": "eof",
+            "seconds": 0.016,
+            "stream": "stderr"
+          }
+        ],
+        "errors": [],
+        "phase": "completed",
+        "guest_status": 0,
+        "termination": {
+          "deadline_expired": false,
+          "diagnostic_window_seconds": null,
+          "window_outcome": "not-observed",
+          "late_status": null,
+          "ended_by": "guest-before-deadline",
+          "observed_alive_seconds": 0.016
+        },
+        "cleanup": {
+          "required": false,
+          "status": "not-required",
+          "membership": {
+            "pids": [],
+            "complete": true,
+            "error": null
+          }
+        },
+        "outcome": "completed",
+        "failure_kinds": [],
+        "process_terminated": true,
+        "streams": {
+          "stdout": {
+            "eof_seconds": 0.016000000000019554,
+            "error": null,
+            "size": 179048,
+            "sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+          },
+          "stderr": {
+            "eof_seconds": 0.016000000000019554,
+            "error": null,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "last_observation": "eof"
+      },
+      "streams": {
+        "stdout": {
+          "size": 179048,
+          "sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+        },
+        "stderr": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "release": {
+      "receipt_sha256": "ac839f1eb321349573cecc971822ef854113d1012d8bb5852c9b4029ba289fea",
+      "host": {
+        "system": "Windows",
+        "machine": "AMD64",
+        "version": "10.0.20348"
+      },
+      "inputs": {
+        "workspace_checked.exe": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+        "build.json": "906ac7accfcbfe04a9fabf7b3f957378924835befc13fd7b41d2da94e8b8c048",
+        "SHA256SUMS": "215e6ebbfab8ba7b6dab97c96cb6b5d7289a4bd1ea1d87e048fbe62a6f882923"
+      },
+      "lifecycle": {
+        "schema": "forge.reference-lifecycle.v2",
+        "command": [
+          "D:\\a\\forge\\forge\\build\\fixtures\\windows-x64\\release\\workspace_checked.exe"
+        ],
+        "pid": 3712,
+        "platform": "win32",
+        "timeout_seconds": 20,
+        "private": false,
+        "ownership": {
+          "mechanism": "job-object",
+          "limitation": null
+        },
+        "redirection": {
+          "stdout": "pipe",
+          "stderr": "pipe"
+        },
+        "observations": [
+          {
+            "event": "created",
+            "seconds": 0.0
+          },
+          {
+            "event": "running",
+            "seconds": 0.0
+          },
+          {
+            "event": "exited",
+            "seconds": 0.015,
+            "status": 0
+          },
+          {
+            "event": "eof",
+            "seconds": 0.015,
+            "stream": "stdout"
+          },
+          {
+            "event": "eof",
+            "seconds": 0.015,
+            "stream": "stderr"
+          }
+        ],
+        "errors": [],
+        "phase": "completed",
+        "guest_status": 0,
+        "termination": {
+          "deadline_expired": false,
+          "diagnostic_window_seconds": null,
+          "window_outcome": "not-observed",
+          "late_status": null,
+          "ended_by": "guest-before-deadline",
+          "observed_alive_seconds": 0.015
+        },
+        "cleanup": {
+          "required": false,
+          "status": "not-required",
+          "membership": {
+            "pids": [],
+            "complete": true,
+            "error": null
+          }
+        },
+        "outcome": "completed",
+        "failure_kinds": [],
+        "process_terminated": true,
+        "streams": {
+          "stdout": {
+            "eof_seconds": 0.014999999999986358,
+            "error": null,
+            "size": 179048,
+            "sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+          },
+          "stderr": {
+            "eof_seconds": 0.014999999999986358,
+            "error": null,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "last_observation": "eof"
+      },
+      "streams": {
+        "stdout": {
+          "size": 179048,
+          "sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+        },
+        "stderr": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "wine_workspace": {
+    "debug": {
+      "pe_sha256": "d0b6a4b03640eb652622cef11c7b1b0b54f681deee2ae04886798772ddf4f4f7",
+      "reference": {
+        "execution_backend": "wine",
+        "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+        "container_image_id": "sha256:ace012547e2f2e885abba2624379f04dbae431d4d9f5741ef1422e04bf799b2e",
+        "container_platform": "linux/amd64",
+        "docker_host_arch": "x86_64",
+        "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c",
+        "manifest_file": "manifests/workspace_checked.json",
+        "manifest_sha256": "a27e467b59c896215430cc9f0e49a59a8469e6144dbf4fa4f6857309d83c093a",
+        "path": "debug/workspace/checked",
+        "result_sha256": "3ffaf60107aefbae8aa37052cd1111d66d2ae6efc870be86b97ba71a26969604"
+      },
+      "stdout_bytes": 179048,
+      "stdout_sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+    },
+    "release": {
+      "pe_sha256": "5b96e534e4add490284c2f2b7902d586b11453968c87d8e4dfc657131712dadf",
+      "reference": {
+        "execution_backend": "wine",
+        "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+        "container_image_id": "sha256:ace012547e2f2e885abba2624379f04dbae431d4d9f5741ef1422e04bf799b2e",
+        "container_platform": "linux/amd64",
+        "docker_host_arch": "x86_64",
+        "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c",
+        "manifest_file": "manifests/workspace_checked.json",
+        "manifest_sha256": "a27e467b59c896215430cc9f0e49a59a8469e6144dbf4fa4f6857309d83c093a",
+        "path": "release/workspace/checked",
+        "result_sha256": "48cfeec85e50fe9dd8523422cbb84d91e552f5ef98a5834b9982d072ce68a8a9"
+      },
+      "stdout_bytes": 179048,
+      "stdout_sha256": "42d45c8deb226fb429f849cf8a010a61842de61e7d1acc6d8c9c4ef537173ccc"
+    }
+  },
+  "same_pe_native_comparison": {
+    "status": "not-possible",
+    "reason": "Both native configurations are missing; reference bytes are not native observations."
+  },
+  "presets": {
+    "status": "passed",
+    "host": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261207.0551.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.3",
+      "os_build": "25G342",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "analysis": {
+      "complete": true,
+      "translation_units": 156,
+      "phases": {
+        "whole": {
+          "units": 156,
+          "all_exit_zero": true
+        },
+        "changed": {
+          "units": 1,
+          "all_exit_zero": true
+        }
+      }
+    },
+    "release_ctest": {
+      "summary": {
+        "name": "(empty)",
+        "tests": "7",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "74",
+        "timestamp": "2026-12-11T16:44:02"
+      },
+      "tests": [
+        {
+          "name": "runtime_contract",
+          "classname": "runtime_contract",
+          "time": "0.536041",
+          "status": "run"
+        },
+        {
+          "name": "runtime_process_admission",
+          "classname": "runtime_process_admission",
+          "time": "0.217669",
+          "status": "run"
+        },
+        {
+          "name": "execution_observation",
+          "classname": "execution_observation",
+          "time": "0.206165",
+          "status": "run"
+        },
+        {
+          "name": "fixtures",
+          "classname": "fixtures",
+          "time": "11.3028",
+          "status": "run"
+        },
+        {
+          "name": "cli",
+          "classname": "cli",
+          "time": "1.5418",
+          "status": "run"
+        },
+        {
+          "name": "native_executable",
+          "classname": "native_executable",
+          "time": "38.8717",
+          "status": "run"
+        },
+        {
+          "name": "guest_process",
+          "classname": "guest_process",
+          "time": "22.2864",
+          "status": "run"
+        }
+      ]
+    },
+    "stages_tsv": "release Release CMake configure\t10.9\t0\nrelease Release build\t543.8\t0\nrelease Release CTest\t75.0\t0\nrelease\t631\t0\nxcode Debug CMake configure\t26.3\t0\nxcode Debug build\t56.2\t0\nxcode Debug CTest\t16.7\t0\nxcode_debug\t99\t0\nxcode_release_build\t23\t0\nxcode_release_ctest\t11\t0\nlayout\t1\t0\n"
+  },
+  "cancellation_annotations": {
+    "dev": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/RecastIR/forge/blob/2d7b497c6855c6593c03584df2385f7980206531/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/RecastIR/forge/blob/2d7b497c6855c6593c03584df2385f7980206531/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "sanitize": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/RecastIR/forge/blob/2d7b497c6855c6593c03584df2385f7980206531/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/RecastIR/forge/blob/2d7b497c6855c6593c03584df2385f7980206531/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ]
+  },
+  "local_validation": {
+    "source_commit": "5448a0c40384aba8c7f6322d0a6afdbb343efdb3",
+    "source_blob": "2edb7d5a838e1f22af4ef0337f7a49328ac05360",
+    "import_sha256": "39274cc4695e55fa8b91b8268d972ec2a0206aff522713980e727c4786c03d15",
+    "imported_paths": [
+      "tests/differential/reference/test_entry_lifecycle.py"
+    ],
+    "source_provenance": "617634ed6cfe74433b3f05ec23661dcac71be663",
+    "approved_contracts": 19,
+    "bound_files": 90,
+    "bindings_match": true,
+    "approved_digests": {
+      "docs/research/application-workloads/a1-exec1/contract-transitions.json": "2418327faca2763dc18f12d439d72e5f5517cdc4e8299153011512f64d0ba52a",
+      "tests/differential/qualification-associations.json": "c2ce7c93f3e3b06524e4ef59e85888c9577b70bfb637546f8214c7c0d3559a73",
+      "tests/differential/qualification-baseline.json": "367fa00ccff10c2d19e9b567910a06f26aa9eabd341dfbe7a04f3c27d71e1fd8"
+    },
+    "additional_successors_required": false,
+    "retained_evidence_sha256": {
+      "hosted-run.json": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+      "hosted-receipts.tar.xz": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+      "second-hosted-run.json": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+      "second-hosted-receipts.tar.xz": "aa64076f17d2900bf65bc57230e2312903f4d790cd86b92725bf12ae2cf5c013"
+    },
+    "lifecycle_ctest": {
+      "summary": {
+        "name": "Linux-c++",
+        "tests": "3",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "fc015af372d7",
+        "time": "4",
+        "timestamp": "2026-12-11T16:28:17"
+      },
+      "tests": [
+        {
+          "name": "windows_entry_lifecycle",
+          "classname": "windows_entry_lifecycle",
+          "time": "0.519728",
+          "status": "run"
+        },
+        {
+          "name": "entry_lifecycle_observer",
+          "classname": "entry_lifecycle_observer",
+          "time": "0.160125",
+          "status": "run"
+        },
+        {
+          "name": "entry_lifecycle_evidence",
+          "classname": "entry_lifecycle_evidence",
+          "time": "3.42077",
+          "status": "run"
+        }
+      ]
+    },
+    "structural_and_historical_validation": "passed",
+    "formatting": "passed",
+    "scope": "Actual corrected candidate, not a temporary copy. Lifecycle tests ran on the exact worktree bytes subsequently committed as source_commit; all imported bytes match that commit.",
+    "commands": [
+      {
+        "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH cmake --build build/tmp/core-dev --target entry_lifecycle_observer_fake -j2",
+        "exit_code": 0,
+        "log": "local-observer-build.log"
+      },
+      {
+        "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH ctest --test-dir build/tmp/core-dev -R '^(windows_entry_lifecycle|entry_lifecycle_observer|entry_lifecycle_evidence)$' --output-on-failure --output-junit /workspace/a1exec1-hosted-third/local-lifecycle.xml",
+        "exit_code": 0,
+        "log": "local-lifecycle.log"
+      },
+      {
+        "command": "python3 -B tests/differential/qualification.py --structural-only --base-ref 699f6fab47661722377cbd0d5a6c012d49cde258 --format json",
+        "exit_code": 0,
+        "log": "local-structural.json"
+      },
+      {
+        "command": "python3 -B tests/differential/qualification.py --base-ref 699f6fab47661722377cbd0d5a6c012d49cde258 --format json",
+        "exit_code": 0,
+        "log": "local-historical.json"
+      },
+      {
+        "command": "PATH=/workspace/toolchains/python/bin:/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:$PATH make format-check",
+        "exit_code": 0,
+        "log": "local-format.log"
+      }
+    ]
+  },
+  "source_applicability": {
+    "approved_contracts": 19,
+    "dependent_transitions": 24,
+    "bound_files": 90,
+    "all_match": true,
+    "original_transition_documents_unchanged": true,
+    "prior_evidence_unchanged": true,
+    "additional_successors_required": false,
+    "only_cpu2_import": "tests/differential/reference/test_entry_lifecycle.py"
+  },
+  "scheduling": {
+    "exclusive_exec_priority": true,
+    "hold_comment": "https://github.com/RecastIR/forge/pull/107#issuecomment-7627172295",
+    "active_run_comment": "https://github.com/RecastIR/forge/pull/107#issuecomment-7627318283",
+    "settlement_comment": "https://github.com/RecastIR/forge/pull/107#issuecomment-7627918218",
+    "other_runs_started_during_allocation": [],
+    "active_runs_after_settlement": []
+  },
+  "resources": {
+    "ordinary_runs": 1,
+    "workflow_attempts": 1,
+    "automatic_workflow_retries": 0,
+    "dedicated_experiments": 0,
+    "macos_jobs_requested": 3,
+    "macos_jobs_assigned": 1,
+    "macos_jobs_cancelled_unassigned": 2,
+    "workflow_elapsed_seconds": 1350.0,
+    "aggregate_assigned_job_elapsed_seconds": 1824.0,
+    "aggregate_assigned_macos_job_elapsed_seconds": 1225.0,
+    "aggregate_unassigned_macos_queue_seconds": 1802.0,
+    "artifact_zip_bytes": 20356297,
+    "jobs": [
+      {
+        "id": 150127248879,
+        "name": "runners",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:32:01Z",
+        "completed_at": "2026-12-11T16:32:09Z",
+        "interval_seconds": 8.0,
+        "assigned": true,
+        "runner_id": 1000006714,
+        "runner_name": "GitHub Actions 1000006714",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ]
+      },
+      {
+        "id": 150127249308,
+        "name": "matherr-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:31:58Z",
+        "completed_at": "2026-12-11T16:32:35Z",
+        "interval_seconds": 37.0,
+        "assigned": true,
+        "runner_id": 1000006717,
+        "runner_name": "GitHub Actions 1000006717",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "id": 150127249325,
+        "name": "windows-fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:31:58Z",
+        "completed_at": "2026-12-11T16:35:08Z",
+        "interval_seconds": 190.0,
+        "assigned": true,
+        "runner_id": 1000006719,
+        "runner_name": "GitHub Actions 1000006719",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": 150127249423,
+        "name": "quality-linux",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:32:00Z",
+        "completed_at": "2026-12-11T16:33:36Z",
+        "interval_seconds": 96.0,
+        "assigned": true,
+        "runner_id": 1000006715,
+        "runner_name": "GitHub Actions 1000006715",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ]
+      },
+      {
+        "id": 150127249454,
+        "name": "critical-section-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:31:58Z",
+        "completed_at": "2026-12-11T16:32:27Z",
+        "interval_seconds": 29.0,
+        "assigned": true,
+        "runner_id": 1000006716,
+        "runner_name": "GitHub Actions 1000006716",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "id": 150127249715,
+        "name": "dynamic-tls-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:31:59Z",
+        "completed_at": "2026-12-11T16:32:56Z",
+        "interval_seconds": 57.0,
+        "assigned": true,
+        "runner_id": 1000006718,
+        "runner_name": "GitHub Actions 1000006718",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "id": 150127616217,
+        "name": "critical-section-wine",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:32:29Z",
+        "completed_at": "2026-12-11T16:33:23Z",
+        "interval_seconds": 54.0,
+        "assigned": true,
+        "runner_id": 1000006720,
+        "runner_name": "GitHub Actions 1000006720",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": 150127941306,
+        "name": "dynamic-tls-wine",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:32:59Z",
+        "completed_at": "2026-12-11T16:34:01Z",
+        "interval_seconds": 62.0,
+        "assigned": true,
+        "runner_id": 1000006721,
+        "runner_name": "GitHub Actions 1000006721",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": 150128387286,
+        "name": "macos-presets",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:33:39Z",
+        "completed_at": "2026-12-11T16:54:04Z",
+        "interval_seconds": 1225.0,
+        "assigned": true,
+        "runner_id": 1000006722,
+        "runner_name": "GitHub Actions 1000006722",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "id": 150129396600,
+        "name": "macos-dev",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-11T16:35:08Z",
+        "completed_at": "2026-12-11T16:50:09Z",
+        "interval_seconds": 901.0,
+        "assigned": false,
+        "runner_id": 0,
+        "runner_name": "",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "id": 150129396751,
+        "name": "macos-sanitize",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-11T16:35:08Z",
+        "completed_at": "2026-12-11T16:50:09Z",
+        "interval_seconds": 901.0,
+        "assigned": false,
+        "runner_id": 0,
+        "runner_name": "",
+        "labels": [
+          "macos-26"
+        ]
+      },
+      {
+        "id": 150139513312,
+        "name": "windows-integer-reference",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T16:50:11Z",
+        "completed_at": "2026-12-11T16:50:59Z",
+        "interval_seconds": 48.0,
+        "assigned": true,
+        "runner_id": 1000006729,
+        "runner_name": "GitHub Actions 1000006729",
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "id": 150139516759,
+        "name": "windows-executable-reference",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-11T16:50:09Z",
+        "completed_at": "2026-12-11T16:50:09Z",
+        "interval_seconds": 0.0,
+        "assigned": false,
+        "runner_id": null,
+        "runner_name": null,
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": 150139517007,
+        "name": "legacy-windows-capture",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-11T16:50:09Z",
+        "completed_at": "2026-12-11T16:50:09Z",
+        "interval_seconds": 0.0,
+        "assigned": false,
+        "runner_id": null,
+        "runner_name": null,
+        "labels": [
+          "windows-2022"
+        ]
+      },
+      {
+        "id": 150139517773,
+        "name": "wine-query-capture",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-11T16:50:09Z",
+        "completed_at": "2026-12-11T16:50:09Z",
+        "interval_seconds": 0.0,
+        "assigned": false,
+        "runner_id": null,
+        "runner_name": null,
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "id": 150142140340,
+        "name": "regression-gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-11T16:54:06Z",
+        "completed_at": "2026-12-11T16:54:24Z",
+        "interval_seconds": 18.0,
+        "assigned": true,
+        "runner_id": 1000006730,
+        "runner_name": "GitHub Actions 1000006730",
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      }
+    ],
+    "limitations": "Assigned job intervals overlap and are not CPU time or billed minutes. Unassigned queue intervals are reported separately and excluded from execution totals. Whole-job CPU, peak RSS and monetary cost were not measured. GitHub internal runner-acquisition attempts are not additional workflow attempts."
+  },
+  "artifacts": [
+    {
+      "id": 16546642781,
+      "name": "regression-coverage",
+      "size_in_bytes": 338250,
+      "github_digest": "sha256:7ca02b1ea3c4c5d146f73227facc7e9a6f965176de5ba50a7b92986fa53b9a16",
+      "retained": "artifacts/regression-coverage"
+    },
+    {
+      "id": 16546627742,
+      "name": "quality-presets-a1",
+      "size_in_bytes": 4940,
+      "github_digest": "sha256:88c61b94bfe92f7c8674e7957e73fc4103f1a9a61493abfb05de1a05c124c72e",
+      "retained": "artifacts/quality-presets-a1"
+    },
+    {
+      "id": 16546207609,
+      "name": "workspace-windows-a1",
+      "size_in_bytes": 4819,
+      "github_digest": "sha256:e82c1b67713834a88dc02a55c3cfd4799b983dd5f4f5003453aa15a991322118",
+      "retained": "artifacts/workspace-windows-a1"
+    },
+    {
+      "id": 16546150168,
+      "name": "quality-diagnostics-linux",
+      "size_in_bytes": 3377,
+      "github_digest": "sha256:f9709c1e5c9b363705c8422d237974e1e062eb38238d06c9961268561b2bd6cf",
+      "retained": "artifacts/quality-diagnostics-linux"
+    },
+    {
+      "id": 16546068229,
+      "name": "diagnostics-presets-a1",
+      "size_in_bytes": 934659,
+      "github_digest": "sha256:8a5a9ddbd20106b50174a9b8efdc4103aa3244c190e2a177b0014e923c8f67cb",
+      "retained": "artifacts/diagnostics-presets-a1"
+    },
+    {
+      "id": 16546017691,
+      "name": "imul-windows-a1",
+      "size_in_bytes": 4880,
+      "github_digest": "sha256:8256de469f5349f8b007558e919ac7ddecff5f388fc0ee7b330b388e7b1e42bd",
+      "retained": "artifacts/imul-windows-a1"
+    },
+    {
+      "id": 16545525720,
+      "name": "amsg-observer",
+      "size_in_bytes": 106954,
+      "github_digest": "sha256:2ece159f3101e5c000990db9085905e724aefee77bc184c06651c3333fe18c33",
+      "retained": "artifacts/amsg-observer"
+    },
+    {
+      "id": 16545280411,
+      "name": "dynamic-tls-wine-a1",
+      "size_in_bytes": 12040,
+      "github_digest": "sha256:57488d0e5426f9cf080abbfc893be51af358977de4b5f2ed49f3a03ee872b9ce",
+      "retained": "artifacts/dynamic-tls-wine-a1"
+    },
+    {
+      "id": 16544717551,
+      "name": "matherr-reference-a1",
+      "size_in_bytes": 7853,
+      "github_digest": "sha256:c8bf7d07b0190c19a379f4898736f9762ead3a677b8980f2204aace8486da1da",
+      "retained": "artifacts/matherr-reference-a1"
+    },
+    {
+      "id": 16544657647,
+      "name": "critical-section-windows-a1",
+      "size_in_bytes": 7022,
+      "github_digest": "sha256:565158e2811c70bfc9db77103a669b20993047df8331f8aea590c0069a7e99c0",
+      "retained": "artifacts/critical-section-windows-a1"
+    },
+    {
+      "id": 16544642614,
+      "name": "dynamic-tls-windows-a1",
+      "size_in_bytes": 19707,
+      "github_digest": "sha256:64dcd02deaabdc5d0f58f4c757d9155d5dd308549cfaf80c7db2537abc29ca06",
+      "retained": "artifacts/dynamic-tls-windows-a1"
+    },
+    {
+      "id": 16544533422,
+      "name": "windows-x64-inputs",
+      "size_in_bytes": 18910855,
+      "github_digest": "sha256:e8b81a685deee148f65e6e1bb1a8cfde147bd90f3483a3561bb5471839916cf7",
+      "retained": "artifacts/windows-x64-inputs"
+    },
+    {
+      "id": 16544344381,
+      "name": "critical-section-wine-a1",
+      "size_in_bytes": 941,
+      "github_digest": "sha256:84a44191049bf3e06cdd4f3664806daee9a5eb50425046102dba18bec3771045",
+      "retained": "artifacts/critical-section-wine-a1"
+    }
+  ],
+  "reports_sha256": {
+    "coverage.json": "23d6292823acd50098f14a89d53b35c22d6f136e8fb707eec493e44ca0f3abc2",
+    "cpu3e-memory-events.json": "98bdfc7c56ced6003796acbcfc5642c0acd92f68d49afd8eb27a3120c05f16ea",
+    "cpu3c-independent.json": "8d7d52a1063c9c9709ce3d87c84cf19a1109789a98ce1f079027773ce77ff808",
+    "qualification.json": "4b02afb4e994096d34f70948aa00617f2d7b781abb0389e1b3c252c625e859cb",
+    "cpu3c-failure-control.json": "8d7d52a1063c9c9709ce3d87c84cf19a1109789a98ce1f079027773ce77ff808"
+  },
+  "stop_disposition": "No implementation changes, runner-policy changes, retry or further allocation after cancellation. Preserve evidence and publish records with [skip ci]; keep PR draft and unmerged; no A1.2.",
+  "cumulative_resources": {
+    "ordinary_runs": 3,
+    "macos_jobs_requested": 9,
+    "macos_jobs_assigned": 7,
+    "macos_jobs_cancelled_unassigned": 2,
+    "automatic_workflow_retries": 0,
+    "dedicated_experiments": 0,
+    "aggregate_assigned_job_elapsed_seconds": 13806.0,
+    "aggregate_assigned_macos_job_elapsed_seconds": 10989.0,
+    "aggregate_unassigned_macos_queue_seconds": 1802.0,
+    "summed_workflow_elapsed_seconds": 7062.0,
+    "scope": "Resource accounting only; no qualification observations are combined across runs."
+  }
+}

@@ -858,7 +858,7 @@ class HistoricalManagedContract(unittest.TestCase):
                     evidence.memory_source_applicability(receipt, "HEAD")
 
     def test_current_v2_requires_execution_observer_startup_identity(self):
-        added = set(owner.SOURCE_PATHS) - set(owner.PRE_EXEC_SOURCE_PATHS)
+        added = set(owner.PRE_SPLIT_SOURCE_PATHS) - set(owner.PRE_EXEC_SOURCE_PATHS)
         self.assertEqual(added, {"tests/integration/execution_observation.py"})
         sources = {name: value for name, value in owner.source_identities().items() if name not in added}
         receipt = {"schema": owner.SCHEMA, "source_files": sources, "source_files_after": dict(sources)}
@@ -925,10 +925,14 @@ class NativeProducerBindings(SyntheticManagedFixture, unittest.TestCase):
                          for name in ("forge", "lift_contract")},
             "archives": {"libforge_runtime.a": self.receipt["tools"]["runtime"]["sha256"]},
         }
-        self.inventory = {"tests": [{"name": "guest_process", "command": [
-            "/synthetic/python", "-B", "/synthetic/test_process.py", "/synthetic/forge", "/fixtures",
-            "/synthetic/opt", "/synthetic/llc", "/synthetic/lift_contract", "/synthetic/process_harness",
-            "/synthetic/abi_harness", "/synthetic/runtime", *self.receipt["linker_argv"]]}]}
+        self.inventory = {"tests": [{"name": name, "command": [
+            "/synthetic/python", "-B", "/synthetic/test_process.py", "--group=" + group,
+            "/synthetic/forge", "/fixtures", "/synthetic/opt", "/synthetic/llc", "/synthetic/lift_contract",
+            "/synthetic/process_harness", "/synthetic/abi_harness", "/synthetic/runtime", *self.receipt["linker_argv"]]}
+            for name, group in (("guest_process", "process"), ("guest_process_managed", "managed"))]}
+        self.path = self.root / "memory-events.json"
+        self.path.write_text(json.dumps(self.receipt))
+        self.producer["process_evidence"] = {self.path.name: evidence.sha256(self.path.read_bytes())}
         patch = mock.patch.object(host_evidence, "verify", return_value={"synthetic": True})
         self.host_verify = patch.start()
         self.addCleanup(patch.stop)
@@ -946,6 +950,11 @@ class NativeProducerBindings(SyntheticManagedFixture, unittest.TestCase):
         result = self.verify_producer()
         self.assertEqual(result["role"], "dev")
         self.host_verify.assert_called_once()
+
+    def test_substituted_capture_rejects(self):
+        self.path.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "admitted native artifact"):
+            self.verify_producer()
 
     def test_foreign_workflow_run_rejects(self):
         self.producer["run_id"] = "43-1-" + self.revision
@@ -983,13 +992,23 @@ class NativeProducerBindings(SyntheticManagedFixture, unittest.TestCase):
             self.verify_producer()
 
     def test_different_ctest_harness_rejects(self):
-        self.inventory["tests"][0]["command"][8] = "/synthetic/foreign-observer.o"
+        self.inventory["tests"][0]["command"][9] = "/synthetic/foreign-observer.o"
         with self.assertRaisesRegex(ValueError, "native CTest"):
             self.verify_producer()
 
     def test_different_ctest_linker_rejects(self):
         self.inventory["tests"][0]["command"][-1] = "-fsanitize=none"
         with self.assertRaisesRegex(ValueError, "linker differs"):
+            self.verify_producer()
+
+    def test_missing_managed_command_rejects(self):
+        self.inventory["tests"].pop()
+        with self.assertRaisesRegex(ValueError, "guest_process_managed"):
+            self.verify_producer()
+
+    def test_cannot_downgrade_managed_layout(self):
+        self.inventory["tests"][1]["command"].pop(3)
+        with self.assertRaisesRegex(ValueError, "native CTest"):
             self.verify_producer()
 
     def test_host_owner_failure_propagates(self):

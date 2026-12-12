@@ -514,3 +514,31 @@ No target result or stale summary can substitute for it. See the
 [A1.CPU.1 CPU-D9 record](../../docs/research/application-workloads/a1-cpu1/README.md)
 for the exact instruction claim, restrictions, reviewed-transition candidates and
 current missing evidence. This does not qualify zlib workload execution.
+
+## Bounded checked workspace observations
+
+`workspace/checked` uses the ordinary fixture build, selected-root lift, native
+baseline/O2 build and process owner. `tests/support/workspace.cpp` accepts a workspace
+RVA, a WSI1 input file and a lifecycle JSONL output path. WSI1 contains a four-byte
+magic, little-endian record count (1–16), then unique u32 case IDs and exactly 11,184
+bytes per case. All input is checked before instance creation. WSV1 retains one
+ordered ASCII record per case: ID, full 64-bit return in hexadecimal, exact initialized
+bytes and complete readback in hexadecimal. The separate receipt records descriptor
+rows and checked-entry/copy/teardown statuses. `workspace.py` validates both artifacts
+and process retirement before ordinary exact stdout/stderr comparison can pass.
+
+Each native variant also executes address, permission, association and retirement
+controls in fresh owned processes. The terminal guard control retains its signal and
+confirmed process termination; it cannot count as a semantic success. The ordinary
+Wine fixture captures both PE configurations. A specialization of the existing native
+Windows Job observer adds independent Windows x64 capture in `windows-integer-reference`;
+`regression-gate` joins it to the same PE/corpus and rejects missing or conflicting
+producer/cleanup facts. No runner job, dedicated macOS campaign or instruction claim
+is added. The linked assembly shape is checked during fixture construction.
+
+`workspace.a1_inputs()` reconstructs the frozen A1 corpus through its existing owner
+and checks its identity and complete payload hashes. `workspace.a1_wire()` serializes
+actual accepted readback into the unchanged 11,195-byte A1V1 records, projecting the
+architectural return to low 32 bits. It never computes the checksum and independently
+requires preservation of the final reserved byte. This prepares the A1.2 adapter;
+it does not execute or qualify zlib. See the [candidate and handoff](../../docs/research/application-workloads/a1-exec1/README.md).

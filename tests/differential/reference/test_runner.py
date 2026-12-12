@@ -18,9 +18,13 @@ import docker_wine
 import execution_retirement
 import lifecycle
 from protocol import Capture, READY, STREAM_LIMIT, decode
+import provider_pair
 import run
 import fixture_images
 from termination import observe
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "integration"))
+from process_inventory import SOURCES as PROCESS_SOURCES
 
 
 class CaptureTests(unittest.TestCase):
@@ -214,7 +218,7 @@ class RetirementReferenceTests(unittest.TestCase):
         self.fixture = b"synthetic native fixture; these controls do not execute guest code"
         repository = Path(__file__).resolve().parents[3]
         self.sources = {name: run.sha256((repository / name).read_bytes())
-                        for name in execution_retirement.NATIVE_SOURCES}
+                        for name in (*execution_retirement.NATIVE_SOURCES, *PROCESS_SOURCES)}
         self.facts = dict(schema_version=1, references={}, fixture_sha256=run.sha256(self.fixture),
                           sources={Path(name).name: value for name, value in self.sources.items()
                                    if name.startswith("tests/fixtures/")},
@@ -234,11 +238,15 @@ class RetirementReferenceTests(unittest.TestCase):
 
     def observe(self, response):
         output = self.directory / "observations"
+        environment = dict(host="test only")
         with (patch.object(execution_retirement, "launch", side_effect=response),
-              patch.object(execution_retirement, "environment", return_value=dict(host="test only")),
+              patch.object(provider_pair, "environment", return_value=environment) as injected,
               contextlib.redirect_stdout(io.StringIO())):
             execution_retirement.observe(self.directory, output, "scripted-wine")
-        return json.loads((output / "execution-retirement-wine.json").read_bytes())
+        injected.assert_called_once_with("scripted-wine")
+        report = json.loads((output / "execution-retirement-wine.json").read_bytes())
+        self.assertEqual(report["environment"], environment)
+        return report
 
     def test_capture_retains_actual_values_without_claiming_comparison(self):
         def response(pe, args, wine, **kwargs):

@@ -1,0 +1,9 @@
+{
+  "archive": "hosted-receipts.tar.xz",
+  "sha256": "04b552feb31adcfdcccca50628f705afacc86db05c7d764e03b66453b22bc750",
+  "bytes": 9255304,
+  "members": 5594,
+  "input_bytes": 324532681,
+  "archive_wall_seconds": 55.151,
+  "file_manifest_verified": true
+}

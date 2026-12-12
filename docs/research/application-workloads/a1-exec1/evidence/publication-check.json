@@ -1,0 +1,158 @@
+{
+  "checked_at": "2026-12-11 02:59:17 UTC",
+  "main": {
+    "sha": "d180526b10b5eab2ec470d9bc9688802b03aa2af"
+  },
+  "pulls": [
+    {
+      "number": 105,
+      "title": "TOOL.2a: freeze native JUnit reader behavioral corpus",
+      "draft": true,
+      "head": "8685416e291381b4e0bbdeabf8fe1ed751860cce",
+      "branch": "tool/2a-native-junit-corpus",
+      "base": "d180526b10b5eab2ec470d9bc9688802b03aa2af"
+    }
+  ],
+  "runs": [
+    {
+      "id": 48698044230,
+      "branch": "tool/2a-native-junit-corpus",
+      "head": "ef197bb117e78562776982f338bdd492f5a0b7b1",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48695469711,
+      "branch": "main",
+      "head": "d180526b10b5eab2ec470d9bc9688802b03aa2af",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48689473589,
+      "branch": "tool/1-shared-scalar-offline",
+      "head": "c9402d3d08b2e9d44e6dd66a5faae5cc337dd8d6",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48685094788,
+      "branch": "codex/a1-cpu1-imul32rri",
+      "head": "ba5ef219f5344266fa62675b62f8e6370e04f00a",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48674157093,
+      "branch": "main",
+      "head": "cc558b9006bb65249f23e8e842377638cc35475d",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48670917855,
+      "branch": "tool/1-shared-scalar-offline",
+      "head": "603c2f3eabc6cda8c52c3e2d79e8d2894f404bdd",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48664189074,
+      "branch": "codex/a1-1-zlib-inventory",
+      "head": "c54c653cc06683ab42ba9f755bac275e6065c0e9",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48649462232,
+      "branch": "main",
+      "head": "67db398bc3939d45ea206eb7a12df852a5bb76f8",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48629001790,
+      "branch": "codex/build-0d3-owner-closure",
+      "head": "754a5eafc2184eb171c93c915e2833afbe7a75ce",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48597154527,
+      "branch": "research/int2-architecture-convergence",
+      "head": "2c50751c5214f7800e12e6f506407cbba3b56da2",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48597083764,
+      "branch": "main",
+      "head": "92f28a49d9c745d36f3628e314206398add555e1",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48582123207,
+      "branch": "codex/build-0d3-owner-closure",
+      "head": "77e190165c2fd0dde1b921a60917441f9497885a",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48565946312,
+      "branch": "codex/build-0d3-owner-closure",
+      "head": "c08443b6c6a1408dc38dcc30eb1bb06318019f6f",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48560971840,
+      "branch": "main",
+      "head": "14c470735f4421f6de1149c8076a51a7138435c7",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48547316321,
+      "branch": "research/build-0d2-f1-48538871675",
+      "head": "48d5aa3a612386f52227b4b5cd6484997eaa387f",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48538871675,
+      "branch": "codex/build-0d-compilation-validation",
+      "head": "7f8601270e6b475f408456155b251c8c3323566e",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48532833683,
+      "branch": "research/build-0d-native-48457315159",
+      "head": "b0de8a7b32d48302b0f76f7c045f2f7908f84525",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48464197662,
+      "branch": "codex/build-0d-compilation-validation",
+      "head": "81d4b1e0b17845429a0c382af11793e32cc13806",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48457315159,
+      "branch": "codex/build-0d-compilation-validation",
+      "head": "fc8393d1fdfb6c5a9d68abf99c9e5d41f1e18184",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 48438425888,
+      "branch": "research/int2-architecture-convergence",
+      "head": "7cb1e9955ec6f9628ca6daabf4b7db0a3bc9edbf",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ]
+}

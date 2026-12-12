@@ -1,0 +1,131 @@
+{
+  "archived_evidence_sha256": "5819bfe0c75ad4efb7775cd56fabdf3a8ad32cb2c8479f496d67476b75d9080f",
+  "producer": "fba52ff3f6cf525c5937898db81709b2ebe24482",
+  "output": "/Users/runner/work/_temp/shared-scalar",
+  "target": "arm64-apple-macosx11.0.0",
+  "sdk": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+  "sources": {
+    "docs/research/shared-scalar-memory/fixtures/atomic-access.ll": "678b52c2c9410254c5cb8d6106bf4d291fb8b2e83408fc94eda02cd1e54cde56",
+    "docs/research/shared-scalar-memory/fixtures/helpers.cpp": "698e493609ed7edb9400f2f68493c4c6f02bd415b8bc369ec110b0a8c623b57d",
+    "docs/research/shared-scalar-memory/fixtures/helpers.h": "56d610542f1ce3ce576ef2ef202a0a1d5f810bb4c32138357c08a2a1bc45dd65",
+    "docs/research/shared-scalar-memory/fixtures/native.cpp": "067ef47cec4886437b63c7b021582494d8d341925f693c789e897b7b501cc58a",
+    "docs/research/shared-scalar-memory/fixtures/optimization.ll": "0ffd24f4c2745650f5b29b71a6fcf13035c8117975eca91f5303cc3543705e83"
+  },
+  "tools": {
+    "clang++": {
+      "path": "/Users/runner/work/_temp/forge-llvm/bin/clang++",
+      "sha256": "a22ab66d53cf70dfee8544eabdeb36f075bf942861cb8d59f98a3fadc7a65c26"
+    },
+    "opt": {
+      "path": "/Users/runner/work/_temp/forge-llvm/bin/opt",
+      "sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae"
+    },
+    "llc": {
+      "path": "/Users/runner/work/_temp/forge-llvm/bin/llc",
+      "sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411"
+    },
+    "link-driver": {
+      "path": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+      "sha256": "d2e4bf622758eee1bf7267c060497fb2c41e098d37b0fca8be73898dc7e14eda"
+    },
+    "linker": {
+      "path": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "sha256": "e412b9f2af31b1567a9eabc28f553a8f1cf34127e2107cb39c2694cf147571a4"
+    }
+  },
+  "commands": {
+    "cxx-environment": [
+      "/Users/runner/work/_temp/forge-llvm/bin/clang++",
+      "-std=c++20",
+      "--target=arm64-apple-macosx11.0.0",
+      "-isysroot",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-dM",
+      "-E",
+      "-x",
+      "c++",
+      "-include",
+      "version",
+      "/dev/null"
+    ],
+    "O0-native-atomic-access-opt": [
+      "/Users/runner/work/_temp/forge-llvm/bin/opt",
+      "-S",
+      "-verify-each",
+      "-mtriple=arm64-apple-macosx11.0.0",
+      "-passes=verify",
+      "/Users/runner/work/_temp/shared-scalar/sources/docs/research/shared-scalar-memory/fixtures/atomic-access.ll",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/atomic-access.ll"
+    ],
+    "O0-native-atomic-access-object": [
+      "/Users/runner/work/_temp/forge-llvm/bin/llc",
+      "-O0",
+      "-mtriple=arm64-apple-macosx11.0.0",
+      "-relocation-model=pic",
+      "-filetype=obj",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/atomic-access.ll",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/atomic-access.o"
+    ],
+    "O0-native-compile": [
+      "/Users/runner/work/_temp/forge-llvm/bin/clang++",
+      "-std=c++20",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O0",
+      "--target=arm64-apple-macosx11.0.0",
+      "-isysroot",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-c",
+      "/Users/runner/work/_temp/shared-scalar/sources/docs/research/shared-scalar-memory/fixtures/native.cpp",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/native.o"
+    ],
+    "O0-helpers-compile": [
+      "/Users/runner/work/_temp/forge-llvm/bin/clang++",
+      "-std=c++20",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O0",
+      "--target=arm64-apple-macosx11.0.0",
+      "-isysroot",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-c",
+      "/Users/runner/work/_temp/shared-scalar/sources/docs/research/shared-scalar-memory/fixtures/helpers.cpp",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/helpers.o"
+    ],
+    "O0-link-plan": [
+      "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+      "--target=arm64-apple-macosx11.0.0",
+      "--ld-path=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "-pthread",
+      "-isysroot",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/native.o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/helpers.o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/atomic-access.o",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/experiment",
+      "-###"
+    ],
+    "O0-link": [
+      "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+      "--target=arm64-apple-macosx11.0.0",
+      "--ld-path=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "-pthread",
+      "-isysroot",
+      "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/native.o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/helpers.o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/atomic-access.o",
+      "-o",
+      "/Users/runner/work/_temp/shared-scalar/O0/native/experiment"
+    ]
+  }
+}

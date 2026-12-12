@@ -1,0 +1,2227 @@
+{
+  "48811927002": {
+    "record": "hosted-run.json",
+    "record_sha256": "d27a94ca481f07a440e822c933e2ad90836a5b718121f51a5dcdb0c12c505e17",
+    "configuration": {
+      "release": {
+        "junit_sha256": "ffa9199f7cad7b4304c3c4bc96f041a58cb6bc2ac8e958c9a2da801ae50088e1",
+        "seconds": 36.1308,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 35.827s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "5f585569464ee1d4fe87e5e886a3df536035769dd0d1199f068864a09492eb24",
+        "seconds": 56.9505,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 56.800s"
+        ],
+        "managed_sha256": "66784c9ef19443378a961beafbe7348865b460d4efb6af7aba27e6da28d40f0a",
+        "managed_seconds": 25.49316491600007,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 0.956217
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.258169
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.276592
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.120111
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.219669
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.280794
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.126835
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 0.851538
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.953237
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 0.971776
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.19842266599948744,
+          "total_seconds": 0.612577999999985
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 1.148476,
+            "median": 0.036891,
+            "max": 0.068896
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.538235,
+            "median": 0.017351,
+            "max": 0.032045
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 1.779655,
+            "median": 0.030054,
+            "max": 0.049384
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 7.589713,
+            "median": 0.122694,
+            "max": 0.183338
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 0.924179,
+            "median": 0.013694,
+            "max": 0.053976
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.034681,
+            "median": 0.031083,
+            "max": 0.084018
+          }
+        },
+        "setup_seconds": 0.1748295830002462,
+        "new_form_commands_seconds": 6.024002,
+        "outside_recorder_seconds": 31.457335,
+        "non_group_capture_seconds": 12.478226
+      }
+    },
+    "producer": "319ea9974a5feb46f14c8810a38c6c0ffb0b45b2",
+    "owner_run": "48811927002-1-319ea9974a5feb46f14c8810a38c6c0ffb0b45b2"
+  },
+  "48836006383": {
+    "record": "hosted-second-run.json",
+    "record_sha256": "fe39f10ece99b9044a0322f12e742819a64f8e87990672d00d68acc72418acc3",
+    "configuration": {
+      "release": {
+        "junit_sha256": "7d1f767450f3df37b81f34774b1f129e22b9e48ea3085ea87504a2b0d9373b7b",
+        "seconds": 22.4281,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 22.194s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "1184f724e9265ff4684452d7d70a45771a05ba5d698b037c9a55af22a3957426",
+        "seconds": 71.7294,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 71.543s"
+        ],
+        "managed_sha256": "9c6d03028a4a01c9f9d4052fdfd02e34208ee79ec1001c4c960cb712c7c6a819",
+        "managed_seconds": 35.17136750000009,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.289069
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.344645
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.694643
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.367714
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.488864
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.962472
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.669799
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.073455
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.56773
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.845224
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.43611175099999855,
+          "total_seconds": 1.390429667000035
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 1.36584,
+            "median": 0.04693,
+            "max": 0.076595
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.743438,
+            "median": 0.024901,
+            "max": 0.056524
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.409627,
+            "median": 0.040195,
+            "max": 0.081591
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 10.40465,
+            "median": 0.16615,
+            "max": 0.418121
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 1.132007,
+            "median": 0.016231,
+            "max": 0.154002
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.248052,
+            "median": 0.040686,
+            "max": 0.079825
+          }
+        },
+        "setup_seconds": 0.2508193339997433,
+        "new_form_commands_seconds": 8.183492,
+        "outside_recorder_seconds": 36.558032,
+        "non_group_capture_seconds": 17.867752
+      },
+      "sanitize": {
+        "junit_sha256": "fb7db97864307374d7a531bccce9c018087456edaeb80b4dcafcc8668474d0e3",
+        "seconds": 120.02,
+        "status": "fail",
+        "failure": true,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect"
+        ],
+        "terminal": [],
+        "managed_sha256": "b53dadd21765a3557865b2bcacd0d0d2c4b214b25610bd23c007a34a28f2dc24",
+        "managed_seconds": 46.79463137500011,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.807137
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 3.597647
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.813411
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.690318
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.740929
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.620975
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.97313
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.57723
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 3.202011
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.540887
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.2203192059992034,
+          "total_seconds": 0.630226458000152
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 5.930182,
+            "median": 0.201487,
+            "max": 0.350993
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.759206,
+            "median": 0.023123,
+            "max": 0.055661
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.225607,
+            "median": 0.034259,
+            "max": 0.129598
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 10.773146,
+            "median": 0.185083,
+            "max": 0.324998
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 9.83949,
+            "median": 0.170912,
+            "max": 0.361149
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.036043,
+            "median": 0.036226,
+            "max": 0.068601
+          }
+        },
+        "setup_seconds": 0.5922120410000389,
+        "new_form_commands_seconds": 18.838764,
+        "outside_recorder_seconds": 73.225369,
+        "non_group_capture_seconds": 16.230956
+      }
+    },
+    "producer": "1c52b9ce3efd6f0f3d2df3743833ad25a6b64076",
+    "owner_run": "48836006383-1-1c52b9ce3efd6f0f3d2df3743833ad25a6b64076"
+  },
+  "48860423553": {
+    "record": "hosted-third-run.json",
+    "record_sha256": "ac59bcdad16ab14ccaa702e0058a5df4569086ed9345cb5770f02038c306997c",
+    "configuration": {
+      "release": {
+        "junit_sha256": "5ecd5697cb757a772809462f4f7e664c93326cecb6f67b9e280345220c09e94f",
+        "seconds": 20.1402,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 19.992s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "c57a25e3274b54a80b36ff05ae437a8ef544edcf1bbdf194e520722491523242",
+        "seconds": 60.1439,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 59.929s"
+        ],
+        "managed_sha256": "973a5add0c983ebc19b1888929417e765b9352fe2e4ccadcee426a6b0ad31503",
+        "managed_seconds": 27.279824541999915,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.213378
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.713724
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.694546
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.466187
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.35081
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.226233
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.283337
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.084084
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.477846
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 0.889791
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.19444387699945764,
+          "total_seconds": 0.5783326670000406
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 1.176629,
+            "median": 0.037883,
+            "max": 0.078177
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.632212,
+            "median": 0.019772,
+            "max": 0.034309
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.076915,
+            "median": 0.033092,
+            "max": 0.080011
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 8.465609,
+            "median": 0.128157,
+            "max": 0.271589
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 0.879423,
+            "median": 0.01441,
+            "max": 0.032049
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.169147,
+            "median": 0.03644,
+            "max": 0.11738
+          }
+        },
+        "setup_seconds": 0.1610455410002487,
+        "new_form_commands_seconds": 7.021113,
+        "outside_recorder_seconds": 32.864075,
+        "non_group_capture_seconds": 12.879889
+      },
+      "sanitize": {
+        "junit_sha256": "4c1c0ee4604ec77e258360ff1f9664d8f7507d8130c72de570eaa73735982c5a",
+        "seconds": 103.375,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 103.216s"
+        ],
+        "managed_sha256": "80a82e27b5c5d0933db756c6cb3d0c9ce4d60e4f34f77ed0120d93a125aec843",
+        "managed_seconds": 44.06046487499998,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 2.240232
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 5.046248
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.431044
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.355327
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.345796
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.052076
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.815385
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 2.250198
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 4.669692
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 2.658717
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.13416954100034673,
+          "total_seconds": 0.44185795800012784
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 5.608839,
+            "median": 0.188028,
+            "max": 0.35521
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.695662,
+            "median": 0.022041,
+            "max": 0.048608
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.049406,
+            "median": 0.032566,
+            "max": 0.07597
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 10.946338,
+            "median": 0.169321,
+            "max": 0.493952
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 9.486957,
+            "median": 0.161536,
+            "max": 0.278564
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.077513,
+            "median": 0.034625,
+            "max": 0.079479
+          }
+        },
+        "setup_seconds": 0.531897249999929,
+        "new_form_commands_seconds": 12.999629,
+        "outside_recorder_seconds": 59.314535,
+        "non_group_capture_seconds": 14.19575
+      }
+    },
+    "producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+    "owner_run": "48860423553-1-290427658748eb547a7c3d1cd7c9d675f8d0250a"
+  },
+  "48877853344": {
+    "record": "fourth-hosted-run.json",
+    "record_sha256": "bd53f780639f29977f32aa09919876bce38163146ea6e4a48ba123c4e7299e12",
+    "configuration": {
+      "release": {
+        "junit_sha256": "a811152891246738ad5d63d9b9b0eab1423d69bd45690dd409d91093be505a13",
+        "seconds": 32.5053,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 32.134s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "885babf35a4d4d298c859363ccafb61fe312220001466277dfe7045b64343336",
+        "seconds": 38.2452,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 38.139s"
+        ],
+        "managed_sha256": "2c1af8cfea074ec2d778cc7bc4dfc39f89793ffe51d38138e01d0fcb7b1bff60",
+        "managed_seconds": 17.488734042000033,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 0.562388
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.280199
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 0.887796
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 0.880066
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 0.840332
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 0.867445
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 0.852699
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 0.709177
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.211492
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 0.735122
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.13357099600034417,
+          "total_seconds": 0.449463250000008
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 0.828318,
+            "median": 0.026844,
+            "max": 0.049096
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.399022,
+            "median": 0.012926,
+            "max": 0.019435
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 1.323032,
+            "median": 0.020974,
+            "max": 0.053222
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 5.125459,
+            "median": 0.083158,
+            "max": 0.149238
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 0.548196,
+            "median": 0.008338,
+            "max": 0.023409
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 0.602688,
+            "median": 0.019868,
+            "max": 0.028793
+          }
+        },
+        "setup_seconds": 0.1357969169998796,
+        "new_form_commands_seconds": 4.328337,
+        "outside_recorder_seconds": 20.756466,
+        "non_group_capture_seconds": 8.66202
+      },
+      "sanitize": {
+        "junit_sha256": "d5da91733221f901e526148bce8369b7bf984c4a04e99b6aba8af38b4b4fb5f8",
+        "seconds": 76.4047,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 76.263s"
+        ],
+        "managed_sha256": "875b7f2a43bf80ae39ce91667157e50020aa8fe9736af60df82b191f0d5c5e25",
+        "managed_seconds": 26.452836040999955,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.459122
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.328348
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.835261
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.758081
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.754456
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.894839
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.760395
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.149299
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.328423
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.244132
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.07609466900021289,
+          "total_seconds": 0.3052028329998393
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 3.534659,
+            "median": 0.118046,
+            "max": 0.168748
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.41674,
+            "median": 0.013697,
+            "max": 0.025576
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 1.195432,
+            "median": 0.020057,
+            "max": 0.029835
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 5.939235,
+            "median": 0.100894,
+            "max": 0.130013
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 5.847551,
+            "median": 0.100396,
+            "max": 0.129892
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 0.578741,
+            "median": 0.019193,
+            "max": 0.029873
+          }
+        },
+        "setup_seconds": 0.2975689169998077,
+        "new_form_commands_seconds": 9.003033,
+        "outside_recorder_seconds": 49.951864,
+        "non_group_capture_seconds": 8.940479
+      }
+    },
+    "producer": "28aba557c6a698d7d8940e580544a0a6fefa8b88",
+    "owner_run": "48877853344-1-28aba557c6a698d7d8940e580544a0a6fefa8b88"
+  },
+  "48769735687": {
+    "record": "hosted-run.json",
+    "record_sha256": "d5da3ad44c552b1d45a4155ef4cacfae99ae3b532dcd2d69d562547660cada00",
+    "configuration": {
+      "release": {
+        "junit_sha256": "ef5cec054bf9cf5ab37d38295d432595fe111d3420097ff76b2a5422d246c093",
+        "seconds": 25.0057,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 24.646s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "22b48e8947538d32f8f6190e8a8e6d48482d690846d686b94d4ba9920965d2d4",
+        "seconds": 49.379,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 49.134s"
+        ],
+        "managed_sha256": "f78a67485b1cfbd501ea540af95312dcd9a54c988ce4eec984aeed12b6f26e74",
+        "managed_seconds": 11.12054575000002,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 0.975706
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.804833
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.01237
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.02008
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 0.805921
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 17,
+        "reference_cost": {
+          "reference_execution_seconds": 0.13528937399951246,
+          "total_seconds": 0.43365945899995495
+        },
+        "group_phases": {
+          "translation": {
+            "n": 14,
+            "seconds": 0.600906,
+            "median": 0.043758,
+            "max": 0.051581
+          },
+          "baseline-verification": {
+            "n": 14,
+            "seconds": 0.281842,
+            "median": 0.019517,
+            "max": 0.026274
+          },
+          "native-object": {
+            "n": 28,
+            "seconds": 1.009693,
+            "median": 0.036804,
+            "max": 0.050748
+          },
+          "native-link": {
+            "n": 28,
+            "seconds": 3.806196,
+            "median": 0.138067,
+            "max": 0.179704
+          },
+          "execution": {
+            "n": 28,
+            "seconds": 0.424768,
+            "median": 0.013998,
+            "max": 0.028542
+          },
+          "optimization": {
+            "n": 14,
+            "seconds": 0.495506,
+            "median": 0.035368,
+            "max": 0.048806
+          }
+        },
+        "setup_seconds": 0.14536841699987235,
+        "new_form_commands_seconds": 0,
+        "outside_recorder_seconds": 38.258454,
+        "non_group_capture_seconds": 4.501635
+      },
+      "sanitize": {
+        "junit_sha256": "3d5d805cd2643ab7ea069250218cf5b3e891ad0a3983bb212c00e98914ada0c8",
+        "seconds": 76.1033,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 75.947s"
+        ],
+        "managed_sha256": "5215970f6c5caf1000f6ce78c6d4ecf7e62ed83136067a9b14b01616a207f60b",
+        "managed_seconds": 14.070489749999979,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.546555
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 3.062066
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.517879
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.709635
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.502245
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 17,
+        "reference_cost": {
+          "reference_execution_seconds": 0.07183466700030294,
+          "total_seconds": 0.24212066600011894
+        },
+        "group_phases": {
+          "translation": {
+            "n": 14,
+            "seconds": 2.051069,
+            "median": 0.141809,
+            "max": 0.212751
+          },
+          "baseline-verification": {
+            "n": 14,
+            "seconds": 0.229092,
+            "median": 0.016209,
+            "max": 0.022204
+          },
+          "native-object": {
+            "n": 28,
+            "seconds": 0.695144,
+            "median": 0.024013,
+            "max": 0.039793
+          },
+          "native-link": {
+            "n": 28,
+            "seconds": 3.633675,
+            "median": 0.129175,
+            "max": 0.156588
+          },
+          "execution": {
+            "n": 28,
+            "seconds": 3.375064,
+            "median": 0.119045,
+            "max": 0.142452
+          },
+          "optimization": {
+            "n": 14,
+            "seconds": 0.354335,
+            "median": 0.02462,
+            "max": 0.032183
+          }
+        },
+        "setup_seconds": 0.3779046669997115,
+        "new_form_commands_seconds": 0,
+        "outside_recorder_seconds": 62.03281,
+        "non_group_capture_seconds": 3.732111
+      }
+    },
+    "producer": "a222a16aa2de4c3e7081841e8fe79a6a4ad44959",
+    "owner_run": "48769735687-1-a222a16aa2de4c3e7081841e8fe79a6a4ad44959"
+  },
+  "48811671507": {
+    "record": "second-hosted-run.json",
+    "record_sha256": "f8b729be176f36722246a12031f5e8b60b5c03b40c0ddaa8e341c48815fc07f0",
+    "configuration": {
+      "release": {
+        "junit_sha256": "842bdde8c0a1c275db0151e836274574688c1e39e1f39962c3f85434a3e2a287",
+        "seconds": 24.4967,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 24.286s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "5fbc9717e6d87d0c94253f4de3c56a4c8713acd23d18329ea5afd07e8088b723",
+        "seconds": 41.938,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 41.711s"
+        ],
+        "managed_sha256": "1d768486759e4cf9c9dfea1b8ec8fb65f6b59ed29b2e346e4d043c49e9938bae",
+        "managed_seconds": 8.332233874999929,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 0.693221
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.452035
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 0.741016
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 1.347895
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 0.729749
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 17,
+        "reference_cost": {
+          "reference_execution_seconds": 0.10834250200082352,
+          "total_seconds": 0.4063982920001763
+        },
+        "group_phases": {
+          "translation": {
+            "n": 14,
+            "seconds": 0.428892,
+            "median": 0.030463,
+            "max": 0.040154
+          },
+          "baseline-verification": {
+            "n": 14,
+            "seconds": 0.231397,
+            "median": 0.015263,
+            "max": 0.022614
+          },
+          "native-object": {
+            "n": 28,
+            "seconds": 0.7371,
+            "median": 0.025462,
+            "max": 0.050198
+          },
+          "native-link": {
+            "n": 28,
+            "seconds": 2.874898,
+            "median": 0.101231,
+            "max": 0.125088
+          },
+          "execution": {
+            "n": 28,
+            "seconds": 0.334529,
+            "median": 0.010769,
+            "max": 0.026744
+          },
+          "optimization": {
+            "n": 14,
+            "seconds": 0.3571,
+            "median": 0.026631,
+            "max": 0.031898
+          }
+        },
+        "setup_seconds": 0.16822783299994626,
+        "new_form_commands_seconds": 0,
+        "outside_recorder_seconds": 33.605766,
+        "non_group_capture_seconds": 3.368318
+      },
+      "sanitize": {
+        "junit_sha256": "819936d41a617a4a5e7168ff39c136854d1751b71a7e4236c23855e20c5aba6b",
+        "seconds": 90.5065,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 90.290s"
+        ],
+        "managed_sha256": "44e148d8ab779935419f66f71da47675b811816c571a1183c36eb99573b71fd0",
+        "managed_seconds": 18.166144166999857,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.850657
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 3.650113
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.965876
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 3.787407
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.733521
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 17,
+        "reference_cost": {
+          "reference_execution_seconds": 0.11699191599973346,
+          "total_seconds": 0.4469581250000374
+        },
+        "group_phases": {
+          "translation": {
+            "n": 14,
+            "seconds": 2.50926,
+            "median": 0.174915,
+            "max": 0.238249
+          },
+          "baseline-verification": {
+            "n": 14,
+            "seconds": 0.263867,
+            "median": 0.019431,
+            "max": 0.026313
+          },
+          "native-object": {
+            "n": 28,
+            "seconds": 0.90335,
+            "median": 0.02933,
+            "max": 0.062789
+          },
+          "native-link": {
+            "n": 28,
+            "seconds": 4.530256,
+            "median": 0.156665,
+            "max": 0.219294
+          },
+          "execution": {
+            "n": 28,
+            "seconds": 4.348153,
+            "median": 0.15745,
+            "max": 0.19131
+          },
+          "optimization": {
+            "n": 14,
+            "seconds": 0.432688,
+            "median": 0.031608,
+            "max": 0.041003
+          }
+        },
+        "setup_seconds": 0.5454569590001483,
+        "new_form_commands_seconds": 0,
+        "outside_recorder_seconds": 72.340356,
+        "non_group_capture_seconds": 5.17857
+      }
+    },
+    "producer": "3a3f9b46430d4fd0b3c2b1d9193cea5ddd3d2065",
+    "owner_run": "48811671507-1-3a3f9b46430d4fd0b3c2b1d9193cea5ddd3d2065"
+  },
+  "48826002312": {
+    "record": "third-hosted-run.json",
+    "record_sha256": "ced471d45bde8c4f2c40457f3a87d507953dc6684c42e27438861a2490ff5e23",
+    "configuration": {
+      "release": {
+        "junit_sha256": "5fc1cf2a21f40880b8a891ed54eb48f03277202351e1378a62e5c399965e4f29",
+        "seconds": 22.2864,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 22.091s"
+        ]
+      }
+    },
+    "producer": "1da74f031d48a856d1e0f5870c08b13732402725"
+  },
+  "48892092174": {
+    "record": "fifth-hosted-run.json",
+    "record_sha256": "b985ca8f60a302e817dd924e0b54d3f36e291a38b944356fe55ed680dd603ddd",
+    "configuration": {
+      "release": {
+        "junit_sha256": "0e8960aaf36be06ace1f84758b55563480aedea343184cb3a7787a02abf5f06f",
+        "seconds": 21.2723,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 21.102s"
+        ]
+      },
+      "dev": {
+        "junit_sha256": "5642a8a001463c109875c8989a6cb6a9af4df79e38d8c837ac4aa19a43c119a1",
+        "seconds": 72.2965,
+        "status": "run",
+        "failure": false,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect",
+          "test_writable_code_is_not_emitted"
+        ],
+        "terminal": [
+          "Ran 28 tests in 72.130s"
+        ],
+        "managed_sha256": "35f0d6ba4a99c9ee4b8db6111f78bb9f06c9d9dfbde40b2230c20ff572a6a75c",
+        "managed_seconds": 31.72002012500002,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.019801
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.65969
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.601328
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.625441
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.520215
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.806986
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 1.763626
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 1.077625
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 2.186209
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 1.525501
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.2706627080008275,
+          "total_seconds": 0.7509562920001827
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 1.405504,
+            "median": 0.049162,
+            "max": 0.077097
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.815747,
+            "median": 0.024393,
+            "max": 0.063688
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.405752,
+            "median": 0.038678,
+            "max": 0.106061
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 10.007312,
+            "median": 0.168066,
+            "max": 0.262041
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 1.040673,
+            "median": 0.016877,
+            "max": 0.034177
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.111433,
+            "median": 0.036477,
+            "max": 0.052159
+          }
+        },
+        "setup_seconds": 0.21438575000024684,
+        "new_form_commands_seconds": 8.317595,
+        "outside_recorder_seconds": 40.57648,
+        "non_group_capture_seconds": 14.933599
+      },
+      "sanitize": {
+        "junit_sha256": "5205b9ca368ab5e07bb0c36fd510c14fcc125fd0c5eefe7f1c6f478b6e49e214",
+        "seconds": 120.035,
+        "status": "fail",
+        "failure": true,
+        "visible_methods": [
+          "test_app_type_argument",
+          "test_app_type_fatal_routes",
+          "test_atomic_access_contract",
+          "test_atomic_backing_alignment",
+          "test_bounded_table_calls",
+          "test_cmp16mi_read_boundaries",
+          "test_critical_section_checkpoints",
+          "test_dynamic_memcpy",
+          "test_generalized_service_abi",
+          "test_header_entry",
+          "test_import_tail_activation",
+          "test_memory_event_qualification",
+          "test_native_fault_retirement",
+          "test_persistent_cursor_occurrences",
+          "test_pointer_service_and_fault_order",
+          "test_rebased_writable_alias",
+          "test_repeated_store_after_void_service",
+          "test_repeated_store_partial_fault",
+          "test_repeated_store_zero_count",
+          "test_return_slot_continuations",
+          "test_scalar_crosses_image_intervals",
+          "test_scalar_faults",
+          "test_scalar_stack_boundaries",
+          "test_stack_guard_and_service_failures",
+          "test_store_then_faulting_load",
+          "test_tail_transfers",
+          "test_virtual_protect"
+        ],
+        "terminal": [],
+        "managed_sha256": "8e4595053661eda241c02b31004bcb4d978674bf457b52fcadb75ebe04d26d68",
+        "managed_seconds": 49.083337375000156,
+        "complete": true,
+        "families": {
+          "crossing-rejection": {
+            "groups": 2,
+            "observations": 10,
+            "commands": 18,
+            "seconds": 1.742138
+          },
+          "exact-width": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 4.816641
+          },
+          "memory-and32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.517558
+          },
+          "memory-cmp32mi": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.765023
+          },
+          "memory-cmp32mr": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 2.629069
+          },
+          "memory-cmp64mi32": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 3.419517
+          },
+          "memory-or32rm": {
+            "groups": 3,
+            "observations": 26,
+            "commands": 27,
+            "seconds": 4.71011
+          },
+          "prior-store": {
+            "groups": 2,
+            "observations": 20,
+            "commands": 18,
+            "seconds": 2.647602
+          },
+          "rep-progress": {
+            "groups": 4,
+            "observations": 16,
+            "commands": 36,
+            "seconds": 5.504526
+          },
+          "scalar-faults": {
+            "groups": 2,
+            "observations": 14,
+            "commands": 18,
+            "seconds": 2.42905
+          }
+        },
+        "reference": "passed",
+        "reference_cases": 31,
+        "reference_cost": {
+          "reference_execution_seconds": 0.32176245799951175,
+          "total_seconds": 0.8985685420000209
+        },
+        "group_phases": {
+          "translation": {
+            "n": 29,
+            "seconds": 5.955228,
+            "median": 0.2038,
+            "max": 0.299985
+          },
+          "baseline-verification": {
+            "n": 29,
+            "seconds": 0.773531,
+            "median": 0.023625,
+            "max": 0.060356
+          },
+          "native-object": {
+            "n": 58,
+            "seconds": 2.226498,
+            "median": 0.035977,
+            "max": 0.07067
+          },
+          "native-link": {
+            "n": 58,
+            "seconds": 11.954089,
+            "median": 0.183629,
+            "max": 0.521586
+          },
+          "execution": {
+            "n": 58,
+            "seconds": 11.034684,
+            "median": 0.179398,
+            "max": 0.361658
+          },
+          "optimization": {
+            "n": 29,
+            "seconds": 1.237204,
+            "median": 0.040799,
+            "max": 0.103878
+          }
+        },
+        "setup_seconds": 0.6645058740000422,
+        "new_form_commands_seconds": 16.041276,
+        "outside_recorder_seconds": 70.951663,
+        "non_group_capture_seconds": 15.902104
+      }
+    },
+    "producer": "a66d5a486ebdea96298818480818c5423e80acfa",
+    "owner_run": "48892092174-1-a66d5a486ebdea96298818480818c5423e80acfa"
+  }
+}

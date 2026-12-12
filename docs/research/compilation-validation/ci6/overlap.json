@@ -1,0 +1,235 @@
+[
+  {
+    "run": 48836006383,
+    "job_id": 150165952463,
+    "role": "macos-dev",
+    "producer": "1c52b9ce3efd6f0f3d2df3743833ad25a6b64076",
+    "workers": "2026-12-11T17:31:50.8340930Z   CTEST_PARALLEL_LEVEL: 3",
+    "events": [
+      "2026-12-11T17:51:44.5354050Z       Start 78: native_console",
+      "2026-12-11T17:52:39.6034780Z       Start 80: guest_image",
+      "2026-12-11T17:53:18.3844590Z       Start 86: guest_process",
+      "2026-12-11T17:53:48.3284410Z 83/86 Test #80: guest_image ............................   Passed   68.73 sec",
+      "2026-12-11T17:54:19.1154080Z 84/86 Test #78: native_console .........................   Passed  154.59 sec",
+      "2026-12-11T17:54:30.1178760Z 85/86 Test #86: guest_process ..........................   Passed   71.73 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48836006383,
+    "job_id": 150165952522,
+    "role": "macos-sanitize",
+    "producer": "1c52b9ce3efd6f0f3d2df3743833ad25a6b64076",
+    "workers": "2026-12-11T17:36:30.0650780Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T17:57:46.8934890Z       Start 84: guest_service_abi",
+      "2026-12-11T17:58:08.7123630Z       Start 86: guest_process",
+      "2026-12-11T17:58:09.2079730Z 82/86 Test #84: guest_service_abi ......................   Passed   22.33 sec",
+      "2026-12-11T18:00:08.7065440Z sh: /bin/ps: Operation not permitted",
+      "2026-12-11T18:00:08.7146840Z 83/86 Test #86: guest_process ..........................***Timeout 120.02 sec"
+    ],
+    "visible_methods": [
+      "test_app_type_argument",
+      "test_app_type_fatal_routes",
+      "test_atomic_access_contract",
+      "test_atomic_backing_alignment",
+      "test_bounded_table_calls",
+      "test_cmp16mi_read_boundaries",
+      "test_critical_section_checkpoints",
+      "test_dynamic_memcpy",
+      "test_generalized_service_abi",
+      "test_header_entry",
+      "test_import_tail_activation",
+      "test_memory_event_qualification",
+      "test_native_fault_retirement",
+      "test_persistent_cursor_occurrences",
+      "test_pointer_service_and_fault_order",
+      "test_rebased_writable_alias",
+      "test_repeated_store_after_void_service",
+      "test_repeated_store_partial_fault",
+      "test_repeated_store_zero_count",
+      "test_return_slot_continuations",
+      "test_scalar_crosses_image_intervals",
+      "test_scalar_faults",
+      "test_scalar_stack_boundaries",
+      "test_stack_guard_and_service_failures",
+      "test_store_then_faulting_load",
+      "test_tail_transfers",
+      "test_virtual_protect"
+    ]
+  },
+  {
+    "run": 48860423553,
+    "job_id": 150252558780,
+    "role": "macos-sanitize",
+    "producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+    "workers": "2026-12-11T19:55:20.7762940Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T20:15:43.7761570Z       Start 85: guest_lstrlen",
+      "2026-12-11T20:15:48.5531020Z       Start 86: guest_process",
+      "2026-12-11T20:15:50.0896800Z 82/86 Test #85: guest_lstrlen ..........................   Passed    6.32 sec",
+      "2026-12-11T20:17:31.9243990Z 83/86 Test #86: guest_process ..........................   Passed  103.37 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48860423553,
+    "job_id": 150252558927,
+    "role": "macos-dev",
+    "producer": "290427658748eb547a7c3d1cd7c9d675f8d0250a",
+    "workers": "2026-12-11T19:55:14.5331540Z   CTEST_PARALLEL_LEVEL: 3",
+    "events": [
+      "2026-12-11T20:14:02.1343230Z       Start 78: native_console",
+      "2026-12-11T20:15:26.0989360Z       Start 84: guest_service_abi",
+      "2026-12-11T20:15:28.4411460Z       Start 86: guest_process",
+      "2026-12-11T20:15:34.1902180Z 83/86 Test #84: guest_service_abi ......................   Passed    8.10 sec",
+      "2026-12-11T20:15:50.7257470Z 84/86 Test #78: native_console .........................   Passed  108.59 sec",
+      "2026-12-11T20:16:28.5727900Z 85/86 Test #86: guest_process ..........................   Passed   60.14 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48877853344,
+    "job_id": 150313699275,
+    "role": "macos-dev",
+    "producer": "28aba557c6a698d7d8940e580544a0a6fefa8b88",
+    "workers": "2026-12-11T21:34:34.2691240Z   CTEST_PARALLEL_LEVEL: 3",
+    "events": [
+      "2026-12-11T21:50:40.4820500Z       Start 80: native_console",
+      "2026-12-11T21:51:12.7134230Z       Start 82: guest_image",
+      "2026-12-11T21:51:35.0340340Z       Start 88: guest_process",
+      "2026-12-11T21:51:49.4945400Z 85/88 Test #82: guest_image ............................   Passed   36.78 sec",
+      "2026-12-11T21:52:03.2439570Z 86/88 Test #80: native_console .........................   Passed   82.76 sec",
+      "2026-12-11T21:52:13.2797610Z 87/88 Test #88: guest_process ..........................   Passed   38.25 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48877853344,
+    "job_id": 150313699336,
+    "role": "macos-sanitize",
+    "producer": "28aba557c6a698d7d8940e580544a0a6fefa8b88",
+    "workers": "2026-12-11T21:33:50.6561730Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T21:50:09.4983850Z       Start 87: guest_lstrlen",
+      "2026-12-11T21:50:11.9832250Z       Start 88: guest_process",
+      "2026-12-11T21:50:13.1774050Z 84/88 Test #87: guest_lstrlen ..........................   Passed    3.68 sec",
+      "2026-12-11T21:51:28.3836400Z 85/88 Test #88: guest_process ..........................   Passed   76.40 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48892092174,
+    "job_id": 150362741867,
+    "role": "macos-dev",
+    "producer": "a66d5a486ebdea96298818480818c5423e80acfa",
+    "workers": "2026-12-11T23:05:44.5317720Z   CTEST_PARALLEL_LEVEL: 3",
+    "events": [
+      "2026-12-11T23:24:48.6653340Z       Start 80: native_console",
+      "2026-12-11T23:25:40.7835090Z       Start 82: guest_image",
+      "2026-12-11T23:26:21.7005050Z       Start 88: guest_process",
+      "2026-12-11T23:26:42.8892820Z 85/88 Test #82: guest_image ............................   Passed   62.10 sec",
+      "2026-12-11T23:27:13.4944450Z 86/88 Test #80: native_console .........................   Passed  144.83 sec",
+      "2026-12-11T23:27:33.9973810Z 87/88 Test #88: guest_process ..........................   Passed   72.30 sec"
+    ],
+    "visible_methods": []
+  },
+  {
+    "run": 48892092174,
+    "job_id": 150362741868,
+    "role": "macos-sanitize",
+    "producer": "a66d5a486ebdea96298818480818c5423e80acfa",
+    "workers": "2026-12-11T23:02:33.7107540Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T23:25:34.5427740Z       Start 87: guest_lstrlen",
+      "2026-12-11T23:25:36.4170400Z       Start 88: guest_process",
+      "2026-12-11T23:25:40.0400600Z 84/88 Test #87: guest_lstrlen ..........................   Passed    5.50 sec",
+      "2026-12-11T23:27:36.4261200Z sh: /bin/ps: Operation not permitted",
+      "2026-12-11T23:27:36.4431570Z 85/88 Test #88: guest_process ..........................***Timeout 120.03 sec"
+    ],
+    "visible_methods": [
+      "test_app_type_argument",
+      "test_app_type_fatal_routes",
+      "test_atomic_access_contract",
+      "test_atomic_backing_alignment",
+      "test_bounded_table_calls",
+      "test_cmp16mi_read_boundaries",
+      "test_critical_section_checkpoints",
+      "test_dynamic_memcpy",
+      "test_generalized_service_abi",
+      "test_header_entry",
+      "test_import_tail_activation",
+      "test_memory_event_qualification",
+      "test_native_fault_retirement",
+      "test_persistent_cursor_occurrences",
+      "test_pointer_service_and_fault_order",
+      "test_rebased_writable_alias",
+      "test_repeated_store_after_void_service",
+      "test_repeated_store_partial_fault",
+      "test_repeated_store_zero_count",
+      "test_return_slot_continuations",
+      "test_scalar_crosses_image_intervals",
+      "test_scalar_faults",
+      "test_scalar_stack_boundaries",
+      "test_stack_guard_and_service_failures",
+      "test_store_then_faulting_load",
+      "test_tail_transfers",
+      "test_virtual_protect"
+    ]
+  },
+  {
+    "run": 48888783425,
+    "job_id": 150352026507,
+    "role": "macos-sanitize",
+    "producer": "dfe64c0456ae3e9eb33f491b04e71761a03072fa",
+    "workers": "2026-12-11T22:43:44.4627870Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T23:06:40.6421740Z       Start 84: guest_service_abi",
+      "2026-12-11T23:07:02.6675410Z       Start 86: guest_process",
+      "2026-12-11T23:07:03.1803320Z 82/86 Test #84: guest_service_abi ......................   Passed   22.55 sec",
+      "2026-12-11T23:09:02.6818570Z sh: /bin/ps: Operation not permitted",
+      "2026-12-11T23:09:03.1376900Z 83/86 Test #86: guest_process ..........................***Timeout 120.48 sec"
+    ],
+    "visible_methods": [
+      "test_app_type_argument",
+      "test_app_type_fatal_routes",
+      "test_atomic_access_contract",
+      "test_atomic_backing_alignment",
+      "test_bounded_table_calls",
+      "test_cmp16mi_read_boundaries",
+      "test_critical_section_checkpoints",
+      "test_dynamic_memcpy",
+      "test_generalized_service_abi",
+      "test_header_entry",
+      "test_import_tail_activation",
+      "test_memory_event_qualification",
+      "test_native_fault_retirement",
+      "test_persistent_cursor_occurrences",
+      "test_pointer_service_and_fault_order",
+      "test_rebased_writable_alias",
+      "test_repeated_store_after_void_service",
+      "test_repeated_store_partial_fault",
+      "test_repeated_store_zero_count",
+      "test_return_slot_continuations",
+      "test_scalar_crosses_image_intervals",
+      "test_scalar_faults",
+      "test_scalar_stack_boundaries",
+      "test_stack_guard_and_service_failures",
+      "test_store_then_faulting_load"
+    ]
+  },
+  {
+    "run": 48888830805,
+    "job_id": 150351576822,
+    "role": "macos-sanitize",
+    "producer": "a24a4af05a26c4f2f2241bccb07c570ba6ef96d9",
+    "workers": "2026-12-11T22:30:30.6051620Z   CTEST_PARALLEL_LEVEL: 2",
+    "events": [
+      "2026-12-11T22:47:01.5950260Z       Start 85: guest_lstrlen",
+      "2026-12-11T22:47:02.6883670Z       Start 86: guest_process",
+      "2026-12-11T22:47:04.9631310Z 82/86 Test #85: guest_lstrlen ..........................   Passed    3.37 sec",
+      "2026-12-11T22:48:10.7855190Z 83/86 Test #86: guest_process ..........................   Passed   68.10 sec"
+    ],
+    "visible_methods": []
+  }
+]

@@ -87,10 +87,20 @@ native_tests() (
     export FORGE_TEST_PROVISIONING=1
     result="$BUILD_ROOT/$preset/required-tests.xml"
     export FORGE_CI_TIMING_FILE="$BUILD_ROOT/$preset/stages.tsv"
+    if test -e "$BUILD_ROOT/$preset/guest-process.active"; then
+        echo "Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT." >&2
+        exit 1
+    fi
     mkdir -p "$BUILD_ROOT/$preset"
     printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"
     # A fresh result is necessary even when reusing a configured build tree.
     if test -f "$result"; then unlink "$result"; fi
+    export FORGE_NATIVE_GATE="$preset"
+    if test -z "${FORGE_MEMORY_EVENT_EVIDENCE:-}"; then
+        capture=$(mktemp -d "$BUILD_ROOT/$preset/local-memory.XXXXXXXX")
+        export FORGE_MEMORY_EVENT_EVIDENCE="$capture/memory-events.json"
+        export FORGE_MEMORY_EVENT_CONFIGURATION="$preset"
+    fi
     name=$preset
     if test "$name" = dev; then name=debug; fi
     ctest_args="--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$result\""
@@ -98,19 +108,29 @@ native_tests() (
         # Preserve JUnit and continue other cases if a qualification runtime stalls.
         ctest_args="$ctest_args --timeout 900"
     fi
-    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="$ctest_args"
-    stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
+    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="$ctest_args" || {
+        failed=$?
+        python3 -B tools/native_oracles.py --preset "$preset" "$result" || :
+        exit "$failed"
+    }
+    stage "${preset}_oracles" python3 -B tools/native_oracles.py --preset "$preset" "$result"
 )
 
 release_tests() (
+    unset FORGE_MEMORY_EVENT_CONFIGURATION FORGE_MEMORY_EVENT_EVIDENCE
+    export FORGE_NATIVE_GATE=release
     result="$BUILD_ROOT/release/required-tests.xml"
+    if test -e "$BUILD_ROOT/release/guest-process.active"; then
+        echo "Unsettled guest process owner. Preserve this build and use a fresh BUILD_ROOT." >&2
+        exit 1
+    fi
     mkdir -p "$BUILD_ROOT/release" || exit "$?"
     if test -f "$result"; then unlink "$result" || exit "$?"; fi
     selection=$(python3 -B tools/native_oracles.py --suite release --ctest-regex) || exit "$?"
     # Make consumes one of the doubled terminal dollars in its exported variable.
     make test PRESET=release BUILD_TESTING=ON \
-        CTEST_ARGS="--test-output-size-passed 1048576 --output-junit \"$result\" -R \"$selection\$\"" || exit "$?"
-    python3 -B tools/native_oracles.py --suite release "$result"
+        CTEST_ARGS="--test-output-size-passed 1048576 --test-output-size-failed 1048576 --output-junit \"$result\" -R \"$selection\$\"" || exit "$?"
+    python3 -B tools/native_oracles.py --suite release --preset release "$result"
 )
 
 check_layout() {

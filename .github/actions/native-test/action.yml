@@ -50,7 +50,7 @@ runs:
       env:
         PRESET: ${{ inputs.preset }}
       run: |
-        if test -s "build/$PRESET/required-tests.xml"; then
+        if test -s "build/$PRESET/required-tests.xml" && ! test -s "build/$PRESET/inventory.json"; then
           ctest --test-dir "build/$PRESET" -C Debug --show-only=json-v1 > "build/$PRESET/inventory.json"
         fi
     - name: Record tested native products and CTest inventory
@@ -72,6 +72,7 @@ runs:
           build/${{ inputs.preset }}/memory-events.json
           build/${{ inputs.preset }}/memory-events.artifacts
           build/${{ inputs.preset }}/exec-retirement/**
+          build/${{ inputs.preset }}/process-progress/**
         if-no-files-found: warn
         retention-days: 7
     - name: Package the tested executable and contract helpers
@@ -103,6 +104,8 @@ runs:
         path: |
           build/*/required-tests.xml
           build/*/Testing/Temporary/*.log
+          build/*/process-progress/**
+          build/*/guest-process.active
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn
         retention-days: 7

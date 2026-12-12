@@ -1,0 +1,304 @@
+{
+  "inspected_baseline": "d180526b10b5eab2ec470d9bc9688802b03aa2af",
+  "status": "proposed; maintainer approval pending",
+  "observations": [
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": "managed.crossing-rejection.a1cpu1.v1",
+      "from_sha256": "674036c76743d7c96691bb2f7ffe172fba94a2ce79194e785800e5e1f79a1290",
+      "to_id": "managed.crossing-rejection.a1exec1.v1",
+      "to_sha256": "7a0e619db4094915ca85854dfca1a5eff7ed7df4015c2cfe53d242c84cd0ace4",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tools/native_oracles.py, tests/differential/workspace.py. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": "managed.exact-width.a1cpu1.v1",
+      "from_sha256": "5c2fdb35fc97f515799ef1dea6fdff14213f67aa924a5c7a28a6eea22d72d674",
+      "to_id": "managed.exact-width.a1exec1.v1",
+      "to_sha256": "a3f7c87fa3de4ee819dd701ee77ae38332f7d4165871ddd443e06f32d616b7bb",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tools/native_oracles.py, tests/differential/workspace.py. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": "managed.prior-store.a1cpu1.v1",
+      "from_sha256": "8e5bcd44e367732025bc0870ddb10c7bd24978235d4ef2fb0ffd46e02ea215ed",
+      "to_id": "managed.prior-store.a1exec1.v1",
+      "to_sha256": "7bf0e89cbeeb77cb0e6adefbd7acdb0dd1ad9641816116f52f7a2d0d9280ecb0",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tools/native_oracles.py, tests/differential/workspace.py. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": "managed.rep-progress.a1cpu1.v1",
+      "from_sha256": "0a1badd85edf9357dc0b1f22092abe0e2d07b33e6683e9d951e29008cb8f233f",
+      "to_id": "managed.rep-progress.a1exec1.v1",
+      "to_sha256": "2ab824552f7e80daa4b80b6786dab3355b6ad3a1de82b01e8fe5200b9fc33002",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tools/native_oracles.py, tests/differential/workspace.py. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": "managed.scalar-faults.a1cpu1.v1",
+      "from_sha256": "a20d5508be2eaf527ee71923954bc2147ba84a9bd5a584ec3ca55166e5b4f046",
+      "to_id": "managed.scalar-faults.a1exec1.v1",
+      "to_sha256": "8caaa83148481a80af7f330c40c45e4fbe7b921f6b2c860708cae9665e6aae01",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tools/native_oracles.py, tests/differential/workspace.py. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.a1cpu1.v1",
+      "from_sha256": "a3ed351011c9df440144426446930fb9ae3dc0cb44c5aa3bdd54c2f705063e40",
+      "to_id": "ordinary.arithmetic.flag_add.a1exec1.v1",
+      "to_sha256": "f258d73a2dc0446bbe929e37175458e51f9148d2f4a89d9261eb58f9335026e7",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.a1cpu1.v1",
+      "from_sha256": "897e4207c5463c83940782c1ac71b18457a7ead443090fc53dd2a8cdec08aed5",
+      "to_id": "ordinary.arithmetic.observe_add_byte.a1exec1.v1",
+      "to_sha256": "70ecb85f2e0ed893947cfc0723252069834f8efb98d7431c67388a4ce33052b4",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.a1cpu1.v1",
+      "from_sha256": "e48b871c9fba10528261acc1061ce1adf1e5fc2b7d4277885e387e193b68885a",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.a1exec1.v1",
+      "to_sha256": "91333c4009f7a64ca5aca406e979660efddcdf1fb67365cd7c63710938ec9661",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.a1cpu1.v1",
+      "from_sha256": "5df5048c6c14ae2ce905128d7398d2949d8c39c51aaa3e812a60648f498463bf",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.a1exec1.v1",
+      "to_sha256": "27de7924a486027b746460fcc5bde5b8cf4ffe038b0df0427f450512fc0ff1b2",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.a1cpu1.v1",
+      "from_sha256": "8e098d35cf1c65eeee94c7dfd8acd3f555b843cb7af99f7ebee1e9dbf990cd9f",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.a1exec1.v1",
+      "to_sha256": "bcfbe8da14923b306c39e7678b525d4621c229c5bcbd5b1e7fcd92535625adb3",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.a1cpu1.v1",
+      "from_sha256": "9f0cb24a3aba5f8acc36cdde40513e78f5cc0ad3b614d9d320a68c87d03ebddc",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.a1exec1.v1",
+      "to_sha256": "cb1d4314359f6df0f652eb0c8cfbe4c7606f89c210a6d92e48f02dcbd86d4844",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.a1cpu1.v1",
+      "from_sha256": "34e5f5720bc086dfc3ab8118fd90036e73109c9c4d4b0a48999a5ebc37df7c82",
+      "to_id": "ordinary.arithmetic.sequence_alias.a1exec1.v1",
+      "to_sha256": "2adf44b337aae3b958ba06205ccdc49b4d15df9d599195c711cba70fa608a647",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.a1cpu1.v1",
+      "from_sha256": "2c2c07af44996c5528d0b90807fa801f1b46025ded3db6981942c0345846c5d2",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.a1exec1.v1",
+      "to_sha256": "972a78a280e8598c7df27ebf9ed8d6a12bb42c4cfc4981e5b7ec5927c5a31e84",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.a1cpu1.v1",
+      "from_sha256": "ebb6f0e0cbd51c50b89e97973c15b7a868a2522a7c0b24e4e8b04370c1cf6fb5",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.a1exec1.v1",
+      "to_sha256": "5e7a0eefd812a57d71d4b5745327083d7a4252e3ac684ffac02ee1f4e1aa072d",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.a1cpu1.v1",
+      "from_sha256": "01c2aa3c7fe33176eab0cbb354313970a6043d900258eeca22c2a988811bb101",
+      "to_id": "ordinary.arithmetic.sequence_join.a1exec1.v1",
+      "to_sha256": "02632c3ef9a2b7d9f904902070d208446795e31b7748a2427934ac513698d285",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.a1cpu1.v1",
+      "from_sha256": "1f839b5578aece12db39ba323f79b18a5c71560414f14e2fac3c5e7c8e9e641c",
+      "to_id": "ordinary.arithmetic.sequence_shift.a1exec1.v1",
+      "to_sha256": "02d013797624a8e2ce77aa3d0f4e55c1d09d6e7c73ac332411f1b3e3f89599ce",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.a1cpu1.v1",
+      "from_sha256": "18df746a2351c242c4222d280ffd422a811c06484d07c4d512257074a55c2bda",
+      "to_id": "ordinary.arithmetic.sequence_stack.a1exec1.v1",
+      "to_sha256": "9f255003e4107b7a09e3d44d91584dfa49f654636e0e0bdf62e1fdd55c0c70c7",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.a1cpu1.v1",
+      "from_sha256": "ce09ee74ea6c024800b0e760f67b601ea3b64f20ffc46b6fecbb6f9383d5378c",
+      "to_id": "ordinary.arithmetic.shift_dword.a1exec1.v1",
+      "to_sha256": "a6d61f5196b45371728587fdef5a52b43c7ffae959c66038de0982c75efa345d",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/imul.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    },
+    {
+      "case": "differential/arithmetic/imul_immediate",
+      "from_id": "ordinary.arithmetic.imul_immediate.a1cpu1.v1",
+      "from_sha256": "2f9d27d3c98a51b7b87979e1e9ac20871837fedd0ffe9f8e56d1875faad9eb1a",
+      "to_id": "ordinary.arithmetic.imul_immediate.a1exec1.v1",
+      "to_sha256": "4b037a03182daa701bf62140758fd6270d5e00c25307cc24080097f557f6720f",
+      "reason": "A1.EXEC.1 changes or adds bound shared observation dependencies: tests/CMakeLists.txt, tests/differential/coverage_report.py, tests/differential/differential.py, tests/differential/fixtures/CMakeLists.txt, tests/differential/native.py, tests/differential/reference/imul.py, tools/native_oracles.py, tests/differential/workspace.py, tests/differential/reference/workspace_reference.py, .github/actions/differential-test/action.yml. Preserve the previous immutable contract and every semantic obligation, input, configuration, reference and comparison policy. The task-scoped successor requires maintainer reassessment before hosted allocation; it asserts no fresh qualification."
+    }
+  ],
+  "forms": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "b169b7e70ea4f02cd9f600718f70af8b72fe29250dbe62bd53dcc83e330009e6",
+      "to_sha256": "b6d89dedd1f2ab9d6be60ea2b035ea644f0756b9c54ca93ca0335cbcdfbe5233",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.imul.r32-r32-imm32",
+      "from_sha256": "5ed7e44a25e1326dee13429a2a8d281e71e99208c1ee51de5efc56b112c47184",
+      "to_sha256": "2d27bfbc1a66500846e68878ddc0d80e9c8c052de1f31032fda6b3b654a9a6a9",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "75ba3697d813bd0cb6c2d548d44cf2280e21424933264c0e6bf1eb38f5a4f1e0",
+      "to_sha256": "2cb7cd315b21dd4a299b3a09e31e5f0482de37b95a3b0dfca76ebd48f089368c",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "27b605c6331016644cb5f21bd807942631fdba3f987b63607bc07d5922496440",
+      "to_sha256": "bc4f30705ff3c08e837f48dd0c9b4de41a988abc23cac4b8ab049955a4374b7c",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "cbb81451e877095099436cd58cf2474f55e22a1d45ed6d24ece4c5e37c8ff4aa",
+      "to_sha256": "49c16a99a93a04656def1105b028c297bf66e64f8ae0556d21655ecd905c10ab",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "5eb975a29fea57517817caf70e2fd45d9682591f54ec4fa9eae4c13f85a883a0",
+      "to_sha256": "f5cae97589078f3df901fd3b537d1a93085c97be93f8545b8be9d4ce14400f3c",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "a46e69701c5f251e579415b2177141c958ac9b3365b0458b1039510b03bffdf7",
+      "to_sha256": "8c4607620161ee322ecf17840c2a33e423df24d6ad541e48106d7f6c7a987d10",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "d9ce9bd6e1dbdbf7279424b67941dca12212e1ddaa7c19dbca30bb62e6a4f5cb",
+      "to_sha256": "0fe04947bcf84645ac61a7fa03ecd8f668dcfb8c4138f6a2a73b7550a6fe2d3e",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "8307fcb1bb66730b25be750b312cf06bd38e93209ced85ff681b1d303de2d97a",
+      "to_sha256": "b5885c374fcac134d9a8c8eb128163645abd03a93e983bf67266fd11dfef55dc",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "d0c0ebc1517948b654f936a8f14be64d9a0324180dd4eaad4febdb7702f4237a",
+      "to_sha256": "d4b5722de57bdaf9a09f55b53da5808c0f4bb197921a3ac89e3dcbe50a11a7c4",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "d28731619efd6da8973ed3d590093afb8b1b17996cfb07f7c3a15e5a3fc26ab7",
+      "to_sha256": "c588b42d861a7bbaa1ce5957fb0f3b5941726ce05c3b2cfaeeefeab601473c7b",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "5b5e8e60e4b0a7eb3e93506b4b9cc92904eacf2db56a8fe951d92ce2e151f8a9",
+      "to_sha256": "2cf29ad9d7aed201d3dd00f0a7420eb3e2b61fa34d8a0ef83c71340eca4a47c4",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": "a96f4d2215991c47f1ca16aa8119f3eae215cd986cd4a890a647909a335b9d87",
+      "to_sha256": "53666c9d9e02a1cb2206da5ddf6d30052f5c3e8a702804fd3f992b6f849ad7c9",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": "06aa81661f260770745daee0dc26fe023f743f8bd78d6f8aeacc5c4f894772f5",
+      "to_sha256": "68c959aa94958aa1925db6d55e3fe0b9f023ffcf3c013ac64e5fea26c520c73c",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": "e349e232ad8be181e7f45a7a238664355a9a7af5437022a89d8098b1e1c021c3",
+      "to_sha256": "3cf92ccb102677a2ad9608f426fe0b9a15b5504a4f2cfb165ed30dc7f5786217",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": "19afe58499fe43c9ac43b2aef15a0c1f273363efff8af2ccd8860b2dc4dadcde",
+      "to_sha256": "7b41ce88d2b2b0b8863d53e4ac2fad7d9e313f74168393723a03df78d7543eff",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "2ef899daa576b778c024b4a95bd8c0c05690b0c4e54dbfd573562dfc6f4be1c0",
+      "to_sha256": "342cb6b431aac93ed4a8a0fba5e1ee22de53f2f03e0257e9618e29e91b335fac",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "185993789b04fa57b09e23cabb18dacc176b095d24d99dedb6de6964e1d246fa",
+      "to_sha256": "0f0f6028a70a23f4942167044399526c04745be0e488ad7db866ba5b54cf149d",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "6ab2dbb5c2971983028dc5b47b61723c75006318ba27637eee3ce8a34761d34f",
+      "to_sha256": "57bdc66c115b060bac9254c485dcb2b3886515fbddba737e9262507734722b0a",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "a018e8d79da48cab11483333c061e42b60754c5be4eef3768ff690fe73b88f2f",
+      "to_sha256": "4c4bd9cfb0c2e8f85192be97e867351b5a4fe12bc92e77cab9f1991240edfce8",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "ca17cf764db014b3a1bc33e889cd4a315dc94a8dc453ba238b7c261438124655",
+      "to_sha256": "7658f7e696601e0d281ca5749949a652c56e60d6c61e39a33c6287ffe68ea433",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "c32353350876d8bae0efa50bc3e3626cd21394661c981942d5ddb103408613b8",
+      "to_sha256": "e0e1ee72971c5849bc2f23755b0c7190bb43a88b975e109572583a9bdbce4c89",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": "ded4927c008e27b0cbea9882c474f2df0f82cb18c6644fe34bdb47470a316694",
+      "to_sha256": "b3bc1ab91fe4e50902826326dfe9e7640cefbaa980b97d436c04fa8c9b4d8de5",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "bf8b5caa74d9c2c3d585e833567e87226a249fa5b7c5b29a18ba785e281834d7",
+      "to_sha256": "962f315891d61fabccb967815bdc2374a5f6e724d6a84ad1ca718bc1b00418f2",
+      "reason": "A1.EXEC.1 observation-contract successors; instruction admission, obligations, associations and historical producer identities otherwise unchanged. Maintainer reassessment pending."
+    }
+  ]
+}

@@ -15,9 +15,9 @@ from pathlib import Path
 import re
 import struct
 import subprocess
+import sys
 
 from crt_streams import launch, producer_inputs
-from provider_pair import environment, stream
 
 
 ROOTS = ("direct", "indirect", "runtime", "callback")
@@ -77,6 +77,8 @@ def decode(data):
 
 
 def observe(directory, destination, wine):
+    from provider_pair import environment, stream
+
     directory = directory.resolve()
     facts = producer(directory)
     backend = "wine" if wine else "windows"
@@ -136,7 +138,7 @@ def captured_bytes(record):
     return data
 
 
-def native_run(directory):
+def native_run(directory, *, historical_revision=None):
     """Read this fixture's one complete native owner receipt, without recursive discovery.
 
     Lifecycle/scenario correctness remains test_process.py's responsibility. Its
@@ -174,7 +176,7 @@ def native_run(directory):
                 names.update(record_name + suffix for suffix in (".record.json", ".stdout", ".stderr"))
     inventory = manifest.get("records")
     require(type(inventory) is list and all(type(name) is str for name in inventory)
-            and len(inventory) == 36 and set(inventory) == set(expected),
+            and len(inventory) == 36 and inventory == list(expected),
             "native record inventory is incomplete, duplicated or mixed")
     files = {}
     require(type(manifest.get("files")) is list, "native file inventory is absent")
@@ -215,7 +217,19 @@ def native_run(directory):
     require(all(isinstance(producer.get(key), str) and re.fullmatch(r"[0-9a-f]{40}", producer[key])
                 for key in ("revision", "tree")), "native source revision or tree is absent")
     repository = Path(__file__).resolve().parents[3]
-    sources = {name: hashlib.sha256((repository / name).read_bytes()).hexdigest() for name in NATIVE_SOURCES}
+    if historical_revision is None:
+        sys.path.insert(0, str(repository / "tests/integration"))
+        from process_inventory import SOURCES
+        sources = {name: hashlib.sha256((repository / name).read_bytes()).hexdigest()
+                   for name in (*NATIVE_SOURCES, *SOURCES)}
+    else:
+        # Explicit historical replay only. Never fall back on a current source mismatch.
+        require(producer["revision"] == historical_revision, "different historical native revision")
+        sources = {name: hashlib.sha256(subprocess.check_output(
+            ["git", "show", historical_revision + ":" + name], cwd=repository)).hexdigest()
+                   for name in NATIVE_SOURCES}
+        require(sources[NATIVE_SOURCES[0]] == "64abcc4e5dff7cc46c0c9d9f5bdd18016d78ee52509e1de26c6ad6b390d9d21d",
+                "unrecognized historical process owner")
     require(producer.get("sources_sha256") == sources, "native owner sources differ from the reviewed comparator checkout")
     products = producer.get("products_sha256", {})
     require(type(products) is dict and set(products) == set(NATIVE_PRODUCTS)

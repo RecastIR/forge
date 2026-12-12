@@ -1,0 +1,36 @@
+{
+  "scope": "Evidence-only publication after workflow 48877853344 attempt 1 settled. No additional native invocation, workflow retry or implementation correction.",
+  "tested_producer": "28aba557c6a698d7d8940e580544a0a6fefa8b88",
+  "branch_source_head": "9738ae910e0be5d226c0e8e817189868d438ecf6",
+  "integration_base": "4f6690db7b742966c0aa8b4ab2b79e0f8349161c",
+  "checks": {
+    "all_37_downloaded_artifact_sizes_and_github_digests": "passed",
+    "all_6376_retained_archive_members": "passed; every member digest matches the embedded manifest",
+    "exact_dev_and_sanitize_forge_and_contract_helper_products": "passed",
+    "existing_native_workspace_owner_replays": "debug and release passed, baseline and O2",
+    "existing_windows_workspace_owner_replay": "both configurations passed",
+    "existing_wine_reference_owner_replay": "both configurations passed",
+    "actual_same_pe_windows_native_stream_comparison": "four variants passed",
+    "retained_owner_report_consistency": "passed; one Debug SBB cleanup error, failed ordinary gate, five qualified managed selections",
+    "historical_files_byte_identity": 75,
+    "active_source_bindings_match": 96,
+    "approved_registry_digests_match": true,
+    "implementation_workflow_and_tool_changes_since_trigger": false,
+    "git_diff_check": "passed",
+    "make_format_check": "passed with LLVM 23.1.5 clang-format"
+  },
+  "commands": [
+    "PYTHONPATH=tests/differential:tests/differential/reference /workspace/toolchains/python/bin/python /workspace/a1exec1-hosted-fourth/replay_native.py release",
+    "PYTHONPATH=tests/differential:tests/differential/reference /workspace/toolchains/python/bin/python /workspace/a1exec1-hosted-fourth/replay_native.py debug",
+    "PYTHONPATH=tests/differential:tests/differential/reference /workspace/toolchains/python/bin/python /workspace/a1exec1-hosted-fourth/replay_references.py --windows",
+    "PYTHONPATH=tests/differential:tests/differential/reference /workspace/toolchains/python/bin/python /workspace/a1exec1-hosted-fourth/compare_workspace.py",
+    "python3 /workspace/a1exec1-hosted-fourth/verify_products.py dev",
+    "python3 /workspace/a1exec1-hosted-fourth/verify_products.py sanitize",
+    "/workspace/toolchains/python/bin/python /workspace/a1exec1-hosted-fourth/refresh_release.py",
+    "python3 /workspace/a1exec1-hosted-fourth/collect_record.py",
+    "python3 /workspace/a1exec1-hosted-fourth/archive_record.py",
+    "git diff --check",
+    "PATH=/workspace/toolchains/LLVM-23.1.5-Linux-X64/bin:/workspace/toolchains/python/bin:$PATH make format-check"
+  ],
+  "limitations": "No fresh CTest or sanitizer execution is attributed to this documentation-only publication. The actual hosted CTests and failed differential retirement remain attributed to the tested producer. Local record processing does not establish environment integrity for the failed SBB process."
+}

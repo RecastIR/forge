@@ -1,0 +1,142 @@
+[
+  {
+    "preset": "dev",
+    "group": "process",
+    "archived_ctest_seconds": 37.7382,
+    "inventory_sha256": "0048871b6861c5eb1b6e612d68d0b38ce985b1ca3c218a6421428d86ecf0f28f",
+    "progress_records": 1780,
+    "progress_bytes": 120974,
+    "projected_bytes": 463138,
+    "median_enabled_ms": 11.151590500000001,
+    "median_disabled_ms": 1.7176025,
+    "enabled_ms": [
+      12.300753,
+      11.409974,
+      11.423084,
+      11.070336,
+      10.727623,
+      11.199566,
+      11.103615,
+      10.611702,
+      12.097123,
+      10.918503
+    ],
+    "disabled_ms": [
+      2.400896,
+      1.710242,
+      1.724963,
+      1.978585,
+      1.574202,
+      1.698243,
+      2.311995,
+      1.655041,
+      1.760605,
+      1.644855
+    ]
+  },
+  {
+    "preset": "dev",
+    "group": "managed",
+    "archived_ctest_seconds": 23.4674,
+    "inventory_sha256": "9bb8b1d159b04a7448805626cae85788ad578e3bb188d14b53537a3c691f43ca",
+    "progress_records": 840,
+    "progress_bytes": 58138,
+    "projected_bytes": 62709,
+    "median_enabled_ms": 5.4940725,
+    "median_disabled_ms": 0.848491,
+    "enabled_ms": [
+      5.394111,
+      5.254537,
+      5.87737,
+      37.835548,
+      6.708391,
+      5.251832,
+      5.231932,
+      5.301976,
+      5.831302,
+      5.594034
+    ],
+    "disabled_ms": [
+      0.859282,
+      0.8377,
+      0.92584,
+      0.80354,
+      1.024955,
+      0.810129,
+      0.836498,
+      0.836718,
+      0.95305,
+      0.937227
+    ]
+  },
+  {
+    "preset": "sanitize",
+    "group": "process",
+    "archived_ctest_seconds": 48.7374,
+    "inventory_sha256": "0048871b6861c5eb1b6e612d68d0b38ce985b1ca3c218a6421428d86ecf0f28f",
+    "progress_records": 1780,
+    "progress_bytes": 121194,
+    "projected_bytes": 463413,
+    "median_enabled_ms": 11.695659,
+    "median_disabled_ms": 1.766549,
+    "enabled_ms": [
+      13.227463,
+      12.71455,
+      11.300093,
+      10.869541,
+      11.555458,
+      11.936989,
+      11.719709,
+      11.671609,
+      11.404086,
+      12.758575
+    ],
+    "disabled_ms": [
+      3.314027,
+      2.903774,
+      1.762228,
+      1.584346,
+      1.979356,
+      1.849866,
+      1.77087,
+      1.629352,
+      1.757691,
+      1.545319
+    ]
+  },
+  {
+    "preset": "sanitize",
+    "group": "managed",
+    "archived_ctest_seconds": 28.7931,
+    "inventory_sha256": "9bb8b1d159b04a7448805626cae85788ad578e3bb188d14b53537a3c691f43ca",
+    "progress_records": 840,
+    "progress_bytes": 58107,
+    "projected_bytes": 62678,
+    "median_enabled_ms": 5.305636,
+    "median_disabled_ms": 0.843028,
+    "enabled_ms": [
+      6.193875,
+      5.976857,
+      5.819585,
+      5.593754,
+      5.383285,
+      5.085047,
+      5.152997,
+      5.227987,
+      5.081732,
+      5.119958
+    ],
+    "disabled_ms": [
+      0.849768,
+      0.789199,
+      0.858952,
+      0.850178,
+      0.986499,
+      0.834415,
+      0.841556,
+      0.787406,
+      0.8445,
+      0.822578
+    ]
+  }
+]

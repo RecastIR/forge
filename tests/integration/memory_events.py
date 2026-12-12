@@ -14,6 +14,8 @@ import shutil
 import subprocess
 import time
 
+from process_inventory import SOURCES as PROCESS_SOURCES
+
 
 LEGACY_SCHEMA = "forge-managed-memory-events-v1"
 SCHEMA = "forge-managed-memory-events-v2"
@@ -103,10 +105,12 @@ PRE_EXEC_SOURCE_PATHS = PRE_HOST_SOURCE_PATHS + (
     "cmake/native_target.cmake", "cmake/native_target.h.in",
     "cmake/runtime_target.cmake", "cmake/native_archive.cmake",
 )
-SOURCE_PATHS = PRE_EXEC_SOURCE_PATHS + (
+PRE_SPLIT_SOURCE_PATHS = PRE_EXEC_SOURCE_PATHS + (
     # test_process imports this observer before selecting its memory capture.
     "tests/integration/execution_observation.py",
 )
+
+SOURCE_PATHS = PRE_SPLIT_SOURCE_PATHS + PROCESS_SOURCES
 
 
 def digest(value):

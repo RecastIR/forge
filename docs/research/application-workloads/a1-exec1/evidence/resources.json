@@ -1,0 +1,11 @@
+{
+  "wall_seconds": 5.2230762320000395,
+  "child_user_seconds": 3.167773,
+  "child_system_seconds": 1.428478,
+  "child_max_rss_kib": 57728,
+  "commands": 46,
+  "products": 8,
+  "invocations": 32,
+  "control_processes": 32,
+  "hosted_allocations": 0
+}

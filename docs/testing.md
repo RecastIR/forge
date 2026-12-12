@@ -23,6 +23,33 @@ and follows the same validation rules. For example, run
 The gate writes `build/<preset>/stages.tsv` and
 `build/<preset>/required-tests.xml`. Hosted CI retains both when produced.
 
+The Dev and Sanitize inventory has 89 entries. The 27 ordinary and retirement
+methods run in `guest_process` with a 75 s target and 95 s timeout. The
+managed method runs in `guest_process_managed` with a 50 s target and 65 s
+timeout. The two share the `guest_process` resource lock. The gate checks
+both commands before execution and requires both complete receipts from
+one run. The 125 s combined target and 160 s ceiling cover test bodies.
+Fixture setup, scheduling gaps and forced cleanup are separate. Review any
+target overrun. Never transfer time or retry a group to complete a receipt.
+Release runs only the ordinary group with a 45 s target and 95 s timeout.
+
+After an interruption, preserve the original build, logs and capture. A
+`guest-process.active` marker blocks reuse even after CTest releases its
+lock. Investigate settlement independently and use an isolated fresh build
+root. Keep the old directory intact while any writer could still be active.
+For the last complete diagnostic record and any unfinished method, subtest,
+batch or command, run
+
+```sh
+python3 -B tests/integration/process_execution.py build/dev/process-progress/*/*/progress.jsonl
+```
+
+A truncated tail is flagged and ignored. Progress files never establish
+retirement or qualification. The existing `--profile-integration` switch on
+`tools/qualify-native-ctest.py` enables detailed timing for local trials.
+See the [CI.6b report](research/compilation-validation/ci6b/README.md) for the
+review boundary and exact inventory.
+
 The combined presets allocation also runs the Release `guest_process`,
 `runtime_process_admission`, `runtime_contract`, `execution_observation` and
 `native_executable` suites alongside `cli` and their fixture setup. This includes

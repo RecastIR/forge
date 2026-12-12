@@ -291,6 +291,34 @@ An outer entry obtains a fresh invocation token and publishes its stack bytes, m
 
 Detaching an executing image or destroying a busy guest thread reports a lifecycle failure. A successful detach waits out current checked copies in that instance and retires its reservation. Before releasing descriptor or backing storage, the owner stops new registrations and entries that use it, waits for outstanding descriptor users, and detaches every registration borrowing that storage or destroys each such instance. This includes other instances sharing immutable image bytes. Instance destruction retains the host's existing stop-and-drain precondition. Generated guard traps terminate native execution. Recovering a trapped activation through signal handling or nonlocal jumps has no cleanup protocol.
 
+### Selected-root workspace observation
+
+The bounded differential workspace adapter uses the existing checked function artifact
+and its image descriptor. The host owns one instance and thread and explicitly registers
+`forge_lifted_image()`. It enters a stackless observation activation, validates the
+complete range, writes the independently owned input with `forge_rt_write_guest`, and
+reads it back with `forge_rt_read_guest`. It leaves before calling
+`forge_lifted_with_runtime(instance, thread, caseId, guestVA)`. That generated adapter
+owns its execution activation and checked stack. After it returns, the host creates a
+fresh observation activation, reads the complete workspace into another independent
+buffer, leaves, and ultimately detaches and destroys the thread and instance.
+
+The address is the descriptor's selected base plus a checked RVA. `SizeOfImage` is
+only a reservation: all requested bytes must lie in published read/write rows. The
+row backing is also the backing used by generated scalar resolution. No host backing
+pointer is substituted for a guest VA, and metadata inspection grants no direct access
+to guest bytes. Repeated cases retain one admitted occurrence and reinitialize every
+byte. A fresh instance cannot reclaim the same generated writable backing after detach.
+
+The observer retains the raw return independently of stored fields, input and complete
+readback bytes, descriptor/row identities, activation tokens and each teardown status.
+A normal semantic observation requires successful copies, settled activations and
+successful resource retirement. A guard trap has no in-process recovery: the existing
+differential process owner confirms termination and retains the failure separately.
+This bounded integration does not expand managed startup, concurrency, callbacks,
+heap allocation or the runtime ABI. Its candidate qualification and platform limits
+are recorded in [A1.EXEC.1](research/application-workloads/a1-exec1/README.md).
+
 ### Checked guest buffers
 
 A native service obtains the current invocation with `forge_rt_current_invocation(instance, thread, &invocation)`. It passes the instance, thread, invocation, guest VA and byte count to `forge_rt_read_guest`, `forge_rt_write_guest` or `forge_rt_validate_guest`. Validation accepts read, write or both. Copy calls also take a native buffer and its capacity. For a nonempty copy the caller supplies live, disjoint host storage for its buffer and outputs. A zero-length operation validates the association and access direction, then succeeds without looking up the VA or touching the buffer. Windows APIs can apply their own null-parameter rules.
