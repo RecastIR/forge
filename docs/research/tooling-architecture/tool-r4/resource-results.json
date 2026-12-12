@@ -1544,5 +1544,80 @@
     "max_process_record_bytes": 860
    }
   }
+ },
+ "worker": {
+  "sha256": "ebdd7e54ced0214c5487ec7dee036c99148d8ce76441d5193155206ba3f89bd3",
+  "samples": [
+   {
+    "shape": "dev",
+    "delta": 0,
+    "bytes": 950401,
+    "status": 0,
+    "code": "success",
+    "summary_appended": true,
+    "rss_bytes": 10321920,
+    "cpu_s": 0.015486999999999999
+   },
+   {
+    "shape": "dense",
+    "delta": -1,
+    "bytes": 268435456,
+    "status": 1,
+    "code": "missing_name",
+    "summary_appended": false,
+    "rss_bytes": 752386048,
+    "cpu_s": 0.648002
+   },
+   {
+    "shape": "dense",
+    "delta": 0,
+    "bytes": 268435456,
+    "status": 1,
+    "code": "missing_name",
+    "summary_appended": false,
+    "rss_bytes": 752173056,
+    "cpu_s": 0.6303169999999999
+   },
+   {
+    "shape": "dense",
+    "delta": 1,
+    "bytes": 268435456,
+    "status": 3,
+    "code": "resource_limit",
+    "summary_appended": false,
+    "rss_bytes": 751599616,
+    "cpu_s": 0.6435019999999999
+   },
+   {
+    "shape": "expanded",
+    "delta": 0,
+    "bytes": 268435456,
+    "status": 0,
+    "code": "success",
+    "summary_appended": true,
+    "rss_bytes": 522895360,
+    "cpu_s": 0.153983
+   },
+   {
+    "shape": "expanded",
+    "delta": 1,
+    "bytes": 268435456,
+    "status": 3,
+    "code": "resource_limit",
+    "summary_appended": false,
+    "rss_bytes": 521519104,
+    "cpu_s": 0.126801
+   },
+   {
+    "shape": "file",
+    "delta": 1,
+    "bytes": 268435457,
+    "status": 3,
+    "code": "resource_limit",
+    "summary_appended": false,
+    "rss_bytes": 5652480,
+    "cpu_s": 0.003948
+   }
+  ]
  }
 }

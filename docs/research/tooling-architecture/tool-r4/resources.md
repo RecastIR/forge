@@ -43,6 +43,104 @@ The dense input reaches depth 256 with 4,096 cases, 1,024 attributes and 64 stre
 
 The two pre-commit pilots retain the original measurements before adding stream-count and fragmentation checks. For 25 streams at the payload ceiling, reusing split-run scratch reduced measured allocation from 1,309,515,120 to 447,192,432 bytes. A single 8 MiB stream increased from 52,734,864 to 61,115,280 bytes. Many separate small CDATA sections still grow the retained builder repeatedly. Concurrent local validation affected both final batches. Dense success took 2.63 and 2.47 seconds wall against 0.67 and 0.64 seconds CPU. Use these as memory stress observations only.
 
+## Full worker memory checks
+
+The [final worker](offline.md) at `c74154c1af48c7c5cc424d8e493471093f97a9b9` ran seven fresh bare `--admit` processes on Darwin arm64. Its SHA-256 matched the [sealed worker](lifecycle-r4.json). Every invocation received the authenticated Dev run ID and configured inventory. The [worker record](resource-results.json) reports Darwin `wait4` peak bytes and CPU seconds, including process startup. The local stress checks overlapped other validation and establish no latency target.
+
+| Report | Exit and observation | Peak RSS, MiB |
+| --- | --- | ---: |
+| Original Dev | 0, original success note | 9.84 |
+| Dense, payload one byte below ceiling | 1, missing name | 717.53 |
+| Dense, payload at ceiling | 1, missing name | 717.33 |
+| Dense, one extra retained byte | 3, resource limit | 716.78 |
+| Expanded Dev, file and payload at ceilings | 0, original success note | 498.67 |
+| Expanded Dev, one extra retained byte | 3, resource limit | 497.36 |
+| 256 MiB file plus one byte | 3, resource limit | 5.39 |
+
+Dense cases deliberately have no name, so ordinary policy rejects before configuration. Expanded Dev keeps the complete suite and receipts intact, adding text to one ordinary case and ignored suite text. This exercises the entire successful path, including configuration, at both byte ceilings. All stdout was empty. Success appended exactly the original Python stage note. Typed policy and resource errors preserved the existing summary file byte for byte. These synthetic files provide no new execution evidence.
+
+<details>
+<summary>Reproduce the seven worker checks</summary>
+
+Run from the repository root on Darwin arm64 with the [verified worker](offline.md) as `WORKER` and the directory containing the original Dev XML and configured inventory as `DEV`. Compare the printed binary hash with the offline and sealed records.
+
+```sh
+python3.12 -B - "$WORKER" "$DEV" <<'PY'
+import hashlib, json, os, subprocess, sys, tempfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+sys.path.insert(0, "docs/research/tooling-architecture/tool-r4")
+from resources import MIB, dense, document, repeat, current
+
+worker, dev = (Path(p).resolve() for p in sys.argv[1:])
+pin = json.loads((current.HERE / "current.json").read_bytes())
+row, = (r for r in pin["observations"] if r["case"] == "original" and r["preset"] == "dev")
+xml = (dev / "required-tests.xml").read_bytes()
+inventory = dev / "inventory.json"
+current.same(current.digest(xml), row["xml_sha256"])
+current.same(current.digest(inventory.read_bytes()), row["inventory_sha256"])
+run = pin["producer"]["run_id"]
+cases = ET.fromstring(xml).findall(".//testcase")
+retained = sum(len(k.encode()) + len(v.encode()) for c in cases for k, v in c.attrib.items())
+retained += sum(len((s.text or "").encode()) for c in cases for s in c if s.tag in ("system-out", "system-err"))
+
+def expanded(f, delta):
+    # Keep every configured observation and process record. Pad only an
+    # ordinary case with additional streams and the suite with ignored text.
+    start, rest = xml.split(b"</testcase>", 1)
+    f.write(start)
+    n = 192 * MIB - retained + delta
+    for i in range(25):
+        f.write(b"<system-out>")
+        repeat(f, n // 25 + int(i < n % 25))
+        f.write(b"</system-out>")
+    body, tail = rest.split(b"</testsuite>", 1)
+    f.write(b"</testcase>" + body)
+    tail = b"</testsuite>" + tail
+    repeat(f, 256 * MIB - f.tell() - len(tail))
+    f.write(tail)
+
+records = []
+with tempfile.TemporaryDirectory() as tmp:
+    path, note = Path(tmp) / "report.xml", Path(tmp) / "summary"
+    cmd = [worker, "--admit", "--preset", "dev", "--run-id", run, "--inventory", inventory, "--", path]
+    for shape, delta, expected in [("dev", 0, 0), ("dense", -1, 1), ("dense", 0, 1),
+                                   ("dense", 1, 3), ("expanded", 0, 0), ("expanded", 1, 3), ("file", 1, 3)]:
+        with path.open("wb") as f:
+            if shape == "dev":
+                f.write(xml)
+            elif shape == "file":
+                document(f, 256 * MIB + delta)
+            else:
+                (expanded if shape == "expanded" else dense)(f, delta)
+        note.write_bytes(b"previous\n")
+        env = dict(os.environ, GOMAXPROCS="2", GITHUB_STEP_SUMMARY=str(note))
+        with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+            with subprocess.Popen(cmd, stdout=out, stderr=err, env=env) as child:
+                _, status, usage = os.wait4(child.pid, 0)
+                child.returncode = os.waitstatus_to_exitcode(status)
+            out.seek(0)
+            err.seek(0)
+            current.same((child.returncode, out.read()), (expected, b""))
+            error = err.read()
+        if expected == 0:
+            current.same(error, row["python_stderr"].encode())
+            current.same(note.read_bytes(), b"previous\n" + error)
+            code = "success"
+        else:
+            detail = json.loads(error)
+            code = "resource_limit" if expected == 3 else "missing_name"
+            current.same((detail["kind"], detail["code"], detail["path"]),
+                         ("resource_limit" if expected == 3 else "policy", code, str(path)))
+            current.same(note.read_bytes(), b"previous\n")
+        records.append(dict(shape=shape, delta=delta, bytes=path.stat().st_size, status=expected, code=code,
+                            summary_appended=expected == 0, rss_bytes=usage.ru_maxrss, cpu_s=usage.ru_utime + usage.ru_stime))
+print(json.dumps(dict(sha256=hashlib.sha256(worker.read_bytes()).hexdigest(), samples=records), indent=1))
+PY
+```
+
+</details>
+
 ## Replay
 
 Use a verified Go 1.27.4 installation and disposable cache directories. Run from the repository root. The Python 3.15.2 research harness generates inputs and checks independent expectations outside the measured worker. The race detector uses a local C compiler.
