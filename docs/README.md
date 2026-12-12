@@ -42,6 +42,9 @@ records the reproducible Windows images, selected-root requirements and A1.2 ent
 [First upstream CRT-dependent CLI — qrencode (A2.1)](research/application-workloads/a2-1/README.md)
 records reproducible Windows builds, PE-entry recovery failures and the path to native qualification.
 
+[Bounded relative jump-table recovery (A2.REC.1)](research/application-workloads/a2-rec1/README.md)
+checks both qrencode option switches against the PE bytes and records the next recovery failures.
+
 [Repository tooling architecture and Go migration strategy (TOOL.0)](research/tooling-architecture/README.md)
 records the accepted tooling decisions, TOOL.1’s offline replay scope and the independent A1 application slot.
 
