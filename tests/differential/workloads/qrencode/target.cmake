@@ -1,0 +1,32 @@
+# Opt in only through CMAKE_PROJECT_ForgeWindowsFixtures_INCLUDE.
+function(add_qrencode_workload)
+  set(source "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/upstream")
+  set(WITHOUT_PNG ON CACHE BOOL "" FORCE)
+  set(WITH_TOOLS ON CACHE BOOL "" FORCE)
+  set(WITH_TESTS OFF CACHE BOOL "" FORCE)
+  set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+  set(CMAKE_DISABLE_FIND_PACKAGE_PNG ON)
+  set(CMAKE_DISABLE_FIND_PACKAGE_Threads ON)
+  set(CMAKE_DISABLE_FIND_PACKAGE_Iconv ON)
+  set(CMAKE_C_FLAGS_DEBUG "-O0 -g")
+  set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG")
+  add_subdirectory("${source}" qr EXCLUDE_FROM_ALL)
+  # Keep four upstream narrowing diagnostics visible (see README).
+  set_source_files_properties("${source}/qrinput.c" "${source}/rsecc.c"
+    TARGET_DIRECTORY qrencode PROPERTIES COMPILE_OPTIONS "-Wno-error=conversion")
+endfunction()
+add_qrencode_workload()
+
+function(apply_fixture_options)
+  get_directory_property(flags COMPILE_OPTIONS)
+  foreach(target qrencode qrenc)
+    set_target_properties(${target} PROPERTIES C_STANDARD 11 C_EXTENSIONS OFF C_STANDARD_REQUIRED ON)
+    target_compile_options(${target} PRIVATE ${flags} "-ffile-prefix-map=${CMAKE_CURRENT_FUNCTION_LIST_DIR}/upstream=qrencode" -v)
+  endforeach()
+  target_compile_options(qrenc PRIVATE -Wno-error=conversion -Wno-error=float-conversion
+    -Wno-error=unused-parameter -Wno-error=stringop-overflow -Wno-error=stringop-truncation)
+  get_directory_property(link_flags LINK_OPTIONS)
+  set_target_properties(qrenc PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+  target_link_options(qrenc PRIVATE ${link_flags} "-Wl,-Map,qr.map,--cref" -v)
+endfunction()
+cmake_language(DEFER CALL apply_fixture_options)

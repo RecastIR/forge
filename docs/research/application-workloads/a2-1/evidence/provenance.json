@@ -1,0 +1,25 @@
+{
+  "forge_base": "1cc33fb916ac36853261f6abcadfb2fb3136cd81",
+  "upstream": {
+    "repository": "https://github.com/fukuchi/libqrencode.git",
+    "tag": "v4.1.1",
+    "commit": "715e29fd4cd71b6e452ae0f4e36d917b43122ce8",
+    "tree": "ceec5110f2bd582f990b36480046c6d829213461",
+    "license": "LGPL-2.1-or-later",
+    "modifications": []
+  },
+  "public_binary_distribution": "deferred pending separate license and relinking reviews",
+  "workload": "tests/differential/workloads/qrencode",
+  "sha256": {
+    "capture.sh": "94e31b87d4bc841186fa0bd7eebded0591447847fdb1e9bf6c45e30ae81ce7fe",
+    "images.json": "f2e25a1d76829ea150becb8c0d34c6647c084824953188529b8e1d9b4886f3cd",
+    "notices/GPL-3": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "notices/binutils-mingw-w64-x86-64": "5182c3332b57023367c32c7dcb9b3ec9c5d567d33d10ba221d44dbdf504069b3",
+    "notices/gcc-mingw-w64-base": "a481f772f7a53335f13b32c6c54eb1c8577ce97704edd3757ab7ed4287a8e96a",
+    "notices/mingw-w64-common": "f27a58667538b6913ea23cb9e07e270922761ebf7c22d94bda7f819aaf08ea08",
+    "scenarios.json": "60dfe81275b1d7ff07fb5920c09d4a51607825ed43f6448337cb912bd0ac23b7",
+    "target.cmake": "9fc78cca85f0b74c9751a305b554a728d702735a99ba0f9a92cf08bb4179f488",
+    "upstream/COPYING": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+    "upstream.tsv": "8b96c7a8f78b4ff0b0b05d8ef0fc56253ea724eb16120f37649235b147233f27"
+  }
+}
