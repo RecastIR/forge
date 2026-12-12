@@ -1,0 +1,2148 @@
+{
+  "authority": "cc558b9006bb65249f23e8e842377638cc35475d",
+  "candidate_binary_sha256": "e4b0443331dca432076bdc43416af6826bed4f46002df52cdb353174435ec36b",
+  "canonical_sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+  "native_input": {
+    "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+    "member": "dev/required-tests.xml",
+    "sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe"
+  },
+  "release_input": {
+    "archive": "docs/research/compilation-validation/ci5/ordinary-48582123207.zip",
+    "member": "diagnostics-presets-a1/forge/forge/build/release/required-tests.xml",
+    "sha256": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66"
+  },
+  "producer_configuration": {
+    "archive": "docs/research/compilation-validation/ci5/local-validation.zip",
+    "member": "dev-inventory.json",
+    "sha256": "e8a013a68afca75f5617030e7ba1eb942380f8c0f357eda2823e15b6b2885797"
+  },
+  "inventory_and_precedence": [
+    {
+      "id": "canonical",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Use pinned inventory bytes",
+        "layout": "file",
+        "sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "",
+          "missing_oracles": []
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [],
+          "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "",
+          "missing_oracles": []
+        },
+        "evidence": {
+          "exit": 0,
+          "stdout_bytes": 18777,
+          "stdout_sha256": "9e5bc2f0ea45075974ad68ad534bd6ed6bb99f023ab74a9f28c425f107d8b168",
+          "stderr": "",
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [],
+          "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+        }
+      },
+      "python_producer": {
+        "ok": true
+      },
+      "d04_difference_proposed": null
+    },
+    {
+      "id": "missing_file",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Classify filesystem failure at the candidate boundary"
+    },
+    {
+      "id": "unreadable",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Remove all permissions from the regular file",
+        "layout": "unreadable",
+        "sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "access_error": "PermissionError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 13] Permission denied: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "PermissionError",
+          "error": "[Errno 13] Permission denied: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: permission denied\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: permission denied\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "PermissionError",
+        "error": "[Errno 13] Permission denied: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Classify filesystem failure at the candidate boundary"
+    },
+    {
+      "id": "directory",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace the file with a directory",
+        "layout": "directory",
+        "sha256": null,
+        "access_error": "IsADirectoryError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 21] Is a directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "IsADirectoryError",
+          "error": "[Errno 21] Is a directory: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"read <authority>/tests/integration/lift-inventory.json: is a directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"read <authority>/tests/integration/lift-inventory.json: is a directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "IsADirectoryError",
+        "error": "[Errno 21] Is a directory: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Classify filesystem failure at the candidate boundary"
+    },
+    {
+      "id": "empty_file",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace with zero bytes",
+        "layout": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: jsontext: unexpected EOF\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: jsontext: unexpected EOF\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "empty_object",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace with an empty object",
+        "layout": "file",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "malformed_json",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "duplicate_operation_key",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Repeat forge lift in the first case",
+        "layout": "file",
+        "sha256": "97178916c5cea2af196104126c22102baddde82c044fe2cb4b8ddc5bab60b38f",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: jsontext: duplicate object member name \\\"forge lift\\\" within \\\"/lift_general/Lift.test_atomic_publication/operations\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: jsontext: duplicate object member name \\\"forge lift\\\" within \\\"/lift_general/Lift.test_atomic_publication/operations\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "missing_group",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Remove lift_writable_code",
+        "layout": "file",
+        "sha256": "172d4e3b6bac579c37ccb03c13964104109df8f750207e4aa20b81d589110053",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "unexpected_group",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Add lift_extra alongside the three existing groups",
+        "layout": "file",
+        "sha256": "86396bf83f37501b88526db9dfae730653786d8617a5dce05bbee3cbe2f798a3",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: unexpected lift group inventory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "empty_group",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Empty lift_cyclic_state",
+        "layout": "file",
+        "sha256": "182e03fc68e0617f60f27f11ede58254d92e4c53cb5986e58285dab7e1ed06ee",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: empty or missing group lift_cyclic_state\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: empty or missing group lift_cyclic_state\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "duplicate_assignment",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Assign Lift.test_direct_call_to_linker_import_thunk to lift_cyclic_state, too",
+        "layout": "file",
+        "sha256": "c3accaa0c47d11875d56d4dc50d16f9dc647a2a58ba7e5e7a996277185ffc0d1",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "5bd45bc5fa446467bfcc6a0fb7cfcb346c98647c987084b18a85964346abeea1"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: duplicate assignment of Lift.test_direct_call_to_linker_import_thunk\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: duplicate assignment of Lift.test_direct_call_to_linker_import_thunk\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "invalid_case_structure",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace Lift.test_cyclic_state_and_reachability's case object with an array",
+        "layout": "file",
+        "sha256": "2f702c92f854143e31c27de2d6d7cdb2c60f5d04044993f84966eeef0d32abbf",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_cyclic_state. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_cyclic_state"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_cyclic_state"
+          ],
+          "projection_sha256": "2268fe56e20197c3aa8c07878d72b838056dfb714e2f70b929017a20ddc50f5e"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON array into Go main.liftCase within \\\"/lift_cyclic_state/Lift.test_cyclic_state_and_reachability\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON array into Go main.liftCase within \\\"/lift_cyclic_state/Lift.test_cyclic_state_and_reachability\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "missing_operations",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Remove operations from Lift.test_direct_call_to_linker_import_thunk",
+        "layout": "file",
+        "sha256": "5c922db4a752f8e30e6ffb3cd6f8d767ac9a2380c6f09f80080eaa7d62e2f6b5",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general"
+          ],
+          "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "invalid_operations",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace operations with null for Lift.test_direct_call_to_linker_import_thunk",
+        "layout": "file",
+        "sha256": "c35a8f2a07020e61411178a2115e60adabb9ff6010840c341734ab44ea9376f1",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general"
+          ],
+          "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "negative_operation_count",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace forge lift count 1 with -1 for Lift.test_direct_call_to_linker_import_thunk",
+        "layout": "file",
+        "sha256": "305ef29b6a84049cdbe2a34a7fb62515cc3b73112e810e401081e958fb2eef9d",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general"
+          ],
+          "projection_sha256": "c189a5f01feb98279c249779674b7d6a8bab05f7c52a2b688e81833aa2d03026"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal JSON number into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON number into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Use a configuration diagnostic in place of missing lift groups"
+    },
+    {
+      "id": "boolean_operation_count",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace forge lift count 1 with true for Lift.test_direct_call_to_linker_import_thunk",
+        "layout": "file",
+        "sha256": "16a00deaa202ca55f38e30f8d0ea6a08d07603fae970a1f9793969a81bc0f5f4",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "",
+          "missing_oracles": []
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [],
+          "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON boolean into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON boolean into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": true
+      },
+      "d04_difference_proposed": "Reject invalid configuration accepted by Python numeric equality"
+    },
+    {
+      "id": "float_operation_count",
+      "report_edit": "Use the retained CI.5 Dev member",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "inventory": {
+        "edit": "Replace forge lift count 1 with 1.0 for Lift.test_direct_call_to_linker_import_thunk",
+        "layout": "file",
+        "sha256": "d21a2f60cb597c8d1be4d6e5f693836bdbca0caecaa6918bb0a9b9afcafe1718",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "",
+          "missing_oracles": []
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [],
+          "projection_sha256": "764167d4033d92a3d956235f7f3b5ddc2bdfbbdd05db1d55a006936119fcbaa5"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON number into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON number into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": true
+      },
+      "d04_difference_proposed": "Reject invalid configuration accepted by Python numeric equality"
+    },
+    {
+      "id": "invalid_observation",
+      "report_edit": "Corrupt the lift_writable_code completion record",
+      "report_sha256": "8bc306de6d58692d4e77d68939ef7df0d67c221379281e122379fd4d95d9cbde",
+      "inventory": {
+        "edit": "Use pinned inventory bytes",
+        "layout": "file",
+        "sha256": "4cea2cdcb928c2f138b864b60b98ce3736ecd28b64c67e55c3b3b0dff042670e",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_writable_code"
+          ],
+          "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "exit": 0,
+          "stdout_bytes": 18797,
+          "stdout_sha256": "89d68561e210072425ddc38a168a13bc83a545b5214971c94bf18b21047e36c8",
+          "stderr": "",
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_writable_code"
+          ],
+          "projection_sha256": "e730b277b3b85bb2947cdc3922f44f553df32433e4a5a242dc780ed7c433b55f"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": null
+    },
+    {
+      "id": "truncated_stdout__missing_file",
+      "report_edit": "Insert the truncation marker in the first cli stdout",
+      "report_sha256": "75be14b35259012a339d792d186704e81c120bdf3f9116a0fb46ba7329bc522e",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-out"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"truncated\",\"message\":\"cli: truncated CTest system-out\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "cli: truncated CTest system-out"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "truncated_stdout__malformed_json",
+      "report_edit": "Insert the truncation marker in the first cli stdout",
+      "report_sha256": "75be14b35259012a339d792d186704e81c120bdf3f9116a0fb46ba7329bc522e",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-out\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-out"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"truncated\",\"message\":\"cli: truncated CTest system-out\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "cli: truncated CTest system-out"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "truncated_stderr__missing_file",
+      "report_edit": "Insert the truncation marker in the first cli stderr",
+      "report_sha256": "533e869a07a20e12093052a6dbe6f2c612d4fecbee43a19a5c8608d23559bb3a",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-err"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"truncated\",\"message\":\"cli: truncated CTest system-err\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "cli: truncated CTest system-err"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "truncated_stderr__malformed_json",
+      "report_edit": "Insert the truncation marker in the first cli stderr",
+      "report_sha256": "533e869a07a20e12093052a6dbe6f2c612d4fecbee43a19a5c8608d23559bb3a",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: cli: truncated CTest system-err\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "ValueError",
+          "error": "cli: truncated CTest system-err"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"truncated\",\"message\":\"cli: truncated CTest system-err\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "cli: truncated CTest system-err"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "anonymous__missing_file",
+      "report_edit": "Append a testcase with status run and no name",
+      "report_sha256": "1683699ba4414110125504e194a3786e95bd87c5591aa02b13f3ca8617edfeca",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "KeyError",
+          "error": "'name'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"missing_name\",\"message\":\"testcase[81] is missing the 'name' attribute\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "anonymous__malformed_json",
+      "report_edit": "Append a testcase with status run and no name",
+      "report_sha256": "1683699ba4414110125504e194a3786e95bd87c5591aa02b13f3ca8617edfeca",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Traceback (most recent call last):\n  File \"<authority>/tools/native_oracles.py\", line 93, in <module>\n    oracle_streams(cases, \"system-out\")\n  File \"<authority>/tools/native_oracles.py\", line 45, in oracle_streams\n    if test.attrib[\"name\"] in BEHAVIOR_TESTS and test.find(element) is not None}\n       ~~~~~~~~~~~^^^^^^^^\nKeyError: 'name'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "KeyError",
+          "error": "'name'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "final exception line",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"policy\",\"code\":\"missing_name\",\"message\":\"testcase[81] is missing the 'name' attribute\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "KeyError",
+        "error": "'name'"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "missing_cli__missing_file",
+      "report_edit": "Set cli status to notrun",
+      "report_sha256": "7d9c52c1947bc400fa5447a956c94c688f1d296e17ed99485c9299a0861bf9d3",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "missing_cli__malformed_json",
+      "report_edit": "Set cli status to notrun",
+      "report_sha256": "7d9c52c1947bc400fa5447a956c94c688f1d296e17ed99485c9299a0861bf9d3",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: cli, lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "cli",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "cli",
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "1e2c344fc4163632a95fb6b8ba93199c4daa9efb8584f2de3d86eacb16c43f76"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "failed_lift__missing_file",
+      "report_edit": "Add a failure marker to lift_general",
+      "report_sha256": "699934d5e1be89106ec34e1ab24cb4aa0d54530b2d1892b98e3ebbb93ddc0011",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "failed_lift__malformed_json",
+      "report_edit": "Add a failure marker to lift_general",
+      "report_sha256": "699934d5e1be89106ec34e1ab24cb4aa0d54530b2d1892b98e3ebbb93ddc0011",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 81,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "111a95110ce265195fee6859c42ccc4358dc220113570bf10990e361ea79b097"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "failed_lift__only_ineligible_lift",
+      "report_edit": "Add a failure marker to lift_general and remove the other lift groups",
+      "report_sha256": "00d5c6c6dbd473ddb87555af4942789d071607084a8fcb7b60f20f69e4d429a3",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 79,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "22d45da0a9f251b5e0fd2290cff5785d10ae59d540b20f44ade2930a7bee1234"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "exit": 0,
+          "stdout_bytes": 18738,
+          "stdout_sha256": "213b2d4147ad3f71f977b9ee25c0d5365661106e826f259d450cffb085a260fb",
+          "stderr": "",
+          "ok": true,
+          "rows": 79,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "22d45da0a9f251b5e0fd2290cff5785d10ae59d540b20f44ade2930a7bee1234"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": null
+    },
+    {
+      "id": "duplicate_lift__missing_file",
+      "report_edit": "Copy the complete lift_general testcase to the end",
+      "report_sha256": "76fd23a0e13798a0e53d8f261e90637e2cae5f47f30888c08be3a99f9b752ca5",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Could not validate mandatory CTest results: [Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'\n"
+        },
+        "evidence": {
+          "ok": false,
+          "error_type": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: '<authority>/tests/integration/lift-inventory.json'"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "duplicate_lift__malformed_json",
+      "report_edit": "Copy the complete lift_general testcase to the end",
+      "report_sha256": "76fd23a0e13798a0e53d8f261e90637e2cae5f47f30888c08be3a99f9b752ca5",
+      "inventory": {
+        "edit": "Replace the contents with an unfinished object",
+        "layout": "file",
+        "sha256": "ce9e4ad6965906490d2f4a78b7f29324d2790ff77bcb692882603e858d0be08c",
+        "access_error": null
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 82,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "38851631216fdb19cfb1266b0c491041fc1150f3c5669b325c1436f77ddfbcd8"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Required inventory wins in Go policy. Evidence keeps name and stream precedence"
+    },
+    {
+      "id": "duplicate_lift__only_ineligible_lift",
+      "report_edit": "Copy the complete lift_general testcase to the end and remove the other lift groups",
+      "report_sha256": "ecfc81a9b0c03045c0170116c8614f9b7c9405465245773d682bd6d2a5446491",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 80,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "df50c34d7c7eef2e7d63757cba8d45a3023b576c86d68bcef0f6450b89a165af"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "exit": 0,
+          "stdout_bytes": 18780,
+          "stdout_sha256": "78e7153b4db5512173e6a0613240f49926e8044ac8dc9b5b12bbb35ef2ce2e99",
+          "stderr": "",
+          "ok": true,
+          "rows": 80,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "df50c34d7c7eef2e7d63757cba8d45a3023b576c86d68bcef0f6450b89a165af"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": null
+    },
+    {
+      "id": "invalid_observation__missing_file",
+      "report_edit": "Corrupt the lift_general completion record and remove the other lift groups",
+      "report_sha256": "dce32dec0a74e49cf404997e3099ddd068d0afe6114f506e63a2964b0be1bfab",
+      "inventory": {
+        "edit": "Remove the file",
+        "layout": "absent",
+        "sha256": null,
+        "access_error": "FileNotFoundError"
+      },
+      "python": {
+        "policy": {
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ]
+        },
+        "evidence": {
+          "ok": true,
+          "rows": 79,
+          "missing_oracles": [
+            "lift_general",
+            "lift_cyclic_state",
+            "lift_writable_code"
+          ],
+          "projection_sha256": "f5a1c71041b2555865ba806f5607518d236719325ae2091d5bec29b8e420d990"
+        }
+      },
+      "go_facts_with_pinned_python": {
+        "policy": "exact",
+        "evidence": "exact",
+        "producer": "exact"
+      },
+      "candidate": {
+        "policy": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        },
+        "evidence": {
+          "exit": 3,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"open <authority>/tests/integration/lift-inventory.json: no such file or directory\",\"path\":\"<case>/report.xml\"}\n"
+        }
+      },
+      "python_producer": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error": "Missing, skipped, failed or unexpected mandatory native CTest"
+      },
+      "d04_difference_proposed": "Python parses the invalid observation first. Go requires inventory first"
+    }
+  ],
+  "lazy": [
+    {
+      "id": "native_filter__missing_file",
+      "inventory": "absent",
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 949,
+        "stdout_sha256": "ec34eefe9a3d9fa1d5a4f8b9b1e4f06b70910e8b3eff86e5b7a1770c72365581",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 949,
+        "stdout_sha256": "ec34eefe9a3d9fa1d5a4f8b9b1e4f06b70910e8b3eff86e5b7a1770c72365581",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_filter__missing_file",
+      "inventory": "absent",
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 114,
+        "stdout_sha256": "e9599ae036557db2ff20296547a8821a5825476a99a806a93cd2dc238befc349",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 114,
+        "stdout_sha256": "e9599ae036557db2ff20296547a8821a5825476a99a806a93cd2dc238befc349",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "parser_only__missing_file",
+      "inventory": "absent",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 726985,
+        "stdout_sha256": "9bbce84d9ae02c7e916b76b1a12fa35643d92fb425a2b7cbe6e7445aafc3d4e7",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_policy__missing_file",
+      "inventory": "absent",
+      "report_sha256": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66",
+      "missing_oracles": [],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_policy_on_native_report__missing_file",
+      "inventory": "absent",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "missing_oracles": [],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "native_policy_no_eligible_groups__missing_file",
+      "inventory": "absent",
+      "report_sha256": "c969ed527257c9e75f3c7b9efcff91714f18c1c1b51410efcb2e384898f1a44a",
+      "missing_oracles": [
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code"
+      ],
+      "python": {
+        "exit": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+      },
+      "go": {
+        "exit": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+      }
+    },
+    {
+      "id": "evidence_no_eligible_groups__missing_file",
+      "inventory": "absent",
+      "report_sha256": "c969ed527257c9e75f3c7b9efcff91714f18c1c1b51410efcb2e384898f1a44a",
+      "missing_oracles": [
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code"
+      ],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 19101,
+        "stdout_sha256": "192080c9b66bebf14a49f784afa7bc01b052848c9a737a6b24800417f56cf72f",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 18698,
+        "stdout_sha256": "dcc8ce46ba94dd2da8e21e6a7f603c34ac22be73bb6a8ae167d3c728e6365baf",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "native_filter__fifo",
+      "inventory": "fifo",
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 949,
+        "stdout_sha256": "ec34eefe9a3d9fa1d5a4f8b9b1e4f06b70910e8b3eff86e5b7a1770c72365581",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 949,
+        "stdout_sha256": "ec34eefe9a3d9fa1d5a4f8b9b1e4f06b70910e8b3eff86e5b7a1770c72365581",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_filter__fifo",
+      "inventory": "fifo",
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 114,
+        "stdout_sha256": "e9599ae036557db2ff20296547a8821a5825476a99a806a93cd2dc238befc349",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 114,
+        "stdout_sha256": "e9599ae036557db2ff20296547a8821a5825476a99a806a93cd2dc238befc349",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "parser_only__fifo",
+      "inventory": "fifo",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 726985,
+        "stdout_sha256": "9bbce84d9ae02c7e916b76b1a12fa35643d92fb425a2b7cbe6e7445aafc3d4e7",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_policy__fifo",
+      "inventory": "fifo",
+      "report_sha256": "1072fafbccb45a64b1da20e4e0a427560080ae41f0f40582806ae63119070b66",
+      "missing_oracles": [],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "release_policy_on_native_report__fifo",
+      "inventory": "fifo",
+      "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+      "missing_oracles": [],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "native_policy_no_eligible_groups__fifo",
+      "inventory": "fifo",
+      "report_sha256": "c969ed527257c9e75f3c7b9efcff91714f18c1c1b51410efcb2e384898f1a44a",
+      "missing_oracles": [
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code"
+      ],
+      "python": {
+        "exit": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+      },
+      "go": {
+        "exit": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n"
+      }
+    },
+    {
+      "id": "evidence_no_eligible_groups__fifo",
+      "inventory": "fifo",
+      "report_sha256": "c969ed527257c9e75f3c7b9efcff91714f18c1c1b51410efcb2e384898f1a44a",
+      "missing_oracles": [
+        "lift_general",
+        "lift_cyclic_state",
+        "lift_writable_code"
+      ],
+      "python": {
+        "exit": 0,
+        "stdout_bytes": 19101,
+        "stdout_sha256": "192080c9b66bebf14a49f784afa7bc01b052848c9a737a6b24800417f56cf72f",
+        "stderr": ""
+      },
+      "go": {
+        "exit": 0,
+        "stdout_bytes": 18698,
+        "stdout_sha256": "dcc8ce46ba94dd2da8e21e6a7f603c34ac22be73bb6a8ae167d3c728e6365baf",
+        "stderr": ""
+      }
+    }
+  ]
+}

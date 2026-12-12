@@ -1,0 +1,48 @@
+[
+  {
+    "mutation": "skip_inventory_failure",
+    "input": "missing_file",
+    "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+    "faulty_missing_oracles": [],
+    "outcome": "rejected",
+    "policy": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "rejected": "value[0]: 0 != 3"
+    },
+    "evidence": {
+      "exit": 0,
+      "stdout_bytes": 18777,
+      "stdout_sha256": "9e5bc2f0ea45075974ad68ad534bd6ed6bb99f023ab74a9f28c425f107d8b168",
+      "stderr": "",
+      "rejected": "value[0]: 0 != 3"
+    }
+  },
+  {
+    "mutation": "fabricate_missing_oracles",
+    "input": "missing_file",
+    "report_sha256": "4e28b6a00486daf5e2883d65439f8da468a3e45318bbb77a3e438fc94bfdabbe",
+    "faulty_missing_oracles": [
+      "lift_general",
+      "lift_cyclic_state",
+      "lift_writable_code"
+    ],
+    "outcome": "rejected",
+    "policy": {
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Required CTest oracles did not pass exactly once: lift_general, lift_cyclic_state, lift_writable_code. Activate the documented build-tools environment before running the native gate.\n",
+      "rejected": "value[0]: 1 != 3"
+    },
+    "evidence": {
+      "exit": 0,
+      "stdout_bytes": 18832,
+      "stdout_sha256": "d079415179016d8b8e66c1841ae091e5b18e3db62facf754f302eb2f206fb57e",
+      "stderr": "",
+      "rejected": "value[0]: 0 != 3"
+    }
+  }
+]
