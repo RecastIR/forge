@@ -1,8 +1,20 @@
 # TOOL.R6 · Live CTest preflight and execution
 
-**Opt-in research candidate for independent review.** Production uses the existing Python workflow and gate. The only live runs here are disposable CMake fixtures on Darwin arm64. No application, hosted, reference or successor qualification is claimed.
+**Accepted for opt-in use with controlled fixtures only.** Production uses the existing Python workflow and gate. The only live runs here are disposable CMake fixtures on Darwin arm64. No application, hosted, reference or successor qualification is claimed.
 
 [Validation and reproduction](validation.md) · [Interpreter investigation](interpreter.md) · [Measurements](performance.md) · [Qualification applicability](qualification.md) · [R5 replay](../tool-r5/README.md) · [R4 admission](../tool-r4/README.md)
+
+## Maintainer acceptance
+
+On December 12, 2026, the maintainer accepted [TOOL.R6 at `7c2784cf4134dda74d4d77e6b2f40eb7b1051729`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) as the reviewed opt-in live CTest operation candidate **within the [controlled-fixture boundary](validation.md#real-operations-synthetic-workload)**. Acceptance covers the disposable workflow handoff, transfer of the existing directory flock, typed invocation planning, acquisition and validation of the original preflight inventory, live CTest execution, fresh evidence binding, in-process R4 admission and failure propagation through the enclosing Make operation.
+
+The maintainer accepted the [measured performance and resource trade-offs](performance.md), including the higher complete-operation times despite fewer launches. No further standalone parser or launcher optimization campaign is authorized. The [interpreter investigation and proposed direction](interpreter.md#corrective-proposal-for-separate-review) are accepted. Review the registration correction separately and preserve exact lexical command binding.
+
+Acceptance includes the [A2.REC.1 reconciliation](#review-boundary) and [399-path prospective qualification assessment](qualification.md). Preserve the [13 inherited assertion failures](qualification.md#regression-attribution), their attribution, all protected evidence and the historical source identities. The assessment grants no production qualification.
+
+Tooling lifetime, build-directory ownership and guest-process settlement remain separate obligations. Neither retiring the tooling session nor releasing the flock proves that guest processes have settled. Keep experimental roots isolated from production callers. Before any authority transition, establish applicability to the complete production registration and demonstrate that every production path capable of reusing a build enforces quarantine when settlement is uncertain.
+
+Python and the independent verification owners retain authority. Keep [draft PR #122](https://github.com/RecastIR/forge/pull/122) unmerged pending review of this acceptance record. No production authority transition, successor activation, hosted allocation or merge into main is authorized.
 
 ## Review boundary
 

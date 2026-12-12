@@ -10,7 +10,7 @@ The maintainer accepted [TOOL.R4](tool-r4/README.md#maintainer-acceptance) at [`
 
 The maintainer accepted [TOOL.R5](tool-r5/README.md#maintainer-acceptance) at [`d2c3433`](https://github.com/RecastIR/forge/commit/d2c3433522781a109201f4e285bf4279c01e9ca3) for sealed replay of completed native CTest stages only. Python retains active authority. [Interpreter registration](tool-r5/validation.md#interpreter-registration-corrective-obligation) remains a separate corrective obligation.
 
-[TOOL.R6 live CTest](tool-r6/README.md) exercises preflight, execution and admission in disposable builds under the original directory lock. The candidate remains opt-in and awaits independent review.
+The maintainer accepted [TOOL.R6](tool-r6/README.md#maintainer-acceptance) at [`7c2784c`](https://github.com/RecastIR/forge/commit/7c2784cf4134dda74d4d77e6b2f40eb7b1051729) for opt-in live CTest operations in isolated, disposable fixtures. Production registration applicability and quarantine enforcement remain open. Python retains authority.
 
 The [TOOL.2a native JUnit corpus](junit-corpus/README.md) freezes the Python
 reader's offline behavior and its distinct producer admission boundary for a
