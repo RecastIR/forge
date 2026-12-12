@@ -8,6 +8,10 @@ The [TOOL.2b reader](junit-reader/README.md) supplies typed testcase facts.
 [TOOL.2c](junit-policy/README.md) evaluates experimental mandatory-oracle
 policy and CI.5 results in Go. Python owns all active gates.
 
+[TOOL.2d.1](junit-integration/README.md) proposes build-once integration,
+caller boundaries and reviewable qualification transitions. TOOL-D13 through
+TOOL-D18 await maintainer disposition.
+
 **Architectural decisions accepted December 10, 2026.** The maintainer approved TOOL-D01 through TOOL-D12 within their documented scopes, conditions and exclusions. TOOL.1 has an accepted scope for developer offline replay using the existing Go module. Slot A remains available independently for A1’s zlib PE inventory. The most consequential migration cost is changing an observer's source identity and re-establishing its evidence. Changing the interpreter is a much smaller decision.
 
 The investigation uses Forge main `67db398bc3939d45ea206eb7a12df852a5bb76f8`, tree `f77d63cf87a54e82169ea26ac6e167042c7b77b8`. The dedicated task worktree started clean. A neighboring checkout remained on `754a5ea`. GitHub records PR #99 merging at the investigation commit. Its successful CI run was attached to PR head `754a5ea`. Earlier failed attempts retain their own producer identities. [Integration closeout](../architecture-integration/int2/integration-readiness.md) · [CI.5 source record](../compilation-validation/ci5/README.md) · [Merged PR](https://github.com/RecastIR/forge/pull/99) · [Successful attempt 3](https://github.com/RecastIR/forge/actions/runs/48629001790/attempts/3)

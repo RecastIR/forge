@@ -1,0 +1,15 @@
+{
+  "relative_spaces_hostile_env": 0,
+  "binary_sha256": "ed08afabae0a490991157250757a07de3be9da837d974601f7205c6527d481d1",
+  "absolute_concurrent": [
+    0,
+    0
+  ],
+  "failed_rebuild": 1,
+  "old_preserved": true,
+  "source_change": 0,
+  "changed_sha256": "d4194507d5b4f39b243b28949118ef3dcdb660ce1396816b198b548bc77ea236",
+  "unrelated_destination": 1,
+  "tracked_root": 1,
+  "pin_mismatch": 1
+}

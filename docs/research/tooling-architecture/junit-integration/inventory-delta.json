@@ -1,0 +1,43 @@
+{
+  "base": "9c55afbbfa141a3baaf2ffefcc9307586b54c081",
+  "before_sha256": "83c695b405432bd359b78a98b11b6378e07b1a1d36334338fd4291c8af244d1a",
+  "after_sha256": "805790499714d60daee0ae689cea4bab39f39deb2f10924716b2ef7de17960a4",
+  "candidate_binary_sha256": "ed08afabae0a490991157250757a07de3be9da837d974601f7205c6527d481d1",
+  "diagnostics": [
+    {
+      "id": "malformed_json",
+      "mode": "evidence",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "missing_operations",
+      "mode": "policy",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "invalid_operations",
+      "mode": "evidence",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": incomplete case definition \\\"Lift.test_direct_call_to_linker_import_thunk\\\"\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "negative_operation_count",
+      "mode": "policy",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal JSON number into Go main.count within \\\"/lift_general/Lift.test_direct_call_to_linker_import_thunk/operations/forge lift\\\": expected a nonnegative integer count\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "truncated_stderr__malformed_json",
+      "mode": "policy",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "missing_cli__malformed_json",
+      "mode": "policy",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: unable to unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+    },
+    {
+      "id": "failed_lift__malformed_json",
+      "mode": "evidence",
+      "stderr": "{\"schema_version\":1,\"kind\":\"input_access\",\"code\":\"lift_inventory\",\"message\":\"<authority>/tests/integration/lift-inventory.json: json: cannot unmarshal into Go main.orderedCases within \\\"/lift_general\\\": expected group case object\",\"path\":\"<case>/report.xml\"}\n"
+    }
+  ]
+}
